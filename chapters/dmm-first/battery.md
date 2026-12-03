@@ -1,0 +1,64 @@
+A battery is the best first thing to measure. It cannot hurt you, the meter cannot hurt it, and you
+already know roughly what the answer should be.
+
+**You need:** the {{ board.label }}, the red and the black test lead, and any small battery (AA, AAA
+or a 9 V block).
+
+1. Switch the instrument on. If the screen shows a grid with waveforms, you are looking at the
+   oscilloscope: press {{ key("MODE") }} once to get the multimeter.
+2. Plug the black lead into the jack marked **COM** and the red lead into the jack marked **V**. The
+   screen reminds you which jacks the current measurement uses: it says {{ says("COM+V") }}.
+3. Look at the top left of the screen. If it does not say {{ says("DC") }}, press {{ key("F1") }}
+   until it does. {{ key("F1") }} steps through the voltage measurements.
+4. Hold the red probe on the battery's **+** end and the black probe on its **−** end.
+5. Read the large number.
+
+{{ shot("dmm-vdc", "The multimeter measuring DC volts. Your reading will be your battery's voltage.") }}
+
+A fresh AA or AAA battery reads a little over 1.5 V, and one that reads below about 1.2 V is nearly
+empty.^[These figures are for ordinary alkaline cells with nothing connected. Rechargeable NiMH cells
+read about 1.2 V to 1.4 V when full.] A 9 V block reads a little over 9 V when new.
+
+::: {.callout .try}
+Swap the probes: red on **−**, black on **+**. The number stays the same but gains a minus sign.
+Nothing is damaged. The meter is telling you that the red probe is on the lower voltage. You will
+use this later to find out which wire is which.
+:::
+
+### What else is on the screen
+
+{{ says("AUTO") }}
+:   The meter chooses the measuring range for you. The value next to it is the most the current
+    range can show.
+
+{{ says("MIN") }}, {{ says("MAX") }}, {{ says("AVG") }}
+:   The lowest, highest and average reading since you started. Useful when a value wobbles.
+
+The bar under the numbers
+:   The same reading drawn as a bar. A bar reacts faster than digits, so you can see a value move
+    even when the digits are a blur.
+
+::: {.callout .jargon}
+**DC** means direct current: a voltage that keeps one direction, like a battery's. **AC** is
+alternating current, like the mains, which changes direction many times a second. Batteries, USB
+power and most electronics are DC.
+:::
+
+### Freeze the reading
+
+Sometimes you cannot look at the screen while you hold the probes. Press {{ key("HOLD") }} and the
+reading stays on the screen after you take the probes away. The green {{ says("LIVE") }} badge turns
+into a red {{ says("HOLD") }} badge. Press {{ key("HOLD") }} again to go back to live readings.
+
+::: {.shots}
+{{ shot("dmm-hold", "HOLD keeps the last reading on the screen.") }}
+{{ shot("dmm-analog", "The same measurement on the analog dial.") }}
+:::
+
+### Other ways to look at the same number
+
+Press {{ key("→") }} to step through four views of the same measurement: the one above, statistics,
+a trend chart and an analog dial. The trend chart draws the reading over the last minute, which
+shows at a glance whether a battery sags when you connect something to it.
+
+{{ shot("dmm-trend", "The trend view draws how the reading changes over time.") }}

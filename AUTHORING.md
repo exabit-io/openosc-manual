@@ -1,0 +1,109 @@
+# Writing the manual
+
+Read this once before you write or change a section. It applies to people and to language models alike.
+
+## The reader
+
+Someone who has just unpacked the instrument. They have never used an oscilloscope, they may have used a
+cheap multimeter, and they have no training in electronics beyond videos and curiosity. They are
+intelligent and willing to read. They do not know the words yet.
+
+So every section answers three questions, in this order:
+
+1. **What is it for?** In everyday terms, before any key is named.
+2. **When would I use it?** One concrete situation the reader can picture.
+3. **How do I do it?** Numbered steps, one action each, with what the screen shows afterwards.
+
+Then, where it applies: what can go wrong and how it looks, and a small exercise on something harmless.
+
+## Rules for the text
+
+- Write to "you". Use short sentences and the plain word. Say a thing once.
+- Explain a term the first time it appears, in an "In plain words" box if it needs more than a clause.
+- One step is one action. Start it with the verb. Say what the reader should see after it.
+- Never assume a previous section was read: link to it with `ref()` instead.
+- No specification, limit or key is ever guessed. If the sources do not say it, leave it out and add a
+  line to the section's entry in `manual.yml` under `open:` saying what is missing.
+- Name keys, menu rows and screen texts exactly as the instrument shows them. The English texts are in
+  `openosc/locales/en.json`; the menu structure is in the feature inventory (`build/<board>/inventory.json`)
+  and the wiki's Menu Map.
+- Anything about voltage limits, mains or current comes only from the manufacturer's manual and the
+  wiki's cautions, word for word in meaning. Do not soften a warning and do not add reassurance.
+- Say so when a feature is untested on the board (`{{ board.status }}`).
+- A section is 300 to 900 words. Longer means it is two sections: split it in `manual.yml`.
+
+## Where the facts come from
+
+Each section in `manual.yml` lists its `sources`:
+
+| Source | Where |
+| --- | --- |
+| `wiki:<Page>` | `git clone https://github.com/bve/OpenOSC.wiki.git`, file `<Page>.md` |
+| `src:<path>`, `docs/...`, `README.md` | the firmware checkout: `./openosc` after a build, or `OPENOSC_ROOT` |
+| `zoyi:<topic>` | the manufacturer's manual for the instrument (not in this repository) |
+| `issue:<n>` | the issue of that number on GitHub |
+
+When the wiki and the source code disagree, the source code of this checkout is right.
+
+## What a section file looks like
+
+`chapters/<chapter id>/<section id>.md`, and `index.md` for the text under a chapter heading.
+The file is Pandoc Markdown rendered by Jinja2 first. It has **no top heading**: the title and the id
+come from `manual.yml`. Use `###` for headings inside a section.
+
+| Write | To get |
+| --- | --- |
+| `{{ key("MENU") }}` | a key as printed on the case |
+| `{{ menu("Settings", "Display", "Brightness") }}` | a path through menus |
+| `{{ says("HOLD") }}` | text exactly as the screen shows it |
+| `{{ shot("dmm-vdc", "Caption.") }}` | a numbered screenshot from `shots.yml` |
+| `{{ ref("dmm-first/battery", "Measure a battery") }}` | a link to a section (`chapter/section`) or chapter; the PDF adds the page |
+| `{{ board.label }}`, `{{ board.dmm.counts_text }}` | a fact from `boards/<board>.yml` |
+| `{% if board.id == "zt706s" %} ... {% endif %}` | text for one board only |
+| `text^[A note.]` | a footnote: foot of the page in the PDF, end of the page on the web |
+| `{#! not printed !#}` | a comment (plain `{#` belongs to Pandoc) |
+
+Boxes are fenced divs: `::: {.callout .safety}` ... `:::`. The kinds are `safety` (can hurt you or the
+instrument), `try` (an exercise), `jargon` (a term explained), `tip` (a shortcut), `why` (why it
+matters) and plain `.callout` (a note). Two screenshots side by side go in `::: {.shots}`.
+
+A whole section that exists on one board only gets `boards: [zt703s]` in `manual.yml`, not an `if`.
+
+## Sections that come from the firmware
+
+A chapter marked `derive:` in `manual.yml` has no section list. Its sections are generated from the
+feature inventory (`tools/inventory.py`), which small host programs read out of the firmware's
+own tables for each board. Today that is the Settings menu: one section per page, one subsection per
+row, each in its own file named after the feature id, for example
+`chapters/settings/display/brightness.md` for `settings/display/brightness`.
+
+- The build writes `build/<board>/worklist.json`: every section that is `missing` (no file yet)
+  or `stale` (the firmware changed the feature since the file was written), with the feature's label,
+  menu path and fingerprint. That list is the job queue.
+- The first line of a derived section records the fingerprint it was written for:
+  `{#! fingerprint: 1c32cd66048fc387 !#}`. Copy it from the work list. When you update a stale section,
+  check the text against the changed feature first, then update the line.
+- Do not add, rename or delete these files to change the book. Change the firmware table, or the
+  dumper in `tools/inventory/`, and the sections follow.
+
+## Screenshots
+
+Never describe a screen you have not looked at. To add one:
+
+1. Add an entry to `shots.yml`: an id, the emulator `keys` that reach the screen (see the
+   docstring of `openosc/scripts/emulator.py`) and `alt`, a sentence saying what the screen shows.
+2. Run `python3 tools/shots.py --board zt706s --only <id>` and open
+   `build/zt706s/shots/<id>.png`. Two ids with the same picture fail the run: that means the
+   keys did nothing.
+3. Use it with `shot()`. Check the other board too; the same keys can give a different screen.
+
+The emulator reaches the multimeter and oscilloscope screens. A screen it cannot reach yet has no
+picture: describe it in words and add the missing screen to `open:` in `manual.yml`.
+
+## Finishing a section
+
+- `python3 tools/build.py --all --formats html` builds without an error or a new warning.
+- Open the page and read the section as the reader would. Every step can be followed with the
+  instrument in hand and nothing else.
+- Every fact is in one of the section's sources.
+- The section reads correctly for every board it applies to.

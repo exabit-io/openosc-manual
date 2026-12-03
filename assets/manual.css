@@ -1,0 +1,174 @@
+/* OpenOSC user manual. One stylesheet for the web page and, through WeasyPrint, the PDF.
+   Type: Atkinson Hyperlegible Next and Mono (SIL OFL 1.1), fetched by manual/tools/fonts.py.
+   Colour: the instrument's own screen. Navy ground, channel-1 yellow, channel-2 blue. */
+
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400; font-style: normal; src: url("../fonts/AtkinsonHyperlegibleNext-Regular.ttf"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400; font-style: italic; src: url("../fonts/AtkinsonHyperlegibleNext-Italic.ttf"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 600; font-style: normal; src: url("../fonts/AtkinsonHyperlegibleNext-SemiBold.ttf"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 600; font-style: italic; src: url("../fonts/AtkinsonHyperlegibleNext-SemiBoldItalic.ttf"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 700; font-style: normal; src: url("../fonts/AtkinsonHyperlegibleNext-Bold.ttf"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 700; font-style: italic; src: url("../fonts/AtkinsonHyperlegibleNext-BoldItalic.ttf"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 800; font-style: normal; src: url("../fonts/AtkinsonHyperlegibleNext-ExtraBold.ttf"); }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-weight: 400; font-style: normal; src: url("../fonts/AtkinsonHyperlegibleMono-Regular.ttf"); }
+@font-face { font-family: "Atkinson Hyperlegible Mono"; font-weight: 600; font-style: normal; src: url("../fonts/AtkinsonHyperlegibleMono-SemiBold.ttf"); }
+
+:root {
+  --ink: #1c2430; --muted: #566273; --rule: #d3dae3; --paper: #ffffff; --wash: #f3f5f8;
+  --navy: #0b1220; --ch1: #f5c400; --ch2: #2f9bff; --link: #0b5cad;
+  --safety: #b3261e; --safety-wash: #fdecea; --tip: #1b7a43; --tip-wash: #e8f5ec;
+  --note: #0b5cad; --note-wash: #e7f0fa; --try: #8a5a00; --try-wash: #fff4d6;
+  --sans: "Atkinson Hyperlegible Next", "Source Sans 3", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+}
+
+html { font-family: var(--sans); color: var(--ink); background: var(--paper); font-variant-numeric: lining-nums; }
+body { margin: 0; line-height: 1.5; hyphens: manual; }
+p { margin: 0 0 0.75em; }
+a { color: var(--link); text-decoration-thickness: 0.06em; text-underline-offset: 0.15em; }
+strong { font-weight: 700; }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; break-after: avoid; }
+h1 { font-weight: 800; letter-spacing: -0.01em; }
+h3 { font-weight: 600; }
+.header-section-number { color: var(--link); margin-right: 0.5em; font-variant-numeric: tabular-nums; }
+code, kbd, .key { font-family: var(--mono); }
+code { font-size: 0.92em; background: var(--wash); padding: 0.05em 0.3em; border-radius: 3px; }
+pre { background: var(--wash); padding: 0.8em 1em; border-radius: 4px; break-inside: avoid; font-size: 0.88em; line-height: 1.4; }
+pre code { background: none; padding: 0; }
+
+/* A key on the instrument, as the reader sees it printed on the case: [MENU]{.key} */
+.key {
+  font-size: 0.82em; font-weight: 600; white-space: nowrap; color: #10151d;
+  border: 0.75pt solid #9aa5b3; border-bottom-width: 1.75pt; border-radius: 3.5pt;
+  background: #f7f8fa; padding: 0.05em 0.4em 0; margin: 0 0.08em;
+}
+/* A path through menus: [Settings › Display]{.menu} */
+.menu { font-weight: 600; white-space: nowrap; }
+/* What the screen says, quoted exactly. */
+.screen-text { font-family: var(--mono); font-size: 0.9em; background: var(--navy); color: #e8eef7; padding: 0.05em 0.4em; border-radius: 3px; white-space: nowrap; }
+
+/* Screenshots: the 320 x 240 screen, one CSS pixel per screen pixel, framed like the instrument's bezel. */
+figure { margin: 1.1em 0 1.2em; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; }
+img.screen {
+  width: 320px; height: 240px; image-rendering: pixelated;
+  border: 7px solid #10151d; border-radius: 9px; background: #10151d;
+}
+figcaption { font-size: 0.86em; color: var(--muted); margin-top: 0.45em; line-height: 1.35; }
+figcaption::before { content: "Figure " counter(chapter) "." counter(figure) "  "; font-weight: 700; color: var(--ink); }
+body { counter-reset: chapter; }
+section.level1:not(.unnumbered) { counter-increment: chapter; counter-reset: figure; }
+figure { counter-increment: figure; }
+.shots { display: flex; flex-wrap: wrap; gap: 0 1.2em; justify-content: center; }
+.shots figure { flex: 0 1 334px; }
+
+/* Callouts: ::: {.callout .tip}. The label comes from the class, so every box of a kind reads the same. */
+.callout { border-left: 4pt solid var(--note); background: var(--note-wash); padding: 0.7em 1em 0.1em; margin: 1em 0; border-radius: 0 4px 4px 0; break-inside: avoid; }
+.callout::before { display: block; font-weight: 800; font-size: 0.8em; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.3em; color: var(--note); content: "Note"; }
+.callout.safety { border-color: var(--safety); background: var(--safety-wash); }
+.callout.safety::before { content: "Safety"; color: var(--safety); }
+.callout.tip { border-color: var(--tip); background: var(--tip-wash); }
+.callout.tip::before { content: "Tip"; color: var(--tip); }
+.callout.try { border-color: var(--ch1); background: var(--try-wash); }
+.callout.try::before { content: "Try it"; color: var(--try); }
+.callout.why { border-color: var(--muted); background: var(--wash); }
+.callout.why::before { content: "Why it matters"; color: var(--muted); }
+.callout.jargon { border-color: var(--ch2); background: var(--note-wash); }
+.callout.jargon::before { content: "In plain words"; color: var(--note); }
+.callout.stub { border-color: #9aa5b3; background: repeating-linear-gradient(135deg, #f3f5f8, #f3f5f8 8px, #e9edf2 8px, #e9edf2 16px); }
+.callout.stub::before { content: "Not written yet"; color: var(--muted); }
+
+table { border-collapse: collapse; margin: 1em 0; width: 100%; font-size: 0.94em; break-inside: avoid; }
+th { text-align: left; font-weight: 700; border-bottom: 1.25pt solid var(--ink); padding: 0.35em 0.6em 0.35em 0; }
+td { border-bottom: 0.5pt solid var(--rule); padding: 0.35em 0.6em 0.35em 0; vertical-align: top; }
+ol, ul { padding-left: 1.4em; margin: 0 0 0.85em; }
+li { margin-bottom: 0.3em; }
+ol > li::marker { font-weight: 700; color: var(--link); }
+dt { font-weight: 700; margin-top: 0.6em; }
+dd { margin: 0 0 0.4em 1.4em; }
+
+/* Cover */
+.cover { background: var(--navy); color: #f2f5fa; }
+.cover-brand { font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ch1); }
+.cover-title { font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; margin: 0; }
+.cover-title span { display: block; font-weight: 600; color: var(--ch2); letter-spacing: 0; }
+.cover-tagline { color: #c7d2e2; max-width: 30em; }
+.cover-meta { color: #8fa0b8; font-size: 0.9em; }
+.cover-screen { image-rendering: pixelated; border: 10px solid #05080e; border-radius: 12px; }
+
+/* ------------------------------------------------------------------ the web page */
+@media screen {
+  html { font-size: 17px; }
+  body { display: block; }
+  body > section, body > .callout, body > p { max-width: 44rem; margin-left: auto; margin-right: auto; padding: 0 1.25rem; }
+  h1 { font-size: 2.1rem; margin: 3.2rem 0 1rem; padding-top: 1.4rem; border-top: 4px solid var(--ch1); }
+  h1.part { border-top-color: var(--ch2); font-size: 1.5rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  h2 { font-size: 1.45rem; margin: 2.4rem 0 0.7rem; }
+  h3 { font-size: 1.15rem; margin: 1.6rem 0 0.5rem; }
+  .cover { padding: 4.5rem 1.25rem 3.5rem; text-align: center; }
+  .cover-title { font-size: clamp(2.6rem, 8vw, 4.6rem); margin-top: 1rem; }
+  .cover-tagline { font-size: 1.2rem; margin: 1.4rem auto 2rem; }
+  .cover-screen { width: 320px; height: 240px; }
+  nav#TOC { max-width: 44rem; margin: 2.5rem auto; padding: 0 1.25rem; }
+  .toc-title { font-size: 1.45rem; font-weight: 800; margin: 0 0 0.6rem; }
+  nav#TOC > ul { list-style: none; padding: 0; }
+  nav#TOC ul ul { list-style: none; padding-left: 1.2rem; font-size: 0.95em; }
+  nav#TOC a { text-decoration: none; }
+  nav#TOC > ul > li { margin-top: 0.7em; font-weight: 700; }
+  nav#TOC > ul > li li { font-weight: 400; }
+  .footnotes { max-width: 44rem; margin: 3rem auto; padding: 0 1.25rem; font-size: 0.9em; color: var(--muted); }
+  .print-only { display: none; }
+}
+
+/* ------------------------------------------------------------------ the printed page (WeasyPrint) */
+@media print {
+  html { font-size: 10.5pt; }
+  h1 { font-size: 26pt; margin: 0 0 14pt; break-before: page; string-set: chapter content(text), section ""; padding-top: 10pt; border-top: 3pt solid var(--ch1); }
+  h1.part { break-before: page; border: 0; margin-top: 62mm; font-size: 34pt; color: var(--navy); string-set: chapter content(text); }
+  h1.part::before { content: ""; display: block; width: 28mm; height: 3pt; background: var(--ch2); margin-bottom: 10pt; }
+  h2 { font-size: 15.5pt; margin: 20pt 0 7pt; string-set: section content(text); }
+  h3 { font-size: 12pt; margin: 14pt 0 5pt; }
+  p, li, dd { orphans: 3; widows: 3; }
+  a { color: inherit; text-decoration: none; }
+  a.xref { color: var(--link); }
+  a.xref::after { content: " (page " target-counter(attr(href), page) ")"; color: var(--muted); }
+  .screen-only { display: none; }
+  /* Two screens side by side fit the text width at nine tenths of full size. */
+  .shots { gap: 0 10px; }
+  .shots figure { flex: 0 0 302px; }
+  .shots img.screen { width: 288px; height: 216px; }
+
+  @page {
+    margin: 22mm 20mm 24mm 20mm;
+    /* One vertical property only: WeasyPrint 70.0 moves the notes to a later page when the footnote
+       area has two of margin-top, padding-top and border-top. The space under the rule is on the note. */
+    @footnote { border-top: 0.5pt solid #9aa5b3; }
+    @bottom-center { content: counter(page); font-family: "Atkinson Hyperlegible Next"; font-size: 9pt; color: #566273; }
+  }
+  @page :left { margin-left: 20mm; margin-right: 24mm; @top-left { content: string(chapter); font-family: "Atkinson Hyperlegible Next"; font-size: 8.5pt; color: #566273; } }
+  @page :right { margin-left: 24mm; margin-right: 20mm; @top-right { content: string(section, start); font-family: "Atkinson Hyperlegible Next"; font-size: 8.5pt; color: #566273; } }
+  @page cover { margin: 0; background: #0b1220; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+  @page :blank { @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+  @page front { @top-left { content: none; } @top-right { content: none; } }
+
+  .cover { page: cover; break-after: page; height: 297mm; box-sizing: border-box; padding: 34mm 22mm 20mm; position: relative; }
+  .cover-brand { font-size: 11pt; }
+  .cover-title { font-size: 54pt; margin-top: 10mm; }
+  .cover-title span { font-size: 30pt; margin-top: 3mm; }
+  .cover-tagline { font-size: 14pt; line-height: 1.4; margin: 12mm 0 0; }
+  .cover-screen { width: 480px; height: 360px; margin-top: 16mm; }
+  .cover-meta { position: absolute; left: 22mm; bottom: 18mm; margin: 0; }
+
+  /* Footnotes at the foot of the page: manual/assets/footnotes.lua writes each note as span.footnote. */
+  span.footnote { float: footnote; footnote-policy: line; margin-top: 4pt; font-size: 8.5pt; line-height: 1.35; color: var(--ink); text-align: left; font-weight: 400; font-style: normal; }
+  span.footnote::footnote-call { content: counter(footnote); font-size: 0.7em; vertical-align: super; line-height: 0; color: var(--link); font-weight: 700; }
+  span.footnote::footnote-marker { content: counter(footnote) ". "; font-weight: 700; color: var(--link); }
+
+  /* Contents with dot leaders and page numbers. */
+  nav#TOC { page: front; break-after: page; }
+  .toc-title { font-size: 26pt; font-weight: 800; line-height: 1.2; margin: 0 0 12pt; padding-top: 10pt; border-top: 3pt solid var(--ch1); bookmark-level: 1; bookmark-label: content(text); }
+  nav#TOC ul { list-style: none; padding: 0; margin: 0; }
+  nav#TOC > ul > li { margin-top: 9pt; font-weight: 700; }
+  nav#TOC > ul > li > ul > li { font-weight: 400; margin: 2pt 0 0 14pt; }
+  nav#TOC a::after { content: leader(".") target-counter(attr(href), page); color: var(--muted); font-weight: 400; }
+  nav#TOC .toc-section-number { color: var(--link); margin-right: 0.6em; }
+}

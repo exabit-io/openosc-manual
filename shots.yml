@@ -1,0 +1,29 @@
+# Every screenshot of the manual. `keys` is what scripts/emulator.py --script receives (see its docstring:
+# m scope/meter, 1-4 meter function, Up/Down, o overload, h HOLD, d meter display, f digits face, b bar
+# graph, a statistics, l language). `alt` is read out to a reader who cannot see the picture: say what the
+# screen shows, not that it is a screenshot. `boards` limits a picture to some boards (default: all).
+shots:
+  dmm-vdc:
+    keys: ""
+    alt: The multimeter screen measuring 12.347 volts DC, with minimum, maximum and average below the reading and a bar graph under them.
+  dmm-hold:
+    keys: "h"
+    alt: The multimeter screen with HOLD on. The reading is frozen.
+  dmm-trend:
+    keys: "d,d"
+    alt: The multimeter screen with a live trend chart of the last minute under the reading.
+  dmm-analog:
+    keys: "d,d,d"
+    alt: The multimeter screen with an analog dial and needle above the reading.
+  dmm-ohms:
+    keys: "2"
+    alt: The multimeter screen measuring resistance in kilohms.
+  dmm-overload:
+    keys: "o"
+    alt: The multimeter screen showing OL because the input is beyond the range.
+  dmm-large:
+    keys: "b,a"
+    alt: The multimeter screen with the bar graph and statistics off, so the reading fills the screen.
+  scope-first-look:
+    keys: "m"
+    alt: The oscilloscope screen with a yellow sine wave on channel 1 and a blue square wave on channel 2.

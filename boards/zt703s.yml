@@ -1,0 +1,22 @@
+# Facts about the instrument that the text and the build read. Keep to what the firmware source, the
+# OpenOSC wiki or the manufacturer's manual states; name the source in a comment.
+id: zt703s
+name: ZT703S
+label: ZT-703S
+openosc_board: 703
+status: >-                   # wiki: Supported-Devices
+  The main development and test device of OpenOSC.
+dmm:
+  counts: 25000              # include/openosc/board/zt703s.hpp (DmmCounts::Counts25000)
+  counts_text: "25,000"
+scope:
+  channels: 2
+  interleave: "Off or On (experimental)"
+generator:
+  kind: dac                  # GeneratorDriver::Dac: built-in DAC output; square also by PWM
+  summary: Built-in DAC output; square waves also by PWM
+  level: DAC level profiles (Low, High, Custom)
+  awg: true
+features:
+  dac_level_profiles: true
+  selectable_interleave: true

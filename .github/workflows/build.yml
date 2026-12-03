@@ -1,0 +1,44 @@
+name: Build manuals
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libx11-dev pandoc
+          python -m pip install jinja2==3.1.6 pyyaml==6.0.2 weasyprint==70.0
+
+      - name: Build the manual for every board
+        run: python tools/build.py --all
+
+      - name: Upload the manuals and work lists
+        uses: actions/upload-artifact@v7
+        with:
+          name: OpenOSC-manuals
+          path: |
+            build/*/OpenOSC-Manual-*.pdf
+            build/*/OpenOSC-Manual-*.html
+            build/*/assets
+            build/*/fonts
+            build/*/shots
+            build/*/worklist.json
+            build/*/inventory.json
+          if-no-files-found: error

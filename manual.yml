@@ -1,0 +1,258 @@
+# The book: its parts, chapters and sections, in reading order.
+#
+# A chapter `id` is a folder of manual/chapters; its `index.md` is the text under the chapter heading.
+# A section `id` is `<chapter id>/<section id>.md`. Files hold the body only: headings come from here.
+# A section without a file is a stub: draft builds show its `brief`, `build.py --release` fails.
+#   boards   limits a part, chapter or section to some boards (default: every board of manual/boards)
+#   derive   a chapter whose sections are generated from the firmware's feature inventory instead of being
+#            listed here: one section per menu page and one subsection per row, each in its own file
+#   brief    what the section must teach, for whoever writes it (see manual/AUTHORING.md)
+#   sources  where the facts are: wiki:<Page>, src:<path>, zoyi:<page of the manufacturer's manual>
+title: "{{ board.label }} User Manual"
+tagline: Your first oscilloscope, multimeter and signal generator, explained from the first key press.
+cover_shot: scope-first-look
+
+parts:
+  - title: Start here
+    chapters:
+      - id: welcome
+        title: Welcome
+        sections:
+          - id: what-you-have
+            title: What you are holding
+            brief: The three instruments in plain words, one paragraph each, with one everyday job each does. What OpenOSC is, that it replaces the factory firmware and that the factory firmware can be put back. No specifications yet.
+            sources: [wiki:Home, wiki:Supported-Devices, README.md]
+          - id: how-to-read
+            title: How to read this manual
+          - id: this-model
+            title: "The {{ board.label }} and its sibling"
+            brief: What differs between the two supported models, as a short table, so a reader with the other model's manual or a video about it knows what to expect. State the board's test status honestly.
+            sources: [wiki:Supported-Devices, manual/boards]
+      - id: safety
+        title: Stay safe
+        brief: Chapter text. Two short paragraphs. Low-voltage electronics are safe to learn on; mains and anything connected to it are not. Everything in this chapter is about knowing which is which.
+        sections:
+          - id: limits
+            title: What the inputs can take
+            brief: The maximum voltage of every input and jack and the measurement category, exactly as the manufacturer rates them, as a table. Explain what the category means in two sentences. Never round a limit up.
+            sources: [zoyi:specifications, zoyi:safety]
+          - id: mains
+            title: Mains electricity
+            brief: Why a beginner should not probe mains-powered circuits with this instrument, and what to practise on instead (batteries, USB power, low-voltage adapters). The oscilloscope ground clip and what happens if it touches a live point.
+            sources: [zoyi:safety]
+          - id: usb-not-isolated
+            title: The USB port is not isolated
+            brief: The USB port shares its ground with the measurement inputs. What that means while the instrument is plugged into a computer or charger, with one concrete example of a short circuit through the ground lead, and the rule to follow.
+            sources: [wiki:USB-and-Remote-Mode, wiki:Multimeter]
+          - id: current-jacks
+            title: The current jacks
+            brief: Why measuring current is the easiest way to blow a fuse or worse, the rule (move the red lead back to V when you finish), and what the screen's jack hint is for.
+            sources: [wiki:Multimeter, zoyi:current]
+          - id: battery
+            title: Battery and charging
+            brief: Charging, the low-battery cutoff and countdown, storing the instrument.
+            sources: [wiki:Settings-Menu, zoyi:battery]
+      - id: tour
+        title: A tour of the instrument
+        sections:
+          - id: keys
+            title: The keys
+            brief: Every key, what a short press and a hold do, as a table and a paragraph of orientation. The F1-F4 labels on screen always say what the key does now.
+            sources: [wiki:Controls]
+          - id: jacks
+            title: Jacks and connectors
+            brief: Each jack and connector, what plugs into it and for which measurement. The oscilloscope inputs and their probes, the meter jacks, USB.
+            sources: [zoyi:overview, wiki:Multimeter]
+          - id: screen
+            title: Reading the status bar
+            brief: The top line on each instrument, item by item, with one annotated screenshot per instrument.
+            sources: [wiki:Controls]
+          - id: panels
+            title: How every menu works
+            brief: Panels and Settings share one way of working. Rows, lists, switches, numbers, sub-pages. When a change takes effect and when it is saved. A worked example changing the brightness.
+            sources: [wiki:Controls, wiki:Settings-Menu]
+          - id: power
+            title: Switching on and off
+            brief: Power on, hold to power off, auto power off, what is saved at power-off and what a battery pull loses.
+            sources: [wiki:Controls, wiki:Settings-Menu]
+      - id: install
+        title: Installing OpenOSC
+        brief: Chapter text. What the two steps are and that the factory firmware can always be restored.
+        sections:
+          - id: before
+            title: Before you start
+            brief: What to download for this model, checking the checksum, charging, a USB data cable, and saving the manufacturer's firmware file first.
+            sources: [README.md, wiki:Installation, wiki:Supported-Devices]
+          - id: recovery
+            title: "Step 1: install Recovery"
+            brief: The factory update mode, copying the .ZTK, what the screen does, what Recovery is.
+            sources: [README.md, wiki:Installation, wiki:Recovery]
+          - id: firmware
+            title: "Step 2: install the firmware"
+            brief: Copying the .OSC to /openosc/UPDATE, ejecting, UPDATE FIRMWARE, first start.
+            sources: [README.md, wiki:Installation, wiki:Updating]
+          - id: empty-drive
+            title: If the drive looks empty
+            brief: New units can ship with an unfinished file system. Symptoms, CHECK / REPAIR FAT, FORMAT EXTERNAL DISK, that calibration is not on the drive.
+            sources: [wiki:Troubleshooting, wiki:Recovery, "issue:298"]
+          - id: updating
+            title: Updating later
+            brief: A new .OSC through Recovery; when Recovery itself needs updating; language packs.
+            sources: [wiki:Updating, wiki:Releases-and-Versioning]
+          - id: back-to-stock
+            title: Going back to the factory firmware
+            brief: The official .ZTK through the factory update mode; what happens to OpenOSC's files; the optional factory block backup.
+            sources: [README.md, wiki:Recovery]
+
+  - title: The multimeter
+    chapters:
+      - id: dmm-first
+        title: Your first measurements
+        sections:
+          - id: battery
+            title: Measure a battery
+          - id: resistor
+            title: Measure a resistor
+            brief: Resistance on a loose resistor or a length of pencil lead. Why the part must be out of a powered circuit. Reading kilo and mega. Touching both probes with your fingers and what that shows.
+            sources: [wiki:Multimeter]
+          - id: continuity
+            title: Find a broken wire
+            brief: Continuity with the beeper on a cable or fuse. What "open" looks like on screen. The most used multimeter function in practice.
+            sources: [wiki:Multimeter]
+          - id: which-jack
+            title: Which jack, which function
+            brief: One table mapping every function to its key and jacks, and the on-screen jack hint. Close with the habit of returning the red lead to V.
+            sources: [wiki:Multimeter]
+      - id: dmm-functions
+        title: Every multimeter function
+        brief: Chapter text. One section per function, each with what it is for, when to use it, how, and what can go wrong.
+        sections:
+          - {id: dc-voltage, title: DC voltage, brief: "Batteries, adapters, logic supplies. Polarity. Reading a supply rail on a small board.", sources: [wiki:Multimeter]}
+          - {id: ac-voltage, title: AC voltage, brief: "What RMS means in one paragraph, what true RMS buys you, the frequency readout. Safe sources to practise on; refer to the safety chapter for mains.", sources: [wiki:Multimeter]}
+          - {id: millivolts, title: Millivolts, brief: "Small signals and why a separate function exists. Thermocouple connectors lead on to temperature.", sources: [wiki:Multimeter]}
+          - {id: resistance, title: Resistance, brief: "Ranges, lead resistance and REL to subtract it, in-circuit readings and why they mislead.", sources: [wiki:Multimeter]}
+          - {id: continuity-diode, title: Continuity and diode test, brief: "The beeper threshold, testing a diode and an LED both ways, what the diode reading means.", sources: [wiki:Multimeter]}
+          - {id: capacitance, title: Capacitance, brief: "Discharge first. Slow readings on large capacitors. Units from pF to mF.", sources: [wiki:Multimeter]}
+          - {id: current, title: Current, brief: "The meter goes in series, not across. Step by step with a battery, a resistor and an LED. The jack, the fuse, the charge counter in mAh.", sources: [wiki:Multimeter, zoyi:current]}
+          - {id: temperature, title: Temperature, brief: "Thermocouple types and choosing the right one, the cold junction in one paragraph, what accuracy to expect.", sources: [wiki:Multimeter]}
+      - id: dmm-tools
+        title: Getting more from a reading
+        sections:
+          - {id: ranges, title: Auto and manual range, brief: "What a range is, counts ({{ board.dmm.counts_text }} on this model), when manual range is faster or steadier, the keys.", sources: [wiki:Multimeter]}
+          - {id: hold, title: The four HOLD modes, brief: "Manual, Delayed, Stable, Auto, each with the situation it is for.", sources: [wiki:Multimeter]}
+          - {id: relative, title: Relative measurement, brief: "REL as a tare button. Lead resistance, comparing parts, drift.", sources: [wiki:Multimeter]}
+          - {id: statistics, title: Statistics and the trend chart, brief: "MIN MAX AVG, the trend window, catching an intermittent fault.", sources: [wiki:Multimeter]}
+          - {id: analog, title: The analog dial, brief: "Why a needle is better for peaking and nulling. Layout and appearance presets.", sources: [wiki:Multimeter]}
+          - {id: logging, title: Logging to a file, brief: "CSV session logging, where the file lands, opening it in a spreadsheet.", sources: [wiki:Multimeter, docs/DMM_SESSION_LOGGING.md]}
+
+  - title: The oscilloscope
+    chapters:
+      - id: scope-first
+        title: Your first waveform
+        sections:
+          - {id: what-it-shows, title: What the grid means, brief: "Volts up, time across, divisions. Read the amplitude and period of the picture by counting squares before any automatic measurement is mentioned.", sources: [wiki:Oscilloscope]}
+          - {id: first-signal, title: Put a signal on the screen, brief: "Connect a probe to the instrument's own test signal and see a square wave. Board specific: where the test signal comes from on this model.", sources: [wiki:Oscilloscope, wiki:Signal-Generator]}
+          - {id: auto-setup, title: Let Auto Setup do the work, brief: "The AUTO key, what it adjusts, when it fails and what to do then.", sources: [wiki:Oscilloscope, wiki:Controls]}
+          - {id: run-stop, title: Freeze and look, brief: "Run/Stop, the status word, zooming into a stopped capture.", sources: [wiki:Oscilloscope]}
+          - {id: probe, title: "The probe and its x1 / x10 switch", brief: "What the switch does, why x10 is the default for anything but tiny signals, setting the matching probe factor, compensating the probe.", sources: [wiki:Oscilloscope, zoyi:probe]}
+      - id: scope-controls
+        title: Controlling the picture
+        sections:
+          - {id: vertical, title: Volts per division, brief: "Scale and position per channel, coupling AC DC, channel on and off.", sources: [wiki:Oscilloscope]}
+          - {id: horizontal, title: Time per division, brief: "Time base, position, sample rate and record length in plain words, the memory label.", sources: [wiki:Oscilloscope]}
+          - {id: zoom-pan, title: Zoom and pan, brief: "Looking inside one capture.", sources: [wiki:Oscilloscope, wiki:Controls]}
+          - {id: roll, title: Slow signals and Roll mode, brief: "When the sweep is slower than you can wait.", sources: [wiki:Oscilloscope]}
+          - {id: performance, title: Performance profiles, brief: "The three profiles, what each trades, interleave on this model.", sources: [wiki:Performance-Profiles, wiki:Supported-Devices]}
+      - id: scope-trigger
+        title: Making the picture stand still
+        brief: Chapter text. A rolling, flickering picture is the first wall every beginner hits. The trigger is the cure; explain it once with one picture before any menu.
+        sections:
+          - {id: edge, title: The edge trigger, brief: "Level, slope, source. The level marker. Too high, too low, just right, each with a screenshot.", sources: [wiki:Oscilloscope, docs/SCOPE_TRIGGERS.md]}
+          - {id: modes, title: "Auto, Normal and Single", brief: "Which mode for a repeating signal, a rare event, a one-off.", sources: [docs/SCOPE_TRIGGERS.md]}
+          - {id: pretrigger, title: Seeing what happened before, brief: "Pretrigger position and why a scope can show the past.", sources: [docs/SCOPE_TRIGGERS.md]}
+          - {id: advanced, title: "Pulse width, runt, rise time and video", brief: "One paragraph and one example each; refer to the trigger guide for every option.", sources: [docs/SCOPE_TRIGGERS.md]}
+      - id: scope-measure
+        title: Measuring with the oscilloscope
+        sections:
+          - {id: readouts, title: Automatic measurements, brief: "Frequency, period, peak to peak and the rest; choosing readouts; when a readout lies.", sources: [wiki:Oscilloscope]}
+          - {id: cursors, title: Cursors, brief: "Time and voltage cursors as rulers.", sources: [wiki:Oscilloscope]}
+          - {id: counter, title: The frequency counter, brief: "Hardware counter versus on-screen estimate.", sources: [wiki:Oscilloscope]}
+          - {id: math-fft, title: MATH and FFT, brief: "Adding and subtracting channels; what a spectrum is and one worked example.", sources: [wiki:Oscilloscope]}
+          - {id: xy-reference, title: "XY mode, reference traces and persistence", brief: "What each is for, one example each.", sources: [wiki:Oscilloscope]}
+      - id: scope-decode
+        title: Reading digital buses
+        sections:
+          - {id: what-decoding, title: What a decoder does, brief: "From wiggles to bytes. Which bus is which, by what you are likely to meet (Arduino serial, I2C sensors, SPI displays).", sources: [wiki:Protocol-Decoders]}
+          - {id: uart, title: Serial (UART), brief: "Wiring, baud rate detection, a decoded line of text.", sources: [wiki:Protocol-Decoders]}
+          - {id: i2c-spi, title: I2C and SPI, brief: "Two worked examples.", sources: [wiki:Protocol-Decoders]}
+          - {id: others, title: The other decoders, brief: "CAN, LIN, 1-Wire, Modbus, DMX512, WS2812, infrared, MDIO: one paragraph and the settings that matter for each.", sources: [wiki:Protocol-Decoders, docs/DECODER_RS485_DMX512.md]}
+      - id: scope-bode
+        title: The Bode analyzer
+        sections:
+          - {id: what-for, title: What a Bode plot tells you, brief: "Gain and phase against frequency for a filter, explained with an RC low-pass the reader can build from two parts.", sources: [wiki:Bode-Analyzer]}
+          - {id: run, title: Running a sweep, brief: "Wiring, settings, reading the result and the table.", sources: [wiki:Bode-Analyzer]}
+
+  - title: The signal generator
+    chapters:
+      - id: generator
+        title: Making signals
+        sections:
+          - {id: what-for, title: What a signal generator is for, brief: "Feeding a known signal into something to see what comes out. Loop it into the oscilloscope as the first exercise.", sources: [wiki:Signal-Generator]}
+          - {id: waveforms, title: Waveform and frequency, brief: "The built-in shapes, setting frequency and duty cycle.", sources: [wiki:Signal-Generator]}
+          - id: level-dac
+            title: Output level
+            boards: [zt703s]
+            brief: DAC level profiles Low, High and Custom on this model.
+            sources: [wiki:Signal-Generator, wiki:Supported-Devices]
+          - id: level-module
+            title: Output level
+            boards: [zt706s]
+            brief: Amplitude in volts in 0.1 V steps on this model, the frequency limit per shape.
+            sources: [wiki:Signal-Generator, wiki:Supported-Devices]
+          - {id: background, title: Keeping the output on, brief: "Background output while you use the scope or meter, and start-up behaviour.", sources: [wiki:Signal-Generator]}
+          - id: awg
+            title: Your own waveforms
+            boards: [zt703s]
+            brief: Arbitrary waveform playback from a CSV file.
+            sources: [docs/AWG.md]
+
+  - title: Files, computers and settings
+    chapters:
+      - id: files
+        title: Screenshots and saved data
+        sections:
+          - {id: screenshots, title: Screenshots, brief: "Taking one, viewing on the instrument, copying to a computer.", sources: [wiki:Screenshots-and-Captures, wiki:Files-on-the-Device]}
+          - {id: captures, title: Saving waveforms, brief: "CSV and RAW captures, opening one in a spreadsheet.", sources: [wiki:Screenshots-and-Captures]}
+      - id: computer
+        title: Connecting to a computer
+        sections:
+          - {id: usb-modes, title: USB modes, brief: "What each USB controller mode is for and the isolation warning again.", sources: [wiki:USB-and-Remote-Mode]}
+          - {id: remote, title: Remote control, brief: "What SCPI is in one paragraph, the companion apps, where the full reference is.", sources: [wiki:SCPI-Reference, wiki:Third-Party-Applications, docs/SCPI_DESKTOP.md]}
+      - id: settings
+        title: Settings
+        brief: Chapter text. Hold MENU to open Settings. The sections follow the menu, row by row.
+        derive: settings      # sections come from the firmware's own Settings menu (manual/tools/inventory.py)
+      - id: calibration
+        title: Calibration
+        sections:
+          - {id: when, title: When to calibrate, brief: "What user calibration fixes, what it cannot, and that factory calibration is never touched.", sources: [wiki:Calibration]}
+          - {id: how, title: Running the calibrations, brief: "Each calibration step by step.", sources: [wiki:Calibration]}
+
+  - title: When something goes wrong
+    chapters:
+      - id: troubleshooting
+        title: Troubleshooting
+        sections:
+          - {id: symptoms, title: Symptoms and fixes, brief: "A table from symptom to cause to fix, grouped by instrument, each fix linking to the section that explains it.", sources: [wiki:Troubleshooting, wiki:FAQ]}
+          - {id: recovery-screens, title: Recovery, brief: "Each Recovery menu item and message.", sources: [wiki:Recovery]}
+
+  - title: Reference
+    chapters:
+      - id: reference
+        title: Reference
+        sections:
+          - {id: specifications, title: Specifications, brief: "This model's specifications in tables, with the source of each figure.", sources: [zoyi:specifications, wiki:Supported-Devices]}
+          - {id: key-sheet, title: Key cheat sheet, brief: "One page: every key on every instrument.", sources: [wiki:Controls]}
+          - {id: menu-map, title: Menu map, brief: "Every panel and menu as a tree.", sources: [wiki:Menu-Map]}
+          - {id: glossary, title: Glossary, brief: "Every term from the In plain words boxes, alphabetically.", sources: []}
+          - {id: licence, title: Licence and credits, brief: "OpenOSC GPL-3.0, the fonts' OFL, the manual's licence, how to contribute.", sources: [LICENSE, CONTRIBUTING.md]}

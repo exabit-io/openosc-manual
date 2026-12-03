@@ -1,0 +1,4 @@
+build/
+openosc/
+__pycache__/
+*.pyc

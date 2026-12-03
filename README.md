@@ -1,0 +1,60 @@
+# OpenOSC user manuals
+
+Beginner's manuals for the ZOYI ZT-703S and ZT-706S running [OpenOSC](https://github.com/bve/OpenOSC),
+the open-source firmware by bve. One manual per instrument, as a web page and as A4 and Letter PDF.
+
+The manuals are built, not maintained by hand:
+
+- the **screenshots** are taken from the firmware's own screen code by its desktop emulator;
+- the **sections** of derived chapters come from an inventory read out of the firmware's own tables,
+  so a feature the firmware gains appears as a new, unwritten section;
+- each build writes a **work list** of sections that are missing or out of date, which an AI agent
+  works through under review. See [DESIGN.md](DESIGN.md).
+
+Status: work in progress. The pipeline builds both manuals; most sections are not written yet.
+
+## Build
+
+```sh
+sudo apt-get install git gcc g++ libx11-dev pandoc      # pandoc 3.x
+pip install jinja2 pyyaml weasyprint==70.0
+python3 tools/build.py --board zt706s                   # web page, A4 PDF, Letter PDF
+python3 tools/build.py --all --release                  # every board; a missing or stale section fails
+```
+
+Output: `build/<board>/OpenOSC-Manual-<NAME>-v<version>.html`, `-A4.pdf`, `-Letter.pdf` and
+`worklist.json`.
+
+The firmware is fetched for you: `tools/openosc.py` clones the OpenOSC release pinned in `openosc.lock`
+into `./openosc` and applies `patches/`. Set `OPENOSC_ROOT` to build against your own checkout instead.
+To move to a new firmware release: `python3 tools/openosc.py --pin v0.24.0`, rebuild, read the work list.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `manual.yml` | The book: parts and chapters in reading order. Hand-written chapters list their sections with a brief each; derived chapters name the inventory they come from |
+| `chapters/<chapter>/<section>.md` | One section: Pandoc Markdown with Jinja2. Body only; the heading comes from `manual.yml` or the inventory |
+| `boards/<board>.yml` | Facts about one instrument that the text reads |
+| `shots.yml` | Every hand-declared screenshot: the emulator keys that reach the screen and its alternative text |
+| `assets/manual.css` | One stylesheet for the web page and the PDF |
+| `assets/footnotes.lua` | Print build: notes go to the foot of the page instead of the end of the book |
+| `templates/` | The cover and the HTML page around Pandoc's output |
+| `tools/build.py` | The build: firmware, fonts, screenshots, inventory, Jinja2, Pandoc, WeasyPrint |
+| `tools/inventory.py`, `tools/inventory/*.cpp` | The feature inventory: host programs compiled against the firmware |
+| `tools/shots.py`, `tools/fonts.py`, `tools/openosc.py` | Single steps of the build |
+| `openosc.lock`, `patches/` | The firmware release the manual describes, and changes it needs that OpenOSC has not merged yet |
+| `fonts.lock.json` | SHA-256 of the pinned font files |
+
+Writing or changing a section: [AUTHORING.md](AUTHORING.md). How the automation works: [DESIGN.md](DESIGN.md).
+
+## Licence
+
+Copyright Exabit, Inc. Licensed under the GNU General Public License v3.0, the licence of OpenOSC,
+so that any part can be contributed to it: see [LICENSE](LICENSE).
+
+The fonts, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono (Braille Institute of America), are
+under the SIL Open Font License 1.1. They are not stored here: the build downloads them from their
+official repositories at a pinned commit and ships their licence file beside them.
+
+This project is not affiliated with ZOYI. ZT-703S and ZT-706S are their products.

@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""Build the user manual of one board: screenshots, Jinja2, Pandoc, WeasyPrint.
+
+  python3 tools/build.py --board zt706s                  # web page + A4 and Letter PDF
+  python3 tools/build.py --board zt703s --formats html   # only the web page
+  python3 tools/build.py --all --release                 # every board; unwritten sections fail the build
+
+Needs: git, gcc, g++ and libx11-dev (the emulator), pandoc 3.x, and `pip install jinja2 pyyaml weasyprint==70.0`.
+The firmware comes from tools/openosc.py: the release pinned in openosc.lock, or OPENOSC_ROOT.
+
+What it does, in order:
+ 1. fonts      tools/fonts.py fetches the pinned font files
+ 2. shots      tools/shots.py takes every screenshot of shots.yml with the emulator
+ 3. render     each section of manual.yml is a Jinja2 template in chapters; the build writes
+               the heading from manual.yml and renders the body with the board's facts (boards)
+ 4. pandoc     Markdown to one HTML page; the print variant runs assets/footnotes.lua
+ 5. weasyprint the print variant to PDF, once per page size
+
+Output: build/<board>/OpenOSC-Manual-<NAME>-v<version>.html, -A4.pdf and -Letter.pdf.
+"""
+import argparse
+import datetime
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+import jinja2
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fonts  # noqa: E402
+import inventory  # noqa: E402
+import openosc  # noqa: E402
+import shots  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[1]
+MANUAL = REPO
+WEASYPRINT = "70.0"
+PAGES = {"a4": ("A4", "A4"), "letter": ("Letter", "letter")}
+PANDOC_FROM = "markdown+smart+bracketed_spans+fenced_divs+implicit_figures+inline_notes+pipe_tables+definition_lists"
+
+
+class BuildError(SystemExit):
+    pass
+
+
+def fail(message):
+    raise BuildError(f"manual: {message}")
+
+
+def run(command, **kwargs):
+    try:
+        return subprocess.run(command, check=True, **kwargs)
+    except FileNotFoundError:
+        fail(f"{command[0]} is not installed")
+    except subprocess.CalledProcessError as error:
+        fail(f"{command[0]} failed with status {error.returncode}")
+
+
+def source_date():
+    """The date printed in the manual: SOURCE_DATE_EPOCH, else the later of this repository's and the
+    firmware's commit dates, so a rebuild of the same two commits is identical."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch:
+        return int(epoch)
+    dates = []
+    for path in (REPO, openosc.root()):
+        result = subprocess.run(["git", "log", "-1", "--format=%ct"], cwd=path, capture_output=True, text=True)
+        dates.append(int(result.stdout.strip() or 0))
+    return max(dates)
+
+
+def boards():
+    return sorted(path.stem for path in (MANUAL / "boards").glob("*.yml"))
+
+
+class Book:
+    """One board's manual: the context the templates see and the files the build writes."""
+
+    def __init__(self, board, release):
+        self.board = shots.load_board(board)
+        self.release = release
+        self.manifest = yaml.safe_load((MANUAL / "manual.yml").read_text())
+        self.version = openosc.version()
+        self.epoch = source_date()
+        self.out = REPO / "build" / board
+        self.catalog = shots.load_catalog(board)
+        self.used_shots, self.stubs, self.stale = set(), [], []
+        self.features = None  # the board's inventory, built when a chapter derives its sections from it
+        # "{#" opens a Pandoc heading attribute ({#sec-id}), so Jinja2 comments use {#! ... !#} here.
+        self.env = jinja2.Environment(
+            loader=jinja2.FileSystemLoader(str(MANUAL / "chapters")), undefined=jinja2.StrictUndefined,
+            comment_start_string="{#!", comment_end_string="!#}", trim_blocks=True, lstrip_blocks=True,
+            keep_trailing_newline=True, autoescape=False)
+        others = [shots.load_board(name) for name in boards() if name != board]
+        self.context = {
+            "board": self.board, "other_boards": others, "version": self.version,
+            "date": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).strftime("%B %Y"),
+            "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
+        }
+
+    # ---- what a section can call ----------------------------------------------------------------
+    def shot(self, name, caption):
+        """A screenshot of shots.yml as a numbered figure."""
+        if name not in self.catalog:
+            fail(f"shot({name!r}) is not in shots.yml for {self.board['id']}")
+        self.used_shots.add(name)
+        alt = self.catalog[name]["alt"].replace('"', "'")
+        return f'\n\n![{caption}](shots/{name}.png){{.screen alt="{alt}"}}\n\n'
+
+    @staticmethod
+    def key(*names):
+        """Keys as printed on the instrument: key("MENU"), key("F1", "F2") for a sequence."""
+        return " ".join(f"[{name}]{{.key}}" for name in names)
+
+    @staticmethod
+    def menu(*path):
+        """A path through menus: menu("Settings", "Display", "Brightness")."""
+        return "[" + " › ".join(path) + "]{.menu}"
+
+    @staticmethod
+    def says(text):
+        """Text exactly as the screen shows it."""
+        return f"[{text}]{{.screen-text}}"
+
+    def ref(self, target, text):
+        """A link to another chapter or section by its id in manual.yml; the PDF adds the page number."""
+        if target not in self.ids:
+            fail(f"ref({target!r}) is not a chapter or section id of manual.yml for {self.board['id']}")
+        return f"[{text}](#{self.ids[target]}){{.xref}}"
+
+    # ---- the book -------------------------------------------------------------------------------
+    def applies(self, node):
+        return self.board["id"] in node.get("boards", [self.board["id"]])
+
+    def plan(self):
+        """(heading, template path or None, node) in reading order, for this board."""
+        self.ids, items = {}, []
+        for number, part in enumerate(self.manifest["parts"], 1):
+            if not self.applies(part):
+                continue
+            items.append((f"# {part['title']} {{#part-{number} .part .unnumbered}}", None, part))
+            for chapter in part["chapters"]:
+                if not self.applies(chapter):
+                    continue
+                self.ids[chapter["id"]] = f"ch-{chapter['id']}"
+                items.append((f"# {chapter['title']} {{#ch-{chapter['id']}}}", f"{chapter['id']}/index.md", chapter))
+                if "derive" in chapter:
+                    items += self.derived(chapter)
+                for section in chapter.get("sections", []):
+                    if not self.applies(section):
+                        continue
+                    key = f"{chapter['id']}/{section['id']}"
+                    self.ids[key] = f"sec-{chapter['id']}-{section['id']}"
+                    items.append((f"## {section['title']} {{#{self.ids[key]}}}", f"{key}.md", section))
+        return items
+
+    def derived(self, chapter):
+        """Sections generated from the firmware's own feature inventory (tools/inventory.py):
+        one section per menu page, one subsection per row. `derive: settings` takes every feature whose
+        id starts with settings/. Nobody lists these by hand: a row the firmware gains shows up here."""
+        if self.features is None:
+            self.features = inventory.build(self.board["id"])["features"]
+        prefix = chapter["derive"] + "/"
+        mine = [f for f in self.features if f["id"].startswith(prefix)]
+        items = []
+
+        def anchor(feature):
+            return "f-" + feature["id"].replace("/", "-")
+
+        def node(feature):
+            brief = f"Describe {' \u203a '.join(feature['path'])}: what it is for, when to change it, and how."
+            return {"brief": brief, "feature": feature}
+
+        def rows_of(parent_id):
+            return [f for f in mine if f["id"].rsplit("/", 1)[0] == parent_id]
+
+        def page(ident, path, feature):
+            children = rows_of(ident)
+            if feature is not None:
+                self.ids[ident] = anchor(feature)
+                relative = ident[len(prefix):]
+                items.append((f"## {' \u203a '.join(path)} {{#{anchor(feature)}}}",
+                              f"{chapter['id']}/{relative}/index.md", {"feature": feature, "optional": True}))
+            for child in children:
+                if child["kind"] == "row":
+                    self.ids[child["id"]] = anchor(child)
+                    relative = child["id"][len(prefix):]
+                    level = "##" if feature is None else "###"
+                    items.append((f"{level} {child['label']} {{#{anchor(child)}}}",
+                                  f"{chapter['id']}/{relative}.md", node(child)))
+            for child in children:
+                if child["kind"] != "row":
+                    page(child["id"], child["path"], child)
+
+        page(chapter["derive"], [], None)
+        return items
+
+    def render(self):
+        """Write build/<board>/src/NNN-*.md and return the paths in order."""
+        source = self.out / "src"
+        shutil.rmtree(source, ignore_errors=True)
+        source.mkdir(parents=True)
+        paths = []
+        for index, (heading, template, node) in enumerate(self.plan()):
+            heading = self.env.from_string(heading).render(self.context)
+            body = ""
+            if template and (MANUAL / "chapters" / template).exists():
+                try:
+                    body = self.env.get_template(template).render(self.context)
+                except jinja2.TemplateError as error:
+                    fail(f"chapters/{template}: {error}")
+                if re.match(r"\s*#{1,2} ", body):
+                    fail(f"chapters/{template}: starts with a heading; its title comes from manual.yml")
+                # A derived section records the fingerprint of the feature it was written for:
+                # {#! fingerprint: 0123456789abcdef !#}. When the firmware changes the feature, it is stale.
+                if "feature" in node:
+                    written = (MANUAL / "chapters" / template).read_text()
+                    recorded = re.search(r"\{#!\s*fingerprint:\s*([0-9a-f]+)\s*!#\}", written)
+                    if not recorded or recorded.group(1) != node["feature"]["fingerprint"]:
+                        self.stale.append({"file": f"chapters/{template}", "feature": node["feature"],
+                                           "recorded": recorded.group(1) if recorded else None})
+            elif template and "sections" not in node and "derive" not in node and not node.get("optional"):
+                self.stubs.append({"file": f"chapters/{template}", "brief": node.get("brief", ""),
+                                   "feature": node.get("feature"), "sources": node.get("sources", [])})
+                brief = " ".join(str(node.get("brief", "")).split())
+                body = f"::: {{.callout .stub}}\n{brief or 'This section is planned.'}\n:::\n"
+            path = source / f"{index:03d}-{(template or 'part').replace('/', '-')}"
+            path.write_text(f"{heading}\n\n{body}\n")
+            paths.append(path)
+        # The work list: what a writer (a person or the agent) has to do for this board.
+        import json
+        (self.out / "worklist.json").write_text(json.dumps(
+            {"board": self.board["id"], "version": self.version, "missing": self.stubs, "stale": self.stale}, indent=1) + "\n")
+        if (self.stubs or self.stale) and self.release:
+            first = (self.stubs or self.stale)[0]["file"]
+            fail(f"--release: {len(self.stubs)} section(s) not written and {len(self.stale)} stale, first: {first}")
+        unused = sorted(set(self.catalog) - self.used_shots - {self.manifest.get("cover_shot")})
+        if unused:
+            print(f"manual: {self.board['id']}: screenshots no section uses: {', '.join(unused)}")
+        return paths
+
+    def assemble(self, paths):
+        """Copy assets beside the output and write the cover and the Pandoc metadata."""
+        for name in ("assets", "fonts"):
+            shutil.rmtree(self.out / name, ignore_errors=True)
+        shutil.copytree(MANUAL / "assets", self.out / "assets", ignore=shutil.ignore_patterns("*.lua"))
+        shutil.copytree(fonts.ensure(), self.out / "fonts")
+        title = self.env.from_string(self.manifest["title"]).render(self.context)
+        cover = jinja2.Environment(loader=jinja2.FileSystemLoader(str(MANUAL / "templates")),
+                                   undefined=jinja2.StrictUndefined, autoescape=True).get_template("cover.html")
+        (self.out / "cover.html").write_text(cover.render(
+            self.context, title=title, manifest=self.manifest,
+            tagline=self.env.from_string(self.manifest["tagline"]).render(self.context)))
+        (self.out / "meta.yaml").write_text(yaml.safe_dump({
+            "pagetitle": f"{title} · OpenOSC {self.version}", "lang": "en", "toc-title": "Contents"}))
+        self.name = f"OpenOSC-Manual-{self.board['name']}-v{self.version}"
+
+    def pandoc(self, paths, output, print_variant):
+        command = ["pandoc", *[str(path) for path in paths], "--from", PANDOC_FROM, "--to", "html5", "--standalone",
+                   "--toc", "--toc-depth=2", "--number-sections", "--section-divs", "--wrap=none",
+                   "--metadata-file", "meta.yaml", "--css", "assets/manual.css",
+                   "--template", str(MANUAL / "templates/page.html"),
+                   "--include-before-body", "cover.html", "--output", output]
+        if print_variant:
+            command += ["--lua-filter", str(MANUAL / "assets/footnotes.lua")]
+        run(command, cwd=self.out)
+
+    def pdf(self, page):
+        label, size = PAGES[page]
+        (self.out / f"page-{page}.css").write_text(f"@page {{ size: {size}; }}\n")
+        if page != "a4":  # The cover block is sized to the page.
+            height = {"letter": "11in"}[page]
+            (self.out / f"page-{page}.css").write_text(f"@page {{ size: {size}; }}\n.cover {{ height: {height}; }}\n")
+        target = f"{self.name}-{label}.pdf"
+        run(["weasyprint", "print.html", target, "--stylesheet", f"page-{page}.css"], cwd=self.out,
+            env={**os.environ, "SOURCE_DATE_EPOCH": str(self.epoch)})
+        return self.out / target
+
+
+def check_weasyprint(strict):
+    result = subprocess.run(["weasyprint", "--version"], capture_output=True, text=True)
+    version = result.stdout.strip().split()[-1] if result.returncode == 0 and result.stdout.strip() else None
+    if version != WEASYPRINT:
+        message = f"WeasyPrint {WEASYPRINT} is expected, found {version or 'none'} (pip install weasyprint=={WEASYPRINT})"
+        if strict or version is None:
+            fail(message)
+        print(f"manual: {message}")
+
+
+def build(board, formats, release, any_weasyprint):
+    book = Book(board, release)
+    book.out.mkdir(parents=True, exist_ok=True)
+    shots.take(board)
+    paths = book.render()
+    book.assemble(paths)
+    outputs = []
+    if "html" in formats:
+        book.pandoc(paths, f"{book.name}.html", print_variant=False)
+        outputs.append(book.out / f"{book.name}.html")
+    pages = [page for page in PAGES if page in formats]
+    if pages:
+        check_weasyprint(strict=not any_weasyprint)
+        book.pandoc(paths, "print.html", print_variant=True)
+        outputs += [book.pdf(page) for page in pages]
+    sections = sum(1 for _, template, node in book.plan()
+                   if template and "sections" not in node and "derive" not in node and not node.get("optional"))
+    print(f"manual: {board}: {sections - len(book.stubs)} of {sections} sections written, {len(book.stubs)} missing, "
+          f"{len(book.stale)} stale (build/{board}/worklist.json)")
+    for path in outputs:
+        print(f"  {path.relative_to(REPO)}  ({path.stat().st_size // 1024} KiB)")
+    return outputs
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--board", choices=boards())
+    group.add_argument("--all", action="store_true", help="every board of boards")
+    parser.add_argument("--formats", default="html,a4,letter", help="comma-separated: html, a4, letter")
+    parser.add_argument("--release", action="store_true", help="fail when a section is not written")
+    parser.add_argument("--any-weasyprint", action="store_true", help="accept another WeasyPrint version")
+    args = parser.parse_args(argv)
+    formats = set(args.formats.split(","))
+    if formats - {"html", *PAGES}:
+        parser.error(f"unknown format in {args.formats}")
+    for board in boards() if args.all else [args.board]:
+        build(board, formats, args.release, args.any_weasyprint)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,22 @@
+# Facts about the instrument that the text and the build read. Keep to what the firmware source, the
+# OpenOSC wiki or the manufacturer's manual states; name the source in a comment.
+id: zt706s
+name: ZT706S                 # as OpenOSC writes it (file names, Recovery)
+label: ZT-706S               # as printed on the instrument
+openosc_board: 706           # scripts/emulator.py --board, -DOPENOSC_BOARD
+status: >-                   # wiki: Supported-Devices
+  Runs on users' units. The OpenOSC maintainer does not own one, so some features are untested on this model.
+dmm:
+  counts: 66000              # include/openosc/board/zt706s.hpp (DmmCounts::Counts66000)
+  counts_text: "66,000"
+scope:
+  channels: 2
+  interleave: "Off, On or Auto"   # wiki: Supported-Devices
+generator:
+  kind: module               # GeneratorDriver::SerialModule: an external generator module
+  summary: External generator module, up to 10 MHz (sine)
+  level: Amplitude in volts, in 0.1 V steps
+  awg: false                 # arbitrary waveform playback from /openosc/AWG is a ZT703S feature (storage/layout.hpp)
+features:
+  dac_level_profiles: false
+  selectable_interleave: false
