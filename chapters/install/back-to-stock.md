@@ -1,4 +1,4 @@
-{#! sources: README.md (Going back to the stock firmware, factory block backup); wiki:Recovery; wiki:Installation !#}
+{#! sources: README.md (Going back to the stock firmware, factory block backup); wiki:Recovery; wiki:Installation; src:src/recovery/backup.cpp !#}
 You can return to the manufacturer's firmware at any time. OpenOSC replaces only the program part of
 the instrument. The factory bootloader is never changed, and it runs before OpenOSC every time you
 switch on, so it can always put the factory firmware back.
@@ -47,6 +47,6 @@ If the backup fails:
 
 - {{ says("FAT ERROR") }}, {{ says("FAT REPAIR REQUIRED") }} or {{ says("FAT MOUNT FAILED") }}: run {{ says("CHECK / REPAIR FAT") }}, apply the repair it offers, and try
   again. See {{ ref("install/empty-drive", "If the drive looks empty") }}.
-- {{ says("NOT ENOUGH SPACE FOR BACKUP") }}: free about 130 KiB on the drive.
+- {{ says("NOT ENOUGH SPACE FOR BACKUP") }}: the drive needs at least 136 KiB free.
 - {{ says("REPLACE EXISTING FACTORY BACKUP?") }}: there is already a backup. Copy it to your computer
   before you replace it.
