@@ -56,8 +56,10 @@ def load():
 
 def values(circuit, parts):
     """Reference designator -> number in ohms, farads, henries or volts, for the parts that have one.
-    Other numbers of a part are found as <designator>_<name>, for example D1_forward."""
-    found = {}
+    Other numbers of a part are found as <designator>_<name>, for example D1_forward; those of a part a
+    variation swaps in (`also`) under its id, for example d-schottky_forward."""
+    found = {f"{name}_{key}": number for name in circuit.get("also", {}) for key, number in parts[name].items()
+             if isinstance(number, (int, float)) and not isinstance(number, bool)}
     for reference, name in circuit["parts"].items():
         for key, number in parts[name].items():
             if isinstance(number, (int, float)) and not isinstance(number, bool):
@@ -176,10 +178,31 @@ def led_facts(v):
 FAST_HZ, SLOW_HZ = 1000.0, 100.0  # the two sine waves the rectifier section compares
 
 
+def observed(board, name, value):
+    """A figure measured on one instrument, from boards/<board>.yml (observed:), as a number of volts."""
+    path = REPO / "boards" / f"{board}.yml"
+    try:
+        text = yaml.safe_load(path.read_text())["observed"][name][value]
+        return float(str(text).split()[0])
+    except (KeyError, TypeError, ValueError):
+        raise SystemExit(f"circuits: {path}: observed.{name}.{value} is missing or is not a figure")
+
+
 def rectifier_facts(v):
     tau = v["R1"] * v["C1"]
+    # C2 takes away the steady part of the generator's wave, so the diode's input swings about half the height
+    # each way. It sits a little below the middle: all the current the diode passes comes back through R2, so the
+    # middle drops by R2/R1 of the output. The seen_* figures are computed for the height seen on one ZT-706S
+    # (board data) and belong in that edition only.
+    seen = observed("zt706s", "generator_sine", "peak_to_peak")
+    output = (seen / 2 - v["D1_forward"]) / (1 + v["R2"] / v["R1"])
+    shift = output * v["R2"] / v["R1"]
     # Half-wave: the capacitor is filled once a cycle and empties through R1 for the rest of it.
-    return {"tau": eng(tau, "s"), "decay_tau": percent(math.exp(-1)),
+    return {"seen_pp": volts(seen, 2), "seen_input_peak": volts(seen / 2 - shift), "seen_output_peak": volts(output),
+            "seen_shift": volts(shift), "diode_drop": volts(v["D1_forward"]),
+            # The variation: a Schottky diode needs less voltage, so the peaks come that much higher.
+            "schottky_rise": volts(v["D1_forward"] - v["d-schottky_forward"]),
+            "tau": eng(tau, "s"), "decay_tau": percent(math.exp(-1)),
             "f_fast": eng(FAST_HZ, "Hz", 2), "period_fast": eng(1 / FAST_HZ, "s", 2),
             "f_slow": eng(SLOW_HZ, "Hz", 2), "period_slow": eng(1 / SLOW_HZ, "s", 2),
             "ripple_fast": percent(1 - math.exp(-1 / (FAST_HZ * tau))),
@@ -528,14 +551,27 @@ def _shared_ground(d, elm, first, second):
 
 
 def draw_rectifier(d, elm, t):
-    source = _source(d, elm)
-    d += elm.Schottky().at(source.center).right().label(label(t, "D1"))
+    tap(d, elm, "GEN", "left")
+    d += elm.Line().right().length(0.6)
+    # C2, plus toward the generator, takes away the steady part of its wave; R2 holds the diode's input at ground.
+    d += elm.Capacitor(polar=True).right().label(label(t, "C2"))
+    d += (source := elm.Dot())
+    d += elm.Line().at(source.center).up().length(1)
+    tap(d, elm, "CH1", "top")
+    d += (hold := elm.Resistor().at(source.center).down().label(label(t, "R2"), "bottom"))
+    d += elm.Diode().at(source.center).right().length(3.6).label(label(t, "D1"))
     d += (out := elm.Dot())
     d += (resistor := elm.Resistor().down().label(label(t, "R1"), "bottom"))
     d += elm.Line().at(out.center).right().length(2.6)
     d += (second := elm.Dot())
-    d += (capacitor := elm.Capacitor(polar=True).down().toy(resistor.end).label(label(t, "C1"), "bottom"))
-    _shared_ground(d, elm, resistor.end, capacitor.end)
+    d += (capacitor := elm.Capacitor(polar="C1" in t.polar).down().toy(resistor.end).label(label(t, "C1"), "bottom"))
+    # One ground wire under R2, R1 and C1, where the ground clips go.
+    d += elm.Line().at(capacitor.end).to(resistor.end)
+    d += elm.Line().at(resistor.end).to(hold.end)
+    d += elm.Dot().at(resistor.end)
+    d += elm.Dot().at(hold.end)
+    d += elm.Ground().at(hold.end)
+    clips(d, elm, hold.end, where="left")
     d += elm.Line().at(second.center).right().length(1.5)
     tap(d, elm, "CH2", "right")
 

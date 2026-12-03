@@ -74,8 +74,11 @@ circuits:
     title: A rectifier and its smoothing capacitor
     drawing: rectifier
     generator: true
-    alt: The generator feeds a Schottky diode. After the diode a {R1} resistor and a {C1} capacitor, plus side up, both go to ground. Channel 1 looks at the generator's signal and channel 2 at the output. Both ground clips and the generator's ground wire are on the ground point.
-    parts: {D1: d-schottky, R1: r-10k, C1: c-1u}
+    alt: The generator feeds a {C2} capacitor, plus side toward the generator. After it a {R2} resistor goes to ground and a {D1} diode leads on. After the diode a {R1} resistor and a {C1} capacitor both go to ground. Channel 1 looks at the diode's input and channel 2 at the output. Both ground clips and the generator's ground wire are on the ground point.
+    # C1 is ceramic (no plus side). D1 is a 1N4148 on purpose: a Schottky diode leaks backwards about as much
+    # as this load draws, so it is only the variation.
+    parts: {C2: c-10u, R2: r-10k, D1: d-signal, R1: r-100k, C1: c-100n}
+    also: {d-schottky: 1}
     book: [{section: "1.6.2", title: "Rectification", page: "31"}, {section: "1.6.3", title: "Power-supply filtering", page: "32"}]
     exercises: [generator/waveforms, generator/level-dac, generator/level-module, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, dmm-functions/ac-voltage, dmm-functions/dc-voltage]
   tank:
