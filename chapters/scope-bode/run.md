@@ -25,6 +25,10 @@ The analyzer refuses to start, and says why, if any of these is missing:
    and one on the ground terminal, {{ board.generator_terminals.ground }}. The terminals are shown in
    {{ ref("tour/jacks", "Jacks and connectors") }}. Connect the signal lead to the circuit's input, and the ground lead to
    the circuit's ground.
+   {% if not board.generator_terminals_checked %}
+   Nobody on this project has checked these terminals on a ZT-703S. Compare the drawing in
+   {{ ref("tour/jacks", "Jacks and connectors") }} with your instrument before you rely on it.
+   {% endif %}
 2. Clip the channel 1 probe to the circuit's input, so that CH1 sees the signal that goes into the circuit.
 {% else %}
 1. Connect the generator output to the circuit's input.
