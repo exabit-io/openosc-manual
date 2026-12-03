@@ -42,6 +42,12 @@ markings:
   back: "CAUTION TO PREVENT DAMAGE OR INJURY INSTALL QUICK ACTING FUSES WITH AMP/VOLT RATINGS SHOWN IN MANUAL"
   test_leads: "1000V MAX, CAT III, 20A"
   front: "66000 COUNTS T-RMS"
+# The signal generator's output, seen with the cover open (the owner's photographs and words, 2026-12-03).
+# It is not a socket: two bare metal terminals beside the USB socket. The same signal terminal carries the
+# 1 kHz reference square wave for the probe check. The oscilloscope probe's hook fits the signal terminal.
+generator_terminals:
+  signal: "the flat terminal with an opening, beside the USB socket"
+  ground: "the round terminal with a hole, on the other side of the signal terminal from the USB socket"
 probe:                                           # leaflet "P2000 1X&10X Oscilloscope Probe" in the box
   model: P2060
   attenuation: "1X and 10X"

@@ -1,4 +1,4 @@
-{#! sources: zoyi:Main Interface (ZT-706S manual, PDF p. 7); zoyi:Main Interface (ZT-703S manual, PDF p. 7); zoyi:Safety Instructions (ZT-706S manual, PDF pp. 5-6); zoyi:Safety Instructions (ZT-703S manual, PDF pp. 5-6); zoyi:Oscilloscope Mode Main Interface (ZT-706S manual, PDF pp. 8-10); zoyi:Signal Generator Operation Guide (ZT-706S manual, PDF pp. 24-25); zoyi:Multimeter Input Terminal (ZT-706S manual, PDF p. 28); zoyi:Multimeter Input Terminal (ZT-703S manual, PDF p. 28); zoyi:Measuring AC and DC Current (ZT-706S manual, PDF p. 29); zoyi:battery charging, storage and replacement (PDF pp. 33-34); src:include/openosc/measurement/dmm/terminals.hpp; wiki:Multimeter; wiki:USB-and-Remote-Mode; wiki:Home (caution); board:markings (the cover of the generator and USB ports) !#}
+{#! sources: zoyi:Main Interface (ZT-706S manual, PDF p. 7); zoyi:Main Interface (ZT-703S manual, PDF p. 7); zoyi:Safety Instructions (ZT-706S manual, PDF pp. 5-6); zoyi:Safety Instructions (ZT-703S manual, PDF pp. 5-6); zoyi:Oscilloscope Mode Main Interface (ZT-706S manual, PDF pp. 8-10); zoyi:Signal Generator Operation Guide (ZT-706S manual, PDF pp. 24-25); zoyi:Multimeter Input Terminal (ZT-706S manual, PDF p. 28); zoyi:Multimeter Input Terminal (ZT-703S manual, PDF p. 28); zoyi:Measuring AC and DC Current (ZT-706S manual, PDF p. 29); zoyi:battery charging, storage and replacement (PDF pp. 33-34); src:include/openosc/measurement/dmm/terminals.hpp; wiki:Multimeter; wiki:USB-and-Remote-Mode; wiki:Home (caution); board:markings, board:generator_terminals (the cover and the two terminals of the generator output) !#}
 A **jack** is a socket in the case. A lead or a probe plugs into it. Which jack you use depends on what
 you are measuring. A lead in the wrong jack gives a wrong reading. With the current jacks it can also
 damage the instrument and endanger you. Read {{ ref("safety/current-jacks", "The current jacks") }}
@@ -48,11 +48,21 @@ circuit under test. Disconnect the test probes and the circuit before changing t
 
 ### The signal generator output
 
-The generator sends its signal out of the **Signal Generator Output Port**. You plug a lead in there to
-feed the signal into something else.
-{% if board.markings.generator is defined %}
+The generator sends its signal out of the **Signal Generator Output Port**.
+{% if board.generator_terminals is defined %}
 On the {{ board.label }} it is under the rubber cover on the right side, beside the USB port. The cover
-is marked **{{ board.markings.generator }}** and **USB**.
+is marked **{{ board.markings.generator }}** and **USB**. It is not a socket, and nothing plugs into it.
+Under the cover are two bare metal terminals: the signal is on {{ board.generator_terminals.signal }},
+and the ground is {{ board.generator_terminals.ground }}.
+
+![The signal generator's two terminals on the {{ board.label }}, with the cover open.](assets/generator-terminals-zt706s.svg){alt="A long opening in the side of the case with three things in a row. A round terminal with a hole, named Ground. A flat terminal with an opening, named Signal. The USB socket."}
+
+To look at the signal, hook the oscilloscope probe onto the signal terminal. The same terminal gives the
+1 kHz square wave for checking a probe: see {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
+To feed the signal into a circuit, put a lead with a small hook clip on each terminal, one for the signal
+and one for the ground.
+{% else %}
+You connect a lead there to feed the signal into something else.
 {% endif %}
 
 ::: {.callout .safety}
