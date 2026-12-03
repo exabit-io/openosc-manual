@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" role="img" font-family="Atkinson Hyperlegible Next, Helvetica, Arial, sans-serif" font-size="14">
+<!-- The signal generator terminals of the ZT-706S, right side of the case, cover open. Drawn from the owner's photographs. -->
+<rect x="60" y="24" width="520" height="104" rx="16" fill="#eef1f5" stroke="#1c2430" stroke-width="2"/>
+<!-- ground: a round terminal with a hole -->
+<circle cx="150" cy="76" r="24" fill="#c9d0d9" stroke="#1c2430" stroke-width="2"/>
+<circle cx="150" cy="76" r="10" fill="#1c2430"/>
+<!-- signal: a flat terminal with an opening -->
+<rect x="246" y="50" width="76" height="52" rx="3" fill="#c9d0d9" stroke="#1c2430" stroke-width="2"/>
+<rect x="258" y="60" width="52" height="18" fill="#1c2430"/>
+<!-- USB-C -->
+<rect x="424" y="62" width="104" height="28" rx="14" fill="#ffffff" stroke="#1c2430" stroke-width="2"/>
+<rect x="440" y="73" width="72" height="6" rx="3" fill="#1c2430"/>
+<line x1="150" y1="104" x2="150" y2="150" stroke="#1c2430" stroke-width="1.5"/>
+<line x1="284" y1="106" x2="284" y2="150" stroke="#1b7a43" stroke-width="1.5"/>
+<line x1="476" y1="94" x2="476" y2="150" stroke="#566273" stroke-width="1.5"/>
+<text x="150" y="170" text-anchor="middle" font-weight="700" fill="#1c2430">Ground</text>
+<text x="150" y="190" text-anchor="middle" fill="#1c2430">the round terminal:</text>
+<text x="150" y="208" text-anchor="middle" fill="#1c2430">clip the ground here</text>
+<text x="284" y="170" text-anchor="middle" font-weight="700" fill="#1b7a43">Signal</text>
+<text x="284" y="190" text-anchor="middle" fill="#1b7a43">the flat terminal:</text>
+<text x="284" y="208" text-anchor="middle" fill="#1b7a43">hook the probe here</text>
+<text x="476" y="170" text-anchor="middle" font-weight="700" fill="#566273">USB</text>
+</svg>
