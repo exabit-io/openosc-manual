@@ -2,6 +2,10 @@
 # farads, henries or volts and feeds the numbers the sections quote (tools/circuits.py); `text` is printed
 # beside the symbol; `buy` names the pack below that contains the part.
 # The parts are deliberately the most common ones there are: any assortment of the kind named has them.
+# Other numbers of a part, all typical values from data sheets, not promises: an LED's voltage at a few
+# milliamperes (`forward`) and at a few microamperes (`forward_low`), a transistor's voltage when fully on
+# (`saturation`), how far below its supply an LM358's output stays (`high_drop`). `polar: true` marks a
+# capacitor with a plus side.
 parts:
   r-1k:    {kind: resistor, value: 1.0e+3, text: "1 kΩ", name: "Resistor 1 kΩ, 1/4 W", buy: resistors}
   r-4k7:   {kind: resistor, value: 4.7e+3, text: "4.7 kΩ", name: "Resistor 4.7 kΩ, 1/4 W", buy: resistors}
@@ -11,14 +15,14 @@ parts:
   r-1m:    {kind: resistor, value: 1.0e+6, text: "1 MΩ", name: "Resistor 1 MΩ, 1/4 W", buy: resistors}
   c-10n:   {kind: capacitor, value: 1.0e-8, text: "10 nF", name: "Ceramic capacitor 10 nF (marked 103)", buy: ceramics}
   c-100n:  {kind: capacitor, value: 1.0e-7, text: "100 nF", name: "Ceramic capacitor 100 nF (marked 104)", buy: ceramics}
-  c-1u:    {kind: capacitor, value: 1.0e-6, text: "1 µF", name: "Electrolytic capacitor 1 µF, 16 V or more", buy: electrolytics}
-  c-10u:   {kind: capacitor, value: 1.0e-5, text: "10 µF", name: "Electrolytic capacitor 10 µF, 16 V or more", buy: electrolytics}
+  c-1u:    {kind: capacitor, polar: true, value: 1.0e-6, text: "1 µF", name: "Electrolytic capacitor 1 µF, 16 V or more", buy: electrolytics}
+  c-10u:   {kind: capacitor, polar: true, value: 1.0e-5, text: "10 µF", name: "Electrolytic capacitor 10 µF, 16 V or more", buy: electrolytics}
   l-1m:    {kind: inductor, value: 1.0e-3, text: "1 mH", name: "Inductor 1 mH, with wire leads", buy: inductors}
   d-schottky: {kind: diode, text: "1N5817", name: "Schottky diode 1N5817 (1N5818 or 1N5819 will do)", buy: diodes}
-  led-red: {kind: led, text: "red", name: "LED, red, 5 mm", buy: leds}
-  q-npn:   {kind: transistor, text: "2N3904", name: "NPN transistor 2N3904", buy: transistors}
+  led-red: {kind: led, forward: 1.9, forward_low: 1.5, text: "red", name: "LED, red, 5 mm", buy: leds}
+  q-npn:   {kind: transistor, saturation: 0.1, text: "2N3904", name: "NPN transistor 2N3904", buy: transistors}
   u-timer: {kind: ic, text: "NE555", name: "Timer NE555, 8-pin DIP (the CMOS kinds TLC555, LMC555 and ICM7555 fit too)", buy: timers}
-  u-opamp: {kind: ic, text: "LM358", name: "Dual op-amp LM358, 8-pin DIP", buy: opamps}
+  u-opamp: {kind: ic, high_drop: 1.5, text: "LM358", name: "Dual op-amp LM358, 8-pin DIP", buy: opamps}
   sw-push: {kind: switch, text: "push button", name: "Push button (tactile switch), 6 mm, with pins", buy: buttons}
   bt-9v:   {kind: battery, value: 9.0, text: "9 V", name: "9 V battery with a snap-on clip that has wire leads", buy: battery}
   a-nano:  {kind: board, text: "Arduino Nano", name: "Arduino Nano or a compatible board (ATmega328P), with its USB cable", buy: board}

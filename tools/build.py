@@ -175,11 +175,18 @@ class Book:
         return "\n\n" + "\n".join(rows) + "\n\n"
 
     def cite(self, name):
-        """Where the book teaches a circuit: section, its title and the printed page. Cited, never copied."""
+        """Where the book teaches a circuit: section, its title and the printed pages. Cited, never copied."""
         entry = self._circuit(name)
-        places = "; ".join(f"section {place['section']}, \u201c{place['title']}\u201d, page {place['page']}"
-                           for place in entry["book"])
-        return f"*{self.book['title']}*, {self.book['edition']}: {places}"
+
+        def place(item):
+            pages = str(item["page"]).replace("-", "\u2013")
+            word = "pages" if "\u2013" in pages else "page"
+            return f"section {item['section']}, \u201c{item['title']}\u201d, {word} {pages}"
+
+        main = "; ".join(place(item) for item in entry["book"] if not item.get("also"))
+        more = "; ".join(place(item) for item in entry["book"] if item.get("also"))
+        text = f"*{self.book['title']}*, {self.book['edition']}: {main}"
+        return f"{text}. See also {more}" if more else text
 
     def shopping(self):
         """Every pack the circuits need, derived from their parts lists."""
@@ -196,17 +203,23 @@ class Book:
         return "\n\n" + "\n".join(rows) + "\n\n"
 
     def coverage(self):
-        """Which circuits exercise which section of the manual, derived from `exercises` in circuits.yml."""
+        """Which circuits exercise which section of the manual, derived from `exercises` in circuits.yml.
+        A section that only another model has is left out for this one."""
+        everywhere = {chapter["id"] for part in self.manifest["parts"] for chapter in part["chapters"]}
+        everywhere |= {f"{chapter['id']}/{section['id']}" for part in self.manifest["parts"]
+                       for chapter in part["chapters"] for section in chapter.get("sections", [])}
         by_section = {}
         for name, entry in self.circuits.items():
             for target in entry.get("exercises", []):
-                if target not in self.ids:
-                    fail(f"circuits.yml: {name} exercises {target!r}, which is not a section of manual.yml for {self.board['id']}")
-                by_section.setdefault(target, []).append(name)
+                if target not in everywhere:
+                    fail(f"circuits.yml: {name} exercises {target!r}, which is not a section of manual.yml")
+                shown = f"practice/{entry.get('section', name)}"
+                if target in self.ids and shown not in by_section.setdefault(target, []):
+                    by_section[target].append(shown)
         rows = ["| Section of this manual | Circuits that exercise it |", "|-----|-------|"]
         for target in self.ids:  # reading order
             if target in by_section:
-                links = ", ".join(self.ref(f"practice/{name}", self.circuits[name]["title"]) for name in by_section[target])
+                links = ", ".join(self.ref(shown, self.titles[shown]) for shown in by_section[target])
                 rows.append(f"| {self.ref(target, self.titles[target])} | {links} |")
         return "\n\n" + "\n".join(rows) + "\n\n"
 

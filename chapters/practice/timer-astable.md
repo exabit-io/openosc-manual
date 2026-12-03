@@ -22,9 +22,11 @@ left. The numbers run down the left side and back up the right side, so pin 8 fa
 3. Put **R1** between +9 V and pin 7, and **R2** between pin 7 and pin 6.
 4. Join pin 6 to pin 2 with a wire.
 5. Put **C1** between pin 2 and ground, and **C2** between pin 5 and ground.
-6. Clip the channel 1 probe to pin 3 and the channel 2 probe to pin 2. Clip both ground clips to the
+6. Put **C3** between the +9 V row and the ground row, as close to the chip as you can. It keeps the
+   chip's own switching from disturbing its supply.
+7. Clip the channel 1 probe to pin 3 and the channel 2 probe to pin 2. Clip both ground clips to the
    ground row.
-7. Connect the battery last: its red wire to the +9 V row, its black wire to the ground row.
+8. Connect the battery last: its red wire to the +9 V row, its black wire to the ground row.
 
 ### Measure it
 
