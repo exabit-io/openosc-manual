@@ -7,7 +7,7 @@ no light and drops low during each burst. Each key sends its own pattern of burs
 **What it teaches.** What a remote control's code looks like as a signal, how a receiver module is wired, and how the
 instrument decodes one format of infrared code into an address and a command.
 
-{{ circuit("infrared", "An infrared receiver for remote controls, powered from the supply and ground pins of an Arduino Nano board. The Nano runs from a USB power bank. A capacitor sits across the receiver's supply. Channel 1 looks at the receiver's output, and the ground clip goes to the ground wire.") }}
+{{ circuit("infrared", "An infrared receiver for remote controls, powered from the supply and ground pins of an Arduino Uno or Nano board. The board runs from a USB power bank. A capacitor sits across the receiver's supply. Channel 1 looks at the receiver's output, and the ground clip goes to the ground wire.") }}
 
 ### What you need
 
@@ -24,11 +24,12 @@ You also need a remote control, both probes and the ground clips, as in
    not push it in until you know which leg is which.
 2. Push the receiver into the breadboard with its legs in three different rows: one for the output, one for the ground
    and one for the supply.
-3. Put the Nano board on the breadboard. Join its 5V pin to the supply row and its GND pin to the ground row.
+3. Put the board in place, as {{ ref("practice/building", "How to build a circuit") }} describes. Join its 5V pin to the
+   supply row and its GND pin to the ground row.
 4. Put **C1** between the supply row and the ground row, close to the receiver.
 5. Clip the channel 1 probe to the output row. Clip the ground clip to the ground row.
-6. If the Nano is plugged into a computer, unplug it before any probe goes on. Then connect the USB power bank to the
-   Nano with its cable. The Nano's program does not matter for this circuit: the board only supplies power.
+6. If the board is plugged into a computer, unplug it before any probe goes on. Then connect the USB power bank to the
+   board with its cable. The board's program does not matter for this circuit: it only supplies power.
 
 ### Measure it
 
