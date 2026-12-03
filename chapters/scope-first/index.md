@@ -1,3 +1,4 @@
+{#! sources: wiki:Oscilloscope; wiki:Controls; screenshot scope-first-look !#}
 A multimeter gives you one number. An oscilloscope draws a picture: how a voltage changes over
 time, thousands of times a second. It is how you see things a multimeter cannot show, like the
 shape of a signal, how fast it repeats, and whether it is clean or noisy.

@@ -1,3 +1,4 @@
+{#! sources: wiki:Multimeter !#}
 A multimeter answers simple questions with a number. How many volts does this battery have left? Is
 this wire broken? What value is this resistor? It is the instrument you will use most, and the
 easiest one to start with.

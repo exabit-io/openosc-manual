@@ -46,7 +46,8 @@ To move to a new firmware release: `python3 tools/openosc.py --pin v0.24.0`, reb
 | `openosc.lock`, `patches/` | The firmware release the manual describes, and changes it needs that OpenOSC has not merged yet |
 | `fonts.lock.json` | SHA-256 of the pinned font files |
 
-Writing or changing a section: [AUTHORING.md](AUTHORING.md). How the automation works: [DESIGN.md](DESIGN.md).
+Writing or changing a section: [AUTHORING.md](AUTHORING.md). How the automation works:
+[DESIGN.md](DESIGN.md). Before a section is committed: `python3 tools/check.py <file>`.
 
 ## Licence
 

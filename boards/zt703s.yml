@@ -20,3 +20,10 @@ generator:
 features:
   dac_level_profiles: true
   selectable_interleave: true
+# The keys as the manual names them: tools/check.py rejects any other name in key("...").
+# The case prints fuller labels on some: HOLD is "HOLD / SAVE", AUTO is "AUTO / RANGE", and REL shares
+# the red power key, which POWER also names (wiki: Controls).
+keys: [F1, F2, F3, F4, MENU, MODE, HOLD, AUTO, REL, POWER, "←", "→", "↑", "↓"]
+# Texts the screen shows that are not in the firmware's English catalogue (locales/en.json), each seen
+# on a screenshot. tools/check.py warns about any other says("...").
+screen_words: ["COM+V", "DC"]

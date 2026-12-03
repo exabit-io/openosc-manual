@@ -1,3 +1,4 @@
+{#! sources: wiki:Multimeter; wiki:Controls; screenshots dmm-vdc, dmm-hold, dmm-analog, dmm-trend !#}
 A battery is the best first thing to measure. It cannot hurt you, the meter cannot hurt it, and you
 already know roughly what the answer should be.
 

@@ -1,3 +1,4 @@
+{#! sources: wiki:Controls; this repository (tools/shots.py) !#}
 A few conventions are used on every page.
 
 **Keys** look like the keys on the case. {{ key("MENU") }} means the key marked MENU. "Hold

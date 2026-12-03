@@ -51,6 +51,10 @@ When the wiki and the source code disagree, the source code of this checkout is 
 The file is Pandoc Markdown rendered by Jinja2 first. It has **no top heading**: the title and the id
 come from `manual.yml`. Use `###` for headings inside a section.
 
+Every file starts with a line naming the sources you actually used, so a reviewer can check the text
+against them: `{#! sources: wiki:Multimeter; src:src/ui/settings/catalog.cpp; screenshot dmm-hold !#}`.
+`tools/check.py` checks what a machine can check: run it on your file before you commit.
+
 | Write | To get |
 | --- | --- |
 | `{{ key("MENU") }}` | a key as printed on the case |
@@ -82,7 +86,9 @@ row, each in its own file named after the feature id, for example
   menu path and fingerprint. That list is the job queue.
 - The first line of a derived section records the fingerprint it was written for:
   `{#! fingerprint: 1c32cd66048fc387 !#}`. Copy it from the work list. When you update a stale section,
-  check the text against the changed feature first, then update the line.
+  check the text against the changed feature first, then update the line. A feature that differs
+  between boards has a fingerprint per board: list them all on the line, separated by spaces. A
+  page's own text (`index.md`) carries no fingerprint.
 - Do not add, rename or delete these files to change the book. Change the firmware table, or the
   dumper in `tools/inventory/`, and the sections follow.
 
@@ -102,7 +108,8 @@ picture: describe it in words and add the missing screen to `open:` in `manual.y
 
 ## Finishing a section
 
-- `python3 tools/build.py --all --formats html` builds without an error or a new warning.
+- `python3 tools/build.py --all --formats html` builds without an error or a new warning, and
+  `python3 tools/check.py <your file>` reports no error.
 - Open the page and read the section as the reader would. Every step can be followed with the
   instrument in hand and nothing else.
 - Every fact is in one of the section's sources.

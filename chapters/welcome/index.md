@@ -1,3 +1,4 @@
+{#! sources: wiki:Home; wiki:Supported-Devices !#}
 The {{ board.label }} is three instruments in one case: a multimeter, an oscilloscope and a signal
 generator. With OpenOSC, the open-source firmware this manual describes, it is also an instrument you
 can learn on, because nothing about it is hidden.

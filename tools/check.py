@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Check section files against the rules of AUTHORING.md that a machine can check.
+
+  python3 tools/check.py                              # every section file
+  python3 tools/check.py chapters/dmm-first/*.md      # only these
+  python3 tools/check.py --board zt703s               # names are checked against this board (default zt706s)
+
+Errors (exit status 1): a top heading, a key that is not on the instrument, a Settings path the firmware
+does not have, a derived section without its fingerprint line, a missing sources line, leftover template
+or to-do markers. Warnings: screen text that is not in the firmware's English catalogue, a section far
+outside the length range. A warning is a prompt to look, not a verdict.
+
+The build itself (tools/build.py) already fails on an unknown shot() or ref() and on template errors.
+"""
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import inventory  # noqa: E402
+import openosc  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[1]
+CALL = r'%s\(\s*((?:"[^"]*"\s*,?\s*)+)\)'
+STRINGS = re.compile(r'"([^"]*)"')
+MARKERS = re.compile(r"\b(TODO|TBD|FIXME|XXX|lorem ipsum)\b", re.I)
+
+
+def calls(text, name):
+    """The string arguments of every {{ name("a", "b") }} in a section."""
+    return [STRINGS.findall(match.group(1)) for match in re.finditer(CALL % name, text)]
+
+
+def words(text):
+    text = re.sub(r"\{#!.*?!#\}|\{\{.*?\}\}|\{%.*?%\}", " ", text, flags=re.S)
+    return len(re.findall(r"[A-Za-z0-9'’-]+", text))
+
+
+class Checker:
+    def __init__(self, board):
+        self.board = yaml.safe_load((REPO / "boards" / f"{board}.yml").read_text())
+        self.keys = set(map(str, self.board["keys"]))
+        features = inventory.build(board)["features"]
+        self.settings_paths = {tuple(f["path"]) for f in features}
+        self.settings_prefixes = {path[:n] for path in self.settings_paths for n in range(1, len(path) + 1)}
+        self.derived = {f["id"]: f for f in features}
+        catalogue = json.loads((openosc.root() / "locales/en.json").read_text())["strings"]
+        self.screen = {str(value) for value in catalogue.values()} | set(map(str, self.board.get("screen_words", [])))
+        self.errors, self.warnings = [], []
+
+    def feature_of(self, path):
+        """The inventory feature a file under a derived chapter documents, if any."""
+        parts = path.relative_to(REPO / "chapters").with_suffix("").parts
+        ident = "/".join(parts[:-1] if parts[-1] == "index" else parts)
+        return self.derived.get(ident)
+
+    def check(self, path):
+        text = path.read_text()
+        name = str(path.relative_to(REPO))
+        error = lambda message: self.errors.append(f"{name}: {message}")  # noqa: E731
+        warn = lambda message: self.warnings.append(f"{name}: {message}")  # noqa: E731
+        body = re.sub(r"\{#!.*?!#\}", "", text, flags=re.S).lstrip()
+        if re.match(r"#{1,2} ", body):
+            error("starts with a heading: the title comes from manual.yml or the inventory")
+        if not re.search(r"\{#!\s*sources:\s*\S.*?!#\}", text, re.S):
+            error("no sources line: {#! sources: wiki:Page; src:path !#}")
+        if MARKERS.search(body):
+            error(f"leftover marker: {MARKERS.search(body).group(0)}")
+        feature = self.feature_of(path)
+        if feature and path.stem != "index":
+            recorded = re.search(r"\{#!\s*fingerprint:\s*([0-9a-f ]+?)\s*!#\}", text)
+            if not recorded:
+                error(f"no fingerprint line: {{#! fingerprint: {feature['fingerprint']} !#}}")
+            elif feature["fingerprint"] not in recorded.group(1).split():
+                error(f"fingerprint {recorded.group(1)} does not include this board's {feature['fingerprint']}: "
+                      "the firmware changed or the boards differ; check the text, then update or add to the line")
+        for arguments in calls(text, "key"):
+            for key in arguments:
+                if key not in self.keys:
+                    error(f'key("{key}") is not a key of the instrument: {", ".join(sorted(self.keys))}')
+        for arguments in calls(text, "menu"):
+            if arguments and arguments[0] == "Settings" and tuple(arguments) not in self.settings_prefixes:
+                error(f"menu{tuple(arguments)} is not a path of the firmware's Settings menu")
+        for arguments in calls(text, "says"):
+            for said in arguments:
+                if said not in self.screen:
+                    warn(f'says("{said}") is not in the English catalogue: check the exact text on a screenshot')
+        count = words(body)
+        if count < 120 and path.stem != "index":
+            warn(f"{count} words: is everything a beginner needs here?")
+        if count > 950:
+            warn(f"{count} words: split the section")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("files", nargs="*", type=Path)
+    parser.add_argument("--board", default="zt706s")
+    arguments = parser.parse_args()
+    files = [path.resolve() for path in arguments.files] or sorted((REPO / "chapters").rglob("*.md"))
+    checker = Checker(arguments.board)
+    for path in files:
+        checker.check(path)
+    for line in checker.warnings:
+        print(f"warning: {line}")
+    for line in checker.errors:
+        print(f"error:   {line}")
+    print(f"check: {len(files)} file(s), {len(checker.errors)} error(s), {len(checker.warnings)} warning(s)")
+    return 1 if checker.errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

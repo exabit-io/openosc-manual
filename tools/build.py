@@ -217,10 +217,12 @@ class Book:
                     fail(f"chapters/{template}: starts with a heading; its title comes from manual.yml")
                 # A derived section records the fingerprint of the feature it was written for:
                 # {#! fingerprint: 0123456789abcdef !#}. When the firmware changes the feature, it is stale.
-                if "feature" in node:
+                # A feature that differs between boards has one fingerprint per board: the line lists
+                # them all, separated by spaces. A page's own text (index.md) is not tied to one.
+                if "feature" in node and not node.get("optional"):
                     written = (MANUAL / "chapters" / template).read_text()
-                    recorded = re.search(r"\{#!\s*fingerprint:\s*([0-9a-f]+)\s*!#\}", written)
-                    if not recorded or recorded.group(1) != node["feature"]["fingerprint"]:
+                    recorded = re.search(r"\{#!\s*fingerprint:\s*([0-9a-f ]+?)\s*!#\}", written)
+                    if not recorded or node["feature"]["fingerprint"] not in recorded.group(1).split():
                         self.stale.append({"file": f"chapters/{template}", "feature": node["feature"],
                                            "recorded": recorded.group(1) if recorded else None})
             elif template and "sections" not in node and "derive" not in node and not node.get("optional"):

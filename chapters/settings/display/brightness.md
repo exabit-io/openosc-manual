@@ -1,4 +1,5 @@
 {#! fingerprint: 1c32cd66048fc387 !#}
+{#! sources: wiki:Controls (Panels and menus); wiki:Settings-Menu !#}
 How bright the screen is, from dim to full.
 
 **When to change it.** Turn it down to make the battery last longer or to work in a dark room. Turn
