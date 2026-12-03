@@ -9,10 +9,11 @@
 //
 // Both pins high: the joining point is at about 5 V (a full pulse).
 // Only one pin high: it is at about half that, 2.5 V (a "runt").
-// A pulse starts about every 500 µs. In every 50 pulses:
-//   48 are normal: full height, 100 µs long
-//    1 is a runt:  half height, 100 µs long
-//    1 is short:   full height, 20 µs long
+// A pulse starts about every PERIOD_US microseconds. In every PULSES pulses:
+//   all but two are normal: full height, NORMAL_US long
+//   one is a runt:          half height, NORMAL_US long
+//   one is short:           full height, SHORT_US long
+// (The names in capitals are set below; the _US ones are in microseconds.)
 //
 // NOT RUN: this sketch has not been compiled for a board or run on one.
 
@@ -23,6 +24,7 @@ const unsigned int NORMAL_US = 100;  // how long a good pulse is high, in micros
 const unsigned int SHORT_US = 20;    // the short pulse
 const unsigned int PERIOD_US = 500;  // a new pulse starts this often
 const byte PULSES = 50;              // one runt and one short pulse in every so many
+// loop() picks the two faulty pulses by their number: keep PULSES larger than both numbers there.
 
 // Make one pulse on the given pins, "width" microseconds long.
 // PORTD changes both pins in the same instant; two digitalWrite() lines would not.

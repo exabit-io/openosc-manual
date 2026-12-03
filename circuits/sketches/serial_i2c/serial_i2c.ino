@@ -16,7 +16,7 @@
 
 const byte FIRST_ADDRESS = 0x3C;
 const byte SECOND_ADDRESS = 0x68;
-const long CLOCK_HZ = 100000;  // 100 kHz, the standard speed
+const long CLOCK_HZ = 100000;  // the speed of the clock wire, in hertz
 
 void setup() {
   Wire.begin();           // this board starts every transfer; SDA is A4, SCL is A5
