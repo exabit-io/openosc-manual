@@ -62,8 +62,8 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
    emitter about {{ c.emitter }}, and the collector about {{ c.collector }}. The emitter's current is about
    {{ c.current }}. Your readings will differ a little from these. Press {{ key("MODE") }} to go back to the
    oscilloscope.
-6. Run the sweep as in {{ ref("scope-bode/run", "Run a Bode plot") }}, with the level set small first. On the
-   ZT-703S, the sweep has its own Drive row; on the ZT-706S, it uses the generator's amplitude.
+6. Run the sweep as in {{ ref("scope-bode/run", "Run a Bode plot") }}, with the level set small first. The sweep
+   {% if board.id == "zt703s" %}has its own Drive row on the ZT-703S{% else %}uses the generator's amplitude on the ZT-706S{% endif %}.
 7. Show the spectrum of channel 2 as in {{ ref("scope-measure/math-fft", "MATH and FFT") }}. With a small input, the
    output shows one line at the input's frequency.
 
