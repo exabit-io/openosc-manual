@@ -13,26 +13,26 @@ signal.
 {{ shot("generator-wave-706", "The Wave panel of the generator on the ZT-706S. Amplitude reads 3.0 V (max 5.0) nominal.") }}
 
 ::: {.callout .jargon}
-**Amplitude** is the height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen
+{{ says("Amplitude") }} is the height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen
 is the nominal figure for the module. It has not been measured on hardware, so read the true size from the oscilloscope.
 :::
 
 ### Set the amplitude
 
 1. Press {{ key("F1") }} to open the Wave panel.
-2. Choose the **Amplitude** row with {{ key("↑") }} or {{ key("↓") }}.
+2. Choose the {{ says("Amplitude") }} row with {{ key("↑") }} or {{ key("↓") }}.
 3. Press {{ key("MENU") }} to start editing the number.
 4. Press {{ key("←") }}, {{ key("→") }}, {{ key("↑") }} or {{ key("↓") }} to step the value. Each step is 0.1 V.
 5. Press {{ key("MENU") }} to keep the value. Press {{ key("F4") }} to put back the value you had before.
 
 The amplitude can be set from 0 V to 5 V. The limit depends on the shape, and the Amplitude row shows the highest value
 for the shape as the max figure next to it. A sine can go to 5 V only below 1 MHz. Triangle, half sine and positive sine
-go to 5 V below 1 MHz and to 4 V from 1 MHz up. Sawtooth is limited to 4 V. A square can go to 5 V.
+go to 5 V below 1 MHz and to 4 V from 1 MHz up. Sawtooth is limited to 4 V. A square wave can go to 5 V.
 
 ### The highest sine depends on the amplitude
 
 The module cannot make every sine at every amplitude. The higher the amplitude, the lower the highest sine
-frequency. These are the module's nominal figures, which the source gives and the maintainer has not measured:
+frequency. These are the module's nominal figures, which the OpenOSC maintainer has not measured:
 
 | Amplitude | Highest sine frequency |
 | --- | --- |

@@ -15,10 +15,8 @@ The generator on the ZT-703S is built into the instrument. It is a DAC output, a
 The generator on the ZT-706S is an external generator module. Its sine goes up to 10 MHz.
 {% endif %}
 
-::: {.callout .jargon}
-A **frequency** is how many complete waves happen in one second, written in hertz (Hz). 1 kHz is a thousand waves
-a second.
-:::
+A frequency is how many waves happen in one second, written in hertz (Hz): 1 kHz is a thousand waves a second.
+It is explained in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
 
 ### Find the generator screen
 
@@ -79,10 +77,10 @@ says that the oscilloscope input and the generator output share a common ground,
   reads {{ says("OFF") }} when it is off. Press {{ key("F4") }} to turn it on.
 - **The top-left word reads {{ says("OUTPUT ERROR") }} or {{ says("NO ACK") }}.** {{ says("OUTPUT ERROR") }} means the
   output has an error. {{ says("NO ACK") }} means the output module did not answer, so the output state is unknown.
-- **The wave on the oscilloscope does not match the frequency you set.** Check the time per square first, as in
+- **The wave on the oscilloscope does not match the frequency you set.** Check the time per division first, as in
   {{ ref("scope-first/what-it-shows", "What the grid means") }}. Then check the frequency on the generator screen.
 
 ::: {.callout .try}
-Make a 1 kHz sine, loop it into channel 1, and count the waves across the grid at the current time per square. Then
+Make a 1 kHz sine, loop it into channel 1, and count the waves across the grid at the current time per division. Then
 change the frequency to 2 kHz on the generator. Count again: there should be about twice as many.
 :::

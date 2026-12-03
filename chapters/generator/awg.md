@@ -54,7 +54,7 @@ this model.
 
 1. Hold {{ key("MODE") }} to open the generator screen. Press {{ key("F1") }} to open the Wave panel, and open the
    {{ says("AWG file") }} row once. This creates the folder for the files, which is named `/openosc/AWG`.
-2. Open Recovery. Either hold {{ key("F2") }} while you switch the instrument on, or choose
+2. Open {{ ref("install/recovery", "Recovery") }}. Either hold {{ key("F2") }} while you switch the instrument on, or choose
    {{ menu("Settings", "Files & USB", "Recovery / USB files") }} from the application. Recovery shows the storage as a
    USB drive on the computer.
 3. Copy your `.csv` file into `/openosc/AWG` on that drive. Eject the drive on the computer, then start the application
@@ -63,7 +63,7 @@ this model.
 ### Play the file
 
 1. Hold {{ key("MODE") }} to open the generator screen, and press {{ key("F1") }} to open the Wave panel.
-2. Choose the shape **Arbitrary**. The Wave card shows it as AWG.
+2. Choose the shape {{ says("Arbitrary") }}. The Wave card shows it as AWG.
 3. Choose the {{ says("AWG file") }} row and press {{ key("MENU") }}. Choose your file with {{ key("↑") }} or
    {{ key("↓") }}, and press {{ key("MENU") }} to load it.
 4. Press {{ key("F2") }} to open the sample-rate editor. Set the sample rate, and press {{ key("MENU") }} to apply it.

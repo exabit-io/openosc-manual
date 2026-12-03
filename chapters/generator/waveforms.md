@@ -9,7 +9,7 @@ that a square wave spends high, and it is set in the Params panel.
 to match a circuit you are checking.
 
 ::: {.callout .jargon}
-**Duty** is the share of one cycle that a square wave spends at its high level. A duty of 50 % means the high and
+{{ says("Duty") }} is the share of one cycle that a square wave spends at its high level. A duty of 50 % means the high and
 low parts are the same length.
 :::
 
@@ -39,7 +39,7 @@ The six shapes are named on the screen as {{ says("Sine") }}, {{ says("Square") 
 On the generator screen itself, {{ key("←") }} and {{ key("→") }} step the frequency along a fixed list: 1, 2 to 9,
 then 10 times larger, and so on. So 900 Hz is followed by 1 kHz, then 2 kHz.
 
-The generator screen shows the frequency it is making, after the word **Applied**. The frequency you set and the
+The generator screen shows the frequency it is making, after the word {{ says("Applied") }}. The frequency you set and the
 frequency applied can differ when the instrument cannot make your value exactly.
 
 ### Set the duty of a square wave
@@ -47,7 +47,7 @@ frequency applied can differ when the instrument cannot make your value exactly.
 Duty is set only for a square wave. For the other shapes the Duty row reads {{ says("Not available") }}.
 
 1. Press {{ key("F3") }} to open the Params panel.
-2. Choose the **Duty** row and press {{ key("MENU") }} to start editing.
+2. Choose the {{ says("Duty") }} row and press {{ key("MENU") }} to start editing.
 3. Press {{ key("←") }}, {{ key("→") }}, {{ key("↑") }} or {{ key("↓") }} to change the value.
 4. Press {{ key("MENU") }} to keep it, or {{ key("F4") }} to put back the value you had.
 
@@ -97,9 +97,9 @@ note {{ says("Frequency clamped to shape maximum") }} says so.
 - **The frequency is not the one you set.** Look for the note {{ says("Frequency clamped to shape maximum") }}. The
   shape's highest frequency is lower than your value.
 - **The square wave looks like a different shape on the scope.** Check the shape in the Wave panel. Then check the
-  time per square, as in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
+  time per division, as in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
 
 ::: {.callout .try}
-Set a square wave at 1 kHz. Look at it on the oscilloscope, count the squares across one wave, and note the number.
+Set a square wave at 1 kHz. Look at it on the oscilloscope, count the divisions across one wave, and note the number.
 Then set 2 kHz on the generator and count again. The second count should be about half the first.
 :::
