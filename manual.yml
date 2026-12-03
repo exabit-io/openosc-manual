@@ -258,17 +258,15 @@ parts:
       - id: generator
         title: Making signals
         sections:
-          - {id: what-for, title: What a signal generator is for, brief: "Feeding a known signal into something to see what comes out. Loop it into the oscilloscope as the first exercise.", sources: [wiki:Signal-Generator, wiki:Controls, wiki:Bode-Analyzer, zoyi:generator, locales/en.json, src:include/openosc/generator/capabilities.hpp, screenshot generator-screen-706, screenshot generator-screen-703], open: ["ZT-703S: the physical generator output jack and how a probe connects to it are not in the sources. The loop-back steps follow the connection the wiki gives for the Bode analyzer."]}
+          - {id: what-for, title: What a signal generator is for, brief: "Feeding a known signal into something to see what comes out. Loop it into the oscilloscope as the first exercise.", sources: [wiki:Signal-Generator, wiki:Controls, wiki:Bode-Analyzer, zoyi:generator, locales/en.json, src:include/openosc/generator/capabilities.hpp, screenshot generator-screen-706, screenshot generator-screen-703, zoyi:serial-output (ZT-703S manual, PDF p32)], open: ["ZT-703S: how the probe tip and ground clip attach to the signal generator output port is not stated."]}
           - {id: waveforms, title: Waveform and frequency, brief: "The built-in shapes, setting frequency and duty cycle.", sources: [wiki:Signal-Generator, wiki:Controls, src:include/openosc/generator/waveform.hpp, src:include/openosc/generator/capabilities.hpp:18-19, src:src/ui/editors/generator_editor.cpp:133, src:src/application/instruments/generator_keys.cpp, locales/en.json, screenshot generator-wave-706, screenshot generator-wave-703], open: ["Half sine and positive sine: the sources do not describe their exact shape."]}
           - id: level-dac
             title: Output level
             boards: [zt703s]
             brief: DAC level profiles Low, High and Custom on this model.
-            sources: [wiki:Signal-Generator, wiki:Supported-Devices, src:include/openosc/generator/waveform.hpp, src:include/openosc/generator/capabilities.hpp, locales/en.json, screenshot generator-screen-703, screenshot generator-wave-703]
+            sources: [wiki:Signal-Generator, wiki:Supported-Devices, src:include/openosc/generator/waveform.hpp, src:src/generator/waveform.cpp:69-78, src:src/ui/editors/generator_editor.cpp:136-146, zoyi:generator (ZT-703S manual, PDF p24-25), locales/en.json, screenshot generator-screen-703, screenshot generator-wave-703]
             open:
-              - "The output voltage of each level is not in the sources, and the voltage at the output jack has not been measured. The factory labels (2.5 V in the preview) are captions only."
-              - "Low and High: the codes each one uses are not given here."
-              - "The Square out row: which page of the Wave panel holds it is not pictured."
+              - "The output voltage of each level has not been measured, and the manufacturer's manual for the ZT-703S does not give one. The factory labels are captions only."
           - id: level-module
             title: Output level
             boards: [zt706s]
