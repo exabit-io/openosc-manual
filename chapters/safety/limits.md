@@ -1,4 +1,4 @@
-{#! sources: zoyi (both manuals, on the same PDF pages): safety instructions (p5-6), probe safety (p13), multimeter input terminals and jack labels (p28), measurement cautions (p29-31), specifications (p36-37, p39); zoyi (ZT-706S manual only): signal generator notes (p25); IEC 61010 measurement categories, stated generally; board:markings, board:manual, board:probe (what is printed on the case, what the manuals state, and the probe leaflet) !#}
+{#! sources: zoyi (both manuals, on the same PDF pages): safety instructions (p5-6), probe safety (p13), multimeter input terminals and jack labels (p28), measurement cautions (p29-31), specifications (p36-37, p39); zoyi (ZT-706S manual only): signal generator notes (p25); zoyi (ZT-703S manual only): the ground of the serial output (PDF p32, printed page 28); IEC 61010 measurement categories, stated generally; board:markings, board:manual, board:probe (what is printed on the case, what the manuals state, and the probe leaflet) !#}
 Every input has a highest voltage and current it is built for. Go above it and you can damage the
 instrument and be hurt. Look here before you connect anything you have not measured before.
 
@@ -101,7 +101,9 @@ The manufacturer says so, and says that the output shares its ground with the os
 which wire is which.
 {% else %}
 The manufacturer's manual for the {{ board.label }} does not mention it. Its manual for the ZT-706S
-does, and an output is not built to have a voltage pushed into it.
+does, and an output is not built to have a voltage pushed into it. The {{ board.label }} manual does
+say that this port, used as the multimeter's serial output, shares its ground with the oscilloscope
+probe (page 28).
 {% endif %}
 
 ### Before every measurement
