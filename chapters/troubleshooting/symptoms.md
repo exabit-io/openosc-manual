@@ -1,4 +1,4 @@
-{#! sources: wiki:Troubleshooting; wiki:FAQ; src:src/recovery/controller.cpp; src:include/openosc/ui/format/meter.hpp !#}
+{#! sources: wiki:Troubleshooting; wiki:FAQ; zoyi:baseline-calibration (ZT-703S manual, PDF p23); src:src/recovery/controller.cpp; src:include/openosc/ui/format/meter.hpp !#}
 Find what you see in the first column of the table for your instrument. The second column gives the cause. The
 third column gives the fix, with a link to the section that explains it. The Recovery screens are listed in
 {{ ref("troubleshooting/recovery-screens", "Recovery") }}.
@@ -28,6 +28,8 @@ from the converters to memory without the processor doing each copy.
 | The screen shows {{ says("Factory calibration unavailable") }} and {{ says("Scope readings use approximate defaults") }}. | The built-in calibration record could not be read. The oscilloscope then uses built-in zero and scale values, and its readings are approximate. The notice comes up again each time you enter the Scope while this is so. | Report the unit in an issue, with the output of `SYST:CAL:FACT:FORM?` if you can. See {{ ref("computer/remote", "Remote control") }} for SCPI. |
 | CH1 and CH2 read the same signal differently. | The zero calibrations do not change the gain, so they cannot align the two channels. | See {{ ref("calibration/how", "Running the calibrations") }}, the matching procedure. |
 | The oscilloscope zero is off. | The analog zero does not sit where the built-in calibration expects. | Run Hardware zero with both inputs grounded, as in {{ ref("calibration/how", "Running the calibrations") }}. To switch your corrections off, use {{ ref("settings/device/scope-calibration/use-factory-zero", "Use factory zero") }}. |
+{% if board.id == "zt703s" %}| The zero has moved after a large change of temperature, or after the instrument was not used for a long time. | The manufacturer's manual for the ZT-703S calls this a baseline offset, and names those two causes (page 19). | For a small offset, disconnect both inputs and run {{ ref("settings/device/scope-calibration/software-zero", "Software zero") }}. For a larger one, ground both inputs and run {{ ref("settings/device/scope-calibration/hardware-zero-pwm", "Hardware zero (PWM)") }}, as in {{ ref("calibration/how", "Running the calibrations") }}. |
+{% endif %}
 
 {{ shot("troubleshooting-notice", "The two notices together, as the firmware's screen test draws them: the factory calibration notice and a settings notice from start-up.") }}
 
