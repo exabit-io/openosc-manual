@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; wiki:Signal-Generator; zoyi:probe; src:include/openosc/settings/instrument_preferences.hpp; src:src/ui/editors/channel_editor.cpp; src:include/openosc/generator/module_output.hpp; locales/en.json; board:probe (the leaflet of the P2060 probe) !#}
+{#! sources: wiki:Oscilloscope; wiki:Signal-Generator; zoyi:probe (ZT-706S manual, PDF p13-14); zoyi:probe (ZT-703S manual, PDF p13-14); src:include/openosc/settings/instrument_preferences.hpp; src:src/ui/editors/channel_editor.cpp; src:include/openosc/generator/module_output.hpp; locales/en.json; board:probe (the leaflet of the P2060 probe) !#}
 A probe is the cable with a tip that carries the signal from your circuit to the instrument. The probe
 has a small switch on its body with two positions, **X1** and **X10**. The switch tells the probe how much
 to shrink the signal before it reaches the instrument. The instrument must be told the same number, so
@@ -70,16 +70,13 @@ the top of the square wave is flat.
 {% endif %}
 
 {% if board.id == "zt706s" %}
-The compensation steps come from the manufacturer's manual for the ZT-706S. On this model the 1 kHz square wave comes from the
-Signal Generator Output Port while the generator output is off, as described in
-{{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The OpenOSC maintainer has not confirmed
-that on a ZT-706S.
+On this model the 1 kHz square wave comes from the signal generator output port (marked **{{ board.markings.generator }}**, under the rubber cover on the right side) while the generator output is off,
+as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on a ZT-706S: a square wave of 0.996 kHz at the GEN port while the generator output was off. They have not measured its voltage.
 {% endif %}
 
 {% if board.id == "zt703s" %}
-The manufacturer's steps below are for the ZT-706S. The manufacturer does not give them for the ZT-703S.
-The ZT-703S puts a 1 kHz square wave out of its generator output while the output is off. See
-{{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
+On this model the 1 kHz square wave comes from the signal generator output port while the generator output is off,
+as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
 {% endif %}
 
 ### When it goes wrong
