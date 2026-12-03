@@ -1,5 +1,5 @@
 {#! sources: zoyi:Panel Function Keys (PDF p. 11); zoyi:Battery Charging (PDF p. 33); wiki:Controls; wiki:Settings-Menu; wiki:Troubleshooting; src:src/input/gestures.hpp; src:include/openosc/settings/preferences.hpp; src:locales/en.json !#}
-The red {{ key("POWER") }} key is also {{ key("REL") }}. A short press is {{ key("REL") }}.
+The red {{ key("POWER") }} key is also {{ ref("dmm-tools/relative", "REL") }}. A short press is {{ key("REL") }}.
 Holding the key is how you switch the {{ board.label }} on and off. Switching off is the
 moment the instrument saves its settings, so it matters how you do it.
 
@@ -9,8 +9,7 @@ moment the instrument saves its settings, so it matters how you do it.
 1. Hold {{ key("POWER") }} for two seconds. The manufacturer's manual gives this time for switching on
    and off.
 {% else %}
-1. Hold {{ key("POWER") }} until the instrument switches on. The sources available for the ZT-703S do
-   not give the hold time for switching on, so this manual does not give it either.
+1. Hold {{ key("POWER") }} until the instrument switches on.
 {% endif %}
 
 Keys held down while the instrument starts must be let go first. See
@@ -33,7 +32,7 @@ you have made a short press, which is {{ key("REL") }}, not a power-off.
 ### What is saved when you switch off
 
 The settings are saved when you switch the instrument off, when you restart it and when you enter
-Recovery. The theme is saved at the same times. The status line shows
+{{ ref("install/recovery", "Recovery") }}. The theme is saved at the same times. The status line shows
 {{ says("Saved at power-off") }} while changes wait to be saved.
 
 A battery pull, a crash or a reset loses every change made since the last save. So switch off with the
@@ -59,6 +58,6 @@ the settings.
 ::: {.callout .try}
 Press {{ key("POWER") }} quickly, for less than half a second, and let go. The instrument stays on. On
 the multimeter, relative measurement ({{ key("REL") }}) turns on or off. On the oscilloscope, the
-measurements page changes. On the multimeter, press it again to turn REL off. On the oscilloscope, press
+measurements page changes. On the multimeter, press it again to turn {{ key("REL") }} off. On the oscilloscope, press
 until you are back at the page you started on.
 :::

@@ -3,7 +3,7 @@ The {{ board.label }} has nine keys and four arrow keys. Both models have the sa
 more than one thing, so this page lists them all. Other pages point back here.
 
 The case prints two of the names in full: **HOLD / SAVE** and **AUTO / RANGE**. The red key marked
-**REL** is also the power key. This manual uses the short names:
+**{{ ref("dmm-tools/relative", "REL") }}** is also the power key. This manual uses the short names:
 {{ key("HOLD") }}, {{ key("AUTO") }}, {{ key("REL") }} and {{ key("POWER") }}.
 
 | Key | Short press | Hold |
@@ -11,8 +11,8 @@ The case prints two of the names in full: **HOLD / SAVE** and **AUTO / RANGE**. 
 | {{ key("MODE") }} | Switches between the oscilloscope and the multimeter. From the generator, returns to the oscilloscope. Closes an open panel. | Hold for 1 s to open the generator from the oscilloscope or the multimeter. From the generator, opens the multimeter. |
 | {{ key("MENU") }} | Opens the panel of the current screen. Inside a panel or menu, takes the selected row. | Hold for 1 s to open Settings. |
 | {{ key("HOLD") }} | Oscilloscope: starts or stops the trace (Run/Stop). Multimeter: holds the reading. Generator: turns the output on or off. | Hold for 1 s to save a screenshot of the screen. |
-| {{ key("AUTO") }} | Oscilloscope: Auto Setup, or cancels it (the Quick setting, the default). With the Classic setting, resets the pan. Multimeter: turns on manual range, then steps to the next range with each press. | Oscilloscope: hold for 2 s to open Zoom & Pan (the Quick setting) or to start Auto Setup (the Classic setting). Multimeter: hold for 2 s to return to automatic range. You choose between the two in {{ ref("settings/display/scope-shortcuts/auto-key", "the AUTO key row of Settings") }}. |
-| {{ key("REL") }} / {{ key("POWER") }} | Oscilloscope: changes the measurements page. Multimeter: relative measurement, {{ key("REL") }}. | Hold to switch the instrument off. See below. |
+| {{ key("AUTO") }} | Oscilloscope: {{ ref("scope-first/auto-setup", "Auto Setup") }}, or cancels it (the Quick setting, the default). With the Classic setting, resets the pan. Multimeter: turns on manual range, then steps to the next range with each press. | Oscilloscope: hold for 2 s to open {{ ref("scope-controls/zoom-pan", "Zoom & Pan") }} (the Quick setting) or to start Auto Setup (the Classic setting). Multimeter: hold for 2 s to return to automatic range. You choose between the two in {{ ref("settings/display/scope-shortcuts/auto-key", "the AUTO key row of Settings") }}. |
+| {{ key("REL") }} / {{ key("POWER") }} | Oscilloscope: changes the measurements page. Multimeter: {{ ref("dmm-tools/relative", "relative measurement") }}, {{ key("REL") }}. | Hold to switch the instrument off. See below. |
 | {{ key("F1") }} to {{ key("F4") }} | Depends on the screen. See below. | Depends on the screen. See below. |
 | {{ key("←") }} {{ key("→") }} {{ key("↑") }} {{ key("↓") }} | Change the selected value. In menus, move between rows. | Repeat. See below. |
 
@@ -27,7 +27,7 @@ its settings. The time is set in {{ menu("Settings", "Device", "Power", "Power-o
 1.5 s or 2 s, and 2 s is the default. Let go before the bar is full and the instrument stays on.
 
 ::: {.callout .jargon}
-**REL** is short for *relative*. The reading on the screen becomes the zero point, and the meter then
+{{ key("REL") }} is short for *relative*. The reading on the screen becomes the zero point, and the multimeter then
 shows how each new reading differs from it. Press {{ key("REL") }} again to clear it.
 :::
 
@@ -51,8 +51,8 @@ A key that is held down when the instrument starts must be let go before the ins
 ### The arrow keys
 
 The four arrow keys change the selected value, such as a voltage per division or a frequency. In a
-menu they move from one row to the next. Hold an arrow key and it repeats: first after 0.4 s, then
-every 0.08 s.
+menu they move from one row to the next. Hold an arrow key and it repeats: first after 0.4 seconds, then
+every 0.08 seconds.
 
 ::: {.callout .try}
 Press {{ key("MODE") }}. The screen changes from the oscilloscope to the multimeter, or back. Press

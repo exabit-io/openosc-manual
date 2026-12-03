@@ -1,25 +1,41 @@
-{#! sources: zoyi:safety instructions (PDF p5-6), probe safety (PDF p13), signal generator notes (PDF p25), multimeter input terminals and jack labels (PDF p28), measurement cautions (PDF p29-31), specifications (PDF p36-37, p39); IEC 61010 measurement categories, stated generally !#}
+{#! sources: zoyi:safety instructions (PDF p5-6), probe safety (PDF p13), signal generator notes (PDF p25), multimeter input terminals and jack labels (PDF p28), measurement cautions (PDF p29-31), specifications (PDF p36-37, p39); IEC 61010 measurement categories, stated generally; board:markings, board:manual, board:probe (what is printed on the case and in the probe leaflet) !#}
 Every input has a highest voltage and current it is built for. Go above it and you can damage the
 instrument and be hurt. Look here before you connect anything you have not measured before.
 
-{% if board.id == "zt706s" %}
 ### The multimeter jacks
 
 The marking beside a jack **is** its limit. How far a measuring range goes is not a rating. Voltage
-is measured between the jack and **COM**. These are the markings on the case:
+is measured between the jack and **COM**.
+{% if board.markings_seen == "instrument" %}
+These are the markings on the case of the {{ board.label }} that was photographed for this manual:
+{% else %}
+These are the markings as the manufacturer's manual for the {{ board.label }} draws them:
+{% endif %}
 
-| Jacks | The limit, as printed beside the jack |
+| Jacks | The marking beside the jack |
 |:--------|:------------------|
-| **VΩHz** and **COM** | 600V CAT IV, 1000V CAT III |
-| **mA** and **COM** | 250V MAX, 250mA MAX, FUSED |
-| **10A** and **COM** | 250V MAX, 10A MAX, FUSED |
+| **VΩHz** and **COM** | {{ board.markings.v_jack }} |
+| **mA** and **COM** | {{ board.markings.ma_jack }} |
+| **10A** and **COM** | {{ board.markings.a_jack }} |
 
 The jack marked **VΩHz** is the one OpenOSC's screen calls **V**.
 
-The manufacturer disagrees with itself about the **mA** jack. The meter's mA ranges go to 660 mA,
-and the jack table in its manual gives 660 mA for this jack, but the marking says 250 mA. Never
-exceed what is printed beside the jack on **your** instrument, and use the **10A** jack for more
-current.
+{% if board.id == "zt706s" %}
+Check these against your own instrument. The manufacturer's manual does not agree with the case about
+the **mA** jack. Its drawing of the jacks shows {{ board.manual.ma_drawing }}. Its table says the jack
+takes up to {{ board.manual.ma_table }}, which is also as far as the meter's mA ranges go. The case
+allows less than that. Never exceed what is printed beside the jack on **your** instrument, and use the **10A**
+jack for more current.
+{% else %}
+::: {.callout .safety}
+Check these against your own instrument before you rely on them. The authors of this manual have not
+had a {{ board.label }} in their hands, and on the ZT-706S the manufacturer's drawing does not match
+the case. What is printed beside the jack on **your** instrument is the limit. Never exceed it.
+:::
+
+The manufacturer's table agrees with its drawing: the **mA** jack is for up to
+{{ board.manual.ma_table }}. Use the **10A** jack for more current.
+{% endif %}
 
 As ranges, not as ratings: the multimeter's voltage ranges go to 1000.0 V DC and 750.0 V AC.
 
@@ -31,11 +47,18 @@ larger the surges the input must survive, and the voltage printed with a categor
 category allows. That marking is beside the multimeter's V jack and applies to that jack only: the
 oscilloscope inputs, the current jacks and the USB port have their own, lower limits.
 
+A category says what an input is built to survive. It does not make a measurement safe. See
+{{ ref("safety/mains", "Mains electricity") }}.
+
 ### The oscilloscope inputs
 
-The manufacturer gives the highest voltage by the position of the switch on the probe, and warns
-that more than this may damage the instrument. The voltage counted is the DC voltage plus the highest
-point of any alternating voltage on top of it.
+{% if board.markings.scope_inputs is defined %}
+The case is marked **{{ board.markings.scope_inputs }}** between the two inputs, with no voltage beside
+it.
+{% endif %}
+The manufacturer's manual gives the highest voltage by the position of the switch on the probe, and
+warns that more than this may damage the instrument. The voltage counted is the DC voltage plus the
+highest point of any alternating voltage on top of it.
 
 | Probe switch | Maximum input voltage |
 |:------|:-----------|
@@ -46,15 +69,18 @@ point of any alternating voltage on top of it.
 
 ::: {.callout .jargon}
 **AC peak** is the highest value an alternating voltage reaches in each cycle. It is more than the
-number a multimeter normally shows for the same AC voltage.
+number a multimeter normally shows for the same AC voltage. That number is called **RMS**.
 :::
-{% else %}
-::: {.callout .safety}
-No manufacturer's manual for the {{ board.label }} was available when this manual was written, so
-the highest voltage, current and category of its inputs are **not** given here. Do not guess them,
-and do not borrow the figures of another model. Read the ratings printed on your instrument and on
-the paper that came with it, and never exceed them.
-:::
+
+{% if board.probe is defined %}
+The probe has a leaflet of its own. The probe in the box of the instrument photographed for this
+manual is a {{ board.probe.model }}, and its leaflet gives the maximum input voltage as
+"{{ board.probe.max_input }}". The leaflet's curve shows that this holds for slow signals only: from
+some tens of kilohertz upward, the voltage the probe may take falls as the frequency rises.
+
+Obey both. For slow signals, a voltage inside the manual's limit is also inside the leaflet's. For
+fast signals, the leaflet allows less than the manual: read its curve. If your probe is a different
+one, read the leaflet that came with it.
 {% endif %}
 
 ### Never put a voltage on these

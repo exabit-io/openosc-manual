@@ -11,7 +11,7 @@ Their items differ, so each has its own part below.
 - **{{ says("LIVE") }}** at the top left. The reading follows the probes. Press {{ key("HOLD") }} and
   the badge changes to {{ says("HOLD") }}, and the reading stays still. Press {{ key("HOLD") }} again
   to return to live readings.
-- **{{ says("REC") }}** appears while the meter is writing a log file to the storage. See
+- **{{ says("REC") }}** appears while the multimeter is writing a log file to the storage. See
   {{ ref("dmm-tools/logging", "Logging to a file") }}.
 - On the second line, at the right, **{{ says("AUTO") }}** and the top of the range show the range. The
   unit follows the function you have chosen, such as V, A or Ω. The range is chosen for you.
@@ -55,7 +55,7 @@ Their items differ, so each has its own part below.
 ### When the word changes
 
 Most of the time the word at the top left is one of the run states above. When something is wrong, or
-an operation is running, the word changes to a message instead, such as a capture error or Auto Setup
+an operation is running, the word changes to a message instead, such as a capture error or {{ ref("scope-first/auto-setup", "Auto Setup") }}
 in progress. Read the word before you change anything. It tells you what the instrument is waiting for.
 
 ::: {.callout .try}
