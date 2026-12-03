@@ -1,0 +1,115 @@
+{#! sources: circuits/circuits.yml (transistor-switch, led); circuits/parts.yml (q-npn, led-red, r-10k, r-1k); tools/circuits.py (switch facts, draw_switch); book: The Art of Electronics, third edition, section 2.2.1, page 73 (read for the citation; nothing is copied); this manual: practice/building, generator/waveforms, generator/level-dac, generator/level-module, scope-first/auto-setup, scope-first/probe, scope-trigger/edge, scope-controls/vertical, scope-controls/horizontal, scope-measure/readouts, scope-measure/cursors, dmm-functions/continuity-diode !#}
+{% set c = circuits["transistor-switch"].facts %}
+{% set led = circuits["led"].facts %}
+A transistor can work as a switch. A small current into its base lets a much larger current flow from its collector
+to its emitter, and when the base current is large enough the transistor is fully on. Here the generator's square
+wave drives the base current through R1. While the wave is high, the transistor conducts and the LED lights. While it is low, the
+LED goes out.
+
+**What it teaches.** How a transistor is switched fully on and off by its base, what its collector does in each
+state, and why the LED lights only while the transistor conducts.
+
+{{ circuit("transistor-switch", "A transistor as a switch. The generator's signal goes to the base through a resistor. The LED and its resistor run from the supply to the collector, with the LED's longer leg towards the resistor. Channel 1 shows the signal, and channel 2 shows the collector.") }}
+
+### What you need
+
+{{ bom("transistor-switch") }}
+
+You also need both probes and the generator's leads, as described in {{ ref("practice/building", "How to build a circuit") }}.
+
+### Test the LED first
+
+Do this before anything is built or powered. Turn the multimeter to the diode test, not to continuity. Continuity
+beeps for a path and cannot tell you which way round an LED is. The diode test shows the LED's forward voltage when
+current can pass, and {{ says("OL") }} when it cannot. Put the red lead on the LED's anode, which is usually its longer leg, and the black lead on the other leg: a
+forward voltage shows.
+Reverse the leads: {{ says("OL") }} shows. See {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
+
+### Build it
+
+Check the transistor's pins before anything is connected to the generator. The 2N3904 has a flat face. With the flat
+face towards you and its legs pointing down, the legs are the emitter, the base and the collector, from left to right.
+Other transistors have a different order, so read the marking on yours before you use this order. If the base and
+the collector are swapped, the supply reaches the generator's output through the LED and the two resistors, so the
+generator goes on last.
+
+1. Push **Q1** into the breadboard with its three legs in three different rows. Join the emitter's row to the ground
+   row with a wire.
+2. Put **R1** with one leg in the row of the base leg of Q1 and its other leg in a free row. The generator's signal
+   will join that free row.
+3. Put **D1** from the collector row, with its longer leg towards **R2** and its shorter leg in the collector row.
+4. Put **R2** between the +9 V rail and the longer leg of D1.
+5. Clip the channel 2 probe to the collector row. Clip the channel 1 probe to the free row where the signal enters R1.
+   Clip both ground clips to the ground row.
+6. Connect the battery: its red wire to the +9 V rail and its black wire to the ground row.
+7. Last of all, connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its
+   signal to the point marked GEN, its ground to the ground row.
+
+### Measure it
+
+1. Start with channel 1, as in every circuit that uses the generator. Set the channel 2 probe to x10 before you measure,
+   as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Set a square wave, as in
+   {{ ref("generator/waveforms", "Waveform and frequency") }}, switch the generator's output on, and let Auto Setup find
+   the picture: {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
+2. Set the high level of the wave to about {{ c.drive }}, and check it on channel 1 before you look at the LED. The
+   generator's level is not the same on every board, so check the number on the screen, not only in this text.
+
+{% if board.id == "zt703s" %}
+   - On this model, the level is set by the Level row. Choose Dedicated, and read its high level on channel 1 at the slow
+     rate of step 3. If it is far from {{ c.drive }}, choose Custom and move DAC max until channel 1 reads about that. At the slow
+     rate, the square is made from DAC codes, so DAC max changes it. Check channel 1 again after each change of rate:
+     {{ ref("generator/level-dac", "Output level") }}.
+{% else %}
+   - On this model, the level is the amplitude. Raise the Amplitude until channel 1's high level reads about {{ c.drive }}:
+     {{ ref("generator/level-module", "Output level") }}.
+{% endif %}
+   - That level turns the transistor fully on with room to spare. The figures below assume it.
+
+3. Set the wave to {{ c.blink }}, so the LED can be seen to blink. Watch it light while the wave is high and go out while the
+   wave is low.
+4. Set the generator to {{ c.scope_rate }}. Trigger on channel 1, as in {{ ref("scope-trigger/edge", "The edge trigger") }},
+   and give both channels the same volts per division, as in
+   {{ ref("scope-controls/vertical", "Volts per division") }}. Channel 2 is the opposite of channel 1: when the base is high,
+   the collector is low.
+{% if board.id == "zt703s" %}
+   - At this rate the Dedicated square is made with PWM, which uses no DAC codes. Changing DAC max does not change it, so
+     read its high level on channel 1 again.
+{% endif %}
+5. Read the collector's two levels, as in {{ ref("scope-measure/readouts", "Automatic measurements") }}, or with the cursors.
+
+| State | Base | Collector, channel 2 | LED |
+|----|-----|-----|-----|
+| Transistor off | low | about {{ c.collector_off }} | dark |
+| Transistor on | high | about {{ c.collector_on }} | lit |
+
+- With the transistor on, the LED carries about {{ c.led_current }}, from the supply, through R2 and the LED, into the
+  collector. The figure assumes a forward voltage of {{ led.forward }} for the LED. Your LED may differ, so measure its
+  forward voltage before you rely on the figure.
+- With the transistor on, the base carries about {{ c.base_current }} through R1. That figure assumes the high level of
+  about {{ c.drive }} from step 2.
+- The collector does not reach the full supply when the transistor is off. The LED still drops part of the supply, even
+  at the tiny current the probe takes, so the collector reads about {{ c.collector_off }}.
+
+Then use two cursors on the two edges to measure the delay between the base's edge and the collector's edge, as in
+{{ ref("scope-measure/cursors", "Cursors") }}. If one edge is too small to read, make the time per division faster
+until one edge fills the screen: see {{ ref("scope-controls/horizontal", "Time per division") }}.
+
+### When it goes wrong
+
+- **The LED stays dark.** The high level is too low for the base to turn the transistor on. Check the high level on
+  channel 1 again: it should be about {{ c.drive }}. Check that R1 is in the base row and that the LED's longer leg is
+  towards R2.
+- **The LED is lit all the time, or the transistor is warm.** Disconnect the generator and the battery at once.
+  Check the transistor's pins against its marking. The base and the collector are the two legs that must not be swapped.
+- **Channel 2 has the same shape as channel 1.** The probe is on the wrong row. It must be on the collector row, where
+  the LED's shorter leg meets the transistor.
+- **The off edge of channel 2 is slow and curved, and the LED glows faintly.** An x1 probe loads the collector. Set
+  channel 2 to x10, as in step 1.
+- **The collector stays high when it should be low.** The transistor is not on. Look at the base leg and R1 first.
+
+::: {.callout .try}
+Measure the delay with the cursors at {{ c.scope_rate }}, then at a faster rate, and say what changes. Do not change R2
+or R1 without working out the LED current or the base current first.
+:::
+
+**Read more.** {{ book("transistor-switch") }}.
