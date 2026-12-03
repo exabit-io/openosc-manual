@@ -1,0 +1,113 @@
+{#! sources: circuits/circuits.yml (rc-highpass); tools/circuits.py (rc-highpass facts); book: The Art of Electronics, third edition, cited through book() and read for the citation, nothing copied; this manual: scope-bode/run, scope-controls/vertical, scope-trigger/edge, generator/waveforms, generator/background, scope-controls/horizontal, scope-measure/cursors, scope-measure/readouts, scope-first/auto-setup, scope-first/probe, dmm-functions/dc-voltage, generator/level-dac, generator/level-module !#}
+{% set c = circuits["rc-highpass"].facts %}
+A high-pass filter is the low-pass filter turned round. It lets quick changes through and holds back slow ones,
+so a steady level does not come through at all. It is made of the same two parts as the low-pass.
+
+**What it teaches.** Where to take a filter's output, why a steady level disappears, and what a sharp edge
+looks like after a filter has passed it.
+
+{{ circuit("rc-highpass", "A high-pass filter. The generator's signal goes into the capacitor. Channel 1 shows what goes in, and channel 2 shows what comes out, across the resistor.") }}
+
+### What you need
+
+{{ bom("rc-highpass") }}
+
+You also need both probes and the generator's lead: its signal wire and its ground wire.
+
+### Build it
+
+How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+
+1. Push **C1** into the breadboard with its two legs in two different rows.
+2. Push **R1** in with one leg in the row where one leg of C1 is, and its other leg in a free row. That
+   free row is the ground of this circuit.
+3. Connect the signal wire of the generator's lead to the free leg of C1. Connect its ground wire to the
+   ground row.
+4. Clip the channel 1 probe to the leg of C1 where the generator is. Clip the channel 2 probe to the row
+   where C1 and R1 meet.
+5. Clip **both** ground clips to the ground row.
+
+### Measure it at three frequencies
+
+The cutoff frequency of these two parts is 1 ÷ (2π × R × C), which is {{ c.cutoff }}. Below it, the
+filter holds the signal back. Above it, the signal passes.
+
+1. Set the generator to a sine wave of {{ c.tenth }}, as in
+   {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on.
+2. Let {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }} find the picture, and give both channels
+   the same volts per division, as in {{ ref("scope-controls/vertical", "Change the volts per division") }}.
+3. Look at channel 1 first. It is the only check of the level you have.
+   {% if board.id == "zt703s" %}The ZT-703S makes its wave from a level profile, and the manufacturer gives no
+   voltage for it. Use Dedicated, not Low, which gives less swing. See
+   {{ ref("generator/level-dac", "Output level") }}.
+   {% else %}The ZT-706S amplitude is set in volts, and it is nominal. If channel 2 stays small, set it higher.
+   See {{ ref("generator/level-module", "Output level") }}.
+   {% endif %}
+4. Compare the two traces. At {{ c.tenth }}, channel 2 is about {{ c.share_tenth }} as high as channel 1.
+   Change the generator to {{ c.cutoff }}, where it is about {{ c.share_cutoff }}, and then to
+   {{ c.ten_times }}, where it is about {{ c.share_ten_times }}. Compare again each time.
+5. At {{ c.cutoff }}, channel 2 leads channel 1 by {{ c.lead_cutoff }}: its waves come earlier in the cycle.
+
+### Measure it in one sweep
+
+1. Keep the circuit as it is, and run the analyzer as in
+   {{ ref("scope-bode/run", "Run a Bode plot") }}.
+2. Read the curve from left to right. It starts low, rises past the cutoff and stays level. Points marked
+   {{ says("low CH2") }} at the left are what the curve should show.
+
+### See the edge
+
+A sharp edge makes the filter's output spike and then die away.
+
+1. Set the generator to a square wave of {{ c.tenth }}, as in
+   {{ ref("generator/waveforms", "Waveform and frequency") }}. Its half-cycles are much longer than the time
+   constant, so each edge gives one spike.
+2. Look at channel 1 first: the square wave going in.
+3. Trigger on channel 1, as in {{ ref("scope-trigger/edge", "Set up an edge trigger") }}, so that the picture
+   stands still.
+4. Set the time per division to about {{ c.tau }}, as in
+   {{ ref("scope-controls/horizontal", "Change the time per division") }}. The spikes are then easy to see.
+5. Look at channel 2. At each edge it jumps, up on a rising edge and down on a falling one, and then falls back
+   toward the level it had before. In one time constant it falls by most of its height.
+6. Measure one spike's height, as in {{ ref("scope-measure/cursors", "Measure a height") }}, or with the
+   readouts, as in {{ ref("scope-measure/readouts", "Choose the readouts") }}. Expect it to be about the whole
+   step of channel 1's square wave.
+
+### A steady level disappears
+
+1. Set the generator to a sine wave of {{ c.tenth }}, as in
+   {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on.
+2. Set both channels to DC coupling, as in {{ ref("scope-controls/vertical", "Open the channel panel") }}. Look at
+   the two channels.
+   {% if board.id == "zt703s" %}On the ZT-703S the wave has a steady part, so channel 1 sits above zero, while
+   channel 2 is centred on zero.
+   {% else %}On the ZT-706S, if channel 1 is centred on zero, this test shows nothing, and you can skip step 3.
+   {% endif %}
+3. Press {{ key("MODE") }} to get the multimeter, and set it to DC volts, as in
+   {{ ref("dmm-functions/dc-voltage", "How to measure") }}. The red lead goes to the row where C1 and R1 meet, and
+   the black lead to the ground row. The reading is close to zero, because the filter has taken out the steady
+   part. A near-zero reading proves nothing by itself: step 2 shows whether channel 1 had a steady part.
+
+### When it goes wrong
+
+- **Channel 2 looks like channel 1 at every frequency.** R1 is not on the ground row, or both legs of C1 are in
+  one row, which shorts C1.
+- **Channel 2 is a flat line.** Both legs of R1 are in one row, which shorts R1, or the channel 2 probe is not on
+  the row where C1 and R1 meet, or the lead is not on C1.
+- **The readings are ten times off.** The probe's switch and the scope's setting do not match. See
+  {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
+- **The output is much smaller than expected.** The generator's level is low. Look at channel 1 first.
+- **The spikes are not visible.** The time per division is too long. Set it to about the time constant.
+- **Channel 1 shows a square wave at 1 kHz, not your sine.** The generator's output is off, and the screen is
+  sending its test square. Switch the output on, as in
+  {{ ref("generator/background", "Keeping the output on") }}.
+
+::: {.callout .try}
+Set the generator to a square wave of {{ c.ten_times }}, and look at channel 2 against channel 1. The edges
+stay sharp, and the flat tops slope a little toward zero.
+:::
+
+The numbers are exact only as far as the parts are: a resistor is within a hundredth of its value, but a
+ceramic capacitor can be a fifth away, and the cutoff moves with it.
+
+**Read more.** {{ book("rc-highpass") }}.
