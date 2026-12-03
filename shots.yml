@@ -115,3 +115,7 @@ shots:
     screen: generator-wave
     boards: [zt706s]
     alt: The Wave panel of the generator, page 1 of 2. The rows are Wave (Sine), Duty (Not available) and Amplitude (3.0 V (max 5.0) nom.). A More arrow shows there is another page. A sine wave is drawn below the rows.
+  troubleshooting-notice:
+    tool: screens
+    screen: notice
+    alt: The oscilloscope screen with NO DATA in the grid and a message box over its lower part. The box reads Factory calibration unavailable, Scope readings use approximate defaults, and Bad settings archived; backup copy restored.

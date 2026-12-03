@@ -1,0 +1,72 @@
+{#! sources: wiki:Troubleshooting; wiki:FAQ; src:src/recovery/controller.cpp; src:include/openosc/ui/format/meter.hpp !#}
+Find what you see in the first column of the table for your instrument. The second column gives the cause. The
+third column gives the fix, with a link to the section that explains it. The Recovery screens are listed in
+{{ ref("troubleshooting/recovery-screens", "Recovery") }}.
+
+::: {.callout .jargon}
+**SCPI.** The command language that a computer uses to send commands to the instrument over USB. **Auto Setup**
+is the oscilloscope's one-press setting that fits the picture to the signal. **DMA** is a way of moving data
+from the converters to memory without the processor doing each copy.
+:::
+
+### Multimeter
+
+| Symptom | Cause | What to do |
+| --- | --- | --- |
+| The reading shows {{ says("NO VALUE") }}. | The meter has no number yet: its display shows blanks or dashes. {{ says("NO VALUE") }} during a range change is normal. | Wait for the range change to finish. Auto and manual range are explained in {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
+| The reading shows OL and the {{ says("OVERLOAD") }} badge. | The input is above the range you are on. | In AUTO the meter moves up by itself. In MANUAL, step up to a larger range. See {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
+| The reading shows {{ says("INVALID") }}. | A reading that cannot be interpreted. | Report it with the steps at the end of this page. |
+
+### Oscilloscope
+
+| Symptom | Cause | What to do |
+| --- | --- | --- |
+| A tap of AUTO starts Auto Setup, not a reset of the pan. | The default AUTO key is Quick: a tap starts Auto Setup. | Choose Classic under {{ menu("Settings", "Display", "Scope shortcuts", "AUTO key") }}. See {{ ref("settings/display/scope-shortcuts/auto-key", "AUTO key") }} and {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. |
+| The arrows on the Trigger card change how much is captured before the trigger. | From version 0.21.7 the left and right arrows on the Trigger card set the pretrigger. | To pan an existing record, use the Position card, selected with {{ key("F2") }}. See {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }} and {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. |
+| After Back from the F4 hold cursor shortcut, the arrows do not act as you expect. | The arrows move the selected cursor. {{ key("F4") }} selects the next enabled line. | See {{ ref("scope-measure/cursors", "Cursors") }}. |
+| The top line shows `<512K`. | The picture used fewer points than the memory budget. Fast acquisitions can keep some memory for DMA. | Not a fault. For the exact length per channel, see {{ ref("scope-controls/horizontal", "Time per division") }}. |
+| The screen shows {{ says("Factory calibration unavailable") }} and {{ says("Scope readings use approximate defaults") }}. | The built-in calibration record could not be read. The oscilloscope then uses built-in zero and scale values, and its readings are approximate. The notice comes up again each time you enter the Scope while this is so. | Report the unit in an issue, with the output of `SYST:CAL:FACT:FORM?` if you can. See {{ ref("computer/remote", "Remote control") }} for SCPI. |
+| CH1 and CH2 read the same signal differently. | The zero calibrations do not change the gain, so they cannot align the two channels. | See {{ ref("calibration/how", "Running the calibrations") }}, the matching procedure. |
+| The oscilloscope zero is off. | The analogue zero does not sit where the built-in calibration expects. | Run Hardware zero with both inputs grounded, as in {{ ref("calibration/how", "Running the calibrations") }}. To switch your corrections off, use {{ ref("settings/device/scope-calibration/use-factory-zero", "Use factory zero") }}. |
+
+{{ shot("troubleshooting-notice", "The two notices together, as the firmware's screen test draws them: the factory calibration notice and a settings notice from start-up.") }}
+
+### Generator
+
+| Symptom | Cause | What to do |
+| --- | --- | --- |
+| The output level is not the value you set. | The generator is not calibrated. | {% if board.id == "zt703s" %}On this model the level is set in DAC codes and profiles. See {{ ref("generator/level-dac", "Output level") }}.{% else %}On this model the amplitude is nominal. See {{ ref("generator/level-module", "Output level") }}.{% endif %} Calibration in this manual covers the oscilloscope only. |
+
+### Installing and files
+
+| Symptom | Cause | What to do |
+| --- | --- | --- |
+| The device does not start the firmware. Recovery opens by itself. | No valid firmware is installed. | Hold {{ key("F2") }} while you switch the device on to open Recovery, then install the firmware again: {{ ref("install/firmware", "Step 2: install the firmware") }}. See also {{ ref("install/updating", "Updating later") }}. |
+{% if board.id == "zt703s" %}| The Recovery file disappears from the drive, but nothing is installed. | Some ZT703S units, with boot version 1.0.15, install only files with a name like `ZOYI-703S-FW-V143.ZTK`. | Rename the file to `ZOYI-703S-FW-V143.ZTK` and copy it again. See {{ ref("install/recovery", "Step 1: install Recovery") }}. |
+{% endif %}| {{ says("IMAGE REJECTED") }} in Recovery. | The file is for the other model, or it is damaged. | Check the model in the file name and the SHA-256 on the release page. The other Recovery messages are in {{ ref("troubleshooting/recovery-screens", "Recovery") }}. |
+| The computer does not see a USB drive. | The storage appears as a USB drive only in Recovery. The running firmware appears as a USB instrument. | Start Recovery to see the drive. See {{ ref("install/recovery", "Step 1: install Recovery") }} and {{ ref("computer/usb-modes", "USB modes") }}. |
+| USB disconnects or is not detected. | USB data works only in the 200/100 profile. Switching between the oscilloscope and the multimeter makes the instrument change what it reports itself as, and it reconnects. | Use the 200/100 profile, see {{ ref("settings/device/performance/run-mode", "Run mode") }}. Connect directly to a computer port. After switching instruments, reopen the connection. See {{ ref("computer/usb-modes", "USB modes") }}. |
+| Settings look wrong after you edited a file on the computer. | A file that cannot be read is renamed to `.bad`. The settings then come from the previous version, or from the copy in `/openosc/SETCOPY/`. | Compare the file with your new one, fix it, then choose {{ ref("settings/files-and-usb/reload-settings-json", "Reload settings JSON") }}. To return to the defaults, use {{ ref("settings/device/restore-settings", "Restore settings") }}. |
+| The screen shows {{ says("Bad settings archived; backup copy restored") }} at start-up. | A settings file could not be read. It was archived as `.bad`, and the copy in `/openosc/SETCOPY/` was used. If no valid copy was there, the screen says {{ says("Bad settings archived; defaults written") }} and the defaults are used. | As in the row above: compare, fix the file and reload it, or restore the defaults. |
+| {{ says("FAT ERROR") }} or {{ says("FAT REPAIR REQUIRED") }} in Recovery, for example during {{ says("BACKUP FACTORY BOOT") }}. The file system is damaged. | The file system on the storage needs a repair. | In Recovery, choose {{ says("CHECK / REPAIR FAT") }}, choose the repair it offers and confirm, then select the action again. Format only as a last resort. See {{ ref("troubleshooting/recovery-screens", "Recovery") }} and {{ ref("install/back-to-stock", "Going back to the factory firmware") }}. |
+
+### Power and battery
+
+| Symptom | Cause | What to do |
+| --- | --- | --- |
+| Settings were lost after a reset. | Settings are saved at an orderly power-off, at a restart and when Recovery is entered. Changes made since the last save are lost. | Switch the device off with the red {{ key("POWER") }} key before you remove the battery or reset it. See {{ ref("tour/power", "Switching on and off") }}. |
+| The device switches off when you release the power button. | Not explained in full. Both OpenOSC images assert the power latch early in startup. | Install the matching Recovery and firmware from the stable release. See {{ ref("install/updating", "Updating later") }}. |
+| The battery indicator shows CHG. | The firmware detects active charging from the board's status lines. It has no battery current reading, so a percentage can reach 100 % early during the constant-voltage phase. | This is expected while charging. {{ ref("settings/device/power/battery-gain", "Battery gain") }} and {{ ref("settings/device/power/battery-offset", "Battery offset") }} correct the displayed voltage and the estimate. For charging, see {{ ref("safety/battery", "Battery and charging") }}. |
+
+### Reporting a problem
+
+Open a [bug report](https://github.com/bve/OpenOSC/issues/new/choose) with:
+
+- the model and the firmware version, from {{ ref("settings/device/about", "About") }};
+- the performance profile, see {{ ref("scope-controls/performance", "Performance profiles") }};
+- what you did, what you expected and what happened;
+- a screenshot, taken by holding {{ key("HOLD") }}, if the problem is on the screen;
+- for USB problems: the operating system, the computer software, and whether a hub is used.
+
+Do not attach your boot block backup. It contains your unit's calibration, and the report does not need it.
+Questions go in the project's [Discussions](https://github.com/bve/OpenOSC/discussions).
