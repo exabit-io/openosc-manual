@@ -35,7 +35,7 @@ means `/openosc/UPDATE/` is not ready.
 ### Firmware messages
 
 | Message | What it means | What to do |
-| --- | --- | --- |
+|----------------|--------------------|------------|
 | {{ says("NO .OSC/.BIN FILES. COPY FROM PC.") }} | No file Recovery can use is in `/openosc/UPDATE/`. | Copy the file there, eject the drive, and choose {{ says("UPDATE FIRMWARE") }} again. |
 | {{ says("IMAGE REJECTED") }}, with a reason | Refused before anything was erased. The reason names the fault, for example {{ says("INVALID OPENOSC IMAGE HEADER") }} (not an OpenOSC file), {{ says("IMAGE IS FOR A DIFFERENT BOARD") }}, {{ says("FULL FILE CRC FAILED") }} or {{ says("IMAGE FILE IS INCOMPLETE") }} (damaged or cut short), or {{ says("PACKAGE NEEDS A NEWER RECOVERY") }}. | Check the model in the file name and the checksum on the release page. For a newer Recovery, see {{ ref("install/updating", "Updating later") }}. Otherwise copy the file again. |
 | {{ says("UPDATE FAILED") }}, with a reason | An install step failed. {{ says("IMAGE CHANGED. SELECT IT AGAIN.") }} means the file changed during the install. {{ says("USB HOST STILL OWNS THE DISK") }} means the computer still has the drive. | Eject the drive on the computer, or copy the file again, then start the update again. |
@@ -46,7 +46,7 @@ means `/openosc/UPDATE/` is not ready.
 ### Factory backup messages
 
 | Message | What it means | What to do |
-| --- | --- | --- |
+|--------------------|---------------|---------------|
 | {{ says("CREATE FACTORY BACKUP?") }} or {{ says("REPLACE EXISTING FACTORY BACKUP?") }} | Asks before the backup is written. The files are `/openosc/BACKUP/FACTORY_BOOT_08000000.bin` and a `.txt` file beside it. | Confirm only if you want the backup. |
 | {{ says("BACKUP COMPLETE") }} | Shows the file's path, its size of 131072 bytes and its CRC32. | Press {{ key("MENU") }} to return to the drive, and copy both files from `openosc/BACKUP/`. |
 | {{ says("BACKUP FAILED") }}, {{ says("NOT ENOUGH SPACE FOR BACKUP") }} | The backup needs 128 KiB plus 8 KiB of free space. | Free space on the drive and try again. |

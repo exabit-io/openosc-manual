@@ -20,7 +20,7 @@ from the converters to memory without the processor doing each copy.
 ### Oscilloscope
 
 | Symptom | Cause | What to do |
-| --- | --- | --- |
+|---------------|-------------|-------------|
 | A tap of AUTO starts Auto Setup, not a reset of the pan. | The default AUTO key is Quick: a tap starts Auto Setup. | Choose Classic under {{ menu("Settings", "Display", "Scope shortcuts", "AUTO key") }}. See {{ ref("settings/display/scope-shortcuts/auto-key", "AUTO key") }} and {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. |
 | The arrows on the Trigger card change how much is captured before the trigger. | From version 0.21.7 the left and right arrows on the Trigger card set the pretrigger. | To pan an existing record, use the Position card, selected with {{ key("F2") }}. See {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }} and {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. |
 | After Back from the F4 hold cursor shortcut, the arrows do not act as you expect. | The arrows move the selected cursor. {{ key("F4") }} selects the next enabled line. | See {{ ref("scope-measure/cursors", "Cursors") }}. |
