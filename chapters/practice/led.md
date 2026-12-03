@@ -1,0 +1,94 @@
+{#! sources: circuits/circuits.yml (led); tools/circuits.py (led_facts); book: The Art of Electronics, third edition, section 12.5.1 (read for the citation; nothing is copied); this manual: safety/limits, safety/current-jacks, dmm-first/which-jack, dmm-first/battery, dmm-functions/current, dmm-functions/dc-voltage, dmm-functions/continuity-diode, dmm-tools/hold !#}
+{% set c = circuits["led"].facts %}
+A light-emitting diode lights when current passes through it in one direction only, and it needs a resistor in
+series to limit that current. This circuit measures the current itself. The multimeter goes into the loop, where
+it is part of the wire, so the current passes through it.
+
+**What it teaches.** That current is measured in series, by putting the meter into the wire; why a diode needs a
+resistor in series; and how the current in a loop follows from the battery's voltage and the resistor.
+
+{{ circuit("led", "An LED and its resistor, in one loop with the battery. The gap in the loop is where the multimeter goes, so that the current passes through it.") }}
+
+### What you need
+
+{{ bom("led") }}
+
+You also need the multimeter and its two test leads. The LED has a flat side on its rim. The flat side is the
+cathode, which goes toward the battery's negative side. A shorter leg on that side marks it too.
+
+### Build it
+
+How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+
+1. Push **R1** into the breadboard, with one leg in row A and the other in row B.
+2. Push the LED in with its anode, the leg away from the flat side, in row C. Its cathode, on the flat side, goes into
+   row D. If in doubt, test the LED alone with the diode test, with the battery disconnected, as in
+   {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
+3. Leave rows B and C apart for now. With that gap open, no current flows and the LED stays dark.
+4. Connect the battery last. Its red wire goes to row A, the free leg of **R1**, and its black wire to row D, the
+   cathode of **D1**.
+
+::: {.callout .safety}
+Check the LED's direction before you connect the battery. A reversed LED does not light, and at this supply it can
+be damaged.
+:::
+
+### Measure the current
+
+The current is measured in series, so the circuit has to be opened where the meter goes. Read
+{{ ref("safety/current-jacks", "Measuring current safely") }} before you start.
+
+1. Disconnect the battery's red wire from row A.
+2. Plug the black lead into COM and the red lead into the mA jack, as in
+   {{ ref("dmm-first/which-jack", "Which jack, which function") }}. Press {{ key("F3") }} for current, then
+   {{ key("F4") }} for the mA jack, as in {{ ref("dmm-functions/current", "Current") }}. The top left shows
+   {{ says("DC") }}, and the hint reads {{ says("COM+mA") }}. The current here is far below what the mA jack is built
+   for. What each jack takes is in {{ ref("safety/limits", "What the inputs can take") }}.
+3. Touch the red test lead to row B and the black test lead to row C. Together they close the gap, and the current
+   now runs through the meter.
+4. Reconnect the battery's red wire to row A. The LED lights, and the reading shows the current.
+5. The current should be {{ c.current }}. If the reading keeps changing, press {{ key("HOLD") }} to freeze it, as in
+   {{ ref("dmm-tools/hold", "The four HOLD modes") }}.
+6. Disconnect the battery again, take the test leads out of the gap, and move the red lead back to the VΩHz jack, as in
+   {{ ref("safety/current-jacks", "Measuring current safely") }}. Do this every time.
+
+### What the numbers mean
+
+The current is the battery's voltage, less the LED's forward drop, divided by the resistor. The parts give:
+
+| What | Worked out from the parts |
+| --- | --- |
+| Current through the LED and the resistor | {{ c.current }} |
+| Voltage across the LED, its forward drop | {{ c.forward }} |
+
+The forward drop is a typical figure for this kind of LED, not a measured one. It depends on the LED and on the
+current through it. A lower drop gives a higher current, so your reading will differ from the figure above.
+
+To measure the drop, first close the gap with a jumper wire between rows B and C, so that the loop is whole again.
+Then reconnect the battery's red wire to row A, with the red lead in VΩHz. The LED lights. Set DC volts as in
+{{ ref("dmm-functions/dc-voltage", "DC voltage") }}, and touch the red test lead to row C, the anode, and the black
+test lead to row D, the cathode. The reading is the LED's forward drop. Then disconnect the battery and take the jumper
+wire out. Do not use the diode test on the circuit
+while the battery is connected. Use it on the LED alone, with the battery disconnected, as in
+{{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
+
+### When it goes wrong
+
+- **The LED stays dark.** Check its direction first. The flat side goes to row D, toward the battery's negative
+  side. Then check the battery and the gap: the test leads must touch rows B and C.
+- **The reading is zero, or the screen shows no current.** The gap is open, or the red lead is in the wrong jack. The
+  screen names the jacks in use, as in {{ ref("dmm-first/which-jack", "Which jack, which function") }}.
+- **The current jack stops giving a reading.** Its fuse may have blown. Read
+  {{ ref("safety/current-jacks", "If a fuse has blown") }}.
+- **The battery is shorted through the meter.** A red lead in the mA jack across the battery is a short through the
+  fuse. Move the red lead back to the VΩHz jack before you touch the battery.
+- **The current is much larger than you expect.** The resistor is missing. Without it nothing limits the current,
+  and the fuse is at risk. Put **R1** back before you measure again.
+
+::: {.callout .try}
+Replace **R1** with a larger resistor from the resistor pack in the shopping list. A smaller one would let more
+current through the LED. Before you measure, work out the new current: the battery's voltage less the LED's forward
+drop, divided by the new resistance. Then measure it with the same setting.
+:::
+
+**Read more.** {{ book("led") }}.
