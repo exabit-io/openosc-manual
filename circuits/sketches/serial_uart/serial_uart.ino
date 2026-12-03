@@ -6,8 +6,8 @@
 // Upload from a computer, then unplug the board and power it from a USB power bank.
 // Some power banks switch themselves off when the load is as small as this board.
 //
-// A 16 MHz board asked for 115200 baud really sends at about 117600, 2 % fast. It still
-// decodes, but a measured baud rate may show the higher figure.
+// A 16 MHz board cannot make BAUD exactly: it really sends at about 117600 for BAUD = 115200,
+// 2 % fast. It still decodes, but a measured baud rate may read higher than BAUD.
 //
 // NOT RUN: this sketch has not been compiled for a board or run on one.
 
@@ -20,6 +20,6 @@ void setup() {
 }
 
 void loop() {
-  Serial.println(MESSAGE);  // sends H e l l o, then two line-ending bytes: 0D and 0A
+  Serial.println(MESSAGE);  // sends MESSAGE, then two line-ending bytes: 0D and 0A
   delay(LINE_MS);           // wait before the next line
 }

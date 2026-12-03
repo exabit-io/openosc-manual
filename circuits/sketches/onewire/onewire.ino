@@ -9,8 +9,8 @@
 // Upload from a computer, then unplug the board and power it from a USB power bank.
 // Some power banks switch themselves off when the load is as small as this board.
 //
-// The temperature is also printed at 115200 baud, so you can check the wiring with the
-// Serial Monitor before any probe is connected.
+// The temperature is also printed at MONITOR_BAUD (set below), so you can check the wiring
+// with the Serial Monitor before any probe is connected.
 //
 // NOT RUN: this sketch has not been compiled for a board or run on one.
 
