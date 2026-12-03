@@ -8,7 +8,7 @@
 // Some power banks switch themselves off when the load is as small as this board.
 //
 // The bytes in MESSAGE are sent one after another, with a pause of BYTE_PAUSE_US after each.
-// Because of the pauses, the decoder lists each byte on its own row.
+// BYTE_PAUSE_US is longer than the decoder's Pause row, so it lists each byte on its own row.
 // The board's own LED shares D13, so it may glow faintly. That is expected.
 //
 // NOT RUN: this sketch has not been compiled for a board or run on one.
