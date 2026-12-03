@@ -27,3 +27,6 @@ shots:
   scope-first-look:
     keys: "m"
     alt: The oscilloscope screen with a yellow sine wave on channel 1 and a blue square wave on channel 2.
+  safety-current-a:
+    keys: "3"
+    alt: The multimeter screen set to DC current on the large jack. The line above the reading, next to DC, names the jacks to use, COM and 10A.

@@ -1,0 +1,65 @@
+{#! sources: zoyi:safety instructions (PDF p5-6), probe safety (PDF p13); wiki:USB-and-Remote-Mode !#}
+**Mains** is the electricity in the wall sockets of a building, and in the wiring behind them. It is
+not a place to learn with this instrument, and this manual contains no mains measurements. Whatever
+the markings beside the jacks allow, do not measure mains while you are learning.
+
+The reasons:
+
+- Mains is far above the level at which the manufacturer warns of serious harm to the body:
+  25 V AC or 36 V DC.
+- The ground clips of the two oscilloscope probes are joined to each other. In the manufacturer's
+  words: "The ground line between the two channels is the same, and during measurements, the ground
+  clip is always grounded or connected to the same potential."
+- With the USB cable plugged into a computer, the probe ground and the inputs are tied to the
+  computer's ground. See {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
+
+::: {.callout .jargon}
+**Ground** is the point that voltages in a circuit are measured from. On this instrument it is the
+metal clip on each probe lead. A **live** point is one that has a voltage on it, measured from
+ground.
+:::
+
+### The ground clip and a live point
+
+The ground clip is not just a second contact that you may put anywhere. It is joined to the other
+channel's clip, and to the USB port. Clip it to a point that is not at ground, and current can flow
+through the instrument and whatever it is plugged into.
+
+::: {.callout .safety}
+**Never** let a probe's ground wire touch high voltage. The manufacturer forbids it while the USB
+cable is connected for charging: it can damage the instrument and injure you. Measuring a circuit
+with a different ground, such as mains-powered equipment, with the USB cable connected to a computer
+can short that voltage through the instrument and the computer. That can damage both and is
+dangerous. **Never measure mains voltages with the USB cable connected.**
+:::
+
+Do not read this as permission to probe mains on battery power. Nothing in the manufacturer's
+manual or in OpenOSC says that it is safe.
+
+### What to practise on instead
+
+These give you real signals and real readings, with no mains wiring in reach:
+
+1. **Batteries.** AA, AAA or a 9 V block. Start with
+   {{ ref("dmm-first/battery", "Measure a battery") }}.
+2. **USB power from a power bank**, through a small breakout board that brings its wires out.
+3. **The output of a plug-in adapter**, the low-voltage cable, never its plug or the socket. Read
+   the label first: use it only if it is a DC output below 36 V, or an AC output below 25 V.
+4. **The instrument's own generator**, into its own oscilloscope. See
+   {{ ref("generator/what-for", "What a signal generator is for") }}.
+
+::: {.callout .safety}
+Before you probe the output of an adapter or any other powered circuit, unplug the instrument's USB
+cable and run on battery.
+:::
+
+### Cautions for any voltage above 25 V AC or 36 V DC
+
+Keep your fingers behind the protective collar of the probe, and do not touch the metal tip. When you
+use an oscilloscope probe, make sure the cover of the USB port is firmly closed, so that you cannot
+touch its bare metal.
+
+::: {.callout .try}
+Collect the plug-in adapters you own and read their labels. For each, find the line that gives the
+output. Which would you be willing to use as a practice supply?
+:::

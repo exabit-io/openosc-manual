@@ -1,0 +1,9 @@
+{#! sources: zoyi:safety instructions (PDF p5-6); wiki:USB-and-Remote-Mode !#}
+Learn on low voltage: batteries, USB power and small boards that run from them. Mains electricity,
+the power in your wall sockets, is another matter, and so is anything connected to it. The
+manufacturer warns that a DC voltage higher than 36 V, or an AC voltage higher than 25 V, may cause
+serious harm to the human body. Be careful to avoid electric shock.
+
+This chapter is about knowing which is which: what each input can take, why this manual does no
+mains measurements, why the USB cable matters, how to measure current without blowing a fuse, and
+how to look after the battery. Read it before you clip a probe to anything.

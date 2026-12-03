@@ -1,0 +1,77 @@
+{#! sources: wiki:Multimeter; zoyi:multimeter input terminals and jack labels (PDF p28), current measurement (PDF p29-30), fuse replacement (PDF p34), warranty (PDF p2); src:src/application/instruments/meter_keys.cpp; src:include/openosc/measurement/dmm/terminals.hpp; screenshot safety-current-a !#}
+**Current** is how much electricity flows through a wire. To measure it, the meter has to be part of
+the wire: you break the circuit and let the current run through the meter. Measuring voltage is the
+opposite: you touch two points and the circuit stays as it was.
+
+That difference is why current is the easiest way to blow a fuse, or worse. If you hold the leads
+across a battery or a supply, as you would to measure voltage, while a lead is in a current jack, you
+are applying a voltage in current mode. The manufacturer strictly prohibits that.
+
+::: {.callout .jargon}
+Measuring **in series** means the meter sits in the path of the current, like a link added to a
+chain. A **fuse** is a part that melts and opens the path when too much current flows.
+:::
+
+### The two current jacks
+
+There are two current jacks: **mA** for small currents and **10A** for larger ones. The black lead
+always stays in **COM**. What each is rated for is in
+{{ ref("safety/limits", "What the inputs can take") }}. If you do not know how big the current is,
+the manufacturer says to try the **10A** jack first, then choose the jack and range from what you
+read.
+
+The screen tells you which jacks the selected function uses: {{ says("COM+10A") }} for the large
+jack, {{ says("COM+mA") }} for the small one, and {{ says("COM+V") }} for everything else.
+
+{{ shot("safety-current-a", "DC current on the large jack. The line above the reading, next to DC, names the jacks to use.") }}
+
+### Measuring current safely
+
+1. Switch off the power of the circuit you want to measure.
+2. Take the probes off anything they are touching.
+3. Plug the black lead into **COM** and the red lead into **10A**, or **mA** if you are sure the
+   current is small enough.
+4. Press {{ key("F3") }} for current. For the **mA** jack, press {{ key("F4") }} after that.
+   Pressing the same key again switches between DC and AC. Check that the screen names the same jacks
+   as the ones you plugged into.
+5. Open the circuit: disconnect one wire where you want to measure.
+6. Connect the two probes in the gap, so that the current has to pass through the meter.
+7. Switch the circuit on and read the value.
+8. Switch the circuit off, then take the probes away.
+9. **Move the red lead back to the V jack.** Do this every time.
+
+A red lead left in a current jack turns your next voltage measurement into a voltage applied across a
+current jack.
+
+For a full walk-through with a battery, a resistor and an LED, see
+{{ ref("dmm-functions/current", "Current") }}.
+
+::: {.callout .safety}
+Never apply a voltage in current mode. Never let the current exceed what the jack is rated for. Both
+can damage the instrument and endanger you.
+:::
+
+### If a fuse has blown
+
+{% if board.id == "zt706s" %}
+The manufacturer's warranty does not cover blown fuses. To replace one:
+
+1. Remove the test leads and switch the instrument off.
+2. Unscrew the four screws on the back cover and take the cover off.
+3. Take out the old fuse and fit a new one of the same model.
+4. Refit the back cover and tighten the screws.
+
+The manufacturer's manual does not state the ratings of the fuses, so read the markings on the old
+one and replace it with the same. Apart from the battery and the fuses, the manufacturer says not to
+repair or change the instrument unless you are qualified to do it and have the calibration, testing
+and maintenance instructions.
+{% else %}
+No manufacturer's manual for the {{ board.label }} was available, so how to open it, and which fuses
+it uses, are not given here.
+{% endif %}
+
+::: {.callout .try}
+With no leads connected, press {{ key("F3") }} and read the jack line. Press {{ key("F4") }} and read
+it again. Then press {{ key("F1") }} and see it return to {{ says("COM+V") }}. You now know what the
+screen expects before you ever plug a lead in.
+:::
