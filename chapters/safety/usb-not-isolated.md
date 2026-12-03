@@ -1,4 +1,4 @@
-{#! sources: wiki:USB-and-Remote-Mode; wiki:Multimeter; zoyi:safety instructions (PDF p6) !#}
+{#! sources: wiki:USB-and-Remote-Mode; wiki:Multimeter; zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p6), multimeter extended functions (ZT-703S manual, PDF p32) !#}
 The USB port is **not isolated** from the measurement inputs. While the cable is plugged into a
 computer, the probe ground and the inputs are tied to the computer's USB ground. This is easy to
 forget, and forgetting it can damage the instrument and the computer, and can be dangerous.
@@ -12,6 +12,12 @@ instrument's measurement side and its USB side are not.
 
 Any time the USB cable is plugged in: to move files, to use {{ ref("computer/remote", "remote control") }},
 or to charge. Think of every ground clip as a wire running to the computer.
+{% if board.id == "zt703s" %}
+
+The multimeter's serial output is a second way to a computer, and it also shares the probe's ground
+(manufacturer's manual, page 28): read the caution under "Send readings to a computer" in
+{{ ref("dmm-tools/logging", "Logging to a file") }} before you use it.
+{% endif %}
 
 ::: {.callout .safety}
 Measuring a circuit with a different ground potential, such as mains-powered equipment, a car or

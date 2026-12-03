@@ -37,23 +37,18 @@ parts:
           - id: limits
             title: What the inputs can take
             brief: The maximum voltage of every input and jack and the measurement category, exactly as the manufacturer rates them, as a table. Explain what the category means in two sentences. Never round a limit up.
-            sources: [zoyi:specifications, zoyi:safety]
+            sources: [zoyi:specifications, zoyi:safety, board:markings]
             open:
-              - "ZOYI conflict, mA jack: the case label says 250mA MAX; the manual's jack table says ≤660mA and the mA ranges go to 660.00 mA (PDF p28, p37). safety/limits prints the marking as the limit and states the disagreement (ruling F1)."
-              - "ZT703S: no manufacturer's manual, so jack ratings, CAT rating, fuses and the oscilloscope input maximums are missing."
-              - "ZT703S: shared safety text says \"the manufacturer says/warns\" but quotes the ZT-706S manual; reword for the ZT703S when its manual arrives."
+              - "ZT706S mA jack: the case of a real ZT-706S reads 250V MAX, 600mA MAX, FUSED (board:markings, seen on an instrument). The ZT-706S manual's drawing shows 250mA MAX (the ZT-703S drawing) and its jack table ≤660mA (PDF p28). safety/limits prints the case marking from the board file."
+              - "ZT703S: the jack markings come from the ZT-703S manual's drawing (PDF p28) and the manufacturer's product picture; nobody on the project has read them off a ZT-703S (markings_seen: manual), so the text tells the reader to check their own instrument."
           - id: mains
             title: Mains electricity
             brief: Why a beginner should not probe mains-powered circuits with this instrument, and what to practise on instead (batteries, USB power, low-voltage adapters). The oscilloscope ground clip and what happens if it touches a live point.
             sources: [zoyi:safety, wiki:USB-and-Remote-Mode]
-            open:
-              - "ZT703S: the probe-ground and USB-cover cautions come from the ZT-706S manufacturer's manual; none for the ZT-703S is available."
           - id: usb-not-isolated
             title: The USB port is not isolated
             brief: The USB port shares its ground with the measurement inputs. What that means while the instrument is plugged into a computer or charger, with one concrete example of a short circuit through the ground lead, and the rule to follow.
             sources: [wiki:USB-and-Remote-Mode, wiki:Multimeter, zoyi:safety]
-            open:
-              - "ZT703S: the charging caution comes from the ZT-706S manufacturer's manual."
           - id: current-jacks
             title: The current jacks
             brief: Why measuring current is the easiest way to blow a fuse or worse, the rule (move the red lead back to V when you finish), and what the screen's jack hint is for.
@@ -61,7 +56,6 @@ parts:
             open:
               - "The ratings of the fuses are not stated by any source."
               - "No screenshot of the milliamp screen (COM+mA): the emulator's F4 always selects millivolts."
-              - "ZT703S: jack ratings, fuses and how to open the case are unknown; the jack names are taken from the firmware's jack hint, not from the case."
           - id: battery
             title: Battery and charging
             brief: Charging, the low-battery cutoff and countdown, storing the instrument.
@@ -69,7 +63,6 @@ parts:
             open:
               - "No screenshot of the low-battery message or of the charging indicator: the emulator cannot set the battery state."
               - "The red light in the power key comes from the ZOYI manual, written for the factory firmware; not checked under OpenOSC."
-              - "ZT703S: battery type, replacement, storage temperature and humidity, and the charging light are unknown."
       - id: tour
         title: A tour of the instrument
         sections:

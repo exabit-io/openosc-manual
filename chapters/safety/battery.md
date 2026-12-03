@@ -1,10 +1,8 @@
-{#! sources: zoyi:battery charging, storage and replacement (PDF p33-34), safety instructions (PDF p6), specifications (PDF p35); wiki:Settings-Menu (Battery display); wiki:FAQ (CHG); src:include/openosc/power/battery.hpp; src:src/application/power_policy.cpp; src:src/ui/components/battery_indicator.cpp !#}
+{#! sources: zoyi:battery charging, storage and replacement, fuse replacement (ZT-703S manual, PDF p33-34; ZT-706S manual, PDF p33-34), safety instructions (both manuals, PDF p6), specifications (both manuals, PDF p35); wiki:Settings-Menu (Battery display); wiki:FAQ (CHG); src:include/openosc/power/battery.hpp; src:src/application/power_policy.cpp; src:src/ui/components/battery_indicator.cpp !#}
 The instrument runs on a rechargeable lithium battery. Charge it before your first session, look at
 the indicator now and then, and read this page before you put the instrument away for months.
 
-{% if board.id == "zt706s" %}
-It takes one **18650** lithium battery.
-{% endif %}
+It takes one **18650** lithium battery (manufacturer's manual, page 31).
 
 ### Reading the indicator
 
@@ -25,10 +23,8 @@ Volts or Percent
 2. Plug the other end into a 5 V USB adapter, or into a USB port of a computer.
 3. Watch the indicator: it shows charging.
 
-{% if board.id == "zt706s" %}
 The manufacturer also says that the red light in the power key is on while charging, and flashes or
-goes out when the battery is full.
-{% endif %}
+goes out when the battery is full (page 29).
 
 ::: {.callout .safety}
 While the USB cable is connected for charging, the probe's ground wire must never touch high voltage.
@@ -57,9 +53,8 @@ If you will not use it for a long time, such as more than six months:
 
 1. Charge it to between 50 % and 70 %.
 2. Store it somewhere cool and dry.
-{% if board.id == "zt706s" %}
-3. Keep the storage temperature between -20 °C and 60 °C, and the humidity below 80 %.
-{% endif %}
+3. Keep the storage temperature between -20 °C and 60 °C, and the humidity below 80 % (manufacturer's
+   manual, pages 30 and 31).
 
 ::: {.callout .safety}
 If the lithium battery shows rust, leaks or swells, remove it at once and dispose of it.
@@ -67,16 +62,11 @@ If the lithium battery shows rust, leaks or swells, remove it at once and dispos
 
 ### Replacing the battery
 
-{% if board.id == "zt706s" %}
 A lithium battery wears out. If the time it lasts has dropped noticeably, the manufacturer says to
-replace it with the same model of 18650 lithium battery. Open the back as for a fuse
+replace it with the same model of 18650 lithium battery (page 30). Open the back as for a fuse
 ({{ ref("safety/current-jacks", "The current jacks") }}), and fit the new one the right way round.
 
 Do not use the instrument with the front or back cover open.
-{% else %}
-No manufacturer's manual for the {{ board.label }} was available, so the battery type and how to
-change it are not given here. Do not use the instrument with the front or back cover open.
-{% endif %}
 
 ::: {.callout .try}
 Change {{ menu("Settings", "Display", "Battery") }} to **Volts** and note the number. Charge for ten
