@@ -76,6 +76,15 @@ Look at channel 1 first.
 
 Connect nothing else to the generator's output, ever.
 
+### The small computer board
+
+Some circuits here use a small computer board, an Arduino Uno or Nano. Both have the same pins. A Nano sits in the
+breadboard, across the centre gap, with its pins in the rows. A Uno does not fit a breadboard, so it stands beside it,
+and you reach its pins with jumper wires from its sockets. Either way, run it from a USB power bank while you measure,
+not from a computer. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} before you connect a
+computer to anything here. The sketches in {{ ref("practice/sketches", "The sketches") }} have not yet been run on
+either board.
+
 ### Stay safe while you build
 
 - Use only the 9 V battery or the instrument's own generator. No circuit here needs mains, and nothing from a wall socket
