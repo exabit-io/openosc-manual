@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (timer-astable); tools/circuits.py (astable_facts); book: The Art of Electronics, third edition, section 7.1.3, page 428 (read for the citation; nothing is copied); this manual: scope-trigger/edge, scope-measure/readouts, scope-measure/counter, scope-controls/roll, scope-first/probe !#}
+{#! sources: circuits/circuits.yml (timer-astable); tools/circuits.py (astable_facts); book: The Art of Electronics, third edition, section 7.1.3, page 428 (read for the citation; nothing is copied); this manual: scope-trigger/edge, scope-measure/readouts, scope-measure/counter, scope-measure/xy-reference, scope-controls/roll, scope-first/probe !#}
 {% set c = circuits["timer-astable"].facts %}
 The 555 is a small chip that makes pulses. Wired like this, it needs no input: it switches its output
 on and off by itself for as long as it has power. Two resistors and one capacitor set how fast.
@@ -53,21 +53,25 @@ channel 2 lines up with an edge of channel 1.
 
 ### Count it instead of estimating it
 
-The frequency in the readouts comes from the picture. The frequency counter measures the signal
-itself: see {{ ref("scope-measure/counter", "The frequency counter") }}. Compare the two numbers.
+1. Show the frequency counter, as in {{ ref("scope-measure/counter", "The frequency counter") }}.
+2. Compare its reading with the frequency from the picture. The two frequencies agree closely: the counter
+   measures the signal itself, and the picture only estimates it.
 
 ### See how steady it is
 
-Switch on persistence, as in {{ ref("scope-measure/xy-reference", "XY mode, reference traces and persistence") }}. Each new trace is then drawn
-over the old ones instead of replacing them. The edges of channel 1 that are far from the trigger point
-grow a little thicker: the timer does not take exactly the same time for every cycle.
+1. Switch on persistence, as in
+   {{ ref("scope-measure/xy-reference", "XY mode, reference traces and persistence") }}. Each new trace is then drawn
+   over the old ones instead of replacing them.
+2. Look at the edges of channel 1 that are far from the trigger point. They grow a little thicker: the timer does
+   not take exactly the same time for every cycle.
+3. Switch persistence off again, so that the picture stands still.
 
 ### Slow it down until you can see it
 
 1. Disconnect the battery.
-2. Swap C1 for the 10 µF capacitor. This kind has a plus side and a minus side: the leg beside the
-   stripe is minus and goes to ground.
-3. Put the 1 kΩ resistor and the LED in a chain from pin 3 to ground. The LED's shorter leg goes to
+2. Swap C1 for the larger electrolytic capacitor from the variations in the parts list. This kind has a plus
+   side and a minus side: the leg beside the stripe is minus and goes to ground.
+3. Put the resistor from the variations and the LED in a chain from pin 3 to ground. The LED's shorter leg goes to
    ground.
 4. Connect the battery. The LED now blinks: one cycle takes about {{ c.blink_period }}.
 5. A signal this slow suits Roll mode, where the trace moves across the screen like a paper chart:
@@ -84,8 +88,8 @@ grow a little thicker: the timer does not take exactly the same time for every c
   wires are swapped.
 
 ::: {.callout .try}
-Swap R2 for a 100 kΩ resistor. Work out the new frequency before you look: the output is high for
-0.693 × (R1 + R2) × C1 and low for 0.693 × R2 × C1. Then measure it.
+Swap R2 for a resistor ten times its value, from the same pack. Before you measure, say whether the high
+time gets longer or shorter, and why. Then measure it and compare it with the high time above.
 :::
 
 **Read more.** {{ book("timer-astable") }}.
