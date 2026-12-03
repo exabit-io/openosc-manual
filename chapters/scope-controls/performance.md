@@ -82,7 +82,9 @@ The offset corrections for it are measured in {{ ref("calibration", "Calibration
 The row on the Performance page shows what is in force. It reads {{ says("On, active") }} when interleave runs. When
 interleave waits for a condition, the row names the reason, such as {{ says("CH2 on") }}, {{ ref("scope-controls/roll", "Roll") }} or {{ says("run mode") }}. The
 automatic setting waits during Roll.{% if board.id == "zt703s" %} On the ZT-703S it also waits while the generator
-streams from its DAC.{% endif %}
+streams from its DAC.
+{% endif %}
+
 
 ### When it goes wrong
 
