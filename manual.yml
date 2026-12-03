@@ -169,10 +169,16 @@ parts:
             title: Find a broken wire
             brief: Continuity with the beeper on a cable or fuse. What "open" looks like on screen. The most used multimeter function in practice.
             sources: [wiki:Multimeter]
+            open:
+              - "The resistance at which the buzzer sounds is not in the sources; the text does not give one."
+              - "No source says what an open path reads in continuity. The text says OL from the overload rule; a picture of a real open loop is missing."
           - id: which-jack
             title: Which jack, which function
             brief: One table mapping every function to its key and jacks, and the on-screen jack hint. Close with the habit of returning the red lead to V.
             sources: [wiki:Multimeter]
+            open:
+              - "ZT-703S jack labels: no source here prints them; the text uses the ZT-706S printing for the V jack."
+              - "COM+mA hint and the milliamp screens: no emulator key reaches a milliamp function (F4 always selects millivolts), so the hint is from src/measurement/dmm/terminals.hpp."
       - id: dmm-functions
         title: Every multimeter function
         brief: Chapter text. One section per function, each with what it is for, when to use it, how, and what can go wrong.

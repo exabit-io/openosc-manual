@@ -30,3 +30,12 @@ shots:
   safety-current-a:
     keys: "3"
     alt: The multimeter screen set to DC current on the large jack. The line above the reading, next to DC, names the jacks to use, COM and 10A.
+  dmm-continuity:
+    keys: "2,2"
+    alt: The multimeter screen in continuity mode, with a reading in ohms.
+  dmm-continuity-open:
+    keys: "2,2,o"
+    alt: The multimeter screen in continuity mode showing OL.
+  dmm-ohms-mega:
+    keys: "2,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up"
+    alt: The multimeter screen measuring resistance in megohms.
