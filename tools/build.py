@@ -41,6 +41,7 @@ REPO = Path(__file__).resolve().parents[1]
 MANUAL = REPO
 WEASYPRINT = "70.0"
 PAGES = {"a4": ("A4", "A4"), "letter": ("Letter", "letter")}
+LONG_SCREEN_TEXT = 20  # characters
 PANDOC_FROM = "markdown+smart+bracketed_spans+fenced_divs+implicit_figures+inline_notes+pipe_tables+definition_lists"
 
 
@@ -90,6 +91,7 @@ class Book:
         self.out = REPO / "build" / board
         self.catalog = shots.load_catalog(board)
         self.used_shots, self.stubs, self.stale = set(), [], []
+        self.outside = []  # per page size: what tools/pdf.py found beyond the page
         self.features = None  # the board's inventory, built when a chapter derives its sections from it
         # "{#" opens a Pandoc heading attribute ({#sec-id}), so Jinja2 comments use {#! ... !#} here.
         self.env = jinja2.Environment(
@@ -120,13 +122,17 @@ class Book:
     @staticmethod
     def menu(*path):
         """A path through menus: menu("Settings", "Display", "Brightness")."""
-        return "[" + " › ".join(path) + "]{.menu}"
+        # No-break spaces inside an item and before each arrow, an ordinary space after it: a long path
+        # may wrap, but only after an arrow.
+        return "[" + " › ".join(item.replace(" ", " ") for item in path) + "]{.menu}"
 
     @staticmethod
     def says(text):
         """Text exactly as the screen shows it. Raw HTML, so Pandoc's typography leaves it alone: the screen's
         TRIG'D keeps its straight apostrophe and -- stays two hyphens."""
-        return f'`<span class="screen-text">{html.escape(text, quote=False)}</span>`{{=html}}'
+        # A long message may wrap at its spaces (class "long"): unbreakable, it pushes a table off the page.
+        name = "screen-text long" if len(text) > LONG_SCREEN_TEXT else "screen-text"
+        return f'`<span class="{name}">{html.escape(text, quote=False)}</span>`{{=html}}'
 
     def ref(self, target, text):
         """A link to another chapter or section by its id in manual.yml; the PDF adds the page number."""
@@ -280,9 +286,31 @@ class Book:
             height = {"letter": "11in"}[page]
             (self.out / f"page-{page}.css").write_text(f"@page {{ size: {size}; }}\n.cover {{ height: {height}; }}\n")
         target = f"{self.name}-{label}.pdf"
-        run(["weasyprint", "print.html", target, "--stylesheet", f"page-{page}.css"], cwd=self.out,
-            env={**os.environ, "SOURCE_DATE_EPOCH": str(self.epoch)})
+        # tools/pdf.py renders with WeasyPrint as a library and then looks at every page for text or
+        # pictures beyond the page's content area. Status 3: the PDF is written, but something sticks out.
+        command = [weasyprint_python(), str(MANUAL / "tools/pdf.py"), "print.html", target,
+                   "--stylesheet", f"page-{page}.css", "--report", f"layout-{page}.json"]
+        result = subprocess.run(command, cwd=self.out, env={**os.environ, "SOURCE_DATE_EPOCH": str(self.epoch)},
+                                capture_output=True, text=True)
+        if result.returncode == 3:
+            self.outside.append(f"{label}:\n{result.stdout.rstrip()}")
+        elif result.returncode != 0:
+            fail(f"tools/pdf.py failed with status {result.returncode}\n{result.stderr.strip()}")
         return self.out / target
+
+
+def weasyprint_python():
+    """The Python that WeasyPrint is installed for: the interpreter in the first line of its command.
+    With `pip install` that is this Python; with `pipx install` it is the one of WeasyPrint's own venv."""
+    command = shutil.which("weasyprint")
+    if not command:
+        fail("weasyprint is not installed")
+    first = Path(command).read_bytes().split(b"\n", 1)[0].decode(errors="replace")
+    if first.startswith("#!"):
+        interpreter = first[2:].strip().split()[0]
+        if Path(interpreter).exists():
+            return interpreter
+    return sys.executable
 
 
 def check_weasyprint(strict):
@@ -316,6 +344,9 @@ def build(board, formats, release, any_weasyprint):
           f"{len(book.stale)} stale (build/{board}/worklist.json)")
     for path in outputs:
         print(f"  {path.relative_to(REPO)}  ({path.stat().st_size // 1024} KiB)")
+    if book.outside:
+        fail(f"{board}: text or pictures reach beyond the page (see build/{board}/layout-*.json):\n"
+             + "\n".join(book.outside))
     return outputs
 
 
