@@ -1,4 +1,4 @@
-{#! sources: zoyi:Main Interface (PDF p. 7); zoyi:Safety Instructions (PDF pp. 5-6); zoyi:Oscilloscope Mode Main Interface (PDF pp. 8-10); zoyi:Signal Generator Operation Guide (PDF pp. 24-25); zoyi:Multimeter Input Terminal (PDF p. 28); zoyi:Measuring AC and DC Current (PDF p. 29); zoyi:Battery Charging (PDF p. 33); src:include/openosc/measurement/dmm/terminals.hpp; wiki:Multimeter; wiki:USB-and-Remote-Mode; wiki:Home (caution) !#}
+{#! sources: zoyi:Main Interface (PDF p. 7); zoyi:Safety Instructions (PDF pp. 5-6); zoyi:Oscilloscope Mode Main Interface (PDF pp. 8-10); zoyi:Signal Generator Operation Guide (PDF pp. 24-25); zoyi:Multimeter Input Terminal (PDF p. 28); zoyi:Measuring AC and DC Current (PDF p. 29); zoyi:Battery Charging (PDF p. 33); src:include/openosc/measurement/dmm/terminals.hpp; wiki:Multimeter; wiki:USB-and-Remote-Mode; wiki:Home (caution); board:markings (the cover of the generator and USB ports) !#}
 A **jack** is a socket in the case. A lead or a probe plugs into it. Which jack you use depends on what
 you are measuring. A lead in the wrong jack gives a wrong reading. With the current jacks it can also
 damage the instrument and endanger you. Read {{ ref("safety/current-jacks", "The current jacks") }}
@@ -53,6 +53,10 @@ circuit under test. Disconnect the test probes and the circuit before changing t
 
 The generator sends its signal out of the **Signal Generator Output Port**. You plug a lead in there to
 feed the signal into something else.
+{% if board.markings.generator is defined %}
+On the {{ board.label }} it is under the rubber cover on the right side, beside the USB port. The cover
+is marked **{{ board.markings.generator }}** and **USB**.
+{% endif %}
 
 ::: {.callout .safety}
 Do not apply any external voltage to the signal generator output port. The caution is in
