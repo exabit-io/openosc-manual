@@ -1,0 +1,82 @@
+{#! sources: wiki:Screenshots-and-Captures; wiki:Third-Party-Applications; src:src/data/recorders.cpp; src:src/data/csv.cpp; src:include/openosc/data/csv.hpp; src:src/application/captures.cpp; src:src/application/instruments/scope_keys.cpp; locales/en.json !#}
+A **saved waveform** is a file holding a copy of the oscilloscope's record: the numbers behind the picture on the screen, not the
+picture itself. Use one when you want to measure a trace on a computer, compare two saved waveforms, or keep a signal for later.
+A saved waveform file is larger than a screenshot, so the instrument saves it in a compressed form.
+
+**You need:** the {{ board.label }} with a waveform on the screen, and, to open the saved file, a computer with a
+decompression tool and a spreadsheet.
+
+### Saving a waveform
+
+1. Set up the oscilloscope so the waveform you want is on the screen. The record the screen shows is the one that is saved, so the
+   trace you see is the trace in the file.
+2. On the oscilloscope, press {{ key("F4") }} to open the **ANALYZE** panel, when no cursor is on the screen. (With cursors
+   shown, {{ key("F4") }} works on the cursor lines instead.) {{ ref("tour/panels", "How every menu works") }}
+   explains how the panels open.
+3. Choose **Save waveform CSV.gz** for a spreadsheet-friendly file, or **Save waveform RAW.gz** for the raw samples.
+4. Wait until the save is finished. The instrument writes the file while it runs, and a second save cannot start until the
+   first one has finished.
+
+The file goes into the **CAPTURES** folder, `/openosc/CAPTURES`. Its name has a number:
+
+| Choice | File name |
+| --- | --- |
+| Save waveform CSV.gz | `CAPnnnnn.CSV.GZ` |
+| Save waveform RAW.gz | `CAPnnnnn.RAW.GZ` |
+
+Both are compressed. A file that ends in `.GZ` is a gzip archive: you must decompress it on a computer before you can
+read the data. A long record needs room on the storage, and a save that does not fit says so.
+
+### What the files contain
+
+After decompression, the **CSV** file is text. It begins with a few lines that start with `#`. They describe the saved waveform:
+a timestamp in microseconds from the instrument's own counter (not a date or a time of day), the sample rate, the channels,
+and where the trigger was. Then comes a line of column names:
+
+`index,time_seconds,ch1_code,ch2_code,ch1_volts,ch2_volts`
+
+After that each line is one sample: its number, its time in seconds, the raw code of each channel, and the voltage of each
+channel. Open the decompressed file in a spreadsheet and the table is there. The `#` lines are the description of the saved waveform
+and can be skipped when you read the table.
+
+The **RAW** file is not text. It holds the samples in the form the instrument stores them, and it needs a viewer. The
+OpenOSC RAW Viewer, a third-party program for Windows, opens `.RAW` files, and it asks you to extract a `.RAW.GZ` archive
+first. A spreadsheet cannot open a RAW file.
+
+::: {.callout .jargon}
+**Decompress** means unpacking a compressed file so its original contents come back. **Gzip** is the compression used for
+`.GZ` files, and most computers can unpack one with a standard tool.
+:::
+
+### When the save is refused
+
+The instrument checks the free space before it writes. When there is not enough, the screen says how much a save needs and
+how much is free, and it suggests a change: for example, try RAW.gz or a shorter record. If the screen says that the
+waveform workspace is busy, another task is using the memory the save needs, such as writing a picture. Wait a moment and
+try again.
+
+### Managing saved waveforms
+
+Open {{ menu("Settings", "Files & USB", "Waveforms") }} to list the saved waveforms with their names and sizes. Select a file with
+the arrow keys, press {{ key("F3") }} to ask to delete it, then press {{ key("↓") }} to choose the delete answer, and
+{{ key("MENU") }} to confirm. {{ key("F4") }} goes back to {{ menu("Settings", "Files & USB") }}.
+
+The {{ menu("Settings", "Files & USB", "Clear waveforms") }} row is separate from the Waveforms list, as the next row of Files & USB. It deletes all the saved waveforms and asks first. Its
+question opens on Cancel, so a stray press does not delete anything: press {{ key("↓") }} and then {{ key("MENU") }} to confirm.
+While the clear runs, {{ key("F4") }} stops it, and the files already deleted stay deleted.
+
+The list shows the older `.CSV` and `.RAW` exports from earlier firmware as well as the `.GZ` files. You cannot delete a
+saved waveform while a save is still running: finish the save first.
+
+### Copying a saved waveform to a computer
+
+A saved waveform can be copied in two ways. The first is to open {{ menu("Settings", "Files & USB", "Recovery / USB files") }},
+which shows the storage as a USB drive ({{ ref("install/updating", "Updating later") }} describes the Recovery screens), and
+copy the file from the `CAPTURES` folder. The second is a
+program on the computer, which lists the folder and downloads a file by its name with the SCPI `MMEM` commands.
+{{ ref("computer/remote", "Remote control") }} says more about that.
+
+::: {.callout .try}
+Save one CSV.gz file of a slow signal, such as a battery with a switch in its circuit. Copy the file to the computer,
+decompress it, and open it in a spreadsheet. Find the column of voltages and note the highest and lowest values.
+:::
