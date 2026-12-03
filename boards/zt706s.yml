@@ -21,6 +21,48 @@ generator:
 features:
   dac_level_profiles: false
   selectable_interleave: false
+# What is printed on the instrument and on what ships with it, read off a ZT-706S bought in late 2026
+# (the owner's photographs, 2026-12-03). The manufacturer's manual shows a different mA marking in its
+# photograph (250mA MAX) and gives 660 mA in its jack table: the marking on the instrument is the limit.
+markings:
+  v_jack: "600V CAT IV, 1000V CAT III"          # between VΩHz and COM, with an earth symbol
+  ma_jack: "250V MAX, 600mA MAX, FUSED"
+  a_jack: "250V MAX, 10A MAX, FUSED"
+  scope_inputs: "CAT II"                         # between CH1 and CH2 on the top, with a warning triangle; no voltage
+  generator: "GEN"                               # on the rubber cover on the side, which also covers USB
+  back: "CAUTION TO PREVENT DAMAGE OR INJURY INSTALL QUICK ACTING FUSES WITH AMP/VOLT RATINGS SHOWN IN MANUAL"
+  test_leads: "1000V MAX, CAT III, 20A"
+  front: "66000 COUNTS T-RMS"
+probe:                                           # leaflet "P2000 1X&10X Oscilloscope Probe" in the box
+  model: P2060
+  attenuation: "1X and 10X"
+  bandwidth: 60 MHz
+  rise_time: 5.8 ns
+  input_resistance: "1 MΩ / 10 MΩ ±2%"
+  input_capacitance: "10X: 14 pF to 70 pF"
+  max_input: "1X: 150V RMS CAT II & 10X: 300V RMS CAT II"   # falls with frequency above about 50 kHz (rating curve)
+  compensation_range: "10 pF to 35 pF"
+  safety: IEC61010-031
+  cat_ii: >-                                     # the leaflet's own words
+    IEC measurement category II is for measurements performed on circuits directly connected to low
+    voltage installations. Examples are measurements on household appliances, portable tools and similar
+    equipment.
+  combination: >-                                # the leaflet's own words
+    The measurement category of a combination of a PROBE ASSEMBLY and an accessory (an auxiliary to the
+    measurement) is the lower of the measurement categories of the PROBE ASSEMBLY and of the accessory.
+box:                                             # specification table on the box, column "DUAL CHANNEL 50MHz WITH VFC"
+  counts: 66000
+  bandwidth: 50M
+  sampling_rate: 280MS/s
+  storage_depth: 128Kpts
+  screen: 3.5 inch IPS color screen
+  dc_current: 10A
+  ac_current: 10A
+  dc_voltage: 1000V
+  ac_voltage: 750V
+  resistance: 66MΩ
+  capacitance: 100mF
+  frequency: "1MHz (only 100kHz can be measured in AC mode)"
 # The keys as the manual names them: tools/check.py rejects any other name in key("...").
 # The case prints fuller labels on some: HOLD is "HOLD / SAVE", AUTO is "AUTO / RANGE", and REL shares
 # the red power key, which POWER also names (wiki: Controls).
