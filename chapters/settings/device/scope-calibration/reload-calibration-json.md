@@ -4,8 +4,10 @@ Reload calibration JSON reads the scope calibration files again. Use it after yo
 a computer, so the instrument uses the new values without a restart.
 
 **What it does.** It reads the zero, PWM, gain and interleave offset files again and applies them to new captures.
-It does not change any value by itself.{% if board.id == "zt703s" %} The interleave gain & timing profile file
-is read only at start-up, so a changed profile needs a restart.{% endif %}
+It does not change any value by itself.
+{% if board.id == "zt703s" %}
+The interleave gain & timing profile file is read only at start-up, so a changed profile needs a restart.
+{% endif +%}
 
 **When to use it.** Only after you have changed a calibration file on a computer. Do not use it to undo a
 calibration run; use {{ menu("Device", "Scope calibration", "Use factory zero") }} for that.

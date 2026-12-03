@@ -27,9 +27,11 @@ The default is {% if board.id == "zt706s" %}Auto{% else %}Off{% endif %}.
 - **On: CH1 alone.** Interleave runs whenever channel 1 is the only channel on. It works in every
   run mode and on every time per division, Roll included.
 - **Auto.** The instrument decides. {% if board.id == "zt706s" %}It interleaves channel 1 alone at
-  10 or 25 ns/div in the 280/140 run mode. Auto waits during Roll and during internal captures.{% else %}It
+  10 or 25 ns/div in the 280/140 run mode. Auto waits during Roll and during internal captures.
+{% else %}It
   interleaves channel 1 alone at 10 or 25 ns/div in the 200/100 and 280/140 run modes. Auto waits during Roll,
-  during internal captures and while the generator streams.{% endif %}
+  during internal captures and while the generator streams.
+{% endif +%}
 
 The fastest rates are 200 MS/s in 200/100, 280 MS/s in 280/140 and 180 MS/s in 360/90. At slower times
 per division the rates are slower, as usual.
@@ -41,7 +43,9 @@ example `On, waits: CH2 on`. In Auto the row reads `Auto, active` or `Auto, wait
 
 {% if board.id == "zt703s" %}On this model interleave is an addition by OpenOSC. The factory firmware
 does not use it, so treat it as experimental. Without a measured offset, the two converters can leave a
-fine comb on the trace. Measure the offset under {{ menu("Device", "Scope calibration", "Interleave offset") }}.{% else %}On this model the offset between the two converters can be set by hand under {{ menu("Device", "Scope calibration", "Interleave offset") }}.{% endif %}
+fine comb on the trace. Measure the offset under {{ menu("Device", "Scope calibration", "Interleave offset") }}.
+{% else %}On this model the offset between the two converters can be set by hand under {{ menu("Device", "Scope calibration", "Interleave offset") }}.
+{% endif +%}
 
 **What can go wrong.**
 
