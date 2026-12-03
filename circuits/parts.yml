@@ -1,0 +1,43 @@
+# Every part the practice circuits use, described so that it can be bought anywhere. `value` is in ohms,
+# farads, henries or volts and feeds the numbers the sections quote (tools/circuits.py); `text` is printed
+# beside the symbol; `buy` names the pack below that contains the part.
+# The parts are deliberately the most common ones there are: any assortment of the kind named has them.
+parts:
+  r-1k:    {kind: resistor, value: 1.0e+3, text: "1 kΩ", name: "Resistor 1 kΩ, 1/4 W", buy: resistors}
+  r-4k7:   {kind: resistor, value: 4.7e+3, text: "4.7 kΩ", name: "Resistor 4.7 kΩ, 1/4 W", buy: resistors}
+  r-10k:   {kind: resistor, value: 1.0e+4, text: "10 kΩ", name: "Resistor 10 kΩ, 1/4 W", buy: resistors}
+  r-47k:   {kind: resistor, value: 4.7e+4, text: "47 kΩ", name: "Resistor 47 kΩ, 1/4 W", buy: resistors}
+  r-100k:  {kind: resistor, value: 1.0e+5, text: "100 kΩ", name: "Resistor 100 kΩ, 1/4 W", buy: resistors}
+  r-1m:    {kind: resistor, value: 1.0e+6, text: "1 MΩ", name: "Resistor 1 MΩ, 1/4 W", buy: resistors}
+  c-10n:   {kind: capacitor, value: 1.0e-8, text: "10 nF", name: "Ceramic capacitor 10 nF (marked 103)", buy: ceramics}
+  c-100n:  {kind: capacitor, value: 1.0e-7, text: "100 nF", name: "Ceramic capacitor 100 nF (marked 104)", buy: ceramics}
+  c-1u:    {kind: capacitor, value: 1.0e-6, text: "1 µF", name: "Electrolytic capacitor 1 µF, 16 V or more", buy: electrolytics}
+  c-10u:   {kind: capacitor, value: 1.0e-5, text: "10 µF", name: "Electrolytic capacitor 10 µF, 16 V or more", buy: electrolytics}
+  l-1m:    {kind: inductor, value: 1.0e-3, text: "1 mH", name: "Inductor 1 mH, with wire leads", buy: inductors}
+  d-schottky: {kind: diode, text: "1N5817", name: "Schottky diode 1N5817 (1N5818 or 1N5819 will do)", buy: diodes}
+  led-red: {kind: led, text: "red", name: "LED, red, 5 mm", buy: leds}
+  q-npn:   {kind: transistor, text: "2N3904", name: "NPN transistor 2N3904", buy: transistors}
+  u-timer: {kind: ic, text: "NE555", name: "Timer NE555, 8-pin DIP (the CMOS kinds TLC555, LMC555 and ICM7555 fit too)", buy: timers}
+  u-opamp: {kind: ic, text: "LM358", name: "Dual op-amp LM358, 8-pin DIP", buy: opamps}
+  sw-push: {kind: switch, text: "push button", name: "Push button (tactile switch), 6 mm, with pins", buy: buttons}
+  bt-9v:   {kind: battery, value: 9.0, text: "9 V", name: "9 V battery with a snap-on clip that has wire leads", buy: battery}
+  a-nano:  {kind: board, text: "Arduino Nano", name: "Arduino Nano or a compatible board (ATmega328P), with its USB cable", buy: board}
+  breadboard: {kind: tool, text: "breadboard", name: "Solderless breadboard, 830 tie points", buy: breadboard}
+  wires:   {kind: tool, text: "jumper wires", name: "Jumper wires for a breadboard", buy: breadboard}
+
+# The packs to buy, once, for all circuits. `search` is what to type into a shop's search box. No shop, no
+# product number and no price: they change faster than a manual can.
+kits:
+  breadboard: {name: "Breadboard with jumper wires", search: "830 point solderless breadboard jumper wire kit", note: "One board is enough for every circuit here."}
+  resistors: {name: "Resistor assortment", search: "resistor kit 1/4W 1% metal film 10 ohm to 1M 30 values", note: "Metal film, 1 %, a quarter watt. The usual pack has 30 values, 20 of each."}
+  ceramics: {name: "Ceramic capacitor assortment", search: "ceramic capacitor assortment kit 10pF to 100nF", note: "It must contain 10 nF (marked 103) and 100 nF (marked 104)."}
+  electrolytics: {name: "Electrolytic capacitor assortment", search: "electrolytic capacitor assortment kit 1uF to 470uF", note: "Rated 16 V or more. It must contain 1 µF and 10 µF."}
+  inductors: {name: "Inductor assortment", search: "inductor assortment kit axial 1mH", note: "Only the 1 mH is used. A single 1 mH inductor with leads will do."}
+  diodes: {name: "Diode assortment", search: "diode assortment kit 1N5817 1N4148 1N4007", note: "It must contain a Schottky diode of the 1N5817 family."}
+  leds: {name: "LED assortment", search: "5mm LED assortment kit red green yellow", note: "Any standard 5 mm LEDs."}
+  transistors: {name: "Transistor assortment", search: "transistor assortment kit 2N3904 2N3906", note: "Or a pack of 2N3904 alone."}
+  timers: {name: "555 timers", search: "NE555 timer DIP-8 pack", note: "Sold in packs of ten or more. They are easy to damage, so spares help."}
+  opamps: {name: "LM358 op-amps", search: "LM358 DIP-8 op amp pack", note: "Sold in packs. The 8-pin DIP form fits a breadboard."}
+  buttons: {name: "Push buttons", search: "6mm tactile push button switch breadboard", note: "The kind with four pins that straddles the centre gap of a breadboard."}
+  battery: {name: "9 V battery and clip", search: "9V battery clip connector with leads", note: "Any 9 V block battery. The clip's bare wire ends go into the breadboard."}
+  board: {name: "Arduino Nano compatible board", search: "Nano V3.0 ATmega328P CH340 board with USB cable", note: "Only for the serial signals. A board with the header pins already soldered goes straight into a breadboard."}

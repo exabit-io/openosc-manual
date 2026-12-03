@@ -1,0 +1,121 @@
+# The practice circuits. For each: the drawing function in tools/circuits.py, the parts by reference
+# designator (ids of circuits/parts.yml), parts of a variation the text describes (`also`), where
+# The Art of Electronics teaches it (`book`: section, its title, printed page: each checked against the
+# book), and the sections of this manual whose features the circuit exercises (`exercises`).
+# Rules: every circuit runs from a 9 V battery or less. The drawings are our own. The book is cited, never
+# copied: no figure and no sentence of it is in this repository.
+book:
+  title: The Art of Electronics
+  edition: third edition
+  authors: Paul Horowitz and Winfield Hill
+  publisher: Cambridge University Press
+  year: 2015
+
+circuits:
+  divider:
+    title: A voltage divider
+    drawing: divider
+    alt: A 9 volt battery with two 10 kilohm resistors in a chain across it. The multimeter's red lead goes to the point between the resistors and the black lead to the battery's negative side.
+    parts: {BT1: bt-9v, R1: r-10k, R2: r-10k}
+    also: {r-1m: 2}
+    book: [{section: "1.2.3", title: "Voltage dividers", page: 7}, {section: "1.2.5", title: "Thévenin equivalent circuit", page: 9}]
+    exercises: [dmm-first/battery, dmm-functions/dc-voltage, dmm-functions/resistance, dmm-tools/ranges, dmm-tools/relative]
+  led:
+    title: An LED and its resistor
+    drawing: led
+    alt: A 9 volt battery, a 1 kilohm resistor and a red LED in one loop. The loop is opened between the resistor and the LED, and the multimeter's leads close it, so the current flows through the meter.
+    parts: {BT1: bt-9v, R1: r-1k, D1: led-red}
+    book: [{section: "12.5.1", title: "Indicators and LEDs", page: 829}]
+    exercises: [safety/current-jacks, dmm-first/which-jack, dmm-functions/current, dmm-functions/continuity-diode, dmm-tools/hold]
+  rc-step:
+    title: A capacitor charging through a resistor
+    drawing: rc
+    alt: The generator feeds a 1 kilohm resistor. After the resistor a 100 nanofarad capacitor goes to ground. Channel 1 looks at the generator's signal and channel 2 at the capacitor.
+    parts: {R1: r-1k, C1: c-100n}
+    book: [{section: "1.4.2", title: "RC circuits: V and I versus time", page: 21}]
+    exercises: [generator/waveforms, scope-first/auto-setup, scope-controls/horizontal, scope-measure/cursors, scope-measure/readouts, dmm-functions/capacitance]
+  rc-lowpass:
+    title: A low-pass filter
+    drawing: rc
+    alt: The generator feeds a 1 kilohm resistor. After the resistor a 100 nanofarad capacitor goes to ground. Channel 1 looks at the generator's signal and channel 2 at the capacitor.
+    parts: {R1: r-1k, C1: c-100n}
+    book: [{section: "1.7.9", title: "RC lowpass filters", page: 50}]
+    exercises: [scope-bode/what-for, scope-bode/run, scope-measure/xy-reference, scope-measure/math-fft, scope-controls/vertical]
+  rc-highpass:
+    title: A high-pass filter
+    drawing: cr
+    alt: The generator feeds a 100 nanofarad capacitor. After the capacitor a 1 kilohm resistor goes to ground. Channel 1 looks at the generator's signal and channel 2 at the resistor.
+    parts: {C1: c-100n, R1: r-1k}
+    book: [{section: "1.7.8", title: "RC highpass filters", page: 48}, {section: "1.4.3", title: "Differentiators", page: 25}]
+    exercises: [scope-bode/run, scope-controls/vertical, scope-trigger/edge, generator/waveforms]
+  rectifier:
+    title: A rectifier and its smoothing capacitor
+    drawing: rectifier
+    alt: The generator feeds a Schottky diode. After the diode a 10 kilohm resistor and a 1 microfarad capacitor both go to ground. Channel 1 looks at the generator's signal and channel 2 at the output.
+    parts: {D1: d-schottky, R1: r-10k, C1: c-1u}
+    book: [{section: "1.6.2", title: "Rectification", page: 31}, {section: "1.6.3", title: "Power-supply filtering", page: 32}]
+    exercises: [scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, dmm-functions/ac-voltage, dmm-functions/dc-voltage]
+  timer-astable:
+    title: A 555 timer that runs by itself
+    drawing: astable
+    alt: A 555 timer on a 9 volt supply. A 10 kilohm resistor goes from the supply to the discharge pin, a 47 kilohm resistor from there to the threshold and trigger pins, and a 10 nanofarad capacitor from those pins to ground. Channel 1 looks at the output and channel 2 at the capacitor.
+    parts: {BT1: bt-9v, U1: u-timer, R1: r-10k, R2: r-47k, C1: c-10n, C2: c-10n}
+    also: {c-10u: 1, r-1k: 1, led-red: 1, c-100n: 1}
+    book: [{section: "7.1.3", title: "The classic oscillator-timer chip: the 555", page: 428}]
+    exercises: [scope-trigger/edge, scope-measure/counter, scope-measure/readouts, scope-controls/roll, scope-measure/xy-reference]
+  timer-oneshot:
+    title: One pulse from a push button
+    drawing: oneshot
+    alt: A 555 timer on a 9 volt supply. A 10 kilohm resistor holds the trigger pin high and a push button pulls it to ground. A 100 kilohm resistor and a 10 microfarad capacitor set the length of the pulse. The output lights an LED through a 1 kilohm resistor. Channel 1 looks at the output and channel 2 at the button.
+    parts: {BT1: bt-9v, U1: u-timer, R1: r-10k, SW1: sw-push, R2: r-100k, C1: c-10u, R3: r-1k, D1: led-red}
+    book: [{section: "7.2.2", title: "Monostable multivibrators", page: 461}, {section: "10.4.1", title: "Devices with memory: flip-flops (switch debouncing)", page: 729}]
+    exercises: [scope-trigger/modes, scope-trigger/pretrigger, scope-trigger/advanced, scope-first/run-stop, scope-controls/zoom-pan, scope-controls/roll]
+  transistor-switch:
+    title: A transistor as a switch
+    drawing: switch
+    alt: The generator drives the base of an NPN transistor through a 10 kilohm resistor. The collector is connected to the 9 volt supply through a red LED and a 1 kilohm resistor, and the emitter to ground. Channel 1 looks at the generator's signal and channel 2 at the collector.
+    parts: {BT1: bt-9v, Q1: q-npn, R1: r-10k, R2: r-1k, D1: led-red}
+    book: [{section: "2.2.1", title: "Transistor switch", page: 73}]
+    exercises: [generator/waveforms, scope-controls/vertical, scope-measure/readouts, scope-trigger/edge]
+  amplifier:
+    title: A one-transistor amplifier
+    drawing: amplifier
+    alt: An NPN transistor on a 9 volt supply. Two resistors, 47 kilohm and 10 kilohm, set the base voltage. The collector has a 4.7 kilohm resistor to the supply and the emitter a 1 kilohm resistor to ground. The generator feeds the base through a 1 microfarad capacitor. Channel 1 looks at the generator's signal and channel 2 at the collector.
+    parts: {BT1: bt-9v, Q1: q-npn, R1: r-47k, R2: r-10k, R3: r-4k7, R4: r-1k, C1: c-1u}
+    book: [{section: "2.2.7", title: "Common-emitter amplifier", page: 87}]
+    exercises: [dmm-functions/dc-voltage, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, scope-bode/run]
+  opamp:
+    title: An op-amp amplifier
+    drawing: opamp
+    alt: An op-amp on a 9 volt supply. The generator's signal is made eleven times smaller by a 10 kilohm and a 1 kilohm resistor and reaches the plus input through a 1 microfarad capacitor. Two 100 kilohm resistors hold the plus input at half the supply. A 100 kilohm resistor from the output to the minus input and a 10 kilohm resistor with a 10 microfarad capacitor to ground set the gain. Channel 1 looks at the reduced signal and channel 2 at the output.
+    parts: {BT1: bt-9v, U1: u-opamp, R1: r-10k, R2: r-100k, R3: r-100k, R4: r-100k, R5: r-10k, R6: r-1k, C1: c-1u, C2: c-10u}
+    book: [{section: "4.2.2", title: "Noninverting amplifier", page: 226}]
+    exercises: [scope-bode/run, scope-measure/readouts, scope-measure/math-fft, generator/waveforms]
+  relaxation:
+    title: An oscillator from one op-amp
+    drawing: relaxation
+    alt: An op-amp on a 9 volt supply. Three 100 kilohm resistors, to the supply, to ground and to the output, set two switching levels at the plus input. A 100 kilohm resistor from the output charges a 10 nanofarad capacitor at the minus input. Channel 1 looks at the output and channel 2 at the capacitor.
+    parts: {BT1: bt-9v, U1: u-opamp, R1: r-100k, R2: r-100k, R3: r-100k, R4: r-100k, C1: c-10n}
+    book: [{section: "7.1.2", title: "Relaxation oscillators", page: 425}, {section: "4.3.2", title: "Nonlinear circuits (Schmitt trigger)", page: 237}]
+    exercises: [scope-measure/xy-reference, scope-measure/counter, scope-trigger/edge, scope-measure/cursors]
+  tank:
+    title: A coil and a capacitor that ring
+    drawing: tank
+    alt: The generator feeds a 1 kilohm resistor. After the resistor a 1 millihenry coil and a 100 nanofarad capacitor both go to ground. Channel 1 looks at the generator's signal and channel 2 at the coil and the capacitor.
+    parts: {R1: r-1k, L1: l-1m, C1: c-100n}
+    book: [{section: "1.7.14", title: "Resonant circuits", page: 52}]
+    exercises: [scope-bode/run, scope-measure/math-fft, scope-measure/cursors, scope-trigger/edge]
+  pwm:
+    title: A voltage made from pulses
+    drawing: rc
+    alt: The generator feeds a 10 kilohm resistor. After the resistor a 1 microfarad capacitor goes to ground. Channel 1 looks at the generator's signal and channel 2 at the capacitor.
+    parts: {R1: r-10k, C1: c-1u}
+    book: [{section: "13.2.8", title: "PWM as digital-to-analog converter", page: 888}]
+    exercises: [generator/waveforms, dmm-functions/dc-voltage, dmm-tools/statistics, scope-controls/vertical]
+  serial:
+    title: Serial signals from a small computer board
+    drawing: serial
+    alt: An Arduino Nano board powered from a USB power bank. Its transmit pin goes to channel 1 for a UART signal. Its data and clock pins for I2C, and its data and clock pins for SPI, go to channel 1 and channel 2. Both ground clips go to the board's ground pin.
+    parts: {A1: a-nano}
+    book: [{section: "14.7.8", title: "Asynchronous serial (RS-232, RS-485)", page: 1038}, {section: "14.7.2", title: "I2C 2-wire interface", page: 1034}, {section: "14.7.1", title: "SPI", page: 1032}]
+    exercises: [scope-decode/what-decoding, scope-decode/uart, scope-decode/i2c-spi, scope-trigger/modes]

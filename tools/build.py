@@ -32,6 +32,7 @@ import jinja2
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import circuits  # noqa: E402
 import fonts  # noqa: E402
 import inventory  # noqa: E402
 import openosc  # noqa: E402
@@ -92,6 +93,8 @@ class Book:
         self.catalog = shots.load_catalog(board)
         self.used_shots, self.stubs, self.stale = set(), [], []
         self.outside = []  # per page size: what tools/pdf.py found beyond the page
+        self.circuits, self.parts, self.kits, self.book = circuits.load()
+        self.titles = {}  # chapter and section ids -> titles, filled by plan()
         self.features = None  # the board's inventory, built when a chapter derives its sections from it
         # "{#" opens a Pandoc heading attribute ({#sec-id}), so Jinja2 comments use {#! ... !#} here.
         self.env = jinja2.Environment(
@@ -103,6 +106,8 @@ class Book:
             "board": self.board, "other_boards": others, "version": self.version,
             "date": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).strftime("%B %Y"),
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
+            "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite,
+            "shopping": self.shopping, "coverage": self.coverage,
         }
 
     # ---- what a section can call ----------------------------------------------------------------
@@ -140,6 +145,68 @@ class Book:
             fail(f"ref({target!r}) is not a chapter or section id of manual.yml for {self.board['id']}")
         return f"[{text}](#{self.ids[target]}){{.xref}}"
 
+    # ---- practice circuits (circuits/*.yml, tools/circuits.py) ------------------------------------
+
+    def _circuit(self, name):
+        if name not in self.circuits:
+            fail(f"{name!r} is not a circuit of circuits/circuits.yml")
+        return self.circuits[name]
+
+    def circuit(self, name, caption):
+        """The drawing of a circuit as a numbered figure. The SVG goes into the page itself, so its
+        text is set in the page's own typeface, on screen and in print."""
+        entry = self._circuit(name)
+        drawing = circuits.svg(entry, self.parts)
+        drawing = drawing[drawing.index("<svg"):].replace(
+            "<svg ", f'<svg role="img" aria-label="{html.escape(entry["alt"], quote=True)}" ', 1)
+        return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
+                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+
+    def bom(self, name):
+        """The parts list of a circuit: every part by its name in the drawing, and the pack it comes in."""
+        entry = self._circuit(name)
+        rows = ["| In the drawing | Part | Comes in the pack |", "|---|--------|----|"]
+        for reference, part in entry["parts"].items():
+            rows.append(f"| **{reference}** | {self.parts[part]['name']} | {self.kits[self.parts[part]['buy']]['name']} |")
+        for part, count in entry.get("also", {}).items():
+            rows.append(f"| {count} more, for the variations | {self.parts[part]['name']} | {self.kits[self.parts[part]['buy']]['name']} |")
+        rows.append(f"| | {self.parts['breadboard']['name']}, {self.parts['wires']['name'].lower()} | {self.kits['breadboard']['name']} |")
+        return "\n\n" + "\n".join(rows) + "\n\n"
+
+    def cite(self, name):
+        """Where the book teaches a circuit: section, its title and the printed page. Cited, never copied."""
+        entry = self._circuit(name)
+        places = "; ".join(f"section {place['section']}, \u201c{place['title']}\u201d, page {place['page']}"
+                           for place in entry["book"])
+        return f"*{self.book['title']}*, {self.book['edition']}: {places}"
+
+    def shopping(self):
+        """Every pack the circuits need, derived from their parts lists."""
+        used = {}
+        for name, entry in self.circuits.items():
+            for part in list(entry["parts"].values()) + list(entry.get("also", {})) + ["breadboard", "wires"]:
+                used.setdefault(self.parts[part]["buy"], set()).add(name)
+        rows = ["| Pack | Search for | Note |", "|----|-----|------|"]
+        for kit, entry in self.kits.items():
+            if kit in used:
+                rows.append(f"| **{entry['name']}** | {entry['search']} | {entry['note']} |")
+        return "\n\n" + "\n".join(rows) + "\n\n"
+
+    def coverage(self):
+        """Which circuits exercise which section of the manual, derived from `exercises` in circuits.yml."""
+        by_section = {}
+        for name, entry in self.circuits.items():
+            for target in entry.get("exercises", []):
+                if target not in self.ids:
+                    fail(f"circuits.yml: {name} exercises {target!r}, which is not a section of manual.yml for {self.board['id']}")
+                by_section.setdefault(target, []).append(name)
+        rows = ["| Section of this manual | Circuits that exercise it |", "|-----|-------|"]
+        for target in self.ids:  # reading order
+            if target in by_section:
+                links = ", ".join(self.ref(f"practice/{name}", self.circuits[name]["title"]) for name in by_section[target])
+                rows.append(f"| {self.ref(target, self.titles[target])} | {links} |")
+        return "\n\n" + "\n".join(rows) + "\n\n"
+
     # ---- the book -------------------------------------------------------------------------------
     def applies(self, node):
         return self.board["id"] in node.get("boards", [self.board["id"]])
@@ -155,6 +222,7 @@ class Book:
                 if not self.applies(chapter):
                     continue
                 self.ids[chapter["id"]] = f"ch-{chapter['id']}"
+                self.titles[chapter["id"]] = chapter["title"]
                 items.append((f"# {chapter['title']} {{#ch-{chapter['id']}}}", f"{chapter['id']}/index.md", chapter))
                 if "derive" in chapter:
                     items += self.derived(chapter)
@@ -163,6 +231,7 @@ class Book:
                         continue
                     key = f"{chapter['id']}/{section['id']}"
                     self.ids[key] = f"sec-{chapter['id']}-{section['id']}"
+                    self.titles[key] = section["title"]
                     items.append((f"## {section['title']} {{#{self.ids[key]}}}", f"{key}.md", section))
         return items
 
