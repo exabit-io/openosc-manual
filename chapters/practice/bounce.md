@@ -1,0 +1,89 @@
+{#! sources: circuits/circuits.yml (bounce); circuits/parts.yml (sw-push, r-10k, c-100n); tools/circuits.py (bounce_facts, draw_bounce); book: The Art of Electronics, third edition, section 10.4.1, part A, page 729, and section 1.4.2, page 21 (see also; read for the citation; nothing is copied); this manual: practice/building, practice/timer-oneshot, scope-first/probe, scope-first/run-stop, scope-trigger/edge, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-controls/zoom-pan, scope-measure/cursors, scope-measure/xy-reference !#}
+{% set c = circuits["bounce"].facts %}
+A push button is a pair of springy contacts. When it is pressed, the contacts touch, spring apart and touch again
+several times before they settle. A circuit that counts presses sees each of those contacts as a press. This circuit
+shows the bounce, and then a capacitor that smooths the bounce on release.
+
+**What it teaches.** What switch bounce looks like on the scope, why a resistor and a capacitor smooth it, and how a
+rise-time trigger finds the smoothed edge.
+
+{{ circuit("bounce", "A push button and its bounce. The battery feeds R1, and the button goes from the node to ground. Channel 1 looks at the node. The dashed capacitor is added in the second part.") }}
+
+### What you need
+
+{{ bom("bounce") }}
+
+You also need both probes and the ground clip, as in {{ ref("practice/building", "How to build a circuit") }}. The
+capacitor is added in the second part, after the first part is built and measured.
+
+### Build it: the first part
+
+1. Push the push button across the centre gap. It has four pins, joined in pairs, so use two diagonal pins, one from
+   each side, as in {{ ref("practice/timer-oneshot", "One pulse from a push button") }}.
+2. Put **R1** between the +9 V rail and the row where one pin of the button is. This row is the node.
+3. Join the row of the button's other diagonal pin to the ground row with a jumper wire.
+4. Clip the channel 1 probe to the node. Clip the ground clip to the ground row.
+5. Connect the battery last: its red wire to the +9 V rail, its black wire to the ground row.
+
+### Measure it: the first part
+
+1. Set the channel 1 probe to x10, as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Its input is in
+   parallel with R1, so x10 changes the node least. Then check the node with the multimeter on DC volts. With the button
+   released, the node reads close to the battery's voltage. With the button pressed, it reads close to zero. When the
+   button is pressed, {{ c.pressed_current }} flows through R1 and the button.
+2. Halfway between the node's two levels is {{ c.half }}. That is the trigger level to use.
+3. Trigger on channel 1, on the falling edge, at that level, as in {{ ref("scope-trigger/edge", "The edge trigger") }}.
+   Set the mode to {{ says("Single") }}, as in {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. Press the button
+   once: the picture catches the press. Make the time per division faster, as in
+   {{ ref("scope-controls/horizontal", "Time per division") }}, until the bounces separate, and zoom in on the edge, as in
+   {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. Press {{ key("HOLD") }} to arm the scope again for the next press,
+   as in {{ ref("scope-first/run-stop", "Freeze and look") }}.
+4. Measure the time from the first bounce to the last with two cursors, as in {{ ref("scope-measure/cursors", "Cursors") }}.
+5. Use persistence to see many presses at once. Set the mode to {{ says("Normal") }}, because {{ says("Single") }} needs
+   {{ key("HOLD") }} for each press. Then set persistence to {{ says("Infinite") }}, as described in
+   {{ ref("scope-measure/xy-reference", "XY mode, reference traces and persistence") }}, and press several times. Each press
+   bounces a little differently, and the overlaid picture shows where the bounces fall.
+
+### Build it: the second part
+
+1. Disconnect the battery. Put **C1** across the button: between the node and the ground row. It is a ceramic capacitor,
+   so either leg can go to either row. Check its mark against the parts list. A ceramic capacitor can be a fifth away
+   from its mark, so the rise in the second part can be a fifth slower or faster than the figure.
+2. Connect the battery again, and clip the probe to the node as before.
+
+### Measure it: the second part
+
+1. Press the button. The node still drops at once, because the button empties C1 directly, with no resistor between.
+   Let it go. The node now rises in one slow curve, from {{ c.low_level }} to {{ c.high_level }} in about {{ c.rise }}. The
+   bounces are smoothed into that one curve.
+2. If the node's upper level read less than {{ c.high_level }} in the first part, a used battery is the cause. Set the
+   high level a little below what it read.
+3. Set the trigger to the rise-time type, as in {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}:
+   Type {{ says("Rise/fall time") }}, Source set to channel 1, {{ says("Slope") }} {{ says("Rise") }}, {{ says("Low level") }}
+   {{ c.low_level }}, {{ says("High level") }} {{ c.high_level }}, and {{ says("Time") }} {{ says("More than") }} with a
+   {{ says("Lower limit") }} of {{ c.rise_limit }}. The trigger fires on the slow rise, not on the sharp edge that
+   comes before it.
+4. Set the time per division so that about {{ c.rise }} fills a few divisions: the whole rise must fit in the record, as in
+   {{ ref("scope-controls/horizontal", "Time per division") }}. Then set the pretrigger so that the rise sits near the middle
+   of the picture: {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}.
+
+### When it goes wrong
+
+- **The node never changes, or is always high or always low.** The button's pins are a joined pair, or the node is not on
+  the same row as one pin. Use two diagonal pins. Check R1 between the +9 V rail and the node, and the button between the
+  node and the ground row.
+- **No bounce shows.** Some buttons bounce very little. Press several times, or use a different button, and make the
+  time per division faster.
+- **The rise is still sharp when you let go.** C1 is not across the button. It must join the node to the ground row.
+- **The rise is faster or slower than {{ c.rise }} says.** C1 may not be the value in the parts list: check its mark. A
+  ceramic capacitor can be a fifth away from its mark. A used battery peaks below its supply, so use the level in the
+  second part's measure step 2.
+- **The rise-time trigger never fires.** Check the levels and the limit: the low level is {{ c.low_level }}, the high level
+  is {{ c.high_level }}, and the lower limit is {{ c.rise_limit }}.
+
+::: {.callout .try}
+Press the button slowly, then quickly, with the same time per division. Compare the bounces of the two presses. Does a
+quicker press bounce more or less, and why might that be?
+:::
+
+**Read more.** {{ book("bounce") }}.
