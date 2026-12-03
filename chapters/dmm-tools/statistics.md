@@ -14,7 +14,7 @@ needs: when MIN and MAX are in different units from the reading, each shows its 
 
 {{ shot("dmm-vdc", "The reading with its statistics row underneath: MIN, MAX and AVG, in the default view.") }}
 
-The row is controlled by the **Statistics** row of the Measurement menu, {{ menu("Measurement", "Statistics") }}. When that
+The row is controlled by the **Statistics** row, {{ menu("Measurement", "Statistics") }}. When that
 row is on, the values stay on the main screen. When it is off, the values are hidden there, and the Statistics view
 becomes available in its place, as described in the next section.
 
@@ -41,16 +41,16 @@ The views loop: from the last one, a press of {{ key("→") }} returns to the fi
 
 The statistics run on from the moment the meter starts, until something starts them again. These things do:
 
-- the **Reset statistics** row of the Measurement menu, {{ menu("Measurement", "Reset statistics") }};
+- the **Reset statistics** row, {{ menu("Measurement", "Reset statistics") }};
 - a change of function, such as from DC volts to AC volts, or from volts to ohms;
-- a change to the REL reference, as described in {{ ref("dmm-tools/relative", "Relative measurement") }}.
+- a change to the reference set with {{ key("REL") }}, as described in {{ ref("dmm-tools/relative", "Relative measurement") }}.
 
 Reset the statistics before a test, so that the MIN and MAX belong only to the test.
 
 ### The trend chart
 
-Press {{ key("→") }} until the trend chart appears, or choose it in the Display row of the Measurement menu. The chart
-draws the reading as a line over its time window. The window runs from 10 seconds to 1 hour, and the default is 1 minute.
+Press {{ key("→") }} until the trend chart appears, or choose it in the Display row of the Measurement panel. The chart
+draws the reading as a line over its time window. The window runs from ten seconds to one hour, and the default is one minute.
 Press {{ key("↑") }} to lengthen the window and {{ key("↓") }} to shorten it, while the trend is on the screen.
 
 {{ shot("dmm-trend", "The trend chart: the reading at the top, its highest and lowest values on the scale, and the time axis from one minute ago to now.") }}
@@ -87,7 +87,7 @@ overload is left out of the statistics, and it shows as a gap in the trend. A re
 
 - **MIN or MAX looks wrong.** The statistics include readings from before your test. Reset them, then repeat the test.
 - **The statistics row is missing.** The Statistics setting is off, and the Statistics view is the place to find it. Turn
-  the setting on in the Measurement menu to see the row on Primary again.
+  the setting on in the Measurement panel to see the row on Primary again.
 - **The trend is empty.** The meter has no valid reading yet, or it has been held. Wait for a number, and release the hold.
 - **The trend line jumps.** An overload or an invalid reading broke the line. This is correct: the chart does not invent a
   value.

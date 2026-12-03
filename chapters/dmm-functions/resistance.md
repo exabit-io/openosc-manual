@@ -36,7 +36,7 @@ The meter puts the number in the unit that keeps it between one and a thousand. 
 
 {{ shot("dmm-ohms-mega", "Resistance in megohms: 2.806 MΩ on this picture.") }}
 
-The meter chooses the range for you. The label beside AUTO shows the largest value that range can show. On the
+The meter chooses the range for you. The label beside {{ says("AUTO") }} shows the largest value that range can show. On the
 {{ board.label }} the resistance ranges are:
 
 {% if board.id == "zt706s" %}
@@ -45,13 +45,13 @@ The meter chooses the range for you. The label beside AUTO shows the largest val
 250.00 Ω, 2.5000 kΩ, 25.000 kΩ, 250.00 kΩ, 2.5000 MΩ, 25.000 MΩ and 250.0 MΩ.
 {% endif %}
 
-### Lead resistance and REL
+### Lead resistance and {{ key("REL") }}
 
 Every lead and probe adds a little resistance of its own. For most jobs it does not matter. For a small resistance, it
-does. The **REL** key takes a reading as the reference and shows the difference from it afterwards. The steps are in
+does. The {{ key("REL") }} key takes a reading as the reference and shows the difference from it afterwards. The steps are in
 {{ ref("dmm-tools/relative", "Relative measurement") }}. In short: touch the probe tips together, press
 {{ key("REL") }}, and the reading goes to zero. From then on the meter shows the part's resistance without the leads.
-The status word at the top then ends with REL.
+The status word at the top then ends with {{ says("REL") }}.
 
 If there is no valid reading to take as the reference, the meter refuses and says so.
 

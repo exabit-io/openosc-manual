@@ -8,7 +8,7 @@ shows the plain reading again.
 
 ### When you would use it
 
-Use REL when a small amount is in the way of the number you want. The three common cases are:
+Use {{ key("REL") }} when a small amount is in the way of the number you want. The three common cases are:
 
 - **Lead resistance.** Every lead and probe adds a little resistance. Touch the probe tips together, press
   {{ key("REL") }}, and the leads' own resistance is taken away from every reading after that.
@@ -26,13 +26,13 @@ Use REL when a small amount is in the way of the number you want. The three comm
 4. Give {{ key("REL") }} a short press again to clear the reference. The reading returns to the plain value. Hold the key
    for longer and the instrument switches off instead, so keep the press short.
 
-While the reference is set, the status word at the top ends with **REL**, for example {{ says("LIVE") }} followed by REL.
+While the reference is set, the status word at the top ends with {{ says("REL") }}, for example {{ says("LIVE") }} followed by {{ says("REL") }}.
 The reference's own value is shown on the screen as well, so you can see what the reading is measured from.
 
-### What REL does not change
+### What {{ key("REL") }} does not change
 
-REL changes what the screen shows. It does not change the live readings that the meter records. The session log, which
-records a run of readings on the instrument, keeps the live readings without the REL offset, as
+{{ key("REL") }} changes what the screen shows. It does not change the live readings that the meter records. The session log, which
+records a run of readings on the instrument, keeps the live readings without the offset from {{ key("REL") }}, as
 {{ ref("dmm-tools/logging", "Logging to a file") }} explains.
 
 Setting a reference restarts the statistics, so the MIN, MAX and AVG values begin again from the new reference. The
@@ -43,7 +43,7 @@ statistics are described in {{ ref("dmm-tools/statistics", "Statistics and the t
 - **The screen says {{ says("REL needs a valid current reading") }}.** The meter has no valid reading to use as the
   reference, so it refuses. Wait for a number on the screen, then press {{ key("REL") }} again.
 - **The difference moves when you expect it to stay still.** The reference was taken on a reading that was still
-  changing. Clear REL, wait for the reading to settle, and set the reference again.
+  changing. Clear the reference with {{ key("REL") }}, wait for the reading to settle, and set the reference again.
 - **The number is negative.** The new value is lower than the reference. That is the meaning of the minus sign, not a
   fault.
 - **The reference disappears.** Changing the function clears it. Set the reference again after you change the function.

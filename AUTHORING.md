@@ -42,8 +42,17 @@ Each section in `manual.yml` lists its `sources`:
 | `src:<path>`, `docs/...`, `README.md` | the firmware checkout: `./openosc` after a build, or `OPENOSC_ROOT` |
 | `zoyi:<topic>` | the manufacturer's manual for the instrument (not in this repository) |
 | `issue:<n>` | the issue of that number on GitHub |
+| `board:<key>` | a fact in `boards/<board>.yml`, whose comment names where it comes from |
 
 When the wiki and the source code disagree, the source code of this checkout is right.
+
+**What is printed on the instrument** (`board.markings`), the leaflet of the probe in the box
+(`board.probe`) and the table on the box (`board.box`) are in the board file. Print a limit from there
+with `{{ board.markings.ma_jack }}`, never by typing it: a limit typed in two places will one day differ.
+`board.markings_seen` says how good the fact is. `instrument` means it was read off a real instrument.
+`manual` means it is only what the manufacturer's manual draws, and the text must tell the reader to
+check their own instrument. The manufacturer's manual for the ZT-706S draws the markings of the ZT-703S,
+so a drawing is not proof of what a case says.
 
 ## What a section file looks like
 

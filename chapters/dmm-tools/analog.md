@@ -17,8 +17,8 @@ Use the dial when you are adjusting something and want to see which way it moves
 
 ### How to show the dial
 
-Press {{ key("→") }} until the dial appears, or choose **Analog** in the Display row of the Measurement menu, with
-{{ menu("Measurement", "Display") }}. The Display row lists the views in the order Primary, Statistics, Trend and Analog.
+Press {{ key("→") }} until the dial appears, or choose **Analog** in {{ menu("Measurement", "Display") }}. The Display
+row lists the views in the order Primary, Statistics (only when its setting is off), Trend and Analog.
 
 {{ shot("dmm-analog", "The analog dial: a red needle on the scale of the range it is on. MIN, MAX and AVG sit between the dial and the large reading.") }}
 
@@ -41,9 +41,8 @@ For diode readings, the dial uses a scale from 0 to 3.3 V on both models, the sa
 
 ### Layout and colours
 
-The analog view has its own layout. Its rows and blocks can be arranged in the Layout panel of the Measurement menu,
-{{ menu("Measurement", "Layout") }}, which is separate from the digital layout. The colours of the dial come from the
-Appearance panel, {{ menu("Measurement", "Appearance") }}.
+The analog view has its own layout. Its rows and blocks can be arranged in {{ menu("Measurement", "Layout") }}, which is
+separate from the digital layout. The colours of the dial come from {{ menu("Measurement", "Appearance") }}.
 
 The **Preset** row of Appearance has two choices:
 

@@ -66,7 +66,7 @@ why. For example, the oscilloscope will not let you switch off the last channel 
 ### When a change is saved
 
 Settings and the theme are written to the storage when you switch the instrument off, restart it or
-enter Recovery. While changes wait to be written, the status line shows
+enter {{ ref("install/recovery", "Recovery") }}. While changes wait to be written, the status line shows
 {{ says("Saved at power-off") }}, or it explains a storage problem.
 
 A battery pull, a crash or a reset loses every change made since the last save. So switch the

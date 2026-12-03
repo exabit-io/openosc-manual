@@ -45,7 +45,7 @@ supply wobbles, and {{ ref("dmm-tools/statistics", "Statistics and the trend cha
 
 ### The measuring range
 
-The meter chooses a measuring range for you. The label **AUTO** at the top right, with a number beside it, is
+The meter chooses a measuring range for you. The label {{ says("AUTO") }} at the top right, with a number beside it, is
 the largest value that range can show. On the {{ board.label }} the DC voltage ranges are:
 
 {% if board.id == "zt706s" %}

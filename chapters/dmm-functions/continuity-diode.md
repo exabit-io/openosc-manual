@@ -19,7 +19,7 @@ shows the screen with the continuity symbol.
 
 {{ shot("dmm-continuity", "Continuity: the speaker symbol at the top left, and a reading in ohms.") }}
 
-The buzzer is a yes or no. The sources for this manual do not give the resistance at which it sounds, so do not use
+The buzzer is a yes or no. The manufacturer does not give the resistance at which it sounds, so do not use
 the number to judge a cable more finely than the beep does. When the probes touch nothing, the display shows
 {{ says("OL") }}, as in the next picture.
 
@@ -42,7 +42,7 @@ measures the voltage across the diode when it lets current through. That voltage
 {{ shot("dmm-diode", "Diode test: a reading of 0.6121 V, with the bar scaled from 0 to 3.3 V. The diode symbol is at the top left.") }}
 
 The screen should show a number with the red probe on the positive lead. With the probes reversed, the manufacturer's
-manual says the display shows {{ says("OL") }}, and the same happens when the diode is faulty. A number both ways round is
+manufacturer's manual says the display shows {{ says("OL") }}, and the same happens when the diode is faulty. A number both ways round is
 not the pattern of a working diode. Check the probes first, then treat the part with suspicion. Write down what you see
 both ways for each part.
 
@@ -54,7 +54,7 @@ the anode to the cathode. On an LED, the longer lead is usually the anode, but c
 ### Diode with a beeper
 
 Some diode readings carry a beeper mark. The screen then shows the diode symbol with a small speaker, and the function
-name reads **Diode + Beep**. The beeper is controlled by the meter's own chip, and this manual does not say when it sounds.
+name reads **Diode + Beep**. The beeper is controlled by the meter's own chip, and the manufacturer does not say when it sounds.
 Do not rely on the beep alone for a diode: read the number too.
 
 ### What can go wrong

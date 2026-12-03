@@ -6,7 +6,7 @@ or a video about the other model, the table tells you which parts of it apply to
 | | ZT-703S | ZT-706S |
 | --- | --- | --- |
 | Test status | The main development and test device of OpenOSC. | Runs on users' units. Many features are untested on this model. |
-| Oscilloscope | 2 channels. CH1 interleave: Off, On or Auto. The wiki calls it experimental on this model. | 2 channels. CH1 interleave: Off, On or Auto. |
+| Oscilloscope | 2 channels. CH1 interleave: Off, On or Auto. OpenOSC's documentation calls it experimental on this model. | 2 channels. CH1 interleave: Off, On or Auto. |
 | Multimeter scale | 25,000 counts | 66,000 counts |
 | Signal generator | Built-in DAC output. Square waves also by PWM. | External generator module, up to 10 MHz for sine waves. |
 | Generator level | DAC level profiles: Low, High and Custom codes | Amplitude in volts, in 0.1 V steps |
