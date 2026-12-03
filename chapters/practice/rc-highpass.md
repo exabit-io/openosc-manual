@@ -1,7 +1,7 @@
 {#! sources: circuits/circuits.yml (rc-highpass); tools/circuits.py (rc-highpass facts); book: The Art of Electronics, third edition, cited through book() and read for the citation, nothing copied; this manual: scope-bode/run, scope-controls/vertical, scope-trigger/edge, generator/waveforms, generator/background, scope-controls/horizontal, scope-measure/cursors, scope-measure/readouts, scope-first/auto-setup, scope-first/probe, dmm-functions/dc-voltage, generator/level-dac, generator/level-module !#}
 {% set c = circuits["rc-highpass"].facts %}
 A high-pass filter is the low-pass filter turned round. It lets quick changes through and holds back slow ones,
-so a steady level does not come through at all. It is made of the same two parts as the low-pass.
+so a steady level does not come through at all.
 
 **What it teaches.** Where to take a filter's output, why a steady level disappears, and what a sharp edge
 looks like after a filter has passed it.
@@ -44,12 +44,12 @@ filter holds the signal back. Above it, the signal passes.
    {% endif %}
 4. Compare the two traces. At {{ c.tenth }}, channel 2 is about {{ c.share_tenth }} as high as channel 1.
    Change the generator to {{ c.cutoff }}, where it is about {{ c.share_cutoff }}, and then to
-   {{ c.ten_times }}, where it is about {{ c.share_ten_times }}. Compare again each time.
+   {{ c.ten_times }}, where it is about {{ c.share_ten_times }}. Compare each time.
 5. At {{ c.cutoff }}, channel 2 leads channel 1 by {{ c.lead_cutoff }}: its waves come earlier in the cycle.
 
 ### Measure it in one sweep
 
-1. Keep the circuit as it is, and run the analyzer as in
+1. Run the analyzer, as in
    {{ ref("scope-bode/run", "Run a Bode plot") }}.
 2. Read the curve from left to right. It starts low, rises past the cutoff and stays level. Points marked
    {{ says("low CH2") }} at the left are what the curve should show.
@@ -76,16 +76,19 @@ A sharp edge makes the filter's output spike and then die away.
 
 1. Set the generator to a sine wave of {{ c.tenth }}, as in
    {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on.
-2. Set both channels to DC coupling, as in {{ ref("scope-controls/vertical", "Open the channel panel") }}. Look at
-   the two channels.
-   {% if board.id == "zt703s" %}On the ZT-703S the wave has a steady part, so channel 1 sits above zero, while
-   channel 2 is centred on zero.
-   {% else %}On the ZT-706S, if channel 1 is centred on zero, this test shows nothing, and you can skip step 3.
+2. Set both channels to DC coupling, as in {{ ref("scope-controls/vertical", "Open the channel panel") }}.
+3. Compare them. {% if board.id == "zt703s" %}On the ZT-703S, channel 1 should sit above zero, because the wave has
+   a steady part, while channel 2 should be centred on zero.
+   {% else %}Channel 1 should stand on the zero line and not go below it, and channel 2 should be centred on zero:
+   the capacitor does not pass the steady part.
+
+   Seen on one instrument: a {{ board.observed.generator_sine.setting }} sine at
+   {{ board.observed.generator_sine.frequency }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak,
+   standing on the zero line.
    {% endif %}
-3. Press {{ key("MODE") }} to get the multimeter, and set it to DC volts, as in
+4. Press {{ key("MODE") }} to get the multimeter, and set it to DC volts, as in
    {{ ref("dmm-functions/dc-voltage", "How to measure") }}. The red lead goes to the row where C1 and R1 meet, and
-   the black lead to the ground row. The reading is close to zero, because the filter has taken out the steady
-   part. A near-zero reading proves nothing by itself: step 2 shows whether channel 1 had a steady part.
+   the black lead to the ground row. The reading is close to zero, because the filter has removed the steady part. A near-zero reading proves nothing by itself: step 3 shows whether channel 1 had a steady part.
 
 ### When it goes wrong
 
