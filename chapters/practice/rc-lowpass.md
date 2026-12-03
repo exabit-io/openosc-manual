@@ -30,7 +30,7 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 ### Measure it at three frequencies
 
 Look at channel 1 first, before you compare anything: it shows what the generator really gives. Its
-level differs between the two models and with the generator's settings.
+level depends on the generator's settings.
 
 The cutoff frequency of these two parts is 1 ÷ (2π × R × C), which is {{ c.cutoff }}.
 
