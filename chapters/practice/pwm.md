@@ -1,0 +1,89 @@
+{#! sources: circuits/circuits.yml (pwm); tools/circuits.py (rc_facts, pwm facts); book: The Art of Electronics, third edition, section 13.2.8, page 888 (read for the citation; nothing is copied); this manual: generator/background, generator/waveforms, generator/level-module, scope-first/auto-setup, scope-trigger/edge, scope-trigger/modes, scope-measure/readouts, scope-measure/cursors, scope-measure/math-fft, scope-controls/vertical, dmm-functions/dc-voltage, dmm-tools/statistics !#}
+{% set c = circuits["pwm"].facts %}
+A pulsed output does one of two things: it is high, or it is low. Measured slowly, it looks like a
+steady voltage between those two levels. The part of each cycle spent high sets where that voltage sits.
+A resistor and a capacitor smooth the pulses, so that the steady voltage shows up on the capacitor.
+
+**What it teaches.** That the fraction of a cycle spent high gives a steady level, how long that level
+takes to settle, and why the high and low levels must be measured before the steady level can be predicted.
+
+{{ circuit("pwm", "A low-pass network. The generator's square wave goes in at the left. Channel 1 shows the pulses. Channel 2 shows the capacitor, where the steady level builds up.") }}
+
+### What you need
+
+{{ bom("pwm") }}
+
+You also need both probes and the generator's lead: its signal wire and its ground wire.
+
+### Build it
+
+How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+
+1. Push **R1** into the breadboard with its two legs in two different rows. Call the row of its left leg
+   the input row, and the row of its right leg the middle row.
+2. Push **C1** into the breadboard with its plus leg in the middle row and its minus leg in the ground row.
+   **C1** is an electrolytic capacitor, and it must go in this way round. The leg beside the stripe on its
+   side is minus. Reversed, it can heat up and leak, so check the stripe before you switch on.
+3. Connect the generator's signal wire to the input row, and its ground wire to the ground row.
+4. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
+5. Clip **both** ground clips to the ground row.
+
+### Measure it
+
+Resistors of the packs are within a hundredth of their value. The electrolytic capacitor can be a fifth
+away from its printed value, and the time it takes to settle moves with it. Treat the figures below as a
+guide, and check them against your own parts.
+
+1. Set the generator to a square wave at {{ c.pwm_hz }}, as in
+   {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on. Check that the
+   output reads ON, and that its symbol shows in the top bar, as in
+   {{ ref("generator/background", "Tell whether the output is on") }}. Look at channel 1 first, and let Auto
+   Setup find the picture, as in {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
+{% if board.id == "zt703s" %}
+   On the ZT-703S, keep the square at this frequency.
+{% else %}
+   On the ZT-706S, the amplitude sets the high level; see
+   {{ ref("generator/level-module", "The amplitude on the ZT-706S") }}.
+{% endif %}
+2. Read the low and the high level on channel 1, with channel 1 on DC coupling. The bottom of the square is
+   the low level, and the top is the high level. Do not assume the low level is zero volts. Read both with
+   {{ ref("scope-measure/readouts", "Automatic measurements") }}.
+3. Set the duty to a value in the middle of its range, using the steps in
+   {{ ref("generator/waveforms", "Waveform and frequency") }}.
+4. The capacitor settles quickly to its steady level, so there is no rise to see. Set up the trigger first:
+   channel 2, a rising edge at a level below the steady value, as in
+   {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Single") }}. Set the time per
+   division so that the climb, which takes about {{ c.five_tau }}, fits across the screen. Then short C1 for a
+   moment with a jumper wire across its legs, and take the wire away. The armed trigger catches the climb.
+5. Read the steady level with the multimeter on DC volts, as in
+   {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. The black lead goes to the ground row, and the red lead
+   to the middle row. Wait {{ c.five_tau }} after any change of duty before you read. Turn the meter's
+   statistics on, as in {{ ref("dmm-tools/statistics", "Statistics") }}, and read the average once it settles.
+   The steady level is the low level plus the duty times the difference between high and low, give or take
+   the ripple.
+6. The steady level has a small wobble. To see it, set channel 2 to AC coupling and turn down its volts per
+   division, as in {{ ref("scope-controls/vertical", "Vertical") }}: fewer volts per division makes the wobble
+   look bigger. The wobble comes once every {{ c.period_pwm }}. At half duty it is about {{ c.ripple }} of the
+   difference between the high and low levels. Measure it with the cursors, as in
+   {{ ref("scope-measure/cursors", "Cursors") }}.
+7. Take the spectrum of channel 2 at its steady level, as in
+   {{ ref("scope-measure/math-fft", "MATH and FFT") }}. The peak sits at {{ c.pwm_hz }}, the frequency of the
+   wobble.
+
+### When it goes wrong
+
+- **Channel 2 is zero.** The middle row is joined to the ground row, or C1 is not in the ground row.
+- **The meter's reading keeps creeping.** It has not settled. Wait about {{ c.five_tau }} after the change.
+- **Nothing changes when you change the duty.** The output is off. The oscilloscope puts out its own
+  reference square wave, which looks like yours. Check ON, as in step 1.
+- **The steady level is not 9 V times the duty.** This circuit is not run from the battery. The level comes
+  from the pulses, which step 2 measures.
+- **C1 is warm, or smells.** Disconnect the generator at once. It is probably the wrong way round.
+  Replace it, and check its stripe before you start again.
+
+::: {.callout .try}
+Set the duty near one end of its range, then near the other. Once the reading has settled, the steady
+level should follow the duty in proportion, between the low and the high level you measured.
+:::
+
+**Read more.** {{ book("pwm") }}.
