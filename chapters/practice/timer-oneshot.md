@@ -30,7 +30,7 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
    ground row. It is an electrolytic capacitor with a plus side and a minus side. The plus leg goes to the junction, and
    the leg beside the stripe, which is minus, goes to the ground row.
 5. Put **R3** between pin 3 and **D1**, with D1's longer leg towards R3 and its shorter leg in the ground row. Leave pin 5
-   empty. The drawing shows a short stub there, which is not a connection.
+   empty: the short line at pin 5 in the drawing is only the pin's end, and nothing joins it.
 6. Put **C2** across the battery: between the +9 V rail and the ground row, close to the chip.
 7. Clip the channel 1 probe to pin 3 and the channel 2 probe to pin 2. Clip both ground clips to the ground row.
 8. Connect the battery last: its red wire to the +9 V rail, its black wire to the ground row.
