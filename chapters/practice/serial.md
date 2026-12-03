@@ -1,0 +1,137 @@
+{#! sources: circuits/circuits.yml (serial-uart, serial-i2c, serial-spi); tools/circuits.py (serial facts, read from circuits/sketches: serial_uart, serial_i2c, serial_spi); book: The Art of Electronics, third edition, sections 14.7.8 (page 1038), 14.7.2 (page 1034) and 14.7.1 (pages 1032–1033) (read for the citations; nothing is copied); this manual: scope-decode/what-decoding, scope-decode/uart, scope-decode/i2c-spi, scope-trigger/edge, scope-trigger/modes, scope-first/auto-setup, scope-controls/horizontal, scope-measure/cursors, safety/usb-not-isolated !#}
+{% set u = circuits["serial-uart"].facts %}
+{% set i = circuits["serial-i2c"].facts %}
+{% set s = circuits["serial-spi"].facts %}
+A small computer board talks to other chips over three common buses: a serial line, I2C and SPI. This
+section builds each one on the same board and decodes it, as in
+{{ ref("scope-decode/what-decoding", "What decoding does") }}.
+
+**What it teaches.** Telling the buses apart, matching the decoder to the sketch, and keeping the instrument
+off the computer.
+
+**One bus at a time.** The oscilloscope has two channels. Measure one bus, take its leads off, then build the
+next.
+
+### What you need
+
+The board with its USB cable, and a USB power bank giving 5 V.
+
+::: {.callout .safety}
+The instrument's USB port is not isolated. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}
+first. Run the instrument on its battery, with its USB cable out, for every measurement here.
+:::
+
+### Load the sketch, then leave the computer behind
+
+Each bus has its own sketch, named serial_uart, serial_i2c or serial_spi. See
+{{ ref("practice/sketches", "The sketches") }} for how to load one. Load it from a computer, then unplug the
+board from the computer before any probe goes on, and run it from a USB power bank: see
+{{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
+
+### The serial line
+
+**What it is.** A serial line sends one byte at a time down one wire, with no clock. Both ends must agree on
+the speed. The sketch sends the word {{ u.uart_text }}, and two line-ending characters, once every
+{{ u.uart_line }}.
+
+{{ circuit("serial-uart", "An Arduino Nano powered from a USB power bank. Its TX pin goes to channel 1. The ground clips go to the board's ground pin.") }}
+
+{{ bom("serial-uart") }}
+
+**Build it.** Plug the channel 1 probe tip onto the TX pin. The drawing calls it D1, and the board may print it
+TX1 or TXD. Clip its ground clip to the GND pin.
+
+**Measure it.**
+
+1. Set up the decoder as in {{ ref("scope-decode/uart", "The serial line") }}: protocol
+   {{ says("UART (TTL)") }}, line on channel 1, and baud {{ u.uart_baud }}, the speed the sketch sets.
+2. Set the trigger to channel 1 on a falling edge, which is the start of each byte, as in
+   {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Normal") }}, as in
+   {{ ref("scope-trigger/modes", "The trigger modes") }}. A burst comes once in a long while, so Normal waits
+   for it.
+3. Set the volts per division so that the whole swing, from low to high, fills the screen, and the trigger level
+   in the middle of that swing. Set the time per division so that one burst fills the screen. Do not rely on
+   {{ ref("scope-first/auto-setup", "Auto Setup") }} for a burst this rare.
+4. Read the table. The word {{ u.uart_text }} comes out as {{ u.uart_bytes }} in hex, and each line repeats
+   once every {{ u.uart_line }}.
+5. The board really sends at about {{ u.uart_real }} baud, and the decoder copes. For nonsense rows, press
+   {{ says("Detect baud") }}, as in {{ ref("scope-decode/uart", "Let it find the speed") }}.
+
+**When it goes wrong.**
+
+- **Nothing on channel 1.** The sketch is not loaded, or the bank has switched off.
+
+::: {.callout .try}
+Change the words the sketch sends, and load it again: the new letters appear in the table.
+:::
+
+**Read more.** {{ book("serial-uart") }}.
+
+### The I2C bus
+
+**What it is.** I2C uses two wires: a clock, and a data line that both ends share. The sketch calls two
+addresses, and no device is fitted at either. Its clock runs at {{ i.i2c_clock }}.
+
+{{ circuit("serial-i2c", "An Arduino Nano powered from a USB power bank. Its data pin goes to channel 1 and its clock pin to channel 2. Two resistors hold both lines at the board's 5 volt pin. The ground clips go to the board's ground pin.") }}
+
+{{ bom("serial-i2c") }}
+
+**Build it.** Plug the board into the breadboard, with its data pin (A4) and clock pin (A5) in rows of their own.
+
+1. Put **R1** between the row of the 5V pin and the row of the data pin, A4.
+2. Put **R2** between the row of the 5V pin and the row of the clock pin, A5.
+3. Clip the channel 1 probe to the data row, and the channel 2 probe to the clock row.
+4. Clip **both** ground clips to the row of the GND pin.
+
+The devices on an I2C line can only pull it low. The two resistors raise it again, so both lines need one.
+
+**Measure it.**
+
+1. Set the trigger to channel 2, the clock, on a falling edge, in {{ says("Normal") }} mode, as in
+   {{ ref("scope-trigger/edge", "The edge trigger") }}.
+2. Set the volts per division so that the clock swings fully on the screen, and the trigger level in the middle
+   of its swing. Set the time per division so that both calls fill the screen, as in
+   {{ ref("scope-controls/horizontal", "Time per division") }}.
+3. Set the decoder to I2C, with the data on channel 1 and the clock on channel 2, as in
+   {{ ref("scope-decode/i2c-spi", "Worked example 1: an I2C sensor") }}.
+4. Read the table. Each row is one call: the address in hex, then W for a write. The first row reads
+   {{ i.i2c_first }}W, and the second {{ i.i2c_second }}W. Each shows {{ says("NAK") }}: no device answered.
+
+**When it goes wrong.**
+
+- **No rows at all.** The data and clock wires are the wrong way round in the decoder. Change the
+  {{ says("SDA / SCL") }} row.
+
+**Read more.** {{ book("serial-i2c") }}.
+
+### The SPI bus
+
+**What it is.** SPI has a clock wire and data wires. The sketch sends three bytes, pausing after each.
+
+{{ circuit("serial-spi", "An Arduino Nano powered from a USB power bank. Its output pin for data goes to channel 1 and its clock pin to channel 2. The ground clips go to the board's ground pin.") }}
+
+{{ bom("serial-spi") }}
+
+**Build it.** No parts. Plug the channel 1 probe tip onto the MOSI pin, marked D11, and the channel 2 probe tip
+onto the SCK pin, marked D13. Clip both ground clips to the GND pin.
+
+**Measure it.**
+
+1. Set the decoder to SPI, with the clock on channel 2 and the data on channel 1, as in
+   {{ ref("scope-decode/i2c-spi", "Worked example 2: an SPI display") }}. The decoder reads one data wire and no
+   select wire, and its panel says so.
+2. Set the trigger to channel 2, the clock, on a rising edge, in {{ says("Normal") }} mode, as in
+   {{ ref("scope-trigger/edge", "The edge trigger") }}. The three bytes come as one burst.
+3. Set the volts per division so that the clock swings fully on the screen, with the trigger level in the middle
+   of its swing. Set the time per division so that the three bytes fill the screen, as in
+   {{ ref("scope-controls/horizontal", "Time per division") }}. The clock runs at {{ s.spi_clock }}.
+4. Read the table. Each byte is one row, in hex: {{ s.spi_message }}. The rows come apart because the sketch
+   pauses {{ s.spi_pause }} after each byte.
+
+**When it goes wrong.**
+
+- **The three bytes merge into one row.** The Pause row is set longer than the sketch's pause of
+  {{ s.spi_pause }}. Set it back to its starting value, as in the worked example.
+- **No rows.** The data and clock probes are on the wrong channels for the decoder.
+
+**Read more.** {{ book("serial-spi") }}.
