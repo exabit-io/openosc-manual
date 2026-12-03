@@ -32,7 +32,7 @@ push; current tells you the flow, and the flow is what drains a battery.
 3. Open the loop at a different point from the battery, for example by lifting the lead between the resistor and the LED.
    The meter will bridge this gap, so the current has to pass through it.
 4. Plug the black lead into **COM**. Plug the red lead into the jack the screen will name: **10A** for amps. For a small
-   loop you may use the **mA** jack. If you do not know how much current there is, the manual says to test first on the
+   loop you may use the **mA** jack. If you do not know how much current there is, the manufacturer's manual says to test first on the
    10A jack, then choose the jack and range from the value you see.
 5. Press {{ key("F3") }}. The top left shows {{ says("DC") }}, the unit at the top right is A, and the hint reads
    {{ says("COM+10A") }}. The current group at the bottom is highlighted.
@@ -45,7 +45,7 @@ push; current tells you the flow, and the flow is what drains a battery.
 
 {{ shot("safety-current-a", "DC amps: the hint reads COM+10A, and the reading is 1.2342 A on this picture. The function is in the current group at the bottom.") }}
 
-The range label beside AUTO shows the largest value the range can show. The ranges on the {{ board.label }} are given
+The range label beside {{ says("AUTO") }} shows the largest value the range can show. The ranges on the {{ board.label }} are given
 in {{ ref("dmm-tools/ranges", "Auto and manual range") }}.
 
 ### What the screen shows while you measure
@@ -67,8 +67,7 @@ overload, an invalid reading, or a gap of more than two seconds in the readings,
 
 ### Return the red lead to V
 
-When you finish a current measurement, move the red lead back to the **V** jack before you do anything else. The
-habit is explained in {{ ref("safety/current-jacks", "The current jacks") }}.
+When you finish, move the red lead back to the **V** jack; The reason is in {{ ref("safety/current-jacks", "The current jacks") }}.
 
 ### What can go wrong
 

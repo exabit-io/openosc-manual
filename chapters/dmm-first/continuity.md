@@ -61,7 +61,7 @@ that the black lead is in COM and the red lead in the voltage and resistance jac
 ::: {.callout .try}
 Touch the two probe tips together, and watch the number while they touch. The beep sounds, and the number is
 small: that is the resistance of the leads and the tips. Write it down. Later, in
-{{ ref("dmm-tools/relative", "Relative measurement") }}, you will see how the REL key takes that number away
+{{ ref("dmm-tools/relative", "Relative measurement") }}, you will see how the {{ key("REL") }} key takes that number away
 from your readings.
 :::
 
@@ -75,5 +75,5 @@ from your readings.
   probe firmly on the metal.
 
 For the difference between this and a resistance reading, see {{ ref("dmm-first/resistor", "Measure a resistor") }}.
-For the diode test, which uses the same F2 key, see {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
+For the diode test, which uses the same {{ key("F2") }} key, see {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
 Every function and its jack is listed in {{ ref("dmm-first/which-jack", "Which jack, which function") }}.

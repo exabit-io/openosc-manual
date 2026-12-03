@@ -3,20 +3,20 @@ The multimeter can read temperature with a **thermocouple**: a probe made of two
 tip. Where the tip is hot or cold, a small voltage appears across the two wires, and the meter turns that voltage into
 a temperature. You do not need any other part, only the probe and the instrument.
 
-**You need:** the {{ board.label }}, a thermocouple probe, and the menu of the multimeter. The probe's plug goes into the
+**You need:** the {{ board.label }}, a thermocouple probe, and the Measurement panel of the multimeter. The probe's plug goes into the
 instrument, not across a circuit: you measure at the tip.
 
 ::: {.callout .jargon}
 **Cold junction** is the place where the probe's wires meet the instrument's own terminals. That point is also a
 junction of two metals, and it has a temperature too. The meter adds its effect to the probe's voltage before it
-converts the sum into a temperature. That is why the menu asks for a junction temperature: the meter needs to know it.
+converts the sum into a temperature. That is why the panel asks for a junction temperature: the meter needs to know it.
 :::
 
 ### When you would use it
 
 Use a thermocouple to measure something you cannot touch with a thermometer, such as a hot surface or the inside of a
 small oven. Choose the probe for the range of temperature you expect, and make sure the probe's type matches the setting
-in the menu. The sources for this manual do not say how to identify a probe's type from its markings, so check its label
+in the panel. The manufacturer does not say how to tell a probe's type from its markings, so check its label
 or the supplier's data.
 
 ### How to measure
@@ -56,12 +56,12 @@ use the temperature inside the processor instead: **MCU live** updates about onc
 the value the instrument had when it started. The processor's temperature can differ from the temperature at the
 terminals while the instrument warms up.
 
-The lowest, highest and average values, HOLD, REL and the trend work with temperature as they do with other readings.
-Changing the unit, or the junction, starts a new period: the hold, the relative reference and the statistics start again.
+The {{ ref("dmm-tools/statistics", "statistics") }} (the lowest, highest and average values), the trend, {{ key("HOLD") }} and {{ key("REL") }} work with temperature as they do with other readings.
+Changing the unit, or the junction, starts a new period: the hold, the reference set with {{ key("REL") }}, and the statistics start again.
 
 ### The thermocouple types
 
-Each type is a pair of metals with its own voltage curve. The menu limits the cold junction for each type. The
+Each type is a pair of metals with its own voltage curve. The panel limits the cold junction for each type. The
 temperature at the instrument's own terminals must be inside the window for the type you chose, or the meter refuses to
 convert it and shows a note with the window. The windows are:
 
@@ -74,7 +74,7 @@ connected.
 
 ### What can go wrong
 
-- **The reading is far from what you expect.** The type in the menu does not match the probe, or the junction value is
+- **The reading is far from what you expect.** The type in the panel does not match the probe, or the junction value is
   not the temperature at the instrument's terminals. Check both.
 - **A note about the junction window.** The cold junction temperature is outside the window for the type. Change the
   junction, or the type.
