@@ -17,6 +17,7 @@ The drawings are this project's own. No figure of any book is copied: a book is 
 """
 import math
 from pathlib import Path
+import re
 import sys
 
 import yaml
@@ -96,6 +97,18 @@ def volts(value, places=1):
 
 
 # ---- the numbers ------------------------------------------------------------------------------------
+
+def sketch(name, pattern):
+    """Every match of `pattern` in the code (not the comments) of circuits/sketches/<name>/<name>.ino:
+    the numbers a section quotes about a board are the ones its sketch uses."""
+    path = REPO / "circuits/sketches" / name / f"{name}.ino"
+    if not path.is_file():
+        raise SystemExit(f"circuits: {path} is missing: its numbers are read from it")
+    found = re.findall(pattern, re.sub(r"//[^\n]*", "", path.read_text()))
+    if not found:
+        raise SystemExit(f"circuits: {path}: nothing matches {pattern!r}, which a fact is read from")
+    return found
+
 
 def rc_facts(v):
     """A resistor into a capacitor: the step response and the low-pass filter."""
@@ -242,15 +255,18 @@ def bounce_facts(v):
             "low_level": volts(0.1 * v["BT1"]), "high_level": volts(0.9 * v["BT1"]), "rise_limit": eng(tau, "s", 2)}
 
 
-# As circuits/sketches/glitch/glitch.ino makes them: seconds, and one pulse in so many of each faulty kind.
-PULSE, SHORT_PULSE, PULSE_EVERY, PULSES, BOARD_VOLTS = 100e-6, 20e-6, 500e-6, 50, 5.0
+BOARD_VOLTS = 5.0  # what the small computer board's pins and its 5V pin give
 
 
 def glitch_facts(v):
+    widths = [int(w) * 1e-6 for w in sketch("glitch", r"pulse\(D2_AND_D3,\s*(\d+)\)")]
+    short, width = min(widths), max(widths)
+    period = int(sketch("glitch", r"delayMicroseconds\((\d+)\s*-\s*width\)")[0]) * 1e-6
+    pulses = int(sketch("glitch", r"i\s*<\s*(\d+)")[0])
     return {"full": volts(BOARD_VOLTS, 0), "runt": volts(BOARD_VOLTS * v["R2"] / (v["R1"] + v["R2"])),
-            "width": eng(PULSE, "s", 2), "short": eng(SHORT_PULSE, "s", 2), "period": eng(PULSE_EVERY, "s", 2),
-            "every": f"{PULSES}", "fault_every": eng(PULSES * PULSE_EVERY, "s", 2),
-            "width_limit": eng(PULSE / 2, "s", 2),  # "shorter than": between the short pulse and the normal one
+            "width": eng(width, "s", 2), "short": eng(short, "s", 2), "period": eng(period, "s", 2),
+            "every": f"{pulses}", "fault_every": eng(pulses * period, "s", 2),
+            "width_limit": eng(width / 2, "s", 2),  # "shorter than": between the short pulse and the normal one
             "runt_low": volts(0.2 * BOARD_VOLTS), "runt_high": volts(0.8 * BOARD_VOLTS),
             "current": eng(BOARD_VOLTS / (v["R1"] + v["R2"]), "A", 2)}
 
@@ -275,8 +291,9 @@ RESET_LIMIT = 400e-6  # "longer than": above the sensor's longest answer (240 µ
 def onewire_facts(v):
     return {"supply": volts(BOARD_VOLTS, 0), "pull_current": eng(BOARD_VOLTS / v["R1"], "A", 2),
             "reset": eng(v["U1_reset_low"], "s", 2), "reset_limit": eng(RESET_LIMIT, "s", 2),
-            # What circuits/sketches/onewire/onewire.ino sends, as the decoder shows it: skip ROM, then these.
-            "skip": "CC", "convert": "44", "read": "BE"}
+            # What the sketch sends, as the decoder shows it: the library's "skip ROM" (CC), then these two.
+            "skip": "CC", "convert": sketch("onewire", r"bus\.write\(0x([0-9A-F]{2})\)")[0],
+            "read": sketch("onewire", r"bus\.write\(0x([0-9A-F]{2})\)")[1]}
 
 
 # The NEC remote-control format the decoder reads: the receiver's output is low during a burst of the carrier.
@@ -289,7 +306,35 @@ def infrared_facts(v):
             "bit_low": eng(BIT_BURST, "s", 2), "leader_limit": eng(LEADER_LOW - 1e-3, "s", 2)}
 
 
-FACTS = {"bounce": bounce_facts, "glitch": glitch_facts, "slow-rc": slow_rc_facts, "pot": pot_facts,
+BOARD_CLOCK = 16_000_000  # the ATmega328P board's crystal
+
+
+def serial_uart_facts(v):
+    baud = int(sketch("serial_uart", r"Serial\.begin\((\d+)\)")[0])
+    text = sketch("serial_uart", r'Serial\.println\("([^"]*)"\)')[0]
+    # What the board really sends: Arduino's divider in double-speed mode, in whole numbers as it does it.
+    divider = (BOARD_CLOCK // 4 // baud - 1) // 2
+    real = BOARD_CLOCK / (8 * (divider + 1))
+    return {"uart_baud": f"{baud}", "uart_real": f"{round(real, -2):.0f}",
+            "uart_line": eng(int(sketch("serial_uart", r"delay\((\d+)\)")[0]) / 1000, "s", 2),
+            "uart_text": text, "uart_bytes": " ".join(f"{byte:02X}" for byte in (text + "\r\n").encode("ascii"))}
+
+
+def serial_i2c_facts(v):
+    address = lambda name: sketch("serial_i2c", name + r"\s*=\s*0x([0-9A-F]{2})")[0]
+    return {"i2c_clock": eng(int(sketch("serial_i2c", r"setClock\((\d+)\)")[0]), "Hz"),
+            "i2c_first": address("FIRST_ADDRESS"), "i2c_second": address("SECOND_ADDRESS")}
+
+
+def serial_spi_facts(v):
+    message = sketch("serial_spi", r"MESSAGE\[\]\s*=\s*\{([^}]*)\}")[0]
+    return {"spi_clock": eng(int(sketch("serial_spi", r"SPISettings\((\d+)")[0]), "Hz"),
+            "spi_pause": eng(int(sketch("serial_spi", r"delayMicroseconds\((\d+)\)")[0]) * 1e-6, "s", 2),
+            "spi_message": " ".join(f"{int(byte, 16):02X}" for byte in message.split(","))}
+
+
+FACTS = {"serial-uart": serial_uart_facts, "serial-i2c": serial_i2c_facts, "serial-spi": serial_spi_facts,
+         "bounce": bounce_facts, "glitch": glitch_facts, "slow-rc": slow_rc_facts, "pot": pot_facts,
          "onewire": onewire_facts, "infrared": infrared_facts,
          "divider": divider_facts, "led": led_facts, "rc-step": rc_facts, "rc-lowpass": rc_facts, "rc-highpass": highpass_facts,
          "pwm": pwm_facts, "rectifier": rectifier_facts, "timer-astable": astable_facts, "timer-oneshot": oneshot_facts,
