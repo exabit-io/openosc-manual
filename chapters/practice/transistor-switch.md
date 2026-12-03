@@ -15,7 +15,7 @@ state, and why the LED lights only while the transistor conducts.
 
 {{ bom("transistor-switch") }}
 
-You also need both probes and the generator's leads, as described in {{ ref("practice/building", "How to build a circuit") }}.
+You also need both probes.
 
 ### Test the LED first
 
@@ -47,7 +47,7 @@ generator goes on last.
 
 ### Measure it
 
-1. Start with channel 1, as in every circuit that uses the generator. Set the channel 2 probe to x10 before you measure,
+1. Start with channel 1, as in every circuit that uses the generator. Set the channel 2 probe to X10 before you measure,
    as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Set a square wave, as in
    {{ ref("generator/waveforms", "Waveform and frequency") }}, switch the generator's output on, and let Auto Setup find
    the picture: {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
@@ -103,8 +103,8 @@ until one edge fills the screen: see {{ ref("scope-controls/horizontal", "Time p
   Check the transistor's pins against its marking. The base and the collector are the two legs that must not be swapped.
 - **Channel 2 has the same shape as channel 1.** The probe is on the wrong row. It must be on the collector row, where
   the LED's shorter leg meets the transistor.
-- **The off edge of channel 2 is slow and curved, and the LED glows faintly.** An x1 probe loads the collector. Set
-  channel 2 to x10, as in step 1.
+- **The off edge of channel 2 is slow and curved, and the LED glows faintly.** An X1 probe loads the collector. Set
+  the channel 2 probe to X10, as in step 1.
 - **The collector stays high when it should be low.** The transistor is not on. Look at the base leg and R1 first.
 
 ::: {.callout .try}

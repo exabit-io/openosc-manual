@@ -36,8 +36,8 @@ Pins 1, 2 and 3 are the first op-amp's output, minus input and plus input. Pins 
 
 ### Measure it
 
-1. Set the channel 2 probe to x10 before you measure, as in
-   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. An x1 probe adds its own load to the capacitor's
+1. Set the channel 2 probe to X10 before you measure, as in
+   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. An X1 probe adds its own load to the capacitor's
    node and changes the rate, so the frequency you read would be wrong. Then check the chip with the multimeter on DC
    volts: pin 8 at the +9 V rail, pin 4 at the ground row. Let Auto Setup find the picture:
    {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
@@ -63,7 +63,7 @@ Pins 1, 2 and 3 are the first op-amp's output, minus input and plus input. Pins 
 - **The wave is not square, and it looks noisy.** The unused op-amp floats. Make the connections of build step 6.
 - **The frequency is far from {{ c.frequency }}.** The capacitor is the wrong one. Read the mark on C1 against the parts
   list, and check the resistors too. A capacitor ten times larger makes the wave about ten times slower.
-- **The trace changes when you touch the probe.** Channel 2 is on x1. Use x10, as in step 1.
+- **The trace changes when you touch the probe.** The channel 2 probe is on X1. Use X10, as in step 1.
 - **The chip gets warm.** Disconnect the battery at once. Check pins 8 and 4 first, then the chip's direction.
 
 ::: {.callout .try}

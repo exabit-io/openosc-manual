@@ -37,7 +37,7 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
 
 ### Measure it
 
-1. Before you measure, set the channel 2 probe to x10, as in
+1. Before you measure, set the channel 2 probe to X10, as in
    {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Then check the chip with the multimeter on DC
    volts: pins 4 and 8 at the +9 V rail, pin 1 at the ground row.
 2. Auto Setup has nothing to fit while both channels are flat, so set the scales by hand. Set the volts per division

@@ -56,7 +56,7 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 ### Watch it on the oscilloscope
 
 1. Press {{ key("MODE") }} to leave the multimeter for the oscilloscope. Clip the channel 1 probe to row B, and its
-   ground clip to row C. Set the probe and channel 1 to x10, as in
+   ground clip to row C. Set the probe to X10, and channel 1 to match, as in
    {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Set channel 1 to DC coupling, as in
    {{ ref("scope-controls/vertical", "Open the channel panel") }}: on AC the steady level of the trace is lost. Set the
    volts per division so that the whole rise fits on the screen.
@@ -81,8 +81,8 @@ may end a little lower than the table, and it may arrive a little sooner.
   it is always closed. Turn it back a quarter turn. Check the battery's wires too.
 - **The reading starts near the battery's voltage.** C1 was not emptied. Press and hold the button for about a second,
   then release it to start the count.
-- **The reading settles low and arrives early on the oscilloscope.** The probe is on x1 and loads the junction. Set the
-  probe and the channel to x10.
+- **The reading settles low and arrives early on the oscilloscope.** The probe is on X1 and loads the junction. Set the
+  probe to X10 and the channel to match.
 - **The reading is negative.** The leads are the wrong way round.
 - **The reading takes much longer than the table.** R1, between rows A and B, may be the wrong resistor. Check it
   against the parts list.

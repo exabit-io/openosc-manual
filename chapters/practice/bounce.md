@@ -27,8 +27,8 @@ capacitor is added in the second part, after the first part is built and measure
 
 ### Measure it: the first part
 
-1. Set the channel 1 probe to x10, as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Its input is in
-   parallel with R1, so x10 changes the node least. Then check the node with the multimeter on DC volts. With the button
+1. Set the channel 1 probe to X10, as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Its input is in
+   parallel with R1, so X10 changes the node least. Then check the node with the multimeter on DC volts. With the button
    released, the node reads close to the battery's voltage. With the button pressed, it reads close to zero. When the
    button is pressed, {{ c.pressed_current }} flows through R1 and the button.
 2. Halfway between the node's two levels is {{ c.half }}. That is the trigger level to use.
