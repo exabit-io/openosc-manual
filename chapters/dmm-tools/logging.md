@@ -14,7 +14,9 @@ to turn it on. While it runs, the status word at the top of the screen ends with
 
 The meter writes one line for each reading, about three a second. The first line names the columns:
 
-`timestamp_us,sequence,status,quantity,value_si,unit,display,packet_hold,user_hold,peer_relative`
+```{.wide}
+timestamp_us,sequence,status,quantity,value_si,unit,display,packet_hold,user_hold,peer_relative
+```
 
 The file is named **DMM** with a number, and it is kept in the **LOGS** folder, `/openosc/LOGS`. A log stops when you turn
 the row off, or when the file reaches its size limit of 1 MiB. Each time you turn it on, it starts a new file.
