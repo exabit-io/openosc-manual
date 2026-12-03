@@ -50,6 +50,14 @@ class Checker:
         self.derived = {f["id"]: f for f in features}
         catalogue = json.loads((openosc.root() / "locales/en.json").read_text())["strings"]
         self.screen = {str(value) for value in catalogue.values()} | set(map(str, self.board.get("screen_words", [])))
+        # Texts the firmware prints that are not in the catalogue (Recovery, status words, measurement tags)
+        # are string literals in its source: a says() that matches one exactly is at least a text the
+        # firmware has. Where and when it appears is still the reviewer's to check.
+        literal = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
+        for folder in ("src", "include"):
+            for path in (openosc.root() / folder).rglob("*.[ch]pp"):
+                for match in literal.finditer(path.read_text(errors="replace")):
+                    self.screen.add(match.group(1).replace('\\"', '"').replace("\\\\", "\\"))
         self.errors, self.warnings = [], []
 
     def feature_of(self, path):
@@ -71,7 +79,9 @@ class Checker:
         if MARKERS.search(body):
             error(f"leftover marker: {MARKERS.search(body).group(0)}")
         feature = self.feature_of(path)
-        if feature and path.stem != "index":
+        # <id>.md documents a row. Where this board has a page of that id (its text would be <id>/index.md),
+        # the file belongs to another board's row and is not this board's to check.
+        if feature and path.stem != "index" and feature["kind"] == "row":
             recorded = re.search(r"\{#!\s*fingerprint:\s*([0-9a-f ]+?)\s*!#\}", text)
             if not recorded:
                 error(f"no fingerprint line: {{#! fingerprint: {feature['fingerprint']} !#}}")
@@ -88,7 +98,7 @@ class Checker:
         for arguments in calls(text, "says"):
             for said in arguments:
                 if said not in self.screen:
-                    warn(f'says("{said}") is not in the English catalogue: check the exact text on a screenshot')
+                    warn(f'says("{said}") is not in the English catalogue or the firmware source: check the exact text')
         count = words(body)
         if count < 120 and path.stem != "index":
             warn(f"{count} words: is everything a beginner needs here?")

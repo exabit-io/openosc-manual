@@ -11,7 +11,7 @@ dmm:
   counts_text: "25,000"
 scope:
   channels: 2
-  interleave: "Off or On (experimental)"
+  interleave: "Off, On or Auto"    # src/ui/settings/properties.cpp (Action::Interleave); wiki: Performance-Profiles
 generator:
   kind: dac                  # GeneratorDriver::Dac: built-in DAC output; square also by PWM
   summary: Built-in DAC output; square waves also by PWM
@@ -26,4 +26,5 @@ features:
 keys: [F1, F2, F3, F4, MENU, MODE, HOLD, AUTO, REL, POWER, "←", "→", "↑", "↓"]
 # Texts the screen shows that are not in the firmware's English catalogue (locales/en.json), each seen
 # on a screenshot. tools/check.py warns about any other says("...").
-screen_words: ["COM+V", "DC"]
+screen_words: ["COM+V", "COM+10A", "DC", "AC", "OL", "TRIG'D", "STOP", "8K", "CH1 AUTO", "CH1 DC x1", "500mV 200us",
+               "f", "Vpp", "--"]

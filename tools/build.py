@@ -20,6 +20,7 @@ Output: build/<board>/OpenOSC-Manual-<NAME>-v<version>.html, -A4.pdf and -Letter
 """
 import argparse
 import datetime
+import html
 import os
 from pathlib import Path
 import re
@@ -123,8 +124,9 @@ class Book:
 
     @staticmethod
     def says(text):
-        """Text exactly as the screen shows it."""
-        return f"[{text}]{{.screen-text}}"
+        """Text exactly as the screen shows it. Raw HTML, so Pandoc's typography leaves it alone: the screen's
+        TRIG'D keeps its straight apostrophe and -- stays two hyphens."""
+        return f'`<span class="screen-text">{html.escape(text, quote=False)}</span>`{{=html}}'
 
     def ref(self, target, text):
         """A link to another chapter or section by its id in manual.yml; the PDF adds the page number."""

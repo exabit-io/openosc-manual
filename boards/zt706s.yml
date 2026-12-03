@@ -27,4 +27,5 @@ features:
 keys: [F1, F2, F3, F4, MENU, MODE, HOLD, AUTO, REL, POWER, "←", "→", "↑", "↓"]
 # Texts the screen shows that are not in the firmware's English catalogue (locales/en.json), each seen
 # on a screenshot. tools/check.py warns about any other says("...").
-screen_words: ["COM+V", "DC"]
+screen_words: ["COM+V", "COM+10A", "DC", "AC", "OL", "TRIG'D", "STOP", "8K", "CH1 AUTO", "CH1 DC x1", "500mV 200us",
+               "f", "Vpp", "--"]
