@@ -338,6 +338,7 @@ RESET_LIMIT = 400e-6  # "longer than": above the sensor's longest answer (240 µ
 
 def onewire_facts(v):
     return {"supply": volts(BOARD_VOLTS, 0), "pull_current": eng(BOARD_VOLTS / v["R1"], "A", 2),
+            "monitor_baud": f"{number('onewire', 'MONITOR_BAUD')}",
             "reset": eng(v["U1_reset_low"], "s", 2), "reset_limit": eng(RESET_LIMIT, "s", 2),
             # What the sketch sends, as the decoder shows it: the library's "skip ROM" (CC), then these two.
             "skip": "CC", "convert": f"{number('onewire', 'CONVERT_COMMAND'):02X}",

@@ -20,9 +20,10 @@ OneWire bus(2);  // the sensor's data wire is on D2
 
 const byte CONVERT_COMMAND = 0x44;  // measure the temperature now
 const byte READ_COMMAND = 0xBE;     // send me your memory
+const long MONITOR_BAUD = 115200;   // the speed to set in the Serial Monitor
 
 void setup() {
-  Serial.begin(115200);
+  Serial.begin(MONITOR_BAUD);
 }
 
 void loop() {
