@@ -117,7 +117,7 @@ parts:
               - "No screenshot of any Recovery screen: the emulator cannot reach Recovery."
               - "What the factory bootloader's screen shows while it installs the .ZTK is not documented."
               - "The F1 update-mode keys were checked on the ZT703S (wiki, README); for the ZT706S only an owner's report in issue 298 supports them."
-              - "ZT703S: no source gives how long to hold the power key on the factory firmware."
+              - "ZT703S: the manufacturer's manual does not describe the factory update mode; the F1 steps come from the README and wiki, which checked them on a ZT703S."
           - id: firmware
             title: "Step 2: install the firmware"
             brief: Copying the .OSC to /openosc/UPDATE, ejecting, UPDATE FIRMWARE, first start.
