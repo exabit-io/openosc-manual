@@ -69,8 +69,8 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 
 ### When it goes wrong
 
-- **Channel 1 shows a square wave at 1 kHz, not your sine.** The generator's output is off, and the screen is
-  sending its test square, which is also 1 kHz. Switch the output on, as in
+- **Channel 1 shows a square wave where you expect your sine.** The generator's output is off, and the screen is
+  sending its test square. Switch the output on, as in
   {{ ref("generator/background", "Keeping the output on") }}.
 - **Channel 2 shows no wave, and the collector reads close to the battery's voltage on DC volts.** The transistor
   is off. Check the base on DC volts: it should be about {{ c.base }}.
@@ -79,7 +79,7 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 - **The output is not inverted.** Check the transistor's legs against the description above.
 - **The transistor gets hot.** The battery is the wrong way round. Disconnect it at once.
 - **Channel 2 looks rounded off at the fast end of a sweep.** The probe's own capacitance can do that at a
-  high collector resistance. Try the ×10 setting on channel 2, as in
+  high collector resistance. Try the X10 setting on channel 2, as in
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 
 ::: {.callout .try}
