@@ -67,7 +67,7 @@ overload, an invalid reading, or a gap of more than two seconds in the readings,
 
 ### Return the red lead to V
 
-When you finish, move the red lead back to the **V** jack; The reason is in {{ ref("safety/current-jacks", "The current jacks") }}.
+When you finish, move the red lead back to the **V** jack. The reason is in {{ ref("safety/current-jacks", "The current jacks") }}.
 
 ### What can go wrong
 
