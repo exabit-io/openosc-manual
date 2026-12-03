@@ -1,0 +1,103 @@
+{#! sources: circuits/circuits.yml (tank); tools/circuits.py (tank_facts); book: The Art of Electronics, third edition, section 1.7.14, page 53 (read for the citation; nothing is copied); this manual: generator/background, generator/waveforms, generator/level-dac, generator/level-module, scope-first/auto-setup, scope-controls/horizontal, scope-bode/run, scope-measure/cursors, scope-measure/readouts, scope-measure/math-fft, scope-trigger/edge, dmm-functions/resistance !#}
+{% set c = circuits["tank"].facts %}
+A coil and a capacitor together prefer one frequency. A signal at that frequency passes through best;
+a signal at any other frequency is held back. The pair also rings. A sudden change sets it swinging at
+that same frequency, and the swing dies away.
+
+**What it teaches.** The frequency at which a coil and a capacitor pass a signal best, how to find it
+with a sweep, what the resistor in front of them does to the peak, and what ringing looks like. A real
+coil has wire resistance, which lowers and widens the peak.
+
+{{ circuit("tank", "A coil and a capacitor after a resistor. The generator's signal goes in at the left. Channel 1 shows what goes in, and channel 2 shows the coil and the capacitor together.") }}
+
+### What you need
+
+{{ bom("tank") }}
+
+You also need both probes and the generator's lead: its signal wire and its ground wire.
+
+### Build it
+
+How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}. The coil
+has two wire leads, one at each end.
+
+Before you build, measure the coil's resistance with the multimeter on its resistance range, as in
+{{ ref("dmm-functions/resistance", "Resistance") }}. Note the reading. A small kit coil is about {{ c.coil_resistance }}, and the figures below are for one. Small
+coils vary, so yours is the one that counts. A coil with less resistance rings longer and peaks higher.
+
+1. Push **R1** into the breadboard with its two legs in two different rows. Call the row of its left leg
+   the input row, and the row of its right leg the middle row.
+2. Push one lead of **L1** into the middle row and the other into the ground row.
+3. Push the two legs of **C1** the same way: one into the middle row, one into the ground row. **C1** is a
+   ceramic capacitor, so either way round is right.
+4. Connect the generator's signal wire to the input row, and its ground wire to the ground row.
+5. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
+6. Clip **both** ground clips to the ground row.
+
+### Measure it
+
+1. Set the generator to a sine wave, as in {{ ref("generator/waveforms", "Waveform and frequency") }}, and
+   switch its output on. Check that the output reads ON on the generator screen, and that its symbol shows
+   in the top bar of the oscilloscope, as in {{ ref("generator/background", "Tell whether the output is on") }}.
+   Then look at channel 1 first: its height and shape are what the generator really puts out, whatever
+   its screen says.
+{% if board.id == "zt703s" %}
+   On the ZT-703S, the level is a profile of DAC codes; see
+   {{ ref("generator/level-dac", "The level on the ZT-703S") }}.
+{% else %}
+   On the ZT-706S, the amplitude is set in volts; see
+   {{ ref("generator/level-module", "The amplitude on the ZT-706S") }}.
+{% endif %}
+2. Set the frequency to {{ c.resonance }}. Let the oscilloscope find the picture, as in
+   {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. One cycle takes {{ c.period }}, so
+   choose a time per division that fits several cycles across the screen, as in
+   {{ ref("scope-controls/horizontal", "Time per division") }}.
+3. Compare channel 2 with channel 1. At resonance, channel 2 is about {{ c.peak_share }} of channel 1 for that
+   coil, because the coil's wire resistance takes some of the signal. Read both heights with
+   {{ ref("scope-measure/readouts", "Automatic measurements") }}. Your own ratio is the gain at this frequency.
+4. Move the frequency to {{ c.tenth }}, then to {{ c.ten_times }}. Compare channel 2 each time. It falls
+   on both sides of the peak.
+
+### Measure it in one sweep
+
+Three points show a peak. A Bode plot measures many frequencies in turn and draws the whole curve.
+
+1. Leave the circuit as it is and run the analyzer, as in {{ ref("scope-bode/run", "Run a Bode plot") }}.
+2. Read the curve from left to right. It rises to a peak and falls on both sides.
+3. The peak is at {{ c.resonance }}, for these parts. For an ideal coil, with no wire resistance, Q is about
+   {{ c.q_ideal }}, and the peak is about {{ c.bandwidth_ideal }} wide between the two points where it has
+   fallen by 3 dB. With the {{ c.coil_resistance }} coil, Q is about {{ c.q_real }} and the width about
+   {{ c.bandwidth_real }}. Your coil may differ: measure the peak, and use your own figures.
+
+### See the ringing
+
+1. Set the generator to a square wave, as in {{ ref("generator/waveforms", "Waveform and frequency") }}.
+   Set its frequency to {{ c.tenth }}, so that each edge has time to ring out. Look at channel 1 first.
+2. Hold the picture still with the edge trigger on channel 1, as in
+   {{ ref("scope-trigger/edge", "The edge trigger") }}.
+3. Look at channel 2 at the sharp edges. After each edge it swings at {{ c.resonance }}, and the swing dies
+   away. A real coil damps the swing, so you may see only a few swings, perhaps just one or two.
+4. Use the cursors, as in {{ ref("scope-measure/cursors", "Cursors") }}, to measure the time of one swing,
+   and check that it matches the period above.
+5. Take the FFT of channel 2, with its source set to channel 2, as in
+   {{ ref("scope-measure/math-fft", "MATH and FFT") }}. The strongest lines sit near {{ c.resonance }}, the
+   frequency the pair rings at, though not exactly on it. A short picture gives a broad spectrum.
+
+### When it goes wrong
+
+- **Channel 2 is the same height as channel 1 at every frequency.** Neither L1 nor C1 is connected to the
+  middle row. Check that both of their leads are in the middle row and in the ground row.
+- **Channel 2 is flat.** The middle row is joined to the ground row, or R1 is not connected to the
+  generator.
+- **The peak is not at {{ c.resonance }}.** The coil and the capacitor are not exact, so the peak can sit
+  well away from the figure. Find the peak and use it. The figure is a guide.
+- **Channel 1 is a square wave, not your sine.** The generator's output is off. With the output off, the
+  oscilloscope puts out its own reference square wave, which looks like a signal. Switch the output on, and
+  check the top bar again, as in step 1 of the measurements.
+
+::: {.callout .try}
+Swap R1 for a bigger resistor from the same pack. The signal gets much smaller, and the peak only a little
+sharper. Then swap in a smaller one, and compare the heights again.
+:::
+
+**Read more.** {{ book("tank") }}.
