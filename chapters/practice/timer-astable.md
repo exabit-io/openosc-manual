@@ -64,7 +64,7 @@ channel 2 lines up with an edge of channel 1.
    over the old ones instead of replacing them.
 2. Look at the edges of channel 1 that are far from the trigger point. They grow a little thicker: the timer does
    not take exactly the same time for every cycle.
-3. Switch persistence off again, so that the picture stands still.
+3. Switch persistence off again, so that old traces no longer stay on the screen.
 
 ### Slow it down until you can see it
 
