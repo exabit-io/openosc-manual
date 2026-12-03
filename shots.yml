@@ -83,3 +83,11 @@ shots:
     tool: screens
     screen: dmm-thermocouple-warning
     alt: "The Measurement panel with a note at its foot that reads Type B: junction 0..100 °C."
+  dmm-analog-negative:
+    tool: screens
+    screen: dmm-analog
+    alt: "The analog dial on DC volts with a negative reading: the digits show -12.345 V and the needle sits at the bottom-left end of the scale."
+  dmm-trend-wave:
+    tool: screens
+    screen: dmm-trend
+    alt: "The trend chart with a resistance reading that rises and falls over the last minute, between 10.2 kΩ and 13.8 kΩ."
