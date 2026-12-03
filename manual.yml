@@ -73,10 +73,11 @@ parts:
           - id: jacks
             title: Jacks and connectors
             brief: Each jack and connector, what plugs into it and for which measurement. The oscilloscope inputs and their probes, the meter jacks, USB.
-            sources: [zoyi:Main Interface (PDF p. 7), zoyi:Multimeter Input Terminal (PDF p. 28), zoyi:Signal Generator Operation Guide (PDF pp. 24-25), wiki:Multimeter, wiki:USB-and-Remote-Mode, src:include/openosc/measurement/dmm/terminals.hpp]
+            sources: ["zoyi:Main Interface (ZT-706S manual, PDF p. 7)", "zoyi:Main Interface (ZT-703S manual, PDF p. 7)", "zoyi:Multimeter Input Terminal (ZT-706S manual, PDF p. 28)", "zoyi:Multimeter Input Terminal (ZT-703S manual, PDF p. 28)", "zoyi:Signal Generator Operation Guide (ZT-706S manual, PDF pp. 24-25)", "zoyi:battery charging, storage and replacement (PDF pp. 33-34)", wiki:Multimeter, wiki:USB-and-Remote-Mode, src:include/openosc/measurement/dmm/terminals.hpp]
             open:
-              - "ZT-703S: the case label has not been seen, so the jack names and their order on this model are from the firmware hint (COM+10A, COM+mA, COM+V), not from the case. Where the jacks sit on the ZT-703S case is in no source here."
-              - "No picture of the jacks: the emulator draws the screens only. The ZT-706S layout is from the manufacturer's photo (PDF p. 7), not a picture of this unit."
+              - "ZT-703S: the case itself has not been seen. The positions and jack names are from the manufacturer's drawing (ZT-703S manual, PDF p. 7), which may not match the case."
+              - "No picture of the jacks: the emulator draws the screens only. The layouts are from the manufacturers' drawings, not from a picture of either unit."
+              - "ZT-703S: its manual does not give the voltage caution for the generator output, and gives no voltage limit for the port. Its serial-output note (PDF p. 32) gives the ground of that port as the probe's ground."
           - id: screen
             title: Reading the status bar
             brief: The top line on each instrument, item by item, with one annotated screenshot per instrument.
@@ -93,10 +94,9 @@ parts:
           - id: power
             title: Switching on and off
             brief: Power on, hold to power off, auto power off, what is saved at power-off and what a battery pull loses.
-            sources: [wiki:Controls, wiki:Settings-Menu, wiki:Troubleshooting, zoyi:Panel Function Keys (PDF p. 11), src:src/input/gestures.hpp, src:include/openosc/settings/preferences.hpp, src:locales/en.json]
+            sources: [wiki:Controls, wiki:Settings-Menu, wiki:Troubleshooting, "zoyi:Panel Function Keys (ZT-706S and ZT-703S manuals, PDF p. 11)", src:src/input/gestures.hpp, src:include/openosc/settings/preferences.hpp, src:locales/en.json]
             open:
-              - "ZT-703S: the hold time for switching on is in no source available for this model."
-              - "The switch-on action on the ZT-706S comes from the manufacturer's manual. The power-up screen is not pictured."
+              - "The power-up screen is not pictured: the emulator does not show the start-up."
       - id: install
         title: Installing OpenOSC
         brief: Chapter text. What the two steps are and that the factory firmware can always be restored.
