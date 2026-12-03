@@ -1,0 +1,118 @@
+{#! sources: circuits/circuits.yml (rc-step); tools/circuits.py (rc_facts); book: The Art of Electronics, third edition, section 1.4.2 (read for the citation; nothing is copied); this manual: generator/background, generator/waveforms, generator/level-dac, generator/level-module, scope-first/probe, scope-first/auto-setup, scope-first/what-it-shows, scope-first/first-signal, scope-controls/horizontal, scope-controls/vertical, scope-measure/cursors, scope-measure/readouts, scope-trigger/edge, files/screenshots, files/captures, dmm-functions/capacitance, safety/usb-not-isolated; zoyi:serial-output (ZT-703S manual, PDF p32) !#}
+{% set c = circuits["rc-step"].facts %}
+A resistor and a capacitor make a slow circuit. When the generator's square wave steps up, the capacitor fills
+through the resistor, and its voltage rises along a curve.
+
+**What it teaches.** The time constant, and how a capacitor's voltage follows a step.
+
+{{ circuit("rc-step", "A resistor and a capacitor fed by the generator. Channel 1 looks at the generator's signal and channel 2 at the capacitor.") }}
+
+### What you need
+
+{{ bom("rc-step") }}
+
+You also need the generator's lead, with its signal wire and its ground wire, and both probes. How the leads join
+the breadboard is in {{ ref("practice/building", "How to build a circuit") }}.
+
+::: {.callout .safety}
+Do not apply any external voltage to the signal generator output port. Unplug the USB cable before you start, as
+{{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} explains.
+{% if board.manual.generator_caution %}
+The generator output and the oscilloscope inputs share one ground, as the ZT-706S manual says.
+{% else %}
+The ZT-703S manual says that the ground of its serial output, which is the signal generator output port, is the same as
+the ground of the oscilloscope probe (manufacturer's manual, page 28).
+{% endif %}
+:::
+
+### Build it
+
+1. Check **C1** on its own first, as in {{ ref("dmm-functions/capacitance", "Capacitance") }}.
+2. Push **R1** into the breadboard, with one leg in row A and the other in row B.
+3. Push **C1** in with one leg in row B, where R1's second leg is. Its other leg goes into row C, the ground row of
+   this circuit.
+4. Connect the signal wire of the generator's lead to row A, the free leg of **R1**. Connect its ground wire to row C.
+5. Clip the channel 1 probe to row A, where the generator is. Clip the channel 2 probe to row B, where R1 and C1 meet.
+   Set the switch as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
+6. Clip **both** ground clips to row C.
+
+### Look at channel 1 first
+
+The generator's level is not established on either board, so look at it first.
+
+1. Set the generator to a square wave, and its frequency to {{ c.square }}, as in
+   {{ ref("generator/waveforms", "Waveform and frequency") }}. Keep the frequency at or below {{ c.square_max }}, so
+   that each half of the wave lasts at least {{ c.five_tau }}, which is five time constants.
+2. Switch the generator's output on, as in {{ ref("generator/background", "Keeping the output on") }}.
+3. Let Auto Setup find the picture: {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. If channel 1 shows
+   nothing, see {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
+4. Set the level until the square is clear. Set the volts per division for channel 1 as in
+   {{ ref("scope-controls/vertical", "Volts per division") }}, so that the square fills about half the screen.
+{% if board.id == "zt706s" %}
+   On this model the level is an amplitude in volts. Open the Wave panel and set the Amplitude row, as in
+   {{ ref("generator/level-module", "Output level") }}.
+{% else %}
+   On this model the level is a profile of DAC codes, not volts. Choose a profile as in
+   {{ ref("generator/level-dac", "Output level") }}, and look at the wave on the screen.
+{% endif %}
+5. Count the divisions the square is tall on channel 1, as in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
+   Multiply that count by the volts per division you set. The result is the level this circuit receives.
+
+### Watch the capacitor charge
+
+1. Set channel 2 to the same volts per division as channel 1.
+2. Set the time per division so that one half of the square wave fills the screen, as in
+   {{ ref("scope-controls/horizontal", "Time per division") }}.
+3. Trigger on channel 1, as in {{ ref("scope-trigger/edge", "The edge trigger") }}.
+4. Channel 2 rises along a curve toward the top of the square, and falls when channel 1 falls.
+5. Put one cursor on the rising edge of channel 1, and the other on the point where channel 2 has climbed
+   {{ c.one_tau_share }} of the way up, as in {{ ref("scope-measure/cursors", "Cursors") }}. The time between them is
+   one time constant, which should be {{ c.tau }}.
+6. Move the cursors to the point where channel 2 has climbed a tenth of its height, and then to nine tenths. The time
+   between them is the rise time, which should be {{ c.rise }}.
+7. Five time constants after the edge, channel 2 looks level with the top of the square. By then it has reached
+   {{ c.five_tau_share }} of its height, too close to the top to put a cursor on.
+
+| What | Worked out from the parts |
+| --- | --- |
+| Time constant: channel 2 reaches {{ c.one_tau_share }} of its height | {{ c.tau }} |
+| Rise time: from a tenth to nine tenths of its height | {{ c.rise }} |
+| Highest square frequency | {{ c.square_max }} |
+
+A ceramic capacitor can be a fifth away from its printed value, so the time you measure can differ by about that
+much.
+
+### Trigger and keep the picture
+
+1. Try a rise-time trigger on channel 2, as in {{ ref("scope-trigger/advanced", "Rise/fall time") }}. Set the slope to
+   {{ says("Rise") }}, and {{ says("Source") }} to {{ says("CH2") }}. Set the {{ says("Low level") }} at a tenth of its
+   height and the {{ says("High level") }} at nine tenths, and {{ says("Time") }} to {{ says("More than") }} with a
+   {{ says("Lower limit") }} a little below the rise time you measured. Then set {{ says("Source") }} back to
+   {{ says("CH1") }} and the type to the edge trigger.
+2. Read the frequency of channel 1 in {{ ref("scope-measure/readouts", "Automatic measurements") }}. It should match
+   {{ c.square }}.
+3. To keep the picture, save a screenshot, as in {{ ref("files/screenshots", "Screenshots") }}, or save the waveform
+   for a spreadsheet, as in {{ ref("files/captures", "Saving waveforms") }}.
+
+### When it goes wrong
+
+- **Channel 1 shows a square wave of a frequency you did not set.** The generator's output may be off. With the output
+  off, the oscilloscope can drive the generator output with its own test square. See
+  {{ ref("generator/background", "Keeping the output on") }}.
+- **Channel 2 is the same as channel 1 at every frequency.** C1 is not connected. One leg must be in row B and the
+  other in row C.
+- **Channel 2 is flat.** R1 and C1 do not meet in one row, or a ground clip is not on row C.
+- **The curve slides across the screen.** The trigger is not on channel 1. Set the edge trigger as in step 3.
+- **The picture is ten times too large or too small.** The probe switch does not match the setting on the instrument.
+  See {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
+{% if board.id != "zt706s" %}
+- **The edges are stepped.** Unless the Square out row says {{ says("PWM always") }}, this frequency is made from DAC
+  samples. The row changes only with the Dedicated level. See {{ ref("generator/level-dac", "Output level") }}.
+{% endif %}
+
+::: {.callout .try}
+Replace **R1** with a larger resistor from the resistor pack in the shopping list. Work out the new time constant
+first, then measure the time to reach {{ c.one_tau_share }} again.
+:::
+
+**Read more.** {{ book("rc-step") }}.
