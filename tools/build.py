@@ -284,7 +284,8 @@ class Book:
             if target in by_section:
                 links = ", ".join(self.ref(shown, self.titles[shown]) for shown in by_section[target])
                 rows.append(f"| {self.ref(target, self.titles[target])} | {links} |")
-        return "\n\n" + "\n".join(rows) + "\n\n"
+        # A table of several pages: it may break between rows instead of jumping whole to a new page.
+        return "\n\n::: {.long-table}\n\n" + "\n".join(rows) + "\n\n:::\n\n"
 
     # ---- the book -------------------------------------------------------------------------------
     def applies(self, node):

@@ -146,6 +146,11 @@ dd { margin: 0 0 0.4em 1.4em; }
   h1, h2, h3, h4, dt { break-after: avoid; }
   ol > li:first-child { break-after: avoid; }
   p, li { orphans: 2; widows: 2; }
+  /* Long things may break across pages instead of leaving half a page empty before them: a printed
+     sketch or text drawing between its lines, a table of several pages between its rows. */
+  pre.wide { break-inside: auto; orphans: 4; widows: 4; }
+  .long-table table { break-inside: auto; }
+  .long-table tr { break-inside: avoid; }
   /* A part's title page carries no running heads: they would still name the part before it. */
   h1.part { page: part; }
   p, li, dd { orphans: 3; widows: 3; }
