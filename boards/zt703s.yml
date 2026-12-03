@@ -20,6 +20,17 @@ generator:
 features:
   dac_level_profiles: true
   selectable_interleave: true
+# The markings as the manufacturer's manual for the ZT-703S draws them (ZT-703S-EN.pdf, created 2024-06,
+# PDF p28). Nobody on this project has read them off a ZT-703S, and on the ZT-706S the same drawing did
+# not match the case: the text must tell the reader to check their own instrument.
+markings_seen: manual                            # "instrument": read off a real one; "manual": the manual's drawing
+manual:
+  ma_table: "250 mA"                             # jack table, PDF p28: "(≤250mA)"
+  a_table: "9.999 A"                             # jack table, PDF p28: "(≤9.999A)"
+markings:
+  v_jack: "600V CAT IV, 1000V CAT III"
+  ma_jack: "250V MAX, 250mA MAX, FUSED"
+  a_jack: "250V MAX, 10A MAX, FUSED"
 # The keys as the manual names them: tools/check.py rejects any other name in key("...").
 # The case prints fuller labels on some: HOLD is "HOLD / SAVE", AUTO is "AUTO / RANGE", and REL shares
 # the red power key, which POWER also names (wiki: Controls).

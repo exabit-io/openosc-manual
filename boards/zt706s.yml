@@ -22,8 +22,14 @@ features:
   dac_level_profiles: false
   selectable_interleave: false
 # What is printed on the instrument and on what ships with it, read off a ZT-706S bought in late 2026
-# (the owner's photographs, 2026-12-03). The manufacturer's manual shows a different mA marking in its
-# photograph (250mA MAX) and gives 660 mA in its jack table: the marking on the instrument is the limit.
+# (the owner's photographs, 2026-12-03). The manufacturer's manual draws a different mA marking
+# (250mA MAX: the drawing is the one in the ZT-703S manual) and gives 660 mA in its jack table. The
+# marking on the instrument is the limit.
+markings_seen: instrument                        # "instrument": read off a real one; "manual": the manual's drawing
+manual:                                          # what the manufacturer's manual says where it matters for limits
+  ma_drawing: "250mA MAX"                        # drawing of the jacks, PDF p28
+  ma_table: "660 mA"                             # jack table, PDF p28: "(≤660mA)"
+  a_table: "9.999 A"                             # jack table, PDF p28: "(≤9.999A)"
 markings:
   v_jack: "600V CAT IV, 1000V CAT III"          # between VΩHz and COM, with an earth symbol
   ma_jack: "250V MAX, 600mA MAX, FUSED"
