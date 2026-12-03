@@ -21,9 +21,10 @@ Recovery goes on through the factory update mode, the same way an official updat
    The OpenOSC wiki says these keys were checked on the ZT703S. An owner of a ZT706S reports in
    issue 298 that holding {{ key("F1") }} opens the update mode there too.
 {% endif %}
-4. Connect the instrument to your computer. A USB drive appears.{% if board.id == "zt703s" %} It is
-   named `FLASH`.{% endif %}
-
+4. Connect the instrument to your computer. A USB drive appears.
+{% if board.id == "zt703s" %}
+   It is named `FLASH`.
+{% endif %}
 5. Copy `OpenOSC-Recovery-{{ board.name }}-v{{ version }}.ZTK` into the `firmware` folder on that
    drive. You may rename the file, but keep `.ZTK` in capitals.
 6. Wait. The instrument installs the file and then deletes it from the drive.
