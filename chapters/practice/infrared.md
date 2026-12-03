@@ -1,0 +1,72 @@
+{#! sources: circuits/circuits.yml (infrared); circuits/parts.yml (a-nano, u-irrx, c-100n); tools/circuits.py (infrared_facts, draw_infrared); openosc/src/decode/protocols/ir.cpp and openosc/include/openosc/decode/protocols/ir.hpp (only the NEC format is decoded; other formats give fragment rows); safety/usb-not-isolated; this manual: practice/building, scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-first/probe, scope-first/auto-setup, scope-measure/cursors, files/screenshots !#}
+{% set c = circuits["infrared"].facts %}
+A remote control sends each key as short bursts of infrared light, switched on and off at about {{ c.carrier }}. A
+receiver on the breadboard turns those bursts into a signal you can see. The receiver's output stays high when there is
+no light and drops low during each burst. Each key sends its own pattern of bursts, and the pattern can be decoded.
+
+**What it teaches.** What a remote control's code looks like as a signal, how a receiver module is wired, and how the
+instrument decodes one format of infrared code into an address and a command.
+
+{{ circuit("infrared", "An infrared receiver for remote controls, powered from the supply and ground pins of an Arduino Nano board. The Nano runs from a USB power bank. A capacitor sits across the receiver's supply. Channel 1 looks at the receiver's output, and the ground clip goes to the ground wire.") }}
+
+### What you need
+
+{{ bom("infrared") }}
+
+You also need a remote control, both probes and the ground clips, as in
+{{ ref("practice/building", "How to build a circuit") }}. The instrument's USB port is not isolated. Read
+{{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} before you connect a computer to anything here.
+
+### Build it
+
+1. Find the receiver's three legs. Read the type printed on your receiver, and look up its data sheet for the leg order.
+   The drawing uses the order of the TSOP38238 and the VS1838B: out, ground, supply. Other receivers may differ, so do
+   not push it in until you know which leg is which.
+2. Push the receiver into the breadboard with its legs in three different rows: one for the output, one for the ground
+   and one for the supply.
+3. Put the Nano board on the breadboard. Join its 5V pin to the supply row and its GND pin to the ground row.
+4. Put **C1** between the supply row and the ground row, close to the receiver.
+5. Clip the channel 1 probe to the output row. Clip the ground clip to the ground row.
+6. If the Nano is plugged into a computer, unplug it before any probe goes on. Then connect the USB power bank to the
+   Nano with its cable. The Nano's program does not matter for this circuit: the board only supplies power.
+
+### Measure it
+
+1. Set the channel 1 probe to x10, as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. With no remote
+   pointed at the receiver, the line is flat, and Auto Setup has nothing to fit. Set the volts per division by hand so
+   that the {{ c.supply }} level is on the screen, because Auto Setup needs a moving picture to fit. The output stays high,
+   near the supply.
+2. Set the time per division so that a whole frame of about {{ c.frame }} fits, as in
+   {{ ref("scope-controls/horizontal", "Time per division") }}. Set the mode to {{ says("Single") }}, as in
+   {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. Set the trigger to channel 1 on the falling edge, at the
+   middle of the swing, halfway between the high and low levels. Set the pretrigger so that the leader stays on the
+   screen: {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. To catch the leader alone, a pulse-width
+   trigger does the job: polarity negative, time more than {{ c.leader_limit }}, as in
+   {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}.
+3. Point the remote at the receiver and press one key. The scope catches the frame. It starts with a leader: a low burst
+   of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. Each bit starts with a burst of about
+   {{ c.bit_low }}. Use two cursors on the leader, as in {{ ref("scope-measure/cursors", "Cursors") }}, to read it.
+4. Decode the frame. Open the decoder, set the protocol to {{ says("IR remote") }}, and set the channel to channel 1: see
+   {{ ref("scope-decode/what-decoding", "Open the decoder") }} and {{ ref("scope-decode/others", "The other decoders") }}.
+   Each decoded row shows the address and the command, in hexadecimal. Hold the key, and the rows after the first say
+   repeat.
+5. Save the picture with the decoded rows as a screenshot: {{ ref("files/screenshots", "Screenshots") }}.
+
+### When it goes wrong
+
+- **The output never drops low.** The receiver is not powered: check that the supply row is at {{ c.supply }} and the ground
+  row at zero. Or the legs are in the wrong order. Check the receiver's type and its data sheet.
+- **The decoder shows nothing, although the bursts are on the screen.** Check that the protocol is the infrared one and that
+  its channel is channel 1. The decoder reads only the NEC format. A remote in another format shows only a fragment row,
+  with no address or command.
+- **Decoded rows show a check failure, or the frames do not line up.** The light is too strong or too weak, or the remote's
+  batteries are low. Point the remote straight at the receiver, and move the receiver away from lamps and sunlight.
+- **The output is noisy even with no remote.** C1 is missing. Put it across the supply, as close to the receiver as you can.
+
+::: {.callout .try}
+Hold a key. The first row shows the address and the command, and the rows after it say repeat and carry no bytes. Why
+might a remote send a short repeat instead of the whole code again?
+:::
+
+This circuit has no book citation. For the format and the other decoders, see
+{{ ref("scope-decode/others", "The other decoders") }}.
