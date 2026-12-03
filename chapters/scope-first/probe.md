@@ -70,8 +70,14 @@ the top of the square wave is flat.
 {% endif %}
 
 {% if board.id == "zt706s" %}
+{% if board.generator_terminals is defined %}
+On this model the 1 kHz square wave comes from the signal terminal, {{ board.generator_terminals.signal }}, one of two
+bare terminals under the rubber cover marked **{{ board.markings.generator }}** and USB, while the generator output is off,
+as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on a ZT-706S: a square wave of 0.996 kHz at the GEN port while the generator output was off. They have not measured its voltage.
+{% else %}
 On this model the 1 kHz square wave comes from the signal generator output port (marked **{{ board.markings.generator }}**, under the rubber cover on the right side) while the generator output is off,
 as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on a ZT-706S: a square wave of 0.996 kHz at the GEN port while the generator output was off. They have not measured its voltage.
+{% endif %}
 {% endif %}
 
 {% if board.id == "zt703s" %}

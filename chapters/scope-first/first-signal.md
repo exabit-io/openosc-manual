@@ -37,9 +37,15 @@ The voltage at the signal generator output port has not been measured. Do not as
 {{ board.status }}
 
 The ZT-706S has its own 1 kHz square wave for probe checks. OpenOSC's documentation says the probe compensation
-signal works on this model again from version 0.22.11. The firmware sends the square wave out of the signal generator
+signal works on this model again from version 0.22.11. {% if board.generator_terminals is defined %}
+The firmware sends the square wave out of the signal terminal, {{ board.generator_terminals.signal }}. The two bare
+terminals sit under the rubber cover marked **{{ board.markings.generator }}** and USB. The square wave is sent
+while the generator output is {{ says("OFF") }} and the oscilloscope is the screen in use. It is a 1 kHz, 50 % square wave.
+{% else %}
+The firmware sends the square wave out of the signal generator
 output port, which is under the rubber cover on the right side of the instrument and marked **{{ board.markings.generator }}**,
 while the generator output is {{ says("OFF") }} and the oscilloscope is the screen in use. It is a 1 kHz, 50 % square wave.
+{% endif %}
 The firmware's source gives its amplitude as nominally 3.0 V.
 The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on a ZT-706S: a square wave of 0.996 kHz at the GEN port while the generator output was off. They have not measured its voltage.
 
@@ -47,7 +53,11 @@ The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have
    and leave it off.
 2. Tap {{ key("MODE") }} to go back to the oscilloscope screen.
 3. Connect the probe to the **CH1** input.
+{% if board.generator_terminals is defined %}
+4. Hook the probe's tip onto the signal terminal, {{ board.generator_terminals.signal }}. The probe's hook fits it.
+{% else %}
 4. Connect the probe to the signal generator output port.
+{% endif %}
 5. Read the picture. A square wave jumps between two flat levels. Count the divisions between the levels as
    you learned in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
 
