@@ -148,6 +148,7 @@ value, a frequency or a page number.
 | `{% set c = circuits["rc-lowpass"].facts %}` then `{{ c.cutoff }}` | a number worked out from the part values, with its unit |
 | `{{ book("rc-lowpass") }}` | where the book teaches the circuit: section, title, printed page |
 | `{{ shopping() }}`, `{{ coverage() }}` | the shopping list; the table of which circuit exercises which section |
+| `{{ sketch("serial_uart") }}` | the sketch `circuits/sketches/serial_uart/serial_uart.ino`, printed as code (lines of at most 100 characters) |
 
 `python3 tools/circuits.py` draws every circuit to `build/circuits/` and prints every fact. A number you
 need that is not among the facts is added to the circuit's function in `tools/circuits.py`, not typed.
@@ -168,6 +169,10 @@ goes wrong**; one thing to try; **Read more** with the citation.
   where the reader learns why they work. Cite the printed page (the page of the PDF minus 33).
 - **Safe by construction.** Every circuit runs from a 9 V battery or from the instrument's generator.
   A circuit that needs anything else does not belong in this chapter.
+- **Sketches** for the small computer board are files in `circuits/sketches/<name>/<name>.ino` and are
+  printed in the section "The sketches" with `sketch()`. A circuit section links that section and names
+  the sketch; it does not print the code itself. Numbers a section quotes from a sketch are read out of
+  the file by `tools/circuits.py`, never typed.
 - **A new circuit** needs an entry in `circuits/circuits.yml` (parts, `book`, `exercises`, `alt`), its
   parts in `circuits/parts.yml`, a drawing function and, for its numbers, a facts function in
   `tools/circuits.py`, and a section in `manual.yml`. Look at the drawing before you describe it.

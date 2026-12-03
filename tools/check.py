@@ -37,6 +37,7 @@ def calls(text, name):
 
 
 def words(text):
+    text = re.sub(r"^```.*?^```", " ", text, flags=re.S | re.M)  # code is not prose
     text = re.sub(r"\{#!.*?!#\}|\{\{.*?\}\}|\{%.*?%\}", " ", text, flags=re.S)
     return len(re.findall(r"[A-Za-z0-9'’-]+", text))
 

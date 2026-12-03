@@ -111,7 +111,7 @@ class Book:
             # How many circuits there are to build: one per section (the serial section has three drawings).
             "circuit_count": len({entry.get("section", name) for name, entry in self.circuits.items()
                                   if not entry.get("legend")}),
-            "shopping": self.shopping, "coverage": self.coverage,
+            "shopping": self.shopping, "coverage": self.coverage, "sketch": self.sketch,
         }
 
     # ---- what a section can call ----------------------------------------------------------------
@@ -190,6 +190,20 @@ class Book:
         more = "; ".join(place(item) for item in entry["book"] if item.get("also"))
         text = f"*{self.book['title']}*, {self.book['edition']}: {main}"
         return f"{text}. See also {more}" if more else text
+
+    def sketch(self, name):
+        """A sketch for the small computer board, printed from its file circuits/sketches/<name>/<name>.ino,
+        so the code in the manual is the code in the repository."""
+        path = MANUAL / "circuits/sketches" / name / f"{name}.ino"
+        if not path.exists():
+            fail(f"sketch({name!r}): {path.relative_to(MANUAL)} does not exist")
+        code = path.read_text().rstrip("\n")
+        for number, line in enumerate(code.split("\n"), 1):
+            if len(line) > 100:  # what one line of a `wide` code block holds on an A4 page
+                fail(f"{path.relative_to(MANUAL)}:{number} has {len(line)} characters: at most 100 fit a line of the page")
+            if line.startswith("```"):
+                fail(f"{path.relative_to(MANUAL)}:{number} starts with ```, which would end the code block")
+        return f"\n\n```{{.wide}}\n{code}\n```\n\n"
 
     def shopping(self):
         """Every pack the circuits need, derived from their parts lists."""
