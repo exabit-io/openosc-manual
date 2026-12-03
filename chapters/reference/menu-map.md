@@ -10,7 +10,7 @@ A few rows exist on one model only. Each is marked with its model.
 Hold {{ key("MENU") }} for about a second to open Settings. The {{ ref("settings", "Settings") }} chapter
 follows this tree row by row.
 
-```
+```{.wide}
 Settings
 ├── Display
 │   ├── Brightness .................... 10–100 %
@@ -107,7 +107,7 @@ For what each row does, see its own section in the {{ ref("settings", "Settings"
 The oscilloscope screen has panels for each of its parts. Each panel is a list of rows. The rows below are the
 main ones; the chapters on the oscilloscope explain each in turn.
 
-```
+```{.wide}
 Oscilloscope panels
 ├── Channel ........................... Channel, Enabled, Coupling, Probe, Scale / div,
 │                                        Analog zero, Invert, Trace brightness, Density
@@ -140,7 +140,7 @@ Oscilloscope panels
 
 The multimeter screen has its own panel. The rows are:
 
-```
+```{.wide}
 Multimeter panel
 ├── Range ............................. [Auto | Manual]
 ├── Display ........................... the screen's readout style
@@ -175,7 +175,7 @@ Multimeter panel
 
 The generator has two panels, a waveform panel and a parameters panel, and a frequency editor.
 
-```
+```{.wide}
 Waveform panel
 ├── Wave .............................. the shape of the output
 ├── Duty .............................. the duty cycle, for square waves
