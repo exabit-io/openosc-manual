@@ -4,8 +4,9 @@
 # The parts are deliberately the most common ones there are: any assortment of the kind named has them.
 # Other numbers of a part, all typical values from data sheets, not promises: an LED's voltage at a few
 # milliamperes (`forward`) and at a few microamperes (`forward_low`), a transistor's voltage when fully on
-# (`saturation`), how far below its supply an LM358's output stays (`high_drop`). `polar: true` marks a
-# capacitor with a plus side.
+# (`saturation`), how far below its supply an LM358's output stays (`high_drop`), how long a DS18B20's bus is
+# held low to reset it, in seconds (`reset_low`), the carrier an infrared receiver listens for, in hertz
+# (`carrier`). `polar: true` marks a capacitor with a plus side.
 parts:
   r-1k:    {kind: resistor, value: 1.0e+3, text: "1 kΩ", name: "Resistor 1 kΩ, 1/4 W", buy: resistors}
   r-4k7:   {kind: resistor, value: 4.7e+3, text: "4.7 kΩ", name: "Resistor 4.7 kΩ, 1/4 W", buy: resistors}
@@ -23,6 +24,9 @@ parts:
   q-npn:   {kind: transistor, saturation: 0.1, text: "2N3904", name: "NPN transistor 2N3904", buy: transistors}
   u-timer: {kind: ic, text: "NE555", name: "Timer NE555, 8-pin DIP (the CMOS kinds TLC555, LMC555 and ICM7555 fit too)", buy: timers}
   u-opamp: {kind: ic, high_drop: 1.5, text: "LM358", name: "Dual op-amp LM358, 8-pin DIP", buy: opamps}
+  rv-10k:  {kind: potentiometer, value: 1.0e+4, text: "10 kΩ", name: "Potentiometer 10 kΩ, linear (marked B103), with pins that fit a breadboard", buy: pots}
+  u-ds18b20: {kind: ic, reset_low: 4.8e-4, text: "DS18B20", name: "Temperature sensor DS18B20, three legs (TO-92 package)", buy: sensors}
+  u-irrx:  {kind: ic, carrier: 3.8e+4, text: "38 kHz receiver", name: "Infrared receiver for remote controls, 38 kHz, three legs in the order out, ground, supply (TSOP38238, VS1838B or the like)", buy: irreceivers}
   sw-push: {kind: switch, text: "push button", name: "Push button (tactile switch), 6 mm, with pins", buy: buttons}
   bt-9v:   {kind: battery, value: 9.0, text: "9 V", name: "9 V battery with a snap-on clip that has wire leads", buy: battery}
   a-nano:  {kind: board, text: "Arduino Nano", name: "Arduino Nano or a compatible board (ATmega328P), with its USB cable", buy: board}
@@ -44,4 +48,7 @@ kits:
   opamps: {name: "LM358 op-amps", search: "LM358 DIP-8 op amp pack", note: "Sold in packs. The 8-pin DIP form fits a breadboard."}
   buttons: {name: "Push buttons", search: "6mm tactile push button switch breadboard", note: "The kind with four pins that straddles the centre gap of a breadboard."}
   battery: {name: "9 V battery and clip", search: "9V battery clip connector with leads", note: "Any 9 V block battery. The clip's bare wire ends go into the breadboard."}
-  board: {name: "Arduino Nano compatible board", search: "Nano V3.0 ATmega328P CH340 board with USB cable", note: "Only for the serial signals. A board with the header pins already soldered goes straight into a breadboard."}
+  board: {name: "Arduino Nano compatible board", search: "Nano V3.0 ATmega328P CH340 board with USB cable", note: "Only for the circuits with a small computer board. A board with the header pins already soldered goes straight into a breadboard."}
+  pots: {name: "Potentiometers", search: "10k B103 linear potentiometer breadboard", note: "One is enough. B in the marking means linear; some packs of three-leg trimmers fit a breadboard too."}
+  sensors: {name: "DS18B20 temperature sensor", search: "DS18B20 TO-92 temperature sensor", note: "The bare three-leg part, not the probe on a cable."}
+  irreceivers: {name: "Infrared receivers", search: "38kHz IR receiver TSOP38238 VS1838B", note: "Check the data sheet for the order of the legs: some types differ."}

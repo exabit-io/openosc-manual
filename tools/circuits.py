@@ -234,7 +234,64 @@ def tank_facts(v):
             "ten_times": eng(resonance * 10, "Hz", 2)}
 
 
-FACTS = {"divider": divider_facts, "led": led_facts, "rc-step": rc_facts, "rc-lowpass": rc_facts, "rc-highpass": highpass_facts,
+def bounce_facts(v):
+    """A button and its resistor, and the capacitor added to tame the bounces."""
+    tau = v["R1"] * v["C1"]
+    return {"pressed_current": eng(v["BT1"] / v["R1"], "A", 2), "half": volts(v["BT1"] / 2), "tau": eng(tau, "s", 2),
+            "rise": eng(2.2 * tau, "s", 2),  # from a tenth to nine tenths of the way, with the capacitor
+            "low_level": volts(0.1 * v["BT1"]), "high_level": volts(0.9 * v["BT1"]), "rise_limit": eng(tau, "s", 2)}
+
+
+# As circuits/sketches/glitch/glitch.ino makes them: seconds, and one pulse in so many of each faulty kind.
+PULSE, SHORT_PULSE, PULSE_EVERY, PULSES, BOARD_VOLTS = 100e-6, 20e-6, 500e-6, 50, 5.0
+
+
+def glitch_facts(v):
+    return {"full": volts(BOARD_VOLTS, 0), "runt": volts(BOARD_VOLTS * v["R2"] / (v["R1"] + v["R2"])),
+            "width": eng(PULSE, "s", 2), "short": eng(SHORT_PULSE, "s", 2), "period": eng(PULSE_EVERY, "s", 2),
+            "every": f"{PULSES}", "fault_every": eng(PULSES * PULSE_EVERY, "s", 2),
+            "width_limit": eng(PULSE / 2, "s", 2),  # "shorter than": between the short pulse and the normal one
+            "runt_low": volts(0.2 * BOARD_VOLTS), "runt_high": volts(0.8 * BOARD_VOLTS),
+            "current": eng(BOARD_VOLTS / (v["R1"] + v["R2"]), "A", 2)}
+
+
+def slow_rc_facts(v):
+    """The same charging as rc-step, slow enough for the multimeter. The meter's own draw is not counted: no
+    source gives its input resistance, so the real voltage ends a little lower and gets there a little sooner."""
+    tau = v["R1"] * v["C1"]
+    return {"tau": eng(tau, "s", 2), "five_tau": eng(5 * tau, "s", 2), "half": volts(v["BT1"] / 2),
+            "half_time": eng(math.log(2) * tau, "s", 2), "one_tau_voltage": volts(v["BT1"] * (1 - math.exp(-1))),
+            "start_current": eng(v["BT1"] / v["R1"], "A", 2)}
+
+
+def pot_facts(v):
+    top = v["BT1"] * v["RV1"] / (v["R1"] + v["RV1"])  # R1 keeps a wrong connection from shorting the battery
+    return {"top": volts(top), "middle": volts(top / 2), "current": eng(v["BT1"] / (v["R1"] + v["RV1"]), "A", 2)}
+
+
+RESET_LIMIT = 400e-6  # "longer than": above the sensor's longest answer (240 µs) and below the board's reset
+
+
+def onewire_facts(v):
+    return {"supply": volts(BOARD_VOLTS, 0), "pull_current": eng(BOARD_VOLTS / v["R1"], "A", 2),
+            "reset": eng(v["U1_reset_low"], "s", 2), "reset_limit": eng(RESET_LIMIT, "s", 2),
+            # What circuits/sketches/onewire/onewire.ino sends, as the decoder shows it: skip ROM, then these.
+            "skip": "CC", "convert": "44", "read": "BE"}
+
+
+# The NEC remote-control format the decoder reads: the receiver's output is low during a burst of the carrier.
+LEADER_LOW, LEADER_HIGH, BIT_BURST = 9e-3, 4.5e-3, 560e-6
+
+
+def infrared_facts(v):
+    return {"supply": volts(BOARD_VOLTS, 0), "carrier": eng(v["U1_carrier"], "Hz", 2),
+            "leader_low": eng(LEADER_LOW, "s", 2), "leader_high": eng(LEADER_HIGH, "s", 2),
+            "bit_low": eng(BIT_BURST, "s", 2), "leader_limit": eng(LEADER_LOW - 1e-3, "s", 2)}
+
+
+FACTS = {"bounce": bounce_facts, "glitch": glitch_facts, "slow-rc": slow_rc_facts, "pot": pot_facts,
+         "onewire": onewire_facts, "infrared": infrared_facts,
+         "divider": divider_facts, "led": led_facts, "rc-step": rc_facts, "rc-lowpass": rc_facts, "rc-highpass": highpass_facts,
          "pwm": pwm_facts, "rectifier": rectifier_facts, "timer-astable": astable_facts, "timer-oneshot": oneshot_facts,
          "transistor-switch": switch_facts, "amplifier": amplifier_facts, "opamp": opamp_facts,
          "relaxation": relaxation_facts, "tank": tank_facts}
@@ -585,15 +642,16 @@ def draw_relaxation(d, elm, t):
     battery(d, elm, t, (plus.center[0] - 5.6, plus.center[1] + 3), decoupling="C2")
 
 
-def _board(d, elm, t, pins):
+def _board(d, elm, t, pins, grounds=True, spacing=1.3):
     """The small computer board with only the pins one drawing needs, powered through its USB socket."""
     made = [elm.IcPin(name=name, side="right", anchorname=anchor) for anchor, name in pins]
     made.append(elm.IcPin(name="USB", side="left", anchorname="usb"))
-    d += (board := elm.Ic(pins=made, pinspacing=1.3, edgepadH=0.7, edgepadW=1.7, leadlen=0.8).label(t["A1"], "top"))
+    d += (board := elm.Ic(pins=made, pinspacing=spacing, edgepadH=0.7, edgepadW=1.7, leadlen=0.8).label(t["A1"], "top"))
     d += elm.Line().at(board.usb).left().length(1.2)
     d += elm.Dot(open=True).label("USB power bank", "left")
-    d += elm.Line().at(board.gnd).right().length(2.2)
-    d += elm.Dot(open=True).label("ground clips", "right")
+    if grounds:
+        d += elm.Line().at(board.gnd).right().length(2.2)
+        d += elm.Dot(open=True).label("ground clips", "right")
     return board
 
 
@@ -629,6 +687,123 @@ def draw_serial_i2c(d, elm, t):
     tap(d, elm, "CH2", "right")
 
 
+def _clip(d, elm, at, where="right"):
+    """Where the ground clip goes when only one probe is used."""
+    line = elm.Line().at(at)
+    d += (line.right() if where == "right" else line.left()).length(1.3)
+    d += elm.Dot(open=True).label("ground clip", where)
+
+
+def draw_bounce(d, elm, t):
+    d += (rail := elm.Dot().at((0, 0)))
+    supply(d, elm, rail.center)
+    d += (resistor := elm.Resistor().at(rail.center).down().label(label(t, "R1")))
+    d += (node := elm.Dot())
+    d += (button := elm.Button().down().length(3).label("SW1"))
+    d += elm.Ground()
+    _clip(d, elm, button.end, "left")
+    d += elm.Line().at(node.center).right().length(2.6)
+    d += (second := elm.Dot())
+    # Added for the second part: drawn dashed, so that the first part is built without it.
+    d += elm.Capacitor().down().length(3).label(label(t, "C1") + "\n(second part)", "bottom").linestyle("--")
+    d += elm.Ground()
+    d += elm.Line().at(second.center).right().length(1.5)
+    tap(d, elm, "CH1", "right")
+    battery(d, elm, t, (resistor.end[0] - 4.6, rail.center[1]))
+
+
+def draw_glitch(d, elm, t):
+    board = _board(d, elm, t, [("gnd", "GND"), ("d3", "D3"), ("d2", "D2")], grounds=False)
+    _clip(d, elm, board.gnd)
+    d += elm.Line().at(board.d2).right().length(1.2)
+    d += (upper := elm.Resistor().right().label(label(t, "R1")))
+    d += elm.Line().at(board.d3).right().length(1.2)
+    d += (lower := elm.Resistor().right().label(label(t, "R2"), "bottom"))
+    d += elm.Line().at(upper.end).toy(lower.end)
+    d += (joint := elm.Dot().at(((upper.end[0]), (upper.end[1] + lower.end[1]) / 2)))
+    d += elm.Line().at(joint.center).right().length(1.8)
+    tap(d, elm, "CH1", "right")
+
+
+def _cell(d, elm, t, height):
+    """The battery as a part of a multimeter circuit's loop, with its plus and minus marked."""
+    d += (cell := elm.Battery().up().length(height).reverse().label(label(t, "BT1")))
+    d += elm.Label().at((cell.start[0] + 0.45, cell.start[1] + height / 2 + 0.75)).label("+", fontsize=13)
+    d += elm.Label().at((cell.start[0] + 0.45, cell.start[1] + height / 2 - 0.75)).label("−", fontsize=13)
+    return cell
+
+
+def draw_slow_rc(d, elm, t):
+    cell = _cell(d, elm, t, 4)
+    d += elm.Line().right().length(1)
+    d += elm.Resistor().right().label(label(t, "R1"))
+    d += (node := elm.Dot())
+    d += elm.Capacitor(polar=True).down().length(4).label(label(t, "C1"), "bottom", ofst=0.35)
+    d += (foot := elm.Dot())
+    d += elm.Line().left().tox(cell.start)
+    # The button across the capacitor empties it.
+    d += elm.Line().at(node.center).right().length(3.2)
+    d += (second := elm.Dot())
+    d += elm.Button().down().toy(foot.center).label("SW1")
+    d += elm.Line().left().tox(foot.center)
+    d += elm.Line().at(second.center).right().length(2.0)
+    tap(d, elm, "red lead\n(VΩHz jack)", "right", RED)
+    d += elm.Line().at(foot.center).down().length(1.0)
+    d += elm.Line().right().length(5.2)
+    tap(d, elm, "black lead\n(COM jack)", "right")
+
+
+def draw_pot(d, elm, t):
+    cell = _cell(d, elm, t, 5)
+    d += elm.Line().right().length(0.6)
+    d += elm.Resistor().right().label(label(t, "R1"))
+    d += (pot := elm.Potentiometer().down().length(5).label(label(t, "RV1"), "top"))
+    d += (foot := elm.Dot())
+    d += elm.Line().left().tox(cell.start)
+    d += elm.Line().at(pot.tap).right().length(1.6)
+    tap(d, elm, "red lead\n(VΩHz jack)", "right", RED)
+    d += elm.Line().at(foot.center).right().length(2.6)
+    tap(d, elm, "black lead\n(COM jack)", "right")
+
+
+def draw_onewire(d, elm, t):
+    board = _board(d, elm, t, [("gnd", "GND"), ("d2", "D2"), ("five", "5V")], grounds=False)
+    pins = [elm.IcPin(name="GND", side="left", anchorname="gnd", pin="1"), elm.IcPin(name="DQ", side="left", anchorname="dq", pin="2"),
+            elm.IcPin(name="VDD", side="left", anchorname="vdd", pin="3")]
+    d += (sensor := elm.Ic(pins=pins, pinspacing=1.3, edgepadH=0.7, edgepadW=0.9, leadlen=0.8).right()
+          .at((board.d2[0] + 7.4, board.d2[1])).anchor("dq").label(t["U1"], "top"))
+    for from_pin, to_pin in (("five", "vdd"), ("d2", "dq"), ("gnd", "gnd")):
+        d += elm.Line().at(getattr(board, from_pin)).to(getattr(sensor, to_pin))
+    # R1 holds the data wire at 5 V; the board and the sensor only ever pull it low.
+    d += (top := elm.Dot().at((board.five[0] + 2.2, board.five[1])))
+    d += elm.Resistor().at(top.center).down().toy(board.d2).label(label(t, "R1"))
+    d += elm.Dot()
+    d += (data := elm.Dot().at((board.d2[0] + 4.8, board.d2[1])))
+    d += elm.Line().at(data.center).up().length(0.55)
+    tap(d, elm, "CH1", "right")
+    d += (ground := elm.Dot().at((board.gnd[0] + 3.4, board.gnd[1])))
+    d += elm.Line().at(ground.center).down().length(0.9)
+    d += elm.Dot(open=True).label("ground clip", "bottom")
+
+
+def draw_infrared(d, elm, t):
+    board = _board(d, elm, t, [("gnd", "GND"), ("five", "5V")], grounds=False, spacing=2.6)
+    pins = [elm.IcPin(name="GND", side="left", anchorname="gnd", pin="2"), elm.IcPin(name="OUT", side="left", anchorname="out", pin="1"),
+            elm.IcPin(name="VS", side="left", anchorname="vs", pin="3")]
+    d += (sensor := elm.Ic(pins=pins, pinspacing=1.3, edgepadH=0.7, edgepadW=0.9, leadlen=0.8).right()
+          .at((board.five[0] + 8.0, (board.five[1] + board.gnd[1]) / 2)).anchor("out").label(t["U1"], "top"))
+    d += elm.Line().at(board.five).to(sensor.vs)
+    d += elm.Line().at(board.gnd).to(sensor.gnd)
+    d += (top := elm.Dot().at((board.five[0] + 2.2, board.five[1])))
+    d += elm.Capacitor().at(top.center).down().toy(board.gnd).label(label(t, "C1"), "bottom")
+    d += elm.Dot()
+    d += elm.Line().at(sensor.out).left().length(2.2)
+    tap(d, elm, "CH1", "left")
+    d += (ground := elm.Dot().at((board.gnd[0] + 4.6, board.gnd[1])))
+    d += elm.Line().at(ground.center).down().length(0.9)
+    d += elm.Dot(open=True).label("ground clip", "bottom")
+
+
 def draw_symbols(d, elm, t):
     """A legend: every symbol the drawings use, with its name."""
     row = [(elm.Resistor, {}, "resistor"), (elm.Capacitor, {}, "capacitor"), (elm.Capacitor, {"polar": True}, "capacitor with\na plus side"),
@@ -650,9 +825,12 @@ def draw_symbols(d, elm, t):
     d += elm.Line().right().length(1.2)
     d += elm.Dot(open=True).color(CH2).label("CH2", "right", color=CH2)
     d += elm.Label().at((11.4, y - 1.2)).label("a joint, and a place\nfor a probe", "bottom")
+    d += elm.Potentiometer().at((0.6, -12.4)).right().label("potentiometer: the\narrow is its middle leg", "bottom")
 
 
-DRAWINGS = {"symbols": draw_symbols, "divider": draw_divider, "led": draw_led, "rc": draw_rc, "cr": draw_cr,
+DRAWINGS = {"bounce": draw_bounce, "glitch": draw_glitch, "slow-rc": draw_slow_rc, "pot": draw_pot,
+            "onewire": draw_onewire, "infrared": draw_infrared,
+            "symbols": draw_symbols, "divider": draw_divider, "led": draw_led, "rc": draw_rc, "cr": draw_cr,
             "rectifier": draw_rectifier, "astable": draw_astable, "oneshot": draw_oneshot, "switch": draw_switch,
             "amplifier": draw_amplifier, "opamp": draw_opamp, "relaxation": draw_relaxation, "tank": draw_tank,
             "serial-uart": draw_serial_uart, "serial-i2c": draw_serial_i2c, "serial-spi": draw_serial_spi}
