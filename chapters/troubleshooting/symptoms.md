@@ -27,7 +27,7 @@ from the converters to memory without the processor doing each copy.
 | The top line shows `<512K`. | The picture used fewer points than the memory budget. Fast acquisitions can keep some memory for DMA. | Not a fault. For the exact length per channel, see {{ ref("scope-controls/horizontal", "Time per division") }}. |
 | The screen shows {{ says("Factory calibration unavailable") }} and {{ says("Scope readings use approximate defaults") }}. | The built-in calibration record could not be read. The oscilloscope then uses built-in zero and scale values, and its readings are approximate. The notice comes up again each time you enter the Scope while this is so. | Report the unit in an issue, with the output of `SYST:CAL:FACT:FORM?` if you can. See {{ ref("computer/remote", "Remote control") }} for SCPI. |
 | CH1 and CH2 read the same signal differently. | The zero calibrations do not change the gain, so they cannot align the two channels. | See {{ ref("calibration/how", "Running the calibrations") }}, the matching procedure. |
-| The oscilloscope zero is off. | The analogue zero does not sit where the built-in calibration expects. | Run Hardware zero with both inputs grounded, as in {{ ref("calibration/how", "Running the calibrations") }}. To switch your corrections off, use {{ ref("settings/device/scope-calibration/use-factory-zero", "Use factory zero") }}. |
+| The oscilloscope zero is off. | The analog zero does not sit where the built-in calibration expects. | Run Hardware zero with both inputs grounded, as in {{ ref("calibration/how", "Running the calibrations") }}. To switch your corrections off, use {{ ref("settings/device/scope-calibration/use-factory-zero", "Use factory zero") }}. |
 
 {{ shot("troubleshooting-notice", "The two notices together, as the firmware's screen test draws them: the factory calibration notice and a settings notice from start-up.") }}
 
@@ -41,7 +41,7 @@ from the converters to memory without the processor doing each copy.
 
 | Symptom | Cause | What to do |
 | --- | --- | --- |
-| The device does not start the firmware. Recovery opens by itself. | No valid firmware is installed. | Hold {{ key("F2") }} while you switch the device on to open Recovery, then install the firmware again: {{ ref("install/firmware", "Step 2: install the firmware") }}. See also {{ ref("install/updating", "Updating later") }}. |
+| The instrument does not start the firmware. Recovery opens by itself. | No valid firmware is installed. | Hold {{ key("F2") }} while you switch the instrument on to open Recovery, then install the firmware again: {{ ref("install/firmware", "Step 2: install the firmware") }}. See also {{ ref("install/updating", "Updating later") }}. |
 {% if board.id == "zt703s" %}| The Recovery file disappears from the drive, but nothing is installed. | Some ZT703S units, with boot version 1.0.15, install only files with a name like `ZOYI-703S-FW-V143.ZTK`. | Rename the file to `ZOYI-703S-FW-V143.ZTK` and copy it again. See {{ ref("install/recovery", "Step 1: install Recovery") }}. |
 {% endif %}| {{ says("IMAGE REJECTED") }} in Recovery. | The file is for the other model, or it is damaged. | Check the model in the file name and the SHA-256 on the release page. The other Recovery messages are in {{ ref("troubleshooting/recovery-screens", "Recovery") }}. |
 | The computer does not see a USB drive. | The storage appears as a USB drive only in Recovery. The running firmware appears as a USB instrument. | Start Recovery to see the drive. See {{ ref("install/recovery", "Step 1: install Recovery") }} and {{ ref("computer/usb-modes", "USB modes") }}. |
@@ -54,8 +54,8 @@ from the converters to memory without the processor doing each copy.
 
 | Symptom | Cause | What to do |
 | --- | --- | --- |
-| Settings were lost after a reset. | Settings are saved at an orderly power-off, at a restart and when Recovery is entered. Changes made since the last save are lost. | Switch the device off with the red {{ key("POWER") }} key before you remove the battery or reset it. See {{ ref("tour/power", "Switching on and off") }}. |
-| The device switches off when you release the power button. | Not explained in full. Both OpenOSC images assert the power latch early in startup. | Install the matching Recovery and firmware from the stable release. See {{ ref("install/updating", "Updating later") }}. |
+| Settings were lost after a reset. | Settings are saved at an orderly power-off, at a restart and when Recovery is entered. Changes made since the last save are lost. | Switch the instrument off with the red {{ key("POWER") }} key before you remove the battery or reset it. See {{ ref("tour/power", "Switching on and off") }}. |
+| The instrument switches off when you release the power button. | Not explained in full. Both OpenOSC images assert the power latch early in startup. | Install the matching Recovery and firmware from the stable release. See {{ ref("install/updating", "Updating later") }}. |
 | The battery indicator shows CHG. | The firmware detects active charging from the board's status lines. It has no battery current reading, so a percentage can reach 100 % early during the constant-voltage phase. | This is expected while charging. {{ ref("settings/device/power/battery-gain", "Battery gain") }} and {{ ref("settings/device/power/battery-offset", "Battery offset") }} correct the displayed voltage and the estimate. For charging, see {{ ref("safety/battery", "Battery and charging") }}. |
 
 ### Reporting a problem
@@ -68,5 +68,5 @@ Open a [bug report](https://github.com/bve/OpenOSC/issues/new/choose) with:
 - a screenshot, taken by holding {{ key("HOLD") }}, if the problem is on the screen;
 - for USB problems: the operating system, the computer software, and whether a hub is used.
 
-Do not attach your boot block backup. It contains your unit's calibration, and the report does not need it.
+Do not attach your factory block backup. It contains your unit's calibration, and the report does not need it.
 Questions go in the project's [Discussions](https://github.com/bve/OpenOSC/discussions).

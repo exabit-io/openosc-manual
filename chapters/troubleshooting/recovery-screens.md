@@ -5,9 +5,12 @@ is installed, or when you hold {{ key("F2") }} while the instrument starts. For 
 
 ::: {.callout .jargon}
 **FAT.** The file system: the way the drive keeps its files, folders and free space. **CRC32** and **SHA-256** are
-checksums: short numbers computed from a file, so a copy that differs from the original shows up. The **boot block**
-is the protected start-up code of the instrument, the first 128 KiB of its internal flash.
+checksums: short numbers computed from a file, so a copy that differs from the original shows up.
 :::
+
+The **factory block** is the first 128 KiB of the processor's own memory. It holds the factory bootloader and this
+unit's calibration and settings. Recovery never writes to it. See
+{{ ref("install/back-to-stock", "Going back to the factory firmware") }}.
 
 Keys: {{ key("↑") }} and {{ key("↓") }} move through the menu, {{ key("MENU") }} takes the highlighted choice,
 {{ key("F4") }} goes back. In a question, {{ key("F2") }} takes the left answer and {{ key("F3") }} the right.
@@ -18,7 +21,7 @@ Keys: {{ key("↑") }} and {{ key("↓") }} move through the menu, {{ key("MENU"
 | --- | --- | --- |
 | {{ says("UPDATE FIRMWARE") }} | Lists the `.OSC` and `.BIN` files in `/openosc/UPDATE/` and installs the one you choose. | See {{ ref("install/firmware", "Step 2: install the firmware") }}. |
 | {{ says("VIEW CALIBRATION") }} | Shows the factory calibration record, read only. Left and right change the channel, {{ key("MENU") }} switches between decimal and hex. | Nothing to change. A line that reads {{ says("CRC FAILED") }} means the record does not check out; see {{ ref("troubleshooting/symptoms", "Symptoms and fixes") }}. |
-| {{ says("BACKUP FACTORY BOOT") }} | Copies the protected boot block, the first 128 KiB of internal flash, to the drive, then reads the copy back. | See {{ ref("install/back-to-stock", "Going back to the factory firmware") }}. |
+| {{ says("BACKUP FACTORY BOOT") }} | Copies the factory block to the drive, then reads the copy back. | See {{ ref("install/back-to-stock", "Going back to the factory firmware") }}. |
 | {{ says("CHECK / REPAIR FAT") }} | Reads the file system and reports what it finds. It changes nothing until you confirm a repair. | See "Checking and repairing the storage" below. |
 | {{ says("START APPLICATION") }} | Starts the installed firmware. The screen asks {{ says("START APPLICATION?") }} with {{ says("CANCEL") }} highlighted. | Press {{ key("F3") }} to start. If it shows {{ says("CANNOT START APPLICATION") }}, install the firmware again. |
 | {{ says("POWER OFF") }} | Switches the instrument off. | Nothing else. |
