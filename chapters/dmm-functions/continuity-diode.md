@@ -37,12 +37,13 @@ measures the voltage across the diode when it lets current through. That voltage
 3. Touch the **red** probe to the diode's positive lead (the anode) and the **black** probe to its negative lead
    (the cathode).
 4. Read the number. It is the forward voltage, in volts.
-5. Turn the diode around, so the red probe goes on the negative lead and the black probe on the positive lead.
 
 {{ shot("dmm-diode", "Diode test: a reading of 0.6121 V, with the bar scaled from 0 to 3.3 V. The diode symbol is at the top left.") }}
 
+Then turn the diode around, so the red probe goes on the negative lead and the black probe on the positive lead.
+
 The screen should show a number with the red probe on the positive lead. With the probes reversed, the manufacturer's
-manufacturer's manual says the display shows {{ says("OL") }}, and the same happens when the diode is faulty. A number both ways round is
+manual says the display shows {{ says("OL") }}, and the same happens when the diode is faulty. A number both ways round is
 not the pattern of a working diode. Check the probes first, then treat the part with suspicion. Write down what you see
 both ways for each part.
 

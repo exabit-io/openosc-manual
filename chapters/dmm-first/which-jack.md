@@ -25,13 +25,13 @@ group. If the meter is already in the group, press the key until the function yo
 | DC millivolts | {{ key("F4") }} once | V | {{ says("COM+V") }} |
 | AC millivolts | {{ key("F4") }} twice | V | {{ says("COM+V") }} |
 | Temperature (thermocouple) | {{ key("F4") }} three times | V | {{ says("COM+V") }} |
-| DC current | {{ key("F3") }} once | 10A | COM+10A |
-| AC current | {{ key("F3") }} twice | 10A | COM+10A |
-| DC milliamps | {{ key("F3") }} once, then {{ key("F4") }} | mA | COM+mA |
-| AC milliamps | {{ key("F3") }} once, then {{ key("F4") }} twice | mA | COM+mA |
+| DC current | {{ key("F3") }} once | 10A | {{ says("COM+10A") }} |
+| AC current | {{ key("F3") }} twice | 10A | {{ says("COM+10A") }} |
+| DC milliamps | {{ key("F3") }} once, then {{ key("F4") }} | mA | {{ says("COM+mA") }} |
+| AC milliamps | {{ key("F3") }} once, then {{ key("F4") }} twice | mA | {{ says("COM+mA") }} |
 
 The **V** jack is the one for voltage, resistance, continuity, diode, capacitance and temperature. The
-current jacks are marked **10A** and **mA**. The black lead always goes into **COM**. Both manuals print the
+current jacks are marked **10A** and **mA**. The black lead always goes into **COM**. The manufacturer prints the
 voltage jack as VΩHz (manufacturer's manual, page 24).
 {% if board.id == "zt706s" %}
 On the ZT-706S, {{ key("F1") }} has a third position: the AC anti-interference measurement (VFC). The manufacturer's
@@ -54,8 +54,8 @@ The line at the top of the multimeter screen names the jacks that the current fu
 meter telling you where the red lead has to go:
 
 - {{ says("COM+V") }}: the red lead goes in the V jack.
-- COM+10A: the red lead goes in the 10A jack. Current functions only.
-- COM+mA: the red lead goes in the mA jack. Current functions only.
+- {{ says("COM+10A") }}: the red lead goes in the 10A jack. Current functions only.
+- {{ says("COM+mA") }}: the red lead goes in the mA jack. Current functions only.
 
 If the hint and the lead do not agree, stop and move the lead. Then read the function at the top left and in
 the bottom row again before you connect to a circuit.

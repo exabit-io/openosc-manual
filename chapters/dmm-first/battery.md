@@ -7,7 +7,7 @@ or a 9 V block).
 
 1. Switch the instrument on. If the screen shows a grid with waveforms, you are looking at the
    oscilloscope: press {{ key("MODE") }} once to get the multimeter.
-2. Plug the black lead into the jack marked **COM** and the red lead into the jack marked **V**. The
+2. Plug the black lead into the jack marked **COM** and the red lead into the jack marked **VΩHz** (the screen calls it **V**). The
    screen reminds you which jacks the current measurement uses: it says {{ says("COM+V") }}.
 3. Look at the top left of the screen. If it does not say {{ says("DC") }}, press {{ key("F1") }}
    until it does. {{ key("F1") }} steps through the voltage measurements.

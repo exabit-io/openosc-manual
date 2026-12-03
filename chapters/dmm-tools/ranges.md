@@ -5,8 +5,10 @@ finer steps. A large range shows the same kind of number, but its steps are bigg
 
 The display of the {{ board.label }} counts up to {{ board.dmm.counts_text }}: that is the largest count it can show. A
 count is one step of the last digit of the reading. A range sets where the decimal point falls, so the steps in each
-range are different. {% if board.id == "zt706s" %}On the 66.000 V range, for example, the steps are 0.001 V.{% else %}On
-the 25.000 V range, for example, the steps are 0.001 V.{% endif %}
+range are different. {% if board.id == "zt706s" %}On the 66.000 V range, for example, the steps are 0.001 V.
+{% else %}On
+the 25.000 V range, for example, the steps are 0.001 V.
+{% endif %}
 
 **You need:** the {{ board.label }}, the test leads, and any voltage or resistance to measure, such as a battery.
 
