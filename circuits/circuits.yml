@@ -69,7 +69,7 @@ circuits:
     alt: The generator feeds a {R1} resistor. After the resistor a {C1} capacitor, plus side up, goes to ground. Channel 1 looks at the generator's signal and channel 2 at the capacitor. Both ground clips and the generator's ground wire are on the ground point.
     parts: {R1: r-10k, C1: c-1u}
     book: [{section: "13.2.8", title: "PWM as digital-to-analog converter", page: "888"}]
-    exercises: [generator/waveforms, scope-first/auto-setup, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, dmm-functions/dc-voltage, dmm-tools/statistics]
+    exercises: [generator/waveforms, scope-first/auto-setup, scope-controls/vertical, scope-trigger/edge, scope-measure/readouts, scope-measure/cursors, scope-measure/math-fft, dmm-functions/dc-voltage, dmm-tools/statistics]
   rectifier:
     title: A rectifier and its smoothing capacitor
     drawing: rectifier
