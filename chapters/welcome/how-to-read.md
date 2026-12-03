@@ -13,7 +13,7 @@ Display, then Brightness.
 
 **Pictures of the screen** are generated from the firmware itself for every release, so they match
 what your {{ board.label }} draws.^[They come from a simulator on a computer, not from a camera. The
-readings in them are made up: the multimeter pictures show 12.347 V whatever you are measuring.]
+readings and waveforms in them are made up for the picture: yours will differ.]
 
 Coloured boxes mark things worth stopping for:
 
