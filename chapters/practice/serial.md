@@ -34,7 +34,7 @@ board from the computer before any probe goes on, and run it from a USB power ba
 the speed. The sketch sends the word {{ u.uart_text }}, and two line-ending characters, once every
 {{ u.uart_line }}.
 
-{{ circuit("serial-uart", "An Arduino Nano powered from a USB power bank. Its TX pin goes to channel 1. The ground clips go to the board's ground pin.") }}
+{{ circuit("serial-uart", "An Arduino Uno or Nano powered from a USB power bank. Its TX pin goes to channel 1. The ground clips go to the board's ground pin.") }}
 
 {{ bom("serial-uart") }}
 
@@ -72,11 +72,11 @@ Change the words the sketch sends, and load it again: the new letters appear in 
 **What it is.** I2C uses two wires: a clock, and a data line that both ends share. The sketch calls two
 addresses, and no device is fitted at either. Its clock runs at {{ i.i2c_clock }}.
 
-{{ circuit("serial-i2c", "An Arduino Nano powered from a USB power bank. Its data pin goes to channel 1 and its clock pin to channel 2. Two resistors hold both lines at the board's 5 volt pin. The ground clips go to the board's ground pin.") }}
+{{ circuit("serial-i2c", "The board, powered from a USB power bank. Its data pin goes to channel 1 and its clock pin to channel 2. Two resistors hold both lines at the board's 5 volt pin. The ground clips go to the board's ground pin.") }}
 
 {{ bom("serial-i2c") }}
 
-**Build it.** Plug the board into the breadboard, with its data pin (A4) and clock pin (A5) in rows of their own.
+**Build it.** Place the board as in {{ ref("practice/building", "How to build a circuit") }}, and join its data pin (A4) and clock pin (A5) to rows of their own.
 
 1. Put **R1** between the row of the 5V pin and the row of the data pin, A4.
 2. Put **R2** between the row of the 5V pin and the row of the clock pin, A5.
@@ -108,7 +108,7 @@ The devices on an I2C line can only pull it low. The two resistors raise it agai
 
 **What it is.** SPI has a clock wire and data wires. The sketch sends three bytes, pausing after each.
 
-{{ circuit("serial-spi", "An Arduino Nano powered from a USB power bank. Its output pin for data goes to channel 1 and its clock pin to channel 2. The ground clips go to the board's ground pin.") }}
+{{ circuit("serial-spi", "The board, powered from a USB power bank. Its output pin for data goes to channel 1 and its clock pin to channel 2. The ground clips go to the board's ground pin.") }}
 
 {{ bom("serial-spi") }}
 

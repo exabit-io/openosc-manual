@@ -8,7 +8,7 @@ memory, which holds the temperature. The decoder shows the traffic, as in
 **What it teaches.** How one data wire carries a conversation in both directions: the reset that starts it,
 the command bytes, and the reply.
 
-{{ circuit("onewire", "An Arduino Nano powered from a USB power bank, and a temperature sensor. The board's 5 volt pin goes to the sensor's supply leg, its ground pin to the sensor's ground leg, and pin D2 to its data leg. A resistor holds the data wire high. Channel 1 looks at the data wire.") }}
+{{ circuit("onewire", "An Arduino Uno or Nano powered from a USB power bank, and a temperature sensor. The board's 5 volt pin goes to the sensor's supply leg, its ground pin to the sensor's ground leg, and pin D2 to its data leg. A resistor holds the data wire high. Channel 1 looks at the data wire.") }}
 
 ### What you need
 

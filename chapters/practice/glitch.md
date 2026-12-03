@@ -7,7 +7,7 @@ trigger to find the fault.
 **What it teaches.** How to set the trigger to catch a pulse that is too short, and one that never reaches
 full height; how the pretrigger shows what came before a fault; and how to find one fault in a long record.
 
-{{ circuit("glitch", "An Arduino Nano board. Its pins D2 and D3 each go through a resistor to one joining point. Channel 1 looks at that point.") }}
+{{ circuit("glitch", "An Arduino Uno or Nano board. Its pins D2 and D3 each go through a resistor to one joining point. Channel 1 looks at that point.") }}
 
 ### What you need
 
