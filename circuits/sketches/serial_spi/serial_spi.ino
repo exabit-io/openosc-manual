@@ -16,17 +16,19 @@
 #include <SPI.h>
 
 const byte MESSAGE[] = {0x12, 0x34, 0xA5};
+const long CLOCK_HZ = 250000;           // the speed of the clock wire, D13
+const unsigned int BYTE_PAUSE_US = 100;  // quiet time after each byte, in microseconds
 
 void setup() {
   SPI.begin();  // D11 sends the data, D13 the clock; D10 also becomes an output
 }
 
 void loop() {
-  // 250 kHz clock, most significant bit first, SPI mode 0
-  SPI.beginTransaction(SPISettings(250000, MSBFIRST, SPI_MODE0));
+  // most significant bit first, SPI mode 0
+  SPI.beginTransaction(SPISettings(CLOCK_HZ, MSBFIRST, SPI_MODE0));
   for (byte i = 0; i < sizeof(MESSAGE); i++) {
     SPI.transfer(MESSAGE[i]);
-    delayMicroseconds(100);  // a pause, so that the decoder can tell where each byte ends
+    delayMicroseconds(BYTE_PAUSE_US);  // a pause, so that the decoder can tell where each byte ends
   }
   SPI.endTransaction();
   delay(100);  // a long pause before the message is sent again

@@ -18,6 +18,7 @@ parts:
   c-100n:  {kind: capacitor, value: 1.0e-7, text: "100 nF", name: "Ceramic capacitor 100 nF (marked 104)", buy: ceramics}
   c-1u:    {kind: capacitor, polar: true, value: 1.0e-6, text: "1 µF", name: "Electrolytic capacitor 1 µF, 16 V or more", buy: electrolytics}
   c-10u:   {kind: capacitor, polar: true, value: 1.0e-5, text: "10 µF", name: "Electrolytic capacitor 10 µF, 16 V or more", buy: electrolytics}
+  c-100u:  {kind: capacitor, polar: true, value: 1.0e-4, text: "100 µF", name: "Electrolytic capacitor 100 µF, 16 V or more", buy: electrolytics}
   l-1m:    {kind: inductor, value: 1.0e-3, text: "1 mH", name: "Inductor 1 mH, with wire leads", buy: inductors}
   d-schottky: {kind: diode, text: "1N5817", name: "Schottky diode 1N5817 (1N5818 or 1N5819 will do)", buy: diodes}
   led-red: {kind: led, forward: 1.9, forward_low: 1.5, text: "red", name: "LED, red, 5 mm", buy: leds}
@@ -39,7 +40,7 @@ kits:
   breadboard: {name: "Breadboard with jumper wires", search: "830 point solderless breadboard jumper wire kit", note: "One board is enough for every circuit here."}
   resistors: {name: "Resistor assortment", search: "resistor kit 1/4W 1% metal film 10 ohm to 1M 30 values", note: "Metal film, 1 %, a quarter watt. The usual pack has 30 values, 20 of each."}
   ceramics: {name: "Ceramic capacitor assortment", search: "ceramic capacitor assortment kit 10pF to 100nF", note: "It must contain 10 nF (marked 103) and 100 nF (marked 104)."}
-  electrolytics: {name: "Electrolytic capacitor assortment", search: "electrolytic capacitor assortment kit 1uF to 470uF", note: "Rated 16 V or more. It must contain 1 µF and 10 µF."}
+  electrolytics: {name: "Electrolytic capacitor assortment", search: "electrolytic capacitor assortment kit 1uF to 470uF", note: "Rated 16 V or more. It must contain 1 µF, 10 µF and 100 µF."}
   inductors: {name: "Inductor assortment", search: "inductor assortment kit axial 1mH", note: "Only the 1 mH is used. A single 1 mH inductor with leads will do."}
   diodes: {name: "Diode assortment", search: "diode assortment kit 1N5817 1N4148 1N4007", note: "It must contain a Schottky diode of the 1N5817 family."}
   leds: {name: "LED assortment", search: "5mm LED assortment kit red green yellow", note: "Any standard 5 mm LEDs."}

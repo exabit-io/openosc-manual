@@ -16,10 +16,11 @@
 
 const byte FIRST_ADDRESS = 0x3C;
 const byte SECOND_ADDRESS = 0x68;
+const long CLOCK_HZ = 100000;  // 100 kHz, the standard speed
 
 void setup() {
   Wire.begin();           // this board starts every transfer; SDA is A4, SCL is A5
-  Wire.setClock(100000);  // 100 kHz, the standard speed
+  Wire.setClock(CLOCK_HZ);
 }
 
 void callAddress(byte address) {

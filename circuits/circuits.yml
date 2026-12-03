@@ -147,42 +147,42 @@ circuits:
     book: [{section: "14.7.1", title: "SPI", page: "1032-1033"}]
     exercises: [scope-decode/i2c-spi]
   bounce:
-    title: A button that bounces
+    title: A push button and its bounce
     drawing: bounce
     alt: A {BT1} battery feeds a {R1} resistor. After the resistor a push button goes to ground, and channel 1 looks at that point. A {C1} capacitor, drawn dashed because it is added for the second part, sits across the button. The battery is drawn beside the circuit and the ground clip is on the ground point.
     parts: {BT1: bt-9v, R1: r-10k, SW1: sw-push, C1: c-100n}
     book: [{section: "10.4.1", title: "Devices with memory: flip-flops, part A: Switch debouncing", page: "729"}, {section: "1.4.2", title: "RC circuits: V and I versus time", page: "21-22", also: true}]
     exercises: [scope-first/run-stop, scope-controls/horizontal, scope-controls/zoom-pan, scope-trigger/edge, scope-trigger/modes, scope-trigger/pretrigger, scope-trigger/advanced, scope-measure/cursors, scope-measure/xy-reference]
   glitch:
-    title: Good pulses and faulty ones
+    title: "Faults on purpose: runts and short pulses"
     drawing: glitch
     alt: An Arduino Nano board powered from a USB power bank. Its pins D2 and D3 each go through a {R1} resistor to one joint, where channel 1 looks. The ground clip goes to the board's ground pin.
     parts: {A1: a-nano, R1: r-1k, R2: r-1k}
     book: [{section: "10.8.2", title: "Switching problems, part D: Runt pulses", page: "757"}]
     exercises: [scope-first/run-stop, scope-controls/horizontal, scope-controls/zoom-pan, scope-trigger/modes, scope-trigger/pretrigger, scope-trigger/advanced]
   slow-rc:
-    title: A capacitor that charges slowly
+    title: A capacitor slow enough to watch
     drawing: slow-rc
-    alt: A {BT1} battery feeds a {R1} resistor. After the resistor a {C1} capacitor, plus side up, goes to the battery's minus side, with a push button across it. The multimeter's red lead, from the VΩHz jack, goes to the point between the resistor and the capacitor. The black lead, from the COM jack, goes to the battery's minus side.
-    parts: {BT1: bt-9v, R1: r-1m, C1: c-10u, SW1: sw-push}
+    alt: A {BT1} battery feeds a {R1} resistor. After the resistor a {C1} capacitor, plus side up, goes to the battery's minus side. Across the capacitor are a {R2} resistor and a push button in series. The multimeter's red lead, from the VΩHz jack, goes to the point between the resistor and the capacitor. The black lead, from the COM jack, goes to the battery's minus side.
+    parts: {BT1: bt-9v, R1: r-100k, C1: c-100u, SW1: sw-push, R2: r-1k}
     book: [{section: "1.4.2", title: "RC circuits: V and I versus time", page: "21-22"}]
     exercises: [dmm-functions/dc-voltage, dmm-tools/statistics, dmm-tools/analog, dmm-tools/logging, scope-controls/roll]
   pot:
-    title: A voltage you can turn
+    title: A knob that sets a voltage
     drawing: pot
     alt: A {BT1} battery, a {R1} resistor and a {RV1} potentiometer in series. The multimeter's red lead, from the VΩHz jack, goes to the potentiometer's middle leg. The black lead, from the COM jack, goes to the battery's minus side.
     parts: {BT1: bt-9v, R1: r-1k, RV1: rv-10k}
     book: [{section: "1.2.3", title: "Voltage dividers", page: "7-8"}]
     exercises: [dmm-functions/dc-voltage, dmm-tools/ranges, dmm-tools/hold, dmm-tools/relative, dmm-tools/statistics, dmm-tools/analog, scope-controls/roll]
   onewire:
-    title: A thermometer on one wire
+    title: A temperature sensor on one wire
     drawing: onewire
     alt: An Arduino Nano board powered from a USB power bank, and a {U1} temperature sensor. The board's 5 volt pin goes to the sensor's supply leg, its ground pin to the sensor's ground leg and its pin D2 to the sensor's data leg. A {R1} resistor holds the data wire at 5 volts. Channel 1 looks at the data wire and the ground clip goes to the ground wire.
     parts: {A1: a-nano, U1: u-ds18b20, R1: r-4k7}
     book: [{section: "15.8.1", title: "Peripherals with direct connection", page: "1079"}]
     exercises: [scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-controls/zoom-pan, files/captures]
   infrared:
-    title: What a remote control sends
+    title: Signals from a remote control
     drawing: infrared
     alt: A {U1} infrared receiver powered from the 5 volt and ground pins of an Arduino Nano board, which runs from a USB power bank. A {C1} capacitor sits across the receiver's supply. Channel 1 looks at the receiver's output and the ground clip goes to the ground wire.
     parts: {A1: a-nano, U1: u-irrx, C1: c-100n}

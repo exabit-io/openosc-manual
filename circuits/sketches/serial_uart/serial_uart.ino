@@ -11,11 +11,15 @@
 //
 // NOT RUN: this sketch has not been compiled for a board or run on one.
 
+const long BAUD = 115200;            // bits a second
+const char MESSAGE[] = "Hello";      // what is sent
+const unsigned int LINE_MS = 1000;   // one line this often, in milliseconds
+
 void setup() {
-  Serial.begin(115200);     // 115200 baud, 8 data bits, no parity, 1 stop bit
+  Serial.begin(BAUD);      // 8 data bits, no parity, 1 stop bit
 }
 
 void loop() {
-  Serial.println("Hello");  // sends H e l l o, then two line-ending bytes: 0D and 0A
-  delay(1000);              // one line a second (the number is in milliseconds)
+  Serial.println(MESSAGE);  // sends H e l l o, then two line-ending bytes: 0D and 0A
+  delay(LINE_MS);           // wait before the next line
 }

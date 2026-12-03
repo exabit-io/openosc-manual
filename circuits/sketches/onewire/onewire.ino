@@ -18,6 +18,9 @@
 
 OneWire bus(2);  // the sensor's data wire is on D2
 
+const byte CONVERT_COMMAND = 0x44;  // measure the temperature now
+const byte READ_COMMAND = 0xBE;     // send me your memory
+
 void setup() {
   Serial.begin(115200);
 }
@@ -29,12 +32,12 @@ void loop() {
     return;
   }
   bus.skip();        // sends CC: "whoever is on the wire" (there is only one sensor)
-  bus.write(0x44);   // 44: measure the temperature now
+  bus.write(CONVERT_COMMAND);
   delay(1000);       // the sensor needs up to 0.75 s
 
   bus.reset();
   bus.skip();        // CC again
-  bus.write(0xBE);   // BE: send me your memory
+  bus.write(READ_COMMAND);
   byte data[9];
   for (byte i = 0; i < 9; i++) {
     data[i] = bus.read();
