@@ -141,6 +141,13 @@ dd { margin: 0 0 0.4em 1.4em; }
   h1.part::before { content: ""; display: block; width: 28mm; height: 3pt; background: var(--ch2); margin-bottom: 10pt; }
   h2 { font-size: 15.5pt; margin: 20pt 0 7pt; string-set: section content(text); }
   h3 { font-size: 12pt; margin: 14pt 0 5pt; }
+  /* Keep with what follows: a heading or a glossary term never stands alone at the foot of a page, the
+     first step of a procedure stays with the second, and a paragraph does not leave one line behind. */
+  h1, h2, h3, h4, dt { break-after: avoid; }
+  ol > li:first-child { break-after: avoid; }
+  p, li { orphans: 2; widows: 2; }
+  /* A part's title page carries no running heads: they would still name the part before it. */
+  h1.part { page: part; }
   p, li, dd { orphans: 3; widows: 3; }
   a { color: inherit; text-decoration: none; }
   a.xref { color: var(--link); }
@@ -163,6 +170,7 @@ dd { margin: 0 0 0.4em 1.4em; }
   @page cover { margin: 0; background: #0b1220; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
   @page :blank { @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
   @page front { @top-left { content: none; } @top-right { content: none; } }
+  @page part { @top-left { content: none; } @top-right { content: none; } }
 
   .cover { page: cover; break-after: page; height: 297mm; box-sizing: border-box; padding: 34mm 22mm 20mm; position: relative; }
   .cover-brand { font-size: 11pt; }

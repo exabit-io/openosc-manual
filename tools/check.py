@@ -51,7 +51,18 @@ class Checker:
         self.settings_prefixes = {path[:n] for path in self.settings_paths for n in range(1, len(path) + 1)}
         self.derived = {f["id"]: f for f in features}
         catalogue = json.loads((openosc.root() / "locales/en.json").read_text())["strings"]
-        self.screen = {str(value) for value in catalogue.values()} | set(map(str, self.board.get("screen_words", [])))
+
+        def leaves(node):  # the catalogue nests some groups of texts
+            if isinstance(node, dict):
+                for value in node.values():
+                    yield from leaves(value)
+            elif isinstance(node, list):
+                for value in node:
+                    yield from leaves(value)
+            else:
+                yield str(node)
+
+        self.screen = set(leaves(catalogue)) | set(map(str, self.board.get("screen_words", [])))
         # Texts the firmware prints that are not in the catalogue (Recovery, status words, measurement tags)
         # are string literals in its source: a says() that matches one exactly is at least a text the
         # firmware has. Where and when it appears is still the reviewer's to check.

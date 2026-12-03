@@ -29,7 +29,7 @@ case x: {{ says("x1") }} for 1:1, and {{ says("x10") }} for 10:1.
    {{ key("↓") }} to move through the list.
 4. Press {{ key("MENU") }} to keep it. If the channel panel is still open, press {{ key("F4") }} to close it.
 5. Look at the Position card, under {{ key("F2") }}. It reads {{ says("CH1 DC x1") }} for 1:1. For 10:1 it
-   reads the same with x10.
+   reads the same with {{ says("x10") }}.
 
 ::: {.callout .jargon}
 **X1** and **X10** name the two positions of the probe's switch. In X1 the probe passes the signal as it

@@ -81,6 +81,43 @@ def boards():
     return sorted(path.stem for path in (MANUAL / "boards").glob("*.yml"))
 
 
+# A block tag at the end of a line swallows that line's break (trim_blocks), and when a blank line follows,
+# the next paragraph, heading or box is glued to the text above: a heading then prints as "### Heading".
+# The build therefore marks every source line that starts a block, renders, and checks that each mark
+# still follows a blank line. The method is the editing team's (senior editor B, December 2026).
+_LONE_TAG = re.compile(r"^\s*\{%.*?%\}\s*$")
+_LEAD_TAGS = re.compile(r"^((?:\s*\{%.*?%\})*)(.*)$", re.S)
+_ALWAYS_A_BLOCK = re.compile(r"(#{1,6} |::: *\{|\*\*Read more)")
+_MARK = re.compile("\u27e6(\\d+)\u27e7")
+
+
+def mark_blocks(text):
+    """The template text with \u27e6line\u27e7 put before every line that starts a block, and those line numbers."""
+    lines, out, starts = text.split("\n"), [], []
+    for index, line in enumerate(lines):
+        above = index - 1
+        while above >= 0 and _LONE_TAG.match(lines[above]):
+            above -= 1
+        tags, rest = _LEAD_TAGS.match(line).groups()
+        content = rest.lstrip()
+        begins = above >= 0 and (lines[above].strip() == "" or bool(_ALWAYS_A_BLOCK.match(content)))
+        if begins and content and not content.startswith(("{#", "{%")):
+            line = f"{tags}{rest[:len(rest) - len(content)]}\u27e6{index + 1}\u27e7{content}"
+            starts.append(index + 1)
+        out.append(line)
+    return "\n".join(out), starts
+
+
+def lost_blank_lines(rendered, starts):
+    """(the rendered text without the marks, the source lines whose block no longer follows a blank line)."""
+    glued = []
+    for found in _MARK.finditer(rendered):
+        before = rendered[:found.start()].rstrip(" \t")
+        if before and not re.search(r"\n[ \t]*\n[ \t]*$", before) and not _MARK.fullmatch(before.strip() or "x"):
+            glued.append(int(found.group(1)))
+    return _MARK.sub("", rendered), glued
+
+
 class Book:
     """One board's manual: the context the templates see and the files the build writes."""
 
@@ -94,6 +131,7 @@ class Book:
         self.catalog = shots.load_catalog(board)
         self.used_shots, self.stubs, self.stale = set(), [], []
         self.outside = []  # per page size: what tools/pdf.py found beyond the page
+        self.glued = []  # source lines whose block lost the blank line before it in rendering
         self.circuits, self.parts, self.kits, self.book = circuits.load()
         self.titles = {}  # chapter and section ids -> titles, filled by plan()
         self.features = None  # the board's inventory, built when a chapter derives its sections from it
@@ -328,9 +366,12 @@ class Book:
             body = ""
             if template and (MANUAL / "chapters" / template).exists():
                 try:
-                    body = self.env.get_template(template).render(self.context)
+                    marked, starts = mark_blocks((MANUAL / "chapters" / template).read_text())
+                    body = self.env.from_string(marked).render(self.context)
                 except jinja2.TemplateError as error:
                     fail(f"chapters/{template}: {error}")
+                body, glued = lost_blank_lines(body, starts)
+                self.glued += [f"chapters/{template}:{line}" for line in glued]
                 if re.match(r"\s*#{1,2} ", body):
                     fail(f"chapters/{template}: starts with a heading; its title comes from manual.yml")
                 # A derived section records the fingerprint of the feature it was written for:
@@ -358,6 +399,10 @@ class Book:
         if (self.stubs or self.stale) and self.release:
             first = (self.stubs or self.stale)[0]["file"]
             fail(f"--release: {len(self.stubs)} section(s) not written and {len(self.stale)} stale, first: {first}")
+        if self.glued:
+            fail(f"{self.board['id']}: a paragraph, heading or box lost the blank line before it when the template was "
+                 "rendered, so it would run on into the text above. A block tag at the end of the line above "
+                 "swallows the line break: write it as {% endif +%}.\n  " + "\n  ".join(self.glued))
         unused = sorted(set(self.catalog) - self.used_shots - {self.manifest.get("cover_shot")})
         if unused:
             print(f"manual: {self.board['id']}: screenshots no section uses: {', '.join(unused)}")
