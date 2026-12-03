@@ -32,7 +32,7 @@ parts:
   u-irrx:  {kind: ic, carrier: 3.8e+4, text: "38 kHz receiver", name: "Infrared receiver for remote controls, 38 kHz, three legs in the order out, ground, supply (TSOP38238, VS1838B or the like)", buy: irreceivers}
   sw-push: {kind: switch, text: "push button", name: "Push button (tactile switch), 6 mm, with pins", buy: buttons}
   bt-9v:   {kind: battery, value: 9.0, text: "9 V", name: "9 V battery with a snap-on clip that has wire leads", buy: battery}
-  a-nano:  {kind: board, text: "Arduino Nano", name: "Arduino Nano or a compatible board (ATmega328P), with its USB cable", buy: board}
+  a-nano:  {kind: board, text: "Arduino Uno or Nano", name: "Arduino Uno R3 or Nano, or a compatible board with the same processor (ATmega328P), with its USB cable", buy: board}
   hook-leads: {kind: lead, text: "hook leads", name: "Two hook-clip leads, one for each of the generator's two terminals, with an end that goes into a breadboard", buy: hooks}
   breadboard: {kind: tool, text: "breadboard", name: "Solderless breadboard, 830 tie points", buy: breadboard}
   wires:   {kind: tool, text: "jumper wires", name: "Jumper wires for a breadboard", buy: breadboard}
@@ -52,7 +52,7 @@ kits:
   opamps: {name: "LM358 op-amps", search: "LM358 DIP-8 op amp pack", note: "Sold in packs. The 8-pin DIP form fits a breadboard."}
   buttons: {name: "Push buttons", search: "6mm tactile push button switch breadboard", note: "The kind with four pins that straddles the centre gap of a breadboard."}
   battery: {name: "9 V battery and clip", search: "9V battery clip connector with leads", note: "Any 9 V block battery. The clip's bare wire ends go into the breadboard."}
-  board: {name: "Arduino Nano compatible board", search: "Nano V3.0 ATmega328P CH340 board with USB cable", note: "Only for the circuits with a small computer board. A board with the header pins already soldered goes straight into a breadboard."}
+  board: {name: "Arduino Uno or Nano compatible board", search: "Arduino Uno R3 or Nano ATmega328P board with USB cable", note: "Only for the circuits with a small computer board. An Uno stands beside the breadboard and is reached with jumper wires; a Nano with its header pins soldered on goes into the breadboard."}
   hooks: {name: "Hook-clip leads", search: "test hook clip jumper leads", note: "Small test hooks with a wire, the kind sold for logic analysers, also called mini grabber leads. Only a hook is known to fit the ZT-706S's signal terminal."}
   pots: {name: "Potentiometers", search: "10k B103 linear potentiometer breadboard", note: "One is enough. B in the marking means linear; some packs of three-leg trimmers fit a breadboard too."}
   sensors: {name: "DS18B20 temperature sensor", search: "DS18B20 TO-92 temperature sensor", note: "The bare three-leg part, not the probe on a cable."}

@@ -793,7 +793,7 @@ def _board(d, elm, t, pins, grounds=True, spacing=1.3):
     """The small computer board with only the pins one drawing needs, powered through its USB socket."""
     made = [elm.IcPin(name=name, side="right", anchorname=anchor) for anchor, name in pins]
     made.append(elm.IcPin(name="USB", side="left", anchorname="usb"))
-    d += (board := elm.Ic(pins=made, pinspacing=spacing, edgepadH=0.7, edgepadW=1.7, leadlen=0.8).label(t["A1"], "top"))
+    d += (board := elm.Ic(pins=made, pinspacing=spacing, edgepadH=0.7, edgepadW=1.7, leadlen=0.8).label(t["A1"], "top", ofst=0.15))
     d += elm.Line().at(board.usb).left().length(1.2)
     d += elm.Dot(open=True).label("USB power bank", "left")
     if grounds:
@@ -919,7 +919,7 @@ def draw_onewire(d, elm, t):
     pins = [elm.IcPin(name="GND", side="left", anchorname="gnd", pin="1"), elm.IcPin(name="DQ", side="left", anchorname="dq", pin="2"),
             elm.IcPin(name="VDD", side="left", anchorname="vdd", pin="3")]
     d += (sensor := elm.Ic(pins=pins, pinspacing=1.3, edgepadH=0.7, edgepadW=0.9, leadlen=0.8).right()
-          .at((board.d2[0] + 7.4, board.d2[1])).anchor("dq").label(t["U1"], "top"))
+          .at((board.d2[0] + 7.4, board.d2[1])).anchor("dq").label(t["U1"], "top", ofst=0.15))
     for from_pin, to_pin in (("five", "vdd"), ("d2", "dq"), ("gnd", "gnd")):
         d += elm.Line().at(getattr(board, from_pin)).to(getattr(sensor, to_pin))
     # R1 holds the data wire at 5 V; the board and the sensor only ever pull it low.
@@ -939,7 +939,7 @@ def draw_infrared(d, elm, t):
     pins = [elm.IcPin(name="GND", side="left", anchorname="gnd", pin="2"), elm.IcPin(name="OUT", side="left", anchorname="out", pin="1"),
             elm.IcPin(name="VS", side="left", anchorname="vs", pin="3")]
     d += (sensor := elm.Ic(pins=pins, pinspacing=1.3, edgepadH=0.7, edgepadW=0.9, leadlen=0.8).right()
-          .at((board.five[0] + 8.0, (board.five[1] + board.gnd[1]) / 2)).anchor("out").label(t["U1"], "top"))
+          .at((board.five[0] + 8.0, (board.five[1] + board.gnd[1]) / 2)).anchor("out").label(t["U1"], "top", ofst=0.15))
     d += elm.Line().at(board.five).to(sensor.vs)
     d += elm.Line().at(board.gnd).to(sensor.gnd)
     d += (top := elm.Dot().at((board.five[0] + 2.2, board.five[1])))
