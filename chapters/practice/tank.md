@@ -21,18 +21,18 @@ You also need both probes. How the generator joins the circuit is in {{ ref("pra
 How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}. The coil
 has two wire leads, one at each end.
 
-Before you build, measure the coil's resistance with the multimeter on its resistance range, as in
-{{ ref("dmm-functions/resistance", "Resistance") }}. Note the reading. A small kit coil is about {{ c.coil_resistance }}, and the figures below are for one. Small
-coils vary, so yours is the one that counts. A coil with less resistance rings longer and peaks higher.
-
-1. Push **R1** into the breadboard with its two legs in two different rows. Call the row of its left leg
+1. Measure the coil's resistance with the multimeter on its resistance range, as in
+   {{ ref("dmm-functions/resistance", "Resistance") }}. Note the reading. A small kit coil is about
+   {{ c.coil_resistance }}, and the figures below are for one. Small coils vary, so yours is the one that counts.
+   A coil with less resistance rings longer and peaks higher.
+2. Push **R1** into the breadboard with its two legs in two different rows. Call the row of its left leg
    the input row, and the row of its right leg the middle row.
-2. Push one lead of **L1** into the middle row and the other into the ground row.
-3. Push the two legs of **C1** the same way: one into the middle row, one into the ground row. **C1** is a
+3. Push one lead of **L1** into the middle row and the other into the ground row.
+4. Push the two legs of **C1** the same way: one into the middle row, one into the ground row. **C1** is a
    ceramic capacitor, so either way round is right.
-4. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
-5. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
-6. Clip **both** ground clips to the ground row.
+5. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
+6. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
+7. Clip **both** ground clips to the ground row.
 
 ### Measure it
 
