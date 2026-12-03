@@ -56,6 +56,12 @@ channel 2 lines up with an edge of channel 1.
 The frequency in the readouts comes from the picture. The frequency counter measures the signal
 itself: see {{ ref("scope-measure/counter", "The frequency counter") }}. Compare the two numbers.
 
+### See how steady it is
+
+Switch on persistence, as in {{ ref("scope-measure/xy-reference", "XY mode, reference traces and persistence") }}. Each new trace is then drawn
+over the old ones instead of replacing them. The edges of channel 1 that are far from the trigger point
+grow a little thicker: the timer does not take exactly the same time for every cycle.
+
 ### Slow it down until you can see it
 
 1. Disconnect the battery.

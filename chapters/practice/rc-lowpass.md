@@ -38,9 +38,11 @@ The cutoff frequency of these two parts is 1 ÷ (2π × R × C), which is {{ c.c
 1. Set the generator to a sine wave of {{ c.tenth }}, as in
    {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on.
 2. Let the oscilloscope find the picture: {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
-   Give both channels the same volts per division.
-3. Compare the two traces. Then change the generator to {{ c.cutoff }} and to {{ c.ten_times }}, and
-   compare again each time.
+   Give both channels the same volts per division, as in
+   {{ ref("scope-controls/vertical", "Volts per division") }}.
+3. Compare the two traces. Read the peak-to-peak value of each channel, as in
+   {{ ref("scope-measure/readouts", "Automatic measurements") }}.
+4. Change the generator to {{ c.cutoff }} and then to {{ c.ten_times }}, and compare again each time.
 
 | Generator | Height of channel 2, as a share of channel 1 | What you see |
 |----|-----|--------|
@@ -48,13 +50,17 @@ The cutoff frequency of these two parts is 1 ÷ (2π × R × C), which is {{ c.c
 | {{ c.cutoff }} | {{ c.share_cutoff }} | Channel 2 is lower and arrives an eighth of a cycle late ({{ c.lag_cutoff }}). |
 | {{ c.ten_times }} | {{ c.share_ten_times }} | Channel 2 is a tenth as high and nearly a quarter of a cycle late. |
 
+To measure the lag, put one time cursor on a peak of channel 1 and the other on the next peak of
+channel 2, as in {{ ref("scope-measure/cursors", "Cursors") }}. At {{ c.cutoff }} the distance between them is
+an eighth of one cycle.
+
 Your numbers will differ a little. A resistor of this kind is within a hundredth of its value, but a
 ceramic capacitor can be a fifth away from the value printed on it, and the cutoff moves with it.
 
 ### Measure it in one sweep
 
 Three frequencies give three points. The Bode plot measures many frequencies one after the other and
-draws the whole curve.
+draws the whole curve. What the curve means is in {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}.
 
 1. Leave the circuit as it is and run the analyzer as in {{ ref("scope-bode/run", "Run a Bode plot") }}.
 2. Read the curve from left to right. It runs level, bends, and then falls steadily.

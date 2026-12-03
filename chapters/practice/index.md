@@ -1,6 +1,6 @@
 {#! sources: circuits/circuits.yml; this manual: safety/limits, safety/usb-not-isolated !#}
 You learn an instrument by measuring things whose answers you already know. This chapter gives you
-{{ circuits | length - 1 }} small circuits to build. Each one is made of a few cheap, standard parts, and
+{{ circuit_count }} small circuits to build. Each one is made of a few cheap, standard parts, and
 each one makes the multimeter, the oscilloscope or the generator do something specific. The numbers you
 should read are printed beside the steps, so you can tell at once whether the circuit, the
 instrument or your wiring is at fault.

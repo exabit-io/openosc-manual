@@ -21,6 +21,7 @@ import sys
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import circuits  # noqa: E402
 import inventory  # noqa: E402
 import openosc  # noqa: E402
 
@@ -58,6 +59,10 @@ class Checker:
             for path in (openosc.root() / folder).rglob("*.[ch]pp"):
                 for match in literal.finditer(path.read_text(errors="replace")):
                     self.screen.add(match.group(1).replace('\\"', '"').replace("\\\\", "\\"))
+        # Practice circuits: section id -> the manual sections its circuits claim to exercise.
+        self.exercises = {}
+        for name, entry in circuits.load()[0].items():
+            self.exercises.setdefault(entry.get("section", name), []).extend(entry.get("exercises", []))
         self.errors, self.warnings = [], []
 
     def feature_of(self, path):
@@ -99,6 +104,12 @@ class Checker:
             for said in arguments:
                 if said not in self.screen:
                     warn(f'says("{said}") is not in the English catalogue or the firmware source: check the exact text')
+        # A practice circuit must link every section its data says it exercises, or the coverage table lies.
+        if path.parent.name == "practice":
+            for target in dict.fromkeys(self.exercises.get(path.stem, [])):
+                if not re.search(r'ref\(\s*"' + re.escape(target) + '"', text):
+                    error(f'circuits.yml says this circuit exercises {target}, but the section never links it with '
+                          f'ref("{target}", ...): add a step that uses it, or have it dropped from the data')
         count = words(body)
         if count < 120 and path.stem != "index":
             warn(f"{count} words: is everything a beginner needs here?")
