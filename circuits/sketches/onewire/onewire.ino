@@ -1,0 +1,50 @@
+// onewire.ino: reads a DS18B20 temperature sensor, to make 1-Wire traffic to decode.
+//
+// Board:      Arduino Nano or a compatible board (ATmega328P).
+// Libraries:  OneWire, by Paul Stoffregen. Install it with Arduino's Library Manager.
+// Wiring:     DS18B20, flat face towards you, legs down: left leg to GND, middle leg (data)
+//             to D2, right leg to 5V. 4.7 kΩ from D2 to 5V.
+//             If the sensor gets hot, unplug at once: it is the wrong way round.
+// Probe:      CH1 on D2, ground clip on GND.
+// Upload from a computer, then unplug the board and power it from a USB power bank.
+// Some power banks switch themselves off when the load is as small as this board.
+//
+// The temperature is also printed at 115200 baud, so you can check the wiring with the
+// Serial Monitor before any probe is connected.
+//
+// NOT RUN: this sketch has not been compiled for a board or run on one.
+
+#include <OneWire.h>
+
+OneWire bus(2);  // the sensor's data wire is on D2
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  if (!bus.reset()) {  // a long low pulse; a sensor answers with a short one
+    Serial.println("No sensor found. Check the wiring.");
+    delay(1000);
+    return;
+  }
+  bus.skip();        // sends CC: "whoever is on the wire" (there is only one sensor)
+  bus.write(0x44);   // 44: measure the temperature now
+  delay(1000);       // the sensor needs up to 0.75 s
+
+  bus.reset();
+  bus.skip();        // CC again
+  bus.write(0xBE);   // BE: send me your memory
+  byte data[9];
+  for (byte i = 0; i < 9; i++) {
+    data[i] = bus.read();
+  }
+
+  // The ninth byte is a check on the other eight.
+  if (OneWire::crc8(data, 8) != data[8]) {
+    Serial.println("Read error");
+    return;
+  }
+  int16_t raw = word(data[1], data[0]);  // the first two bytes are the temperature
+  Serial.println(raw / 16.0);            // degrees Celsius
+}
