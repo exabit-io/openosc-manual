@@ -54,6 +54,20 @@ with `{{ board.markings.ma_jack }}`, never by typing it: a limit typed in two pl
 check their own instrument. The manufacturer's manual for the ZT-706S draws the markings of the ZT-703S,
 so a drawing is not proof of what a case says.
 
+## Nothing may leave the page
+
+The build looks at every page of every PDF (`tools/pdf.py`) and fails when text or a picture reaches
+beyond the page: a PDF viewer cuts such content off without a word. `build/<board>/layout-<size>.json`
+lists what was found, with the page and the section. The usual causes and their cures:
+
+- **A table with a long piece that cannot wrap.** `says()` and `menu()` already let long texts wrap.
+  For anything else, shorten the cell or move the long item out of the table.
+- **A long line of a file, or a drawing made of text.** Put it in a code block with the class `wide`
+  (` ```{.wide} `): the type is small enough for 100 characters on a line. Not inline code: a long
+  inline code token breaks in the middle and still hangs over the edge a little.
+- **Columns of a wide table.** Pandoc takes the relative widths from the numbers of dashes in the line
+  under the heading: `|---|------|------|` gives the first column a fifth of the width.
+
 ## What a section file looks like
 
 `chapters/<chapter id>/<section id>.md`, and `index.md` for the text under a chapter heading.
