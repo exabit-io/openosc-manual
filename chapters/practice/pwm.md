@@ -23,7 +23,7 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
    the input row, and the row of its right leg the middle row.
 2. Push **C1** into the breadboard with its plus leg in the middle row and its minus leg in the ground row.
    **C1** is an electrolytic capacitor, and it must go in this way round. The leg beside the stripe on its
-   side is minus. Reversed, it can heat up and leak, so check the stripe before you switch on.
+   side is minus. Reversed, it can be damaged, so check the stripe before you switch on.
 3. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
 4. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
 5. Clip **both** ground clips to the ground row.
