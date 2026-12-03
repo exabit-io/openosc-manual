@@ -21,12 +21,17 @@ features:
   dac_level_profiles: true
   selectable_interleave: true
 # The markings as the manufacturer's manual for the ZT-703S draws them (ZT-703S-EN.pdf, created 2024-06,
-# PDF p28). Nobody on this project has read them off a ZT-703S, and on the ZT-706S the same drawing did
-# not match the case: the text must tell the reader to check their own instrument.
-markings_seen: manual                            # "instrument": read off a real one; "manual": the manual's drawing
+# PDF p28). The manufacturer's own product picture of the ZT-703S shows the same three markings
+# (zotektools.com/static/upload/image/20260430/1777529131144335.jpg, seen 2026-12-03). Nobody on this
+# project has read them off a ZT-703S, and on the ZT-706S the manual's drawing did not match the case:
+# the text must tell the reader to check their own instrument.
+markings_seen: manual                            # "instrument": read off a real one; "manual": manufacturer's drawing and picture
 manual:
   ma_table: "250 mA"                             # jack table, PDF p28: "(≤250mA)"
   a_table: "9.999 A"                             # jack table, PDF p28: "(≤9.999A)"
+  scope_x1: "<150V (DC+AC peak)"                 # oscilloscope specifications, PDF p39; probe note PDF p13
+  scope_x10: "<300V (DC+AC peak)"
+  generator_caution: false                       # this manual has no caution about a voltage on the generator output
 markings:
   v_jack: "600V CAT IV, 1000V CAT III"
   ma_jack: "250V MAX, 250mA MAX, FUSED"

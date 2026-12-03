@@ -1,4 +1,4 @@
-{#! sources: zoyi:safety instructions (PDF p5-6), probe safety (PDF p13), signal generator notes (PDF p25), multimeter input terminals and jack labels (PDF p28), measurement cautions (PDF p29-31), specifications (PDF p36-37, p39); IEC 61010 measurement categories, stated generally; board:markings, board:manual, board:probe (what is printed on the case and in the probe leaflet) !#}
+{#! sources: zoyi (both manuals, on the same PDF pages): safety instructions (p5-6), probe safety (p13), multimeter input terminals and jack labels (p28), measurement cautions (p29-31), specifications (p36-37, p39); zoyi (ZT-706S manual only): signal generator notes (p25); IEC 61010 measurement categories, stated generally; board:markings, board:manual, board:probe (what is printed on the case, what the manuals state, and the probe leaflet) !#}
 Every input has a highest voltage and current it is built for. Go above it and you can damage the
 instrument and be hurt. Look here before you connect anything you have not measured before.
 
@@ -9,7 +9,8 @@ is measured between the jack and **COM**.
 {% if board.markings_seen == "instrument" %}
 These are the markings on the case of the {{ board.label }} that was photographed for this manual:
 {% else %}
-These are the markings as the manufacturer's manual for the {{ board.label }} draws them:
+These are the markings as the manufacturer's manual for the {{ board.label }} draws them, and as the
+manufacturer's own picture of the instrument shows them:
 {% endif %}
 
 | Jacks | The marking beside the jack |
@@ -29,8 +30,8 @@ jack for more current.
 {% else %}
 ::: {.callout .safety}
 Check these against your own instrument before you rely on them. The authors of this manual have not
-had a {{ board.label }} in their hands, and on the ZT-706S the manufacturer's drawing does not match
-the case. What is printed beside the jack on **your** instrument is the limit. Never exceed it.
+had a {{ board.label }} in their hands, and on the ZT-706S the drawing in the manufacturer's manual
+does not match the case. What is printed beside the jack on **your** instrument is the limit. Never exceed it.
 :::
 
 The manufacturer's table agrees with its drawing: the **mA** jack is for up to
@@ -62,8 +63,8 @@ highest point of any alternating voltage on top of it.
 
 | Probe switch | Maximum input voltage |
 |:------|:-----------|
-| **X1** range | <150V (DC+AC peak) |
-| **X10** range | <300V (DC+AC peak) |
+| **X1** range | {{ board.manual.scope_x1 }} |
+| **X10** range | {{ board.manual.scope_x10 }} |
 
 "<" means "less than". The manufacturer's probe notes call these the specifications of the probe.
 
@@ -94,8 +95,14 @@ The manufacturer strictly prohibits applying a voltage in these modes:
 Before you measure resistance, continuity, a diode or capacitance, switch off the power of the
 circuit and discharge all its capacitors completely, high-voltage ones above all.
 
-Do not apply any external voltage to the **signal generator output**. It shares its ground with the
-oscilloscope inputs, so mind which wire is which.
+Do not apply any external voltage to the **signal generator output**.
+{% if board.manual.generator_caution %}
+The manufacturer says so, and says that the output shares its ground with the oscilloscope inputs: mind
+which wire is which.
+{% else %}
+The manufacturer's manual for the {{ board.label }} does not mention it. Its manual for the ZT-706S
+does, and an output is not built to have a voltage pushed into it.
+{% endif %}
 
 ### Before every measurement
 
