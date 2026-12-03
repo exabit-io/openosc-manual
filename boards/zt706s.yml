@@ -16,7 +16,8 @@ generator:
   kind: module               # GeneratorDriver::SerialModule: an external generator module
   summary: External generator module, up to 10 MHz (sine)
   level: Amplitude in volts, in 0.1 V steps
-  awg: false                 # arbitrary waveform playback from /openosc/AWG is a ZT703S feature (storage/layout.hpp)
+  awg: true                  # docs/AWG.md: both models play a CSV or SCPI waveform
+  awg_note: The arbitrary waveform output of this model has not been run on hardware yet.   # docs/AWG.md, warning
 features:
   dac_level_profiles: false
   selectable_interleave: false

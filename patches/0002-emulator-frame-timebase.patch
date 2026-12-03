@@ -1,0 +1,35 @@
+Emulator: ask for the time base of the generated scope frame.
+The frame is drawn at 200 us per division while the scope settings kept the application default of 1 ms, so the
+time base card showed a pending "Next 1ms" that an instrument at rest does not show. Not yet proposed to OpenOSC.
+
+diff --git a/tools/emulator/main.cpp b/tools/emulator/main.cpp
+index 45473c6..742fa67 100644
+--- a/tools/emulator/main.cpp
++++ b/tools/emulator/main.cpp
+@@ -161,6 +161,9 @@ enum class KeyResult { Applied, Unrecognized, Quit };
+ 
+ // ---- The scope: a CH1 sine and a CH2 square, CH1 drifting so the trace moves. ----
+ constexpr unsigned Samples = 4096;
++// The generated frame's time base. The scope settings ask for the same one, so the time base card shows
++// a settled value: the application's default (1 ms) would stand there as a pending "Next 1ms".
++constexpr uint64_t FrameTimebaseNs = 200000;
+ 
+ struct Emulator {
+     ApplicationView view;
+@@ -188,6 +191,7 @@ struct Emulator {
+ 
+     Emulator() {
+         for (unsigned i = 0; i < ModeCount; ++i) value[i] = Modes[i].initial;
++        state.scope.timebaseNs = FrameTimebaseNs;
+     }
+     void rebuild() {
+         i18n::select(uint8_t(language));
+@@ -331,7 +335,7 @@ struct Emulator {
+         scope::FrameMetadata metadata;
+         metadata.samples = metadata.ring = Samples;
+         metadata.samplesPerSecond = {2048000, 1};
+-        metadata.timebaseNs = 200000;
++        metadata.timebaseNs = FrameTimebaseNs;
+         metadata.sequence = sequence;
+         metadata.triggered = true;
+         metadata.layout = scope::Layout::Linear;
