@@ -195,14 +195,18 @@ def astable_facts(v):
 
 
 def oneshot_facts(v):
-    return {"pulse": eng(1.1 * v["R2"] * v["C1"], "s", 2), "two_thirds": volts(2 * v["BT1"] / 3, 0)}
+    pulse = 1.1 * v["R2"] * v["C1"]
+    return {"pulse": eng(pulse, "s", 2), "two_thirds": volts(2 * v["BT1"] / 3, 0),
+            "pulse_limit": eng(pulse / 2, "s", 2)}  # a pulse-width trigger's "longer than", well inside the pulse
 
 
 DRIVE = 3.0  # volts: the high level the transistor-switch section tells the reader to set, and to check on channel 1
+BLINK_HZ, SWITCH_SCOPE_HZ = 2.0, 1000.0  # its square wave: slow enough to see the LED blink, then for the scope
 
 
 def switch_facts(v):
     return {"drive": volts(DRIVE), "base_current": eng((DRIVE - 0.65) / v["R1"], "A", 2),
+            "blink": eng(BLINK_HZ, "Hz", 2), "scope_rate": eng(SWITCH_SCOPE_HZ, "Hz", 2),
             "led_current": eng((v["BT1"] - v["D1_forward"] - v["Q1_saturation"]) / v["R2"], "A", 2),
             "collector_on": volts(v["Q1_saturation"]),
             # Off, only the probe draws current, a few microamperes, and the LED still drops some voltage.
@@ -267,10 +271,27 @@ def relaxation_facts(v):
 
 def tank_facts(v):
     resonance = 1 / (2 * math.pi * math.sqrt(v["L1"] * v["C1"]))
-    quality = v["R1"] / (2 * math.pi * resonance * v["L1"])  # a coil without losses; a real one gives less
-    return {"resonance": eng(resonance, "Hz"), "period": eng(1 / resonance, "s"), "q": f"{quality:.0f}",
-            "bandwidth": eng(resonance / quality, "Hz", 2), "tenth": eng(resonance / 10, "Hz", 2),
-            "ten_times": eng(resonance * 10, "Hz", 2)}
+    ideal = v["R1"] / (2 * math.pi * resonance * v["L1"])  # a coil without losses
+    wire = v["L1_resistance"]
+
+    def share(frequency):  # channel 2 as a share of channel 1: R1 into C1 beside the coil and its wire
+        w = 2j * math.pi * frequency
+        both = 1 / (1 / (wire + w * v["L1"]) + w * v["C1"])
+        return abs(both / (v["R1"] + both))
+
+    peak = max((resonance * (0.5 + step / 2000) for step in range(2000)), key=share)  # from 0.5 to 1.5 times
+
+    def edge(inside, outside):  # where the response has fallen to 71 % of its peak
+        for _ in range(60):
+            middle = (inside + outside) / 2
+            inside, outside = (middle, outside) if share(middle) > share(peak) / math.sqrt(2) else (inside, middle)
+        return inside
+
+    width = edge(peak, peak * 4) - edge(peak, peak / 4)
+    return {"resonance": eng(resonance, "Hz"), "period": eng(1 / resonance, "s"), "tenth": eng(resonance / 10, "Hz", 2),
+            "ten_times": eng(resonance * 10, "Hz", 2), "q_ideal": f"{ideal:.0f}",
+            "bandwidth_ideal": eng(resonance / ideal, "Hz", 2), "coil_resistance": eng(wire, "Ω", 2),
+            "q_real": f"{peak / width:.1f}", "bandwidth_real": eng(width, "Hz", 2), "peak_share": percent(share(peak))}
 
 
 def bounce_facts(v):

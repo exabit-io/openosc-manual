@@ -6,7 +6,8 @@
 # milliamperes (`forward`) and at a few microamperes (`forward_low`), a transistor's voltage when fully on
 # (`saturation`), how far below its supply an LM358's output stays (`high_drop`), how long a DS18B20's bus is
 # held low to reset it, in seconds (`reset_low`), the carrier an infrared receiver listens for, in hertz
-# (`carrier`). `polar: true` marks a capacitor with a plus side.
+# (`carrier`), the resistance of a coil's wire, in ohms (`resistance`: small coils of an assortment have about
+# 10 to 30 Ω). `polar: true` marks a capacitor with a plus side.
 parts:
   r-1k:    {kind: resistor, value: 1.0e+3, text: "1 kΩ", name: "Resistor 1 kΩ, 1/4 W", buy: resistors}
   r-4k7:   {kind: resistor, value: 4.7e+3, text: "4.7 kΩ", name: "Resistor 4.7 kΩ, 1/4 W", buy: resistors}
@@ -19,7 +20,7 @@ parts:
   c-1u:    {kind: capacitor, polar: true, value: 1.0e-6, text: "1 µF", name: "Electrolytic capacitor 1 µF, 16 V or more", buy: electrolytics}
   c-10u:   {kind: capacitor, polar: true, value: 1.0e-5, text: "10 µF", name: "Electrolytic capacitor 10 µF, 16 V or more", buy: electrolytics}
   c-100u:  {kind: capacitor, polar: true, value: 1.0e-4, text: "100 µF", name: "Electrolytic capacitor 100 µF, 16 V or more", buy: electrolytics}
-  l-1m:    {kind: inductor, value: 1.0e-3, text: "1 mH", name: "Inductor 1 mH, with wire leads", buy: inductors}
+  l-1m:    {kind: inductor, value: 1.0e-3, resistance: 20, text: "1 mH", name: "Inductor 1 mH, with wire leads", buy: inductors}
   d-schottky: {kind: diode, text: "1N5817", name: "Schottky diode 1N5817 (1N5818 or 1N5819 will do)", buy: diodes}
   led-red: {kind: led, forward: 1.9, forward_low: 1.5, text: "red", name: "LED, red, 5 mm", buy: leds}
   q-npn:   {kind: transistor, saturation: 0.1, text: "2N3904", name: "NPN transistor 2N3904", buy: transistors}
