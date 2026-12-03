@@ -67,10 +67,7 @@ The current jacks have their own rules, including the limits for each one. Read
 
 ### The habit: red back to V
 
-When you finish a current measurement, move the red lead back to the V jack straight away, before you do
-anything else. Then the meter is ready for the most common job, a voltage measurement, and you cannot
-forget where the lead is. The reason is explained in
-{{ ref("safety/current-jacks", "The current jacks") }}.
+After any current measurement, move the red lead back to the V jack before you do anything else. The reason is in {{ ref("safety/current-jacks", "The current jacks") }}.
 
 ### What can go wrong
 

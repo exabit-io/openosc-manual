@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; zoyi:multimeter input terminals and jack labels (PDF p28), current measurement (PDF p29-30), fuse replacement (PDF p34), warranty (PDF p2); src:src/application/instruments/meter_keys.cpp; src:include/openosc/measurement/dmm/terminals.hpp; screenshot safety-current-a !#}
+{#! sources: wiki:Multimeter; zoyi:multimeter input terminals and jack labels (PDF p28), current measurement (PDF p29-30), fuse replacement (PDF p34), warranty (PDF p2); src:src/application/instruments/meter_keys.cpp; src:include/openosc/measurement/dmm/terminals.hpp; screenshot safety-current-a; board:markings (the label on the back of the case) !#}
 **Current** is how much electricity flows through a wire. To measure it, the meter has to be part of
 the wire: you break the circuit and let the current run through the meter. Measuring voltage is the
 opposite: you touch two points and the circuit stays as it was.
@@ -61,6 +61,9 @@ The manufacturer's warranty does not cover blown fuses. To replace one:
 3. Take out the old fuse and fit a new one of the same model.
 4. Refit the back cover and tighten the screws.
 
+{% if board.markings.back is defined %}
+The back of the case says: "{{ board.markings.back }}".
+{% endif %}
 The manufacturer's manual does not state the ratings of the fuses, so read the markings on the old
 one and replace it with the same. Apart from the battery and the fuses, the manufacturer says not to
 repair or change the instrument unless you are qualified to do it and have the calibration, testing

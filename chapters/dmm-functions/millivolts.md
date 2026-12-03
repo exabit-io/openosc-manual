@@ -36,7 +36,7 @@ temperature function sits on the same key, as described in {{ ref("dmm-functions
 {{ shot("dmm-millivolts", "DC millivolts: the reading is 123.42 mV. The mV function is highlighted at the bottom right, and the label beside AUTO shows the top of the range in use.") }}
 
 The lowest, highest and average values appear under the reading, as for other voltage functions. They are useful
-here: a small signal often wobbles, and the statistics show how far.
+here: a small signal often wobbles, and the {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }} show how far.
 
 ### The two ranges
 
@@ -61,7 +61,7 @@ not for this function.
 ### The third press
 
 A third press of {{ key("F4") }} goes to the thermocouple temperature. The temperature uses the junction set in the
-menu, which starts at 25.0 °C for a manual junction. The temperature section explains the junction and the probe.
+panel, which starts at 25.0 °C for a manual junction. The temperature section explains the junction and the probe.
 
 ::: {.callout .jargon}
 **Volt** is the unit of voltage. **Milli** means one thousandth: 1 V is 1000 mV, and 0.1234 V is 123.4 mV.

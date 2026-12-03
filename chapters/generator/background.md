@@ -33,14 +33,13 @@ By default the output is off after you switch the instrument on. You can change 
 - **{{ says("Restore last") }}** turns the output on again if you last switched it on before you turned the
   instrument off.
 
-### The probe reference square
+### The probe reference square wave
 
-When the output is off and the oscilloscope is the screen you are using, the instrument drives a 1 kHz square
-wave out of the generator output. It is there so that you can check a probe, and it is not the wave you set. The
+When the output is off and the oscilloscope is the screen you are using, the instrument drives a 1 kHz square wave out of the generator output. It is there so that you can check a probe, and it is not the wave you set. The
 two models do this in the way described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
 If you see a square wave on the output when you did not turn the output on, this is the reason.
 {% if board.id == "zt706s" %}
-On the ZT-706S this is the firmware's reference square as described in the first-signal section. The OpenOSC maintainer
+On the ZT-706S this is the firmware's reference square wave as described in the first-signal section. The OpenOSC maintainer
 has not confirmed it on a ZT-706S: the test was made on a ZT-703S.
 {% endif %}
 
@@ -54,7 +53,7 @@ shows the note {{ says("GEN on DAC: Scope max sample rate /2 while it runs") }} 
 ### When it goes wrong
 
 - **A square wave is still on the output after you switched the output off.** With the output off and the oscilloscope
-  on screen, the instrument puts its 1 kHz probe reference square on the output. It is not your signal. The sine symbol
+  on screen, the instrument puts its 1 kHz probe reference square wave on the output. It is not your signal. The sine symbol
   in the top bar is gone, which shows that your signal is off.
 - **The output is on after you switched the instrument on.** Check {{ menu("Settings", "Device", "Power", "Generator at startup") }}.
   It may be set to {{ says("Restore last") }}.

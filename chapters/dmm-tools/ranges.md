@@ -17,7 +17,7 @@ probes off the circuit, change the range, then put the probes back to read.
 
 ### Auto range
 
-In **AUTO** the meter chooses the range for you, and changes it as the value changes. The label at the top right shows
+In {{ says("AUTO") }} the meter chooses the range for you, and changes it as the value changes. The label at the top right shows
 {{ says("AUTO") }} with a number beside it: the largest value the range you are on can show. Most of the time this is
 all you need. {{ ref("dmm-functions/dc-voltage", "DC voltage") }} shows an example on a battery.
 
@@ -29,14 +29,14 @@ Press {{ key("AUTO") }} once. The label changes to {{ says("MANUAL") }}, and the
 further short press of {{ key("AUTO") }} moves to the next range. The same key works this way in every function that
 has ranges.
 
-Once you are in MANUAL, the arrow keys step the range: {{ key("↑") }} and {{ key("↓") }} move to the neighbouring range,
-one step at a time. They change the range only in manual mode; in AUTO they do nothing to the range.
+Once you are in {{ says("MANUAL") }}, the arrow keys step the range: {{ key("↑") }} and {{ key("↓") }} move to the neighbouring range,
+one step at a time. They change the range only in {{ says("MANUAL") }}; in {{ says("AUTO") }} they do nothing to the range.
 
 To return to automatic, hold {{ key("AUTO") }} for about two seconds. The label returns to {{ says("AUTO") }}.
 
 ::: {.callout .tip}
 You can also choose the range in the meter's menu, with {{ menu("Measurement", "Range") }}: choose Auto or Manual there.
-{{ ref("dmm-tools/hold", "The four HOLD modes") }} and the other rows of that menu are described in the sections of this
+{{ ref("dmm-tools/hold", "The four HOLD modes") }} and the other rows of that panel are described in the sections of this
 chapter.
 :::
 
@@ -49,7 +49,7 @@ reading stays steady, and the bar and the trend stop jumping.
 ### When the range is overloaded
 
 If the value goes above the top of the range you are on, the meter shows {{ says("OL") }} and the red
-{{ says("OVERLOAD") }} badge. In AUTO the meter moves up by itself. In MANUAL, go up one range at a time: lift the probes
+{{ says("OVERLOAD") }} badge. In {{ says("AUTO") }} the meter moves up by itself. In {{ says("MANUAL") }}, go up one range at a time: lift the probes
 off the circuit, step up with {{ key("↑") }} or with a short press of {{ key("AUTO") }}, then connect the probes again to
 read. If the meter is already on the top range, leave the probes off and check the limits in
 {{ ref("safety/limits", "What the inputs can take") }} before you measure again.
@@ -58,7 +58,7 @@ read. If the meter is already on the top range, leave the probes off and check t
 
 ### Functions without ranges
 
-Continuity and diode have no ranges to choose. The Range row of the menu then shows {{ says("None") }}, and the range
+Continuity and diode have no ranges to choose. The Range row of the panel then shows {{ says("None") }}, and the range
 label shows {{ says("UNKNOWN") }} on the screen, as in the continuity picture in
 {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}. The keys do nothing to the range in these
 two functions.
@@ -76,7 +76,7 @@ in the unit of that range, while the reading itself may be in a smaller unit, as
 ::: {.callout .try}
 With the probes off the battery, press {{ key("AUTO") }} once and write down the range label. Lift the probes off again,
 press {{ key("AUTO") }} once more and compare the label. Last, hold {{ key("AUTO") }} for about two seconds and check that
-the label returns to AUTO. Put the probes back only to read.
+the label returns to {{ says("AUTO") }}. Put the probes back only to read.
 :::
 
 For the keys in general, see {{ ref("tour/keys", "The keys") }}. For the meaning of each function, see

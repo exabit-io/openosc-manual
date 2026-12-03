@@ -13,15 +13,15 @@ profile, and for Custom, the codes.
 {{ shot("generator-wave-703", "The Wave panel of the generator on the ZT-703S. Level reads Dedicated, and the Wave row is set to Sine.") }}
 
 ::: {.callout .jargon}
-A **DAC code** is a step number for the digital-to-analogue converter that makes the output. Code 0 is the lowest
-step and code 4095 the highest. The sources give the codes, not volts.
+A **DAC code** is a step number for the digital-to-analog converter that makes the output. Code 0 is the lowest
+step and code 4095 the highest. The levels are codes, not volts.
 :::
 
 ### Choose a level profile
 
 1. Hold {{ key("MODE") }} to open the generator screen.
 2. Press {{ key("F1") }} to open the Wave panel. The Level row is on the first page.
-3. Choose the **Level** row with {{ key("↑") }} or {{ key("↓") }}, and press {{ key("MENU") }} to open the list.
+3. Choose the {{ says("Level") }} row with {{ key("↑") }} or {{ key("↓") }}, and press {{ key("MENU") }} to open the list.
 4. Choose a profile with {{ key("↑") }} or {{ key("↓") }}, and press {{ key("MENU") }} to keep it.
 5. Press {{ key("F4") }} to go back.
 
@@ -30,21 +30,21 @@ what sets the level. For the Dedicated profile with a sine, the picture reads {{
 
 ### What the profiles mean
 
-- **Dedicated** is the factory's own level for each shape. It is the default.
-- **Low** and **High** are two fixed levels of the factory's firmware.
-- **Custom** uses the codes you set yourself, from 0 to 4095. When Custom is chosen, the two rows {{ says("DAC min") }}
+- {{ says("Dedicated") }} is the factory's own level for each shape. It is the default.
+- {{ says("Low") }} and {{ says("High") }} are two fixed levels of the factory's firmware.
+- {{ says("Custom") }} uses the codes you set yourself, from 0 to 4095. When Custom is chosen, the two rows {{ says("DAC min") }}
   and {{ says("DAC max") }} set the codes.
 
 The volts shown with a profile, such as 2.5 V in the preview, are the factory's labels. They are not measured. The
-sources do not give the output voltage for any profile, and the voltage at the output jack has not been measured.
+output voltage of each profile has not been measured.
 
 ### Square waves
 
 For a square wave at the Dedicated level, there are two ways to make it. The row {{ says("Square out") }} chooses.
 
-- **{{ says("Factory: DAC <1kHz") }}** is the default. Below 1 kHz the square is made by the DAC. From 1 kHz up, it is
+- **{{ says("Factory: DAC <1kHz") }}** is the default. Below 1 kHz the square wave is made by the DAC. From 1 kHz up, it is
   made by the timer as a logic-level PWM signal.
-- **{{ says("PWM always") }}** makes every square by PWM, at every frequency.
+- **{{ says("PWM always") }}** makes every square wave by PWM, at every frequency.
 
 There is also a preset named {{ says("Reference 1kHz") }}. It sets a 1 kHz square wave with 50 % duty.
 

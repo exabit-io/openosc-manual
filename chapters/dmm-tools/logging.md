@@ -8,7 +8,7 @@ copy the files off later, see {{ ref("files", "Screenshots and saved data") }}.
 
 ### CSV logging: every reading
 
-Open the Measurement menu with {{ key("MENU") }}, and choose the **CSV logging** row. Press {{ key("MENU") }} or {{ key("→") }}
+Press {{ key("MENU") }} to open the Measurement panel, and choose {{ menu("Measurement", "CSV logging") }}. Press {{ key("MENU") }} or {{ key("→") }}
 to turn it on. While it runs, the status word at the top of the screen ends with **REC**, for example
 {{ says("LIVE") }} followed by REC.
 
@@ -21,7 +21,7 @@ the row off, or when the file reaches its size limit of 1 MiB. Each time you tur
 
 ### The session log: a timed run
 
-The session log is the **Session log** row of the same menu. It records on the instrument itself, in the background
+The session log is the **Session log** row of the same panel. It records on the instrument itself, in the background
 while the multimeter screen shows, and writes one **SES** file to the same folder. Its settings are:
 
 - **Start session** starts the run on the current reading; **Stop session** ends it. The reading must be a known function,
@@ -34,10 +34,10 @@ while the multimeter screen shows, and writes one **SES** file to the same folde
 - **Duration** sets when the session stops by itself: from 1 minute to 7 days.
 - **Estimate** shows how many rows the plan will write, and how large the file will be.
 
-The defaults are Interval, 1 second, 1 hour and 5.0 %. A running session keeps the settings it started with, so a change
+The defaults are Interval, one second, one hour and 5.0 %. A running session keeps the settings it started with, so a change
 applies to the next session.
 
-A session ends when you stop it, when its duration is reached, when you switch instrument with MODE, when the instrument is
+A session ends when you stop it, when its duration is reached, when you switch with {{ key("MODE") }}, when the instrument is
 switched off, when the file is full, or on a storage error. An unfinished session is kept and marked as unfinished.
 
 ### Reading the session file
@@ -56,7 +56,7 @@ To get real times, write down when you start the session, then add the seconds t
 
 ### Viewing a session on the instrument
 
-Open **Saved sessions** in the Session log menu to list the sessions. A session that has not been completed is marked as
+Open {{ menu("Measurement", "Session log", "Saved sessions") }} to list the sessions. A session that has not been completed is marked as
 unfinished, and you can still open it. Opened, a session shows a trend. Press {{ key("←") }} and {{ key("→") }} to move the
 cursor, {{ key("↑") }} and {{ key("↓") }} to zoom in and out about the cursor, or use {{ key("F1") }} and {{ key("F2") }} to
 zoom. {{ key("F4") }} goes back to the list. In the list, {{ key("F3") }} deletes a session, after asking you first.

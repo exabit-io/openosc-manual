@@ -13,7 +13,7 @@ manufacturer's manual asks for this. Do not touch the terminals of a capacitor t
 :::
 
 ::: {.callout .jargon}
-**Discharge** means letting the charge a capacitor holds leave it, so it is no longer charged. The manual does not
+**Discharge** means letting the charge a capacitor holds leave it, so it is no longer charged. The manufacturer's manual does not
 describe how to discharge a capacitor: for a large one, get the method from a source you trust before you test it.
 :::
 
@@ -40,7 +40,7 @@ is the value the design needs, or to see whether an old electrolytic capacitor h
 
 The meter chooses the unit from the size of the value, as it does for resistance. Small values show in picofarads,
 and larger values in nanofarads, then microfarads. The top microfarad unit is the largest one the meter shows: above
-one millifarad, the reading switches to microfarads, while the range label beside AUTO keeps the millifarad range.
+one millifarad, the reading switches to microfarads, while the range label beside {{ says("AUTO") }} keeps the millifarad range.
 
 {{ shot("dmm-capacitance-pico", "A small capacitor: 37.8 pF, in picofarads.") }}
 
