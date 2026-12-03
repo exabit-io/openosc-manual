@@ -3,8 +3,6 @@ Every panel and menu of the {{ board.label }}, as a tree. Read it from the top. 
 Values in `[ ]` are the choices of a row. *action* runs when you press {{ key("MENU") }}, and "asks first"
 means a question comes up before anything changes.
 
-A few rows exist on one model only. Each is marked with its model.
-
 ### Settings
 
 Hold {{ key("MENU") }} for about a second to open Settings. The {{ ref("settings", "Settings") }} chapter
@@ -24,7 +22,7 @@ Settings
 │   │   ├── AUTO key .................. [Quick | Classic]
 │   │   ├── F2 hold ................... [Home view | Reset zoom & pan]
 │   │   ├── F4 hold ................... [Cursor settings | Measurements | Acquisition |
-│   │   │                                Record memory | Interleave CH1 (where the model has it)]
+│   │   │                                Record memory | Interleave CH1]
 │   │   ├── Keep zoom ................. [Off | On]
 │   │   └── Invert scale keys ......... [Off | On]
 │   ├── Generator layout .............. the order of the generator screen's blocks
@@ -57,8 +55,12 @@ Settings
     ├── Storage ....................... page: flash size, file system, free space
     ├── Performance →
     │   ├── Run mode .................. [200/100 | 280/140 | 360/90]
-    │   ├── Interleave CH1 ............ ZT706S: [Off | On: CH1 alone | Auto: factory rules]
-    │   │                              ZT703S: [Off | On: CH1 alone | Auto: CH1, 10/25 ns]
+{% if board.id == "zt706s" %}
+    │   ├── Interleave CH1 ............ [Off | On: CH1 alone | Auto: factory rules]
+{% endif %}
+{% if board.id == "zt703s" %}
+    │   ├── Interleave CH1 ............ [Off | On: CH1 alone | Auto: CH1, 10/25 ns]
+{% endif %}
     │   ├── Record memory ............. [64K | 128K | 256K | 512K] total points
     │   └── Restart device ............ action (asks first)
     ├── Power →
@@ -86,15 +88,19 @@ Settings
         │   ├── Factory gain .......... shown: CH1 / CH2
         │   ├── Match to other channel .... action: opens the match page
         │   └── Use factory gain ...... action
-        ├── Interleave offset ......... ZT703S: action (measure with CH1 grounded)
-        │                              ZT706S: →
+{% if board.id == "zt703s" %}
+        ├── Interleave offset ......... action (measure with CH1 grounded)
+        ├── Interleave gain & timing .. action, opens the match page
+{% endif %}
+{% if board.id == "zt706s" %}
+        ├── Interleave offset ......... →
         │   ├── Offset ................ ±16 codes, in 0.1 steps
         │   ├── In force .............. shown
         │   ├── Saved ................. shown
         │   ├── Save .................. action
         │   ├── Cancel ................ action
         │   └── Reset to factory ...... action
-        ├── Interleave gain & timing .. ZT703S only: action, opens the match page
+{% endif %}
         ├── Reload calibration JSON ... action
         └── Use factory zero .......... action
 ```
@@ -182,13 +188,17 @@ Waveform panel
 ├── Level or Amplitude ................ the output level
 ├── Sample rate ....................... with an arbitrary waveform selected
 ├── Frequency ......................... the output frequency
-└── AWG file .......................... ZT703S only: load a CSV table of samples
+└── AWG file .......................... load a CSV table of samples
 
 Parameters panel
 ├── Duty
 ├── Level or Amplitude
-├── Square out ........................ ZT703S only
-├── DAC min, DAC max .................. ZT703S only
+{% if board.id == "zt703s" %}
+├── Square out ........................ how a square wave is made: [Factory: DAC <1kHz | PWM | PWM always]
+├── DAC min, DAC max .................. the DAC codes of the Custom level
+{% endif %}
+├── Preset ............................ a frequency preset, or Reference 1kHz
+├── Frequency ......................... shown; set in the frequency editor
 └── Layout ............................ the order of the screen's blocks
 ```
 

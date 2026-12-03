@@ -22,8 +22,11 @@ ArduinoJson 6.21.5 (MIT).
 
 **How to contribute.** Bug reports, test results from hardware, corrections to the documentation and code are
 all welcome. The project's contribution guide, on its GitHub page, explains where to ask a question, how to
-report a bug and how to open a pull request. If you own a ZT-706S, your test reports are especially useful:
-the maintainer does not own one, and many features are untested on that model.
+report a bug and how to open a pull request.
+{% if board.id == "zt706s" %}
+If you own a ZT-706S, your test reports are especially useful: the maintainer does not own one, and many features
+are untested on that model.
+{% endif %}
 
 When you report a bug, do not attach your factory block backup. It contains your unit's own calibration, and
 the report does not need it.
