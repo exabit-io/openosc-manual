@@ -48,22 +48,26 @@ circuit under test. Disconnect the test probes and the circuit before changing t
 
 ### The signal generator output
 
-The generator sends its signal out of the **Signal Generator Output Port**.
-{% if board.generator_terminals is defined %}
-On the {{ board.label }} it is under the rubber cover on the right side, beside the USB port. The cover
-is marked **{{ board.markings.generator }}** and **USB**. It is not a socket, and nothing plugs into it.
-Under the cover are two bare metal terminals: the signal is on {{ board.generator_terminals.signal }},
-and the ground is {{ board.generator_terminals.ground }}.
+The generator sends its signal out of the **Signal Generator Output Port**. It is not a socket, and
+nothing plugs into it. It is two bare metal terminals under the rubber cover on the right side, beside
+the USB port: the signal is on {{ board.generator_terminals.signal }}, and the ground is
+{{ board.generator_terminals.ground }}.
+{% if board.markings.generator is defined %}
+The cover is marked **{{ board.markings.generator }}** and **USB**.
+{% endif %}
+{% if not board.generator_terminals_checked %}
 
-![The signal generator's two terminals on the {{ board.label }}, with the cover open.](assets/generator-terminals-zt706s.svg){alt="A long opening in the side of the case with three things in a row. A round terminal with a hole, named Ground. A flat terminal with an opening, named Signal. The USB socket."}
+This is how the terminals are on the ZT-706S. By all appearances the {{ board.label }} has the same
+ones, but nobody on this project has checked that on a {{ board.label }}. Compare the drawing with your
+instrument before you rely on it.
+{% endif +%}
+
+![The signal generator's two terminals{% if board.generator_terminals_checked %} on the {{ board.label }}{% else %}, as they are on the ZT-706S{% endif %}, with the cover open.](assets/generator-terminals-zt706s.svg){alt="A long opening in the side of the case with three things in a row. A round terminal with a hole, named Ground. A flat terminal with an opening, named Signal. The USB socket."}
 
 To look at the signal, hook the oscilloscope probe onto the signal terminal. The same terminal gives the
 1 kHz square wave for checking a probe: see {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
 To feed the signal into a circuit, put a lead with a small hook clip on each terminal, one for the signal
 and one for the ground.
-{% else %}
-You connect a lead there to feed the signal into something else.
-{% endif %}
 
 ::: {.callout .safety}
 Do not apply any external voltage to the signal generator output port.

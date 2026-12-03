@@ -36,6 +36,13 @@ markings:
   v_jack: "600V CAT IV, 1000V CAT III"
   ma_jack: "250V MAX, 250mA MAX, FUSED"
   a_jack: "250V MAX, 10A MAX, FUSED"
+# The generator output. The owner reports (2026-12-03) that by all appearances it is the same as on the
+# ZT-706S: two bare terminals beside the USB socket. Nobody on this project has checked it on a ZT-703S,
+# so the text must say that and tell the reader to compare the drawing with the instrument.
+generator_terminals:
+  signal: "the flat terminal with an opening, beside the USB socket"
+  ground: "the round terminal with a hole, on the other side of the signal terminal from the USB socket"
+generator_terminals_checked: false
 # The keys as the manual names them: tools/check.py rejects any other name in key("...").
 # The case prints fuller labels on some: HOLD is "HOLD / SAVE", AUTO is "AUTO / RANGE", and REL shares
 # the red power key, which POWER also names (wiki: Controls).
