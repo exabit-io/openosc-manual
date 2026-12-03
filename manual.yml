@@ -27,7 +27,7 @@ parts:
           - id: this-model
             title: "The {{ board.label }} and its sibling"
             brief: What differs between the two supported models, as a short table, so a reader with the other model's manual or a video about it knows what to expect. State the board's test status honestly.
-            sources: [wiki:Supported-Devices, manual/boards]
+            sources: [wiki:Supported-Devices, "zoyi:Overview (ZT-703S manual, PDF p. 5)", manual/boards]
             open:
               - "ZT-703S interleave: the wiki lists Off and On only, and marks On experimental. The firmware offers Auto on this model as well (properties.cpp). The text follows the firmware; the wiki needs checking."
       - id: safety
@@ -37,23 +37,18 @@ parts:
           - id: limits
             title: What the inputs can take
             brief: The maximum voltage of every input and jack and the measurement category, exactly as the manufacturer rates them, as a table. Explain what the category means in two sentences. Never round a limit up.
-            sources: [zoyi:specifications, zoyi:safety]
+            sources: [zoyi:specifications, zoyi:safety, board:markings]
             open:
-              - "ZOYI conflict, mA jack: the case label says 250mA MAX; the manual's jack table says ≤660mA and the mA ranges go to 660.00 mA (PDF p28, p37). safety/limits prints the marking as the limit and states the disagreement (ruling F1)."
-              - "ZT703S: no manufacturer's manual, so jack ratings, CAT rating, fuses and the oscilloscope input maximums are missing."
-              - "ZT703S: shared safety text says \"the manufacturer says/warns\" but quotes the ZT-706S manual; reword for the ZT703S when its manual arrives."
+              - "ZT706S mA jack: the case of a real ZT-706S reads 250V MAX, 600mA MAX, FUSED (board:markings, seen on an instrument). The ZT-706S manual's drawing shows 250mA MAX (the ZT-703S drawing) and its jack table ≤660mA (PDF p28). safety/limits prints the case marking from the board file."
+              - "ZT703S: the jack markings come from the ZT-703S manual's drawing (PDF p28) and the manufacturer's product picture; nobody on the project has read them off a ZT-703S (markings_seen: manual), so the text tells the reader to check their own instrument."
           - id: mains
             title: Mains electricity
             brief: Why a beginner should not probe mains-powered circuits with this instrument, and what to practise on instead (batteries, USB power, low-voltage adapters). The oscilloscope ground clip and what happens if it touches a live point.
             sources: [zoyi:safety, wiki:USB-and-Remote-Mode]
-            open:
-              - "ZT703S: the probe-ground and USB-cover cautions come from the ZT-706S manufacturer's manual; none for the ZT-703S is available."
           - id: usb-not-isolated
             title: The USB port is not isolated
             brief: The USB port shares its ground with the measurement inputs. What that means while the instrument is plugged into a computer or charger, with one concrete example of a short circuit through the ground lead, and the rule to follow.
             sources: [wiki:USB-and-Remote-Mode, wiki:Multimeter, zoyi:safety]
-            open:
-              - "ZT703S: the charging caution comes from the ZT-706S manufacturer's manual."
           - id: current-jacks
             title: The current jacks
             brief: Why measuring current is the easiest way to blow a fuse or worse, the rule (move the red lead back to V when you finish), and what the screen's jack hint is for.
@@ -61,7 +56,6 @@ parts:
             open:
               - "The ratings of the fuses are not stated by any source."
               - "No screenshot of the milliamp screen (COM+mA): the emulator's F4 always selects millivolts."
-              - "ZT703S: jack ratings, fuses and how to open the case are unknown; the jack names are taken from the firmware's jack hint, not from the case."
           - id: battery
             title: Battery and charging
             brief: Charging, the low-battery cutoff and countdown, storing the instrument.
@@ -69,7 +63,6 @@ parts:
             open:
               - "No screenshot of the low-battery message or of the charging indicator: the emulator cannot set the battery state."
               - "The red light in the power key comes from the ZOYI manual, written for the factory firmware; not checked under OpenOSC."
-              - "ZT703S: battery type, replacement, storage temperature and humidity, and the charging light are unknown."
       - id: tour
         title: A tour of the instrument
         sections:
@@ -80,10 +73,11 @@ parts:
           - id: jacks
             title: Jacks and connectors
             brief: Each jack and connector, what plugs into it and for which measurement. The oscilloscope inputs and their probes, the meter jacks, USB.
-            sources: [zoyi:Main Interface (PDF p. 7), zoyi:Multimeter Input Terminal (PDF p. 28), zoyi:Signal Generator Operation Guide (PDF pp. 24-25), wiki:Multimeter, wiki:USB-and-Remote-Mode, src:include/openosc/measurement/dmm/terminals.hpp]
+            sources: ["zoyi:Main Interface (ZT-706S manual, PDF p. 7)", "zoyi:Main Interface (ZT-703S manual, PDF p. 7)", "zoyi:Multimeter Input Terminal (ZT-706S manual, PDF p. 28)", "zoyi:Multimeter Input Terminal (ZT-703S manual, PDF p. 28)", "zoyi:Signal Generator Operation Guide (ZT-706S manual, PDF pp. 24-25)", "zoyi:battery charging, storage and replacement (PDF pp. 33-34)", wiki:Multimeter, wiki:USB-and-Remote-Mode, src:include/openosc/measurement/dmm/terminals.hpp]
             open:
-              - "ZT-703S: the case label has not been seen, so the jack names and their order on this model are from the firmware hint (COM+10A, COM+mA, COM+V), not from the case. Where the jacks sit on the ZT-703S case is in no source here."
-              - "No picture of the jacks: the emulator draws the screens only. The ZT-706S layout is from the manufacturer's photo (PDF p. 7), not a picture of this unit."
+              - "ZT-703S: the case itself has not been seen. The positions and jack names are from the manufacturer's drawing (ZT-703S manual, PDF p. 7), which may not match the case."
+              - "No picture of the jacks: the emulator draws the screens only. The layouts are from the manufacturers' drawings, not from a picture of either unit."
+              - "ZT-703S: its manual does not give the voltage caution for the generator output, and gives no voltage limit for the port. Its serial-output note (PDF p. 32) gives the ground of that port as the probe's ground."
           - id: screen
             title: Reading the status bar
             brief: The top line on each instrument, item by item, with one annotated screenshot per instrument.
@@ -100,10 +94,9 @@ parts:
           - id: power
             title: Switching on and off
             brief: Power on, hold to power off, auto power off, what is saved at power-off and what a battery pull loses.
-            sources: [wiki:Controls, wiki:Settings-Menu, wiki:Troubleshooting, zoyi:Panel Function Keys (PDF p. 11), src:src/input/gestures.hpp, src:include/openosc/settings/preferences.hpp, src:locales/en.json]
+            sources: [wiki:Controls, wiki:Settings-Menu, wiki:Troubleshooting, "zoyi:Panel Function Keys (ZT-706S and ZT-703S manuals, PDF p. 11)", src:src/input/gestures.hpp, src:include/openosc/settings/preferences.hpp, src:locales/en.json]
             open:
-              - "ZT-703S: the hold time for switching on is in no source available for this model."
-              - "The switch-on action on the ZT-706S comes from the manufacturer's manual. The power-up screen is not pictured."
+              - "The power-up screen is not pictured: the emulator does not show the start-up."
       - id: install
         title: Installing OpenOSC
         brief: Chapter text. What the two steps are and that the factory firmware can always be restored.
@@ -124,7 +117,7 @@ parts:
               - "No screenshot of any Recovery screen: the emulator cannot reach Recovery."
               - "What the factory bootloader's screen shows while it installs the .ZTK is not documented."
               - "The F1 update-mode keys were checked on the ZT703S (wiki, README); for the ZT706S only an owner's report in issue 298 supports them."
-              - "ZT703S: no source gives how long to hold the power key on the factory firmware."
+              - "ZT703S: the manufacturer's manual does not describe the factory update mode; the F1 steps come from the README and wiki, which checked them on a ZT703S."
           - id: firmware
             title: "Step 2: install the firmware"
             brief: Copying the .OSC to /openosc/UPDATE, ejecting, UPDATE FIRMWARE, first start.
@@ -177,20 +170,19 @@ parts:
             brief: One table mapping every function to its key and jacks, and the on-screen jack hint. Close with the habit of returning the red lead to V.
             sources: [wiki:Multimeter]
             open:
-              - "ZT-703S jack labels: no source here prints them; the text uses the ZT-706S printing for the V jack."
               - "COM+mA hint and the milliamp screens: no emulator key reaches a milliamp function (F4 always selects millivolts), so the hint is from src/measurement/dmm/terminals.hpp."
       - id: dmm-functions
         title: Every multimeter function
         brief: Chapter text. One section per function, each with what it is for, when to use it, how, and what can go wrong.
         sections:
-          - {id: dc-voltage, title: DC voltage, brief: "Batteries, adapters, logic supplies. Polarity. Reading a supply rail on a small board.", sources: [wiki:Multimeter], open: ["ZT-703S ranges come from the firmware range table (src/measurement/dmm/ranges.cpp), not from a ZT-703S manual, which is not in the sources."]}
-          - {id: ac-voltage, title: AC voltage, brief: "What RMS means in one paragraph, what true RMS buys you, the frequency readout. Safe sources to practise on; refer to the safety chapter for mains.", sources: [wiki:Multimeter], open: ["The frequency line: described from src/measurement/dmm/decoder.cpp and src/ui/screens/meter_screen.cpp. No picture exists: the emulator sets no true-RMS flag, and the screen test has no AC reading. The ZT-706S manual is not used for it.", "The RMS word and the VFC marker: the emulator cannot set them, so there is no picture; described from src/ui/screens/meter_screen.cpp.", "What the VFC (anti-interference) measurement is for: the ZT-706S manual gives only its name and the probe placement.", "ZT-703S AC ranges come from the firmware range table, as for DC voltage."]}
+          - {id: dc-voltage, title: DC voltage, brief: "Batteries, adapters, logic supplies. Polarity. Reading a supply rail on a small board.", sources: [wiki:Multimeter]}
+          - {id: ac-voltage, title: AC voltage, brief: "What RMS means in one paragraph, what true RMS buys you, the frequency readout. Safe sources to practise on; refer to the safety chapter for mains.", sources: [wiki:Multimeter], open: ["The frequency line: described from src/measurement/dmm/decoder.cpp and src/ui/screens/meter_screen.cpp. No picture exists: the emulator sets no true-RMS flag, and the screen test has no AC reading. The manufacturers' manuals describe the factory screen, so they are not used for it.", "The RMS word and the VFC marker: the emulator cannot set them, so there is no picture; described from src/ui/screens/meter_screen.cpp.", "What the VFC (anti-interference) measurement is for: the ZT-706S manual gives only its name and the probe placement."]}
           - {id: millivolts, title: Millivolts, brief: "Small signals and why a separate function exists. Thermocouple connectors lead on to temperature.", sources: [wiki:Multimeter], open: ["AC millivolts and the temperature step of F4 have no picture: the emulator's F4 selects DC millivolts only. Described from the source."]}
-          - {id: resistance, title: Resistance, brief: "Ranges, lead resistance and REL to subtract it, in-circuit readings and why they mislead.", sources: [wiki:Multimeter], open: ["Where the REL reference value appears on the screen: the emulator has no REL key, so there is no picture."]}
+          - {id: resistance, title: Resistance, brief: "Ranges, lead resistance and REL to subtract it, in-circuit readings and why they mislead.", sources: [wiki:Multimeter], open: ["Where the REL reference value appears on the screen: the emulator has no REL key, so there is no picture.", "ZT-703S: the manual on page 33 prints the 25 MΩ range top as 25.00 MΩ with a 0.01 MΩ resolution, while the firmware range table uses 25.000 MΩ (25000 counts). resistance prints the manual's 25.00 MΩ with its page; specifications notes the firmware's 25.000 MΩ."]}
           - {id: continuity-diode, title: Continuity and diode test, brief: "The beeper threshold, testing a diode and an LED both ways, what the diode reading means.", sources: [wiki:Multimeter], open: ["A diode with its leads reversed shows OL, per page 27 of the ZT-706S manual (PDF page 31); there is no picture, because the emulator cannot reverse the leads.", "Beeper threshold in ohms: not in the sources.", "The Diode + Beep screen: no picture. The name and symbol are from src/ui/components/function_symbols.cpp and the catalogue."]}
           - {id: capacitance, title: Capacitance, brief: "Discharge first. Slow readings on large capacitors. Units from pF to mF.", sources: [wiki:Multimeter], open: ["How to discharge a capacitor: the manufacturer's manual says to discharge it and gives no method.", "How long a reading takes to settle: not in the sources."]}
-          - {id: current, title: Current, brief: "The meter goes in series, not across. Step by step with a battery, a resistor and an LED. The jack, the fuse, the charge counter in mAh.", sources: [wiki:Multimeter, zoyi:current], open: ["The milliamp screen and its COM+mA hint: no picture, because the emulator's F4 selects millivolts.", "The charge counter: no picture. Described from the wiki and src/measurement/dmm/charge.hpp.", "The series procedure and the current warnings come from the ZT-706S manual. The ZT-703S has no manufacturer manual in the sources."]}
-          - {id: temperature, title: Temperature, brief: "Thermocouple types and choosing the right one, the cold junction in one paragraph, what accuracy to expect.", sources: [wiki:Multimeter], open: ["Accuracy of the thermocouple readings: no source gives it.", "The temperature reading screen (the thermometer symbol and the °C value): no picture. The screen test draws the Measurement panel rows, not a temperature reading.", "How to identify a probe's type from its markings: not in the sources.", "ZT-703S thermocouple connection and jack labels: not in the sources."]}
+          - {id: current, title: Current, brief: "The meter goes in series, not across. Step by step with a battery, a resistor and an LED. The jack, the fuse, the charge counter in mAh.", sources: [wiki:Multimeter, zoyi:current], open: ["The milliamp screen and its COM+mA hint: no picture, because the emulator's F4 selects millivolts.", "The charge counter: no picture. Described from the wiki and src/measurement/dmm/charge.hpp."]}
+          - {id: temperature, title: Temperature, brief: "Thermocouple types and choosing the right one, the cold junction in one paragraph, what accuracy to expect.", sources: [wiki:Multimeter], open: ["Accuracy of the thermocouple readings: no source gives it.", "The temperature reading screen (the thermometer symbol and the °C value): no picture. The screen test draws the Measurement panel rows, not a temperature reading.", "How to identify a probe's type from its markings: not in the sources.", "Neither manufacturer's manual describes a thermocouple: the connection (COM and the V jack) and the junction setting come from the firmware only."]}
       - id: dmm-tools
         title: Getting more from a reading
         sections:
@@ -199,7 +191,7 @@ parts:
           - {id: relative, title: Relative measurement, brief: "REL as a tare button. Lead resistance, comparing parts, drift.", sources: [wiki:Multimeter], open: ["The REL key, the REL status word and the reference value on the screen: no picture, because the emulator has no REL key."]}
           - {id: statistics, title: Statistics and the trend chart, brief: "MIN MAX AVG, the trend window, catching an intermittent fault.", sources: [wiki:Multimeter], open: ["The Statistics, Reset statistics and Display rows: the MENU panel cannot be reached in the emulator.", "Up and Down on the trend (the window length): the emulator's Up and Down change the simulated value, so there is no picture of another window."]}
           - {id: analog, title: The analog dial, brief: "Why a needle is better for peaking and nulling. Layout and appearance presets.", sources: [wiki:Multimeter], open: ["The Hybrid preset and the analog Layout panel: the MENU panels cannot be reached in the emulator. Described from the wiki and src/application/instruments/layout_keys.cpp."]}
-          - {id: logging, title: Logging to a file, brief: "CSV session logging, where the file lands, opening it in a spreadsheet.", sources: [wiki:Multimeter, docs/DMM_SESSION_LOGGING.md], open: ["CSV logging and session log screens (the REC word, the Session log rows, Saved sessions and its trend): the MENU panel cannot be reached in the emulator. Described from the source and docs/DMM_SESSION_LOGGING.md, not from a picture.", "The file contents (the DMM CSV columns and the session file) are from the firmware source and the documentation, not from a file written by a board."]}
+          - {id: logging, title: Logging to a file, brief: "CSV session logging, where the file lands, opening it in a spreadsheet.", sources: [wiki:Multimeter, docs/DMM_SESSION_LOGGING.md], open: ["CSV logging and session log screens (the REC word, the Session log rows, Saved sessions and its trend): the MENU panel cannot be reached in the emulator. Described from the source and docs/DMM_SESSION_LOGGING.md, not from a picture.", "The file contents (the DMM CSV columns and the session file) are from the firmware source and the documentation, not from a file written by a board.", "ZT-703S serial output: the manufacturer does not describe the wiring, so no cable or adapter is named; no source names one. The text of each line and its end-of-line character are not confirmed on a board; the text states only the value, the baud rate, the jack and the rate the source sets. The row is not offered on the ZT-706S (include/openosc/board/zt706s.hpp: dmmSerialOutput is false)."]}
 
   - title: The oscilloscope
     chapters:
@@ -207,14 +199,14 @@ parts:
         title: Your first waveform
         sections:
           - {id: what-it-shows, title: What the grid means, brief: "Volts up, time across, divisions. Read the amplitude and period of the picture by counting squares before any automatic measurement is mentioned.", sources: [wiki:Oscilloscope, src:include/openosc/ui/scope/plot_frame.hpp, src:include/openosc/acquisition/measurements.hpp, locales/en.json], open: ["The wiki says the frequency and Vpp readings sit in the footer; the screen picture shows them above the grid. Confirm the placement on hardware for both models."]}
-          - {id: first-signal, title: Put a signal on the screen, brief: "Connect a probe to the instrument's own test signal and see a square wave. Board specific: where the test signal comes from on this model.", sources: [wiki:Oscilloscope, wiki:Signal-Generator, zoyi:generator, src:include/openosc/generator/module_output.hpp], open: ["ZT-703S: the physical form of the output jack and how a probe connects to it are not in the sources.", "ZT-706S: the 1 kHz square comes from the Signal Generator Output Port per the firmware (issue 230). The OpenOSC maintainer has not confirmed it on a ZT-706S; the test was on a ZT-703S.", "ZT-706S: how the probe ground clip attaches to the Signal Generator Output Port is not stated. The manufacturer says only to pay attention to polarity (manual PDF page 25)."]}
+          - {id: first-signal, title: Put a signal on the screen, brief: "Connect a probe to the instrument's own test signal and see a square wave. Board specific: where the test signal comes from on this model.", sources: [wiki:Oscilloscope, wiki:Signal-Generator, zoyi:generator (ZT-706S manual, PDF p25), zoyi:generator (ZT-703S manual, PDF p7, PDF p24), src:include/openosc/generator/module_output.hpp, zoyi:serial-output (ZT-703S manual, PDF p32)], open: ["ZT-703S: how the probe tip and ground clip attach to the signal generator output port is not stated.", "ZT-706S: the 1 kHz square at the GEN port has been seen, with the generator output off. Its voltage is not established: the probe switch position was not verified.", "ZT-706S: how the probe ground clip attaches to the Signal Generator Output Port is not stated. The manufacturer says only to pay attention to polarity (manual PDF page 25)."]}
           - {id: auto-setup, title: Let Auto Setup do the work, brief: "The AUTO key, what it adjusts, when it fails and what to do then.", sources: [wiki:Oscilloscope, wiki:Controls, wiki:Settings-Menu, src:src/acquisition/auto_setup.cpp, src:src/application/instruments/auto_setup.cpp, locales/en.json], open: ["The AUTO key list and the Auto Setup notices are on screens the emulator cannot reach. Their words come from locales/en.json, and no picture shows them.", "The wiki says many features are untested on the ZT-706S. Whether Auto Setup has been run on that model is not stated."]}
           - {id: run-stop, title: Freeze and look, brief: "Run/Stop, the status word, zooming into a stopped capture.", sources: [wiki:Oscilloscope, wiki:Controls, wiki:Settings-Menu, src:src/ui/screens/scope_status.cpp, locales/en.json], open: ["The words WAIT and ROLL are described from the source. The emulator cannot reach a waiting or rolling picture, so no picture shows them."]}
-          - {id: probe, title: "The probe and its x1 / x10 switch", brief: "What the switch does and when to use each position, setting the matching probe factor (the instrument starts at 1:1), compensating the probe.", sources: [wiki:Oscilloscope, wiki:Signal-Generator, zoyi:probe, src:include/openosc/settings/instrument_preferences.hpp, src:src/ui/editors/channel_editor.cpp, src:include/openosc/generator/module_output.hpp, locales/en.json], open: ["The descriptions of overshoot and rounded corners are general, not from the sources. The manufacturer names three results (ZOYI manual, PDF page 13); their pictures are not reproduced here.", "ZT-703S: no manufacturer manual for the probe check is among the sources."]}
+          - {id: probe, title: "The probe and its x1 / x10 switch", brief: "What the switch does and when to use each position, setting the matching probe factor (the instrument starts at 1:1), compensating the probe.", sources: [wiki:Oscilloscope, wiki:Signal-Generator, zoyi:probe (ZT-706S manual, PDF p13-14), zoyi:probe (ZT-703S manual, PDF p13-14), src:include/openosc/settings/instrument_preferences.hpp, src:src/ui/editors/channel_editor.cpp, src:include/openosc/generator/module_output.hpp, locales/en.json], open: ["The descriptions of overshoot and rounded corners are general, not from the sources. The manufacturer names three results (ZOYI manual, PDF page 13); their pictures are not reproduced here."]}
       - id: scope-controls
         title: Controlling the picture
         sections:
-          - {id: vertical, title: Volts per division, brief: "Scale and position per channel, coupling AC DC, channel on and off.", sources: [wiki:Oscilloscope, wiki:Controls, zoyi:vertical, zoyi:probe, src:include/openosc/acquisition/ranges.hpp, src:include/openosc/ui/scope/display_scale.hpp, locales/en.json], open: ["ZT-703S: no manufacturer manual is among the sources, so its position offset and its scale for each probe ratio are not given.", "The channel panel rows are named from locales/en.json. The emulator cannot reach the channel panel, so their order on the screen has not been seen."]}
+          - {id: vertical, title: Volts per division, brief: "Scale and position per channel, coupling AC DC, channel on and off.", sources: [wiki:Oscilloscope, wiki:Controls, zoyi:vertical (ZT-706S manual, PDF p16), zoyi:vertical (ZT-703S manual, PDF p16), zoyi:probe (ZT-703S manual, PDF p14), zoyi:specifications (ZT-703S manual, PDF p39), src:include/openosc/acquisition/ranges.hpp, src:include/openosc/ui/scope/display_scale.hpp, locales/en.json], open: ["The channel panel rows are named from locales/en.json. The emulator cannot reach the channel panel, so their order on the screen has not been seen."]}
           - {id: horizontal, title: Time per division, brief: "Time base, position, sample rate and record length in plain words, the memory label.", sources: [wiki:Oscilloscope, wiki:Performance-Profiles, wiki:Controls, src:include/openosc/acquisition/timebases.hpp, src:include/openosc/acquisition/sample_plan.hpp, locales/en.json], open: ["The emulator cannot change the time per square or the record memory, so no picture shows this section. The record memory choices (64K, 128K, 256K, 512K) are from the wiki; their screen text has not been seen.", "The Deep memory choices are from the wiki. The label <512K is from the wiki and the status bar, not from a picture."]}
           - {id: zoom-pan, title: Zoom and pan, brief: "Looking inside one capture.", sources: [wiki:Oscilloscope, wiki:Controls, wiki:Settings-Menu, locales/en.json], open: ["The emulator cannot reach Zoom and Pan, so no picture shows the card, the zoom note or the F2 reset. Their words come from locales/en.json and the wiki.", "The text ZOOM all is from the wiki; the screen text was not seen."]}
           - {id: roll, title: Slow signals and Roll mode, brief: "When the sweep is slower than you can wait.", sources: [wiki:Oscilloscope, wiki:Controls, src:include/openosc/acquisition/timebases.hpp, locales/en.json], open: ["The status word ROLL / GAP appears in the source, but the sources do not say when it appears or what a gap means.", "The emulator does not draw a rolling picture, so no picture shows Roll."]}
@@ -252,12 +244,12 @@ parts:
           - id: run
             title: Running a sweep
             brief: "Wiring, settings, reading the result and the table."
-            sources: [wiki:Bode-Analyzer, zoyi:Signal Generator Operation Guide (PDF p. 25), src:src/application/bode.cpp, src:src/application/data_display.cpp, src:include/openosc/settings/bode_preferences.hpp, screenshot bode-results, screenshot bode-table, locales/en.json]
+            sources: [wiki:Bode-Analyzer, "zoyi:Signal Generator Operation Guide (ZT-706S manual, PDF p. 25)", "zoyi:Safety Instructions (ZT-703S manual, PDF pp. 5-6)", src:src/application/bode.cpp, src:src/application/data_display.cpp, src:include/openosc/settings/bode_preferences.hpp, screenshot bode-results, screenshot bode-table, locales/en.json]
             open:
               - "The screen test's Bode pictures show the oscilloscope's footer labels (Scale CH1, Position, Trigger, Analyze) below the plot, while the source sets Run, Setup, the view and Exit for the Bode screen. The keys in this section follow the source."
               - "The Bode setup screen itself is not pictured: the screen test has no setup picture, and the emulator does not reach it. The rows are described from the source."
               - "The wiki's coupling step (set AC by hand, firmware through 0.20.1) is out of date: the firmware sets AC during a sweep (GitHub #87). The text follows the firmware."
-              - "The generator caution is taken from the ZT-706S manual (PDF p. 25). For the ZT-703S no manufacturer manual is available, so its generator limits are missing here."
+              - "The voltage caution for the generator output is from the ZT-706S manual (PDF p. 25). The ZT-703S manual does not give it, and gives no voltage limit for the port. Its serial-output note (PDF p. 32) gives the ground of that port as the probe's ground."
               - "Reviewer's suggestion 'test a circuit that has no power supply of its own' is in no source (ZOYI or wiki), so it is not in the text."
               - "The flat-plot advice (change Start and Stop) follows from the sweep range, not from a measured case."
 
@@ -266,17 +258,15 @@ parts:
       - id: generator
         title: Making signals
         sections:
-          - {id: what-for, title: What a signal generator is for, brief: "Feeding a known signal into something to see what comes out. Loop it into the oscilloscope as the first exercise.", sources: [wiki:Signal-Generator, wiki:Controls, wiki:Bode-Analyzer, zoyi:generator, locales/en.json, src:include/openosc/generator/capabilities.hpp, screenshot generator-screen-706, screenshot generator-screen-703], open: ["ZT-703S: the physical generator output jack and how a probe connects to it are not in the sources. The loop-back steps follow the connection the wiki gives for the Bode analyzer."]}
+          - {id: what-for, title: What a signal generator is for, brief: "Feeding a known signal into something to see what comes out. Loop it into the oscilloscope as the first exercise.", sources: [wiki:Signal-Generator, wiki:Controls, wiki:Bode-Analyzer, zoyi:generator, locales/en.json, src:include/openosc/generator/capabilities.hpp, screenshot generator-screen-706, screenshot generator-screen-703, zoyi:serial-output (ZT-703S manual, PDF p32)], open: ["ZT-703S: how the probe tip and ground clip attach to the signal generator output port is not stated."]}
           - {id: waveforms, title: Waveform and frequency, brief: "The built-in shapes, setting frequency and duty cycle.", sources: [wiki:Signal-Generator, wiki:Controls, src:include/openosc/generator/waveform.hpp, src:include/openosc/generator/capabilities.hpp:18-19, src:src/ui/editors/generator_editor.cpp:133, src:src/application/instruments/generator_keys.cpp, locales/en.json, screenshot generator-wave-706, screenshot generator-wave-703], open: ["Half sine and positive sine: the sources do not describe their exact shape."]}
           - id: level-dac
             title: Output level
             boards: [zt703s]
             brief: DAC level profiles Low, High and Custom on this model.
-            sources: [wiki:Signal-Generator, wiki:Supported-Devices, src:include/openosc/generator/waveform.hpp, src:include/openosc/generator/capabilities.hpp, locales/en.json, screenshot generator-screen-703, screenshot generator-wave-703]
+            sources: [wiki:Signal-Generator, wiki:Supported-Devices, src:include/openosc/generator/waveform.hpp, src:src/generator/waveform.cpp:69-78, src:src/ui/editors/generator_editor.cpp:136-146, zoyi:generator (ZT-703S manual, PDF p24-25), locales/en.json, screenshot generator-screen-703, screenshot generator-wave-703]
             open:
-              - "The output voltage of each level is not in the sources, and the voltage at the output jack has not been measured. The factory labels (2.5 V in the preview) are captions only."
-              - "Low and High: the codes each one uses are not given here."
-              - "The Square out row: which page of the Wave panel holds it is not pictured."
+              - "The output voltage of each level has not been measured, and the manufacturer's manual for the ZT-703S does not give one. The factory labels are captions only."
           - id: level-module
             title: Output level
             boards: [zt706s]
@@ -317,7 +307,7 @@ parts:
           - id: when
             title: When to calibrate
             brief: "What user calibration fixes, what it cannot, and that factory calibration is never touched."
-            sources: [wiki:Calibration, src:include/openosc/calibration/scope_calibration.hpp, src:src/application/data_display.cpp, src:src/calibration/record.cpp, src:src/update/internal_flash.cpp, src:include/openosc/storage/layout.hpp, locales/en.json, screenshot calibration-notice]
+            sources: [wiki:Calibration, "zoyi:Baseline Calibration (ZT-703S manual, PDF p. 23)", src:include/openosc/calibration/scope_calibration.hpp, src:src/application/data_display.cpp, src:src/calibration/record.cpp, src:src/update/internal_flash.cpp, src:include/openosc/storage/layout.hpp, locales/en.json, screenshot troubleshooting-notice]
             open:
               - "The notice picture comes from the firmware's screen test fixture, not from an instrument with a missing factory record. Whether a real instrument shows the same box is not in any source here."
           - id: how
@@ -334,7 +324,7 @@ parts:
       - id: troubleshooting
         title: Troubleshooting
         sections:
-          - {id: symptoms, title: Symptoms and fixes, brief: "A table from symptom to cause to fix, grouped by instrument, each fix linking to the section that explains it.", sources: [wiki:Troubleshooting, wiki:FAQ], open: ["The sources give no cause for the power-off when the button is released (wiki gives the fix only), or for the Factory calibration unavailable message beyond what the wiki says. The INVALID reading row uses the firmware comment in meter.hpp, not a screen.", "The ZT-703S file-name row comes from wiki:Troubleshooting only (boot version 1.0.15)."]}
+          - {id: symptoms, title: Symptoms and fixes, brief: "A table from symptom to cause to fix, grouped by instrument, each fix linking to the section that explains it.", sources: [wiki:Troubleshooting, wiki:FAQ], open: ["No cause is given for the power-off when the button is released, and the OpenOSC documentation gives only the fix. The Factory calibration unavailable row goes no further than the wiki. The INVALID reading row uses the firmware comment in meter.hpp, not a screen.", "The ZT-703S file-name row comes from wiki:Troubleshooting only: the ZT-703S manual does not mention boot version 1.0.15."]}
           - {id: recovery-screens, title: Recovery, brief: "Each Recovery menu item and message.", sources: [wiki:Recovery], open: ["Recovery cannot be pictured in the emulator. Every item, message and key comes from the literals in src/recovery and src/update, not from a screen; the wiki screenshots were not used.", "wiki:Recovery gives FAT VOLUME OR DIRECTORIES NOT READY for a backup failure; that text is not in the firmware and is left out. Its NOT ENOUGH SPACE figure is about 130 KiB; the firmware needs 128 KiB plus 8 KiB.", "REPAIR ON PC REQUIRED: the sources do not say how the repair is done on a computer."]}
 
   - title: Reference
@@ -342,7 +332,7 @@ parts:
       - id: reference
         title: Reference
         sections:
-          - {id: specifications, title: Specifications, brief: "This model's specifications in tables, with the source of each figure.", sources: [zoyi:specifications, wiki:Supported-Devices, wiki:Oscilloscope, wiki:Performance-Profiles, wiki:Signal-Generator, wiki:Multimeter, wiki:FAQ, "src:src/measurement/dmm/ranges.cpp"], open: ["Accuracy notation ±(x%+n) is explained as it is conventionally written; the manufacturer's manual does not define it.", "No source states the bandwidth of the oscilloscope under OpenOSC; the 50 MHz figure is the manufacturer's, for the factory firmware.", "ZT703S: no manufacturer's manual, so accuracy, input ratings, size, weight, battery and environmental limits are missing; meter ranges come from the firmware's range table.", "The ZT706S figures are the manufacturer's for the factory firmware; none were checked against an instrument running OpenOSC."]}
+          - {id: specifications, title: Specifications, brief: "This model's specifications in tables, with the source of each figure.", sources: [zoyi:specifications, wiki:Supported-Devices, wiki:Oscilloscope, wiki:Performance-Profiles, wiki:Signal-Generator, wiki:Multimeter, wiki:FAQ, "src:src/measurement/dmm/ranges.cpp"], open: ["Accuracy notation ±(x%+n) is explained as it is conventionally written; the manufacturer's manual does not define it.", "No source states the bandwidth of the oscilloscope under OpenOSC; the 50 MHz figure is the manufacturer's, for the factory firmware.", "ZT703S: the manufacturer gives no frequency or voltage figures for the generator output (PDF p39).", "The manufacturers' figures are for the factory firmware; none were checked against an instrument running OpenOSC."]}
           - {id: key-sheet, title: Key cheat sheet, brief: "One page: every key on every instrument.", sources: [wiki:Controls]}
           - {id: menu-map, title: Menu map, brief: "Every panel and menu as a tree.", sources: [wiki:Menu-Map], open: ["Oscilloscope, multimeter and generator rows come from wiki:Menu-Map and are checked only as names against locales/en.json, not against src/ (choices and ranges unchecked). Left out until checked: Analyze Capture rendering rows, the Set level to 50% and Short window f/T rows, CHn visible, and the Decoder protocol rows.", "Recovery rows are not listed: their screen texts are not in locales/en.json."]}
           - {id: glossary, title: Glossary, brief: "Every term from the In plain words boxes, alphabetically.", sources: []}

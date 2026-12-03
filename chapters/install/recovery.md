@@ -1,4 +1,4 @@
-{#! sources: README.md (Step 1); wiki:Installation; wiki:Recovery; issue:298; zoyi:panel keys (PDF p11) !#}
+{#! sources: README.md (Step 1); wiki:Installation; wiki:Recovery; issue:298; zoyi:panel keys (ZT-703S and ZT-706S manuals, PDF p11), formatting (ZT-703S manual, PDF p20) !#}
 **Recovery** is a small program of OpenOSC's own. It installs the firmware from a USB drive, gives you
 your files and can repair the storage. It is separate from the firmware, so it keeps working even
 when the firmware is missing or damaged.
@@ -13,9 +13,8 @@ Recovery goes on through the factory update mode, the same way an official updat
 
 ### Install Recovery
 
-1. Switch the instrument off.{% if board.id == "zt706s" %} On the factory firmware, hold the power key
-   for 2 seconds.{% endif %}
-
+1. Switch the instrument off. On the factory firmware, hold the power key for 2 seconds
+   (manufacturer's manual, page 7).
 2. Hold {{ key("F1") }} and switch the instrument on.
 3. Let go of {{ key("F1") }} when the screen shows {{ says("USB: Disk Driver") }}.
 {% if board.id == "zt706s" %}
@@ -50,6 +49,10 @@ install only files with this kind of name. Newer boot versions accept it too.
 - **The file does not fit** (*not enough free space*). Free up the drive, or format it from the
   factory firmware: on its oscilloscope screen press {{ key("MENU") }}, choose Apps, then Image
   Viewer, press {{ key("F1") }}, then Format with {{ key("F3") }}. Formatting erases the files on it.
+{% if board.id == "zt703s" %}
+  The manufacturer's manual gives another way: press {{ key("MENU") }}, go to the fifth page of the
+  menu and press {{ key("F3") }} to format. It clears the saved pictures (page 16).
+{% endif %}
 
 Next: {{ ref("install/firmware", "Step 2: install the firmware") }}. If you want a backup of the
 factory block first (optional), see

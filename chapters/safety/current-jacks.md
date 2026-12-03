@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; zoyi:multimeter input terminals and jack labels (PDF p28), current measurement (PDF p29-30), fuse replacement (PDF p34), warranty (PDF p2); src:src/application/instruments/meter_keys.cpp; src:include/openosc/measurement/dmm/terminals.hpp; screenshot safety-current-a; board:markings (the label on the back of the case) !#}
+{#! sources: wiki:Multimeter; zoyi:multimeter input terminals and jack labels (ZT-703S and ZT-706S manuals, PDF p28), current measurement (both, PDF p29-30), fuse replacement (both, PDF p34), warranty (both, PDF p2); src:src/application/instruments/meter_keys.cpp; src:include/openosc/measurement/dmm/terminals.hpp; screenshot safety-current-a; board:markings (the label on the back of the case) !#}
 **Current** is how much electricity flows through a wire. To measure it, the meter has to be part of
 the wire: you break the circuit and let the current run through the meter. Measuring voltage is the
 opposite: you touch two points and the circuit stays as it was.
@@ -53,8 +53,8 @@ can damage the instrument and endanger you.
 
 ### If a fuse has blown
 
-{% if board.id == "zt706s" %}
-The manufacturer's warranty does not cover blown fuses. To replace one:
+The manufacturer's warranty does not cover blown fuses. To replace one (manufacturer's manual,
+page 30):
 
 1. Remove the test leads and switch the instrument off.
 2. Unscrew the four screws on the back cover and take the cover off.
@@ -68,10 +68,6 @@ The manufacturer's manual does not state the ratings of the fuses, so read the m
 one and replace it with the same. Apart from the battery and the fuses, the manufacturer says not to
 repair or change the instrument unless you are qualified to do it and have the calibration, testing
 and maintenance instructions.
-{% else %}
-No manufacturer's manual for the {{ board.label }} was available, so how to open it, and which fuses
-it uses, are not given here.
-{% endif %}
 
 ::: {.callout .try}
 With no leads connected, press {{ key("F3") }} and read the jack line. Press {{ key("F4") }} and read

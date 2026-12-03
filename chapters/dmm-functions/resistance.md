@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/display_prefix.hpp; src:src/ui/screens/meter_screen.cpp; zoyi:resistance; zoyi:specifications; screenshots dmm-ohms, dmm-ohms-mega !#}
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/display_prefix.hpp; src:src/ui/screens/meter_screen.cpp; zoyi:resistance; zoyi:specifications (ZT-706S manual, PDF p37; ZT-703S manual, PDF p37); screenshots dmm-ohms, dmm-ohms-mega !#}
 **Resistance** tells you how hard it is for electricity to pass through a part, a wire or a path. The unit is the
 ohm, written Ω. Resistors, the thin wires in a fuse or heater, and the body of a switch all have a resistance. The
 multimeter measures it with its own small signal, so the part must not be connected to anything that has power.
@@ -40,9 +40,9 @@ The meter chooses the range for you. The label beside {{ says("AUTO") }} shows t
 {{ board.label }} the resistance ranges are:
 
 {% if board.id == "zt706s" %}
-660.00 Ω, 6.6000 kΩ, 66.000 kΩ, 660.00 kΩ, 6.6000 MΩ and 66.000 MΩ.
+660.00 Ω, 6.6000 kΩ, 66.000 kΩ, 660.00 kΩ, 6.6000 MΩ and 66.000 MΩ (manufacturer's manual, page 33).
 {% else %}
-250.00 Ω, 2.5000 kΩ, 25.000 kΩ, 250.00 kΩ, 2.5000 MΩ, 25.000 MΩ and 250.0 MΩ.
+250.00 Ω, 2.5000 kΩ, 25.000 kΩ, 250.00 kΩ, 2.5000 MΩ, 25.00 MΩ and 250.0 MΩ (manufacturer's manual, page 33).
 {% endif %}
 
 ### Lead resistance and {{ key("REL") }}

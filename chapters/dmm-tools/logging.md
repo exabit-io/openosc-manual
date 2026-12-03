@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/application/instruments/meter_log.cpp; src:src/data/recorders.cpp; src:include/openosc/data/csv.hpp; src:src/application/instruments/meter_keys.cpp; docs/DMM_SESSION_LOGGING.md !#}
+{#! sources: wiki:Multimeter; src:src/application/instruments/meter_log.cpp; src:src/data/recorders.cpp; src:include/openosc/data/csv.hpp; src:src/application/instruments/meter_keys.cpp; src:src/measurement/dmm/serial_output.cpp; src:include/openosc/board/zt703s.hpp; zoyi:measurement (ZT-703S manual, PDF p32); docs/DMM_SESSION_LOGGING.md !#}
 **Logging** writes the multimeter's readings to a file on the instrument's storage, so you can analyse them later on a
 computer. **CSV logging** writes every reading the meter sends. The **session log** records a timed run. Both write
 plain text that a spreadsheet can open.
@@ -21,16 +21,47 @@ timestamp_us,sequence,status,quantity,value_si,unit,display,packet_hold,user_hol
 The file is named **DMM** with a number, and it is kept in the **LOGS** folder, `/openosc/LOGS`. A log stops when you turn
 the row off, or when the file reaches its size limit of 1 MiB. Each time you turn it on, it starts a new file.
 
+{% if board.id == "zt703s" %}
+### Send readings to a computer
+
+The ZT-703S can send each reading out of its serial port to a program on a computer. Nothing is written on the instrument.
+
+1. Press {{ key("MENU") }} to open the Measurement panel.
+2. Choose {{ menu("Measurement", "Serial 115200") }} and press {{ key("MENU") }} to switch it on.
+3. Connect the signal generator output port to the computer, and set the program to 115200 baud. The manufacturer does not
+   describe the wiring, so this manual does not name a cable or an adapter.
+
+The port is the one the signal generator uses, so the row refuses to start while the generator output is on. The screen says
+{{ says("Serial output busy; turn GEN off") }}. Turn the generator output off, then switch the row on again. The port only
+sends. The instrument sends the reading each
+time a new one arrives, and no more often than about three times a second.
+
+::: {.callout .safety}
+The manufacturer's manual says (page 28):
+
+"As the ground of the serial port output end is the same as the ground of the oscilloscope probe, do not use the probe to
+measure circuit waveforms synchronously when connecting the upper computer to the serial port, as there is a risk of damaging
+the equipment."
+
+In that sentence, "upper computer" means the computer.
+
+Do not apply any external voltage to the signal generator output port.
+
+Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} for what a computer's ground does to the
+measurement inputs.
+:::
+{% endif %}
+
 ### The session log: a timed run
 
-The session log is the **Session log** row of the same panel. It records on the instrument itself, in the background
+The session log is the **Session log** row of the same panel. It records in the background
 while the multimeter screen shows, and writes one **SES** file to the same folder. Its settings are:
 
 - **Start session** starts the run on the current reading; **Stop session** ends it. The reading must be a known function,
   so start the session once the meter shows a value, or OL.
 - **Mode** chooses **Interval** or **Event**.
 - **Interval** (interval mode only) sets how long each row covers: 1, 2, 5, 10 or 30 seconds, or 1, 2, 5 or 10 minutes.
-  Each row gives the number of valid readings in it, and their first, last, minimum, maximum and average values.
+  Each row gives its count of valid readings, and their first, last, minimum, maximum and average values.
 - **Event band** (event mode only) sets how far a reading may move before a new row starts: a percentage from 0.1 to 50.
   A row is written each time the reading leaves its band.
 - **Duration** sets when the session stops by itself: from 1 minute to 7 days.
@@ -44,24 +75,21 @@ switched off, when the file is full, or on a storage error. An unfinished sessio
 
 ### Reading the session file
 
-A session file starts with a few lines that begin with `#`. They say the mode, the function and the board, and the time is
-measured from the start of the session, not from a clock, because the instrument has no clock that survives a power
-cycle.
-Below them comes the table, with its header line starting `index,start_s,end_s,status`. Each row gives the start and end
-time in seconds, a status word, and the values.
+A session file starts with a few lines beginning with `#`, which give the mode, the function and the board. Its times run
+from the start of the session, because the instrument has no clock that survives a power cycle. The table follows, with
+the header `index,start_s,end_s,status`.
 
-The status of a row tells you what the meter received during that row: `ok` for readings with values, `overload` for OL,
-`no_reading` for a blank display, `held` for a reading frozen by the meter, `other_function` for another function or
-quantity, and `no_data` for a time with no packets at all. Only `ok` rows have values.
+A row's status says what the meter received: `ok`, `overload`, `no_reading`, `held`, `other_function` or `no_data`
+(no packets). Only `ok` rows have values.
 
 To get real times, write down when you start the session, then add the seconds to it in the spreadsheet.
 
 ### Viewing a session on the instrument
 
-Open {{ menu("Measurement", "Session log", "Saved sessions") }} to list the sessions. A session that has not been completed is marked as
-unfinished, and you can still open it. Opened, a session shows a trend. Press {{ key("←") }} and {{ key("→") }} to move the
-cursor, {{ key("↑") }} and {{ key("↓") }} to zoom in and out about the cursor, or use {{ key("F1") }} and {{ key("F2") }} to
-zoom. {{ key("F4") }} goes back to the list. In the list, {{ key("F3") }} deletes a session, after asking you first.
+Open {{ menu("Measurement", "Session log", "Saved sessions") }} to list the sessions. An unfinished session can still be
+opened. An opened session shows a trend: {{ key("←") }} and {{ key("→") }} move the cursor, {{ key("↑") }} and
+{{ key("↓") }} zoom about it, and {{ key("F1") }} and {{ key("F2") }} also zoom. {{ key("F4") }} goes back to the list, and
+{{ key("F3") }} deletes a session after asking.
 
 ### What can go wrong
 
@@ -72,8 +100,7 @@ zoom. {{ key("F4") }} goes back to the list. In the list, {{ key("F3") }} delete
 - **The times look wrong in the spreadsheet.** The instrument has no clock. Add the start time yourself, as described above.
 
 ::: {.callout .try}
-Start a CSV log on a battery, read it for one minute, and stop it. Then start a session with a one-second interval, and look at
-the rows when it stops. Note which file is which by its number.
+Log a battery for one minute with CSV logging, stop it, then run a one-second session and look at its rows.
 :::
 
 For the readings on the screen rather than in a file, see {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}.

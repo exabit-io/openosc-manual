@@ -1,4 +1,4 @@
-{#! sources: wiki:Bode-Analyzer; zoyi:Signal Generator Operation Guide (PDF p. 25); src:src/application/bode.cpp; src:src/application/data_display.cpp; src:include/openosc/settings/bode_preferences.hpp; src:include/openosc/acquisition/bode.hpp; src:src/ui/components/bode_view.cpp; screenshot bode-results; screenshot bode-table; locales/en.json !#}
+{#! sources: wiki:Bode-Analyzer; zoyi:Signal Generator Operation Guide (ZT-706S manual, PDF p. 25); zoyi:Safety Instructions (ZT-703S manual, PDF pp. 5-6); zoyi:Multimeter Extended Functions (ZT-703S manual, PDF p. 32); src:src/application/bode.cpp; src:src/application/data_display.cpp; src:include/openosc/settings/bode_preferences.hpp; src:include/openosc/acquisition/bode.hpp; src:src/ui/components/bode_view.cpp; screenshot bode-results; screenshot bode-table; locales/en.json !#}
 A **sweep** is one run of the analyzer. It plays a sine wave at each frequency in turn, measures the
 circuit at each one, and draws the result. The circuit must be wired before you start, and the
 oscilloscope must be running.
@@ -25,17 +25,27 @@ The analyzer refuses to start, and says why, if any of these is missing:
 3. Connect the circuit's output to CH2.
 
 ::: {.callout .safety}
-Do not apply any external voltage to the signal generator output port. The same caution is in
-{{ ref("safety/limits", "What the inputs can take") }}.
+Do not apply any external voltage to the signal generator output port.
 :::
 
-The generator output and the oscilloscope inputs share one ground. Put the ground clips of the probes on the
-same point of the circuit.
+{% if board.manual.generator_caution %}
+The same caution is in {{ ref("safety/limits", "What the inputs can take") }}.
+{% else %}
+The ZT-703S manual does not give this caution for the generator output.
+{% endif %}
+
+The two channels share one ground line, so put both probe ground clips on the same point of the circuit.
+{% if board.manual.generator_caution %}
+The generator output and the oscilloscope inputs share one ground too, as the ZT-706S manual says.
+{% else %}
+The ZT-703S manual says that the ground of its serial output, which is the signal generator output port, is the
+same as the ground of the oscilloscope probe (manufacturer's manual, page 28).
+{% endif %}
 
 ### Open the analyzer
 
 1. On the oscilloscope screen, press {{ key("F4") }} when the label above it reads {{ says("Analyze") }}.
-2. Choose {{ says("Bode (FRA)") }} and press {{ key("MENU") }}. The Bode screen opens with the setup rows.
+2. Choose {{ says("Bode (FRA)") }} and press {{ key("MENU") }}.
 
 While a sweep runs, the instrument sets both channels to AC coupling, and it puts your coupling back when the
 sweep ends.
@@ -96,11 +106,10 @@ The cursors A and B mark points. The top line gives the frequency, gain and phas
 
 ### Read the table and the results
 
-The table has one row for each point: the point number, the frequency, the gain in dB and the phase in
-degrees. A point marked {{ says("low CH2") }} has too small a response on CH2 to report a phase. A point
+The table has one row for each point, with its frequency, gain in dB and phase in degrees. A point marked {{ says("low CH2") }} has too small a response on CH2 to report a phase. A point
 marked {{ says("part avg") }} has fewer good records than you asked for in {{ says("Averages") }}.
 
-Points that cannot be used show a message in place of their values, such as {{ says("CH1 clipped") }} or
+Unusable points show a message, such as {{ says("CH1 clipped") }} or
 {{ says("CH2 clipped") }}. Clipped means the signal is bigger than the range the channel shows. Use a larger
 V/div on that channel, so the whole wave fits, and run the sweep again.
 

@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; wiki:Signal-Generator; wiki:Controls; zoyi:generator; src:include/openosc/generator/module_output.hpp; screenshot scope-first-look; board:markings !#}
+{#! sources: wiki:Oscilloscope; wiki:Signal-Generator; wiki:Controls; zoyi:generator (ZT-706S manual, PDF p25); zoyi:generator (ZT-703S manual, PDF p7, PDF p24); zoyi:serial-output (ZT-703S manual, PDF p32); src:include/openosc/generator/module_output.hpp; screenshot scope-first-look; board:markings !#}
 The first thing to see on the screen should be a signal you already know. A square wave is the easiest
 shape to recognise: it jumps between two levels and stays on each level for a while. If the screen shows
 one, the probe, the channel and the screen are all working.
@@ -16,13 +16,13 @@ Where the square wave comes from depends on the model. Read the part for your {{
 {% if board.id == "zt703s" %}
 ### The ZT-703S test signal
 
-While the generator output is {{ says("OFF") }}, the oscilloscope screen drives the signal generator output port with a 1 kHz square wave. It is the signal used to adjust the X10 probes. After you switch the instrument on, the generator
+While the generator output is {{ says("OFF") }}, the oscilloscope screen drives the signal generator output port with a 1 kHz square wave at 50 % duty. It is the signal used to adjust the X10 probes. The port is on the right-hand side of the instrument, below the USB interface (manufacturer's manual, page 3). After you switch the instrument on, the generator
 output is off by default. It comes on again only if **Generator at startup** is set to {{ says("Restore last") }}
 and the output was on when you last switched the instrument off.
 
 1. Switch the instrument on. Hold {{ key("MODE") }} for about one second to open the generator screen. Check that
    the output reads {{ says("OFF") }}, and leave it off. Tap {{ key("MODE") }} to go back to the oscilloscope.
-2. Connect the probe to the **CH1** input and to the signal generator output port, so that channel 1 sees the square wave.
+2. Connect the probe to the **CH1** input and to the signal generator output port, so that channel 1 sees the square wave. The manufacturer's manual says to connect the probe to the signal output port for the measurement.
 3. Read the picture. A square wave jumps between two flat levels. Count the divisions between the levels
    as you learned in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
 
@@ -37,28 +37,36 @@ The voltage at the signal generator output port has not been measured. Do not as
 {{ board.status }}
 
 The ZT-706S has its own 1 kHz square wave for probe checks. OpenOSC's documentation says the probe compensation
-signal works on this model again from version 0.22.11. The firmware sends the square wave out of the generator
-module's signal generator output port while the generator output is {{ says("OFF") }} and the oscilloscope is the screen in use. It is
-a 1 kHz, 50 % square wave, nominally 3.0 V. The OpenOSC maintainer has not confirmed this on a ZT-706S: the
-test was made on a ZT-703S.
+signal works on this model again from version 0.22.11. The firmware sends the square wave out of the signal generator
+output port, which is under the rubber cover on the right side of the instrument and marked **{{ board.markings.generator }}**,
+while the generator output is {{ says("OFF") }} and the oscilloscope is the screen in use. It is a 1 kHz, 50 % square wave.
+The firmware's source gives its amplitude as nominally 3.0 V.
+The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on a ZT-706S: a square wave of 0.996 kHz at the GEN port while the generator output was off. They have not measured its voltage.
 
 1. Hold {{ key("MODE") }} for about one second to open the generator screen. Check that the output reads {{ says("OFF") }},
    and leave it off.
 2. Tap {{ key("MODE") }} to go back to the oscilloscope screen.
 3. Connect the probe to the **CH1** input.
-4. Connect the probe to the signal generator output port.{% if board.markings.generator is defined %} It is under the rubber cover on the right side of
-   the instrument, which is marked **{{ board.markings.generator }}**.{% endif %}
+4. Connect the probe to the signal generator output port.
 5. Read the picture. A square wave jumps between two flat levels. Count the divisions between the levels as
    you learned in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
 
 For other signals, such as a sine wave or a square wave at another frequency, set the generator yourself, as
 described in {{ ref("generator/what-for", "What a signal generator is for") }}.
 
-::: {.callout .safety}
-Do not apply any external voltage to the signal generator output port. The oscilloscope input and the signal
-generator output share a common ground, so pay attention to polarity when using them.
-:::
 {% endif %}
+
+::: {.callout .safety}
+Do not apply any external voltage to the signal generator output port.
+{% if board.manual.generator_caution %}
+The manufacturer's manual says that the oscilloscope input and the generator output share a common ground, so pay attention
+to polarity when using them.
+{% else %}
+The manufacturer's manual for the ZT-703S has no caution about a voltage on this port; its manual for the ZT-706S does. The
+ZT-703S manual does say, about the multimeter's serial output, that the ground of this port is the same as the ground of the
+oscilloscope probe (page 28): mind which wire is which.
+{% endif %}
+:::
 
 ### When it goes wrong
 

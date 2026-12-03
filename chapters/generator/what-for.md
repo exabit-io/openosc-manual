@@ -1,4 +1,4 @@
-{#! sources: wiki:Signal-Generator; wiki:Controls; wiki:Bode-Analyzer; zoyi:generator; locales/en.json; src:include/openosc/generator/capabilities.hpp; src:src/ui/screens/generator_screen.cpp; screenshot generator-screen-706; screenshot generator-screen-703 !#}
+{#! sources: wiki:Signal-Generator; wiki:Controls; wiki:Bode-Analyzer; zoyi:generator (ZT-706S manual, PDF p25); zoyi:generator (ZT-703S manual, PDF p7, PDF p24); zoyi:serial-output (ZT-703S manual, PDF p32); locales/en.json; src:include/openosc/generator/capabilities.hpp; src:src/ui/screens/generator_screen.cpp; screenshot generator-screen-706; screenshot generator-screen-703 !#}
 A signal generator makes a signal you choose: a sine, a square wave or another shape, at a frequency you set.
 You feed that signal into something and look at what comes out. Because you know what went in, a difference
 tells you something about the thing in between, or about your oscilloscope and probe.
@@ -10,7 +10,7 @@ circuit.
 trust it on an unknown circuit. Or you want to see what a circuit does with a known input.
 
 {% if board.id == "zt703s" %}
-The generator on the ZT-703S is built into the instrument. It is a DAC output, and square waves are also made by PWM.
+The generator on the ZT-703S is built into the instrument. It is a DAC output, and square waves are also made by PWM. Its output is the signal generator output port, on the right-hand side of the instrument below the USB interface.
 {% endif %}{% if board.id == "zt706s" %}
 The generator on the ZT-706S is an external generator module. Its sine goes up to 10 MHz.
 {% endif %}
@@ -64,12 +64,17 @@ oscilloscope. You will know exactly what the wave should look like, so you can s
 5. Tap {{ key("MODE") }} to go to the oscilloscope. The generator keeps running.
 6. Read the wave as you learned in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
 
-{% if board.id == "zt706s" %}
 ::: {.callout .safety}
-Do not apply any external voltage to the signal generator output port. The manufacturer's manual says so. It also
-says that the oscilloscope input and the generator output share a common ground, so pay attention to polarity.
-:::
+Do not apply any external voltage to the signal generator output port.
+{% if board.manual.generator_caution %}
+The manufacturer's manual says that the oscilloscope input and the generator output share a common ground, so pay attention
+to polarity when using them.
+{% else %}
+The manufacturer's manual for the ZT-703S has no caution about a voltage on this port; its manual for the ZT-706S does. The
+ZT-703S manual does say, about the multimeter's serial output, that the ground of this port is the same as the ground of the
+oscilloscope probe (page 28): mind which wire is which.
 {% endif %}
+:::
 
 ### When it goes wrong
 

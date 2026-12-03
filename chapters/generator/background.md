@@ -1,4 +1,4 @@
-{#! sources: wiki:Signal-Generator; wiki:Controls; src:src/ui/application_view.cpp; src:include/openosc/generator/module_output.hpp; locales/en.json; screenshot generator-on-scope !#}
+{#! sources: wiki:Signal-Generator; wiki:Controls; src:include/openosc/generator/waveform.hpp (referenceSettings); src:src/ui/application_view.cpp; src:include/openosc/generator/module_output.hpp; locales/en.json; screenshot generator-on-scope !#}
 The generator does not stop when you leave its screen. Its output keeps running while you use the oscilloscope or
 the multimeter, so a signal can be going out while you look at something else. This section explains how to tell
 whether it is running, and what the instrument does when it starts.
@@ -38,9 +38,12 @@ By default the output is off after you switch the instrument on. You can change 
 When the output is off and the oscilloscope is the screen you are using, the instrument drives a 1 kHz square wave out of the generator output. It is there so that you can check a probe, and it is not the wave you set. The
 two models do this in the way described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
 If you see a square wave on the output when you did not turn the output on, this is the reason.
+{% if board.id == "zt703s" %}
+On the ZT-703S the square wave is made by the timer as PWM, at 1 kHz and 50 % duty, and it comes out of the signal generator
+output port.
+{% endif %}
 {% if board.id == "zt706s" %}
-On the ZT-706S this is the firmware's reference square wave as described in the first-signal section. The OpenOSC maintainer
-has not confirmed it on a ZT-706S: the test was made on a ZT-703S.
+On the ZT-706S this is the firmware's reference square wave, sent out of the signal generator output port (marked **{{ board.markings.generator }}**), as described in the first-signal section. The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on a ZT-706S: a square wave of 0.996 kHz at the GEN port while the generator output was off. They have not measured its voltage.
 {% endif %}
 
 {% if board.id == "zt703s" %}

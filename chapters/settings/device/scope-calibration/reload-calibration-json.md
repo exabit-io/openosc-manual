@@ -1,5 +1,5 @@
 {#! fingerprint: b74ee34173ca788c !#}
-{#! sources: src:src/application/settings/actions.cpp; src:src/application/zero_calibration.cpp; src:locales/en.json; wiki:Calibration !#}
+{#! sources: src:src/application/settings/actions.cpp; src:src/instrument/zero_calibration.cpp; src:src/calibration/interleave_match_file.cpp; src:locales/en.json; wiki:Calibration !#}
 Reload calibration JSON reads the scope calibration files again. Use it after you have edited one of those files on
 a computer, so the instrument uses the new values without a restart.
 

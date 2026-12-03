@@ -1,4 +1,4 @@
-{#! sources: zoyi:safety instructions (PDF p5-6), probe safety (PDF p13); wiki:USB-and-Remote-Mode !#}
+{#! sources: zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p5-6), probe safety (both, PDF p13); wiki:USB-and-Remote-Mode !#}
 **Mains** is the electricity in the wall sockets of a building, and in the wiring behind them. It is
 not a place to learn with this instrument, and this manual contains no mains measurements. Whatever
 the markings beside the jacks allow, do not measure mains while you are learning.

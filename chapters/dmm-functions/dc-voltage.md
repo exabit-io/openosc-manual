@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/terminals.hpp; zoyi:voltage; zoyi:measurement; screenshots dmm-vdc, dmm-statistics, dmm-negative !#}
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/terminals.hpp; zoyi:specifications (ZT-706S manual, PDF p36; ZT-703S manual, PDF p36); zoyi:voltage; screenshots dmm-vdc, dmm-statistics, dmm-negative !#}
 **DC voltage** measures a steady voltage that keeps one direction, like the voltage of a battery, a power
 adapter or the supply rail of a small board. "DC" is short for direct current, and "V" is the unit: volts.
 Most of the voltages you will ever read on a small electronic project are DC.
@@ -49,9 +49,9 @@ The meter chooses a measuring range for you. The label {{ says("AUTO") }} at the
 the largest value that range can show. On the {{ board.label }} the DC voltage ranges are:
 
 {% if board.id == "zt706s" %}
-6.6000 V, 66.000 V, 660.00 V and 1000.0 V.
+6.6000 V, 66.000 V, 660.00 V and 1000.0 V (manufacturer's manual, page 32).
 {% else %}
-2.5000 V, 25.000 V, 250.00 V and 1000.0 V.
+2.5000 V, 25.000 V, 250.00 V and 1000.0 V (manufacturer's manual, page 32).
 {% endif %}
 
 The meter steps up to the next range as the voltage grows, and back down as it falls. You do not need to choose

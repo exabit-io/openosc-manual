@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/function.cpp; src:src/ui/screens/meter_screen.cpp; src:src/measurement/dmm/decoder.cpp; zoyi:voltage; zoyi:specifications; zoyi:measurement; screenshots dmm-ac-volts !#}
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/function.cpp; src:src/ui/screens/meter_screen.cpp; src:src/measurement/dmm/decoder.cpp; zoyi:specifications (ZT-706S manual, PDF pp35-36; ZT-703S manual, PDF pp35-36); zoyi:voltage; zoyi:measurement; screenshots dmm-ac-volts !#}
 **AC voltage** measures a voltage that keeps changing direction, many times every second. The mains supply in a
 house is AC, and so is the output of many transformers and adapters. "AC" is short for alternating current. The
 reading is still in volts.
@@ -25,8 +25,8 @@ way too. It is the number that matters for most jobs.
 
 The meter shows the word {{ says("RMS") }} in the line of small text when it reports a true RMS reading. True
 RMS means the meter works out the heating value from the wave itself, so it stays accurate when the wave is not a
-smooth curve. {% if board.id == "zt706s" %}The ZT-706S manual lists True RMS among its features, and gives the AC voltage frequency
-response as 40 Hz to 1 kHz for this model.{% endif %}
+smooth curve. The manufacturer's manual lists True RMS among the multimeter's features (page 31), and gives the AC voltage
+frequency response as 40 Hz to 1 kHz (page 32).
 
 ::: {.callout .jargon}
 **RMS** stands for root mean square. For a steady DC voltage it is the same as the voltage itself. For an AC
@@ -63,9 +63,9 @@ The meter chooses a range for you, and the label at the top right shows its larg
 {{ board.label }} the AC voltage ranges are:
 
 {% if board.id == "zt706s" %}
-6.6000 V, 66.000 V, 660.00 V and 750.0 V.
+6.6000 V, 66.000 V, 660.00 V and 750.0 V (manufacturer's manual, page 32).
 {% else %}
-2.5000 V, 25.000 V, 250.00 V and 750.0 V.
+2.5000 V, 25.000 V, 250.00 V and 750.0 V (manufacturer's manual, page 32).
 {% endif %}
 
 {{ ref("dmm-tools/ranges", "Auto and manual range") }} explains how the meter picks a range, and when to choose one
@@ -79,6 +79,9 @@ manufacturer's manual calls it the VFC measurement, and describes it as a way to
 voltage: place the probes on the circuit and read the voltage. The meter marks the reading with VFC. It is still
 an AC voltage reading, so every warning in this section applies. The manufacturer's manual says no more about it
 than that.
+{% else %}
+On the ZT-703S there is no anti-interference position on {{ key("F1") }}: the manufacturer's manual describes F1 as DC
+and AC only (page 23).
 {% endif %}
 
 ### What can go wrong

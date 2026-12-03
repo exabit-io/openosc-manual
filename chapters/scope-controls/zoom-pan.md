@@ -61,7 +61,7 @@ enough to fill the view, the picture shows the whole record.
 ### When it goes wrong
 
 - **Zoom & Pan does not open.** It needs a captured record on the Y-T view. Stop the picture with
-  {{ key("HOLD") }} first. In Roll, it is not available: {{ says("Zoom & Pan: not in Roll") }}. See
+  {{ key("HOLD") }} first. In Roll, it does not open, and the note says {{ says("Zoom & Pan: not in Roll") }}. See
   {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}.
 - **The arrows stop at a limit.** The instrument has reached the largest or the smallest zoom. It shows
   {{ says("Maximum zoom") }} or {{ says("Minimum zoom") }}.

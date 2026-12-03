@@ -1,10 +1,9 @@
-{#! sources: zoyi:specifications (PDF p35-39), overview and run modes (PDF p5, p23); wiki:Supported-Devices; wiki:Oscilloscope; wiki:Performance-Profiles; wiki:Signal-Generator; wiki:Multimeter; wiki:FAQ; src:include/openosc/generator/capabilities.hpp; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/record_codec.cpp !#}
+{#! sources: zoyi:specifications (ZT-703S manual, PDF p35-39; ZT-706S manual, PDF p35-39), overview and run modes (both manuals, PDF p5, p23), signal generator output (ZT-703S manual, PDF p25); wiki:Supported-Devices; wiki:Oscilloscope; wiki:Performance-Profiles; wiki:Signal-Generator; wiki:Multimeter; wiki:FAQ; src:include/openosc/generator/capabilities.hpp; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/record_codec.cpp !#}
 Look here when you want to know what the instrument can do, or whether a difference between two
 readings is bigger than the instrument's own uncertainty.
 
 {{ board.status }}
 
-{% if board.id == "zt706s" %}
 Figures marked *manufacturer* are the manufacturer's, given for the instrument as sold, with the
 factory firmware. OpenOSC is a different program, so not everything listed there may exist, and the
 figures under *with OpenOSC* are the ones it states.
@@ -21,17 +20,23 @@ limits are in {{ ref("safety/limits", "What the inputs can take") }}.
 steps of its last digit.
 :::
 
-For example, on DC voltage the figure is ±(0.05%+3). On the 66.000 V range, a reading of 12.000 V can
+For example, on DC voltage the figure is ±(0.05%+3). On the {% if board.id == "zt706s" %}66.000{% else %}25.000{% endif %} V range, a reading of 12.000 V can
 be off by 0.05 % of 12 V, which is 0.006 V, plus 3 steps of 0.001 V: ±0.009 V in all.
 
 ### Multimeter (manufacturer)
 
-66,000 counts, automatic or manual range, true RMS, about 3 readings per second. The DC voltage
-figures are for measurements at 25 °C. The high resistance ranges are measured with interference from
-the surroundings excluded.
+{{ board.dmm.counts_text }} counts, automatic or manual range, true RMS, about 3 readings per second.
+{% if board.id == "zt706s" %}
+The DC voltage figures are for measurements at 25 °C. The high resistance ranges are measured with
+interference from the surroundings excluded.
 
 From the manufacturer's manual, page 31; the two measuring conditions, pages 32 and 33.
+{% else %}
 
+From the manufacturer's manual, page 31.
+{% endif %}
+
+{% if board.id == "zt706s" %}
 | Function | Range | Step | Accuracy |
 |:--|--:|--:|:--|
 | DC voltage | 6.6000 V | 0.0001 V | ±(0.05%+3) |
@@ -77,6 +82,57 @@ From the manufacturer's manual, page 32 (voltage) and page 33 (current).
 | | 99.99 mF | 0.01 mF | ±(5.0%+5) |
 
 From the manufacturer's manual, page 33 (resistance) and page 34 (capacitance).
+{% else %}
+| Function | Range | Step | Accuracy |
+|:--|--:|--:|:--|
+| DC voltage | 2.5000 V | 0.0001 V | ±(0.05%+3) |
+| | 25.000 V | 0.001 V | ±(0.05%+3) |
+| | 250.00 V | 0.01 V | ±(0.05%+3) |
+| | 1000.0 V | 0.1 V | ±(0.05%+3) |
+| DC millivolts | 25.000 mV | 0.001 mV | ±(0.05%+3) |
+| | 250.00 mV | 0.01 mV | ±(0.05%+3) |
+| AC voltage | 2.5000 V | 0.0001 V | ±(0.5%+3) |
+| | 25.000 V | 0.001 V | ±(0.5%+3) |
+| | 250.00 V | 0.01 V | ±(0.5%+3) |
+| | 750.0 V | 0.1 V | ±(0.5%+3) |
+| AC millivolts | 25.000 mV | 0.001 mV | ±(0.5%+3) |
+| | 250.00 mV | 0.01 mV | ±(0.5%+3) |
+| DC amps | 2.5000 A | 0.0001 A | ±(0.5%+3) |
+| | 10.000 A | 0.001 A | ±(0.5%+3) |
+| DC milliamps | 25.000 mA | 0.001 mA | ±(0.5%+3) |
+| | 250.00 mA | 0.01 mA | ±(0.5%+3) |
+| AC amps | 2.5000 A | 0.0001 A | ±(0.8%+3) |
+| | 10.000 A | 0.001 A | ±(0.8%+3) |
+| AC milliamps | 25.000 mA | 0.001 mA | ±(0.8%+3) |
+| | 250.00 mA | 0.01 mA | ±(0.8%+3) |
+
+AC voltage and AC current are specified from 40 Hz to 1 kHz.
+
+From the manufacturer's manual, page 32 (voltage) and page 33 (current).
+
+| Function | Range | Step | Accuracy |
+|:--|--:|--:|:--|
+| Resistance | 250.00 Ω | 0.01 Ω | ±(0.5%+3) |
+| | 2.5000 kΩ | 0.0001 kΩ | ±(0.2%+3) |
+| | 25.000 kΩ | 0.001 kΩ | ±(0.2%+3) |
+| | 250.00 kΩ | 0.01 kΩ | ±(0.2%+3) |
+| | 2.5000 MΩ | 0.0001 MΩ | ±(1%+3) |
+| | 25.00 MΩ | 0.01 MΩ | ±(1%+3) |
+| | 250.0 MΩ | 0.1 MΩ | ±(5.0%+5) |
+| Capacitance | 9.999 nF | 0.001 nF | ±(5.0%+20) |
+| | 99.99 nF | 0.01 nF | ±(2.0%+5) |
+| | 999.9 nF | 0.1 nF | ±(2.0%+5) |
+| | 9.999 µF | 0.001 µF | ±(2.0%+5) |
+| | 99.99 µF | 0.01 µF | ±(2.0%+5) |
+| | 999.9 µF | 0.1 µF | ±(2.0%+5) |
+| | 9.999 mF | 0.001 mF | ±(5.0%+5) |
+| | 99.99 mF | 0.01 mF | ±(5.0%+5) |
+
+From the manufacturer's manual, page 33 (resistance) and page 34 (capacitance).
+
+OpenOSC's table of ranges is the same, except that it lists the 25 MΩ range with three decimals, as
+25.000 MΩ.
+{% endif %}
 
 Continuity and diode test are also listed. The manufacturer also lists a frequency function (9.999 Hz
 to 99.99 kHz, ±(2.0%+2) on the lowest range and ±(0.1%+2) above it). OpenOSC has no frequency function
@@ -93,7 +149,7 @@ The list of continuity, diode test and frequency is from the manufacturer's manu
 | Bandwidth | 50 MHz (30 MHz in the factory firmware's normal mode) |
 | Sampling | Real time, 200 or 280 MSa/s; rate range 1.5 Sa/s to 280 MSa/s |
 | Input | DC or AC coupling; 1 MΩ with 16 pF; probe X1 or X10 |
-| Vertical | 20 mV/div to 10 V/div; offset ±4 grids; DC gain accuracy ±3 % |
+| Vertical | 20 mV/div to 10 V/div; offset ±4 divisions; DC gain accuracy ±3 % |
 | Horizontal | 10 ns/div to 20 s/div; time per division accurate to 20 ppm; (sin x)/x interpolation |
 | Rise time | Less than 10 ns |
 | Low frequency | More than 10 Hz |
@@ -104,28 +160,6 @@ From the manufacturer's manual, page 35; the 30 MHz figure of the normal mode, p
 
 The largest voltage the inputs may take is in
 {{ ref("safety/limits", "What the inputs can take") }}.
-{% else %}
-No manufacturer's manual for the {{ board.label }} was available when this manual was written, so
-its accuracy, input ratings, size, weight and battery are **not** given. The figures here are what
-OpenOSC states or uses.
-
-### Multimeter
-
-25,000 counts. These are the ranges OpenOSC uses. They are what the meter can **display**, not what an
-input may take, and no accuracy is stated here.
-
-| Function | Ranges |
-|:--|:--|
-| DC voltage | 2.5000 V, 25.000 V, 250.00 V, 1000.0 V |
-| AC voltage | 2.5000 V, 25.000 V, 250.00 V, 750.0 V |
-| Millivolts (DC and AC) | 25.000 mV, 250.00 mV |
-| Amps (DC and AC) | 2.5000 A, 10.000 A |
-| Milliamps (DC and AC) | 25.000 mA, 250.00 mA |
-| Resistance | 250.00 Ω, 2.5000 kΩ, 25.000 kΩ, 250.00 kΩ, 2.5000 MΩ, 25.000 MΩ, 250.0 MΩ |
-| Capacitance | 9.999 nF to 99.99 mF |
-
-For input limits see {{ ref("safety/limits", "What the inputs can take") }}.
-{% endif %}
 
 ### Oscilloscope with OpenOSC
 
@@ -145,6 +179,12 @@ The profiles are explained in {{ ref("scope-controls/performance", "Performance 
 
 ### Signal generator
 
+{% if board.id == "zt703s" %}
+The manufacturer's manual names the waveforms of its own firmware, sine, square, sawtooth, half wave
+and full wave (page 35; page 21 also names a triangle), but gives no frequency or voltage figures for
+the output. OpenOSC's limits are:
+
+{% endif %}
 | Waveform | Highest frequency |
 |:--|--:|
 {% if board.id == "zt706s" %}
@@ -178,7 +218,6 @@ As OpenOSC sets it.
 
 The storage is a 16 MiB chip inside the instrument.
 
-{% if board.id == "zt706s" %}
 | | |
 |:--|:--|
 | Screen | 3.5 inch IPS colour |
@@ -191,4 +230,3 @@ The storage is a 16 MiB chip inside the instrument.
 | Warranty (manufacturer) | 1 year |
 
 From the manufacturer's manual, page 31; the screen, page 1.
-{% endif %}

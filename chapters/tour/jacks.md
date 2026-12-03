@@ -1,15 +1,14 @@
-{#! sources: zoyi:Main Interface (PDF p. 7); zoyi:Safety Instructions (PDF pp. 5-6); zoyi:Oscilloscope Mode Main Interface (PDF pp. 8-10); zoyi:Signal Generator Operation Guide (PDF pp. 24-25); zoyi:Multimeter Input Terminal (PDF p. 28); zoyi:Measuring AC and DC Current (PDF p. 29); zoyi:Battery Charging (PDF p. 33); src:include/openosc/measurement/dmm/terminals.hpp; wiki:Multimeter; wiki:USB-and-Remote-Mode; wiki:Home (caution); board:markings (the cover of the generator and USB ports) !#}
+{#! sources: zoyi:Main Interface (ZT-706S manual, PDF p. 7); zoyi:Main Interface (ZT-703S manual, PDF p. 7); zoyi:Safety Instructions (ZT-706S manual, PDF pp. 5-6); zoyi:Safety Instructions (ZT-703S manual, PDF pp. 5-6); zoyi:Oscilloscope Mode Main Interface (ZT-706S manual, PDF pp. 8-10); zoyi:Signal Generator Operation Guide (ZT-706S manual, PDF pp. 24-25); zoyi:Multimeter Input Terminal (ZT-706S manual, PDF p. 28); zoyi:Multimeter Input Terminal (ZT-703S manual, PDF p. 28); zoyi:Measuring AC and DC Current (ZT-706S manual, PDF p. 29); zoyi:battery charging, storage and replacement (PDF pp. 33-34); src:include/openosc/measurement/dmm/terminals.hpp; wiki:Multimeter; wiki:USB-and-Remote-Mode; wiki:Home (caution); board:markings (the cover of the generator and USB ports) !#}
 A **jack** is a socket in the case. A lead or a probe plugs into it. Which jack you use depends on what
 you are measuring. A lead in the wrong jack gives a wrong reading. With the current jacks it can also
 damage the instrument and endanger you. Read {{ ref("safety/current-jacks", "The current jacks") }}
 before you put a lead in one. Read {{ ref("safety", "Stay safe") }} before you connect anything to a
 circuit.
 
-{% if board.id == "zt706s" %}
-On the ZT-706S, the two oscilloscope jacks are at the top of the case: CH2 at the top left and CH1 at the
-top right. The USB port and the signal generator output port are on the right side. The multimeter jacks
-are along the bottom, from left to right: 10A, mA, COM and VΩHz.
-{% endif %}
+The manufacturer's drawing of the {{ board.label }} puts the two oscilloscope jacks at the top of the case:
+CH2 at the top left and CH1 at the top right. The USB port and the signal generator output port are on the right
+side, and the multimeter jacks are along the bottom, from left to right: 10A, mA, COM and VΩHz. The drawing may
+not match the case of your instrument, so check the labels on yours.
 
 ### The oscilloscope inputs: CH1 and CH2
 
@@ -44,10 +43,8 @@ current jacks only for current, and only within the ratings in
 
 The rule for moving the red lead back to V is in {{ ref("safety/current-jacks", "The current jacks") }}.
 
-{% if board.id == "zt706s" %}
 The manufacturer's manual says: "Do not touch unused input ports when the product is connected to the
 circuit under test. Disconnect the test probes and the circuit before changing the test range."
-{% endif %}
 
 ### The signal generator output
 
@@ -59,17 +56,24 @@ is marked **{{ board.markings.generator }}** and **USB**.
 {% endif %}
 
 ::: {.callout .safety}
-Do not apply any external voltage to the signal generator output port. The caution is in
-{{ ref("safety/limits", "What the inputs can take") }}.
+Do not apply any external voltage to the signal generator output port.
 :::
 
-The oscilloscope inputs and the signal generator output port share a common ground. Pay attention to polarity when
-you use both at once.
+{% if board.manual.generator_caution %}
+The manufacturer's manual for the ZT-706S gives this caution. It also says that the oscilloscope inputs and the
+signal generator output port share a common ground, so pay attention to polarity when you use both at once. The
+caution is in {{ ref("safety/limits", "What the inputs can take") }}.
+{% else %}
+The ZT-703S manual does not give this caution for the generator output. Its note on the serial output (manufacturer's manual, page 28)
+says that the ground of that port is the same as the ground of the oscilloscope probe, and that
+the probe must not be used to measure circuit waveforms while a computer is connected. Readings sent to a computer
+are covered in {{ ref("dmm-tools/logging", "Logging to a file") }}.
+{% endif %}
 
 ### The USB port
 
-The **USB port** charges the battery, and it connects the instrument to a computer. The computer
-connection needs a USB data cable.
+The **USB port** takes a TYPE-C data cable. It charges the battery from a 5 V USB adapter or from a computer's USB
+port, and it connects the instrument to a computer.
 
 ::: {.callout .safety}
 The USB port is {{ ref("safety/usb-not-isolated", "not isolated") }} from the measurement inputs. While the instrument is connected to a computer,

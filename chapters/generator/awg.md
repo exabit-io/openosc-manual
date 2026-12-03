@@ -69,8 +69,7 @@ this model.
 4. Press {{ key("F2") }} to open the sample-rate editor. Set the sample rate, and press {{ key("MENU") }} to apply it.
 5. Press {{ key("F4") }} to turn the output on. The shape starts to repeat.
 
-The repetition frequency is the sample rate divided by the number of points. For the four-point example on the ZT-703S,
-a sample rate of 40 S/s repeats the shape at 10 Hz.
+The repetition frequency is the sample rate divided by the number of points.
 
 The table lives in the instrument's memory. After you restart the instrument, load the file again before you play it.
 
@@ -107,8 +106,10 @@ follow the stock firmware's protocol, and its sample rates and levels are nomina
 - **The shape repeats too fast or too slowly.** The repetition frequency is the sample rate divided by the number of
   points. Change the sample rate with {{ key("F2") }}, or the file's number of points.
 
+{% if board.id == "zt703s" %}
 ::: {.callout .try}
 Make the four-point file above, and copy it to the instrument as shown. Load it, set the sample rate to 40 S/s, and
 turn the output on. Then look at the wave on the oscilloscope, with the probe on the output as in
 {{ ref("generator/what-for", "What a signal generator is for") }}.
 :::
+{% endif %}

@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; wiki:Controls; src:include/openosc/measurement/dmm/terminals.hpp; src:src/application/instruments/meter_keys.cpp; zoyi:jacks; zoyi:measurement; screenshots dmm-vdc, safety-current-a !#}
+{#! sources: wiki:Multimeter; wiki:Controls; src:include/openosc/measurement/dmm/terminals.hpp; src:src/application/instruments/meter_keys.cpp; zoyi:jacks (ZT-703S manual, PDF p28); zoyi:measurement (ZT-703S manual, PDF p27); screenshots dmm-vdc, safety-current-a !#}
 Every measurement on the multimeter needs two things: a **function**, which is what the meter measures, and
 a **jack**, which is the socket the red lead goes into. The black lead always goes into **COM**. The red
 lead goes into a different socket depending on the function. This page puts both in one table, so you can
@@ -31,13 +31,14 @@ group. If the meter is already in the group, press the key until the function yo
 | AC milliamps | {{ key("F3") }} once, then {{ key("F4") }} twice | mA | COM+mA |
 
 The **V** jack is the one for voltage, resistance, continuity, diode, capacitance and temperature. The
-current jacks are marked **10A** and **mA**. The black lead always goes into **COM**.
+current jacks are marked **10A** and **mA**. The black lead always goes into **COM**. Both manuals print the
+voltage jack as VΩHz (manufacturer's manual, page 24).
 {% if board.id == "zt706s" %}
-On the ZT-706S the **V** jack is printed VΩHz. The same key, {{ key("F1") }}, has a third position: the AC
-anti-interference measurement (VFC). The manufacturer's manual describes it for this model only, and it is
-reached with one more press of {{ key("F1") }} after AC voltage.
+On the ZT-706S, {{ key("F1") }} has a third position: the AC anti-interference measurement (VFC). The manufacturer's
+manual describes it for this model only, and it is reached with one more press of {{ key("F1") }} after AC voltage.
 {% else %}
-On the ZT-703S, {{ key("F1") }} goes DC then AC only. There is no anti-interference position on this model.
+On the ZT-703S, {{ key("F1") }} goes DC then AC only, as the manufacturer's manual describes it (page 23). There is no
+anti-interference position on this model.
 {% endif %}
 
 The third press of {{ key("F4") }} takes you to temperature, for a thermocouple plugged into COM and V.
