@@ -1,6 +1,6 @@
 // glitch.ino: mostly good pulses, with now and then a faulty one for the trigger to catch.
 //
-// Board:      Arduino Nano or a compatible board (ATmega328P).
+// Board:      Arduino Uno R3 or Nano, or a compatible board (ATmega328P).
 // Libraries:  none.
 // Wiring:     1 kΩ from D2 to a joining point, 1 kΩ from D3 to the same point.
 // Probe:      CH1 on the joining point, ground clip on GND.

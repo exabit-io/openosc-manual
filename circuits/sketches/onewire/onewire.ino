@@ -1,6 +1,6 @@
 // onewire.ino: reads a DS18B20 temperature sensor, to make 1-Wire traffic to decode.
 //
-// Board:      Arduino Nano or a compatible board (ATmega328P).
+// Board:      Arduino Uno R3 or Nano, or a compatible board (ATmega328P).
 // Libraries:  OneWire, by Paul Stoffregen. Install it with Arduino's Library Manager.
 // Wiring:     DS18B20, flat face towards you, legs down: left leg to GND, middle leg (data)
 //             to D2, right leg to 5V. 4.7 kΩ from D2 to 5V.

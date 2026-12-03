@@ -1,6 +1,6 @@
 // serial_spi.ino: an SPI signal to look at and decode.
 //
-// Board:      Arduino Nano or a compatible board (ATmega328P).
+// Board:      Arduino Uno R3 or Nano, or a compatible board (ATmega328P).
 // Libraries:  SPI (comes with Arduino; nothing to install).
 // Wiring:     no parts.
 // Probe:      CH1 on D11 (MOSI, the data), CH2 on D13 (SCK, the clock), ground clips on GND.

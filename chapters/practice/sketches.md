@@ -4,8 +4,8 @@
 {% set spi = circuits["serial-spi"].facts %}
 {% set glitch = circuits["glitch"].facts %}
 {% set onewire = circuits["onewire"].facts %}
-Some practice circuits use an Arduino Nano, a small computer board, to make signals. A **sketch** is Arduino's
-name for a program that runs on such a board. Here are the sketches those circuits name, and how to load them.
+Some practice circuits use an Arduino Uno or Nano, a small computer board, to make signals. A **sketch** is
+Arduino's name for a program that runs on such a board. Here are the sketches those circuits name, and how to load them.
 
 These sketches were checked by reading them. The authors of this manual have **not** run them on a board.
 
@@ -27,7 +27,8 @@ either: keep its own cable unplugged while you measure. See
 1. Take every probe off the board.
 2. Install the **Arduino IDE**, the free program that uploads sketches, from Arduino's website, arduino.cc.
 3. Connect the board to the computer with a USB cable that carries data, not one that only charges.
-4. In the program, open **Tools**, then **Board**, then **Arduino AVR Boards**, and choose **Arduino Nano**.
+4. In the program, open **Tools**, then **Board**, then **Arduino AVR Boards**. Choose **Arduino Uno** if your board is
+   an Uno, or **Arduino Nano** if it is a Nano.
 5. Open **Tools**, then **Port**, and choose the port that appeared when you plugged the board in.
 6. Open a new sketch with **File**, then **New Sketch**. Delete what it holds, and paste in one of the sketches below.
 7. Press **Upload**, the arrow button at the top. Wait until the program says that the upload is done.
@@ -96,8 +97,8 @@ Monitor** shows the temperature while the board is on the computer, with the pro
 
 - **No port appears.** The cable may only charge, or the computer may need a driver for the board's USB chip. Ask
   the seller of the board which chip it has.
-- **The upload fails.** Check the board and the port. Many boards made by others than Arduino also need **Tools**,
-  then **Processor**, then **ATmega328P (Old Bootloader)**.
+- **The upload fails.** Check that the board chosen under **Tools** is the one you have, and that the port is right.
+  With a Nano made by others than Arduino, also try **Tools**, then **Processor**, then **ATmega328P (Old Bootloader)**.
 - **The program says it cannot find `OneWire.h`.** The OneWire library is not installed.
 - **The board does nothing on the power bank.** Some banks switch themselves off when the load is as small as this.
   Look at the board's power light.

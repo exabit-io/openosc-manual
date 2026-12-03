@@ -1,6 +1,6 @@
 // serial_i2c.ino: an I2C signal to look at and decode.
 //
-// Board:      Arduino Nano or a compatible board (ATmega328P).
+// Board:      Arduino Uno R3 or Nano, or a compatible board (ATmega328P).
 // Libraries:  Wire (comes with Arduino; nothing to install).
 // Wiring:     4.7 kΩ from A4 (SDA) to 5V, and 4.7 kΩ from A5 (SCL) to 5V. No other part.
 // Probe:      CH1 on A4 (SDA), CH2 on A5 (SCL), both ground clips on GND.
