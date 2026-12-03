@@ -14,7 +14,7 @@ coil has wire resistance, which lowers and widens the peak.
 
 {{ bom("tank") }}
 
-You also need both probes and the generator's lead: its signal wire and its ground wire.
+You also need both probes. How the generator joins the circuit is in {{ ref("practice/building", "How to build a circuit") }}.
 
 ### Build it
 
@@ -30,7 +30,7 @@ coils vary, so yours is the one that counts. A coil with less resistance rings l
 2. Push one lead of **L1** into the middle row and the other into the ground row.
 3. Push the two legs of **C1** the same way: one into the middle row, one into the ground row. **C1** is a
    ceramic capacitor, so either way round is right.
-4. Connect the generator's signal wire to the input row, and its ground wire to the ground row.
+4. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
 5. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
 6. Clip **both** ground clips to the ground row.
 

@@ -13,7 +13,7 @@ takes to settle, and why the high and low levels must be measured before the ste
 
 {{ bom("pwm") }}
 
-You also need both probes and the generator's lead: its signal wire and its ground wire.
+You also need both probes. How the generator joins the circuit is in {{ ref("practice/building", "How to build a circuit") }}.
 
 ### Build it
 
@@ -24,7 +24,7 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 2. Push **C1** into the breadboard with its plus leg in the middle row and its minus leg in the ground row.
    **C1** is an electrolytic capacitor, and it must go in this way round. The leg beside the stripe on its
    side is minus. Reversed, it can heat up and leak, so check the stripe before you switch on.
-3. Connect the generator's signal wire to the input row, and its ground wire to the ground row.
+3. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
 4. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
 5. Clip **both** ground clips to the ground row.
 
