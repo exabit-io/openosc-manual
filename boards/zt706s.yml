@@ -58,6 +58,9 @@ observed:
     peak_to_peak: "5.46 V"                       # the other instrument's Vpp readout
     lowest: "about 0 V"                          # the wave stands on the zero line: it does not go negative
     frequency: "0.999 kHz"                       # the other instrument's frequency readout
+  probe_reference:                               # the square wave at the signal terminal while the generator output is off
+    peak_to_peak: "3.16 V"                       # read as 316 mV with the probe at X10 and the channel at 1:1 (the owner confirmed the X10)
+    frequency: "0.996 kHz"                       # the frequency readout; the firmware's nominal figures are 1 kHz and 3.0 V
 probe:                                           # leaflet "P2000 1X&10X Oscilloscope Probe" in the box
   model: P2060
   attenuation: "1X and 10X"
