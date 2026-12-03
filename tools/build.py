@@ -108,6 +108,9 @@ class Book:
             "date": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).strftime("%B %Y"),
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
             "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite, "the_book": self.book,
+            # How many circuits there are to build: one per section (the serial section has three drawings).
+            "circuit_count": len({entry.get("section", name) for name, entry in self.circuits.items()
+                                  if not entry.get("legend")}),
             "shopping": self.shopping, "coverage": self.coverage,
         }
 

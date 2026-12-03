@@ -100,7 +100,7 @@ circuits:
     parts: {BT1: bt-9v, U1: u-timer, R1: r-10k, R2: r-47k, C1: c-10n, C2: c-10n, C3: c-100n}
     also: {c-10u: 1, r-1k: 1, led-red: 1}
     book: [{section: "7.1.3", title: "The classic oscillator-timer chip: the 555", page: "428"}]
-    exercises: [scope-trigger/edge, scope-measure/counter, scope-measure/readouts, scope-controls/roll, scope-controls/performance, scope-measure/xy-reference]
+    exercises: [scope-trigger/edge, scope-measure/counter, scope-measure/readouts, scope-controls/roll, scope-measure/xy-reference]
   timer-oneshot:
     title: One pulse from a push button
     drawing: oneshot
