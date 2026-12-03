@@ -21,7 +21,7 @@ The same warning is in {{ ref("safety/usb-not-isolated", "The USB port is not is
 Open {{ menu("Settings", "Files & USB", "USB controller") }}. The row offers three choices:
 
 | Choice | What it does | When to use it |
-| --- | --- | --- |
+|------------|----------------------------------------------|----------------------------------------|
 | **Enabled** | USB data is on, in the 200/100 performance profile. | The default. Use it when a program on the computer must reach the instrument. |
 | **Disabled** | The application's USB data controller is off. The cable still connects power and ground, so Disabled does not isolate the instrument: the probe ground and the inputs stay tied to the computer's USB ground. | When you want the USB data link off, for example to stop a program reaching the instrument. |
 | **Auto** | The instrument switches the data controller on when a computer is there, and off when none is. | When you connect to a computer now and then and do not want the controller running in between. |
