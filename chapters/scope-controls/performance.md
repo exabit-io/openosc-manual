@@ -92,5 +92,5 @@ streams from its DAC.{% endif %}
 
 ::: {.callout .try}
 Look at the Run mode row, then choose 280/140. Look at the USB row in the table: with that profile, the USB data
-connection is not available. Change back to 200/100 before you finish, so the connection stays available.
+connection does not work. Change back to 200/100 before you finish, so the connection keeps working.
 :::

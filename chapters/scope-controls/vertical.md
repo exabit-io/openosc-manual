@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; wiki:Controls; zoyi:vertical; zoyi:probe; src:include/openosc/acquisition/ranges.hpp; src:include/openosc/ui/scope/display_scale.hpp; src:src/ui/editors/channel_editor.cpp; locales/en.json !#}
+{#! sources: wiki:Oscilloscope; wiki:Controls; zoyi:vertical (ZT-706S manual, PDF p16); zoyi:vertical (ZT-703S manual, PDF p16); zoyi:probe (ZT-703S manual, PDF p14); zoyi:specifications (ZT-703S manual, PDF p39); src:include/openosc/acquisition/ranges.hpp; src:include/openosc/ui/scope/display_scale.hpp; src:src/ui/editors/channel_editor.cpp; locales/en.json !#}
 Each channel has its own vertical settings. They decide how many volts one division of the grid stands for,
 where the channel's zero sits on the screen, and how the input is connected. You change them with the
 same keys you used in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
@@ -57,15 +57,9 @@ screen, not the voltage the input can take. The trigger level keeps its voltage 
 division or the position. If that voltage is no longer on the grid, the level waits at the edge until you widen
 the range again.
 
-{% if board.id == "zt706s" %}
-The manufacturer's manual gives the scale for the probe ratios. With the X1 setting, the range is 20 mV to
-10 V per division. With the X10 setting, it is 200 mV to 100 V per division. It also gives the position offset as
-four divisions above and below the centre.
-{% endif %}
-
-{% if board.id == "zt703s" %}
-The manufacturer does not give the position offset or the scale for each probe ratio for the ZT-703S. The range of 20 mV to 10 V per division applies to this model as well.
-{% endif %}
+The manufacturer's manual gives the scale for the probe ratios. With the X1 setting, the range is 20 mV
+to 10 V per division. With the X10 setting, it is 200 mV to 100 V per division. The position offset is four divisions
+above and below the centre.
 
 ### When it goes wrong
 
