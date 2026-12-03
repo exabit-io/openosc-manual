@@ -1,0 +1,86 @@
+{#! sources: circuits/circuits.yml (timer-oneshot); tools/circuits.py (oneshot_facts); book: The Art of Electronics, third edition, section 7.2.1, part E, page 460, and section 10.4.1, page 729 (read for the citation; nothing is copied); docs/SCOPE_TRIGGERS.md (pulse width fires on the trailing crossing); this manual: practice/building, practice/timer-astable, scope-first/probe, scope-first/auto-setup, scope-first/run-stop, scope-controls/vertical, scope-controls/horizontal, scope-controls/zoom-pan, scope-controls/roll, scope-measure/cursors, scope-trigger/edge, scope-trigger/modes, scope-trigger/pretrigger, scope-trigger/advanced !#}
+{% set c = circuits["timer-oneshot"].facts %}
+The same 555 timer can also make a single pulse. A push button starts it, and one resistor and one capacitor set how
+long the pulse lasts. Press the button, and the output goes high and lights the LED. Let go, and the output goes low
+again after the pulse. If you hold the button longer than the pulse, the output stays high until you let go.
+
+**What it teaches.** How a timer makes a pulse of a set length from a button press, which parts set that length, and how
+to catch one pulse on the scope with a trigger.
+
+{{ circuit("timer-oneshot", "A 555 timer that makes one pulse. The button pulls the trigger pin low. Channel 1 shows the output, and channel 2 the trigger pin. The pulse lights the LED. The battery, with a capacitor across it, is drawn beside the circuit.") }}
+
+### What you need
+
+{{ bom("timer-oneshot") }}
+
+You also need both probes and the ground clips, as in {{ ref("practice/building", "How to build a circuit") }}.
+
+### Build it
+
+Use the chip's orientation from {{ ref("practice/timer-astable", "A 555 timer that runs by itself") }}: the notch at the
+top, pin 1 at the top left, and pin 8 facing pin 1.
+
+1. Push the 555 into the breadboard across the centre gap, so that no two pins share a row.
+2. Join pin 8 and pin 4 to the +9 V rail. Join pin 1 to the ground row.
+3. Put **R1** between the +9 V rail and pin 2. Pin 2 is the trigger pin, and it stays high until the button is pressed.
+   Put **SW1** between pin 2 and the ground row. A four-pin push button joins its pins in pairs, so use two diagonal
+   pins, one from each side. They are apart until the button is pressed, and a pair of joined pins would be closed all
+   the time.
+4. Put **R2** between the +9 V rail and pin 7. Join pin 6 to pin 7 with a wire. Put **C1** between that junction and the
+   ground row. It is an electrolytic capacitor with a plus side and a minus side. The plus leg goes to the junction, and
+   the leg beside the stripe, which is minus, goes to the ground row.
+5. Put **R3** between pin 3 and **D1**, with D1's longer leg towards R3 and its shorter leg in the ground row. Leave pin 5
+   empty. The drawing shows a short stub there, which is not a connection.
+6. Put **C2** across the battery: between the +9 V rail and the ground row, close to the chip.
+7. Clip the channel 1 probe to pin 3 and the channel 2 probe to pin 2. Clip both ground clips to the ground row.
+8. Connect the battery last: its red wire to the +9 V rail, its black wire to the ground row.
+
+### Measure it
+
+1. Before you measure, set the channel 2 probe to x10, as in
+   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Then check the chip with the multimeter on DC
+   volts: pins 4 and 8 at the +9 V rail, pin 1 at the ground row.
+2. Auto Setup has nothing to fit while both channels are flat, so set the scales by hand. Set the volts per division
+   so that the 9 V supply fits the grid: {{ ref("scope-controls/vertical", "Volts per division") }}. Set the time per
+   division so that ten divisions are longer than {{ c.pulse }}: {{ ref("scope-controls/horizontal", "Time per division") }}.
+3. Set the trigger to channel 2 on the falling edge, and set the mode to Single, as in
+   {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. The picture waits for one trigger. Press the button once:
+   the oscilloscope catches the pulse and stops. To catch the next one, press {{ key("HOLD") }} to arm it again, as in
+   {{ ref("scope-first/run-stop", "Freeze and look") }}.
+4. Measure the pulse with two cursors, from the rising edge of channel 1 to the falling edge, as in
+   {{ ref("scope-measure/cursors", "Cursors") }}. The reading should be close to {{ c.pulse }}. The capacitor is
+   electrolytic, and it can be a fifth away from its marked value, so the pulse can be a little longer or shorter.
+5. Watch the timing capacitor. Move the channel 2 probe from pin 2 to the junction of R2, C1 and pins 6 and 7. Trigger on
+   channel 1 on the rising edge, as in {{ ref("scope-trigger/edge", "The edge trigger") }}, because channel 2 no longer
+   shows the button's edge. Arm the scope with {{ key("HOLD") }} and press the button. The voltage climbs during the
+   pulse and reaches {{ c.two_thirds }}, and then the output goes low. Zoom in on the rising edge of the captured picture
+   to see the climb: {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. Zoom and pan are refused in Roll, so keep Roll off
+   for this step.
+6. To catch the pulse with a trigger rather than by hand, use a pulse-width trigger: set the polarity to positive, the time
+   condition to more than, and the lower limit to {{ c.pulse_limit }}. Use Normal or Single mode. The pulse-width trigger
+   fires when the pulse ends, so the pulse lies before the trigger point. Move the pretrigger so that the whole pulse is on
+   the screen before it: {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. The trigger settings are in
+   {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}.
+7. Slow the time per division until the picture scrolls, which is Roll mode: see
+   {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}. Then set the trigger back to Auto, because Roll needs it.
+
+### When it goes wrong
+
+- **The LED is lit all the time.** The button's two pins are a joined pair, which is always closed. Turn the button and
+  use two diagonal pins.
+- **The LED never lights.** Pin 2 is not reached, or the button is not making contact. Check R1 and the button's pins,
+  then check that the LED's longer leg is towards R3.
+- **The output stays high while you hold the button.** That is the chip, not a fault. The output goes low only after you let go.
+- **The pulse is far from {{ c.pulse }}.** The capacitor is the wrong one, or the wrong way round. C1 is electrolytic:
+  its plus leg goes to the junction. A capacitor can be a fifth away from its mark, so a reading near that is normal.
+- **The trigger does not fire on the pulse.** Check that the trigger is on channel 2 with the falling edge, or on channel
+  1 with the rising edge, and that the pulse-width limit is shorter than {{ c.pulse }}.
+- **The chip gets warm.** Disconnect the battery at once. Check that pin 8 is at the +9 V rail and pin 1 at the ground
+  row, and that the chip is the right way round.
+
+::: {.callout .try}
+Press the button for a short tap, then hold it, and compare the two pulses on channel 1. Then say what ends each one:
+the timing, or your finger.
+:::
+
+**Read more.** {{ book("timer-oneshot") }}.
