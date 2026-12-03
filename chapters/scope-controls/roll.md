@@ -1,0 +1,61 @@
+{#! sources: wiki:Oscilloscope; wiki:Controls; src:include/openosc/acquisition/timebases.hpp; locales/en.json !#}
+Most of the time the instrument waits for a trigger, then draws the whole picture at once. When the time per
+division is very slow, waiting for a trigger makes the screen wait for seconds, too. **Roll** mode works
+differently. The picture scrolls from right to left, like a chart that is being written as the readings
+arrive. You see each new reading appear at the right edge.
+
+**What it is for.** Watching a slow change as it happens, such as a voltage that rises or falls over several
+seconds.
+
+**When would I use it.** The time per division is so long that a normal picture would sit still for a long time
+before it updated. You want to see the change as it happens.
+
+::: {.callout .jargon}
+A **trigger** is the rule that tells the instrument where each picture starts. The trigger is explained in
+{{ ref("scope-trigger", "Trigger") }}. In Roll mode, with the trigger set to Auto, the picture does not wait
+for one.
+:::
+
+Roll works when three things are set together: the {{ says("Rolling") }} row in the ANALYZE panel is on {{ says("Auto") }}, the
+trigger is on {{ says("Auto") }}, and the time per division is 200 milliseconds or slower.
+
+### Switch Roll on
+
+1. Press {{ key("F4") }} to open the ANALYZE panel.
+2. Choose {{ says("Acquisition") }}, and press {{ key("MENU") }}.
+3. Look at the {{ says("Rolling") }} row. It is a switch. It reads {{ says("Auto") }} by default. If it reads {{ says("Off") }},
+   press {{ key("MENU") }} once to switch it to Auto.
+4. Press {{ key("F4") }} until you are back on the picture. One press returns you to the ANALYZE panel, not to the picture.
+5. If the F1 card is not lit, press {{ key("F1") }} once to select the scale. Then press {{ key("→") }} until the time
+   per division is 200 milliseconds or longer. Each press moves to the next time value.
+6. Look at the Trigger card. If it reads {{ says("CH1 AUTO") }}, leave it. If it does not, press {{ key("F3") }} until
+   the card reads AUTO. If the Trigger card is not lit, press {{ key("F3") }} once first.
+
+Now the picture scrolls. The newest part of the wave appears at the right edge of the grid, and the older part
+moves to the left and leaves the screen. The word at the top left reads {{ says("ROLL") }} while the picture is
+rolling.
+
+To freeze a rolling picture, press {{ key("HOLD") }}. The word at the top left then reads STOP. Press
+{{ key("HOLD") }} again to let it roll on.
+
+### What Roll does not do
+
+Roll has its own controls, so some of the usual ones are not there. The instrument tells you when you try one:
+
+- Holding {{ key("AUTO") }} to open {{ ref("scope-controls/zoom-pan", "Zoom & Pan") }} gives the note {{ says("Zoom & Pan: not in Roll") }}.
+- Changing the {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }} gives the note {{ says("Pretrigger: not in Roll") }}.
+
+
+### When it goes wrong
+
+- **The picture does not scroll.** Check the three settings: the {{ says("Rolling") }} row must read Auto, the trigger
+  must read Auto, and the time per division must be 200 milliseconds or slower.
+- **The picture jumps back to a normal, still picture.** A time per division faster than 200 milliseconds leaves Roll. Set it
+  back to 200 milliseconds or slower.
+- **A repeating wave is hard to read in Roll.** Roll is for slow changes. A repeating wave is easier to read with
+  a trigger, as explained in {{ ref("scope-trigger", "Trigger") }}.
+
+::: {.callout .try}
+Turn Roll on. If the F1 card is not lit, press {{ key("F1") }} once. Then press {{ key("←") }} to make the time per
+division faster, one step at a time. Watch the picture until it stops scrolling. Then press {{ key("→") }} to make it slow again.
+:::

@@ -1,0 +1,130 @@
+{#! sources: wiki:Bode-Analyzer; zoyi:Signal Generator Operation Guide (PDF p. 25); src:src/application/bode.cpp; src:src/application/data_display.cpp; src:include/openosc/settings/bode_preferences.hpp; src:include/openosc/acquisition/bode.hpp; src:src/ui/components/bode_view.cpp; screenshot bode-results; screenshot bode-table; locales/en.json !#}
+A **sweep** is one run of the analyzer. It plays a sine wave at each frequency in turn, measures the
+circuit at each one, and draws the result. The circuit must be wired before you start, and the
+oscilloscope must be running.
+
+::: {.callout .safety}
+The USB port is not isolated from the measurement inputs. Unplug the USB cable and run on battery when the
+circuit is not floating. Read {{ ref("safety/usb-not-isolated", "the USB isolation section") }} first.
+:::
+
+**You need:** the circuit to test, the two probes for CH1 and CH2, and a lead for the generator output.
+
+### Before you start
+
+The analyzer refuses to start, and says why, if any of these is missing:
+
+- The oscilloscope is running. If the top line says {{ says("STOP") }}, press {{ key("HOLD") }} to run it.
+- Both CH1 and CH2 are on.
+- Interleave CH1 is off. It is set in {{ ref("settings/device/performance/interleave-ch1", "the Interleave CH1 row") }}.
+
+### Wiring
+
+1. Connect the generator output to the circuit's input.
+2. Connect the generator output to CH1 as well. CH1 then sees the signal that goes into the circuit.
+3. Connect the circuit's output to CH2.
+
+::: {.callout .safety}
+Do not apply any external voltage to the signal generator output port. The same caution is in
+{{ ref("safety/limits", "What the inputs can take") }}.
+:::
+
+The generator output and the oscilloscope inputs share one ground. Put the ground clips of the probes on the
+same point of the circuit.
+
+### Open the analyzer
+
+1. On the oscilloscope screen, press {{ key("F4") }} when the label above it reads {{ says("Analyze") }}.
+2. Choose {{ says("Bode (FRA)") }} and press {{ key("MENU") }}. The Bode screen opens with the setup rows.
+
+While a sweep runs, the instrument sets both channels to AC coupling, and it puts your coupling back when the
+sweep ends.
+
+### The setup rows
+
+The setup rows keep their values when you switch off.
+
+| Row | What it sets | Default |
+| --- | --- | --- |
+| {{ says("Start") }}, {{ says("Stop") }} | The lowest and highest frequency. The top is limited by the highest frequency the generator can play. | 100 Hz, 100 kHz |
+| {{ says("Points/decade") }} | How many points are measured in each factor of ten: 5, 10, 20 or 50. | 10 |
+| {{ says("Settle") }} | How long to wait after each frequency change before measuring: 0 to 2000 ms. Give slow circuits more time. | 50 ms |
+| {{ says("Averages") }} | How many records are averaged at each point: 1, 3 or 10. | 1 |
+| {{ says("Drive") }} | The level of the sine wave. The first choice is the generator's own level, shown as GEN with that level. | GEN |
+| {{ says("Custom low code") }}, {{ says("Custom high code") }} | Shown only when Drive is Custom. DAC codes from 0 to 4095. | 0 and 1600 |
+
+{% if board.id == "zt706s" %}
+On the ZT-706S the sweep plays the generator's amplitude. Set it on the generator screen before the sweep.
+{% else %}
+On the ZT-703S, the other choices of Drive are Dedicated, Low, High and Custom. Their levels are in
+{{ ref("generator/level-dac", "Output level") }}.
+{% endif %}
+
+### Run the sweep
+
+1. Choose {{ says("Run sweep") }} and press {{ key("MENU") }}. The sweep starts.
+2. Wait. At low frequencies one capture can take several seconds.
+3. To stop early, press {{ key("F1") }}. The points measured so far stay on the plot, the table and the CSV file.
+
+When the sweep ends, the plot is on the screen. To reach the rows {{ says("Show plot") }},
+{{ says("Results") }} and {{ says("Save CSV") }}, press {{ key("F2") }}. Those rows appear only after a sweep.
+
+::: {.callout .tip}
+A sweep with fewer points per decade is quicker: set {{ says("Points/decade") }} to 5 and run again.
+:::
+
+### Read the plot
+
+After a sweep the plot is already on the screen. If you are on the setup rows, press {{ key("F2") }} and
+choose {{ says("Show plot") }}. On the Bode screen the keys do this:
+
+| Key | What it does |
+| --- | --- |
+| {{ key("F1") }} | Runs the sweep, or stops it while it runs. |
+| {{ key("F2") }} | Opens the setup rows. It does nothing while a sweep runs. |
+| {{ key("F3") }} | Changes the view. The label above it names the view it goes to: Gain, Phase, Table or Plot. |
+| {{ key("F4") }} | Leaves the Bode screen. The oscilloscope comes back as it was. |
+| {{ key("MENU") }} | Switches the active cursor between A and B. |
+| {{ key("←") }} and {{ key("→") }} | Move the active cursor from one point to the next. |
+| {{ key("↑") }} and {{ key("↓") }} | Jump between the markers on the plot. In the table they turn the page. |
+| {{ key("MODE") }} | Leaves the Bode screen, as {{ key("F4") }} does. |
+
+The cursors A and B mark points. The top line gives the frequency, gain and phase at the active cursor, and
+Δ B−A gives the difference between them.
+
+{{ shot("bode-table", "The first page of the table, with its point numbers, frequencies, gain in dB and phase in degrees.") }}
+
+### Read the table and the results
+
+The table has one row for each point: the point number, the frequency, the gain in dB and the phase in
+degrees. A point marked {{ says("low CH2") }} has too small a response on CH2 to report a phase. A point
+marked {{ says("part avg") }} has fewer good records than you asked for in {{ says("Averages") }}.
+
+Points that cannot be used show a message in place of their values, such as {{ says("CH1 clipped") }} or
+{{ says("CH2 clipped") }}. Clipped means the signal is bigger than the range the channel shows. Use a larger
+V/div on that channel, so the whole wave fits, and run the sweep again.
+
+To open the Results page, press {{ key("F2") }}, choose {{ says("Results") }} and press {{ key("MENU") }}. It
+lists the peak gain, the two points where the gain is 3 dB down, the bandwidth between them, and the gain and
+phase margins.
+
+{{ shot("bode-results", "The rows of the Results page. This picture has nothing measured, so every value shows two dashes.") }}
+
+### Save the sweep
+
+Press {{ key("F2") }} to open the setup rows. Choose {{ says("Save CSV") }} and press {{ key("MENU") }}. The file
+goes to `/openosc/FRA`, one row for each point, named FRA with a number and ending in .CSV.
+
+### What can go wrong
+
+- **{{ says("Bode: Stop must be above Start") }}**: the two frequencies are the wrong way round.
+- **{{ says("Bode stopped: generator refused the frequency") }}**: the generator could not play one of the
+  frequencies. Check its amplitude and frequency on its screen.
+- **{{ says("Bode: GEN amplitude is 0 V") }}**: the generator is set to zero, so there is nothing to measure.
+- **A flat plot**, where the gain does not change across the frequencies, may mean the sweep range does not
+  include the circuit's cutoff. Change {{ says("Start") }} and {{ says("Stop") }} in the setup rows.
+- **{{ says("no CH1 reference") }}** in the table: CH1 did not see the signal. Check that the signal generator output port is wired to CH1, as in the wiring list.
+
+::: {.callout .try}
+Change {{ says("Points/decade") }} to 5 and run the sweep again. The table gets shorter.
+:::

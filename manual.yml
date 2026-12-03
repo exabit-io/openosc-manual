@@ -206,47 +206,60 @@ parts:
       - id: scope-first
         title: Your first waveform
         sections:
-          - {id: what-it-shows, title: What the grid means, brief: "Volts up, time across, divisions. Read the amplitude and period of the picture by counting squares before any automatic measurement is mentioned.", sources: [wiki:Oscilloscope]}
-          - {id: first-signal, title: Put a signal on the screen, brief: "Connect a probe to the instrument's own test signal and see a square wave. Board specific: where the test signal comes from on this model.", sources: [wiki:Oscilloscope, wiki:Signal-Generator]}
-          - {id: auto-setup, title: Let Auto Setup do the work, brief: "The AUTO key, what it adjusts, when it fails and what to do then.", sources: [wiki:Oscilloscope, wiki:Controls]}
-          - {id: run-stop, title: Freeze and look, brief: "Run/Stop, the status word, zooming into a stopped capture.", sources: [wiki:Oscilloscope]}
-          - {id: probe, title: "The probe and its x1 / x10 switch", brief: "What the switch does, why x10 is the default for anything but tiny signals, setting the matching probe factor, compensating the probe.", sources: [wiki:Oscilloscope, zoyi:probe]}
+          - {id: what-it-shows, title: What the grid means, brief: "Volts up, time across, divisions. Read the amplitude and period of the picture by counting squares before any automatic measurement is mentioned.", sources: [wiki:Oscilloscope, src:include/openosc/ui/scope/plot_frame.hpp, src:include/openosc/acquisition/measurements.hpp, locales/en.json], open: ["The wiki says the frequency and Vpp readings sit in the footer; the screen picture shows them above the grid. Confirm the placement on hardware for both models."]}
+          - {id: first-signal, title: Put a signal on the screen, brief: "Connect a probe to the instrument's own test signal and see a square wave. Board specific: where the test signal comes from on this model.", sources: [wiki:Oscilloscope, wiki:Signal-Generator, zoyi:generator, src:include/openosc/generator/module_output.hpp], open: ["ZT-703S: the physical form of the output jack and how a probe connects to it are not in the sources.", "ZT-706S: the 1 kHz square comes from the Signal Generator Output Port per the firmware (issue 230). The OpenOSC maintainer has not confirmed it on a ZT-706S; the test was on a ZT-703S.", "ZT-706S: how the probe ground clip attaches to the Signal Generator Output Port is not stated. The manufacturer says only to pay attention to polarity (manual PDF page 25)."]}
+          - {id: auto-setup, title: Let Auto Setup do the work, brief: "The AUTO key, what it adjusts, when it fails and what to do then.", sources: [wiki:Oscilloscope, wiki:Controls, wiki:Settings-Menu, src:src/acquisition/auto_setup.cpp, src:src/application/instruments/auto_setup.cpp, locales/en.json], open: ["The AUTO key list and the Auto Setup notices are on screens the emulator cannot reach. Their words come from locales/en.json, and no picture shows them.", "The wiki says many features are untested on the ZT-706S. Whether Auto Setup has been run on that model is not stated."]}
+          - {id: run-stop, title: Freeze and look, brief: "Run/Stop, the status word, zooming into a stopped capture.", sources: [wiki:Oscilloscope, wiki:Controls, wiki:Settings-Menu, src:src/ui/screens/scope_status.cpp, locales/en.json], open: ["The words WAIT and ROLL are described from the source. The emulator cannot reach a waiting or rolling picture, so no picture shows them."]}
+          - {id: probe, title: "The probe and its x1 / x10 switch", brief: "What the switch does and when to use each position, setting the matching probe factor (the instrument starts at 1:1), compensating the probe.", sources: [wiki:Oscilloscope, wiki:Signal-Generator, zoyi:probe, src:include/openosc/settings/instrument_preferences.hpp, src:src/ui/editors/channel_editor.cpp, src:include/openosc/generator/module_output.hpp, locales/en.json], open: ["The descriptions of overshoot and rounded corners are general, not from the sources. The manufacturer names three results (ZOYI manual, PDF page 13); their pictures are not reproduced here.", "ZT-703S: no manufacturer manual for the probe check is among the sources."]}
       - id: scope-controls
         title: Controlling the picture
         sections:
-          - {id: vertical, title: Volts per division, brief: "Scale and position per channel, coupling AC DC, channel on and off.", sources: [wiki:Oscilloscope]}
-          - {id: horizontal, title: Time per division, brief: "Time base, position, sample rate and record length in plain words, the memory label.", sources: [wiki:Oscilloscope]}
-          - {id: zoom-pan, title: Zoom and pan, brief: "Looking inside one capture.", sources: [wiki:Oscilloscope, wiki:Controls]}
-          - {id: roll, title: Slow signals and Roll mode, brief: "When the sweep is slower than you can wait.", sources: [wiki:Oscilloscope]}
-          - {id: performance, title: Performance profiles, brief: "The three profiles, what each trades, interleave on this model.", sources: [wiki:Performance-Profiles, wiki:Supported-Devices]}
+          - {id: vertical, title: Volts per division, brief: "Scale and position per channel, coupling AC DC, channel on and off.", sources: [wiki:Oscilloscope, wiki:Controls, zoyi:vertical, zoyi:probe, src:include/openosc/acquisition/ranges.hpp, src:include/openosc/ui/scope/display_scale.hpp, locales/en.json], open: ["ZT-703S: no manufacturer manual is among the sources, so its position offset and its scale for each probe ratio are not given.", "The channel panel rows are named from locales/en.json. The emulator cannot reach the channel panel, so their order on the screen has not been seen."]}
+          - {id: horizontal, title: Time per division, brief: "Time base, position, sample rate and record length in plain words, the memory label.", sources: [wiki:Oscilloscope, wiki:Performance-Profiles, wiki:Controls, src:include/openosc/acquisition/timebases.hpp, src:include/openosc/acquisition/sample_plan.hpp, locales/en.json], open: ["The emulator cannot change the time per square or the record memory, so no picture shows this section. The record memory choices (64K, 128K, 256K, 512K) are from the wiki; their screen text has not been seen.", "The Deep memory choices are from the wiki. The label <512K is from the wiki and the status bar, not from a picture."]}
+          - {id: zoom-pan, title: Zoom and pan, brief: "Looking inside one capture.", sources: [wiki:Oscilloscope, wiki:Controls, wiki:Settings-Menu, locales/en.json], open: ["The emulator cannot reach Zoom and Pan, so no picture shows the card, the zoom note or the F2 reset. Their words come from locales/en.json and the wiki.", "The text ZOOM all is from the wiki; the screen text was not seen."]}
+          - {id: roll, title: Slow signals and Roll mode, brief: "When the sweep is slower than you can wait.", sources: [wiki:Oscilloscope, wiki:Controls, src:include/openosc/acquisition/timebases.hpp, locales/en.json], open: ["The status word ROLL / GAP appears in the source, but the sources do not say when it appears or what a gap means.", "The emulator does not draw a rolling picture, so no picture shows Roll."]}
+          - {id: performance, title: Performance profiles, brief: "The three profiles, what each trades, interleave on this model.", sources: [wiki:Performance-Profiles, wiki:Supported-Devices, wiki:Oscilloscope, src:include/openosc/board/capabilities.hpp, src:src/ui/settings/properties.cpp, locales/en.json], open: ["The Run mode and Interleave CH1 lists are not in any picture; their words come from locales/en.json and the wiki.", "The ZT-706S automatic interleave rule (10 or 25 ns per square, 280 MHz profile) is from the wiki and a source comment. The maintainer has not measured it on a ZT-706S.", "The 360/90 profile warning is the wiki statement. No hardware test is cited for it."]}
       - id: scope-trigger
         title: Making the picture stand still
         brief: Chapter text. A rolling, flickering picture is the first wall every beginner hits. The trigger is the cure; explain it once with one picture before any menu.
         sections:
-          - {id: edge, title: The edge trigger, brief: "Level, slope, source. The level marker. Too high, too low, just right, each with a screenshot.", sources: [wiki:Oscilloscope, docs/SCOPE_TRIGGERS.md]}
-          - {id: modes, title: "Auto, Normal and Single", brief: "Which mode for a repeating signal, a rare event, a one-off.", sources: [docs/SCOPE_TRIGGERS.md]}
-          - {id: pretrigger, title: Seeing what happened before, brief: "Pretrigger position and why a scope can show the past.", sources: [docs/SCOPE_TRIGGERS.md]}
+          - {id: edge, title: The edge trigger, brief: "Level, slope, source. The level marker. Too high, too low, just right, each with a screenshot.", sources: [wiki:Oscilloscope, docs/SCOPE_TRIGGERS.md], open: ["No screenshot of the trigger level above the wave (too high) or below it (too low): the emulator cannot move the trigger level", "The emulator pictures put the trigger-point marker at the left edge; the instrument default is a quarter of the way across"]}
+          - {id: modes, title: "Auto, Normal and Single", brief: "Which mode for a repeating signal, a rare event, a one-off.", sources: [docs/SCOPE_TRIGGERS.md], open: ["No screenshot of the WAIT, SGL WAIT, SINGLE or AUTO badges: the emulator always shows TRIG'D or STOP"]}
+          - {id: pretrigger, title: Seeing what happened before, brief: "Pretrigger position and why a scope can show the past.", sources: [docs/SCOPE_TRIGGERS.md], open: ["No screenshot of the pretrigger message or of the trigger-point marker away from the left edge: the emulator cannot change the pretrigger"]}
           - {id: advanced, title: "Pulse width, runt, rise time and video", brief: "One paragraph and one example each; refer to the trigger guide for every option.", sources: [docs/SCOPE_TRIGGERS.md]}
       - id: scope-measure
         title: Measuring with the oscilloscope
         sections:
-          - {id: readouts, title: Automatic measurements, brief: "Frequency, period, peak to peak and the rest; choosing readouts; when a readout lies.", sources: [wiki:Oscilloscope]}
-          - {id: cursors, title: Cursors, brief: "Time and voltage cursors as rulers.", sources: [wiki:Oscilloscope]}
-          - {id: counter, title: The frequency counter, brief: "Hardware counter versus on-screen estimate.", sources: [wiki:Oscilloscope]}
-          - {id: math-fft, title: MATH and FFT, brief: "Adding and subtracting channels; what a spectrum is and one worked example.", sources: [wiki:Oscilloscope]}
-          - {id: xy-reference, title: "XY mode, reference traces and persistence", brief: "What each is for, one example each.", sources: [wiki:Oscilloscope]}
+          - {id: readouts, title: Automatic measurements, brief: "Frequency, period, peak to peak and the rest; choosing readouts; when a readout lies.", sources: [wiki:Oscilloscope], open: ["No screenshot of readouts with values, of the second readout page or of the MEASUREMENTS menu: the emulator computes no readouts and cannot open panels"]}
+          - {id: cursors, title: Cursors, brief: "Time and voltage cursors as rulers.", sources: [wiki:Oscilloscope], open: ["No screenshot of time cursors or voltage cursors on a waveform; only level cursors appear, on the FFT screen picture"]}
+          - {id: counter, title: The frequency counter, brief: "Hardware counter versus on-screen estimate.", sources: [wiki:Oscilloscope], open: ["No screenshot of the counter overlay or the FC readout", "Whether the hardware counter needs the trigger level inside the signal (src/acquisition/frontend.cpp sets one comparator reference from the trigger level); no source says, so the text does not"]}
+          - {id: math-fft, title: MATH and FFT, brief: "Adding and subtracting channels; what a spectrum is and one worked example.", sources: [wiki:Oscilloscope], open: ["No screenshot of the MATH trace or of the FFT settings panel: neither the emulator nor the screen test draws them"]}
+          - {id: xy-reference, title: "XY mode, reference traces and persistence", brief: "What each is for, one example each.", sources: [wiki:Oscilloscope], open: ["No screenshot of XY, a reference trace or persistence: the emulator cannot select them"]}
       - id: scope-decode
         title: Reading digital buses
         sections:
-          - {id: what-decoding, title: What a decoder does, brief: "From wiggles to bytes. Which bus is which, by what you are likely to meet (Arduino serial, I2C sensors, SPI displays).", sources: [wiki:Protocol-Decoders]}
-          - {id: uart, title: Serial (UART), brief: "Wiring, baud rate detection, a decoded line of text.", sources: [wiki:Protocol-Decoders]}
-          - {id: i2c-spi, title: I2C and SPI, brief: "Two worked examples.", sources: [wiki:Protocol-Decoders]}
-          - {id: others, title: The other decoders, brief: "CAN, LIN, 1-Wire, Modbus, DMX512, WS2812, infrared, MDIO: one paragraph and the settings that matter for each.", sources: [wiki:Protocol-Decoders, docs/DECODER_RS485_DMX512.md]}
+          - {id: what-decoding, title: What a decoder does, brief: "From wiggles to bytes. Which bus is which, by what you are likely to meet (Arduino serial, I2C sensors, SPI displays).", sources: [wiki:Protocol-Decoders], open: ["The status codes and details lines are read from src/decode/table_text.cpp; only the table and split view appear on screen pictures", "The split-view picture is a screen-test fixture: it shows the oscilloscope soft-key labels instead of Protocol / View / Jump / Scope, and DONE 8 ev is a test literal"]}
+          - {id: uart, title: Serial (UART), brief: "Wiring, baud rate detection, a decoded line of text.", sources: [wiki:Protocol-Decoders, wiki:USB-and-Remote-Mode], open: ["No screenshot of Detect baud or of a UART detail view"]}
+          - {id: i2c-spi, title: I2C and SPI, brief: "Two worked examples.", sources: [wiki:Protocol-Decoders, docs/DECODER_RS485_DMX512.md], open: ["No screenshot of an I2C or SPI result; the screen test's table is generic data"]}
+          - {id: others, title: The other decoders, brief: "CAN, LIN, 1-Wire, Modbus, DMX512, WS2812, infrared, MDIO: one paragraph and the settings that matter for each.", sources: [wiki:Protocol-Decoders, docs/DECODER_RS485_DMX512.md, wiki:USB-and-Remote-Mode], open: ["1-Wire, Modbus RTU, WS2812, IR remote and MDIO are not in the wiki; their paragraphs follow the firmware source only, and no source says how well they were tested"]}
       - id: scope-bode
         title: The Bode analyzer
         sections:
-          - {id: what-for, title: What a Bode plot tells you, brief: "Gain and phase against frequency for a filter, explained with an RC low-pass the reader can build from two parts.", sources: [wiki:Bode-Analyzer]}
-          - {id: run, title: Running a sweep, brief: "Wiring, settings, reading the result and the table.", sources: [wiki:Bode-Analyzer]}
+          - id: what-for
+            title: What a Bode plot tells you
+            brief: "Gain and phase against frequency for a filter, explained with an RC low-pass the reader can build from two parts."
+            sources: [wiki:Bode-Analyzer, src:src/application/bode.cpp, src:include/openosc/settings/bode_preferences.hpp, "RC low-pass cutoff 1/(2πRC), stated generally", screenshot bode, locales/en.json]
+          - id: run
+            title: Running a sweep
+            brief: "Wiring, settings, reading the result and the table."
+            sources: [wiki:Bode-Analyzer, zoyi:Signal Generator Operation Guide (PDF p. 25), src:src/application/bode.cpp, src:src/application/data_display.cpp, src:include/openosc/settings/bode_preferences.hpp, screenshot bode-results, screenshot bode-table, locales/en.json]
+            open:
+              - "The screen test's Bode pictures show the oscilloscope's footer labels (Scale CH1, Position, Trigger, Analyze) below the plot, while the source sets Run, Setup, the view and Exit for the Bode screen. The keys in this section follow the source."
+              - "The Bode setup screen itself is not pictured: the screen test has no setup picture, and the emulator does not reach it. The rows are described from the source."
+              - "The wiki's coupling step (set AC by hand, firmware through 0.20.1) is out of date: the firmware sets AC during a sweep (GitHub #87). The text follows the firmware."
+              - "The generator caution is taken from the ZT-706S manual (PDF p. 25). For the ZT-703S no manufacturer manual is available, so its generator limits are missing here."
+              - "Reviewer's suggestion 'test a circuit that has no power supply of its own' is in no source (ZOYI or wiki), so it is not in the text."
+              - "The flat-plot advice (change Start and Stop) follows from the sweep range, not from a measured case."
 
   - title: The signal generator
     chapters:
@@ -287,13 +300,13 @@ parts:
       - id: files
         title: Screenshots and saved data
         sections:
-          - {id: screenshots, title: Screenshots, brief: "Taking one, viewing on the instrument, copying to a computer.", sources: [wiki:Screenshots-and-Captures, wiki:Files-on-the-Device]}
-          - {id: captures, title: Saving waveforms, brief: "CSV and RAW captures, opening one in a spreadsheet.", sources: [wiki:Screenshots-and-Captures]}
+          - {id: screenshots, title: Screenshots, brief: "Taking one, viewing on the instrument, copying to a computer.", sources: [wiki:Screenshots-and-Captures, wiki:Files-on-the-Device], open: ["The screenshot viewer (Settings, Files & USB, Screenshots), Clear screenshots and the Image saved as notice: the emulator cannot reach Settings, so there is no picture. Described from src/application/images.cpp and src/application/screenshot.cpp.", "The Saving screenshot progress notice: no picture; the emulator takes its own screenshots without the notice."]}
+          - {id: captures, title: Saving waveforms, brief: "CSV and RAW captures, opening one in a spreadsheet.", sources: [wiki:Screenshots-and-Captures], open: ["The ANALYZE panel and its Save waveform rows: no picture, because the emulator has no MENU key. The route to ANALYZE is from src/application/instruments/scope_keys.cpp.", "The Waveforms list, Clear waveforms and the free-space messages: Settings cannot be reached in the emulator. Described from src/application/captures.cpp and locales/en.json.", "The CSV and RAW file contents are from src/data/csv.cpp and src/data/recorders.cpp. No sample file from a board is in the sources."]}
       - id: computer
         title: Connecting to a computer
         sections:
-          - {id: usb-modes, title: USB modes, brief: "What each USB controller mode is for and the isolation warning again.", sources: [wiki:USB-and-Remote-Mode]}
-          - {id: remote, title: Remote control, brief: "What SCPI is in one paragraph, the companion apps, where the full reference is.", sources: [wiki:SCPI-Reference, wiki:Third-Party-Applications, docs/SCPI_DESKTOP.md]}
+          - {id: usb-modes, title: USB modes, brief: "What each USB controller mode is for and the isolation warning again.", sources: [wiki:USB-and-Remote-Mode], open: ["The USB controller row and its messages (USB controller enabled, off and Auto): the Settings panel cannot be reached in the emulator. Described from src/application/usb_auto.cpp and include/openosc/usb/auto_policy.hpp.", "The 0.3 second reconnect when the profile changes and the 200/100 profile limit come from the wiki. They were not measured on a board here."]}
+          - {id: remote, title: Remote control, brief: "What SCPI is in one paragraph, the companion apps, where the full reference is.", sources: [wiki:SCPI-Reference, wiki:Third-Party-Applications, docs/SCPI_DESKTOP.md], open: ["The SCPI commands in this section come from the project reference and docs/SCPI_DESKTOP.md. They were not run against a board here.", "The USB Remote screen and its notice (USB Remote off): no picture, because the emulator cannot enter Remote."]}
       - id: settings
         title: Settings
         brief: Chapter text. Hold MENU to open Settings. The sections follow the menu, row by row.
@@ -301,8 +314,20 @@ parts:
       - id: calibration
         title: Calibration
         sections:
-          - {id: when, title: When to calibrate, brief: "What user calibration fixes, what it cannot, and that factory calibration is never touched.", sources: [wiki:Calibration]}
-          - {id: how, title: Running the calibrations, brief: "Each calibration step by step.", sources: [wiki:Calibration]}
+          - id: when
+            title: When to calibrate
+            brief: "What user calibration fixes, what it cannot, and that factory calibration is never touched."
+            sources: [wiki:Calibration, src:include/openosc/calibration/scope_calibration.hpp, src:src/application/data_display.cpp, src:src/calibration/record.cpp, src:src/update/internal_flash.cpp, src:include/openosc/storage/layout.hpp, locales/en.json, screenshot calibration-notice]
+            open:
+              - "The notice picture comes from the firmware's screen test fixture, not from an instrument with a missing factory record. Whether a real instrument shows the same box is not in any source here."
+          - id: how
+            title: Running the calibrations
+            brief: "Each calibration step by step."
+            sources: [wiki:Calibration, zoyi:Safety Instructions (PDF p. 6), locales/en.json, src:src/application/zero_calibration.cpp, src:src/application/settings/actions.cpp, src:src/application/confirmation.cpp, src:src/application/interleave_calibration.cpp, src:src/application/gain_match.cpp]
+            open:
+              - "No picture of the Settings rows: the emulator does not reach them. The steps name the rows and follow the source and the wiki. The on-screen texts are checked against locales/en.json, not against a picture."
+              - "The wiki gives time figures (for example about 15 s for Hardware zero, and 300 s without an answer to a gain prompt). The source does not confirm them here, so they are left out."
+              - "ZT-706S, Interleave offset page: the wiki says it has not been tested on a ZT-706S."
 
   - title: When something goes wrong
     chapters:
@@ -317,8 +342,8 @@ parts:
       - id: reference
         title: Reference
         sections:
-          - {id: specifications, title: Specifications, brief: "This model's specifications in tables, with the source of each figure.", sources: [zoyi:specifications, wiki:Supported-Devices]}
+          - {id: specifications, title: Specifications, brief: "This model's specifications in tables, with the source of each figure.", sources: [zoyi:specifications, wiki:Supported-Devices, wiki:Oscilloscope, wiki:Performance-Profiles, wiki:Signal-Generator, wiki:Multimeter, wiki:FAQ, "src:src/measurement/dmm/ranges.cpp"], open: ["Accuracy notation ±(x%+n) is explained as it is conventionally written; the manufacturer's manual does not define it.", "No source states the bandwidth of the oscilloscope under OpenOSC; the 50 MHz figure is the manufacturer's, for the factory firmware.", "ZT703S: no manufacturer's manual, so accuracy, input ratings, size, weight, battery and environmental limits are missing; meter ranges come from the firmware's range table.", "The ZT706S figures are the manufacturer's for the factory firmware; none were checked against an instrument running OpenOSC."]}
           - {id: key-sheet, title: Key cheat sheet, brief: "One page: every key on every instrument.", sources: [wiki:Controls]}
-          - {id: menu-map, title: Menu map, brief: "Every panel and menu as a tree.", sources: [wiki:Menu-Map]}
+          - {id: menu-map, title: Menu map, brief: "Every panel and menu as a tree.", sources: [wiki:Menu-Map], open: ["Oscilloscope, multimeter and generator rows come from wiki:Menu-Map and are checked only as names against locales/en.json, not against src/ (choices and ranges unchecked). Left out until checked: Analyze Capture rendering rows, the Set level to 50% and Short window f/T rows, CHn visible, and the Decoder protocol rows.", "Recovery rows are not listed: their screen texts are not in locales/en.json."]}
           - {id: glossary, title: Glossary, brief: "Every term from the In plain words boxes, alphabetically.", sources: []}
           - {id: licence, title: Licence and credits, brief: "OpenOSC GPL-3.0, the fonts' OFL, the manual's licence, how to contribute.", sources: [LICENSE, CONTRIBUTING.md]}

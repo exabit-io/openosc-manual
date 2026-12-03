@@ -27,9 +27,27 @@ shots:
   scope-first-look:
     keys: "m"
     alt: The oscilloscope screen with a yellow sine wave on channel 1 and a blue square wave on channel 2.
+  trig-edge-just-right:
+    keys: "m,Down,Down,Down,Down,Down,Down"
+    alt: The oscilloscope screen with a steady yellow sine wave on channel 1 and a blue square wave on channel 2, both standing still. The status badge at the top left reads TRIG'D. A small yellow triangle on the right edge marks the trigger level, and a small yellow triangle above the grid marks the trigger point.
   safety-current-a:
     keys: "3"
     alt: The multimeter screen set to DC current on the large jack. The line above the reading, next to DC, names the jacks to use, COM and 10A.
+  trig-panel:
+    tool: screens
+    screen: scope-trigger
+    alt: The TRIGGER panel, page 1 of 2, with the rows Type set to Edge, Source CH1, Edge Rising, Level 0V and Mode Auto, and More at the bottom. The Trigger card under the third key is lit and reads CH1 AUTO.
+  meas-fft:
+    tool: screens
+    screen: scope-fft-gen
+    alt: The FFT view, stopped. Thin spikes stand along the bottom, the tallest near the left. A line near the top reads FFT CH1 DC Hann N2048, with 0Hz at the left and 384kHz at the right, and a level scale from 0 to -80. The boxes above read Pk 8kHz and 38.4kHz/div. Two dashed level lines are marked a and b, and the reading dL -40dB is at the bottom left.
+  meas-ytfft:
+    tool: screens
+    screen: scope-ytfft-gen
+    alt: The Y-T plus FFT view, stopped. A yellow sine wave and a blue square wave fill the grid, and a green spectrum with spikes lies along the bottom of the same grid, scaled from 0Hz to 384kHz.
+  scope-first-hold:
+    keys: "m,h"
+    alt: The oscilloscope screen stopped with HOLD. The status word at the top left reads STOP and the two traces stay still.
   dmm-continuity:
     keys: "2,2"
     alt: The multimeter screen in continuity mode, with a reading in ohms.
@@ -119,3 +137,23 @@ shots:
     tool: screens
     screen: notice
     alt: The oscilloscope screen with NO DATA in the grid and a message box over its lower part. The box reads Factory calibration unavailable, Scope readings use approximate defaults, and Bad settings archived; backup copy restored.
+  decode-panel:
+    tool: screens
+    screen: decoder-panel
+    alt: The DECODER panel, page 1 of 2. A line says Decoder off, the Scope as it is. The rows are Protocol set to Off, View Decoder only, Update Complete and Hysteresis Auto, 10 % of swing, with More at the bottom.
+  decode-table:
+    tool: screens
+    screen: decoder
+    alt: The oscilloscope screen split in two. The waveforms are at the top. Below is a table headed t0,us with the words DONE 8 ev, and rows each giving a time, a pair of dashes, a number and ok. One row is highlighted and marked with an arrow.
+  bode-plot:
+    tool: screens
+    screen: bode
+    alt: The Bode screen from the firmware's screen test, with sample data rather than a measurement. The blue gain curve falls from about 0 dB at the left to about minus 10 dB at the right, and the yellow phase curve falls from 0 degrees to about minus 90 degrees. The frequency runs from 10 Hz to 100 kHz. Cursor A and cursor B are vertical lines, and the top line gives the values at A.
+  bode-results:
+    tool: screens
+    screen: bode-results
+    alt: The Bode Results page before any sweep. Peak gain, the two minus 3 dB points, bandwidth, gain margin and phase margin each show two dashes, and a line below reads No run yet, F1 Run.
+  bode-table:
+    tool: screens
+    screen: bode-table
+    alt: The first of three pages of the Bode table, with columns for the point number, frequency, gain in dB and phase in degrees. Rows 1 to 9 run from 10 Hz to 398 Hz. Row 1 is marked B, and row 8 at 251 Hz is highlighted as cursor A.

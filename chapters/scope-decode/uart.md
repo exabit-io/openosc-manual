@@ -1,0 +1,73 @@
+{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; src:include/openosc/decode/protocols/uart.hpp; src:src/decode/protocols/uart.cpp; src:src/decode/job.cpp; src:src/application/instruments/editor_keys.cpp; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/application/instruments/decoder_keys.cpp; src:src/decode/table_text.cpp; locales/en.json !#}
+**Serial**, or **UART**, sends data down one wire, one bit after another, with no clock wire. Both
+ends must agree on the speed. It is what an Arduino's serial monitor uses. Decode it to see whether your
+board is sending anything, and what.
+
+::: {.callout .jargon}
+**Baud** is the speed of a serial line in bits per second. The usual values include 9600 and 115200.
+:::
+
+### Wiring
+
+1. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. If the board may have a
+   different ground from your computer, unplug the instrument's USB cable and run on battery.
+2. Clip the probe's ground clip to the board's ground.
+3. Touch the probe tip to the sending pin (TX) of the board.
+4. Switch on. Get a steady, readable picture, with a time per division that shows a few characters. See
+   {{ ref("scope-first/auto-setup", "Auto Setup") }}.
+
+### Set up the decoder
+
+1. Press {{ key("F4") }}, choose {{ says("Decoder") }}, then {{ says("Protocol") }} and pick
+   {{ says("UART (TTL)") }}.
+2. Set {{ says("RX line") }} to the channel your probe is on.
+3. Set the speed. The starting values are 115200 baud, 8 data bits, no parity, 1 stop bit, least
+   significant bit first and idle level high. Change the ones that differ for your device.
+
+   ::: {.callout .tip}
+   Select {{ says("Baud") }} and press {{ key("MENU") }}: {{ key("↑") }} and {{ key("↓") }} step
+   through the standard rates, {{ key("←") }} and {{ key("→") }} make fine changes.
+   :::
+
+4. Press {{ key("F4") }} twice: once back to {{ says("ANALYZE") }}, once to the table. Do not press it
+   a third time, because on the table {{ key("F4") }} switches the decoder off.
+
+### Let it find the speed
+
+1. Press {{ key("HOLD") }} to stop on a picture that contains some data.
+2. On the table or split view, press {{ key("F1") }} to open the decoder panel. Do not press
+   {{ key("F4") }} here: on this screen it switches the decoder off. Choose {{ says("Detect baud") }}
+   and press {{ key("MENU") }}.
+3. It says {{ says("measuring") }} with a percentage, then offers a rate with a question mark and
+   {{ says("MENU") }}.
+4. Press {{ key("MENU") }} again to accept it. Nothing is changed until you do. If it cannot be sure,
+   it says {{ says("no sure rate") }}.
+5. Press {{ key("F4") }} once to return to the table.
+
+### Read what was sent
+
+The table puts characters that follow each other closely into one row, with the time of the first and
+a status. A word sent in one go is one row, for example {{ says("48 65 6C 6C 6F") }}, which in ASCII
+spells **Hello**. A character with an error gets a row of its own. A row too long for the table ends in
+{{ says("~") }}.
+
+To see every byte with its letter, select the row with {{ key("↑") }} or {{ key("↓") }} and press
+{{ key("MENU") }}. The details start with the timing and the settings used. Press {{ key("↓") }} until
+you reach the bytes at the end, eight to a line with their characters beside them.
+
+The status column reads {{ says("ok") }} for a good byte. {{ says("PE") }} is a parity error,
+{{ says("FE") }} a framing error and {{ says("BRK") }} a break, a line held low for longer than a
+character.
+
+### When it reads rubbish
+
+- **Every byte is wrong.** The speed or the format does not match. Try {{ says("Detect baud") }}.
+- **Everything is inverted.** Set {{ says("Idle level") }} to {{ says("Low (inverted)") }}.
+- **Nothing at all.** Check the line row. The threshold, the voltage that separates low from high, starts
+  at 1.65 V. If your signal never crosses it, change the threshold row in the decoder panel, labelled
+  {{ says("RX thr CH1") }} for channel 1.
+
+::: {.callout .try}
+Make your board send the same word over and over, stop on it with {{ key("HOLD") }}, open the details
+and scroll down to read the letters.
+:::
