@@ -48,6 +48,16 @@ markings:
 generator_terminals:
   signal: "the flat terminal with an opening, beside the USB socket"
   ground: "the round terminal with a hole, on the other side of the signal terminal from the USB socket"
+generator_terminals_checked: true                # seen on an instrument
+# What was seen at the generator's signal terminal (the owner's photograph, 2026-12-03): one ZT-706S's
+# generator measured by a second ZT-706S, probe switch at X10 and the channel at 10:1. One measurement on
+# one pair of instruments, neither checked against a standard: what to expect, not a specification.
+observed:
+  generator_sine:
+    setting: "5.0 V"                             # generator screen: sine, 1 kHz, "Amplitude 5.0 V, module nominal"
+    peak_to_peak: "5.46 V"                       # the other instrument's Vpp readout
+    lowest: "about 0 V"                          # the wave stands on the zero line: it does not go negative
+    frequency: "0.999 kHz"                       # the other instrument's frequency readout
 probe:                                           # leaflet "P2000 1X&10X Oscilloscope Probe" in the box
   model: P2060
   attenuation: "1X and 10X"
