@@ -310,7 +310,7 @@ parts:
           - id: when
             title: When to calibrate
             brief: "What user calibration fixes, what it cannot, and that factory calibration is never touched."
-            sources: [wiki:Calibration, src:include/openosc/calibration/scope_calibration.hpp, src:src/application/data_display.cpp, src:src/calibration/record.cpp, src:src/update/internal_flash.cpp, src:include/openosc/storage/layout.hpp, locales/en.json, screenshot calibration-notice]
+            sources: [wiki:Calibration, "zoyi:Baseline Calibration (ZT-703S manual, PDF p. 23)", src:include/openosc/calibration/scope_calibration.hpp, src:src/application/data_display.cpp, src:src/calibration/record.cpp, src:src/update/internal_flash.cpp, src:include/openosc/storage/layout.hpp, locales/en.json, screenshot troubleshooting-notice]
             open:
               - "The notice picture comes from the firmware's screen test fixture, not from an instrument with a missing factory record. Whether a real instrument shows the same box is not in any source here."
           - id: how

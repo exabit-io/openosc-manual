@@ -1,4 +1,4 @@
-{#! sources: wiki:Calibration; src:include/openosc/calibration/scope_calibration.hpp; src:src/application/data_display.cpp; src:src/calibration/record.cpp; src:src/update/internal_flash.cpp; src:include/openosc/storage/layout.hpp; locales/en.json; screenshot troubleshooting-notice !#}
+{#! sources: wiki:Calibration; zoyi:Baseline Calibration (ZT-703S manual, PDF p. 23; ZT-706S manual, PDF p. 23); src:include/openosc/calibration/scope_calibration.hpp; src:src/application/data_display.cpp; src:src/calibration/record.cpp; src:src/update/internal_flash.cpp; src:include/openosc/storage/layout.hpp; locales/en.json; screenshot troubleshooting-notice !#}
 The oscilloscope's readings can drift a little from the true value. A grounded input may not sit exactly on
 the zero line, the scale of a range may be slightly off, and the two channels may not agree on one signal.
 The factory has corrected all of these. Calibration lets you make your own corrections on top of the factory
@@ -54,6 +54,9 @@ files in `/openosc/CALIBRATION` on the drive. Those are the corrections describe
 - When a grounded input does not sit on the zero line.
 - When two channels show different readings of one signal.
 
-Switch the instrument on and let it warm up for a few minutes first. Check the probe settings before you
-calibrate: a wrong probe ratio looks like a calibration problem, and it is not one.
+Switch the instrument on and let it warm up for a few minutes first. The manufacturer's manual says the
+instrument is factory-calibrated, and that a baseline offset can come from large changes in temperature or from
+long periods without use. The factory firmware's baseline calibration is a different procedure from the rows here.
+Check the probe settings before you calibrate: a wrong probe ratio looks like a calibration problem, and it is
+not one.
 {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }} explains the ratio.
