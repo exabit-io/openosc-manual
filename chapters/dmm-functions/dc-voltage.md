@@ -41,7 +41,7 @@ the parts of a board; measuring it tells you whether the power is there at all.
 Below the reading you see the lowest, highest and average value since you started. They are useful when a
 supply wobbles, and {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }} explains them.
 
-{{ shot("dmm-statistics", "The statistics view: the reading with its minimum, maximum and average under it.") }}
+{{ shot("dmm-statistics", "The reading with its minimum, maximum and average under it, as on the default screen.") }}
 
 ### The measuring range
 

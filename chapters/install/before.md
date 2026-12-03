@@ -15,7 +15,7 @@ The author takes no responsibility for bricked or damaged devices: you install O
 your own risk.
 :::
 
-{{ board.status }}
+**Test status of the {{ board.label }}.** {{ board.status }}
 
 ### Check which model you have
 

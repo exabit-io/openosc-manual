@@ -2,7 +2,7 @@
 Look here when you want to know what the instrument can do, or whether a difference between two
 readings is bigger than the instrument's own uncertainty.
 
-{{ board.status }}
+**Test status of the {{ board.label }}.** {{ board.status }}
 
 Figures marked *manufacturer* are the manufacturer's, given for the instrument as sold, with the
 factory firmware. OpenOSC is a different program, so not everything listed there may exist, and the

@@ -27,7 +27,9 @@ record. A new profile takes effect after a restart.
   {{ says("Use CH1 Interleave, Auto and 10/25 ns") }}.
 - Enable RUN, and stop the instrument's own generator. Otherwise the screen says
   {{ says("Enable RUN and stop GEN / other operations") }}.
-- Use a generator that gives a clean sine wave from 2 MHz to 66 MHz. The panel cannot check this one.
+- An external signal generator is needed: it gives a clean sine wave from 2 MHz to 66 MHz. The instrument's own
+  sine stops far lower (see {{ ref("reference/specifications", "Specifications") }}). The panel cannot check the
+  generator.
 
 If the input has clipped, the instrument widens the CH1 range, and the panel does not open. The screen says
 {{ says("Reduce sine level or change CH1 scale") }}. Reduce the sine level. The wider range stays until you change
