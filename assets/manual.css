@@ -31,8 +31,13 @@ h1 { font-weight: 800; letter-spacing: -0.01em; }
 h3 { font-weight: 600; }
 .header-section-number { color: var(--link); margin-right: 0.5em; font-variant-numeric: tabular-nums; }
 code, kbd, .key { font-family: var(--mono); }
-code { font-size: 0.92em; background: var(--wash); padding: 0.05em 0.3em; border-radius: 3px; }
-pre { background: var(--wash); padding: 0.8em 1em; border-radius: 4px; break-inside: avoid; font-size: 0.88em; line-height: 1.4; }
+/* Nothing may leave the page: a token longer than the line breaks (tools/pdf.py checks every page). */
+code { font-size: 0.92em; background: var(--wash); padding: 0.05em 0.3em; border-radius: 3px; overflow-wrap: break-word; }
+a { overflow-wrap: break-word; }
+pre { background: var(--wash); padding: 0.8em 1em; border-radius: 4px; break-inside: avoid; font-size: 0.88em; line-height: 1.4; white-space: pre-wrap; overflow-wrap: break-word; }
+/* A block whose lines must not wrap, such as the menu map or a line of a file: ```{.wide}. The type is
+   small enough for 100 characters on one line of an A4 page (the monospace letter is 0.63 em wide). */
+pre.wide { font-size: 0.74em; line-height: 1.36; }
 pre code { background: none; padding: 0; }
 
 /* A key on the instrument, as the reader sees it printed on the case: [MENU]{.key} */
@@ -42,9 +47,13 @@ pre code { background: none; padding: 0; }
   background: #f7f8fa; padding: 0.05em 0.4em 0; margin: 0 0.08em;
 }
 /* A path through menus: [Settings › Display]{.menu} */
-.menu { font-weight: 600; white-space: nowrap; }
+/* It may wrap after an arrow: menu() glues the rest together with no-break spaces. */
+.menu { font-weight: 600; }
 /* What the screen says, quoted exactly. */
 .screen-text { font-family: var(--mono); font-size: 0.9em; background: var(--navy); color: #e8eef7; padding: 0.05em 0.4em; border-radius: 3px; white-space: nowrap; }
+/* A long message, and any message in a table, may wrap at its spaces: kept in one piece it makes a table
+   column wider than the page allows. Each piece keeps its own rounded box. */
+.screen-text.long, td .screen-text, th .screen-text { white-space: normal; overflow-wrap: break-word; box-decoration-break: clone; }
 
 /* Screenshots: the 320 x 240 screen, one CSS pixel per screen pixel, framed like the instrument's bezel. */
 figure { margin: 1.1em 0 1.2em; break-inside: avoid; text-align: center; }
