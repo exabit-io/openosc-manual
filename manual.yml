@@ -253,24 +253,34 @@ parts:
       - id: generator
         title: Making signals
         sections:
-          - {id: what-for, title: What a signal generator is for, brief: "Feeding a known signal into something to see what comes out. Loop it into the oscilloscope as the first exercise.", sources: [wiki:Signal-Generator]}
-          - {id: waveforms, title: Waveform and frequency, brief: "The built-in shapes, setting frequency and duty cycle.", sources: [wiki:Signal-Generator]}
+          - {id: what-for, title: What a signal generator is for, brief: "Feeding a known signal into something to see what comes out. Loop it into the oscilloscope as the first exercise.", sources: [wiki:Signal-Generator, wiki:Controls, wiki:Bode-Analyzer, zoyi:generator, locales/en.json, src:include/openosc/generator/capabilities.hpp, screenshot generator-screen-706, screenshot generator-screen-703], open: ["ZT-703S: the physical generator output jack and how a probe connects to it are not in the sources. The loop-back steps follow the connection the wiki gives for the Bode analyzer."]}
+          - {id: waveforms, title: Waveform and frequency, brief: "The built-in shapes, setting frequency and duty cycle.", sources: [wiki:Signal-Generator, wiki:Controls, src:include/openosc/generator/waveform.hpp, src:include/openosc/generator/capabilities.hpp:18-19, src:src/ui/editors/generator_editor.cpp:133, src:src/application/instruments/generator_keys.cpp, locales/en.json, screenshot generator-wave-706, screenshot generator-wave-703], open: ["Half sine and positive sine: the sources do not describe their exact shape."]}
           - id: level-dac
             title: Output level
             boards: [zt703s]
             brief: DAC level profiles Low, High and Custom on this model.
-            sources: [wiki:Signal-Generator, wiki:Supported-Devices]
+            sources: [wiki:Signal-Generator, wiki:Supported-Devices, src:include/openosc/generator/waveform.hpp, src:include/openosc/generator/capabilities.hpp, locales/en.json, screenshot generator-screen-703, screenshot generator-wave-703]
+            open:
+              - "The output voltage of each level is not in the sources, and the voltage at the output jack has not been measured. The factory labels (2.5 V in the preview) are captions only."
+              - "Low and High: the codes each one uses are not given here."
+              - "The Square out row: which page of the Wave panel holds it is not pictured."
           - id: level-module
             title: Output level
             boards: [zt706s]
             brief: Amplitude in volts in 0.1 V steps on this model, the frequency limit per shape.
-            sources: [wiki:Signal-Generator, wiki:Supported-Devices]
-          - {id: background, title: Keeping the output on, brief: "Background output while you use the scope or meter, and start-up behaviour.", sources: [wiki:Signal-Generator]}
+            sources: [wiki:Signal-Generator, wiki:Supported-Devices, src:include/openosc/generator/capabilities.hpp, src:include/openosc/generator/module_wave.hpp, locales/en.json, screenshot generator-wave-706]
+            open:
+              - "The module output has not been measured on hardware. The amplitude on the screen is nominal, as the source says; the wiki says the levels are nominal pending hardware tests."
+              - "The highest-sine table is from a source comment, not from a measurement. It is nominal."
+          - {id: background, title: Keeping the output on, brief: "Background output while you use the scope or meter, and start-up behaviour.", sources: [wiki:Signal-Generator, wiki:Controls, src:src/ui/application_view.cpp, src:include/openosc/generator/module_output.hpp, locales/en.json, screenshot generator-on-scope], open: ["The Generator at startup row in Settings is not pictured: its choices come from locales/en.json and the wiki."]}
           - id: awg
             title: Your own waveforms
-            boards: [zt703s]
-            brief: Arbitrary waveform playback from a CSV file.
-            sources: [docs/AWG.md]
+            brief: Arbitrary waveform playback from a CSV file, on both models; per-model limits; the ZT706S output has not been run on hardware yet.
+            sources: [docs/AWG.md, wiki:Signal-Generator, locales/en.json, src:include/openosc/generator/waveform.hpp, src:include/openosc/generator/module_wave.hpp, screenshot generator-wave-706, screenshot generator-wave-703]
+            open:
+              - "ZT-706S: the arbitrary output has not been run on hardware yet (docs/AWG.md). Its sample rates and levels are nominal."
+              - "The file list (AWG FILES) and the AWG file row once a file is loaded are not pictured. Their words come from locales/en.json."
+              - "The sample-rate editor for Arbitrary is not pictured."
 
   - title: Files, computers and settings
     chapters:

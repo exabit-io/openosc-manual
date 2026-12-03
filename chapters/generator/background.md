@@ -1,0 +1,66 @@
+{#! sources: wiki:Signal-Generator; wiki:Controls; src:src/ui/application_view.cpp; src:include/openosc/generator/module_output.hpp; locales/en.json; screenshot generator-on-scope !#}
+The generator does not stop when you leave its screen. Its output keeps running while you use the oscilloscope or
+the multimeter, so a signal can be going out while you look at something else. This section explains how to tell
+whether it is running, and what the instrument does when it starts.
+
+**What it is for.** Keeping a test signal going while you measure with the other screens, and knowing when it is on.
+
+**When would I use it.** You are testing a circuit with the generator and you switch to the oscilloscope to watch
+the result. Or you have finished, and you want to be sure the output is off before you connect anything else.
+
+{{ shot("generator-on-scope", "The oscilloscope screen with a small orange sine symbol in the top bar, just left of the memory label. It shows the generator output is on.") }}
+
+### Tell whether the output is on
+
+The output has two signs:
+
+- On the generator screen, the word at the top left reads {{ says("OFF") }} or {{ says("ON") }}.
+- On the oscilloscope screen, a small orange sine symbol appears in the top bar while the generator output is on. It
+  sits just left of the memory label. When the output is off, the symbol is not there.
+
+To turn the output on or off, open the generator screen, then press {{ key("F4") }}. {{ key("HOLD") }} does the same.
+
+1. Hold {{ key("MODE") }} to open the generator screen.
+2. Press {{ key("F4") }}. The word at the top left changes between {{ says("OFF") }} and {{ says("ON") }}.
+3. Tap {{ key("MODE") }} to go back to the oscilloscope. The sine symbol is there while the output is on.
+
+### What happens when you switch the instrument on
+
+By default the output is off after you switch the instrument on. You can change that in
+{{ menu("Settings", "Device", "Power", "Generator at startup") }}.
+
+- **{{ says("Off") }}** is the default. The output is off after power-on.
+- **{{ says("Restore last") }}** turns the output on again if you last switched it on before you turned the
+  instrument off.
+
+### The probe reference square
+
+When the output is off and the oscilloscope is the screen you are using, the instrument drives a 1 kHz square
+wave out of the generator output. It is there so that you can check a probe, and it is not the wave you set. The
+two models do this in the way described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
+If you see a square wave on the output when you did not turn the output on, this is the reason.
+{% if board.id == "zt706s" %}
+On the ZT-706S this is the firmware's reference square as described in the first-signal section. The OpenOSC maintainer
+has not confirmed it on a ZT-706S: the test was made on a ZT-703S.
+{% endif %}
+
+{% if board.id == "zt703s" %}
+### The sample rate with the DAC
+
+While the generator streams from its DAC, the highest sample rate of the oscilloscope is halved. The oscilloscope
+shows the note {{ says("GEN on DAC: Scope max sample rate /2 while it runs") }} while this is so.
+{% endif %}
+
+### When it goes wrong
+
+- **A square wave is still on the output after you switched the output off.** With the output off and the oscilloscope
+  on screen, the instrument puts its 1 kHz probe reference square on the output. It is not your signal. The sine symbol
+  in the top bar is gone, which shows that your signal is off.
+- **The output is on after you switched the instrument on.** Check {{ menu("Settings", "Device", "Power", "Generator at startup") }}.
+  It may be set to {{ says("Restore last") }}.
+
+::: {.callout .try}
+Turn the output on, tap {{ key("MODE") }} to see the oscilloscope, and find the sine symbol in the top bar. Then hold
+{{ key("MODE") }} to go back to the generator, press {{ key("F4") }} to turn the output off, and tap
+{{ key("MODE") }} again. The symbol should be gone.
+:::

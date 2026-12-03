@@ -1,0 +1,62 @@
+{#! sources: wiki:Signal-Generator; wiki:Supported-Devices; src:include/openosc/generator/capabilities.hpp; src:include/openosc/generator/module_wave.hpp; src:src/generator/module_wave.cpp:20-31; locales/en.json; screenshot generator-wave-706 !#}
+On the ZT-706S, the output level is an amplitude: the height of the wave, set in volts. You set it in steps of
+0.1 V. The instrument shows the amplitude on the Wave panel and in the Params card, and the figures on the screen
+are the module's nominal values.
+
+{{ board.status }}
+
+**What it is for.** Setting how tall the output wave is, so that a circuit gets the size of signal you want.
+
+**When would I use it.** You need a particular input level for a circuit or a probe check, rather than just any
+signal.
+
+{{ shot("generator-wave-706", "The Wave panel of the generator on the ZT-706S. Amplitude reads 3.0 V (max 5.0) nominal.") }}
+
+::: {.callout .jargon}
+**Amplitude** is the height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen
+is the nominal figure for the module. It has not been measured on hardware, so read the true size from the oscilloscope.
+:::
+
+### Set the amplitude
+
+1. Press {{ key("F1") }} to open the Wave panel.
+2. Choose the **Amplitude** row with {{ key("↑") }} or {{ key("↓") }}.
+3. Press {{ key("MENU") }} to start editing the number.
+4. Press {{ key("←") }}, {{ key("→") }}, {{ key("↑") }} or {{ key("↓") }} to step the value. Each step is 0.1 V.
+5. Press {{ key("MENU") }} to keep the value. Press {{ key("F4") }} to put back the value you had before.
+
+The amplitude can be set from 0 V to 5 V. The limit depends on the shape, and the Amplitude row shows the highest value
+for the shape as the max figure next to it. A sine can go to 5 V only below 1 MHz. Triangle, half sine and positive sine
+go to 5 V below 1 MHz and to 4 V from 1 MHz up. Sawtooth is limited to 4 V. A square can go to 5 V.
+
+### The highest sine depends on the amplitude
+
+The module cannot make every sine at every amplitude. The higher the amplitude, the lower the highest sine
+frequency. These are the module's nominal figures, which the source gives and the maintainer has not measured:
+
+| Amplitude | Highest sine frequency |
+| --- | --- |
+| 3.0 V or less | 10 MHz |
+| 3.5 V | 9.52 MHz |
+| 4.0 V | 6.90 MHz |
+| 5.0 V | 995 kHz |
+
+If the amplitude is above the limit for the frequency you have set, the instrument lowers the amplitude to the limit and
+says so with the note {{ says("Amplitude clamped to shape limit") }}.
+
+### Duty
+
+The duty of a square wave is set in the Params panel, not here. The steps are in
+{{ ref("generator/waveforms", "Waveform and frequency") }}.
+
+### When it goes wrong
+
+- **The amplitude is smaller than you set.** The note {{ says("Amplitude clamped to shape limit") }} may be on the
+  screen. The frequency you chose is too high for that amplitude. Lower the frequency or the amplitude.
+- **The wave on the oscilloscope is not the size the screen says.** The screen figure is nominal. Measure the wave
+  on the oscilloscope, as in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
+
+::: {.callout .try}
+Set a sine at 1 kHz and an amplitude of 1.0 V. Look at its height on the oscilloscope, then set 2.0 V and look again.
+The second wave should be taller than the first.
+:::
