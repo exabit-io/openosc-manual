@@ -68,8 +68,8 @@ put channel 1's hook on the circuit's input instead: the point marked GEN, not t
 
 {% if board.observed is defined and board.observed.generator_sine is defined %}
 Look at channel 1 first. On this model the wave runs from {{ board.observed.generator_sine.lowest }} up to about the
-amplitude you set, {{ board.observed.generator_sine.setting }}. Its peak-to-peak reading, seen on one instrument, was
-{{ board.observed.generator_sine.peak_to_peak }}. That is what one instrument showed, not a specification.
+amplitude you set, {{ board.observed.generator_sine.setting }}. One instrument read it as
+{{ board.observed.generator_sine.peak_to_peak }} peak to peak: what one instrument showed, not a specification.
 {% else %}
 Look at channel 1 first.
 {% endif %}
@@ -87,7 +87,7 @@ either board.
 
 ### Stay safe while you build
 
-- Use only the 9 V battery or the instrument's own generator. No circuit here needs mains, and nothing from a wall socket
+- Use only the 9 V battery, a USB power bank for the small computer board, or the instrument's own generator. No circuit here needs mains, and nothing from a wall socket
   belongs on a breadboard. See {{ ref("safety/battery", "Battery and charging") }}.
 - The instrument's USB port is not isolated from its measurement inputs. Before you connect a computer, read
   {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} and {{ ref("computer/usb-modes", "USB modes") }}.
