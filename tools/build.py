@@ -5,7 +5,8 @@
   python3 tools/build.py --board zt703s --formats html   # only the web page
   python3 tools/build.py --all --release                 # every board; unwritten sections fail the build
 
-Needs: git, gcc, g++ and libx11-dev (the emulator), pandoc 3.x, and `pip install jinja2 pyyaml weasyprint==70.0`.
+Needs: git, gcc, g++ and libx11-dev (the emulator), pandoc 3.x, and
+`pip install jinja2 pyyaml weasyprint==70.0 schemdraw==0.19`.
 The firmware comes from tools/openosc.py: the release pinned in openosc.lock, or OPENOSC_ROOT.
 
 What it does, in order:
@@ -106,7 +107,7 @@ class Book:
             "board": self.board, "other_boards": others, "version": self.version,
             "date": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).strftime("%B %Y"),
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
-            "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite,
+            "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite, "the_book": self.book,
             "shopping": self.shopping, "coverage": self.coverage,
         }
 
@@ -184,6 +185,8 @@ class Book:
         """Every pack the circuits need, derived from their parts lists."""
         used = {}
         for name, entry in self.circuits.items():
+            if entry.get("legend"):
+                continue
             for part in list(entry["parts"].values()) + list(entry.get("also", {})) + ["breadboard", "wires"]:
                 used.setdefault(self.parts[part]["buy"], set()).add(name)
         rows = ["| Pack | Search for | Note |", "|----|-----|------|"]

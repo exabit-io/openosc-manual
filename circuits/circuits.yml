@@ -12,6 +12,13 @@ book:
   year: 2015
 
 circuits:
+  symbols:
+    title: The symbols of a circuit drawing
+    drawing: symbols
+    legend: true
+    alt: The symbols used in the circuit drawings, each with its name. A resistor, a capacitor, a capacitor with a plus sign, a coil, a diode, an LED, a transistor, a push button, a battery, the supply symbol, the ground symbol, a joint and a place for a probe.
+    parts: {}
+    book: []
   divider:
     title: A voltage divider
     drawing: divider

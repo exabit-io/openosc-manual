@@ -1,0 +1,19 @@
+{#! sources: circuits/circuits.yml; this manual: safety/limits, safety/usb-not-isolated !#}
+You learn an instrument by measuring things whose answers you already know. This chapter gives you
+{{ circuits | length - 1 }} small circuits to build. Each one is made of a few cheap, standard parts, and
+each one makes the multimeter, the oscilloscope or the generator do something specific. The numbers you
+should read are printed beside the steps, so you can tell at once whether the circuit, the
+instrument or your wiring is at fault.
+
+Take the circuits in order. The first ones need only the multimeter and a battery. The later ones
+build on what the earlier ones taught.
+
+::: {.callout .safety}
+Every circuit here runs from a 9 V battery or from the instrument's own generator. None of them is
+connected to mains, and none may be. Read {{ ref("safety/limits", "What the inputs can take") }} and
+{{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} first.
+:::
+
+Each circuit ends with a note on where *{{ the_book.title }}*, {{ the_book.edition }}, by
+{{ the_book.authors }} ({{ the_book.publisher }}, {{ the_book.year }}) teaches it. That book explains why the circuit behaves as it
+does. This manual only shows you how to see it.

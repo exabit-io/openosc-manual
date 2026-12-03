@@ -71,8 +71,16 @@ def eng(value, unit, digits=3):
 
 def rc_facts(v):
     tau = v["R1"] * v["C1"]
-    return {"tau": eng(tau, "s"), "five_tau": eng(5 * tau, "s"), "cutoff": eng(1 / (2 * math.pi * tau), "Hz"),
-            "cutoff_hz": 1 / (2 * math.pi * tau)}
+    cutoff = 1 / (2 * math.pi * tau)
+
+    def share(ratio):  # how much of the input a low-pass lets through at ratio times the cutoff frequency
+        percent = 100 / math.sqrt(1 + ratio ** 2)
+        return f"{percent:.1f}\u00a0%" if percent > 99 else f"{percent:.0f}\u00a0%"
+
+    return {"tau": eng(tau, "s"), "five_tau": eng(5 * tau, "s"), "cutoff": eng(cutoff, "Hz"), "cutoff_hz": cutoff,
+            "tenth": eng(cutoff / 10, "Hz", 2), "ten_times": eng(cutoff * 10, "Hz", 2),
+            "share_tenth": share(0.1), "share_cutoff": share(1), "share_ten_times": share(10),
+            "lag_cutoff": "45°", "bigger_r_cutoff": eng(cutoff / 10, "Hz")}
 
 
 def divider_facts(v):
@@ -238,7 +246,7 @@ def draw_rectifier(d, elm, t):
 
 
 def _supply(d, elm, at, text="+9 V"):
-    d += elm.Vdd().at(at).label(text)
+    d += elm.Vdd().at(at).label(text, ofst=0.25)
 
 
 def draw_astable(d, elm, t):
@@ -362,7 +370,7 @@ def _opamp(d, elm, t):
         d += elm.Label().at(getattr(amp, anchor)).label(pin, ofst=offset, fontsize=9.5, color=MUTED)
     top, bottom = (amp.vd, amp.vs) if amp.vd[1] > amp.vs[1] else (amp.vs, amp.vd)
     d += elm.Line().at(top).up().length(0.5)
-    d += elm.Vdd().label("+9 V  (pin 8)", fontsize=10.5)
+    d += elm.Vdd().label("+9 V  (pin 8)", fontsize=10.5, ofst=0.25)
     d += elm.Line().at(bottom).down().length(0.4)
     d += elm.Ground().label("pin 4", "right", fontsize=10.5, ofst=(0.25, 0.2))
     return amp
@@ -464,7 +472,30 @@ def draw_serial(d, elm, t):
     d += elm.Dot(open=True).label("ground clips", "right")
 
 
-DRAWINGS = {"divider": draw_divider, "led": draw_led, "rc": draw_rc, "cr": draw_cr, "rectifier": draw_rectifier,
+def draw_symbols(d, elm, t):
+    """A legend: every symbol the drawings use, with its name."""
+    row = [(elm.Resistor, {}, "resistor"), (elm.Capacitor, {}, "capacitor"), (elm.Capacitor, {"polar": True}, "capacitor with\na plus side"),
+           (elm.Inductor2, {}, "coil (inductor)"), (elm.Diode, {}, "diode"), (elm.LED, {}, "LED")]
+    for index, (element, options, name) in enumerate(row):
+        x, y = (index % 3) * 5.2, -(index // 3) * 2.6
+        d += element(**options).at((x, y)).right().label(name, "bottom")
+    y = -5.6
+    d += elm.BjtNpn(circle=True).at((0.6, y)).right().label("transistor", "bottom", ofst=(0, -0.5))
+    d += elm.Button().at((5.2, y)).right().label("push button", "bottom")
+    d += elm.Battery().at((10.4, y)).right().reverse().label("battery", "bottom")
+    y = -8.6
+    d += elm.Vdd().at((1.2, y - 0.6)).label("+9 V", ofst=0.25)
+    d += elm.Label().at((1.2, y - 1.2)).label("to the battery's\nred wire", "bottom")
+    d += elm.Ground().at((6.4, y))
+    d += elm.Label().at((6.4, y - 1.2)).label("ground: to the\nbattery's black wire", "bottom")
+    d += elm.Line().at((10.2, y)).right().length(1.2)
+    d += elm.Dot()
+    d += elm.Line().right().length(1.2)
+    d += elm.Dot(open=True).color(CH2).label("CH2", "right", color=CH2)
+    d += elm.Label().at((11.4, y - 1.2)).label("a joint, and a place\nfor a probe", "bottom")
+
+
+DRAWINGS = {"symbols": draw_symbols, "divider": draw_divider, "led": draw_led, "rc": draw_rc, "cr": draw_cr, "rectifier": draw_rectifier,
             "astable": draw_astable, "oneshot": draw_oneshot, "switch": draw_switch, "amplifier": draw_amplifier,
             "opamp": draw_opamp, "relaxation": draw_relaxation, "tank": draw_tank, "serial": draw_serial}
 

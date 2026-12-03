@@ -1,0 +1,83 @@
+{#! sources: circuits/circuits.yml (timer-astable); tools/circuits.py (astable_facts); book: The Art of Electronics, third edition, section 7.1.3, page 428 (read for the citation; nothing is copied); this manual: scope-trigger/edge, scope-measure/readouts, scope-measure/counter, scope-controls/roll, scope-first/probe !#}
+{% set c = circuits["timer-astable"].facts %}
+The 555 is a small chip that makes pulses. Wired like this, it needs no input: it switches its output
+on and off by itself for as long as it has power. Two resistors and one capacitor set how fast.
+
+**What it teaches.** Triggering on a signal that is not the generator's, reading frequency and duty
+from the screen, and watching two points of one circuit at the same moment.
+
+{{ circuit("timer-astable", "A 555 timer that runs by itself. The numbers beside the chip are its pin numbers. Channel 1 shows the output, and channel 2 shows the capacitor that sets the timing.") }}
+
+### What you need
+
+{{ bom("timer-astable") }}
+
+### Build it
+
+A chip in this form has a notch or a dot at one end. With the notch at the top, pin 1 is at the top
+left. The numbers run down the left side and back up the right side, so pin 8 faces pin 1.
+
+1. Push the 555 into the breadboard across the gap in the middle, so that no two pins share a row.
+2. Join pin 8 and pin 4 to the row for +9 V. Join pin 1 to the ground row.
+3. Put **R1** between +9 V and pin 7, and **R2** between pin 7 and pin 6.
+4. Join pin 6 to pin 2 with a wire.
+5. Put **C1** between pin 2 and ground, and **C2** between pin 5 and ground.
+6. Clip the channel 1 probe to pin 3 and the channel 2 probe to pin 2. Clip both ground clips to the
+   ground row.
+7. Connect the battery last: its red wire to the +9 V row, its black wire to the ground row.
+
+### Measure it
+
+1. Set both channels to match the switch on your probes, as in
+   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}, and let Auto Setup find the picture.
+2. Trigger on channel 1, as in {{ ref("scope-trigger/edge", "The edge trigger") }}. The picture stands still.
+3. Read the frequency and the duty of channel 1, as in
+   {{ ref("scope-measure/readouts", "Automatic measurements") }}.
+4. Look at channel 2. The capacitor's voltage climbs while the output is high and falls while it is low.
+
+| What | Worked out from the parts |
+|-----|-----|
+| Frequency | {{ c.frequency }} |
+| One cycle | {{ c.period }} |
+| Output high for | {{ c.high }}, which is {{ c.duty }} of the cycle |
+| Output low for | {{ c.low }} |
+| Capacitor swings between | about {{ c.third }} and {{ c.two_thirds }}, a third and two thirds of the battery's voltage |
+
+Expect your frequency to be within a fifth of this. The capacitor decides most of the difference.
+
+The chip switches its output low when the capacitor reaches two thirds of the supply, and high again
+when it has fallen to one third. With both channels on the screen you can see that happen: each turn of
+channel 2 lines up with an edge of channel 1.
+
+### Count it instead of estimating it
+
+The frequency in the readouts comes from the picture. The frequency counter measures the signal
+itself: see {{ ref("scope-measure/counter", "The frequency counter") }}. Compare the two numbers.
+
+### Slow it down until you can see it
+
+1. Disconnect the battery.
+2. Swap C1 for the 10 µF capacitor. This kind has a plus side and a minus side: the leg beside the
+   stripe is minus and goes to ground.
+3. Put the 1 kΩ resistor and the LED in a chain from pin 3 to ground. The LED's shorter leg goes to
+   ground.
+4. Connect the battery. The LED now blinks: one cycle takes about {{ c.blink_period }}.
+5. A signal this slow suits Roll mode, where the trace moves across the screen like a paper chart:
+   see {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}.
+
+### When it goes wrong
+
+- **Nothing on channel 1.** Check pin 8 and pin 4 at +9 V and pin 1 at ground, with the multimeter on
+  DC volts. Then check that the chip is the right way round.
+- **The output stays high or stays low.** Pin 6 and pin 2 are not joined, or C1 is not connected.
+- **The frequency is far off.** A resistor is the wrong value. Measure R1 and R2 out of the circuit.
+- **The picture will not stand still.** The trigger is on channel 2 or its level is outside the signal.
+- **The chip gets warm.** Disconnect the battery at once. The chip is in backwards or the battery's
+  wires are swapped.
+
+::: {.callout .try}
+Swap R2 for a 100 kΩ resistor. Work out the new frequency before you look: the output is high for
+0.693 × (R1 + R2) × C1 and low for 0.693 × R2 × C1. Then measure it.
+:::
+
+**Read more.** {{ book("timer-astable") }}.

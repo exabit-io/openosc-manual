@@ -135,6 +135,43 @@ in `shots.yml` as `{tool: screens, screen: scope-trigger, alt: "..."}` and use i
 other. A screen neither source reaches has no picture: describe it in words and add the missing screen
 to `open:` in `manual.yml`.
 
+## Practice circuits
+
+The chapter `practice` has one section per circuit of `circuits/circuits.yml`. The circuit's drawing,
+its parts list, its numbers and its citation all come from the data: a section never types a part
+value, a frequency or a page number.
+
+| In the text | Gives |
+| --- | --- |
+| `{{ circuit("rc-lowpass", "Caption.") }}` | the drawing as a numbered figure (drawn by `tools/circuits.py`) |
+| `{{ bom("rc-lowpass") }}` | the parts list as a table |
+| `{% set c = circuits["rc-lowpass"].facts %}` then `{{ c.cutoff }}` | a number worked out from the part values, with its unit |
+| `{{ book("rc-lowpass") }}` | where the book teaches the circuit: section, title, printed page |
+| `{{ shopping() }}`, `{{ coverage() }}` | the shopping list; the table of which circuit exercises which section |
+
+`python3 tools/circuits.py` draws every circuit to `build/circuits/` and prints every fact. A number you
+need that is not among the facts is added to the circuit's function in `tools/circuits.py`, not typed.
+
+A circuit section has this order (see `chapters/practice/rc-lowpass.md` and `timer-astable.md`): two or
+three sentences on what the circuit is; **What it teaches**; the drawing; **What you need** with the
+parts list; **Build it**, numbered, naming every part as the drawing does; one or more **Measure it**
+parts, numbered, each ending in what the reader should see, with the numbers from the facts; **When it
+goes wrong**; one thing to try; **Read more** with the citation.
+
+- **Link, do not repeat.** How to start a Bode plot, set the trigger or read a readout is in its own
+  section. Name the section with `ref()` and say only what is particular to this circuit.
+- **Say how exact the number is.** Resistors of the packs are within a hundredth of their value.
+  Ceramic and electrolytic capacitors can be a fifth away, and a battery is rarely exactly 9 V.
+- **The book is cited, never copied.** *The Art of Electronics* is under copyright. No figure, no
+  sentence, no table and no component value from one of its figures goes into this repository, and
+  neither does the book file. The circuits here are standard ones with values of our own; the book is
+  where the reader learns why they work. Cite the printed page (the page of the PDF minus 33).
+- **Safe by construction.** Every circuit runs from a 9 V battery or from the instrument's generator.
+  A circuit that needs anything else does not belong in this chapter.
+- **A new circuit** needs an entry in `circuits/circuits.yml` (parts, `book`, `exercises`, `alt`), its
+  parts in `circuits/parts.yml`, a drawing function and, for its numbers, a facts function in
+  `tools/circuits.py`, and a section in `manual.yml`. Look at the drawing before you describe it.
+
 ## Finishing a section
 
 - `python3 tools/build.py --all --formats html` builds without an error or a new warning, and

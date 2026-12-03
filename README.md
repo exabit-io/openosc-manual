@@ -17,7 +17,7 @@ Status: work in progress. The pipeline builds both manuals; most sections are no
 
 ```sh
 sudo apt-get install git gcc g++ libx11-dev pandoc      # pandoc 3.x
-pip install jinja2 pyyaml weasyprint==70.0
+pip install jinja2 pyyaml weasyprint==70.0 schemdraw==0.19
 python3 tools/build.py --board zt706s                   # web page, A4 PDF, Letter PDF
 python3 tools/build.py --all --release                  # every board; a missing or stale section fails
 ```
