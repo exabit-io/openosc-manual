@@ -35,14 +35,14 @@ Check before you go on: C2's plus leg faces the generator.
 
 1. Set the generator to a sine wave of {{ c.f_fast }}, as in
    {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on.
-   {% if board.id == "zt703s" %}On the ZT-703S, use the highest level, as in
+   {% if board.id == "zt703s" %}On the ZT-703S, choose the {{ says("High") }} profile, as in
    {{ ref("generator/level-dac", "Output level") }}.
    {% else %}On the ZT-706S, set the amplitude {% if board.observed is defined and board.observed.generator_sine is defined %}to {{ board.observed.generator_sine.setting }}{% else %}high{% endif %}, as in
    {{ ref("generator/level-module", "Output level") }}.
    {% endif %}
 2. Look at channel 1 first. Set both channels to DC coupling, as in
    {{ ref("scope-controls/vertical", "Open the channel panel") }}. Set channel 2's probe to X10 and the channel's probe ratio to {{ says("10:1") }}, as in
-   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}: an X1 probe would load R1 by about a tenth.
+   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}: an X1 probe would load R1; X10 loads it far less.
 3. Put the channel 1 probe on the free leg of C2: the generator's wave before C2.
    {% if board.id == "zt703s" %}On the ZT-703S nobody on this project has measured where it sits: note where it is before you move the probe.
    {% else %}On the ZT-706S it should stand on the zero line and not go below it.
