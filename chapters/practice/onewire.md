@@ -1,0 +1,72 @@
+{#! sources: circuits/circuits.yml (onewire); tools/circuits.py (onewire facts, read from circuits/sketches/onewire/onewire.ino); book: The Art of Electronics, third edition, section 15.8.1, page 1079 (read for the citation; nothing is copied); this manual: scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-controls/vertical, scope-controls/zoom-pan, files/captures, safety/usb-not-isolated !#}
+{% set c = circuits["onewire"].facts %}
+A DS18B20 is a temperature sensor that talks on one wire. The board pulls that wire low to start each
+exchange, and the sensor answers on the same wire. The board sends commands and reads back the sensor's
+memory, which holds the temperature. The decoder shows the traffic, as in
+{{ ref("scope-decode/what-decoding", "What decoding does") }}.
+
+**What it teaches.** How one data wire carries a conversation in both directions: the reset that starts it,
+the command bytes, and the reply.
+
+{{ circuit("onewire", "An Arduino Nano powered from a USB power bank, and a temperature sensor. The board's 5 volt pin goes to the sensor's supply leg, its ground pin to the sensor's ground leg, and pin D2 to its data leg. A resistor holds the data wire high. Channel 1 looks at the data wire.") }}
+
+### What you need
+
+{{ bom("onewire") }}
+
+You also need both probes, the board's USB cable and a USB power bank.
+
+::: {.callout .safety}
+The instrument's USB port is not isolated. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}
+first, and run the instrument on its battery, with its USB cable out, for every measurement here.
+:::
+
+### Build it
+
+1. Install the OneWire library, by Paul Stoffregen, from Arduino's Library Manager. Load the sketch onewire from
+   a computer, as in {{ ref("practice/sketches", "The sketches") }}.
+2. Unplug the board from the computer before you push the sensor in. Hold the sensor with its flat face towards
+   you and its legs down. Push it into the breadboard: its left leg goes to GND, its middle leg (the data leg)
+   to pin D2, and its right leg to 5V. If it gets hot, unplug the board at once: the sensor is the wrong way round.
+3. Put **R1** between the row of the data leg and the 5V row.
+4. Plug the board back into the computer, and set the Serial Monitor to {{ c.monitor_baud }} baud. It prints a
+   temperature. The text "No sensor found" means the wiring is wrong.
+5. Unplug the board from the computer, and plug it into the power bank, as in
+   {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
+6. Clip the channel 1 probe to the data row, and its ground clip to the GND pin.
+
+### Measure it
+
+1. Set the volts per division so that the whole swing of the data wire, from its low level to its high one,
+   fills most of the screen, as in {{ ref("scope-controls/vertical", "Vertical") }}. Set the time per division so
+   that a whole exchange fits, as in {{ ref("scope-controls/horizontal", "Time per division") }}. The reset alone
+   lasts {{ c.reset }}.
+2. Set the trigger to a pulse that is low for longer than a reset, as in
+   {{ ref("scope-trigger/advanced", "Pulse width") }}: polarity {{ says("Negative") }}, time
+   {{ says("More than") }} with the lower limit at {{ c.reset_limit }}, and the level in the middle of the swing.
+   The sensor's answer is shorter, so only the reset fires.
+3. Choose {{ says("Normal") }} mode, as in {{ ref("scope-trigger/modes", "The trigger modes") }}. The trigger fires
+   at the end of the reset, so set the pretrigger, as in {{ ref("scope-trigger/pretrigger", "Pretrigger") }}, so
+   that the reset is still on the screen to the left of the trigger point.
+4. Open the decoder with protocol 1-Wire and the data line on channel 1, as in
+   {{ ref("scope-decode/others", "1-Wire") }}. Each row is one exchange, starting at a reset.
+5. Read one capture at a time. Each capture shows one of two exchanges. One starts with {{ c.skip }} and
+   {{ c.convert }}, which asks the sensor to start a reading. The other starts with {{ c.skip }} and {{ c.read }},
+   and nine bytes come back. The board waits between them, so one capture shows one or the other.
+6. Zoom in on one reset and the sensor's answer, as in {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}.
+7. Save one exchange as a waveform, as in {{ ref("files/captures", "Saving a waveform") }}, to look at later on
+   a computer.
+
+**When it goes wrong.**
+
+- **"No sensor found" in the Serial Monitor.** A leg is in the wrong place, or R1 is missing.
+- **"Read error" in the Serial Monitor.** The check byte failed, which points to a loose leg or a missing R1.
+- **No rows in the decoder.** The data wire is not on channel 1, or the reset is not on the screen. Check the
+  pretrigger.
+
+::: {.callout .try}
+Take the probe off. Plug the board into the computer, hold the sensor between two fingers, and watch the
+temperature in the Serial Monitor rise. Unplug the computer before you put the probe back on.
+:::
+
+**Read more.** {{ book("onewire") }}.
