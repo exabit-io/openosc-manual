@@ -245,12 +245,12 @@ parts:
           - id: run
             title: Running a sweep
             brief: "Wiring, settings, reading the result and the table."
-            sources: [wiki:Bode-Analyzer, zoyi:Signal Generator Operation Guide (PDF p. 25), src:src/application/bode.cpp, src:src/application/data_display.cpp, src:include/openosc/settings/bode_preferences.hpp, screenshot bode-results, screenshot bode-table, locales/en.json]
+            sources: [wiki:Bode-Analyzer, "zoyi:Signal Generator Operation Guide (ZT-706S manual, PDF p. 25)", "zoyi:Safety Instructions (ZT-703S manual, PDF pp. 5-6)", src:src/application/bode.cpp, src:src/application/data_display.cpp, src:include/openosc/settings/bode_preferences.hpp, screenshot bode-results, screenshot bode-table, locales/en.json]
             open:
               - "The screen test's Bode pictures show the oscilloscope's footer labels (Scale CH1, Position, Trigger, Analyze) below the plot, while the source sets Run, Setup, the view and Exit for the Bode screen. The keys in this section follow the source."
               - "The Bode setup screen itself is not pictured: the screen test has no setup picture, and the emulator does not reach it. The rows are described from the source."
               - "The wiki's coupling step (set AC by hand, firmware through 0.20.1) is out of date: the firmware sets AC during a sweep (GitHub #87). The text follows the firmware."
-              - "The generator caution is taken from the ZT-706S manual (PDF p. 25). For the ZT-703S no manufacturer manual is available, so its generator limits are missing here."
+              - "The voltage caution for the generator output is from the ZT-706S manual (PDF p. 25). The ZT-703S manual does not give it, and gives no voltage limit for the port. Its serial-output note (PDF p. 32) gives the ground of that port as the probe's ground."
               - "Reviewer's suggestion 'test a circuit that has no power supply of its own' is in no source (ZOYI or wiki), so it is not in the text."
               - "The flat-plot advice (change Start and Stop) follows from the sweep range, not from a measured case."
 
