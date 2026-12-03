@@ -36,6 +36,7 @@ The same commands run in CI and in a local session, so the agent can work in eit
 | Own repository building against a pinned OpenOSC release (`openosc.lock`, `patches/`) | works |
 | Build: fonts, screenshots, Jinja2, Pandoc, WeasyPrint, both boards, A4 and Letter | works |
 | Page-foot footnotes, cross references with page numbers, numbered figures | works |
+| Page check: every page of every PDF is searched for text or pictures beyond the page (`tools/pdf.py`); the build fails and names page and section | works |
 | Screenshots from the emulator (`keys:`) and from the firmware's screen test (`tool: screens`), declared in `shots.yml` | works: meter and scope screens by keys; 23 fixture screens per board (trigger panel, FFT, decoder, generator, Bode, thermocouple, notice) |
 | Inventory of the Settings menu, per board | works (81 features on the ZT706S) |
 | Derived Settings chapter, work list, stale detection | works |
