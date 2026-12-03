@@ -1,0 +1,90 @@
+{#! sources: circuits/circuits.yml (opamp); tools/circuits.py (opamp_facts: gain, bias and bandwidth from the parts; the low corner from the two capacitors and the bias resistors); book: The Art of Electronics, third edition, cited through book() and read for the citation, nothing copied; this manual: generator/waveforms, generator/background, generator/level-dac, generator/level-module, dmm-functions/dc-voltage, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, scope-bode/run, scope-first/probe !#}
+{% set c = circuits["opamp"].facts %}
+An op-amp is a chip with two inputs and one output. Two resistors around it decide how much bigger its output
+is than its input, and here the wave comes out about {{ c.gain }} times bigger, the same way up. The chip runs
+from one battery, so the wave rides on a middle level, half the supply.
+
+**What it teaches.** How two resistors set the gain of an op-amp, why a single supply needs a bias at half its
+voltage and how a capacitor passes a wave and blocks the steady level.
+
+{{ circuit("opamp", "A non-inverting op-amp amplifier on one supply. The generator's signal is made smaller by R5 and R6, and reaches the plus input through C1. Channel 1 shows the reduced signal, and channel 2 shows the output.") }}
+
+### What you need
+
+{{ bom("opamp") }}
+
+You also need both probes and the multimeter.
+
+The LM358 holds two op-amps; this circuit uses one. Leave the other safe, as step 8 of the build shows.
+
+### Build it
+
+How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+
+1. Push the LM358 across the gap in the breadboard, with its notch at the top. Pin 1 is at the top left and
+   pin 4 at the bottom left. Pin 8 is at the top right.
+2. Join pin 8 to the supply row, and pin 4 to the ground row. Push **C3** between the supply row and the ground row.
+3. Push **R3** from the supply row to a free row, the bias row, and **R4** from the bias row to the ground row.
+   Join the bias row to pin 3.
+4. Push **C1** in with its plus leg in the bias row and its minus leg in a free row, the input row. Push **R6**
+   from the input row to the ground row. Push **R5** with one leg free for the generator and the other in the
+   input row.
+5. Push **R2** from pin 1 to pin 2. Push **R1** from pin 2 to a free row, and **C2** from that row to the ground
+   row, with its plus leg in R1's row.
+6. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of R5.
+7. Clip the channel 1 probe to the input row, where R5, R6 and C1 meet. Clip the channel 2 probe to pin 1.
+   Clip **both** ground clips to the ground row.
+8. Leave the second op-amp safe: join pin 7 to pin 6, and join pin 5 to the bias row. Its output then follows
+   its own input, which is held at the middle, so it sits still.
+9. Connect the battery last: its red wire to the supply row, and its black wire to the ground row.
+
+### Measure it
+
+1. Set the generator to a sine wave of {{ c.f_test }}, as in
+   {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on.
+   {% if board.id == "zt703s" %}The ZT-703S makes its wave from a level profile, and the manufacturer gives no
+   voltage for it. Start with Low. The ZT-703S has no amplitude knob: if channel 1 is much bigger than about
+   {{ c.ch1_target }} peak to peak, change the profile or set Custom codes. See
+   {{ ref("generator/level-dac", "Output level") }}.
+   {% else %}The ZT-706S sets its amplitude in volts, and the amplitude is nominal on this model. Start with a
+   small amplitude. See {{ ref("generator/level-module", "Output level") }}.
+   {% endif %}
+2. Look at channel 1 first. It is the reduced signal, the wave going into pin 3. It should be about
+   {{ c.ch1_target }} peak to peak; a little over is harmless.
+3. Set both channels to AC coupling, as in {{ ref("scope-controls/vertical", "Open the channel panel") }}, and give
+   both the same volts per division, as in {{ ref("scope-controls/vertical", "Change the volts per division") }}.
+4. Look at channel 2. The output sits on the middle level, about {{ c.bias }}, and it is the same shape as channel 1,
+   the same way up. AC coupling takes the middle level out of the picture, so the wave sits on the zero line.
+   Read both peak-to-peak heights with
+   {{ ref("scope-measure/readouts", "Choose the readouts") }}, and divide channel 2 by channel 1. The answer is about
+   {{ c.gain }}, so channel 2 should read about {{ c.out_expected }} peak to peak, and stay under about
+   {{ c.out_limit }} peak to peak.
+5. Press {{ key("MODE") }} to get the multimeter, and set it to DC volts, as in
+   {{ ref("dmm-functions/dc-voltage", "How to measure") }}. Touch the red lead to pin 3, then to pin 1. The black lead
+   stays in the ground row. Both should read about {{ c.bias }}. Press {{ key("MODE") }} to go back to the
+   oscilloscope.
+6. Run a Bode plot as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The low end of the response is about
+   {{ c.low_cutoff }}, so set Start below it. The top is about {{ c.bandwidth }}, so set Stop well above it: the
+   default barely passes it. Keep the level small.
+7. Show the spectrum of channel 2 as in {{ ref("scope-measure/math-fft", "MATH and FFT") }}. With a small level, the
+   output shows one line at the input's frequency. Extra lines mean the output is distorted.
+
+### When it goes wrong
+
+- **Channel 2 shows no wave, and pin 1 reads near 0 V or near the supply on DC volts.** The output is stuck at a
+  rail: the chip is the wrong way round, pin 8 or pin 4 is not on its rail, or pin 2 is not joined to R1 and R2.
+  Check pin 8 on DC volts: it should read the battery's voltage.
+- **Channel 2 shows a square wave, not your sine.** The output is off. The screen sends its test square, and the
+  chip amplifies it. Switch the output on, as in {{ ref("generator/background", "Keeping the output on") }}.
+- **Channel 2 shows no wave, and pin 1 reads about {{ c.bias }} on DC volts.** C1 is not in, so the input gets no
+  signal.
+- **The tops of channel 2 are flat.** The divider should keep the input small, so check R5 and R6 against the
+  drawing.
+- **The output drifts for a second after power-on,** while C2 charges.
+
+::: {.callout .try}
+Replace R2 with a plain wire. The op-amp now copies its input at the same size, which is how a follower works.
+Look at channel 2 against channel 1.
+:::
+
+**Read more.** {{ book("opamp") }}.
