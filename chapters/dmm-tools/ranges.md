@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; wiki:Controls; src:src/measurement/dmm/ranges.cpp; src:src/application/instruments/meter_keys.cpp; src:src/measurement/dmm/meter_commands.cpp; src:src/measurement/dmm/display_prefix.hpp; zoyi:specifications; screenshots dmm-vdc, dmm-ohms, dmm-capacitance, dmm-overload !#}
+{#! sources: wiki:Multimeter; wiki:Controls; src:src/measurement/dmm/ranges.cpp; src:src/application/instruments/meter_keys.cpp; src:src/measurement/dmm/meter_commands.cpp; src:src/measurement/dmm/display_prefix.hpp; zoyi:specifications (ZT-706S manual, PDF p36; ZT-703S manual, PDF p36); screenshots dmm-vdc, dmm-ohms, dmm-capacitance, dmm-overload !#}
 A **range** is the band of values the meter can show at one setting. Each range has a top value, and the meter
 measures and shows numbers up to that value with a fixed number of digits. A small range shows small changes in
 finer steps. A large range shows the same kind of number, but its steps are bigger.
