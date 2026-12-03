@@ -20,8 +20,16 @@ The analyzer refuses to start, and says why, if any of these is missing:
 
 ### Wiring
 
+{% if board.generator_terminals is defined %}
+1. Put a lead with a small hook clip on each generator terminal: one on the signal terminal, {{ board.generator_terminals.signal }},
+   and one on the ground terminal, {{ board.generator_terminals.ground }}. The terminals are shown in
+   {{ ref("tour/jacks", "Jacks and connectors") }}. Connect the signal lead to the circuit's input, and the ground lead to
+   the circuit's ground.
+2. Clip the channel 1 probe to the circuit's input, so that CH1 sees the signal that goes into the circuit.
+{% else %}
 1. Connect the generator output to the circuit's input.
 2. Connect the generator output to CH1 as well. CH1 then sees the signal that goes into the circuit.
+{% endif %}
 3. Connect the circuit's output to CH2.
 
 ::: {.callout .safety}
@@ -79,10 +87,6 @@ On the ZT-703S, the other choices of Drive are Dedicated, Low, High and Custom. 
 When the sweep ends, the plot is on the screen. To reach the rows {{ says("Show plot") }},
 {{ says("Results") }} and {{ says("Save CSV") }}, press {{ key("F2") }}. Those rows appear only after a sweep.
 
-::: {.callout .tip}
-A sweep with fewer points per decade is quicker: set {{ says("Points/decade") }} to 5 and run again.
-:::
-
 ### Read the plot
 
 After a sweep the plot is already on the screen. If you are on the setup rows, press {{ key("F2") }} and
@@ -106,8 +110,8 @@ The cursors A and B mark points. The top line gives the frequency, gain and phas
 
 ### Read the table and the results
 
-The table has one row for each point, with its frequency, gain in dB and phase in degrees. A point marked {{ says("low CH2") }} has too small a response on CH2 to report a phase. A point
-marked {{ says("part avg") }} has fewer good records than you asked for in {{ says("Averages") }}.
+The table has one row for each point, with its frequency, gain in dB and phase in degrees. A point marked
+{{ says("low CH2") }} has too small a response on CH2 to report a phase. A point marked {{ says("part avg") }} has fewer good records than you asked for in {{ says("Averages") }}.
 
 Unusable points show a message, such as {{ says("CH1 clipped") }} or
 {{ says("CH2 clipped") }}. Clipped means the signal is bigger than the range the channel shows. Use a larger
