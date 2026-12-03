@@ -73,7 +73,8 @@ A new gain applies to new captures. A held capture keeps the scale it was taken 
 Match to other channel corrects the gain of one channel so that it reads the same as the other one.
 
 1. Connect both probe tips to one steady square wave. On the ZT-703S, the oscilloscope's probe calibration output
-   is one; on the ZT-706S its use is not confirmed. Join both probe ground clips to the source's ground. For the USB caution, see
+   is one. On the ZT-706S the same square wave has been seen at the GEN port, but its use for this match has not
+   been tested. Join both probe ground clips to the source's ground. For the USB caution, see
    {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 2. Turn both channels on, set DC coupling and RUN, and set the same probe ratio on both channels.
 3. Set the same V/div on both channels, so the square wave is clear on the screen.
