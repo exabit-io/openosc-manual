@@ -5,6 +5,7 @@
 # whose features the circuit exercises (`exercises`; one that only one model has is skipped on the other).
 # `alt` describes the drawing for a reader who cannot see it; {R1} prints the value of R1.
 # `section` names the section of the chapter that shows the circuit, when it is not the circuit's own id.
+# `generator: true` marks a circuit the signal generator feeds: its parts list names the generator's leads.
 # Rules: every circuit runs from a 9 V battery or less. The drawings are our own. The book is cited, never
 # copied: no figure and no sentence of it is in this repository.
 book:
@@ -40,6 +41,7 @@ circuits:
   rc-step:
     title: A capacitor charging through a resistor
     drawing: rc
+    generator: true
     alt: &rc The generator feeds a {R1} resistor. After the resistor a {C1} capacitor goes to ground. Channel 1 looks at the generator's signal and channel 2 at the capacitor. Both ground clips and the generator's ground wire are on the ground point.
     parts: {R1: r-1k, C1: c-100n}
     book: [{section: "1.4.2", title: "RC circuits: V and I versus time", page: "21-22"}]
@@ -47,6 +49,7 @@ circuits:
   rc-lowpass:
     title: A low-pass filter
     drawing: rc
+    generator: true
     alt: *rc
     parts: {R1: r-1k, C1: c-100n}
     book: [{section: "1.7.9", title: "RC lowpass filters", page: "50"}]
@@ -54,6 +57,7 @@ circuits:
   rc-highpass:
     title: A high-pass filter
     drawing: cr
+    generator: true
     alt: The generator feeds a {C1} capacitor. After the capacitor a {R1} resistor goes to ground. Channel 1 looks at the generator's signal and channel 2 at the resistor. Both ground clips and the generator's ground wire are on the ground point.
     parts: {C1: c-100n, R1: r-1k}
     book: [{section: "1.7.8", title: "RC highpass filters", page: "48"}, {section: "1.4.3", title: "Differentiators", page: "25", also: true}]
@@ -61,6 +65,7 @@ circuits:
   pwm:
     title: A voltage made from pulses
     drawing: rc
+    generator: true
     alt: The generator feeds a {R1} resistor. After the resistor a {C1} capacitor, plus side up, goes to ground. Channel 1 looks at the generator's signal and channel 2 at the capacitor. Both ground clips and the generator's ground wire are on the ground point.
     parts: {R1: r-10k, C1: c-1u}
     book: [{section: "13.2.8", title: "PWM as digital-to-analog converter", page: "888"}]
@@ -68,6 +73,7 @@ circuits:
   rectifier:
     title: A rectifier and its smoothing capacitor
     drawing: rectifier
+    generator: true
     alt: The generator feeds a Schottky diode. After the diode a {R1} resistor and a {C1} capacitor, plus side up, both go to ground. Channel 1 looks at the generator's signal and channel 2 at the output. Both ground clips and the generator's ground wire are on the ground point.
     parts: {D1: d-schottky, R1: r-10k, C1: c-1u}
     book: [{section: "1.6.2", title: "Rectification", page: "31"}, {section: "1.6.3", title: "Power-supply filtering", page: "32"}]
@@ -75,6 +81,7 @@ circuits:
   tank:
     title: A coil and a capacitor that ring
     drawing: tank
+    generator: true
     alt: The generator feeds a {R1} resistor. After the resistor a {L1} coil and a {C1} capacitor both go to ground. Channel 1 looks at the generator's signal and channel 2 at the coil and the capacitor. Both ground clips and the generator's ground wire are on the ground point.
     parts: {R1: r-1k, L1: l-1m, C1: c-100n}
     book: [{section: "1.7.14", title: "Resonant circuits", page: "52-53"}]
@@ -82,6 +89,7 @@ circuits:
   transistor-switch:
     title: A transistor as a switch
     drawing: switch
+    generator: true
     alt: The generator drives the base of an NPN transistor through a {R1} resistor. The collector is connected to the 9 volt supply through a red LED and a {R2} resistor, and the emitter to ground. Channel 1 looks at the generator's signal and channel 2 at the collector. The battery is drawn beside the circuit.
     parts: {BT1: bt-9v, Q1: q-npn, R1: r-10k, R2: r-1k, D1: led-red}
     book: [{section: "2.2.1", title: "Transistor switch", page: "73"}]
@@ -89,6 +97,7 @@ circuits:
   amplifier:
     title: A one-transistor amplifier
     drawing: amplifier
+    generator: true
     alt: An NPN transistor on a 9 volt supply. Two resistors, {R1} and {R2}, set the base voltage. The collector has a {R3} resistor to the supply and the emitter a {R4} resistor to ground. The generator's signal is made smaller by a {R5} and a {R6} resistor and reaches the base through a {C1} capacitor. Channel 1 looks at the reduced signal and channel 2 at the collector. The battery is drawn beside the circuit.
     parts: {BT1: bt-9v, Q1: q-npn, R1: r-47k, R2: r-10k, R3: r-4k7, R4: r-1k, R5: r-10k, R6: r-1k, C1: c-1u}
     book: [{section: "2.2.7", title: "Common-emitter amplifier", page: "87"}]
@@ -111,6 +120,7 @@ circuits:
   opamp:
     title: An op-amp amplifier
     drawing: opamp
+    generator: true
     alt: An op-amp on a 9 volt supply. The generator's signal is made smaller by a {R5} and a {R6} resistor and reaches the plus input through a {C1} capacitor. Two {R3} resistors hold the plus input at half the supply. A {R2} resistor from the output to the minus input, and a {R1} resistor with a {C2} capacitor to ground, set the gain. Channel 1 looks at the reduced signal and channel 2 at the output. The battery, with a {C3} capacitor across it, is drawn beside the circuit.
     parts: {BT1: bt-9v, U1: u-opamp, R1: r-10k, R2: r-100k, R3: r-100k, R4: r-100k, R5: r-10k, R6: r-1k, C1: c-1u, C2: c-10u, C3: c-100n}
     book: [{section: "4.2.2", title: "Noninverting amplifier", page: "226"}]

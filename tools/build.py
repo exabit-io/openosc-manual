@@ -174,6 +174,13 @@ class Book:
             rows.append(f"| **{reference}** | {self.parts[part]['name']} | {self.kits[self.parts[part]['buy']]['name']} |")
         for part, count in entry.get("also", {}).items():
             rows.append(f"| {count} more, for the variations | {self.parts[part]['name']} | {self.kits[self.parts[part]['buy']]['name']} |")
+        if entry.get("generator"):
+            # What connects the generator is known only for a model whose board file describes its terminals.
+            if "generator_terminals" in self.board:
+                leads = self.parts["hook-leads"]
+                rows.append(f"| **GEN** | {leads['name']} | {self.kits[leads['buy']]['name']} |")
+            else:
+                rows.append("| **GEN** | The generator's lead: its signal wire and its ground wire | |")
         rows.append(f"| | {self.parts['breadboard']['name']}, {self.parts['wires']['name'].lower()} | {self.kits['breadboard']['name']} |")
         return "\n\n" + "\n".join(rows) + "\n\n"
 
@@ -211,7 +218,8 @@ class Book:
         for name, entry in self.circuits.items():
             if entry.get("legend"):
                 continue
-            for part in list(entry["parts"].values()) + list(entry.get("also", {})) + ["breadboard", "wires"]:
+            leads = ["hook-leads"] if entry.get("generator") and "generator_terminals" in self.board else []
+            for part in list(entry["parts"].values()) + list(entry.get("also", {})) + leads + ["breadboard", "wires"]:
                 used.setdefault(self.parts[part]["buy"], set()).add(name)
         rows = ["| Pack | Search for | Note |", "|----|-----|------|"]
         for kit, entry in self.kits.items():
