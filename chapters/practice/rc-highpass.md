@@ -100,7 +100,7 @@ A sharp edge makes the filter's output spike and then die away.
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 - **The output is much smaller than expected.** The generator's level is low. Look at channel 1 first.
 - **The spikes are not visible.** The time per division is too long. Set it to about the time constant.
-- **Channel 1 shows a square wave at 1 kHz, not your sine.** The generator's output is off, and the screen is
+- **Channel 1 shows a square wave of a frequency you did not set.** The generator's output is off, and the screen is
   sending its test square. Switch the output on, as in
   {{ ref("generator/background", "Keeping the output on") }}.
 
