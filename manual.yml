@@ -76,23 +76,34 @@ parts:
           - id: keys
             title: The keys
             brief: Every key, what a short press and a hold do, as a table and a paragraph of orientation. The F1-F4 labels on screen always say what the key does now.
-            sources: [wiki:Controls]
+            sources: [wiki:Controls, zoyi:Panel Function Keys (PDF p. 11), src:include/openosc/platform/input.hpp, src:include/openosc/input/gestures.hpp, src:src/application/settings_actions.cpp]
           - id: jacks
             title: Jacks and connectors
             brief: Each jack and connector, what plugs into it and for which measurement. The oscilloscope inputs and their probes, the meter jacks, USB.
-            sources: [zoyi:overview, wiki:Multimeter]
+            sources: [zoyi:Main Interface (PDF p. 7), zoyi:Multimeter Input Terminal (PDF p. 28), zoyi:Signal Generator Operation Guide (PDF pp. 24-25), wiki:Multimeter, wiki:USB-and-Remote-Mode, src:include/openosc/measurement/dmm/terminals.hpp]
+            open:
+              - "ZT-703S: the case label has not been seen, so the jack names and their order on this model are from the firmware hint (COM+10A, COM+mA, COM+V), not from the case. Where the jacks sit on the ZT-703S case is in no source here."
+              - "No picture of the jacks: the emulator draws the screens only. The ZT-706S layout is from the manufacturer's photo (PDF p. 7), not a picture of this unit."
           - id: screen
             title: Reading the status bar
             brief: The top line on each instrument, item by item, with one annotated screenshot per instrument.
-            sources: [wiki:Controls]
+            sources: [wiki:Controls, wiki:Oscilloscope, wiki:Multimeter, src:src/ui/screens/scope_status.cpp, src:src/ui/application_view.cpp]
+            open:
+              - "Not pictured: the FPS or sample-rate counter, the L/M/H clock letter, the USB and GEN icons, and every run-state word except TRIG'D. They are described from the source; the emulator's scope picture shows none of them."
+              - "No annotated picture: the emulator cannot draw call-outs. The two pictures are the stock screens of the multimeter and the scope."
           - id: panels
             title: How every menu works
             brief: Panels and Settings share one way of working. Rows, lists, switches, numbers, sub-pages. When a change takes effect and when it is saved. A worked example changing the brightness.
-            sources: [wiki:Controls, wiki:Settings-Menu]
+            sources: [wiki:Controls, wiki:Settings-Menu, src:src/ui/settings/properties.cpp, src:src/application/settings_actions.cpp]
+            open:
+              - "No picture of any menu or panel: the emulator does not reach them. The rows are described from the source and the wiki."
           - id: power
             title: Switching on and off
             brief: Power on, hold to power off, auto power off, what is saved at power-off and what a battery pull loses.
-            sources: [wiki:Controls, wiki:Settings-Menu]
+            sources: [wiki:Controls, wiki:Settings-Menu, wiki:Troubleshooting, zoyi:Panel Function Keys (PDF p. 11), src:src/input/gestures.hpp, src:include/openosc/settings/preferences.hpp, src:locales/en.json]
+            open:
+              - "ZT-703S: the hold time for switching on is in no source available for this model."
+              - "The switch-on action on the ZT-706S comes from the manufacturer's manual. The power-up screen is not pictured."
       - id: install
         title: Installing OpenOSC
         brief: Chapter text. What the two steps are and that the factory firmware can always be restored.
