@@ -350,7 +350,12 @@ LEADER_LOW, LEADER_HIGH, BIT_BURST = 9e-3, 4.5e-3, 560e-6
 
 
 def infrared_facts(v):
-    return {"supply": volts(BOARD_VOLTS, 0), "carrier": eng(v["U1_carrier"], "Hz", 2),
+    # One data frame: the leader, 32 bits, and a closing burst. A standard frame sends the address and the
+    # command each followed by its opposite, so it always holds 16 zeros and 16 ones. A zero is a burst and
+    # a pause as long as the burst; a one is a burst and a pause three times as long.
+    frame = LEADER_LOW + LEADER_HIGH + 16 * 2 * BIT_BURST + 16 * 4 * BIT_BURST + BIT_BURST
+    return {"frame": eng(frame, "s", 2),
+            "supply": volts(BOARD_VOLTS, 0), "carrier": eng(v["U1_carrier"], "Hz", 2),
             "leader_low": eng(LEADER_LOW, "s", 2), "leader_high": eng(LEADER_HIGH, "s", 2),
             "bit_low": eng(BIT_BURST, "s", 2), "leader_limit": eng(LEADER_LOW - 1e-3, "s", 2)}
 
