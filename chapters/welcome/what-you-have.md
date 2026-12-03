@@ -21,7 +21,7 @@ The instrument came from the factory with its own software, the stock firmware. 
 open-source firmware, written by bve, that replaces that software. It keeps the same three instruments
 and the same keys, and adds its own screens and settings. The source code is public.
 
-OpenOSC is not affiliated with ZOYI, the company that makes the instrument. The stock firmware can always
+OpenOSC is not affiliated with the manufacturer of the instrument. The stock firmware can always
 be put back. OpenOSC does not change the factory bootloader, your calibration or the factory settings, and
 installing the official firmware replaces OpenOSC completely. The steps are in
 {{ ref("install", "Installing OpenOSC") }}.

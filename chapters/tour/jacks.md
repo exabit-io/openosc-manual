@@ -59,7 +59,7 @@ Do not apply any external voltage to the signal generator output port. The cauti
 {{ ref("safety/limits", "What the inputs can take") }}.
 :::
 
-The oscilloscope inputs and the generator output share a common ground. Pay attention to polarity when
+The oscilloscope inputs and the signal generator output port share a common ground. Pay attention to polarity when
 you use both at once.
 
 ### The USB port
@@ -68,10 +68,10 @@ The **USB port** charges the battery, and it connects the instrument to a comput
 connection needs a USB data cable.
 
 ::: {.callout .safety}
-The USB port is not isolated from the measurement inputs. While the device is connected to a computer,
+The USB port is {{ ref("safety/usb-not-isolated", "not isolated") }} from the measurement inputs. While the instrument is connected to a computer,
 the probe ground and the inputs are tied to the computer's USB ground. Measuring a circuit with another
 ground potential, such as mains-powered equipment, a car or anything not floating, can short that
-potential through the device and the computer: it can damage both and is dangerous. For such
+potential through the instrument and the computer: it can damage both and is dangerous. For such
 measurements, unplug the USB cable and run on battery, or use a USB isolator. Never measure mains
 voltages with the USB cable connected.
 :::
