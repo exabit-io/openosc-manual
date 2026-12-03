@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; wiki:Controls; screenshots dmm-vdc, dmm-hold, dmm-analog, dmm-trend !#}
+{#! sources: wiki:Multimeter; wiki:Controls; src:include/openosc/settings/instrument_preferences.hpp; src:src/application/instruments/meter_keys.cpp; screenshots dmm-vdc, dmm-hold, dmm-analog, dmm-trend !#}
 A battery is the best first thing to measure. It cannot hurt you, the meter cannot hurt it, and you
 already know roughly what the answer should be.
 
@@ -58,8 +58,10 @@ into a red {{ says("HOLD") }} badge. Press {{ key("HOLD") }} again to go back to
 
 ### Other ways to look at the same number
 
-Press {{ key("→") }} to step through four views of the same measurement: the one above, statistics,
-a trend chart and an analog dial. The trend chart draws the reading over the last minute, which
+Press {{ key("→") }} to step through three views of the same measurement: the one above, a trend
+chart and an analog dial. A fourth view, statistics on their own, is offered only when you switch off
+the statistics under the reading: see {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}.
+The trend chart draws the reading over the last minute, which
 shows at a glance whether a battery sags when you connect something to it.
 
 {{ shot("dmm-trend", "The trend view draws how the reading changes over time.") }}
