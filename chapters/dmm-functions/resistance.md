@@ -1,0 +1,73 @@
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/display_prefix.hpp; src:src/ui/screens/meter_screen.cpp; zoyi:resistance; zoyi:specifications; screenshots dmm-ohms, dmm-ohms-mega !#}
+**Resistance** tells you how hard it is for electricity to pass through a part, a wire or a path. The unit is the
+ohm, written Ω. Resistors, the thin wires in a fuse or heater, and the body of a switch all have a resistance. The
+multimeter measures it with its own small signal, so the part must not be connected to anything that has power.
+
+**You need:** the {{ board.label }}, the red and the black test lead, and a part to measure, such as a resistor from
+a kit.
+
+::: {.callout .safety}
+Before you measure resistance, make sure that all power sources in the circuit are turned off and all capacitors are
+completely discharged. It is strictly prohibited to apply voltage in this range.
+:::
+
+### When you would use it
+
+Use resistance to find out the value of a part you cannot read, to check a resistor against its colour code, or to
+check a wire or a switch that should be a path with almost no resistance. For a quick yes or no on a connection,
+use continuity instead: {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
+
+### How to measure
+
+1. Switch the instrument on, and press {{ key("MODE") }} once if the screen shows a waveform grid.
+2. Plug the black lead into **COM** and the red lead into the jack for voltage and resistance. The screen shows
+   {{ says("COM+V") }} at the top.
+3. Press {{ key("F2") }} once. The top left shows a zigzag, the resistor symbol, and the resistance group at the
+   bottom is highlighted.
+4. Touch one probe to each end of the part. The order does not matter.
+5. Read the number. Its unit is at the top right.
+
+{{ shot("dmm-ohms", "Resistance in kilohms: 10.602 kΩ on this picture.") }}
+
+### The units
+
+The meter puts the number in the unit that keeps it between one and a thousand. A reading in ohms changes to kΩ
+(thousands of ohms) and then to MΩ (millions of ohms) as it grows, so you read the value without converting it.
+
+{{ shot("dmm-ohms-mega", "Resistance in megohms: 2.806 MΩ on this picture.") }}
+
+The meter chooses the range for you. The label beside AUTO shows the largest value that range can show. On the
+{{ board.label }} the resistance ranges are:
+
+{% if board.id == "zt706s" %}
+660.00 Ω, 6.6000 kΩ, 66.000 kΩ, 660.00 kΩ, 6.6000 MΩ and 66.000 MΩ.
+{% else %}
+250.00 Ω, 2.5000 kΩ, 25.000 kΩ, 250.00 kΩ, 2.5000 MΩ, 25.000 MΩ and 250.0 MΩ.
+{% endif %}
+
+### Lead resistance and REL
+
+Every lead and probe adds a little resistance of its own. For most jobs it does not matter. For a small resistance, it
+does. The **REL** key takes a reading as the reference and shows the difference from it afterwards. The steps are in
+{{ ref("dmm-tools/relative", "Relative measurement") }}. In short: touch the probe tips together, press
+{{ key("REL") }}, and the reading goes to zero. From then on the meter shows the part's resistance without the leads.
+The status word at the top then ends with REL.
+
+If there is no valid reading to take as the reference, the meter refuses and says so.
+
+### What can go wrong
+
+- **A reading that is too low.** Something else is connected to the part, or the part is not out of its circuit. See
+  {{ ref("dmm-first/resistor", "Measure a resistor") }}.
+- **A reading that changes when you touch the part.** Your fingers are in the path. Measure with the probe tips only.
+- **{{ says("OL") }} on the screen.** The part is open, the probes touch nothing, or the value is larger than the meter
+  can show in the range it is on. A broken wire usually shows this.
+- **A reading in the wrong unit.** Check the unit at the top right. It is not a fault; the meter changes the unit as the
+  value changes.
+
+::: {.callout .try}
+Measure two resistors from a kit and write down both numbers. Which one is higher? Then read the colour bands on each
+resistor and see whether they agree with the meter.
+:::
+
+For the rest of the functions, see {{ ref("dmm-functions", "Every multimeter function") }}.

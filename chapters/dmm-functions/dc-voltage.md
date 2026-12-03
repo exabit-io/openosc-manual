@@ -1,0 +1,86 @@
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/terminals.hpp; zoyi:voltage; zoyi:measurement; screenshots dmm-vdc, dmm-statistics, dmm-negative !#}
+**DC voltage** measures a steady voltage that keeps one direction, like the voltage of a battery, a power
+adapter or the supply rail of a small board. "DC" is short for direct current, and "V" is the unit: volts.
+Most of the voltages you will ever read on a small electronic project are DC.
+
+**You need:** the {{ board.label }}, the red and the black test lead, and something with a DC supply, such as a
+battery. {{ ref("dmm-first/battery", "Measure a battery") }} is the first thing to try.
+
+::: {.callout .jargon}
+**Ground**, also called 0 V or the common point, is the point that other voltages are measured against. On a
+battery it is usually the negative end. Every voltage reading is a difference between two points, and ground
+is one of them.
+:::
+
+::: {.callout .safety}
+Measure only the voltages that the safety chapter allows. What each input can take, and what counts as mains,
+is in {{ ref("safety/limits", "What the inputs can take") }} and {{ ref("safety/mains", "Mains electricity") }}.
+Do not connect the leads to anything you have not checked against those pages.
+:::
+
+### When you would use it
+
+Use DC voltage to check that a battery still has charge, that a power adapter gives the voltage printed on it,
+and that a small board gets power at the point you expect. A supply rail is a wire that carries the power to
+the parts of a board; measuring it tells you whether the power is there at all.
+
+### How to measure
+
+1. Switch the instrument on. If the screen shows a grid with waveforms, press {{ key("MODE") }} once to get the
+   multimeter.
+2. Plug the black lead into the jack marked **COM**, and the red lead into the **V** jack. The screen shows
+   {{ says("COM+V") }} at the top.
+3. Press {{ key("F1") }} until the top left of the screen shows {{ says("DC") }}. Each press moves to the next
+   voltage function, so if the screen shows AC, press {{ key("F1") }} again.
+4. Touch the red probe to the positive point and the black probe to the negative or ground point. On a small
+   board, ground is the metal rail or pin the manufacturer labels GND, or the negative end of the battery.
+5. Read the large number. Its unit is at the top right.
+
+{{ shot("dmm-vdc", "DC volts: the top left reads DC, the jack hint reads COM+V, and the reading is in volts. Your reading is your supply's voltage.") }}
+
+Below the reading you see the lowest, highest and average value since you started. They are useful when a
+supply wobbles, and {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }} explains them.
+
+{{ shot("dmm-statistics", "The statistics view: the reading with its minimum, maximum and average under it.") }}
+
+### The measuring range
+
+The meter chooses a measuring range for you. The label **AUTO** at the top right, with a number beside it, is
+the largest value that range can show. On the {{ board.label }} the DC voltage ranges are:
+
+{% if board.id == "zt706s" %}
+6.6000 V, 66.000 V, 660.00 V and 1000.0 V.
+{% else %}
+2.5000 V, 25.000 V, 250.00 V and 1000.0 V.
+{% endif %}
+
+The meter steps up to the next range as the voltage grows, and back down as it falls. You do not need to choose
+one yourself. {{ ref("dmm-tools/ranges", "Auto and manual range") }} explains when to choose by hand.
+
+### Polarity
+
+Voltage has a direction. If you put the red probe on the negative end and the black probe on the positive end,
+the reading stays the same size but gets a minus sign. The minus sign means the red probe is on the lower
+voltage. The sign tells you which end of a supply is which, so you can use it on purpose.
+
+{{ shot("dmm-negative", "A negative reading on DC volts: the minus sign sits in front of the digits, -12.345 V.") }}
+
+::: {.callout .try}
+Measure two batteries that you know are different, such as a new one and an old one from a drawer. Write down
+both readings. Then swap the probes on one of them and check that only the minus sign changes.
+:::
+
+### What can go wrong
+
+- **A minus sign you did not expect.** The probes are the wrong way round. Swap them.
+- **The number jumps about.** The supply is noisy, or the probe is not touching a clean point. Hold the probe
+  firmly on the metal, or measure at a different point.
+- **{{ says("OL") }} on the screen.** The voltage is more than this meter can show in this function. Disconnect
+  the probes from the circuit and check the limits in {{ ref("safety/limits", "What the inputs can take") }}
+  before you try again.
+- **The reading is low even though the battery is new.** A battery that is partly used, or one that is
+  connected through a load, reads lower. Compare it with a second battery, and see
+  {{ ref("dmm-first/battery", "Measure a battery") }}.
+
+For the same measurement with AC supplies, see {{ ref("dmm-functions/ac-voltage", "AC voltage") }}. For voltages
+below one volt, see {{ ref("dmm-functions/millivolts", "Millivolts") }}.

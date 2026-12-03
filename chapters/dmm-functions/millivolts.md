@@ -1,0 +1,87 @@
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/application/instruments/meter_keys.cpp; zoyi:voltage; zoyi:specifications; screenshots dmm-millivolts !#}
+**Millivolts** is the same voltage measurement on a finer scale. A millivolt is a thousandth of a volt, written
+mV. A small signal, such as the output of a sensor or the voltage from a thermocouple wire, is often a few
+millivolts or a few tens of millivolts. On a volt range the same signal shows with fewer digits. On the millivolt
+range it shows more of them.
+
+**You need:** the {{ board.label }}, the red and the black test lead, and a small voltage source. A battery is the
+safest start, with a resistor added as described in the exercise at the end.
+
+### Why a separate function
+
+The meter shows a reading in steps, and each step is the smallest change it can show. The millivolt range has
+finer steps than the volt range, so a small signal keeps its digits. {% if board.id == "zt706s" %}The manufacturer's manual gives the steps
+for each range: on the ZT-706S the smallest step is 0.001 mV on the 66.000 mV range, and 0.01 mV on the 660.00 mV
+range. You do not need these figures to use the function: the meter chooses the range for you.{% else %}The meter
+chooses the range for you, so you do not need the steps to use the function.{% endif %}
+
+### When you would use it
+
+Use millivolts when a reading on the volt range is too small to read well. Sensors, small signals and the output
+of a thermocouple are common examples. The thermocouple is also a way to measure temperature. That is why the
+temperature function sits on the same key, as described in {{ ref("dmm-functions/temperature", "Temperature") }}.
+
+### How to measure
+
+1. Switch the instrument on. If the screen shows a grid with waveforms, press {{ key("MODE") }} once to get the
+   multimeter.
+2. Plug the black lead into the jack marked **COM**, and the red lead into the **V** jack. The screen shows
+   {{ says("COM+V") }} at the top.
+3. Press {{ key("F4") }} until the top right of the screen shows **mV** and the top left shows {{ says("DC") }}. If you are
+   on a current function, or on temperature, press {{ key("F1") }} first to return to voltage, then press
+   {{ key("F4") }} once. On a voltage function, {{ key("F4") }} goes to DC millivolts, and a second press goes to AC.
+4. Touch the red probe to the positive point of the signal and the black probe to its negative or ground point.
+5. Read the large number. Its unit is at the top right: mV.
+
+{{ shot("dmm-millivolts", "DC millivolts: the reading is 123.42 mV. The mV function is highlighted at the bottom right, and the label beside AUTO shows the top of the range in use.") }}
+
+The lowest, highest and average values appear under the reading, as for other voltage functions. They are useful
+here: a small signal often wobbles, and the statistics show how far.
+
+### The two ranges
+
+On the {{ board.label }} the millivolt ranges are:
+
+{% if board.id == "zt706s" %}
+66.000 mV and 660.00 mV.
+{% else %}
+25.000 mV and 250.00 mV.
+{% endif %}
+
+The meter chooses between them. If the signal grows past the top of the range it is on, the meter moves to the
+next one.
+
+### AC millivolts
+
+Press {{ key("F4") }} a second time to go to AC millivolts. The top left then shows {{ says("AC") }}, and the reading
+is the RMS value of the AC signal, as explained in {{ ref("dmm-functions/ac-voltage", "AC voltage") }}. Use this
+function only for small AC signals. Mains and anything connected to it are covered in the safety chapter, and are
+not for this function.
+
+### The third press
+
+A third press of {{ key("F4") }} goes to the thermocouple temperature. The temperature uses the junction set in the
+menu, which starts at 25.0 °C for a manual junction. The temperature section explains the junction and the probe.
+
+::: {.callout .jargon}
+**Volt** is the unit of voltage. **Milli** means one thousandth: 1 V is 1000 mV, and 0.1234 V is 123.4 mV.
+:::
+
+### What can go wrong
+
+- **The digits move about.** A millivolt range shows small changes, so a loose probe, a nearby motor or a cable
+  picking up interference can make them move. Hold the probes still, and move the cable away from anything
+  electrical.
+- **The reading is zero but the signal should be there.** Check that the signal is connected to the probes and
+  that the function is millivolts, not a current function. The top left and the jack hint tell you which.
+- **{{ says("OL") }} on the screen.** The signal is bigger than the top range can show. Check the source before you
+  connect again.
+
+::: {.callout .try}
+Put a 10 kΩ resistor and a 100 Ω resistor in series across a battery. Measure the battery first, then measure across
+the 100 Ω resistor only, which takes a small share of the battery's voltage. The second reading is a small fraction of the first, and the
+millivolt range shows its digits. Write down which function you used for each reading.
+:::
+
+For the rest of the voltage functions, see {{ ref("dmm-functions/dc-voltage", "DC voltage") }} and
+{{ ref("dmm-functions/ac-voltage", "AC voltage") }}.

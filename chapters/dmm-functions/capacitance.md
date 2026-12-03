@@ -1,0 +1,69 @@
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/display_prefix.hpp; src:src/measurement/dmm/function.cpp; zoyi:capacitance; zoyi:specifications; screenshots dmm-capacitance, dmm-capacitance-pico, dmm-capacitance-micro, dmm-capacitance-milli !#}
+**Capacitance** is how much electric charge a part can store. A capacitor is the part that stores it: a small
+component that holds charge and gives it back. The multimeter measures how much a capacitor holds, and shows the
+answer in farads. A farad is a very large unit, so most capacitors read in picofarads (pF), nanofarads (nF) or
+microfarads (µF).
+
+**You need:** the {{ board.label }}, the red and the black test lead, and a capacitor to test. A small ceramic or
+film capacitor from a kit is the easiest first part.
+
+::: {.callout .safety}
+Before you test a capacitor, disconnect the circuit's power and discharge all high-voltage capacitors. The
+manufacturer's manual asks for this. Do not touch the terminals of a capacitor that may still hold charge.
+:::
+
+::: {.callout .jargon}
+**Discharge** means letting the charge a capacitor holds leave it, so it is no longer charged. The manual does not
+describe how to discharge a capacitor: for a large one, get the method from a source you trust before you test it.
+:::
+
+### When you would use it
+
+Use capacitance to find the value of a capacitor whose marking you cannot read, to check that a capacitor in a board
+is the value the design needs, or to see whether an old electrolytic capacitor has lost much of its value.
+
+### How to measure
+
+1. Switch the instrument on, and make sure the power of the circuit is off and the capacitor is discharged.
+2. Plug the black lead into **COM** and the red lead into the jack for voltage and resistance. The screen shows
+   {{ says("COM+V") }} at the top.
+3. Press {{ key("F2") }} until the top left shows the capacitor symbol: two short parallel plates. From voltage, that
+   is the fourth press of {{ key("F2") }}: resistance, continuity, diode, then capacitance.
+4. If the capacitor is polarised, with a + and a − on its body, touch the **red** probe to the + terminal and the
+   **black** probe to the − terminal. A ceramic or film capacitor has no polarity, so either way round works.
+5. Wait until the reading settles. The manufacturer's manual says to read the value once it stabilises. Then read the
+   large number and its unit at the top right.
+
+{{ shot("dmm-capacitance", "Capacitance in nanofarads: 9.999 nF with the capacitor symbol at the top left. The range label reads AUTO 9.999 nF.") }}
+
+### Units
+
+The meter chooses the unit from the size of the value, as it does for resistance. Small values show in picofarads,
+and larger values in nanofarads, then microfarads. The top microfarad unit is the largest one the meter shows: above
+one millifarad, the reading switches to microfarads, while the range label beside AUTO keeps the millifarad range.
+
+{{ shot("dmm-capacitance-pico", "A small capacitor: 37.8 pF, in picofarads.") }}
+
+{{ shot("dmm-capacitance-micro", "A capacitor in microfarads: 8.077 µF, with the range label beside AUTO reading 9.999 µF.") }}
+
+{{ shot("dmm-capacitance-milli", "A large capacitor: 2673 µF, in microfarads, while the range label beside AUTO reads 9.999 mF.") }}
+
+The ranges on the {{ board.label }} are the same kind of range as the other functions: the meter chooses one for you.
+For the range label and how the meter chooses, see {{ ref("dmm-tools/ranges", "Auto and manual range") }}.
+
+### What can go wrong
+
+- **The reading settles slowly or keeps moving.** Wait longer, and keep the probes still. The manufacturer's manual
+  asks you to read the value once it is steady.
+- **{{ says("OL") }} on the screen.** The capacitor is larger than the top range. Check the
+  leads and the capacitor's connection before you change anything else.
+- **A reading of a live circuit.** Do not measure a capacitor in a circuit that has power. Disconnect it, discharge it,
+  then measure.
+
+::: {.callout .try}
+Measure two capacitors from a kit, a small one and a larger one if you have both. Write both values with their units.
+Compare each reading with the value printed on the part, and note whether they agree.
+:::
+
+For the diode test, which comes before capacitance on the same key, see {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
+The probe rule for every function is in {{ ref("dmm-first/which-jack", "Which jack, which function") }}.

@@ -1,0 +1,99 @@
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/function.cpp; src:src/ui/screens/meter_screen.cpp; src:src/measurement/dmm/decoder.cpp; zoyi:voltage; zoyi:specifications; zoyi:measurement; screenshots dmm-ac-volts !#}
+**AC voltage** measures a voltage that keeps changing direction, many times every second. The mains supply in a
+house is AC, and so is the output of many transformers and adapters. "AC" is short for alternating current. The
+reading is still in volts.
+
+**You need:** the {{ board.label }}, the red and the black test lead, and a low-voltage AC source whose voltage is
+written on its label. Do not start with the mains.
+
+::: {.callout .safety}
+Do not measure mains, or anything connected to mains. This manual teaches you on low-voltage sources only. Read
+{{ ref("safety/mains", "Mains electricity") }} and {{ ref("safety/limits", "What the inputs can take") }} before you
+connect the leads to anything. Keep your fingers behind the protective shield of the test probe.
+:::
+
+### When you would use it
+
+Use AC voltage to check a transformer or a low-voltage adapter that is labelled AC, or to see whether a supply
+is really AC or DC.
+
+### RMS: the number you read
+
+An AC voltage keeps going up and down, so it has no single steady value. The number the meter shows is the
+**RMS** value: a steady DC voltage that would heat a resistor by the same amount. Mains voltages are quoted this
+way too. It is the number that matters for most jobs.
+
+The meter shows the word {{ says("RMS") }} in the line of small text when it reports a true RMS reading. True
+RMS means the meter works out the heating value from the wave itself, so it stays accurate when the wave is not a
+smooth curve. {% if board.id == "zt706s" %}The ZT-706S manual lists True RMS among its features, and gives the AC voltage frequency
+response as 40 Hz to 1 kHz for this model.{% endif %}
+
+::: {.callout .jargon}
+**RMS** stands for root mean square. For a steady DC voltage it is the same as the voltage itself. For an AC
+voltage it is the DC voltage that delivers the same heating power.
+:::
+
+### How to measure
+
+1. Switch the instrument on. If the screen shows a grid with waveforms, press {{ key("MODE") }} once to get the
+   multimeter.
+2. Plug the black lead into the jack marked **COM**, and the red lead into the **V** jack. The screen shows
+   {{ says("COM+V") }} at the top.
+3. Press {{ key("F1") }} until the top left of the screen shows {{ says("AC") }}. Each press moves to the next
+   voltage function, so keep pressing if the screen shows DC or a different function.
+4. Touch the probes to the two points of the source. An AC source has no polarity, so either way round gives the
+   same size of reading.
+5. Read the large number. Its unit is at the top right.
+
+{{ shot("dmm-ac-volts", "AC volts: the top left reads AC, and the reading is about 20 V on this picture. Your reading is what your source gives.") }}
+
+Below the reading, the lowest, highest and average values appear, as for DC. The picture above shows them for
+this AC reading.
+
+### The frequency of the signal
+
+When the meter reports a true RMS reading, it also reports the frequency of the AC signal, and shows it as a small
+line of its own. In the digital view the line sits under the digits. In the analog view the frequency sits under the
+jacks at the top right, with the RMS word before them. The frequency is in hertz (Hz), and a kilohertz value is shown
+in kHz.
+
+### The measuring range
+
+The meter chooses a range for you, and the label at the top right shows its largest value. On the
+{{ board.label }} the AC voltage ranges are:
+
+{% if board.id == "zt706s" %}
+6.6000 V, 66.000 V, 660.00 V and 750.0 V.
+{% else %}
+2.5000 V, 25.000 V, 250.00 V and 750.0 V.
+{% endif %}
+
+{{ ref("dmm-tools/ranges", "Auto and manual range") }} explains how the meter picks a range, and when to choose one
+yourself.
+
+{% if board.id == "zt706s" %}
+### AC anti-interference (ZT-706S only)
+
+The ZT-706S has a third position on {{ key("F1") }}, reached by pressing it once more after AC voltage. The
+manufacturer's manual calls it the VFC measurement, and describes it as a way to measure AC anti-interference
+voltage: place the probes on the circuit and read the voltage. The meter marks the reading with VFC. It is still
+an AC voltage reading, so every warning in this section applies. The manufacturer's manual says no more about it
+than that.
+{% endif %}
+
+### What can go wrong
+
+- **The reading is much lower than the label says.** Check the source's label, then check the probes are on the
+  two points you meant.
+- **The number jumps about.** The source is noisy. Read the average and the minimum and maximum below it.
+- **{{ says("OL") }} on the screen.** The voltage is more than this meter can show in the current range. Disconnect
+  the probes and check the limits in {{ ref("safety/limits", "What the inputs can take") }} before you try again.
+
+::: {.callout .try}
+Measure the AC output of a low-voltage transformer or adapter whose output is printed on its label: an AC output below
+25 V, the caution level in {{ ref("safety/mains", "Mains electricity") }}. Never use the mains side, and unplug the USB
+cable first. Compare the reading with the label, and write the two numbers down next to each other.
+:::
+
+For DC voltage, see {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. For voltages under one volt, see
+{{ ref("dmm-functions/millivolts", "Millivolts") }}.

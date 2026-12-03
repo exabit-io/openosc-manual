@@ -39,3 +39,47 @@ shots:
   dmm-ohms-mega:
     keys: "2,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up"
     alt: The multimeter screen measuring resistance in megohms.
+  dmm-ac-volts:
+    keys: "1,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,r"
+    alt: The multimeter screen measuring AC volts.
+  dmm-capacitance:
+    keys: "2,2,2,2"
+    alt: The multimeter screen in capacitance mode, with a reading in nanofarads.
+  dmm-capacitance-micro:
+    keys: "2,2,2,2,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up"
+    alt: The multimeter screen measuring capacitance in microfarads.
+  dmm-capacitance-milli:
+    keys: "2,2,2,2,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up,Up"
+    alt: The multimeter screen measuring a large capacitance, in microfarads.
+  dmm-capacitance-pico:
+    keys: "2,2,2,2,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down"
+    alt: The multimeter screen measuring capacitance in picofarads.
+  dmm-diode:
+    keys: "2,2,2"
+    alt: The multimeter screen in diode mode, with a reading in volts.
+  dmm-millivolts:
+    keys: "4"
+    alt: The multimeter screen measuring DC millivolts.
+  dmm-negative:
+    tool: screens
+    screen: dmm
+    alt: "The multimeter screen on DC volts with a negative reading of -12.345 V, with the minus sign in front of the digits."
+  dmm-statistics:
+    keys: "a,d"
+    alt: The multimeter screen with the statistics view.
+  dmm-tc-manual:
+    tool: screens
+    screen: dmm-thermocouple-manual
+    alt: "The Measurement panel on its fifth page, with Manual junction set to -10.0 °C and the range B 0..100 after it, and Temp units set to °C."
+  dmm-tc-mcu:
+    tool: screens
+    screen: dmm-thermocouple-mcu
+    alt: "The Measurement panel with Junction source set to MCU live, showing the live junction temperature of -10.0 °C and the range B 0..100."
+  dmm-tc-menu:
+    tool: screens
+    screen: dmm-thermocouple
+    alt: "The Measurement panel on its fourth page, with CSV logging off, Session log, Thermocouple type set to B, Junction source set to Manual, and a More arrow at the bottom."
+  dmm-tc-warning:
+    tool: screens
+    screen: dmm-thermocouple-warning
+    alt: "The Measurement panel with a note at its foot that reads Type B: junction 0..100 °C."

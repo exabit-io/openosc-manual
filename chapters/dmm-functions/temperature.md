@@ -1,0 +1,92 @@
+{#! sources: wiki:Multimeter; src:include/openosc/measurement/dmm/temperature.hpp; src:src/measurement/dmm/thermocouple.cpp; src:src/ui/editors/meter_properties.cpp; src:src/application/instruments/meter_keys.cpp; screenshots dmm-tc-menu, dmm-tc-manual, dmm-tc-mcu, dmm-tc-warning !#}
+The multimeter can read temperature with a **thermocouple**: a probe made of two different metal wires joined at one
+tip. Where the tip is hot or cold, a small voltage appears across the two wires, and the meter turns that voltage into
+a temperature. You do not need any other part, only the probe and the instrument.
+
+**You need:** the {{ board.label }}, a thermocouple probe, and the menu of the multimeter. The probe's plug goes into the
+instrument, not across a circuit: you measure at the tip.
+
+::: {.callout .jargon}
+**Cold junction** is the place where the probe's wires meet the instrument's own terminals. That point is also a
+junction of two metals, and it has a temperature too. The meter adds its effect to the probe's voltage before it
+converts the sum into a temperature. That is why the menu asks for a junction temperature: the meter needs to know it.
+:::
+
+### When you would use it
+
+Use a thermocouple to measure something you cannot touch with a thermometer, such as a hot surface or the inside of a
+small oven. Choose the probe for the range of temperature you expect, and make sure the probe's type matches the setting
+in the menu. The sources for this manual do not say how to identify a probe's type from its markings, so check its label
+or the supplier's data.
+
+### How to measure
+
+1. Switch the instrument on, and press {{ key("MODE") }} once if the screen shows a waveform grid.
+2. Plug the thermocouple into **COM** and the **V** jack.
+3. Open {{ menu("Measurement", "Thermocouple type") }} with {{ key("MENU") }}, and choose the type that matches your probe.
+   The types are B, E, J, K, N, R, S and T. The default is K.
+4. Choose {{ menu("Measurement", "Junction source") }}. The default is **Manual**, with a manual junction of 25.0 °C.
+   Set it to the temperature where the probe's wires meet the instrument's leads, between −50.0 °C and 100.0 °C. The
+   other two choices, **MCU at startup** and **MCU live**, use the temperature inside the instrument's processor instead.
+5. Press {{ key("F4") }} to close the panel. Then press {{ key("F4") }} until the thermometer symbol appears. The unit is set in {{ menu("Measurement", "Temp units") }}:
+   °C or °F.
+6. Touch the tip of the probe to the place you want to measure, and read the number.
+
+These are the thermocouple rows of the Measurement panel. The panel has five pages; the first picture is page four.
+
+{{ shot("dmm-tc-menu", "The Measurement panel: Thermocouple type is B and Junction source is Manual. More arrow at the foot.") }}
+
+{{ shot("dmm-tc-manual", "Page five: the Manual junction at -10.0 °C, and Temp units in °C. This picture shows -10.0 °C; a new instrument starts at 25.0 °C.") }}
+
+With Junction source set to **MCU live**, the same row shows the processor's temperature instead of a value you typed:
+
+{{ shot("dmm-tc-mcu", "Junction source set to MCU live: the row shows the live junction temperature, here -10.0 °C, with the range B 0..100.") }}
+
+If the junction is outside the window of the type you chose, the panel shows a note at its foot:
+
+{{ shot("dmm-tc-warning", "The note at the foot of the panel: Type B: junction 0..100 °C.") }}
+
+The line under the word MEASUREMENT names the function in use. These pictures were made with a resistance reading, so that line reads Resistance; with a temperature reading it names the thermocouple function.
+
+### What the number is
+
+The meter reads the small voltage of the probe, adds the effect of the cold junction, and converts the sum with the
+standard thermocouple tables for the type you chose. The reading is the temperature at the tip. The **MCU** sources
+use the temperature inside the processor instead: **MCU live** updates about once a second, and **MCU at startup** keeps
+the value the instrument had when it started. The processor's temperature can differ from the temperature at the
+terminals while the instrument warms up.
+
+The lowest, highest and average values, HOLD, REL and the trend work with temperature as they do with other readings.
+Changing the unit, or the junction, starts a new period: the hold, the relative reference and the statistics start again.
+
+### The thermocouple types
+
+Each type is a pair of metals with its own voltage curve. The menu limits the cold junction for each type. The
+temperature at the instrument's own terminals must be inside the window for the type you chose, or the meter refuses to
+convert it and shows a note with the window. The windows are:
+
+- type B: 0 °C to 100 °C;
+- types E, J, N, R, S and T: −40 °C to 100 °C;
+- type K: the manual junction setting covers −50 °C to 100 °C.
+
+The types are not interchangeable. A reading with the wrong type is wrong, and the meter cannot tell which probe is
+connected.
+
+### What can go wrong
+
+- **The reading is far from what you expect.** The type in the menu does not match the probe, or the junction value is
+  not the temperature at the instrument's terminals. Check both.
+- **A note about the junction window.** The cold junction temperature is outside the window for the type. Change the
+  junction, or the type.
+- **A broken probe.** The meter does not detect an open thermocouple in this mode, so a broken probe may still give a
+  reading. Check the probe with a continuity test before you trust a reading.
+- **The reading moves when you touch the probe.** The probe or its plug is warming in your hand. Measure with the probe
+  held still.
+
+::: {.callout .try}
+Touch the probe tip to your own skin, then to a cold drink can, and compare the two readings. Then change the unit to
+°F, and check that the reading converts to the same temperature in the other unit.
+:::
+
+For the millivolt reading that the probe produces before conversion, see {{ ref("dmm-functions/millivolts", "Millivolts") }}.
+For a quick check of the probe's wires, see {{ ref("dmm-first/continuity", "Find a broken wire") }}.
