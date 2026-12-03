@@ -1,0 +1,108 @@
+{#! sources: circuits/sketches (serial_uart, serial_i2c, serial_spi, glitch, onewire); tools/circuits.py (facts read from the sketches); this manual: practice/serial, practice/glitch, practice/onewire, safety/usb-not-isolated; the Arduino IDE steps are general knowledge of that program, not tried by the authors !#}
+{% set uart = circuits["serial-uart"].facts %}
+{% set i2c = circuits["serial-i2c"].facts %}
+{% set spi = circuits["serial-spi"].facts %}
+{% set glitch = circuits["glitch"].facts %}
+{% set onewire = circuits["onewire"].facts %}
+Some practice circuits use an Arduino Nano, a small computer board, to make signals. A **sketch** is Arduino's
+name for a program that runs on such a board. Here are the sketches those circuits name, and how to load them.
+
+These sketches were checked by reading them. The authors of this manual have **not** run them on a board.
+
+::: {.callout .jargon}
+To **upload** a sketch is to copy it from the computer into the board. The board keeps it, and runs it every time
+it gets power.
+:::
+
+### Load a sketch
+
+Loading needs a computer. Measuring does not, and the two are kept apart.
+
+::: {.callout .safety}
+Never have the probes on the board while it is plugged into a computer. The instrument's USB port is not isolated
+either: keep its own cable unplugged while you measure. See
+{{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
+:::
+
+1. Take every probe off the board.
+2. Install the **Arduino IDE**, the free program that uploads sketches, from Arduino's website, arduino.cc.
+3. Connect the board to the computer with a USB cable that carries data, not one that only charges.
+4. In the program, open **Tools**, then **Board**, then **Arduino AVR Boards**, and choose **Arduino Nano**.
+5. Open **Tools**, then **Port**, and choose the port that appeared when you plugged the board in.
+6. Open a new sketch with **File**, then **New Sketch**. Delete what it holds, and paste in one of the sketches below.
+7. Press **Upload**, the arrow button at the top. Wait until the program says that the upload is done.
+8. Unplug the board from the computer. Power it from a USB power bank, and only then put the probes on, as the
+   circuit's section shows.
+
+### Add the OneWire library
+
+A **library** is ready-made code that a sketch uses. `Wire` and `SPI` come with the program. The temperature
+sensor's sketch also needs **OneWire**, which you add once.
+
+1. Open **Sketch**, then **Include Library**, then **Manage Libraries**.
+2. Search for **OneWire**.
+3. Choose the library named exactly **OneWire**, with Paul Stoffregen among its authors, and install it.
+
+### serial_uart
+
+::: {style="break-after: avoid"}
+It sends the word {{ uart.uart_text }} once every {{ uart.uart_line }} on the board's serial pin, for the
+{{ ref("practice/serial", "serial signals") }} circuit.
+:::
+
+{{ sketch("serial_uart") }}
+
+### serial_i2c
+
+::: {style="break-after: avoid"}
+It calls two addresses in turn on the I2C bus, {{ i2c.i2c_first }} and {{ i2c.i2c_second }} in hexadecimal, with a
+{{ i2c.i2c_clock }} clock. Nothing is fitted at either, so nobody answers. It is for the
+{{ ref("practice/serial", "serial signals") }} circuit.
+:::
+
+{{ sketch("serial_i2c") }}
+
+### serial_spi
+
+::: {style="break-after: avoid"}
+It sends the bytes {{ spi.spi_message }} on the SPI pins with a {{ spi.spi_clock }} clock, and pauses for
+{{ spi.spi_pause }} after each one. It is for the {{ ref("practice/serial", "serial signals") }} circuit.
+:::
+
+{{ sketch("serial_spi") }}
+
+### glitch
+
+::: {style="break-after: avoid"}
+It makes pulses {{ glitch.width }} long, one about every {{ glitch.period }}. In every {{ glitch.every }} of them,
+one is a half-height runt and one lasts only {{ glitch.short }}. It is for the
+{{ ref("practice/glitch", "faults on purpose") }} circuit.
+:::
+
+{{ sketch("glitch") }}
+
+### onewire
+
+::: {style="break-after: avoid"}
+It asks a DS18B20 temperature sensor for its reading again and again, which makes 1-Wire traffic for the
+{{ ref("practice/onewire", "temperature sensor") }} circuit. Add the OneWire library first. The program's **Serial
+Monitor** shows the temperature while the board is on the computer, with the probes off. Set the monitor to
+{{ onewire.monitor_baud }} baud, or it shows nonsense.
+:::
+
+{{ sketch("onewire") }}
+
+### When it goes wrong
+
+- **No port appears.** The cable may only charge, or the computer may need a driver for the board's USB chip. Ask
+  the seller of the board which chip it has.
+- **The upload fails.** Check the board and the port. Many boards made by others than Arduino also need **Tools**,
+  then **Processor**, then **ATmega328P (Old Bootloader)**.
+- **The program says it cannot find `OneWire.h`.** The OneWire library is not installed.
+- **The board does nothing on the power bank.** Some banks switch themselves off when the load is as small as this.
+  Look at the board's power light.
+
+::: {.callout .try}
+With the probes off, change the word in the `MESSAGE` line of serial_uart and upload it again. Then unplug the
+board from the computer, power it from the bank, and let the decoder show you your own word.
+:::
