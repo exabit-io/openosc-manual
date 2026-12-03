@@ -98,28 +98,49 @@ parts:
           - id: before
             title: Before you start
             brief: What to download for this model, checking the checksum, charging, a USB data cable, and saving the manufacturer's firmware file first.
-            sources: [README.md, wiki:Installation, wiki:Supported-Devices]
+            sources: [README.md, wiki:Installation, wiki:Supported-Devices, wiki:Releases-and-Versioning]
+            open:
+              - "v0.23.3 is a GitHub pre-release (the wiki calls those test builds); 'Latest' is an older stable release. The text sends the reader to the files of the manual's version; confirm with the project lead."
+              - "The checksum commands (certutil, shasum, sha256sum) are standard operating system commands, not from the listed sources."
+              - "No source says where the manufacturer's firmware file is downloaded from."
           - id: recovery
             title: "Step 1: install Recovery"
             brief: The factory update mode, copying the .ZTK, what the screen does, what Recovery is.
-            sources: [README.md, wiki:Installation, wiki:Recovery]
+            sources: [README.md, wiki:Installation, wiki:Recovery, "issue:298", zoyi:panel-keys]
+            open:
+              - "No screenshot of any Recovery screen: the emulator cannot reach Recovery."
+              - "What the factory bootloader's screen shows while it installs the .ZTK is not documented."
+              - "The F1 update-mode keys were checked on the ZT703S (wiki, README); for the ZT706S only an owner's report in issue 298 supports them."
+              - "ZT703S: no source gives how long to hold the power key on the factory firmware."
           - id: firmware
             title: "Step 2: install the firmware"
             brief: Copying the .OSC to /openosc/UPDATE, ejecting, UPDATE FIRMWARE, first start.
-            sources: [README.md, wiki:Installation, wiki:Updating]
+            sources: [README.md, wiki:Installation, wiki:Updating, wiki:Recovery, src:src/recovery/screens.cpp, src:src/recovery/actions.cpp, src:src/recovery/controller.cpp]
+            open:
+              - "No screenshot of any Recovery screen: the emulator cannot reach Recovery."
+              - "The screen the instrument opens on after the first start is not described: not seen."
           - id: empty-drive
             title: If the drive looks empty
             brief: New units can ship with an unfinished file system. Symptoms, CHECK / REPAIR FAT, FORMAT EXTERNAL DISK, that calibration is not on the drive.
-            sources: [wiki:Troubleshooting, wiki:Recovery, "issue:298"]
+            sources: [wiki:Troubleshooting, wiki:Recovery, "issue:298", src:src/recovery/screens.cpp, src:src/recovery/fat_actions.cpp, src:src/recovery/format.cpp]
+            open:
+              - "No screenshot of any Recovery screen: the emulator cannot reach Recovery."
+              - "The CHECK / REPAIR FAT route has not been pressed through on a real instrument (issue 298)."
           - id: updating
             title: Updating later
             brief: A new .OSC through Recovery; when Recovery itself needs updating; language packs.
-            sources: [wiki:Updating, wiki:Releases-and-Versioning]
+            sources: [wiki:Updating, wiki:Releases-and-Versioning, wiki:FAQ, README.md, src:src/recovery/screens.cpp]
+            open:
+              - "No screenshot of any Recovery screen: the emulator cannot reach Recovery."
           - id: back-to-stock
             title: Going back to the factory firmware
             brief: The official .ZTK through the factory update mode; what happens to OpenOSC's files; the optional factory block backup.
-            sources: [README.md, wiki:Recovery]
+            sources: [README.md, wiki:Recovery, wiki:Installation]
 
+            open:
+              - "No screenshot of any Recovery screen: the emulator cannot reach Recovery."
+              - "Going back to the factory firmware is not reported as tried on a ZT706S in any source."
+              - "No source says where the manufacturer's firmware file is downloaded from."
   - title: The multimeter
     chapters:
       - id: dmm-first

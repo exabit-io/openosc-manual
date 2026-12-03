@@ -1,0 +1,57 @@
+{#! sources: README.md (Step 2); wiki:Installation; wiki:Updating; wiki:Recovery; src:src/recovery/screens.cpp; src:src/recovery/actions.cpp; src:src/recovery/controller.cpp !#}
+Recovery now installs the OpenOSC firmware for you. The same steps update the firmware later.
+
+In Recovery, {{ key("↑") }} and {{ key("↓") }} move through the menu, {{ key("MENU") }} takes the
+highlighted choice and {{ key("F4") }} goes back. In a question with two answers,
+{{ key("F2") }} takes the left one and {{ key("F3") }} the right one.
+
+1. Start Recovery. It opens by itself when no firmware is installed. Later, hold {{ key("F2") }}
+   while the instrument starts.
+2. Connect the instrument to your computer. Recovery shows its storage as a USB drive.
+3. Copy `OpenOSC-Firmware-{{ board.name }}-v{{ version }}.OSC` into the folder `/openosc/UPDATE/` on
+   that drive.
+4. Wait for the copy to finish, then eject the drive safely on the computer.
+5. On the instrument, choose {{ says("UPDATE FIRMWARE") }} and press {{ key("MENU") }}. If it asks
+   {{ says("DISCONNECT USB DISK?") }}, press {{ key("F3") }} to confirm. The cable may stay plugged
+   in.
+6. Choose your file in the list and press {{ key("MENU") }}. Recovery checks it and shows its version,
+   size and CRC32 under {{ says("INSTALL FIRMWARE?") }}.
+7. Press {{ key("F3") }} to confirm. Recovery writes and checks the firmware.
+8. At {{ says("DELETE UPDATE FILE?") }}, press {{ key("F2") }} to keep the file or {{ key("F3") }} to
+   delete it. {{ key("MENU") }} keeps it, because {{ says("KEEP") }} is highlighted.
+9. At {{ says("UPDATE COMPLETE. START APPLICATION?") }}, press {{ key("MENU") }}. OpenOSC starts.
+
+::: {.callout .jargon}
+A **CRC32** is another kind of checksum. Recovery uses it to see that the file is complete.
+:::
+
+### First start
+
+OpenOSC shows its logo for about a second while it starts, then the screen you will work with. Check which
+version is installed: hold {{ key("MENU") }} to open Settings and choose
+{{ menu("Device", "About") }}.
+
+### What Recovery checks
+
+Before it erases anything, Recovery checks the model, the checksum and the structure of the file. A
+file for the other model, or a damaged one, is refused with {{ says("IMAGE REJECTED") }}. If an
+update is cut off, for instance by a flat battery, Recovery still starts and you can simply do it
+again.
+
+### If something goes wrong
+
+- **No `/openosc/UPDATE/` folder**, or Recovery says
+  {{ says("UPDATE FOLDER ERROR. RUN CHECK / REPAIR FAT.") }}: see
+  {{ ref("install/empty-drive", "If the drive looks empty") }}.
+- **{{ says("NO .OSC/.BIN FILES. COPY FROM PC.") }}** The file is not in `/openosc/UPDATE/`. Copy it
+  there and eject the drive again.
+- **{{ says("IMAGE REJECTED") }}**: check the model in the file name and the checksum.
+  {{ ref("troubleshooting/recovery-screens", "Recovery") }} lists the other messages.
+
+::: {.callout .try}
+After OpenOSC starts, switch it off and on again. It should come straight up without Recovery.
+Then switch it off, hold {{ key("F2") }} while it starts and look at the Recovery menu: you now know
+the way back there. To leave it, choose {{ says("START APPLICATION") }} and press {{ key("MENU") }}. If it asks
+{{ says("DISCONNECT USB DISK?") }}, press {{ key("F3") }}. Then press {{ key("F3") }} at
+{{ says("START APPLICATION?") }}.
+:::
