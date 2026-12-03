@@ -2,3 +2,8 @@ build/
 openosc/
 __pycache__/
 *.pyc
+
+# Nothing dropped into the top folder is part of the repository: manufacturer manuals, archives, download logs.
+/*.pdf
+/*.zip
+wget-log*
