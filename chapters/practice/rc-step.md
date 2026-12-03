@@ -11,7 +11,7 @@ through the resistor, and its voltage rises along a curve.
 
 {{ bom("rc-step") }}
 
-You also need the generator's lead, with its signal wire and its ground wire, and both probes. How the leads join
+You also need both probes. How the generator and the probes join
 the breadboard is in {{ ref("practice/building", "How to build a circuit") }}.
 
 ::: {.callout .safety}
@@ -29,10 +29,10 @@ the ground of the oscilloscope probe (manufacturer's manual, page 28).
 
 1. Check **C1** on its own first, as in {{ ref("dmm-functions/capacitance", "Capacitance") }}.
 2. Push **R1** into the breadboard, with one leg in row A and the other in row B.
-3. Push **C1** in with one leg in row B, where R1's second leg is. Its other leg goes into row C, the ground row of
-   this circuit.
-4. Connect the signal wire of the generator's lead to row A, the free leg of **R1**. Connect its ground wire to row C.
-5. Clip the channel 1 probe to row A, where the generator is. Clip the channel 2 probe to row B, where R1 and C1 meet.
+3. Push **C1** in with one leg in row B and the other in row C, the ground row.
+4. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the
+   point marked GEN, its ground to the ground row. The point marked GEN is row A, the free leg of **R1**.
+5. Clip the channel 1 probe to the point marked GEN. Clip the channel 2 probe to row B, where R1 and C1 meet.
    Set the switch as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 6. Clip **both** ground clips to row C.
 
@@ -111,8 +111,8 @@ much.
 {% endif %}
 
 ::: {.callout .try}
-Replace **R1** with a larger resistor from the resistor pack in the shopping list. Work out the new time constant
-first, then measure the time to reach {{ c.one_tau_share }} again.
+Replace **R1** with a larger resistor from the resistor pack. Work out the new time constant first, then measure the time
+to reach {{ c.one_tau_share }} again.
 :::
 
 **Read more.** {{ book("rc-step") }}.
