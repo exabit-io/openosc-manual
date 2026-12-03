@@ -102,7 +102,8 @@ Interleave CH1 is experimental on this model. Its offset is measured on its own.
 
 Gain and timing is a separate, experimental measurement,
 {{ ref("settings/device/scope-calibration/interleave-gain-and-timing", "Interleave gain & timing") }}, which needs a
-clean sine wave up to 66 MHz. Its saved profile is read only at start, so restart the instrument to use it.
+clean sine wave up to 66 MHz from an external signal generator: the instrument's own sine stops far lower
+(see {{ ref("reference/specifications", "Specifications") }}). Its saved profile is read only at start, so restart the instrument to use it.
 {% endif %}
 
 {% if board.id == "zt706s" %}
