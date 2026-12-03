@@ -1,4 +1,4 @@
-{#! sources: wiki:Supported-Devices; boards/zt703s.yml; boards/zt706s.yml; src:include/openosc/board/capabilities.hpp; src:src/ui/settings/properties.cpp !#}
+{#! sources: wiki:Supported-Devices; zoyi:Overview (ZT-703S manual, PDF p. 5); boards/zt703s.yml; boards/zt706s.yml; src:include/openosc/board/capabilities.hpp; src:src/ui/settings/properties.cpp !#}
 OpenOSC runs on two instruments, the ZT-703S and the ZT-706S. They share the screen, the keys, the
 storage and most of the hardware. They differ in the details in the table below. If you have a manual
 or a video about the other model, the table tells you which parts of it apply to yours.

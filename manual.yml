@@ -27,7 +27,7 @@ parts:
           - id: this-model
             title: "The {{ board.label }} and its sibling"
             brief: What differs between the two supported models, as a short table, so a reader with the other model's manual or a video about it knows what to expect. State the board's test status honestly.
-            sources: [wiki:Supported-Devices, manual/boards]
+            sources: [wiki:Supported-Devices, "zoyi:Overview (ZT-703S manual, PDF p. 5)", manual/boards]
             open:
               - "ZT-703S interleave: the wiki lists Off and On only, and marks On experimental. The firmware offers Auto on this model as well (properties.cpp). The text follows the firmware; the wiki needs checking."
       - id: safety
