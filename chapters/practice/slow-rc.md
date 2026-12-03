@@ -1,0 +1,95 @@
+{#! sources: circuits/circuits.yml (slow-rc); tools/circuits.py (slow_rc_facts); book: The Art of Electronics, third edition, section 1.4.2 (read for the citation; nothing is copied); this manual: dmm-functions/dc-voltage, dmm-tools/analog, dmm-tools/statistics, dmm-tools/logging, scope-controls/vertical, scope-controls/roll, scope-first/probe, safety/limits, practice/building !#}
+{% set c = circuits["slow-rc"].facts %}
+This is the RC circuit of {{ ref("practice/rc-step", "A capacitor charging through a resistor") }}, made slow enough for
+the multimeter to follow. A large resistor and a large capacitor charge over tens of seconds. A push button across the
+capacitor empties it again.
+
+**What it teaches.** The time constant at a pace you can watch on a meter, how a meter reading of a charging
+capacitor is a curve, and how quickly the same capacitor empties through a small resistor.
+
+{{ circuit("slow-rc", "A battery charges a capacitor through a large resistor. A push button across the capacitor, in series with a small resistor, empties it. The multimeter reads the point between the resistor and the capacitor.") }}
+
+### What you need
+
+{{ bom("slow-rc") }}
+
+You also need the multimeter and its two test leads. The oscilloscope is used for the last measurement.
+
+::: {.callout .safety}
+C1 is an electrolytic capacitor, and it has a plus side and a minus side. Check its polarity before you connect the
+battery: a reversed electrolytic capacitor can be damaged, and it must not see the battery's voltage the wrong way
+round.
+:::
+
+### Build it
+
+How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+
+1. Push **R1** in with one leg in row A and the other in row B. Row A is where the battery's red wire goes.
+2. Push **C1** in with its plus leg, the one not beside the stripe, in row B, and its minus leg in row C, the ground
+   row.
+3. Push **R2** in with one leg in row B and its other leg in row D.
+4. Push **SW1** across the centre gap. Its four pins are joined in pairs. Use two diagonally opposite pins: one in
+   row D, on the upper side of the gap, and the other on the lower side, in row C. Do not turn the button a quarter
+   turn: turned that way, it is always closed.
+5. Join the two sides of row C with a jumper wire, so that C1's minus leg, the battery's black wire, the black lead
+   and the button all share one ground.
+6. Connect the battery last. Its red wire goes to row A, and its black wire to row C.
+
+### Measure it
+
+1. Set the multimeter to DC volts, as in {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. Plug the black lead into
+   COM and the red lead into VΩHz. Touch the red lead to row B and the black lead to row C.
+2. Start the log, as in {{ ref("dmm-tools/logging", "Logging to a file") }}, and switch to the analog view, as in
+   {{ ref("dmm-tools/analog", "The analog dial") }}, before you press the button. Push the two lead tips into rows B and
+   C so that they stay there, and your hand is free for the button.
+3. Press the button and hold it for about a second, to empty C1. The reading drops to about {{ c.pressed_voltage }}.
+   Release it. The release starts the count, and the needle climbs from it.
+4. One time constant after the release, {{ c.tau }} later, the reading should be close to {{ c.one_tau_voltage }}.
+   After five time constants ({{ c.five_tau }}), it is close to the battery's voltage.
+5. When the reading is steady, stop the log.
+6. Reset the statistics at {{ menu("Measurement", "Reset statistics") }}, as in
+   {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}. Press the button, hold it for about a second, and
+   release it. The minimum ends near {{ c.pressed_voltage }}, and the maximum is the final voltage, close to the
+   battery's voltage. Wait until the reading is steady again before you read the maximum.
+
+### Watch it on the oscilloscope
+
+1. Press {{ key("MODE") }} to leave the multimeter for the oscilloscope. Clip the channel 1 probe to row B, and its
+   ground clip to row C. Set the probe and channel 1 to x10, as in
+   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Set channel 1 to DC coupling, as in
+   {{ ref("scope-controls/vertical", "Open the channel panel") }}: on AC the steady level of the trace is lost. Set the
+   volts per division so that the whole rise fits on the screen.
+2. Set Roll mode as in {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}. Press and release the button as
+   before: the trace falls at the press, and rises across the screen as the capacitor charges.
+3. Look at the trace before and after the button, to compare the charge with the discharge.
+
+| What | Worked out from the parts |
+| --- | --- |
+| Time constant | {{ c.tau }} |
+| Time to reach half the battery's voltage, {{ c.half }} | {{ c.half_time }} |
+| Reading after one time constant | {{ c.one_tau_voltage }} |
+| Current at the start of charging | {{ c.start_current }} |
+| Reading with the button pressed | {{ c.pressed_voltage }} |
+
+The meter draws a little current itself. The manufacturer's manual does not give its input resistance, so the reading
+may end a little lower than the table, and it may arrive a little sooner.
+
+### When it goes wrong
+
+- **The reading does not climb, and stays near {{ c.pressed_voltage }}.** The button is turned a quarter turn, and so
+  it is always closed. Turn it back a quarter turn. Check the battery's wires too.
+- **The reading starts near the battery's voltage.** C1 was not emptied. Press and hold the button for about a second,
+  then release it to start the count.
+- **The reading settles low and arrives early on the oscilloscope.** The probe is on x1 and loads the junction. Set the
+  probe and the channel to x10.
+- **The reading is negative.** The leads are the wrong way round.
+- **The reading takes much longer than the table.** R1, between rows A and B, may be the wrong resistor. Check it
+  against the parts list.
+
+::: {.callout .try}
+Replace **R1** with a smaller resistor from the resistor pack in the shopping list. Predict whether the reading reaches
+half the battery's voltage sooner or later, and then measure it.
+:::
+
+**Read more.** {{ book("slow-rc") }}.
