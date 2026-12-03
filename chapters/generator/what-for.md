@@ -13,6 +13,10 @@ trust it on an unknown circuit. Or you want to see what a circuit does with a kn
 The generator on the ZT-703S is built into the instrument. It is a DAC output, and square waves are also made by PWM. Its output is the signal generator output port, on the right-hand side of the instrument below the USB interface.
 {% endif %}{% if board.id == "zt706s" %}
 The generator on the ZT-706S is an external generator module. Its sine goes up to 10 MHz.
+{% if board.generator_terminals is defined %}
+Its output is two bare terminals under the rubber cover. The signal is on {{ board.generator_terminals.signal }}.
+Ground is on {{ board.generator_terminals.ground }}.
+{% endif %}
 {% endif %}
 
 A frequency is how many waves happen in one second, written in hertz (Hz): 1 kHz is a thousand waves a second.
@@ -59,6 +63,9 @@ oscilloscope. You will know exactly what the wave should look like, so you can s
 2. Set a sine wave at 1 kHz. The waveform and frequency steps are in
    {{ ref("generator/waveforms", "Waveform and frequency") }}.
 3. Connect the generator output to CH1 with the probe.
+{% if board.generator_terminals is defined %}
+   On the ZT-706S, hook the probe's tip onto the signal terminal, {{ board.generator_terminals.signal }}.
+{% endif %}
 4. Press {{ key("F4") }} to turn the output on. The word at the top left changes from {{ says("OFF") }} to
    {{ says("ON") }}.
 5. Tap {{ key("MODE") }} to go to the oscilloscope. The generator keeps running.
