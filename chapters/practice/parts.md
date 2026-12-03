@@ -11,8 +11,7 @@ box. No shop and no price is named here, because both change faster than a manua
 
 {{ shopping() }}
 
-You also need the instrument with its two probes, its test leads and the lead for the generator
-output.
+You also need the instrument with its two probes and its test leads.
 
 ### Check the pack when it arrives
 
