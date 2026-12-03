@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/application/instruments/meter_keys.cpp; zoyi:voltage; zoyi:specifications; screenshots dmm-millivolts !#}
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/application/instruments/meter_keys.cpp; zoyi:specifications (ZT-706S manual, PDF p36; ZT-703S manual, PDF p36); zoyi:voltage; screenshots dmm-millivolts !#}
 **Millivolts** is the same voltage measurement on a finer scale. A millivolt is a thousandth of a volt, written
 mV. A small signal, such as the output of a sensor or the voltage from a thermocouple wire, is often a few
 millivolts or a few tens of millivolts. On a volt range the same signal shows with fewer digits. On the millivolt
@@ -10,10 +10,11 @@ safest start, with a resistor added as described in the exercise at the end.
 ### Why a separate function
 
 The meter shows a reading in steps, and each step is the smallest change it can show. The millivolt range has
-finer steps than the volt range, so a small signal keeps its digits. {% if board.id == "zt706s" %}The manufacturer's manual gives the steps
-for each range: on the ZT-706S the smallest step is 0.001 mV on the 66.000 mV range, and 0.01 mV on the 660.00 mV
-range. You do not need these figures to use the function: the meter chooses the range for you.{% else %}The meter
-chooses the range for you, so you do not need the steps to use the function.{% endif %}
+finer steps than the volt range, so a small signal keeps its digits. The manufacturer's manual gives the steps for
+each range: {% if board.id == "zt706s" %}on the ZT-706S the smallest step is 0.001 mV on the 66.000 mV range, and 0.01 mV
+on the 660.00 mV range (manufacturer's manual, page 32){% else %}on the ZT-703S the smallest step is 0.001 mV on the 25.000 mV range,
+and 0.01 mV on the 250.00 mV range (manufacturer's manual, page 32){% endif %}. You do not need these figures to use the
+function: the meter chooses the range for you.
 
 ### When you would use it
 
@@ -43,9 +44,9 @@ here: a small signal often wobbles, and the {{ ref("dmm-tools/statistics", "Stat
 On the {{ board.label }} the millivolt ranges are:
 
 {% if board.id == "zt706s" %}
-66.000 mV and 660.00 mV.
+66.000 mV and 660.00 mV (manufacturer's manual, page 32).
 {% else %}
-25.000 mV and 250.00 mV.
+25.000 mV and 250.00 mV (manufacturer's manual, page 32).
 {% endif %}
 
 The meter chooses between them. If the signal grows past the top of the range it is on, the meter moves to the

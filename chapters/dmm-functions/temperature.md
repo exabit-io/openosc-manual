@@ -1,7 +1,8 @@
 {#! sources: wiki:Multimeter; src:include/openosc/measurement/dmm/temperature.hpp; src:src/measurement/dmm/thermocouple.cpp; src:src/ui/editors/meter_properties.cpp; src:src/application/instruments/meter_keys.cpp; screenshots dmm-tc-menu, dmm-tc-manual, dmm-tc-mcu, dmm-tc-warning !#}
 The multimeter can read temperature with a **thermocouple**: a probe made of two different metal wires joined at one
 tip. Where the tip is hot or cold, a small voltage appears across the two wires, and the meter turns that voltage into
-a temperature. You do not need any other part, only the probe and the instrument.
+a temperature. You do not need any other part, only the probe and the instrument. The manufacturer's manual does not
+describe a thermocouple, so the steps below follow the OpenOSC firmware.
 
 **You need:** the {{ board.label }}, a thermocouple probe, and the Measurement panel of the multimeter. The probe's plug goes into the
 instrument, not across a circuit: you measure at the tip.

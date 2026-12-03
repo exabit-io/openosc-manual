@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/charge.hpp; src:src/measurement/dmm/terminals.hpp; src:src/application/instruments/meter_keys.cpp; zoyi:current; screenshot safety-current-a !#}
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/charge.hpp; src:src/measurement/dmm/terminals.hpp; src:src/application/instruments/meter_keys.cpp; zoyi:current (ZT-706S manual, PDF pp29-30; ZT-703S manual, PDF pp29-30); screenshot safety-current-a !#}
 **Current** is the flow of electricity through a circuit, measured in amps (A) or, for small currents, in
 milliamps (mA). A thousand milliamps make one amp. To measure current you do not touch the probes across a part,
 as you do for voltage. You put the meter **in series**: the current must go through the meter, the way water in a
