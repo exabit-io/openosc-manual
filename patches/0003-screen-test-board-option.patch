@@ -1,0 +1,75 @@
+Screen test: add a --board option (703 or 706), as the emulator has.
+The manual takes the trigger, FFT, decoder, generator, Bode and thermocouple screens of each board from this test.
+Not yet proposed to OpenOSC.
+
+diff --git a/scripts/test_ui_screens.py b/scripts/test_ui_screens.py
+index cb6a8bd..83937bb 100644
+--- a/scripts/test_ui_screens.py
++++ b/scripts/test_ui_screens.py
+@@ -4,6 +4,7 @@ AddressSanitizer and UndefinedBehaviorSanitizer:
+ 
+   python3 scripts/test_ui_screens.py                 # build and run; exit code 1 on a failed gate
+   python3 scripts/test_ui_screens.py --screenshots   # also write build/tests/ui_screens/<code>-<screen>.bmp
++  python3 scripts/test_ui_screens.py --board 706     # the ZT706S views (build/tests/ui_screens-706)
+ 
+ The Scope (time and FFT), its Trigger panel, the DMM (digital, analog and live trend), the generator
+ and its Wave panel, the Bode plot, results and table, the decoder's panel, table and strip, and a notice, drawn in
+@@ -25,17 +26,22 @@ import cmsis_dsp  # noqa: E402
+ import ui_sources  # noqa: E402
+ 
+ BUILD = ROOT / "build/tests/ui_screens"
+-FLAGS = ["-O1", "-g", "-fsanitize=address,undefined", "-fno-sanitize-recover=undefined", "-fno-omit-frame-pointer",
+-         "-DLV_CONF_INCLUDE_SIMPLE=1", "-DOPENOSC_BOARD=703", "-DOPENOSC_TEXT_DIAGNOSTICS=1", "-Itest/support",
+-         "-Ivendor/lvgl", "-Iinclude", f"-I{cmsis_dsp.INCLUDE}", "-Ivendor/cmsis", *[f"-D{d}" for d in cmsis_dsp.DEFINES]]
+-CC = ["gcc", "-std=c99", *FLAGS]
+-CXX = ["g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", *FLAGS]
++# Sources a board's views need beyond the shared lists (as in scripts/emulator.py): the ZT706S generator
++# editor reads its amplitude limit from the serial module's wave model, which encodes a frame to find it.
++BOARDS = {"703": [], "706": ["src/generator/module_wave.cpp", "src/generator/frame_codec.cpp"]}
+ 
+ 
+-def compile_one(command, source):
++def flags(board):
++    return ["-O1", "-g", "-fsanitize=address,undefined", "-fno-sanitize-recover=undefined", "-fno-omit-frame-pointer",
++            "-DLV_CONF_INCLUDE_SIMPLE=1", f"-DOPENOSC_BOARD={board}", "-DOPENOSC_TEXT_DIAGNOSTICS=1", "-Itest/support",
++            "-Ivendor/lvgl", "-Iinclude", f"-I{cmsis_dsp.INCLUDE}", "-Ivendor/cmsis",
++            *[f"-D{d}" for d in cmsis_dsp.DEFINES]]
++
++
++def compile_one(build, command, source):
+     """One object, rebuilt when the source, a header it includes (its -MMD file) or the command changed."""
+     source = Path(source) if Path(source).is_absolute() else ROOT / source
+-    output = BUILD / "objects" / source.relative_to(ROOT).with_suffix(".o")
++    output = build / "objects" / source.relative_to(ROOT).with_suffix(".o")
+     depends, stamp = output.with_suffix(".d"), output.with_suffix(".cmd")
+     digest = hashlib.sha256("\0".join(command).encode()).hexdigest()
+     if output.exists() and depends.exists() and stamp.exists() and stamp.read_text() == digest:
+@@ -52,15 +58,22 @@ def compile_one(command, source):
+ def main(argv=None):
+     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     parser.add_argument("--screenshots", action="store_true", help="write every screen as a BMP")
++    parser.add_argument("--board", choices=sorted(BOARDS), default="703",
++                        help="instrument whose views are checked: 703 (ZT703S, default) or 706 (ZT706S)")
+     args = parser.parse_args(argv)
++    # The views differ by OPENOSC_BOARD, so each board has its own objects. The ZT703S keeps its directory.
++    build = BUILD if args.board == "703" else BUILD.with_name(f"{BUILD.name}-{args.board}")
++    cc = ["gcc", "-std=c99", *flags(args.board)]
++    cxx = ["g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", *flags(args.board)]
+     c_sources = ui_sources.lvgl(ROOT) + list(cmsis_dsp.SOURCES)
+-    cpp_sources = sorted((ROOT / "test/ui_screens").glob("*.cpp")) + ui_sources.ui(ROOT) + ui_sources.COMMON + ui_sources.RESULTS
++    cpp_sources = (sorted((ROOT / "test/ui_screens").glob("*.cpp")) + ui_sources.ui(ROOT) + ui_sources.COMMON
++                   + ui_sources.RESULTS + BOARDS[args.board])
+     with ThreadPoolExecutor() as pool:
+-        objects = list(pool.map(lambda s: compile_one(CC, s), c_sources))
+-        objects += list(pool.map(lambda s: compile_one(CXX, s), cpp_sources))
+-    binary = BUILD / "ui_screens"
+-    subprocess.run([*CXX, *map(str, objects), "-lm", "-o", str(binary)], cwd=ROOT, check=True)
+-    command = [str(binary), str(BUILD)] + (["--screenshots"] if args.screenshots else [])
++        objects = list(pool.map(lambda s: compile_one(build, cc, s), c_sources))
++        objects += list(pool.map(lambda s: compile_one(build, cxx, s), cpp_sources))
++    binary = build / "ui_screens"
++    subprocess.run([*cxx, *map(str, objects), "-lm", "-o", str(binary)], cwd=ROOT, check=True)
++    command = [str(binary), str(build)] + (["--screenshots"] if args.screenshots else [])
+     return subprocess.run(command, cwd=ROOT).returncode
+ 
+ 

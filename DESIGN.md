@@ -36,10 +36,11 @@ The same commands run in CI and in a local session, so the agent can work in eit
 | Own repository building against a pinned OpenOSC release (`openosc.lock`, `patches/`) | works |
 | Build: fonts, screenshots, Jinja2, Pandoc, WeasyPrint, both boards, A4 and Letter | works |
 | Page-foot footnotes, cross references with page numbers, numbered figures | works |
-| Screenshots from the emulator, declared in `shots.yml` | works for the meter and scope screens |
+| Screenshots from the emulator (`keys:`) and from the firmware's screen test (`tool: screens`), declared in `shots.yml` | works: meter and scope screens by keys; 23 fixture screens per board (trigger panel, FFT, decoder, generator, Bode, thermocouple, notice) |
 | Inventory of the Settings menu, per board | works (81 features on the ZT706S) |
 | Derived Settings chapter, work list, stale detection | works |
 | `--board` for the emulator | pull request bve/OpenOSC#344; carried in `patches/` until merged |
+| `--board` for the screen test; settled time base in the emulator and the screen test | carried in `patches/`, not yet proposed to OpenOSC |
 
 ## What is next, in order
 
@@ -47,9 +48,9 @@ The same commands run in CI and in a local session, so the agent can work in eit
    tables behind the SCPI menu commands (`src/scpi/menu.cpp`), the settings paths (`SettingPaths`), and
    the function lists: meter functions, trigger types, decoders, generator shapes, measurements.
 2. **Screenshots per feature.** Drive the firmware's views to each inventory item and capture it, so a
-   derived section's picture needs no hand-written key sequence. The project's screen test
-   (`scripts/test_ui_screens.py --screenshots`) already renders the trigger panel, generator, Bode and
-   decoder views from fixtures; it needs the same board option the emulator got.
+   derived section's picture needs no hand-written key sequence. Not reachable yet: the Settings pages,
+   the other instrument panels (Channel, Acquisition, Measurements, Display), cursors, zoom, and
+   anything that needs a key press inside the oscilloscope.
 3. **The agent.** `agent/WRITER.md` and `agent/REVIEWER.md` (the two task descriptions), a command that
    hands the agent one work-list item with its context, and a workflow that runs it when the work list
    is not empty and opens the pull request. It runs in CI with an API key as a repository secret, and

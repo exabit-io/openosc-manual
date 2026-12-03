@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
-"""Take the manual's screenshots with the desktop emulator (scripts/emulator.py), one set per board.
+"""Take the manual's screenshots from the firmware's own screen code, one set per board.
 
-Every screenshot is declared in shots.yml: an id, the emulator keys that reach the screen, and the
-text a reader who cannot see the picture gets. Nothing is drawn by hand, so the pictures always show
-what the firmware of this checkout draws.
+Every screenshot is declared in shots.yml with an id and the text a reader who cannot see the picture
+gets. Nothing is drawn by hand, so the pictures always show what the firmware of this checkout draws.
+Two sources:
+
+  keys: "m,h"                         the desktop emulator (scripts/emulator.py) after those keys:
+                                      the multimeter and oscilloscope screens
+  tool: screens, screen: bode-table   a screen of the firmware's screen test
+                                      (scripts/test_ui_screens.py --screenshots): the trigger panel,
+                                      FFT, decoder, generator and its Wave panel, Bode plot, results and
+                                      table, thermocouple views and a notice, each from a fixed fixture
 
   python3 tools/shots.py --board zt706s            # all screenshots of that board
   python3 tools/shots.py --board zt703s --only dmm-vdc,scope-first-look
+  python3 tools/shots.py --board zt706s --screens  # write every screen of the screen test to
+                                                   # build/zt706s/screens/<name>.png and list the names
 
 Output: build/<board>/shots/<id>.png and shots.json (id, keys and SHA-256 of every picture: compare
 two versions' shots.json to see which screens changed).
@@ -40,9 +49,12 @@ def load_catalog(board):
     """The screenshots of shots.yml that apply to this board."""
     catalog = yaml.safe_load((MANUAL / "shots.yml").read_text())["shots"]
     for name, shot in catalog.items():
-        unknown = set(shot) - {"keys", "alt", "boards", "tool"}
+        unknown = set(shot) - {"keys", "alt", "boards", "tool", "screen"}
         if unknown or "alt" not in shot:
-            raise SystemExit(f"shots.yml: {name}: needs 'alt' and allows only keys, alt, boards, tool {sorted(unknown)}")
+            raise SystemExit(f"shots.yml: {name}: needs 'alt' and allows only keys, alt, boards, tool, screen "
+                             f"{sorted(unknown)}")
+        if shot.get("tool", "emulator") not in ("emulator", "screens") or (shot.get("tool") == "screens") != ("screen" in shot):
+            raise SystemExit(f"shots.yml: {name}: use keys (emulator), or tool: screens with screen: <name>")
     return {name: shot for name, shot in catalog.items() if board in shot.get("boards", [board])}
 
 
@@ -67,8 +79,57 @@ def recompress(path):
     path.write_bytes(b"".join(out))
 
 
+def png(width, height, rows):
+    """An 8-bit RGB PNG from rows of RGB bytes."""
+    def chunk(kind, body):
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+    raw = b"".join(b"\x00" + row for row in rows)
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+
+
+def bmp_to_png(data, name):
+    """The screen test writes uncompressed 24-bit BMP files."""
+    offset = struct.unpack_from("<I", data, 10)[0]
+    width, height, _, bits, compression = struct.unpack_from("<iiHHI", data, 18)
+    if data[:2] != b"BM" or bits != 24 or compression != 0:
+        raise SystemExit(f"shots: {name} is not an uncompressed 24-bit BMP")
+    stride, rows = (width * 3 + 3) & ~3, []
+    for y in range(abs(height)):
+        line = abs(height) - 1 - y if height > 0 else y  # A positive height stores the bottom row first.
+        row = bytearray(data[offset + line * stride:offset + line * stride + width * 3])
+        row[0::3], row[2::3] = row[2::3], row[0::3]  # BGR to RGB.
+        rows.append(bytes(row))
+    return png(width, abs(height), rows)
+
+
+def screens(board):
+    """Run the firmware's screen test for the board and return {screen name: PNG path} of its English screens."""
+    model = str(load_board(board)["openosc_board"])
+    firmware = openosc.root()
+    subprocess.run([sys.executable, str(firmware / "scripts/test_ui_screens.py"), "--board", model, "--screenshots"],
+                   cwd=firmware, check=True, stdout=subprocess.DEVNULL)
+    source = firmware / ("build/tests/ui_screens" if model == "703" else f"build/tests/ui_screens-{model}")
+    out = REPO / "build" / board / "screens"
+    out.mkdir(parents=True, exist_ok=True)
+    result = {}
+    for bmp in sorted(source.glob("en-*.bmp")):
+        name = bmp.stem[len("en-"):]
+        result[name] = out / f"{name}.png"
+        result[name].write_bytes(bmp_to_png(bmp.read_bytes(), bmp.name))
+    # One page to look at them all: build/<board>/screens/index.html.
+    cells = "".join(f'<figure><img src="{name}.png" width="320" height="240" alt=""><figcaption>{name}</figcaption></figure>'
+                    for name in result)
+    (out / "index.html").write_text(
+        f'<!DOCTYPE html><meta charset="utf-8"><title>{board}: screens of the screen test</title>'
+        "<style>body{font-family:sans-serif;background:#0b1220;color:#e8eef7;display:flex;flex-wrap:wrap;gap:16px}"
+        "figure{margin:0}img{image-rendering:pixelated;display:block}figcaption{font-size:14px;padding:4px 0}</style>"
+        + cells + "\n")
+    return result
+
+
 def take(board, only=None):
-    """Build the emulator for the board, take the screenshots and return {id: path}."""
+    """Take the board's screenshots of shots.yml and return {id: path}."""
     model = str(load_board(board)["openosc_board"])
     catalog = load_catalog(board)
     if only:
@@ -86,22 +147,30 @@ def take(board, only=None):
     probe.unlink(missing_ok=True)
     build = firmware / ("build/emulator" if model == "703" else f"build/emulator-{model}")
     result, index = {}, {}
+    tested = screens(board) if any(shot.get("tool") == "screens" for shot in catalog.values()) else {}
     for name, shot in catalog.items():
-        if shot.get("tool", "emulator") != "emulator":
-            raise SystemExit(f"shots.yml: {name}: tool {shot['tool']!r} is not implemented")
         target = out / f"{name}.png"
-        subprocess.run([str(build / "emulator"), "--shots", str(build / "shots"), "--script", str(shot.get("keys", "")),
-                        "--shot", str(target)], cwd=firmware, check=True, stdout=subprocess.DEVNULL)
-        recompress(target)
+        if shot.get("tool") == "screens":
+            if shot["screen"] not in tested:
+                raise SystemExit(f"shots.yml: {name}: the screen test has no screen {shot['screen']!r} on {board}; "
+                                 f"it has: {', '.join(sorted(tested))}")
+            target.write_bytes(tested[shot["screen"]].read_bytes())
+            source = {"screen": shot["screen"]}
+        else:
+            subprocess.run([str(build / "emulator"), "--shots", str(build / "shots"), "--script",
+                            str(shot.get("keys", "")), "--shot", str(target)], cwd=firmware, check=True,
+                           stdout=subprocess.DEVNULL)
+            recompress(target)
+            source = {"keys": str(shot.get("keys", ""))}
         result[name] = target
-        index[name] = {"keys": str(shot.get("keys", "")), "sha256": hashlib.sha256(target.read_bytes()).hexdigest()}
+        index[name] = {**source, "sha256": hashlib.sha256(target.read_bytes()).hexdigest()}
     # Two ids with the same picture mean a key sequence did nothing: the text would describe a screen
     # the reader does not see.
     seen = {}
     for name, entry in index.items():
         if entry["sha256"] in seen:
             raise SystemExit(f"shots: {name} and {seen[entry['sha256']]} are the same picture on {board}: "
-                             "check their keys in shots.yml")
+                             "check their keys or screens in shots.yml")
         seen[entry["sha256"]] = name
     (out / "shots.json").write_text(json.dumps(index, indent=2, sort_keys=True) + "\n")
     return result
@@ -111,6 +180,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--board", required=True, help="a board of boards, e.g. zt706s")
     parser.add_argument("--only", help="comma-separated screenshot ids")
+    parser.add_argument("--screens", action="store_true", help="write and list the screen test's screens")
     args = parser.parse_args()
+    if args.screens:
+        found = screens(args.board)
+        print(f"shots: {len(found)} screens of the screen test in build/{args.board}/screens:")
+        print("  " + " ".join(found))
+        sys.exit(0)
     shots = take(args.board, args.only.split(",") if args.only else None)
     print(f"shots: {len(shots)} screenshots in build/{args.board}/shots")

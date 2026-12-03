@@ -103,8 +103,14 @@ Never describe a screen you have not looked at. To add one:
    keys did nothing.
 3. Use it with `shot()`. Check the other board too; the same keys can give a different screen.
 
-The emulator reaches the multimeter and oscilloscope screens. A screen it cannot reach yet has no
-picture: describe it in words and add the missing screen to `open:` in `manual.yml`.
+The emulator reaches the multimeter and oscilloscope screens. A second source covers more: the
+firmware's own screen test draws the trigger panel, FFT, decoder panel and table, the generator and its
+Wave panel, the Bode plot, results and table, the thermocouple views and a notice, each from a fixed
+example. `python3 tools/shots.py --board zt706s --screens` writes them all to
+`build/zt706s/screens/` (open `index.html` there to see them at once) and lists their names. Declare one
+in `shots.yml` as `{tool: screens, screen: scope-trigger, alt: "..."}` and use it with `shot()` like any
+other. A screen neither source reaches has no picture: describe it in words and add the missing screen
+to `open:` in `manual.yml`.
 
 ## Finishing a section
 

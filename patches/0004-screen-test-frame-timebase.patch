@@ -1,0 +1,18 @@
+Screen test: ask for the time base of the fixture frame.
+Same reason as 0002: the scope screens showed the application default as a pending "Next 1ms" on the time base card.
+Not yet proposed to OpenOSC.
+
+diff --git a/test/ui_screens/main.cpp b/test/ui_screens/main.cpp
+index 2287b3c..8f1cc4a 100644
+--- a/test/ui_screens/main.cpp
++++ b/test/ui_screens/main.cpp
+@@ -298,6 +298,9 @@ int main(int argc, char **argv) {
+         clipped = 0;
+         const auto fresh = [&] { view.build(theme); view.battery({4, true, false, false, false}); };
+         ApplicationState state;
++        // The settings ask for the frame's own time base, so the time base card shows a settled value and
++        // not the application default (1 ms) as a pending "Next 1ms".
++        state.scope.timebaseNs = metadata.timebaseNs;
+         // Scope: the record, its Trigger panel, the FFT.
+         fresh();
+         begin("scope");
