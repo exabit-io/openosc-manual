@@ -12,7 +12,7 @@ small wobble on it. The wobble is called ripple.
 
 {{ bom("rectifier") }}
 
-You also need both probes, the multimeter, and the generator's lead: its signal wire and its ground wire.
+You also need both probes and the multimeter.
 
 ### Build it
 
@@ -24,8 +24,7 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
    another free row.
 3. Push **C1** in with its plus leg in the output row and its minus leg in the ground row. The minus leg
    is the one beside the stripe on the can.
-4. Connect the signal wire of the generator's lead to the free leg of D1, the one without the stripe.
-   Connect its ground wire to the ground row.
+4. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of D1, the one without the stripe.
 5. Clip the channel 1 probe to the free leg of D1, and the channel 2 probe to the output row. Clip
    **both** ground clips to the ground row.
 
