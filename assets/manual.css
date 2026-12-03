@@ -92,7 +92,9 @@ figure { counter-increment: figure; }
 table { border-collapse: collapse; margin: 1em 0; width: 100%; font-size: 0.94em; break-inside: avoid; }
 th { text-align: left; font-weight: 700; border-bottom: 1.25pt solid var(--ink); padding: 0.35em 0.6em 0.35em 0; }
 td { border-bottom: 0.5pt solid var(--rule); padding: 0.35em 0.6em 0.35em 0; vertical-align: top; }
-ol, ul { padding-left: 1.4em; margin: 0 0 0.85em; }
+ul { padding-left: 1.4em; margin: 0 0 0.85em; }
+/* Room for a two-digit number: with less, the marker of step 10 reaches past the left margin. */
+ol { padding-left: 1.9em; margin: 0 0 0.85em; }
 li { margin-bottom: 0.3em; }
 ol > li::marker { font-weight: 700; color: var(--link); }
 dt { font-weight: 700; margin-top: 0.6em; }
