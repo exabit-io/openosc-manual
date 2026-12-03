@@ -21,13 +21,15 @@ parts:
           - id: what-you-have
             title: What you are holding
             brief: The three instruments in plain words, one paragraph each, with one everyday job each does. What OpenOSC is, that it replaces the factory firmware and that the factory firmware can be put back. No specifications yet.
-            sources: [wiki:Home, wiki:Supported-Devices, README.md]
+            sources: [zoyi:overview, wiki:Home, wiki:Supported-Devices, README.md]
           - id: how-to-read
             title: How to read this manual
           - id: this-model
             title: "The {{ board.label }} and its sibling"
             brief: What differs between the two supported models, as a short table, so a reader with the other model's manual or a video about it knows what to expect. State the board's test status honestly.
             sources: [wiki:Supported-Devices, manual/boards]
+            open:
+              - "ZT-703S interleave: the wiki lists Off and On only, and marks On experimental. The firmware offers Auto on this model as well (properties.cpp). The text follows the firmware; the wiki needs checking."
       - id: safety
         title: Stay safe
         brief: Chapter text. Two short paragraphs. Low-voltage electronics are safe to learn on; mains and anything connected to it are not. Everything in this chapter is about knowing which is which.
