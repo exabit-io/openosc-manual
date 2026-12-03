@@ -1,0 +1,232 @@
+{#! sources: jargon boxes of every chapter !#}
+Every term this manual explains in a box, in alphabetical order. Each term links to the section where it is explained.
+
+AC
+:   Alternating current, like the mains, which changes direction many times a second. {{ ref("dmm-first/battery", "Measure a battery") }}
+
+AC coupling
+:   The coupling mode that blocks the steady part of a signal, so only the part that changes is drawn. {{ ref("scope-controls/vertical", "Volts per division") }}
+
+AC peak
+:   The highest value an alternating voltage reaches in each cycle. It is more than the number a multimeter normally shows for the same AC voltage. {{ ref("safety/limits", "What the inputs can take") }}
+
+Accuracy
+:   A figure written ±(0.5%+3) means the true value is within 0.5 % of the number you see, plus 3 steps of its last digit. {{ ref("reference/specifications", "Specifications") }}
+
+ADC
+:   The analog-to-digital converter: the part of the instrument that turns a voltage into a number. Each converter takes its own samples, and interleave merges them. {{ ref("settings/device/performance/interleave-ch1", "Interleave CH1") }}
+
+ADC code
+:   One step of the converter's number scale. The converter turns the voltage into a number, and the number is counted in codes. {{ ref("settings/device/scope-calibration/gain/expected-span", "Expected span") }}
+
+{% if board.id == "zt706s" %}
+Amplitude
+:   The height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen is the module's nominal figure, which has not been measured on hardware. {{ ref("generator/level-module", "Output level") }}
+{% endif %}
+
+Anode
+:   The positive lead of a diode. The diode lets current flow from the anode to the cathode. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
+
+Auto Setup
+:   The oscilloscope's one-press setting that fits the picture to the signal. {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}
+
+Baud
+:   The speed of a serial line in bits per second. The usual values include 9600 and 115200. {{ ref("scope-decode/uart", "Serial (UART)") }}
+
+BMP
+:   An older picture format that the viewer can still open. {{ ref("files/screenshots", "Screenshots") }}
+
+Bootloader
+:   A small program that runs first when you switch something on, and decides what runs next. {{ ref("install/recovery", "Step 1: install Recovery") }}
+
+Bus
+:   The wire, or set of wires, that carries the data. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
+
+Cathode
+:   The lead of a diode that current flows to, from the anode. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
+
+Cold junction
+:   The place where the probe's wires meet the instrument's own terminals. That point is also a junction of two metals, and it has a temperature too. {{ ref("dmm-functions/temperature", "Temperature") }}
+
+CRC32
+:   A checksum: a short number computed from a file, so that a copy which differs from the original shows up. Recovery uses it to see that the file is complete. {{ ref("install/firmware", "Step 2: install the firmware") }}
+
+Cutoff
+:   On a low-pass filter, the point where the gain has fallen by 3 dB, also called the −3 dB point. Below it the filter passes most of the signal. {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}
+
+{% if board.id == "zt703s" %}
+DAC code
+:   A step number for the digital-to-analog converter that makes the output. Code 0 is the lowest step and code 4095 the highest. {{ ref("generator/level-dac", "Output level") }}
+{% endif %}
+
+dBFS
+:   A scale of strength measured downwards from the largest signal the instrument can record, which is 0. {{ ref("scope-measure/math-fft", "MATH and FFT") }}
+
+DC
+:   Direct current: a voltage that keeps one direction, like a battery's. Batteries, USB power and most electronics are DC. {{ ref("dmm-first/battery", "Measure a battery") }}
+
+DC coupling
+:   The coupling mode that shows all of a signal, including any steady voltage it sits on. {{ ref("scope-controls/vertical", "Volts per division") }}
+
+Decompress
+:   Unpacking a compressed file so its original contents come back. {{ ref("files/captures", "Saving waveforms") }}
+
+Digits
+:   The units of the last digit the screen shows. On a reading of 12.345 V the last digit is thousandths of a volt. {{ ref("dmm-tools/hold", "The four HOLD modes") }}
+
+Discharge
+:   Letting the charge a capacitor holds leave it, so it is no longer charged. {{ ref("dmm-functions/capacitance", "Capacitance") }}
+
+Factory block
+:   The first 128 KiB of the processor's own memory. It holds the factory bootloader and this unit's calibration and settings. {{ ref("install/back-to-stock", "Going back to the factory firmware") }}
+
+Factory firmware
+:   The firmware the instrument came with. {{ ref("install/before", "Before you start") }}
+
+FAT
+:   The kind of file system this instrument uses. {{ ref("install/empty-drive", "If the drive looks empty") }}
+
+FFT
+:   The calculation that finds the frequencies in a waveform. {{ ref("scope-measure/math-fft", "MATH and FFT") }}
+
+File system
+:   The bookkeeping on a drive that says which files are where. {{ ref("install/empty-drive", "If the drive looks empty") }}
+
+Firmware
+:   The program stored inside an instrument that makes it work. {{ ref("install/before", "Before you start") }}
+
+FPS
+:   Frames per second: how many times the screen is redrawn each second. {{ ref("settings/display/top-bar-counter", "Top bar counter") }}
+
+Frequency
+:   How many complete waves happen in one second. It is one divided by the period. {{ ref("scope-first/what-it-shows", "What the grid means") }}
+
+Fuse
+:   A part that melts and opens the path when too much current flows. {{ ref("safety/current-jacks", "The current jacks") }}
+
+Gain
+:   How much bigger or smaller the output is than the input. The plot measures it in decibels (dB), and 0 dB means the output is the same size as the input. {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}
+
+Gain (calibration)
+:   How the instrument turns the converter's numbers into volts. A gain correction makes one range read a known voltage correctly. {{ ref("settings/device/scope-calibration/gain/channel", "Channel") }}
+
+Ground
+:   The point that voltages in a circuit are measured from. On this instrument it is the metal clip on each probe lead. {{ ref("safety/mains", "Mains electricity") }}
+
+Gzip
+:   The compression used for .GZ files. Most computers can unpack one with a standard tool. {{ ref("files/captures", "Saving waveforms") }}
+
+Hexadecimal
+:   A way of writing a byte with two characters, from 00 to FF. 41 in hex stands for the letter A in the common ASCII code. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
+
+Isolated
+:   Two things are isolated when no current can pass directly between them. This instrument's measurement side and its USB side are not. {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}
+
+Live
+:   A point that has a voltage on it, measured from ground. {{ ref("safety/mains", "Mains electricity") }}
+
+Milli
+:   One thousandth: 1 V is 1000 mV, and 0.1234 V is 123.4 mV. {{ ref("dmm-functions/millivolts", "Millivolts") }}
+
+MS/s
+:   Millions of samples per second. {{ ref("scope-controls/performance", "Performance profiles") }}
+
+Null
+:   The point where a value is zero. {{ ref("dmm-tools/analog", "The analog dial") }}
+
+{% if board.id == "zt706s" %}
+Offset
+:   A fixed difference added to a reading. Here it is the amount by which one converter reads higher than the other, counted in ADC codes. {{ ref("settings/device/scope-calibration/interleave-offset/offset", "Offset") }}
+{% endif %}
+
+Ohm
+:   The unit of resistance, written Ω (the Greek letter omega). {{ ref("dmm-first/resistor", "Measure a resistor") }}
+
+Open
+:   A break: no path for the current to follow. {{ ref("dmm-first/continuity", "Find a broken wire") }}
+
+Panel
+:   The menu that opens with {{ key("MENU") }} on a screen. Settings is the menu for the whole instrument, and you open it by holding {{ key("MENU") }}. {{ ref("tour/panels", "How every menu works") }}
+
+Peak
+:   The highest value in a run of values. {{ ref("dmm-tools/analog", "The analog dial") }}
+
+Peak to peak (Vpp)
+:   The height of a wave: the distance from its lowest point to its highest. {{ ref("scope-first/what-it-shows", "What the grid means") }}
+
+Period
+:   The time one complete wave takes. {{ ref("scope-first/what-it-shows", "What the grid means") }}
+
+Phase
+:   How far the output lags behind the input, in time. The plot measures it in degrees. {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}
+
+PNG
+:   A picture format that keeps every pixel exactly, so a screenshot is never blurred by saving. {{ ref("files/screenshots", "Screenshots") }}
+
+ppm
+:   Parts per million: 1 ppm of 1 MHz is 1 Hz. {{ ref("scope-measure/counter", "The frequency counter") }}
+
+Prefix
+:   The small letter put in front of a unit to multiply it: k for a thousand, M for a million. {{ ref("dmm-first/resistor", "Measure a resistor") }}
+
+Pretrigger
+:   The share of the picture recorded before the trigger, from 0 % to 100 %. {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}
+
+Protocol
+:   The set of rules for what the wiggles mean. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
+
+PWM
+:   Pulse-width modulation: a signal whose pulses are wider or narrower to set a level. {{ ref("settings/device/scope-calibration/hardware-zero-pwm", "Hardware zero (PWM)") }}
+
+Record
+:   One capture: the block of samples the instrument took in one go. The picture on the screen is a record drawn as a wave. {{ ref("scope-first/run-stop", "Freeze and look") }}
+
+REL
+:   Short for relative: the reading on the screen becomes the zero point, and the meter then shows how each new reading differs from it. Press {{ key("REL") }} again to clear it. {{ ref("tour/keys", "The keys") }}
+
+Repetition frequency
+:   The sample rate of the generator divided by the number of points: the shape repeats that many times a second. {{ ref("generator/awg", "Your own waveforms") }}
+
+RMS
+:   Root mean square. For a steady DC voltage it is the same as the voltage itself. For an AC voltage it is the DC voltage that delivers the same heating power. {{ ref("dmm-functions/ac-voltage", "AC voltage") }}
+
+Sample
+:   One point of the shape. {{ ref("generator/awg", "Your own waveforms") }}
+
+Sample rate
+:   How many voltage readings the instrument takes each second. {{ ref("scope-controls/horizontal", "Time per division") }}
+
+Sample rate (generator)
+:   How many points of the waveform the generator moves through each second. {{ ref("generator/awg", "Your own waveforms") }}
+
+SCPI
+:   The command language that a computer uses to send commands to the instrument over USB. {{ ref("computer/remote", "Remote control") }}
+
+Series
+:   Measuring in series means the meter sits in the path of the current, like a link added to a chain. {{ ref("safety/current-jacks", "The current jacks") }}
+
+SHA-256
+:   A checksum like CRC32: a short number computed from a file, so that a copy which differs from the original shows up. {{ ref("troubleshooting/recovery-screens", "Recovery") }}
+
+Short
+:   A path with almost no resistance, which is what the beep is telling you about. {{ ref("dmm-first/continuity", "Find a broken wire") }}
+
+{% if board.id == "zt703s" %}
+Spur
+:   A small unwanted peak in a spectrum or a trace. {{ ref("settings/device/scope-calibration/interleave-gain-and-timing", "Interleave gain & timing") }}
+{% endif %}
+
+Trend
+:   Direction over time. A trend chart is a picture of how a value has moved, so a slow drop or a sudden step shows at a glance. {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}
+
+Trigger
+:   The rule that tells the instrument where each picture starts. {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}
+
+Trigger level
+:   The voltage in the trigger rule. A small triangle at the right edge of the grid shows it. {{ ref("scope-trigger", "Making the picture stand still") }}
+
+Volt
+:   The unit of voltage. {{ ref("dmm-functions/millivolts", "Millivolts") }}
+
+X1 and X10
+:   The two positions of the probe's switch. In X1 the probe passes the signal as it is. In X10 it makes the signal one tenth as large before it reaches the input. {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}
