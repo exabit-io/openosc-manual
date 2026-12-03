@@ -30,6 +30,9 @@ manual:                                          # what the manufacturer's manua
   ma_drawing: "250mA MAX"                        # drawing of the jacks, PDF p28
   ma_table: "660 mA"                             # jack table, PDF p28: "(≤660mA)"
   a_table: "9.999 A"                             # jack table, PDF p28: "(≤9.999A)"
+  scope_x1: "<150V (DC+AC peak)"                 # oscilloscope specifications, PDF p39; probe note PDF p13
+  scope_x10: "<300V (DC+AC peak)"
+  generator_caution: true                        # PDF p25: no external voltage on the generator output; common ground
 markings:
   v_jack: "600V CAT IV, 1000V CAT III"          # between VΩHz and COM, with an earth symbol
   ma_jack: "250V MAX, 600mA MAX, FUSED"
