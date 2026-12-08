@@ -53,8 +53,7 @@ Use the instrument's own test signal ({{ ref("scope-first/first-signal", "Put a 
 
 The dashed lines in the picture are {{ ref("scope-measure/cursors", "cursors") }}.
 
-The line near the top names the channel, window and number of points, with frequency running left to
-right and level up and down. The boxes above show {{ says("Pk") }}, the frequency of the tallest
+The top line names the channel, window and number of points. The boxes above show {{ says("Pk") }}, the frequency of the tallest
 spike, and the frequency covered by one division. Count the spikes: on a good square wave they sit
 at odd multiples of the first one.
 
@@ -93,18 +92,18 @@ harmonics.
 
 ### If the spectrum looks odd
 
-- **A tall spike at the far left.** That is the steady part of the signal. A wave that never goes below zero has one
-  too: at 25 % duty it is a quarter of the high level. Check that {{ says("FFT remove DC") }} is on.
+- **A tall spike at the far left.** That is the steady part of the signal. A wave that goes from a low level to a high one has one
+  too. Its mean is low + duty × (high − low): with the low at 0 V and 25 % duty, a quarter of the high level. Check that {{ says("FFT remove DC") }} is on.
 - **Even multiples of the frequency.** The duty cycle is not 50 %. On the {{ says("Linear") }} scale of {{ says("FFT scale") }}, at 25 % duty the second spike is about 71 % as tall
-  as the first (3 dB lower on dBFS), and the fourth is missing. Set the duty of the square wave as in
+  as the first, and the fourth is missing. Set the duty of the square wave as in
   {{ ref("generator/waveforms", "Set the duty of a square wave") }}.
 - **A line in the wrong place.** Frequencies above half the sample rate cannot be shown. They fold back into the
-  spectrum at a lower frequency, and the band close to the top is not shown, because aliases cannot be told apart there. With {{ says("FFT full rate") }} off the record is decimated, and the top quarter
-  of the band, up to half the reduced sample rate, is not shown.
+  spectrum at a lower frequency, and the band close to the top is not shown, because aliases cannot be told apart there. The top quarter of the band is not shown only when the record is decimated (d above 1). With {{ says("FFT full rate") }}
+  on, or a record shorter than twice N points, d is 1.
   The sample rate is on the Acquisition panel: see {{ ref("scope-controls/horizontal", "Change the time per division") }}.
 - **More detail after zooming.** Zooming a stopped trace adds no samples. The step between lines is the sample rate divided
-  by d × N (N: the points on the top line; d: the decimation). With {{ says("FFT full rate") }} on, d is 1, so the step is the
-  sample rate divided by N (2048 on a long record). With it off, d is the record's samples divided by N, and the step is one
-  over the record length: 10 ms gives 100 Hz.
+  by d × N (N: the points on the top line; d: the decimation). With {{ says("FFT full rate") }} on, d is 1: the sample rate
+  divided by N, 2048 on a long record. With it off, d is the points divided by N, rounded down: about one over the record
+  length, so 10 ms gives 100 Hz.
 - **Nothing at the frequency you expect.** The screen covers a limited range; change the time per division
   and look again.

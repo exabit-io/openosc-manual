@@ -27,13 +27,14 @@ first, and run the instrument on its battery, with its USB cable out, for every 
    a computer, as in {{ ref("practice/sketches", "The sketches") }}.
 2. Before you push a part in, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: the board unplugged from the computer and from the power bank. Unplug the board from the computer before you push the sensor in. Hold the sensor with its flat face towards
    you and its legs down. Push it into the breadboard: its left leg goes to GND, its middle leg (the data leg)
-   to pin D2, and its right leg to 5V. If it gets hot, unplug the board at once: the sensor is the wrong way round.
+   to pin D2, and its right leg to 5V. If it gets hot, at once disconnect every supply the drawing shows: unplug the board's USB cable, and do not touch the sensor
+   until it has cooled. The sensor is the wrong way round.
 3. Put **R1** between the row of the data leg and the 5V row.
 4. Plug the board back into the computer, and set the Serial Monitor to {{ c.monitor_baud }} baud. It prints a
    temperature. The text "No sensor found" means the wiring is wrong.
-5. Unplug the board from the computer, and plug it into the power bank, as in
-   {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
+5. Unplug the board from the computer, as in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 6. Clip the channel 1 probe to the data row, and its ground clip to the GND pin.
+7. Connect the USB power bank to the board with its cable. The sketch runs from the bank.
 
 ### Measure it
 
@@ -61,8 +62,12 @@ first, and run the instrument on its battery, with its USB cable out, for every 
 
 **When it goes wrong.**
 
-- **"No sensor found" in the Serial Monitor.** A leg is in the wrong place, or R1 is missing.
-- **"Read error" in the Serial Monitor.** The check byte failed, which points to a loose leg or a missing R1.
+- **"No sensor found. Check the wiring." in the Serial Monitor.** The first reset got no answer, or the sensor stopped
+  answering between the conversion and the read. Before you touch a leg or R1, disconnect every supply the drawing shows, as in
+  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then check the legs against the drawing and R1.
+- **"Read error" in the Serial Monitor.** The check byte failed, which points to a loose leg or a missing R1. If every byte is
+  zero, the data wire is held low, as with a short to ground: disconnect the supplies as above, and check that the data row is
+  not joined to the ground row.
 - **No rows in the decoder.** The data wire is not on channel 1, or the reset is not on the screen. Check the
   pretrigger.
 

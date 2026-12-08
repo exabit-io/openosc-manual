@@ -8,8 +8,12 @@ Some practice circuits use an Arduino Uno or Nano, a small computer board, to ma
 Arduino's name for a program that runs on such a board. Here are the sketches those circuits name, and how to load them.
 The same files come with this manual as `{{ sketch_archive }}`{% if downloads %}, one of the files published with each
 edition at {{ downloads }}{% endif %}, one folder per sketch, so you do not have to copy them from these pages.
+[The PDF of this manual carries the same files inside it. A PDF program lists them as attachments, often under a paper-clip symbol, and saves them from there: {{ attached_sketches | join(", ") }}.]{.print-only}
 
-These sketches were checked by reading them. The authors of this manual have **not** run them on a board.
+These sketches are compiled on a computer, against stand-ins for the Arduino core and the three libraries, with warnings
+as errors. That finds a misspelt name or a missing bracket. The 1-Wire sketch is also run there against a simulated sensor:
+no sensor, a wire held low, and a sensor that goes away. They are **not** compiled for a board with the Arduino program, and
+they have **not** been run on a board.
 
 ::: {.callout .jargon}
 To **upload** a sketch is to copy it from the computer into the board. The board keeps it, and runs it every time
@@ -34,8 +38,8 @@ either: keep its own cable unplugged while you measure. See
 5. Open **Tools**, then **Port**, and choose the port that appeared when you plugged the board in.
 6. Open a new sketch with **File**, then **New Sketch**. Delete what it holds, and paste in one of the sketches below.
 7. Press **Upload**, the arrow button at the top. Wait until the program says that the upload is done.
-8. Unplug the board from the computer. Power it from a USB power bank, and only then put the probes on, as the
-   circuit's section shows.
+8. Unplug the board from the computer, as in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. Do not
+   put the probes on yet: each circuit's section says when to put them on and when to connect the power bank.
 
 ### Add the OneWire library
 
@@ -103,7 +107,7 @@ Monitor** shows the temperature while the board is on the computer, with the pro
   With a Nano made by others than Arduino, also try **Tools**, then **Processor**, then **ATmega328P (Old Bootloader)**.
 - **The program says it cannot find `OneWire.h`.** The OneWire library is not installed.
 - **The board does nothing on the power bank.** Some banks switch themselves off when the load is as small as this.
-  Look at the board's power light.
+  Before you touch the cable or the board, unplug the USB cable from the bank. Then look at the board's power light.
 
 ::: {.callout .try}
 With the probes off, change the word in the `MESSAGE` line of serial_uart and upload it again. Then unplug the

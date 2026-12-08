@@ -14,13 +14,11 @@ ground clip on that one common. Unplugging the USB cable, running on battery or 
 
 ### Before you start
 
-The analyzer refuses to start, and says why, if any of these is missing:
+The analyzer refuses to start, and says why, if the record on the screen does not meet these conditions:
 
-- The oscilloscope is running. If the top line says {{ says("STOP") }}, press {{ key("HOLD") }} to run it.
-- Both CH1 and CH2 are on.
-- The record on the screen is not interleaved. Set {{ ref("settings/device/performance/interleave-ch1", "the Interleave CH1 row") }} to {{ says("Off") }}.
-  With {{ says("Auto") }} the instrument can interleave at 10 or 25 ns/div, and then the row reads {{ says("Auto, active") }} and the analyzer
-  refuses. After you change the row, take a new record: press {{ key("HOLD") }} to stop, then press it again to run.
+- The oscilloscope is running. If the top line says {{ says("STOP") }}, the analyzer says {{ says("Press RUN first: Bode needs a running capture") }}. Press {{ key("HOLD") }} to run it.
+- Both CH1 and CH2 are on. Otherwise it says {{ says("Enable CH1 and CH2 for Bode") }}.
+- The record is not interleaved. Otherwise it says {{ says("Turn Interleave CH1 off for Bode") }}. Press {{ key("HOLD") }} to stop, then press it again to run, so that a new record is taken. If the {{ ref("settings/device/performance/interleave-ch1", "Interleave CH1 row") }} still reads {{ says("Auto, active") }}, set it to {{ says("Off") }} and take the record again. With {{ says("Off") }} the row can no longer interleave. The analyzer checks the record, not the setting.
 
 ### Wiring
 
@@ -156,7 +154,7 @@ again.
 
 The firmware's screen test calculates this sweep for an ideal RC low-pass: 1 kΩ and 100 nF, the circuit of {{ ref("practice/rc-lowpass", "the low-pass practice circuit") }}. It is calculated, not measured. Your own sweep of that circuit should show the same shape: the gain falls to about minus 3 dB at the cutoff, {{ c.cutoff }}, where the phase lags by about {{ c.lag_cutoff }}.
 
-{{ shot("bode-lowpass", "A finished sweep calculated by the firmware's screen test for the RC low-pass of practice/rc-lowpass, 1 kΩ and 100 nF. It is calculated, not measured.") }}
+{{ shot("bode-lowpass", "A finished sweep calculated by the firmware's screen test for the low-pass filter of the practice circuit, 1 kΩ and 100 nF. It is calculated, not measured.") }}
 
 {% if board.id == "zt706s" %}{{ shot("bode-lowpass-results-706", "The Results page of that calculated sweep. Bandwidth and both margins are dashes: the peak is at the bottom of the sweep, so only one -3 dB point exists, and neither margin has a crossing inside the sweep.") }}{% else %}{{ shot("bode-lowpass-results-703", "The Results page of that calculated sweep. Bandwidth and both margins are dashes: the peak is at the bottom of the sweep, so only one -3 dB point exists, and neither margin has a crossing inside the sweep.") }}{% endif +%}
 

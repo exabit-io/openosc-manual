@@ -31,19 +31,23 @@ are connected to each other inside the instrument.
    {{ says("Receiver RO on CH1/CH2") }} as the source, on one channel.
 2. Identify **one common signal reference** of the bus: the signal common of the transceiver you measure at, or the DMX512
    data link common, as the equipment's documents name it. If you cannot name it, stop.
-3. Before any probe goes on, select DC volts and check the three things: the top left reads **DC**, the unit beside the
-   number is **V**, and the hint at the top reads **COM+V**. If one differs, check that the red lead is in the V jack, then
-   press {{ key("F1") }} until all three are right. Measure Data+ and Data− against that common, one line at a time: the
-   COM lead stays on the common, and the V lead goes to one line. Count the farthest the signal gets from zero, either way, spikes included, as in
-   {{ ref("safety/limits", "What the inputs can take") }}, and keep it within the rating for the probe and V/div in use. Check
-   the bus's common-mode range in the equipment's documents.
+3. Before any probe or test lead goes on, use the bus's and the transceiver's documents to establish the allowed voltage of
+   each line against the common, transients included. Count the farthest it can get from zero, either way, spikes included,
+   as in {{ ref("safety/limits", "What the inputs can take") }}, and check that this is within the rating of the probe and of
+   the input at the frequency in use. If you cannot establish those limits, stop. A meter cannot establish them for you: DC
+   volts shows a steady level, not a spike or a peak, and V/div is a scale of the picture, not a limit. Once the limits are
+   established, select DC volts and check the three things: the top left reads **DC**, the unit beside the number is **V**,
+   and the hint at the top reads **COM+V**. If one differs, check that the red lead is in the V jack, then press
+   {{ key("F1") }} until all three are right. Measure Data+ and Data− against that common, one line at a time: the COM lead
+   stays on the common, and the V lead goes to one line. Each reading checks that line's steady level. Then choose V/div for
+   a readable trace.
 4. Connect **both ground clips** to that reference. Never clip a ground lead to Data+ or Data−. The clip
    would short that line to the instrument's ground.
 5. Connect the **CH1 tip to Data+** and the **CH2 tip to Data−**.
 
 Removing the USB cable does not separate the instrument from its ground: the probe ground clips and the generator's ground
-are connected inside it. Treat every input as one instrument, and never connect the meter leads and a probe to two points
-at different potentials.
+are connected inside it. Keep the probe ground clips, the generator's ground and the meter's COM lead on the one common. The two probe tips,
+on Data+ and Data−, are meant to measure different voltages, so never join them.
 :::
 
 **DMX512** controls stage lighting. It is wired like RS-485 and has its settings fixed at 250 kbaud,

@@ -91,6 +91,8 @@ Three points show a peak. A Bode plot measures many frequencies in turn and draw
 
 ### When it goes wrong
 
+Before you check any lead or part, disconnect every supply the drawing shows, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+
 - **Channel 2 is the same height as channel 1 at every frequency.** Neither L1 nor C1 is connected to the
   middle row. Check that both of their leads are in the middle row and in the ground row.
 - **Channel 2 is flat.** The middle row is joined to the ground row, or R1 is not connected to the

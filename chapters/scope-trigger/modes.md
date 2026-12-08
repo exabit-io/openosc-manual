@@ -31,8 +31,9 @@ The badge at the top left shows what is happening right now.
 | {{ says("SGL WAIT") }} | Single mode, waiting for its one trigger |
 | {{ says("SINGLE") }} | Single caught it and stopped |
 
-At 200 ms per division and slower, Auto mode normally switches to a scrolling display
-called Roll, which has no trigger. See {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}.
+At {{ constant("roll.from_ms_per_div") }} ms per division and slower, Auto mode normally switches to a scrolling display
+called Roll, which has no trigger. Roll needs the scope running (the top line not {{ says("STOP") }}), {{ says("Rolling") }} set to {{ says("Auto") }}, the edge
+trigger in Auto, and that timebase or slower. See {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}.
 
 ### Catch a one-off
 
@@ -43,19 +44,28 @@ Suppose you want to see what a signal does at the moment you connect it.
    {{ ref("scope-trigger/edge", "edge trigger") }} so that the picture stands still. This puts the
    level in the right place.
 2. Take the probe tip off the signal.
-3. Press {{ key("F3") }} until the card shows {{ says("SNGL") }}. The badge reads
+3. Press {{ key("F3") }} until the card shows {{ says("SNGL") }}. Read the top line: it reads {{ says("SGL WAIT") }}.
+4. Read the top line before you make the event. If it reads {{ says("SGL WAIT") }}, the scope is armed: touch the probe tip
+   to the signal again. If it reads {{ says("SINGLE") }} or {{ says("STOP") }}, the scope is stopped: press {{ key("HOLD") }} to arm it,
+   and touch the tip to the signal only when the top line reads {{ says("SGL WAIT") }}. Then the badge changes to
+   {{ says("SINGLE") }} and the picture of that moment stays on the screen.
+5. To catch the next one, press {{ key("HOLD") }} to arm the scope, and make the event only when the top line reads
    {{ says("SGL WAIT") }}.
-4. Touch the probe tip to the signal again. The badge changes to {{ says("SINGLE") }} and the
-   picture of that moment stays on the screen.
-5. To catch the next one, press {{ key("HOLD") }}. The oscilloscope waits again.
+
+To go back to a repeating signal after a Single exercise, set {{ says("Type") }} to {{ says("Edge") }} and {{ says("Mode") }} to
+{{ says("Auto") }} in the trigger panel. The top line reads {{ says("TRIG'D") }} when it runs and triggers, or {{ says("AUTO") }} when
+it runs without a trigger. If it reads {{ says("STOP") }}, press {{ key("HOLD") }}.
 
 If it fires before you touch anything, your level is too close to the voltage the loose probe reads.
 Move the level further into your signal and try again.
 
 ::: {.callout}
-After a Single capture, moving the trigger level, or changing a setting in the trigger or channel
-panel, arms the oscilloscope again, and the next trigger replaces your picture. Look at it, measure it
-or save it first.
+After a finished Single, a change in the trigger panel, a move of the trigger level, or a change in the channel panel or
+the vertical position arms the oscilloscope again ({{ says("SGL WAIT") }}), and the next trigger replaces your picture. Look at
+it, measure it or save it first.
+The meter screen captures nothing: an event made while it is up is lost. The generator screen keeps the scope running
+behind it. Back on the scope, a Single is as you left it. The {{ key("F3") }} mode step, the arrow keys and {{ says("Center trigger") }} leave it stopped, and so do
+the volts-per-division and time-per-division keys.
 :::
 
 The {{ says("ANALYZE") }} panel ({{ key("F4") }}) also has {{ says("Rearm Single") }}, which waits for the next
