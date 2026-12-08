@@ -16,13 +16,15 @@ chain. A **fuse** is a part that melts and opens the path when too much current 
 
 There are two current jacks: **mA** for small currents and **10A** for larger ones. The black lead
 always stays in **COM**. What each is rated for is in
-{{ ref("safety/limits", "What the inputs can take") }}. If you do not know how big the current is, the manufacturer
-says to try the **10A** jack first, then choose the jack and range from what you read. That protects the meter only if
-the current cannot be larger than what is printed beside that jack{% if board.markings_seen == "instrument" %} (on the
-{{ board.label }} photographed for this manual: {{ board.markings.a_jack }}){% else %}: {{ board.markings.a_jack }}{% endif %}.
-Before you connect the meter, work out the largest current the circuit could draw, from its voltage and its resistance.
-A motor, a lamp, or a circuit with large capacitors draws more for a moment when it is switched on than while it runs:
-count that moment too. If the current could reach the marking, do not measure it.
+{{ ref("safety/limits", "What the inputs can take") }}.
+
+Before you use either current jack, work out the largest current the circuit could draw, from its voltage and its
+resistance. A motor, a lamp, or a circuit with large capacitors draws more for a moment when it is switched on than
+while it runs: count that moment too. If you cannot work it out, do not measure current. If it could reach the
+marking beside the **10A** jack{% if board.markings_seen == "instrument" %} (on the {{ board.label }} photographed for
+this manual: {{ board.markings.a_jack }}){% else %} ({{ board.markings.a_jack }}){% endif %}, do not measure it. Within
+that bound, the manufacturer says to start on the **10A** jack when you are not sure how big the current is, then
+choose the jack and range from what you read.
 
 The limit of the **mA** jack is what is printed beside it on your instrument.{% if board.markings_seen == "instrument" %} On
 the {{ board.label }} photographed for this manual it reads {{ board.markings.ma_jack }}.{% else %} The manufacturer's
@@ -40,8 +42,8 @@ jack, {{ says("COM+mA") }} for the small one, and {{ says("COM+V") }} for everyt
 
 1. Switch off the power of the circuit you want to measure.
 2. Take the probes off anything they are touching.
-3. Plug the black lead into **COM** and the red lead into **10A**, or **mA** if you are sure the
-   current is small enough.
+3. Plug the black lead into **COM** and the red lead into **10A**, or into **mA** only if the largest current you
+   worked out above is well below the marking beside the **mA** jack.
 4. Press {{ key("F3") }} for current. For the **mA** jack, press {{ key("F4") }} after that.
    Pressing the same key again switches between DC and AC. Check that the screen names the same jacks
    as the ones you plugged into.
@@ -64,7 +66,7 @@ can damage the instrument and endanger you.
 
 ### If a fuse has blown
 
-The manufacturer's warranty does not cover blown fuses. To replace one (manufacturer's manual,
+{{ place("fuse") }}The manufacturer's warranty does not cover blown fuses. To replace one (manufacturer's manual,
 page 30):
 
 1. Remove the test leads, the probes, the generator leads and the USB cable, and switch the instrument off.

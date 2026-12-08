@@ -71,8 +71,9 @@ in the way the manufacturer or the battery service tells you.
 ### Replacing the battery
 
 A lithium battery wears out. If the time it lasts has dropped noticeably, the manufacturer says to
-replace it with the same model of 18650 lithium battery (page 30). Open the back as for a fuse
-({{ ref("safety/current-jacks", "The current jacks") }}), and fit the new one the right way round.
+replace it with the same model of 18650 lithium battery (page 30). First switch the instrument off and remove the
+USB cable, the test leads, the probes and the generator leads. Then open the back as for a fuse
+({{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}), and fit the new one the right way round.
 
 Do not use the instrument with the front or back cover open.
 

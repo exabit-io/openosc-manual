@@ -37,7 +37,8 @@ Keep the list you wrote. Every circuit assumes the pattern you found, and the dr
 - **An open circle** is a place to connect something: a probe, the generator's signal, a meter lead, the ground clips or
   the power bank. Each is named beside it, and the lead or clip with that name goes there.
 - **The battery** is drawn with its long line as plus. Its red wire goes to +9 V. A breadboard has no row marked +9 V,
-  so use one of its long rails at the edge, usually the one marked + or red, and treat that rail as +9 V. Its black
+  so use one of its long rails at the edge, usually the one marked + or red, and treat that rail as +9 V. Use the same
+  rail every time, and check it against the drawing before the red wire goes in. Its black
   wire goes to the ground symbol.
 - **Every ground symbol** is the ground row. The open circle labelled "ground clip" or "ground clips" shows where the
   clips go on that row. In the generator circuits it is labelled "ground clips, GEN ground".
@@ -105,7 +106,8 @@ wire, or test a circuit that has been powered with continuity, resistance, diode
    the circuit, the red one on the leg marked + if it has one, and then across the supply rails. Each reading must
    be close to 0 V.
 3. If a reading is not close to 0 V, wait a minute and measure again. Where a circuit's own steps tell you to hold a
-   resistor across a capacitor, do that, for the time they give, and measure again.
+   resistor across a capacitor, do that, for the time they give, and measure again. If it still does not read close
+   to 0 V, change nothing: check that every supply is really off, and stop if you cannot find why.
 4. Only now change the part or the wire, or select continuity, resistance, diode or capacitance.
 5. When you have finished, check the circuit against the drawing, connect the supply last as in step 6 of "Build it"
    below, and repeat the measurement that sent you here.
@@ -136,7 +138,8 @@ steps say otherwise:
    the point marked GEN.
 7. With a battery, measure the +9 V rail: select DC volts as in {{ ref("dmm-first/battery#check", "Measure a battery") }},
    black probe on the ground row, red probe on the rail. A battery is rarely exactly 9 V, so the reading is close to
-   nine volts, not equal to it.
+   nine volts, not equal to it. If the reading has a minus sign, disconnect the battery at once: its wires are the
+   wrong way round.
 
 ### When it goes wrong
 

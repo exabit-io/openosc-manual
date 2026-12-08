@@ -8,7 +8,7 @@ AC coupling
 :   The coupling mode that blocks the steady part of a signal, so only the part that changes is drawn. {{ ref("scope-controls/vertical", "Volts per division") }}
 
 AC peak
-:   In the manufacturer's input limits, written DC+AC peak: the voltage at its farthest from zero, at any instant. Take the highest and the lowest voltage the signal reaches, spikes included, leave off the minus sign, and use the larger. It is more than the number a multimeter shows for the same AC voltage, its RMS. {{ ref("safety/limits", "What the inputs can take") }}
+:   In the manufacturer's input limits, written DC+AC peak: the voltage at its farthest from zero, at any instant. Take the highest and the lowest voltage the signal reaches, spikes included, leave off the minus sign, and use the larger. It is never less than the number a multimeter shows for the same AC voltage, its RMS, and for a sine wave it is larger. {{ ref("safety/limits", "What the inputs can take") }}
 
 Accuracy
 :   A figure written ±(0.5%+3) means the true value is within 0.5 % of the number you see, plus 3 steps of its last digit. {{ ref("reference/specifications", "Specifications") }}
@@ -21,7 +21,7 @@ ADC code
 
 {% if board.id == "zt706s" %}
 Amplitude
-:   The height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen is the module's nominal figure.{% if board.observed is defined and board.observed.generator_sine is defined %} On one ZT-706S, a 1 kHz sine set to {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on a second ZT-706S, with only its probe as the load: what one instrument showed, not a specification.{% endif %} {{ ref("generator/level-module", "Output level") }}
+:   The height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen is the module's nominal figure.{% if board.observed is defined and board.observed.generator_sine is defined %} A 1 kHz sine from one ZT-706S, set to {{ board.observed.generator_sine.setting }}, read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on a second ZT-706S, with only that instrument's probe as the load: what one instrument showed, not a specification.{% endif %} {{ ref("generator/level-module", "Output level") }}
 {% endif %}
 
 Anode
