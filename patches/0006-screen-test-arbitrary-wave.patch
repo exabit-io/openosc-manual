@@ -1,0 +1,23 @@
+Screen test: a screen of the generator's Wave panel with Arbitrary chosen.
+
+The manual's section on arbitrary waveforms had only the Sine panel to show. The fixture sets the generator to
+Arbitrary with no file loaded and draws the same panel again as generator-wave-arbitrary. Not yet proposed to
+OpenOSC.
+
+diff --git a/test/ui_screens/main.cpp b/test/ui_screens/main.cpp
+--- a/test/ui_screens/main.cpp
++++ b/test/ui_screens/main.cpp
+@@ -740,6 +740,13 @@
+         wave.begin(output.requested, true);
+         view.properties(wave, 0);
+         shot(display);
++        // The same panel with the generator set to Arbitrary and no file loaded.
++        begin("generator-wave-arbitrary");
++        output.requested.shape = generator::Shape::Arbitrary;
++        view.generator(output);
++        wave.begin(output.requested, true);
++        view.properties(wave, 0);
++        shot(display);
+         // Bode: the plot, its results, its table.
+         fresh();
+         state.mode = MeasurementMode::Oscilloscope;
