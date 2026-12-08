@@ -13,7 +13,8 @@ highlighted choice and {{ key("F4") }} goes back. In a question with two answers
    while the instrument starts.
 2. Connect the instrument to your computer. Recovery shows its storage as a USB drive.
 3. Copy `{{ files.firmware }}` into the folder `/openosc/UPDATE/` on
-   that drive.
+   that drive. The update writes to the drive: while you have it open, copy off anything on it that you cannot
+   replace. {{ ref("install/empty-drive#save", "Save your files first") }} gives the rule.
 4. Wait for the copy to finish, then eject the drive safely on the computer.
 5. On the instrument, choose {{ says("UPDATE FIRMWARE") }} and press {{ key("MENU") }}. If it asks
    {{ says("DISCONNECT USB DISK?") }}, press {{ key("F3") }} to confirm. The cable may stay plugged

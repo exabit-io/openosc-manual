@@ -77,8 +77,8 @@ picture format that the viewer can still open.
 
 ### What can go wrong
 
-- **Holding {{ key("HOLD") }} saves nothing.** The instrument is in USB Remote, where the local keys are locked, or you are on
-  a calibration screen or at a question.
+- **Holding {{ key("HOLD") }} saves nothing.** The instrument is in USB Remote, where the local keys are locked (hold
+  {{ key("MENU") }} to leave it), or you are on a calibration screen or at a question.
 - **The screen says it is busy:** {{ says("SCREENSHOT WORKSPACE BUSY") }}, {{ says("Screenshot: acquisition busy") }} or
   {{ says("Screenshot: USB screen transfer in progress") }}. Wait a moment and try again.
 - **{{ says("NOT ENOUGH FREE SPACE") }}.** Delete old files from the storage.
@@ -88,7 +88,7 @@ picture format that the viewer can still open.
   finished (a file still named `.TMP` is not).
 
 ::: {.callout .try}
-Take two screenshots: the multimeter on a battery, and the same screen after you have held a reading with
-{{ key("HOLD") }}. Open the viewer and move between the two files with the arrow keys. Note which file is which by
+Select DC volts and measure a battery, as in {{ ref("dmm-first/battery", "Measure a battery") }}. Take two
+screenshots: the live reading, and the same screen after you have held a reading with {{ key("HOLD") }}. Open the viewer and move between the two files with the arrow keys. Note which file is which by
 its number.
 :::

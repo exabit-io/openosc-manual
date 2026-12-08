@@ -52,12 +52,13 @@ install only files with this kind of name. Newer boot versions accept it too.
 - **Recovery is installed, but the drive is empty or odd, or Recovery complains about the storage.** New units
   can ship with an unfinished file system. See {{ ref("install/empty-drive", "If the drive looks empty") }}.
   While the factory firmware still starts, you do not have Recovery's repair yet.
-- **The file does not fit** (*not enough free space*). Free up the drive, or format it from the
-  factory firmware: on its oscilloscope screen press {{ key("MENU") }}, choose Apps, then Image
+- **The file does not fit** (*not enough free space*). First copy what you want to keep to your computer, as in
+  {{ ref("install/empty-drive#save", "Save your files first") }}, then delete files from the drive. Only if that is not enough, format it from the factory firmware: eject the
+  drive, and on the oscilloscope screen press {{ key("MENU") }}, choose Apps, then Image
   Viewer, press {{ key("F1") }}, then Format with {{ key("F3") }}. Formatting erases the files on it.
 {% if board.id == "zt703s" %}
   The manufacturer's manual gives another way: press {{ key("MENU") }}, go to the fifth page of the
-  menu and press {{ key("F3") }} to format. It clears the saved pictures (page 16).
+  menu and press {{ key("F3") }} to format. It clears the saved pictures (page 16): copy them first.
 {% endif %}
 
 Next: {{ ref("install/firmware", "Step 2: install the firmware") }}. If you want a backup of the

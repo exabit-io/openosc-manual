@@ -1,4 +1,4 @@
-{#! sources: wiki:Troubleshooting; wiki:Recovery; issue:298; src:src/recovery/screens.cpp; src:src/recovery/fat_actions.cpp; src:src/recovery/format.cpp !#}
+{#! sources: wiki:Troubleshooting; wiki:Recovery; issue:298; src:src/recovery/screens.cpp; src:src/recovery/fat_actions.cpp; src:src/recovery/format.cpp; src:src/recovery/controller.cpp; src:src/recovery/actions.cpp; src:src/storage/fat/repair.cpp; src:src/storage/directories.cpp; src:src/application/main.cpp !#}
 Some new units arrive with their storage only partly set up. If you meet it on your very first
 install, your instrument is not broken.
 
@@ -24,19 +24,26 @@ The repair and the format on this page are menu items of Recovery, so you need
 
 ### Save your files first
 
-A repair and a format both write to the drive. Before either one, copy every file you can still read to your
-computer, even from a new instrument. If files that matter to you will not copy, stop here and ask in the
-project's [Discussions](https://github.com/bve/OpenOSC/discussions) before anything changes the drive.
+{{ place("save") }}Do this before any item of Recovery that writes to the drive, in this order:
+
+1. Copy every file you can still read to your computer, even from a new instrument.
+2. If a file you cannot replace will not copy, stop. Choose nothing that writes, do not start the firmware,
+   which writes to the drive too, and ask in the project's
+   [Discussions](https://github.com/bve/OpenOSC/discussions).
+3. Close the files on the computer, eject the drive, and wait until the computer says you can remove it.
+4. Only then choose the item on the instrument.
+
+These write to the drive: {{ says("UPDATE FIRMWARE") }} and {{ says("BACKUP FACTORY BOOT") }}, which can write
+as soon as they take the drive, before you pick or confirm anything; the repair or restore that you confirm after
+a check; and {{ says("FORMAT EXTERNAL DISK") }}. {{ says("VIEW CALIBRATION") }} and the check of
+{{ says("CHECK / REPAIR FAT") }}, up to its report, only read, so you may run the check first. Format last.
 
 ### First, try the repair
 
-Eject the drive on the computer before you press any key on the instrument.
-
-1. In Recovery, choose {{ says("CHECK / REPAIR FAT") }} and press {{ key("MENU") }}. If it asks
-   {{ says("DISCONNECT USB DISK?") }}, press {{ key("F3") }}.
-2. Read {{ says("FAT CHECK REPORT") }}. So far nothing has been written: the check only reads. Look at the verdict
-   at the top.
-3. Steps 3 and 4 **write to the drive**. If it says {{ says("FAT COPY RESTORE AVAILABLE") }}, press {{ key("MENU") }}, then {{ key("F3") }}
+1. Save your files, as above, and eject the drive. In Recovery, choose {{ says("CHECK / REPAIR FAT") }} and
+   press {{ key("MENU") }}. If it asks {{ says("DISCONNECT USB DISK?") }}, press {{ key("F3") }}.
+2. Read {{ says("FAT CHECK REPORT") }}. The check only reads. Look at the verdict at the top.
+3. This step and the next **write to the drive**. If it says {{ says("FAT COPY RESTORE AVAILABLE") }}, press {{ key("MENU") }}, then {{ key("F3") }}
    at {{ says("RESTORE FAT COPY?") }}. Keep the power on, then read the new report and carry on.
 4. If it says {{ says("REPAIR AVAILABLE") }}, press {{ key("MENU") }}, then {{ key("F3") }} at
    {{ says("REPAIR FAT?") }}. The question warns that {{ says("UNLINKED DATA WILL BE FREED.") }} Keep
@@ -52,7 +59,8 @@ instrument.
 
 The drive is too damaged for this repair. A format **erases the drive**, so use it only as a last resort.
 
-1. Copy every file you can still read to your computer first.
+1. Copy every file you can still read to your computer first. If one you cannot replace will not copy, do not
+   format: stop and ask, as above.
 2. Eject the drive. In Recovery, choose {{ says("FORMAT EXTERNAL DISK") }} and press
    {{ key("MENU") }}. If it asks {{ says("DISCONNECT USB DISK?") }}, press {{ key("F3") }} first.
 3. Read the warning, {{ says("ALL FILES AND USER ZERO WILL BE LOST") }}, and press {{ key("F3") }}.
@@ -75,5 +83,5 @@ If you use another language, install your localised `.OSC` again afterwards, as 
 
 The same repair applies when Recovery says {{ says("FAT ERROR") }},
 {{ says("FAT REPAIR REQUIRED") }} or {{ says("FAT MOUNT FAILED") }}, for example while updating or
-backing up the factory block. Repair, then do the action again. See
+backing up the factory block. Save your files first, repair, then do the action again. See
 {{ ref("troubleshooting/recovery-screens", "Recovery") }}.

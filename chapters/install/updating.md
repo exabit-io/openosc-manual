@@ -16,8 +16,8 @@ A new version of OpenOSC is installed through Recovery. You do not need to insta
    {{ says("OPEN RECOVERY?") }}, press {{ key("↓") }} to reach {{ says("Open Recovery") }} and press
    {{ key("MENU") }}.
 4. Carry on with steps 2 to 9 of {{ ref("install/firmware", "Step 2: install the firmware") }}: connect
-   the cable, copy the file into `/openosc/UPDATE/`, eject the drive and choose
-   {{ says("UPDATE FIRMWARE") }}.
+   the cable, copy the file into `/openosc/UPDATE/`, copy off the drive anything you cannot replace, eject it,
+   and only then choose {{ says("UPDATE FIRMWARE") }}.
 
 Your settings, themes and calibration files are on the storage, and an update keeps them. A new
 option starts at its default. A file the new version cannot read is renamed to `.bad` and replaced
@@ -45,7 +45,8 @@ with the font pack that language needs, and Recovery installs the fonts with the
   with {{ says("INVALID OPENOSC IMAGE HEADER") }} or {{ says("FONT PACK IS INVALID") }}, and leaves the
   installed firmware as it is.
 - The fonts need about 220 KiB of free space. If Recovery says
-  {{ says("DISK TOO FRAGMENTED FOR FONTS") }}, delete files from the drive and try again.
+  {{ says("DISK TOO FRAGMENTED FOR FONTS") }}, copy files to your computer, delete them from the drive and try
+  again.
 - Formatting the drive removes the font pack. The instrument then starts in English and says so.
   Install your `.OSC` again to put the pack back.
 

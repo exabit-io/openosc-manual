@@ -1,4 +1,4 @@
-{#! sources: README.md; wiki:Installation; wiki:Supported-Devices; wiki:Releases-and-Versioning; src:locales/languages.json; release:v0.23.8; release:v0.23.10 !#}
+{#! sources: README.md; wiki:Installation; wiki:Supported-Devices; wiki:Releases-and-Versioning; src:locales/languages.json; release:v0.23.8; release:v0.23.10; web:ZOYI UK, Official ZOYI UK Stores, https://zoyi.co.uk/content/9-official-stores; web:ZOYI, Product Downloads, https://zotektools.com/?support/ !#}
 {% set files = namespace() %}
 {% for name in release_files %}
 {% if board.name in name and name.endswith(".ZTK") %}{% set files.recovery = name %}{% endif %}
@@ -41,12 +41,22 @@ it is based on.
    - `{{ files.recovery }}`, for step 1;
    - `{{ files.firmware }}`, for step 2.
 
-5. **The manufacturer's firmware file** (`.ZTK`) for your model, downloaded from the manufacturer.
-   You need it only to go back, but it is wise to have it before you change anything. See
+5. **The manufacturer's firmware file** (`.ZTK`) for your model, from the manufacturer's own website: its
+   page *{{ board.factory.downloads_title }}*, <{{ board.factory.downloads }}>, in the row
+   **{{ board.factory.row }}**. The site may change.
+{% if not board.factory.firmware_listed %}
+   The people who wrote this manual saw that row but did not open it.
+{% endif %}
+   You need the file only to go back, but it is wise to have it before you change anything. See
    {{ ref("install/back-to-stock", "Going back to the factory firmware") }}.
 
-This manual describes OpenOSC {{ version }}. A release that the releases page marks as
-*Pre-release* is a test build, and the one it marks as *Latest* may be older than this manual.
+This manual describes OpenOSC {{ version }}.
+{% if prerelease %}
+The releases page marks that release as *Pre-release*: it is a test build, not a stable release.
+{% else %}
+A release that the releases page marks as *Pre-release* is a test build.
+{% endif %}
+The one it marks as *Latest* may be older than this manual.
 
 For a language other than English, download `{{ files.localized }}` as well,
 and take the `.OSC` for your model and language out of it. The plain `.OSC` is English only. The other

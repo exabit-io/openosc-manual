@@ -5,5 +5,8 @@ on a computer, so you can copy files on and off it, and install a firmware file.
 {{ ref("install/updating", "Updating later") }}, and the items on Recovery's own menu are in
 {{ ref("troubleshooting/recovery-screens", "Recovery") }}.
 
+Recovery can also write to the drive: it installs, backs up, repairs and formats. Before any of these,
+{{ ref("install/empty-drive#save", "Save your files first") }}.
+
 The confirmation {{ says("OPEN RECOVERY?") }} opens on Cancel, and {{ key("F4") }} also cancels. Before Recovery
 opens, the instrument saves its settings.

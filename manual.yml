@@ -114,7 +114,7 @@ parts:
             open:
               - "The manual's version is again a GitHub pre-release (the wiki calls those test builds); 'Latest' on GitHub is the release before it. The owner asked for this version by name. The text sends the reader to the files of the manual's version."
               - "The checksum commands (certutil, shasum, sha256sum) are standard operating system commands, not from the listed sources."
-              - "No source says where the manufacturer's firmware file is downloaded from."
+              - "ZT-703S: the manufacturer's download page has a row for the model, but its files have not been opened."
           - id: recovery
             title: "Step 1: install Recovery"
             brief: The factory update mode, copying the .ZTK, what the screen does, what Recovery is.
@@ -152,7 +152,7 @@ parts:
             open:
               - "No screenshot of any Recovery screen: the emulator cannot reach Recovery."
               - "Going back to the factory firmware is not reported as tried on a ZT706S in any source."
-              - "No source says where the manufacturer's firmware file is downloaded from."
+              - "ZT-703S: the manufacturer's download page has a row for the model, but its files have not been opened."
   - title: The multimeter
     chapters:
       - id: dmm-first

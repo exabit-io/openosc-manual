@@ -1,12 +1,18 @@
-{#! sources: README.md (Going back to the stock firmware, factory block backup); wiki:Recovery; wiki:Installation; src:src/recovery/backup.cpp !#}
+{#! sources: README.md (Going back to the stock firmware, factory block backup); wiki:Recovery; wiki:Installation; src:src/recovery/backup.cpp; web:ZOYI UK, Official ZOYI UK Stores, https://zoyi.co.uk/content/9-official-stores; web:ZOYI, Product Downloads, https://zotektools.com/?support/ !#}
 You can return to the manufacturer's firmware at any time. OpenOSC replaces only the program part of
 the instrument. The factory bootloader is never changed, and it runs before OpenOSC every time you
 switch on, so it can always put the factory firmware back.
 
 ### Go back
 
-1. Get the official firmware update (`.ZTK`) for your model from the manufacturer. Download it before
-   you install OpenOSC, so that you have it.
+1. Get the manufacturer's firmware file (`.ZTK`) for your model, best before you install OpenOSC, so that
+   you have it. It comes from the manufacturer's own website: its page *{{ board.factory.downloads_title }}*,
+   <{{ board.factory.downloads }}>, in the row **{{ board.factory.row }}**. The site may change.
+{% if board.factory.firmware_listed %}
+   When it was checked, that row held a file ending in `.ZTK`.
+{% else %}
+   The people who wrote this manual saw that row but did not open it.
+{% endif %}
 2. Switch the instrument off. Hold {{ key("F1") }} while switching it on, and release it when the
    screen shows {{ says("USB: Disk Driver") }}, as in
    {{ ref("install/recovery", "Step 1: install Recovery") }}.
@@ -22,7 +28,7 @@ bootloader and this unit's calibration and settings.
 :::
 
 OpenOSC's files in the `openosc` folder on the drive are not needed by the factory firmware. You may
-delete them.
+delete them, once you have copied what you want to keep, such as screenshots and saved waveforms.
 
 ### Optional: back up the factory block
 
@@ -30,7 +36,8 @@ You do not need this to go back. It is a safety copy for the unlikely case that 
 ever damaged, for example by a hardware fault. OpenOSC cannot write to it.
 
 1. Start Recovery (hold {{ key("F2") }} while the instrument starts) and connect the USB cable.
-2. Eject the drive on the computer. The cable may stay plugged in.
+2. The backup writes to the drive. Copy off it anything you cannot replace, then eject it, as in
+   {{ ref("install/empty-drive#save", "Save your files first") }}. The cable may stay plugged in.
 3. Choose {{ says("BACKUP FACTORY BOOT") }} and press {{ key("MENU") }}. If it asks
    {{ says("DISCONNECT USB DISK?") }}, press {{ key("F3") }}.
 4. At {{ says("CREATE FACTORY BACKUP?") }}, press {{ key("F3") }}.
@@ -46,8 +53,10 @@ back needs a special programming tool called an SWD programmer.
 
 If the backup fails:
 
-- {{ says("FAT ERROR") }}, {{ says("FAT REPAIR REQUIRED") }} or {{ says("FAT MOUNT FAILED") }}: run {{ says("CHECK / REPAIR FAT") }}, apply the repair it offers, and try
-  again. See {{ ref("install/empty-drive", "If the drive looks empty") }}.
-- {{ says("NOT ENOUGH SPACE FOR BACKUP") }}: the drive needs at least 136 KiB free.
+- {{ says("FAT ERROR") }}, {{ says("FAT REPAIR REQUIRED") }} or {{ says("FAT MOUNT FAILED") }}:
+  {{ ref("install/empty-drive#save", "Save your files first") }}, then run {{ says("CHECK / REPAIR FAT") }}, apply the
+  repair it offers, and try again.
+- {{ says("NOT ENOUGH SPACE FOR BACKUP") }}: the drive needs at least 136 KiB free. Copy files to your
+  computer before you delete them from the drive.
 - {{ says("REPLACE EXISTING FACTORY BACKUP?") }}: there is already a backup. Copy it to your computer
   before you replace it.
