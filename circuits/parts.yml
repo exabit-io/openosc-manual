@@ -26,7 +26,9 @@ parts:
   led-red: {kind: led, forward: 1.9, forward_low: 1.5, text: "red", name: "LED, red, 5 mm", buy: leds}
   q-npn:   {kind: transistor, saturation: 0.1, text: "2N3904", name: "NPN transistor 2N3904", buy: transistors}
   u-timer: {kind: ic, text: "NE555", name: "Timer NE555, 8-pin DIP (the CMOS kinds TLC555, LMC555 and ICM7555 fit too)", buy: timers}
-  u-opamp: {kind: ic, high_drop: 1.5, text: "LM358", name: "Dual op-amp LM358, 8-pin DIP", buy: opamps}
+  # gbw, gbw_b: gain bandwidth product, typical. Texas Instruments data sheet SLOS068AB (Oct 2024): 0.7 MHz for the
+  # LM358 and LM358A, 1.2 MHz for the LM358B and LM358BA. Other makers' parts differ.
+  u-opamp: {kind: ic, high_drop: 1.5, gbw: 7.0e+5, gbw_b: 1.2e+6, text: "LM358", name: "Dual op-amp LM358, 8-pin DIP", buy: opamps}
   rv-10k:  {kind: potentiometer, value: 1.0e+4, text: "10 kΩ", name: "Potentiometer 10 kΩ, linear (marked B103), with pins that fit a breadboard", buy: pots}
   u-ds18b20: {kind: ic, reset_low: 4.8e-4, text: "DS18B20", name: "Temperature sensor DS18B20, three legs (TO-92 package)", buy: sensors}
   u-irrx:  {kind: ic, carrier: 3.8e+4, text: "38 kHz receiver", name: "Infrared receiver for remote controls, 38 kHz, three legs in the order out, ground, supply (TSOP38238, VS1838B or the like)", buy: irreceivers}

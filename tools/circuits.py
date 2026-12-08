@@ -279,7 +279,9 @@ def opamp_facts(v):
     # The LM358's output reaches ground, but not its supply: the half nearer a limit clips first.
     out_limit = 2 * min(v["BT1"] - v["U1_high_drop"] - v["BT1"] / 2, v["BT1"] / 2)
     return {**sine_test(OPAMP_CH1, gain, out_limit),
-            "gain": f"{gain:.0f}", "bias": volts(v["BT1"] / 2), "bandwidth": eng(1e6 / gain, "Hz", 2),
+            "gain": f"{gain:.0f}", "bias": volts(v["BT1"] / 2),
+            "gbw": eng(v["U1_gbw"], "Hz", 2), "gbw_b": eng(v["U1_gbw_b"], "Hz", 2),  # the two LM358 kinds
+            "bandwidth": eng(v["U1_gbw"] / gain, "Hz", 2), "bandwidth_b": eng(v["U1_gbw_b"] / gain, "Hz", 2),
             "low_cutoff": eng(low, "Hz", 2), "reduction": f"{(v['R5'] + v['R6']) / v['R6']:.0f}"}
 
 

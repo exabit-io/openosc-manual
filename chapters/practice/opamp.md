@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (opamp); tools/circuits.py (opamp_facts: gain, bias and bandwidth from the parts; the low corner from the two capacitors and the bias resistors); book: The Art of Electronics, third edition, cited through book() and read for the citation, nothing copied; this manual: generator/waveforms, generator/background, generator/level-dac, generator/level-module, dmm-functions/dc-voltage, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, scope-bode/run, scope-first/probe !#}
+{#! sources: circuits/circuits.yml (opamp); tools/circuits.py (opamp_facts: gain and bias from the parts; the top from the data sheet's gain bandwidth; the low corner from the two capacitors and the bias resistors); circuits/parts.yml (u-opamp: Texas Instruments data sheet SLOS068AB); book: The Art of Electronics, third edition, cited through book() and read for the citation, nothing copied; this manual: generator/waveforms, generator/background, generator/level-dac, generator/level-module, dmm-functions/dc-voltage, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, scope-bode/run, scope-first/probe !#}
 {% set c = circuits["opamp"].facts %}
 An op-amp is a chip with two inputs and one output. Two resistors around it decide how much bigger its output
 is than its input, and here the wave comes out about {{ c.gain }} times bigger, the same way up. The chip runs
@@ -51,8 +51,11 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
    {% endif %}
 2. Look at channel 1 first. It is the reduced signal, the wave going into pin 3. It should be about
    {{ c.ch1_target }} peak to peak; a little over is harmless.
-3. Set both channels to AC coupling, as in {{ ref("scope-controls/vertical", "Open the channel panel") }}, and give
-   both the same volts per division, as in {{ ref("scope-controls/vertical", "Change the volts per division") }}.
+3. Set both probes to X1, and the channels to match, as in
+   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}: at X10, channel 1's small wave is hard to
+   read. Set both channels to AC coupling, as in {{ ref("scope-controls/vertical", "Open the channel panel") }}.
+   Give each channel its own volts per division, so that each wave is a few divisions tall, as in
+   {{ ref("scope-controls/vertical", "Change the volts per division") }}.
 4. Look at channel 2. The output sits on the middle level, about {{ c.bias }}, and it is the same shape as channel 1,
    the same way up. AC coupling takes the middle level out of the picture, so the wave sits on the zero line.
    Read both peak-to-peak heights with
@@ -64,8 +67,11 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
    stays in the ground row. Both should read about {{ c.bias }}. Press {{ key("MODE") }} to go back to the
    oscilloscope.
 6. Run a Bode plot as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The low end of the response is about
-   {{ c.low_cutoff }}, so set Start below it. The top is about {{ c.bandwidth }}, so set Stop well above it: the
-   default barely passes it. Keep the level small.
+   {{ c.low_cutoff }}, so set Start below it. The top depends on which LM358 you have. Texas Instruments gives a
+   typical gain-bandwidth of {{ c.gbw }} for its LM358 and {{ c.gbw_b }} for its LM358B: at this gain, a top of
+   about {{ c.bandwidth }} or {{ c.bandwidth_b }}. Other makers' parts differ. Set Stop well above the higher
+   figure, and keep the level small. On the curve, find where the gain has fallen 3 dB below its flat part. That
+   is your chip's top.
 7. Show the spectrum of channel 2 as in {{ ref("scope-measure/math-fft", "MATH and FFT") }}. With a small level, the
    output shows one line at the input's frequency. Extra lines mean the output is distorted.
 
