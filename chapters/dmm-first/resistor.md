@@ -32,9 +32,9 @@ The unit changes as the number grows, so you do not have to convert anything. Th
 the ohm are prefixes:
 
 - **k** means a thousand. 10.602 kΩ is 10 602 Ω.
-- **M** means a million. The next picture is 2.806 MΩ, which is 2 806 000 Ω.
+- **M** means a million. The next picture is about 2.8 MΩ, which is about 2 800 000 Ω.
 
-{{ shot("dmm-ohms-mega", "Resistance in megohms: 2.806 MΩ.") }}
+{{ shot("dmm-ohms-mega", "Resistance in megohms: about 2.8 MΩ.") }}
 
 ::: {.callout .jargon}
 **Ohm** is the unit of resistance, written Ω (the Greek letter omega). **Prefix** is the small letter

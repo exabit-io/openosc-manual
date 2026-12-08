@@ -82,5 +82,5 @@ both readings. Then swap the probes on one of them and check that only the minus
   connected through a load, reads lower. Compare it with a second battery, and see
   {{ ref("dmm-first/battery", "Measure a battery") }}.
 
-For the same measurement with AC supplies, see {{ ref("dmm-functions/ac-voltage", "AC voltage") }}. For voltages
-below one volt, see {{ ref("dmm-functions/millivolts", "Millivolts") }}.
+For the same measurement with AC supplies, see {{ ref("dmm-functions/ac-voltage", "AC voltage") }}. For small voltages,
+below the top of the millivolt range, see {{ ref("dmm-functions/millivolts", "Millivolts") }}.

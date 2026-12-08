@@ -11,14 +11,14 @@ or a 9 V block).
    screen reminds you which jacks the current measurement uses: it says {{ says("COM+V") }}.
 3. Look at the top left of the screen. If it does not say {{ says("DC") }}, press {{ key("F1") }}
    until it does. {{ key("F1") }} steps through the voltage measurements.
-4. Hold the red probe on the battery's **+** end and the black probe on its **−** end.
+4. Hold the red probe on the battery's **+** end and the black probe on its **−** end. The meter shows the voltage
+   between the two tips. Neither tip has to touch earth: {{ ref("dmm-functions/dc-voltage", "DC voltage") }} explains the ground point.
 5. Read the large number.
 
 {{ shot("dmm-vdc", "The multimeter measuring DC volts. Your reading will be your battery's voltage.") }}
 
-A fresh AA or AAA battery reads a little over 1.5 V, and one that reads below about 1.2 V is nearly
-empty.^[These figures are for ordinary alkaline cells with nothing connected. Rechargeable NiMH cells
-read about 1.2 V to 1.4 V when full.] A 9 V block reads a little over 9 V when new.
+A fresh alkaline AA or AAA battery reads a little over 1.5 V. A reading with nothing
+connected does not show how much charge is left under load. A 9 V block reads a little over 9 V when new.
 
 ::: {.callout .try}
 Swap the probes: red on **−**, black on **+**. The number stays the same but gains a minus sign.

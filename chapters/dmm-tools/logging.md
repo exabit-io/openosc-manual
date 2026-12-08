@@ -77,7 +77,13 @@ switched off, when the file is full, or on a storage error. An unfinished sessio
 
 A session file starts with a few lines beginning with `#`, which give the mode, the function and the board. Its times run
 from the start of the session, because the instrument has no clock that survives a power cycle. The table follows, with
-the header `index,start_s,end_s,status`.
+the header below.
+
+```{.wide}
+index,start_s,end_s,status,trigger,readings,first,last,min,max,avg,overloads
+```
+
+In interval mode the **trigger** column is empty. Times are seconds from the start of the session, with up to six decimals.
 
 A row's status says what the meter received: `ok`, `overload`, `no_reading`, `held`, `other_function` or `no_data`
 (no packets). Only `ok` rows have values.
@@ -96,11 +102,11 @@ opened. An opened session shows a trend: {{ key("←") }} and {{ key("→") }} m
 - **The log does not start.** The screen says {{ says("Cannot start CSV logging") }} when the file cannot be created.
   Check the storage, then try again. A session needs a reading first: if the screen says
   {{ says("Session needs a DMM reading first") }}, wait for a value on the screen and start it again.
-- **The session ends with storage full.** The file reached its size limit. Use a shorter duration, or a longer interval.
+- **The session ends with storage full.** The session file reached its size limit of 4 MiB. Use a shorter duration, or a longer interval.
 - **The times look wrong in the spreadsheet.** The instrument has no clock. Add the start time yourself, as described above.
 
 ::: {.callout .try}
-Log a battery for one minute with CSV logging, stop it, then run a one-second session and look at its rows.
+Log a battery for one minute with CSV logging, stop it, then run a one-minute session with a one-second interval and look at its rows.
 :::
 
 For the readings on the screen rather than in a file, see {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}.

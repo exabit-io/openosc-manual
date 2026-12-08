@@ -98,5 +98,5 @@ Measure the AC output of a low-voltage transformer or adapter whose output is pr
 cable first. Compare the reading with the label, and write the two numbers down next to each other.
 :::
 
-For DC voltage, see {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. For voltages under one volt, see
+For DC voltage, see {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. For small voltages, below the top of the millivolt range, see
 {{ ref("dmm-functions/millivolts", "Millivolts") }}.
