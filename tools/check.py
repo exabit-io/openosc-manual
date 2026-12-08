@@ -4,6 +4,7 @@
   python3 tools/check.py                              # every section file
   python3 tools/check.py chapters/dmm-first/*.md      # only these
   python3 tools/check.py --board zt703s               # names are checked against this board (default zt706s)
+  python3 tools/check.py --errors                     # without the warnings
 
 Errors (exit status 1): a top heading, a key that is not on the instrument, a Settings path the firmware
 does not have, a menu item that is not a text of the firmware, a cited source file the firmware does not
@@ -169,12 +170,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("files", nargs="*", type=Path)
     parser.add_argument("--board", default="zt706s")
+    parser.add_argument("--errors", action="store_true", help="do not print the warnings")
     arguments = parser.parse_args()
     files = [path.resolve() for path in arguments.files] or sorted((REPO / "chapters").rglob("*.md"))
     checker = Checker(arguments.board)
     for path in files:
         checker.check(path)
-    for line in checker.warnings:
+    for line in [] if arguments.errors else checker.warnings:
         print(f"warning: {line}")
     for line in checker.errors:
         print(f"error:   {line}")

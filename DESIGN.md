@@ -29,6 +29,49 @@ firmware source ──► inventory ──► outline ──► work list ──
 
 The same commands run in CI and in a local session, so the agent can work in either place.
 
+## When OpenOSC publishes a release
+
+The inventory only sees what has a row in a menu. A release also changes behaviour, wording, pictures
+and documents, and none of that shows in the work list. So the repository names two releases, and a tool
+lists everything that lies between them:
+
+| File | Names |
+| --- | --- |
+| `openosc.lock` | the release the manual is built against: tag, commit, the wiki's commit, the release's file names |
+| `openosc.accepted.json` | the release the text was last brought into line with, and a hash of every picture as it looked then |
+| `reviews/<tag>.yml` | the record of the move to `<tag>`: one line per item from someone who looked |
+
+```sh
+python3 tools/openosc.py --latest        # is there a newer release than the lock?
+python3 tools/openosc.py --pin v0.24.0   # move the lock (fix or drop any patch that no longer applies)
+python3 tools/build.py --all             # both boards build; the work list names new Settings rows
+python3 tools/release.py --record        # build/release/delta.md, and an empty record line per item
+#   ... write, check, fill in the record ...
+python3 tools/release.py --accept        # nothing open: the pinned release becomes the accepted one
+```
+
+`tools/release.py` compares the firmware, the wiki and the pictures at the two releases. Its items:
+
+| Item | Found by | Closed by |
+| --- | --- | --- |
+| release | the tags between the two; their notes are fetched from GitHub | a record line: what the manual did about that release |
+| section | the work list: a Settings row is new, or changed since its section was written | the section, with the row's fingerprint |
+| text | a key of `locales/en.json` that the accepted release did not have | a section that quotes the text with `says()` or `menu()`, or a record line saying why none does |
+| quote | a text the manual quotes that the firmware had and no longer has | the manual not quoting it any more |
+| picture | a screenshot whose pixels differ from the accepted ones | a record line from someone who compared the two and checked `alt` and the text around it |
+| screen | a screen the firmware's screen test gained | a picture in `shots.yml` that shows it, or a record line |
+| source | a firmware file some section cites, when its content changed | a record line: what the diff means for the sections that cite it |
+| wiki | a cited wiki page that changed, and every new page | a record line |
+| language | `locales/languages.json` | a record line |
+| file | the release's file names without the version | a record line |
+
+A new feature nearly always leaves one of these traces: a release note, a new text, a new row, a changed
+picture, a diff in a file that a section already cites. What leaves none is not user-visible. The record
+is committed, so the person who merges the pull request reads every decision instead of trusting that
+the release was read.
+
+`build.py` prints the number of open items while the two files differ, and `--release` fails on any.
+
 ## What exists
 
 | Piece | State |
@@ -36,11 +79,15 @@ The same commands run in CI and in a local session, so the agent can work in eit
 | Own repository building against a pinned OpenOSC release (`openosc.lock`, `patches/`) | works |
 | Build: fonts, screenshots, Jinja2, Pandoc, WeasyPrint, both boards, A4 and Letter | works |
 | Page-foot footnotes, cross references with page numbers, numbered figures | works |
-| Practice circuits: data in `circuits/`, drawings and computed numbers from `tools/circuits.py`, shopping list and feature coverage derived | works: 15 circuits, 2 sections written |
+| Practice circuits: data in `circuits/`, drawings and computed numbers from `tools/circuits.py`, shopping list and feature coverage derived | works: 26 sections |
 | Page check: every page of every PDF is searched for text or pictures beyond the page (`tools/pdf.py`); the build fails and names page and section | works |
-| Screenshots from the emulator (`keys:`) and from the firmware's screen test (`tool: screens`), declared in `shots.yml` | works: meter and scope screens by keys; 23 fixture screens per board (trigger panel, FFT, decoder, generator, Bode, thermocouple, notice) |
-| Inventory of the Settings menu, per board | works (81 features on the ZT706S) |
+| Screenshots from the emulator (`keys:`) and from the firmware's screen test (`tool: screens`), declared in `shots.yml` | works: meter and scope screens by keys; 27 fixture screens per board at v0.23.19 (trigger panel, FFT, decoder, generator, Bode, thermocouple, voltage warning, notice) |
+| Inventory of the Settings menu, per board | works (85 features on the ZT706S at v0.23.19) |
+| Inventory of every firmware text (`locales/en.json`) and of the languages; `languages` and `release_files` for templates | works |
 | Derived Settings chapter, work list, stale detection | works |
+| Release tracking: `tools/release.py`, `openosc.accepted.json`, `reviews/<tag>.yml` | works; first used for v0.23.3 to v0.23.19 (142 items) |
+| Text checks (`tools/check.py`): keys, Settings paths, menu items against the firmware's texts, cited files against the firmware's tree, doubled words | works |
+| Page breaks: a heading alone at the foot of a page or a table row cut in two fails the build | works |
 | `--board` for the emulator | pull request bve/OpenOSC#344; carried in `patches/` until merged |
 | `--board` for the screen test; settled time base in the emulator and the screen test | carried in `patches/`, not yet proposed to OpenOSC |
 
@@ -48,7 +95,11 @@ The same commands run in CI and in a local session, so the agent can work in eit
 
 1. **More dumpers.** The instrument panels (Channel, Acquisition, Measurements, DMM, Bode) through the
    tables behind the SCPI menu commands (`src/scpi/menu.cpp`), the settings paths (`SettingPaths`), and
-   the function lists: meter functions, trigger types, decoders, generator shapes, measurements.
+   the function lists: meter functions, trigger types, decoders, generator shapes, measurements. Until
+   then a new row on one of those panels is found by its text (a `text` item of `tools/release.py`),
+   not by its place: the tool names the source files that use the text, and a person finds the panel.
+   The choices of a Settings row are not in the inventory either: a row that keeps its name and gains a
+   choice shows only as a `source` item.
 2. **Screenshots per feature.** Drive the firmware's views to each inventory item and capture it, so a
    derived section's picture needs no hand-written key sequence. Not reachable yet: the Settings pages,
    the other instrument panels (Channel, Acquisition, Measurements, Display), cursors, zoom, and
@@ -57,9 +108,11 @@ The same commands run in CI and in a local session, so the agent can work in eit
    hands the agent one work-list item with its context, and a workflow that runs it when the work list
    is not empty and opens the pull request. It runs in CI with an API key as a repository secret, and
    the same command runs in a local session.
-4. **Checks on the text.** Every key, menu path and screen text a section names must exist in the
-   inventory or the English catalogue (`locales/en.json`); every `ref()` and `shot()` resolves; section
-   length stays in range.
+4. **Checks on the text.** Done for keys, Settings paths, menu items and cited files. Open: a `says()`
+   text that is in neither the catalogue nor a source literal is only a warning, because readings and
+   composed status words are not texts of the firmware; they need their own helper before the warning
+   can become an error.
 5. **Recovery screens.** Recovery draws with its own text renderer; it needs its own small host harness.
-6. **Releases.** Build on every new OpenOSC tag (`tools/openosc.py --pin`), attach the PDFs to a release
-   here, and offer the finished ZT706S manual to OpenOSC.
+6. **Releases.** Attach the PDFs to a release here, and offer the finished ZT706S manual to OpenOSC.
+   The workflow `Watch for a new OpenOSC release` builds against a new tag by itself and files the list
+   of what it changes as an issue; moving the lock is still a person's or the agent's commit.

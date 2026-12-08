@@ -26,8 +26,21 @@ jobs:
           sudo apt-get install --no-install-recommends -y libx11-dev pandoc
           python -m pip install jinja2==3.1.6 pyyaml==6.0.2 weasyprint==70.0 schemdraw==0.19
 
+      - name: Check the text of every section
+        run: |
+          python tools/check.py --board zt703s --errors
+          python tools/check.py --board zt706s --errors
+
       - name: Build the manual for every board
         run: python tools/build.py --all
+
+      # While openosc.lock is ahead of openosc.accepted.json: what the new release still asks of the manual.
+      - name: List what the pinned release changes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python tools/release.py
+          if [ -f build/release/summary.md ]; then cat build/release/summary.md >> "$GITHUB_STEP_SUMMARY"; fi
 
       - name: Upload the manuals and work lists
         uses: actions/upload-artifact@v7
@@ -41,4 +54,6 @@ jobs:
             build/*/shots
             build/*/worklist.json
             build/*/inventory.json
+            build/*/layout-*.json
+            build/release/delta.md
           if-no-files-found: error
