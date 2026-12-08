@@ -17,8 +17,13 @@ Each feature has
   fingerprint  changes when the label, the place or the action behind the row changes: a section that
                records the fingerprint it was written for is stale when the two differ
 
-Covered so far: the Settings menu. The instrument panels (Channel, Acquisition, Measurements, DMM, Bode) and
-the function lists (meter functions, triggers, decoders, generator shapes) are the next dumpers to add.
+The inventory also holds every text the firmware can show (locales/en.json: key and English wording) and
+the languages it speaks (locales/languages.json), in the firmware's order. A new label is a new feature
+somewhere, whatever menu or panel it is on: tools/release.py compares the texts of two releases and wants
+each new one quoted in the manual or accounted for.
+
+Rows with their place: the Settings menu. The instrument panels (Channel, Acquisition, Measurements, DMM,
+Bode) are not walked yet; their labels are in the texts.
 """
 import argparse
 import hashlib
@@ -61,6 +66,37 @@ def snake(name):
 def slug(text_id):
     """A TextId name as a readable id part: SettingsTopBarCounter -> top-bar-counter."""
     return snake(re.sub(r"^(Settings|Page)", "", text_id) or text_id).replace("_", "-")
+
+
+def texts(strings=None):
+    """{key: {"text": the full English wording, "variants": every wording (full, short, compact), "note": ...}}
+    of locales/en.json, or of the `strings` of another release's file."""
+    if strings is None:
+        strings = json.loads((openosc.root() / "locales/en.json").read_text())["strings"]
+    found = {}
+
+    def walk(node, prefix):
+        for key, value in node.items():
+            if isinstance(value, str):
+                found[prefix + key] = {"text": value, "variants": [value], "note": ""}
+            elif isinstance(value, dict) and "full" in value:
+                variants = [value[name] for name in ("full", "short", "compact") if name in value]
+                found[prefix + key] = {"text": value["full"], "variants": variants, "note": value.get("note", "")}
+            elif isinstance(value, dict):
+                walk(value, f"{prefix}{key}.")  # a group of texts
+    walk(strings, "")
+    return found
+
+
+def languages(read=None):
+    """The languages of the firmware in its own order: code, the language's own name, its English name.
+    `read(path)` returns a file of another release; by default the checkout's files are read."""
+    read = read or (lambda path: (openosc.root() / path).read_text())
+    found = []
+    for entry in json.loads(read("locales/languages.json"))["languages"]:
+        language = json.loads(read(f"locales/{entry['code']}.json"))["language"]
+        found.append({"code": entry["code"], "name": language["name"], "english": language["english"]})
+    return found
 
 
 def dump_settings(model, out):
@@ -107,7 +143,8 @@ def build(board):
     facts = yaml.safe_load((MANUAL / "boards" / f"{board}.yml").read_text())
     out = REPO / "build" / board
     features = settings_features(dump_settings(str(facts["openosc_board"]), out / "inventory"))
-    inventory = {"board": board, "version": openosc.version(), "features": features}
+    inventory = {"board": board, "version": openosc.version(), "features": features, "languages": languages(),
+                 "texts": {key: entry["text"] for key, entry in texts().items()}}
     (out / "inventory.json").write_text(json.dumps(inventory, indent=1) + "\n")
     return inventory
 

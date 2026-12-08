@@ -6,9 +6,10 @@
   python3 tools/check.py --board zt703s               # names are checked against this board (default zt706s)
 
 Errors (exit status 1): a top heading, a key that is not on the instrument, a Settings path the firmware
-does not have, a derived section without its fingerprint line, a missing sources line, leftover template
-or to-do markers. Warnings: screen text that is not in the firmware's English catalogue, a section far
-outside the length range. A warning is a prompt to look, not a verdict.
+does not have, a menu item that is not a text of the firmware, a cited source file the firmware does not
+have, a derived section without its fingerprint line, a missing sources line, a word written twice in a
+row, leftover template or to-do markers. Warnings: screen text that is not in the firmware's English
+catalogue, a section far outside the length range. A warning is a prompt to look, not a verdict.
 
 The build itself (tools/build.py) already fails on an unknown shot() or ref() and on template errors.
 """
@@ -24,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import circuits  # noqa: E402
 import inventory  # noqa: E402
 import openosc  # noqa: E402
+import release  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 CALL = r'%s\(\s*((?:"[^"]*"\s*,?\s*)+)\)'
@@ -34,6 +36,29 @@ MARKERS = re.compile(r"\b(TODO|TBD|FIXME|XXX|lorem ipsum)\b", re.I)
 def calls(text, name):
     """The string arguments of every {{ name("a", "b") }} in a section."""
     return [STRINGS.findall(match.group(1)) for match in re.finditer(CALL % name, text)]
+
+
+# A word twice in a row is nearly always an editing accident ("Let Let Auto Setup do the work"). A helper
+# call is read as the words it prints, because the accident is usually a link title inside a sentence.
+PRINTS = re.compile(r'\{\{\s*(?:ref\(\s*"[^"]*"\s*,\s*"([^"]*)"\s*\)|(?:says|key)\(\s*"([^"]*)"\s*\))\s*\}\}')
+TWICE = re.compile(r"\b([A-Za-z]{2,})[ \t]*\n?[ \t]*\b\1\b(?![-'’])")
+TWICE_ALLOWED = {"that that", "had had", "is is"}
+
+
+def doubled(text):
+    """Words written twice in a row in the prose of a section."""
+    text = re.sub(r"^```.*?^```", "\n\n", text, flags=re.S | re.M)
+    text = re.sub(r"\{#!.*?!#\}|\{%.*?%\}", " ", text, flags=re.S)
+    text = PRINTS.sub(lambda found: found.group(1) or found.group(2) or "", text)
+    text = re.sub(r"\{\{.*?\}\}", " | ", text, flags=re.S)
+    found = []
+    for line in re.split(r"\n[ \t]*\n", text):  # paragraph by paragraph
+        if line.lstrip().startswith("|"):
+            continue  # a table: the same word in two cells is not an accident
+        for match in TWICE.finditer(re.sub(r"[*_`]", "", line)):
+            if match.group(0).lower() not in TWICE_ALLOWED and not match.group(1).isupper():
+                found.append(" ".join(match.group(0).split()))
+    return found
 
 
 def words(text):
@@ -51,6 +76,8 @@ class Checker:
         self.settings_prefixes = {path[:n] for path in self.settings_paths for n in range(1, len(path) + 1)}
         self.derived = {f["id"]: f for f in features}
         catalogue = json.loads((openosc.root() / "locales/en.json").read_text())["strings"]
+        self.texts = {variant for entry in inventory.texts(catalogue).values() for variant in entry["variants"]}
+        self.firmware = set(release.tree(openosc.root(), "HEAD"))
 
         def leaves(node):  # the catalogue nests some groups of texts
             if isinstance(node, dict):
@@ -112,6 +139,15 @@ class Checker:
         for arguments in calls(text, "menu"):
             if arguments and arguments[0] == "Settings" and tuple(arguments) not in self.settings_prefixes:
                 error(f"menu{tuple(arguments)} is not a path of the firmware's Settings menu")
+            for item in arguments:
+                if item not in self.texts:
+                    error(f'menu(... "{item}" ...): the firmware has no text "{item}" (locales/en.json): a menu path '
+                          "names each item exactly as the screen shows it")
+        for cited in sorted(release.citations(text)[0]):
+            if cited not in self.firmware:
+                error(f"the sources line cites {cited}, which is not a file of the firmware at {openosc.version()}")
+        for twice in doubled(text):
+            error(f'"{twice}": the same word twice in a row')
         for arguments in calls(text, "says"):
             for said in arguments:
                 if said not in self.screen:

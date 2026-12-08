@@ -37,6 +37,7 @@ import circuits  # noqa: E402
 import fonts  # noqa: E402
 import inventory  # noqa: E402
 import openosc  # noqa: E402
+import release as releases  # noqa: E402
 import shots  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
@@ -150,6 +151,10 @@ class Book:
             "circuit_count": len({entry.get("section", name) for name, entry in self.circuits.items()
                                   if not entry.get("legend")}),
             "shopping": self.shopping, "coverage": self.coverage, "sketch": self.sketch,
+            # Read from the firmware and from the pinned release, so that no list of them is typed:
+            # the languages in the firmware's order (.code, .name in the language itself, .english),
+            # and the names of the files attached to the release.
+            "languages": inventory.languages(), "release_files": openosc.lock().get("files") or [],
         }
 
     # ---- what a section can call ----------------------------------------------------------------
@@ -503,6 +508,15 @@ def build(board, formats, release, any_weasyprint):
     if book.outside:
         fail(f"{board}: text or pictures reach beyond the page (see build/{board}/layout-*.json):\n"
              + "\n".join(book.outside))
+    # While openosc.lock is ahead of openosc.accepted.json, say what the new release still asks of the manual.
+    delta = releases.Delta()
+    if not delta.same:
+        delta.write()
+        print("manual: " + delta.summary())
+        mine = [item for item in delta.open_items() if item["kind"] != "build" or item["key"] == board]
+        if release and mine:
+            fail(f"--release: {len(mine)} item(s) of the move to {delta.lock['ref']} are open, first: "
+                 f"{mine[0]['kind']} {mine[0]['key']} (build/release/delta.md)")
     return outputs
 
 
