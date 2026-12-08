@@ -33,8 +33,8 @@ filter holds the signal back. Above it, the signal passes.
 
 1. Set the generator to a sine wave of {{ c.tenth }}, as in
    {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on.
-2. Let {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }} find the picture, and give both channels
-   the same volts per division, as in {{ ref("scope-controls/vertical", "Change the volts per division") }}.
+2. Let Auto Setup find the picture, as in {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. Give both
+   channels the same volts per division, as in {{ ref("scope-controls/vertical", "Change the volts per division") }}.
 3. Look at channel 1 first. It is the only check of the level you have.
    {% if board.id == "zt703s" %}The ZT-703S makes its wave from a level profile, and the manufacturer gives no
    voltage for it. Use Dedicated, not Low, which gives less swing. See
