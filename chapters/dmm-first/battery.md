@@ -1,5 +1,5 @@
 {#! sources: wiki:Multimeter; wiki:Controls; src:include/openosc/settings/instrument_preferences.hpp; src:src/application/instruments/meter_keys.cpp; screenshots dmm-vdc, dmm-hold, dmm-analog, dmm-trend !#}
-A battery is the best first thing to measure. It cannot hurt you, the meter cannot hurt it, and you
+A battery is the best first thing to measure, and you
 already know roughly what the answer should be.
 
 **You need:** the {{ board.label }}, the red and the black test lead, and any small battery (AA, AAA
@@ -24,15 +24,15 @@ connected does not show how much charge is left under load. A 9 V block reads a 
 
 ::: {.callout .try}
 Swap the probes: red on **−**, black on **+**. The number stays the same but gains a minus sign.
-Nothing is damaged. The meter is telling you that the red probe is on the lower voltage. You will
+The meter is telling you that the red probe is on the lower voltage. You will
 use this later to find out which wire is which.
 :::
 
 ### What else is on the screen
 
 {{ says("AUTO") }}
-:   The meter chooses the measuring range for you. The value next to it is the most the current
-    range can show.
+:   The meter chooses the measuring range for you. The value next to it is the most the range you
+    are on can show.
 
 {{ says("MIN") }}, {{ says("MAX") }}, {{ says("AVG") }}
 :   The lowest, highest and average reading since you started. Useful when a value wobbles.
@@ -42,9 +42,10 @@ The bar under the numbers
     even when the digits are a blur.
 
 ::: {.callout .jargon}
-**DC** means direct current: a voltage that keeps one direction, like a battery's. **AC** is
-alternating current, like the mains, which changes direction many times a second. Batteries, USB
-power and most electronics are DC.
+**DC** means direct current: a current that flows in one direction only. A DC voltage keeps the same polarity, like a
+battery's, and DC volts is the meter function that measures it. **AC** is alternating current: a current that changes
+direction many times a second, like the mains. An AC voltage changes its polarity in the same way. Batteries, USB power
+and most electronics give or use DC.
 :::
 
 ### Freeze the reading

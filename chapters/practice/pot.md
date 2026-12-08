@@ -53,8 +53,10 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 3. Press {{ key("MODE") }} to leave the multimeter for the oscilloscope. Clip the channel 1 probe to the middle leg, and
    its ground clip to the bottom row, the row the battery's black wire goes to. Set channel 1 to DC coupling, as in
    {{ ref("scope-controls/vertical", "Open the channel panel") }}: on AC the steady level of the trace is lost. Set the volts
-   per division so that the whole swing of the knob fits on the screen. Set Roll mode as in
-   {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}. Turning the knob slowly draws a trace that rises and
+   per division so that the whole swing of the knob fits on the screen. Set the time per division to {{ constant("roll.from_ms_per_div") }} milliseconds per division or slower, then set
+   Roll mode as in {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}: the {{ says("Rolling") }} row on {{ says("Auto") }}, the
+   trigger mode {{ says("Auto") }} with the {{ says("Edge") }} type, and the oscilloscope running: the top line reads
+   {{ says("ROLL") }} once the picture scrolls, not {{ says("STOP") }}. Turning the knob slowly draws a trace that rises and
    falls across the screen, like a chart.
 
 | What | Worked out from the parts |
@@ -65,7 +67,8 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 
 ### When it goes wrong
 
-- **The reading never changes.** The red lead is on an outer leg. Only the middle leg moves with the knob.
+- **The reading never changes.** The red lead is on an outer leg. Disconnect the battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then move the
+  red lead to the middle leg: only the middle leg moves with the knob.
 - **The reading is negative.** The battery's wires or the meter's leads are the wrong way round. Disconnect the battery
   first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then swap them.
 - **The reading jumps as you turn the knob.** The legs of the potentiometer are loose in the breadboard. Disconnect the

@@ -78,14 +78,15 @@ while the battery is connected. Use it on the LED alone, with the battery discon
 
 ### When it goes wrong
 
-- **The LED stays dark.** Check its direction first. The flat side goes to row D, toward the battery's negative
-  side. Then check the battery and the gap: the test leads must touch rows B and C.
-- **The reading is zero, or the screen shows no current.** The gap is open, or the red lead is in the wrong jack. The
-  hint at the top of the screen names the jacks in use, as in {{ ref("dmm-first/which-jack", "Which jack, which function") }}.
-- **The current jack stops giving a reading.** Its fuse may have blown. Read
-  {{ ref("safety/current-jacks", "If a fuse has blown") }}.
+- **The LED stays dark.** Disconnect the battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Check the LED's direction: the flat side goes to
+  row D, toward the battery's negative side. Then connect the battery last, and check the gap: the test leads must touch
+  rows B and C.
+- **The reading is zero, or the screen shows no current.** Disconnect the battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Then check that
+  the gap is closed and the red lead is in the right jack. The hint at the top of the screen names the jacks in use, as in {{ ref("dmm-first/which-jack", "Which jack, which function") }}.
+- **The current jack stops giving a reading.** Disconnect the battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Its fuse may have blown: read
+  {{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}.
 - **The battery is shorted through the meter.** A red lead in the mA jack across the battery is a short through the
-  fuse. Move the red lead back to the VΩHz jack before you touch the battery.
+  fuse. Take the battery off first, then move the red lead back to the VΩHz jack.
 - **The current is much larger than you expect.** The resistor is missing. Without it nothing limits the current,
   and the fuse is at risk. Disconnect the battery, check with DC volts that the points you will touch read close to 0 V,
   put **R1** back, and connect the battery last. See {{ ref("practice/building#safe", "Stay safe while you build") }}.

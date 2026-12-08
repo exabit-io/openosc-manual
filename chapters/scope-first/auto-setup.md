@@ -57,7 +57,7 @@ Read the scale on the first card at the bottom left, as shown in
 
 Auto Setup gives a short notice when it cannot finish. The notices are these:
 
-- {{ says("Auto: no signal") }}. It found nothing it could use. Check the probe and the connection. If the probe is on the
+- {{ says("Auto: no signal") }}. It found nothing it could use. Check the probe and the connection. If the probe is on a circuit, disconnect its supply first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. If the probe is on the
   generator's signal terminal and the output is off, the 1 kHz reference is the signal you should see, unless it is switched
   off or the oscilloscope is not in use: see {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}.
 - {{ says("Auto: signal outside range") }}. The signal is outside the range the instrument can show.

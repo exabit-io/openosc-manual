@@ -80,10 +80,11 @@ is loading the divider. The lower resistor is the one it loads.
 ### When it goes wrong
 
 - **The reading is the battery's whole voltage, or it has a minus sign.** The red test lead is on the battery's end,
-  not on row B, or the leads are the wrong way round. The red lead belongs on the middle point.
-- **There is no reading, or the reading is wrong.** Check that the red lead is in VΩHz and not in a current jack. A
-  red lead left in a current jack gives a wrong reading, and the current jacks are fused. See
-  {{ ref("safety/current-jacks", "The current jacks") }}.
+  not on row B, or the leads are the wrong way round. Disconnect the battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then move the lead:
+  the red lead belongs on the middle point.
+- **There is no reading, or the reading is wrong.** Disconnect the battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Then check that the red lead
+  is in VΩHz and not in a current jack. A red lead left in a current jack is a low-resistance path across the divider,
+  not only a wrong reading. Check the lead, then the fuse: see {{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}.
 - **A resistor reads differently with the battery on.** The battery is still connected. Disconnect it, check with DC
   volts that the points read close to 0 V, take the resistor out, and measure again. See
   {{ ref("practice/building#safe", "Stay safe while you build") }}.
