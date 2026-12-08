@@ -31,7 +31,9 @@ left. The numbers run down the left side and back up the right side, so pin 8 fa
 ### Measure it
 
 1. Set both channels to match the switch on your probes, as in
-   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}, and let Auto Setup find the picture.
+   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Set both channels to DC coupling, as in
+   {{ ref("scope-controls/vertical", "Open the channel panel") }}, so that the steady voltages and the thresholds show.
+   Then let Auto Setup find the picture.
 2. Trigger on channel 1, as in {{ ref("scope-trigger/edge", "The edge trigger") }}. The picture stands still.
 3. Read the frequency and the duty of channel 1, as in
    {{ ref("scope-measure/readouts", "Automatic measurements") }}.
@@ -45,7 +47,8 @@ left. The numbers run down the left side and back up the right side, so pin 8 fa
 | Output low for | {{ c.low }} |
 | Capacitor swings between | about {{ c.third }} and {{ c.two_thirds }}, a third and two thirds of the battery's voltage |
 
-Expect your frequency to be within a fifth of this. The capacitor decides most of the difference.
+Expect your frequency to differ from this by about the capacitor's tolerance (how far the part may be from its mark), in the opposite direction: a capacitor that
+is a little above its mark gives a lower frequency, and the capacitor decides most of the difference.
 
 The chip switches its output low when the capacitor reaches two thirds of the supply, and high again
 when it has fallen to one third. With both channels on the screen you can see that happen: each turn of
