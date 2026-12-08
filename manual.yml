@@ -106,7 +106,7 @@ parts:
             brief: What to download for this model, checking the checksum, charging, a USB data cable, and saving the manufacturer's firmware file first.
             sources: [README.md, wiki:Installation, wiki:Supported-Devices, wiki:Releases-and-Versioning]
             open:
-              - "v0.23.3 is a GitHub pre-release (the wiki calls those test builds); 'Latest' is an older stable release. The text sends the reader to the files of the manual's version; confirm with the project lead."
+              - "The manual's version is again a GitHub pre-release (the wiki calls those test builds); 'Latest' on GitHub is the release before it. The owner asked for this version by name. The text sends the reader to the files of the manual's version."
               - "The checksum commands (certutil, shasum, sha256sum) are standard operating system commands, not from the listed sources."
               - "No source says where the manufacturer's firmware file is downloaded from."
           - id: recovery
