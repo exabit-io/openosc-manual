@@ -87,7 +87,7 @@ Predict before you measure. Disconnect the battery. Put **R1** back on top, and 
 place of **R2**, so that the top resistor is the small one. Will the reading on row B rise or fall? Work out the answer
 from the two resistors. Then reconnect the battery, set the meter back to DC volts, as in
 {{ ref("dmm-functions/dc-voltage", "DC voltage") }}, and measure: the answer is far above what the millivolt function
-can show. The meter now sits across the large resistor, so it can pull the reading further below your answer.
+can show.
 :::
 
 **Read more.** {{ book("divider") }}.

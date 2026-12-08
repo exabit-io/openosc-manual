@@ -72,8 +72,10 @@ draws the whole curve.
 1. Switch the picture to XY, as in
    {{ ref("scope-measure/xy-reference", "XY mode, reference traces and persistence") }}. Channel 1 moves the dot
    across, and channel 2 moves it up and down.
-2. Set the generator to {{ c.tenth }}. The dot draws a slanted line: the two signals rise and fall together.
-3. Set the generator to {{ c.cutoff }}. The line opens into an ellipse: channel 2 is late.
+2. Set the generator to {{ c.tenth }}. The dot draws a slanted line, or an ellipse so thin that it looks like one: the
+   two signals rise and fall almost together.
+3. Set the generator to {{ c.cutoff }}. The line opens into an ellipse: the two signals no longer rise and fall
+   together. The ellipse does not show which one is late. The Y-T view does: channel 2.
 4. Switch back to the {{ says("Y-T") }} view.
 
 ### A square wave through the filter

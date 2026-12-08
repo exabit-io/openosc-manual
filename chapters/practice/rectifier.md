@@ -61,7 +61,7 @@ Check before you go on: C2's plus leg faces the generator.
 6. Put C1 back. Channel 2 is now a steady level with a wobble. Measure the wobble with the readouts, as in
    {{ ref("scope-measure/readouts", "Choose the readouts") }}: read channel 2's {{ says("Vpp") }} and its
    {{ says("Top") }}, and divide the first by the second. At {{ c.f_fast }} it should be about {{ c.ripple_fast }}.
-   These are estimates for a half-wave rectifier.
+   The figures let C1 drain for a whole cycle. The diode refills it during part of each cycle, so expect a little less.
    {% if board.observed is defined and board.observed.generator_sine is defined %}Calculated for the same
    generator, with C1 fitted, the peaks are about {{ c.seen_input_peak }} on channel 1 and
    {{ c.seen_output_peak }} on channel 2.
@@ -88,7 +88,7 @@ slow frequency channel 2 dips below zero. How much depends on the diode and its 
 
 ### When it goes wrong
 
-- **Channel 2 is far lower, or below zero.** D1 is the wrong way round. Take the generator's signal lead off the
+- **With the 1N4148, channel 2 is far lower, or below zero.** D1 is the wrong way round. Take the generator's signal lead off the
   circuit, then turn D1 so its stripe is on the output row.
 - **Channel 1 shows a square wave where you expect your sine.** The generator's output is off, and the screen is
   sending its test square. Switch the output on, as in {{ ref("generator/background", "Keeping the output on") }}.
