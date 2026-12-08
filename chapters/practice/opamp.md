@@ -80,13 +80,16 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 
 C2 can stay charged after the battery is off. So before you move a part or a wire, follow
 {{ ref("practice/building#safe", "Stay safe while you build") }}, and for C2 push a spare {{ c.drain_r }} resistor from
-the row where R1 and C2 meet to the ground row. Leave it there for at least {{ c.drain }}, take it out, and check
+the row where R1 and C2 meet to the ground row. Leave it there for at least {{ c.drain_wait }}, take it out, and check
 that C2 reads close to 0 V.
 
 ### When it goes wrong
 
 For the DC volts readings below, set up the meter as in step 5 of Measure it, with the supplies on.
 
+- **The chip gets warm.** Take the battery off at once, and unclip the generator's signal lead. Do not touch the chip
+  until it has cooled. Then follow "Before you change anything" above, and check that its notch is at the top and that
+  pins 8 and 4 are on their rails.
 - **Channel 1 is flat.** The output is off with
   {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} switched off, or the signal lead is not on
   the terminal or not on R5.

@@ -135,8 +135,11 @@ def decoder_seconds(protocol, name):
 def drain(resistor, capacitor):
     """For a capacitor that would stay charged once every source is disconnected: the resistor to put across it
     (drain_r) and five time constants (drain), after which under 1 % of the voltage is left. The probes' own
-    resistance is not counted: they may be off the circuit."""
-    return {"drain": eng(5 * resistor * capacitor, "s", 2), "drain_r": eng(resistor, "Ω")}
+    resistance is not counted: they may be off the circuit. drain_wait is the same time rounded up to whole
+    seconds, one at least, for a person who holds the resistor and counts."""
+    seconds = max(1, math.ceil(5 * resistor * capacitor))
+    return {"drain": eng(5 * resistor * capacitor, "s", 2), "drain_r": eng(resistor, "Ω"),
+            "drain_wait": f"{seconds} second{'s' if seconds > 1 else ''}"}
 
 
 def rc_facts(v):
@@ -390,13 +393,16 @@ ONEWIRE_RESET, ONEWIRE_BIT = 960e-6, 68e-6
 SCRATCHPAD = 9  # bytes the sketch reads back
 
 
-def sketch_wait(sketch, comment):
-    """The milliseconds of the one delay() in a sketch whose comment starts with `comment`, in seconds."""
+SCREEN_DIVISIONS = 10  # across the picture, and so across the record behind it
+
+
+def sketch_wait(sketch, comment, call="delay"):
+    """The one delay() (or delayMicroseconds()) in a sketch whose comment starts with `comment`, in seconds."""
     path = REPO / "circuits/sketches" / sketch / f"{sketch}.ino"
-    found = re.findall(rf"delay\((\d+)\);\s*// {comment}", path.read_text())
+    found = re.findall(rf"\b{call}\((\d+)\);\s*// {comment}", path.read_text())
     if len(found) != 1:
-        raise SystemExit(f"circuits: {path}: {len(found)} delays commented {comment!r}, and a fact needs exactly one")
-    return int(found[0]) / 1000
+        raise SystemExit(f"circuits: {path}: {len(found)} {call}() commented {comment!r}, and a fact needs exactly one")
+    return int(found[0]) * {"delay": 1e-3, "delayMicroseconds": 1e-6}[call]
 
 
 def onewire_facts(v):
@@ -423,15 +429,26 @@ REPEAT_HIGH = 2.25e-3             # the shorter space of the repeat frame
 REPEAT_EARLY, REPEAT_LATE = 108e-3, 110e-3  # from one frame's start to the next: the two data sheets differ (ir.hpp)
 
 
+IR_DIVISION, IR_PRETRIGGER = 50e-3, 0.25  # the practice section's time per division and pretrigger
+
+
 def infrared_facts(v):
     # One data frame: the leader, 32 bits, and a closing burst. A standard frame sends the address and the
     # command each followed by its opposite, so it always holds 16 zeros and 16 ones. A zero is a burst and
-    # a pause as long as the burst; a one is a burst and a pause three times as long.
+    # a pause as long as the burst; a one is a burst and a pause three times as long. What a remote sends
+    # next, while the key is held, starts one period after the first frame starts: a short repeat frame, or
+    # the whole frame again.
     frame = LEADER_LOW + LEADER_HIGH + 16 * 2 * BIT_BURST + 16 * 4 * BIT_BURST + BIT_BURST
-    return {"frame": eng(frame, "s", 2), "repeat_frame": eng(LEADER_LOW + REPEAT_HIGH + BIT_BURST, "s", 2),
+    repeat = LEADER_LOW + REPEAT_HIGH + BIT_BURST
+    after = (1 - IR_PRETRIGGER) * SCREEN_DIVISIONS * IR_DIVISION  # of the record, from the first leader on
+    if not REPEAT_LATE + frame < after:
+        raise SystemExit("circuits: infrared: the record after the trigger no longer holds the second frame")
+    return {"frame": eng(frame, "s", 2), "repeat_frame": eng(repeat, "s", 2),
             "period_early": eng(REPEAT_EARLY, "s", 3), "period_late": eng(REPEAT_LATE, "s", 3),
-            # From the first leader's start to the end of the second frame, whichever kind it is.
+            # Both from the first leader's start: when a short repeat is over, and when a whole second frame is.
+            "repeat_end_early": eng(REPEAT_EARLY + repeat, "s", 3), "repeat_end_late": eng(REPEAT_LATE + repeat, "s", 3),
             "two_frames": eng(REPEAT_LATE + frame, "s", 2),
+            "division": eng(IR_DIVISION, "s", 2), "pretrigger": percent(IR_PRETRIGGER), "after_trigger": eng(after, "s", 3),
             "supply": volts(BOARD_VOLTS, 0), "carrier": eng(v["U1_carrier"], "Hz", 2),
             "leader_low": eng(LEADER_LOW, "s", 2), "leader_high": eng(LEADER_HIGH, "s", 2),
             "bit_low": eng(BIT_BURST, "s", 2), "leader_limit": eng(LEADER_LOW - 1e-3, "s", 2)}
@@ -460,17 +477,58 @@ def serial_uart_facts(v):
             "uart_text": text, "uart_bytes": " ".join(f"{byte:02X}" for byte in sent)}
 
 
+# A clocked bus: a pulse-width trigger, "more than" the idle limit at the clock's idle level, so that only the
+# long pause before a burst passes it; then the time per division and pretrigger that hold that burst. The
+# library times are allowances for what the board spends beyond the sketch's own waits, not measurements.
+BURST_PRETRIGGER = 0.25
+I2C_IDLE_LIMIT, I2C_DIVISION, I2C_LIBRARY_TIME = 1e-3, 500e-6, 50e-6
+SPI_IDLE_LIMIT, SPI_DIVISION, SPI_LIBRARY_TIME = 200e-6, 100e-6, 20e-6
+
+
+def burst_history(sketch, limit, division, longest_inside, burst, pause):
+    """Returns the time of the record before the trigger point. The build stops when a sketch has changed so far
+    that the settings no longer pick out a burst's start (`longest_inside`: the clock's longest stay at its idle
+    level within a burst; `pause`: its stay between bursts) or no longer hold the whole `burst` after it."""
+    window = SCREEN_DIVISIONS * division
+    history = BURST_PRETRIGGER * window  # it must be longer than the limit, or the long pause cannot be proved
+    if not (1.5 * longest_inside < limit < pause / 2 and limit < history and burst < window - history):
+        raise SystemExit(f"circuits: {sketch}: the idle limit, time per division and pretrigger no longer catch one burst "
+                         "from its start")
+    return history
+
+
 def serial_i2c_facts(v):
-    return {"i2c_clock": eng(number("serial_i2c", "CLOCK_HZ"), "Hz"),
+    clock = number("serial_i2c", "CLOCK_HZ")
+    text = (REPO / "circuits/sketches/serial_i2c/serial_i2c.ino").read_text()
+    calls = len(re.findall(r"^\s+callAddress\(", text, re.M))
+    if calls != 2:
+        raise SystemExit(f"circuits: serial_i2c: {calls} calls in loop(), and the practice section is written for two")
+    gap = sketch_wait("serial_i2c", "a short gap", "delayMicroseconds")
+    pause = sketch_wait("serial_i2c", "a long pause")
+    call = 11 / clock  # a start, the address with its answer bit, and a stop
+    history = burst_history("serial_i2c", I2C_IDLE_LIMIT, I2C_DIVISION, gap + I2C_LIBRARY_TIME,
+                            calls * call + (calls - 1) * (gap + I2C_LIBRARY_TIME), pause)
+    return {"i2c_clock": eng(clock, "Hz"),
             "i2c_first": f"{number('serial_i2c', 'FIRST_ADDRESS'):02X}",
-            "i2c_second": f"{number('serial_i2c', 'SECOND_ADDRESS'):02X}"}
+            "i2c_second": f"{number('serial_i2c', 'SECOND_ADDRESS'):02X}",
+            "i2c_gap": eng(gap, "s", 2), "i2c_rest": eng(pause, "s", 2),
+            "i2c_idle_limit": eng(I2C_IDLE_LIMIT, "s", 2), "i2c_division": eng(I2C_DIVISION, "s", 2),
+            "i2c_pretrigger": percent(BURST_PRETRIGGER), "i2c_history": eng(history, "s", 3)}
 
 
 def serial_spi_facts(v):
-    message = constant("serial_spi", "MESSAGE").strip("{}")
-    return {"spi_clock": eng(number("serial_spi", "CLOCK_HZ"), "Hz"),
-            "spi_pause": eng(number("serial_spi", "BYTE_PAUSE_US") * 1e-6, "s", 2),
-            "spi_message": " ".join(f"{int(byte, 0):02X}" for byte in message.split(","))}
+    clock = number("serial_spi", "CLOCK_HZ")
+    message = constant("serial_spi", "MESSAGE").strip("{}").split(",")
+    byte_pause = number("serial_spi", "BYTE_PAUSE_US") * 1e-6
+    history = burst_history("serial_spi", SPI_IDLE_LIMIT, SPI_DIVISION,
+                            byte_pause + 0.5 / clock + SPI_LIBRARY_TIME,  # the last low half of a byte, then the pause
+                            len(message) * 8 / clock + (len(message) - 1) * (byte_pause + SPI_LIBRARY_TIME),
+                            sketch_wait("serial_spi", "a long pause"))
+    return {"spi_clock": eng(clock, "Hz"), "spi_pause": eng(byte_pause, "s", 2),
+            "spi_message": " ".join(f"{int(byte, 0):02X}" for byte in message),
+            "spi_rest": eng(sketch_wait("serial_spi", "a long pause"), "s", 2),
+            "spi_idle_limit": eng(SPI_IDLE_LIMIT, "s", 2), "spi_division": eng(SPI_DIVISION, "s", 2),
+            "spi_pretrigger": percent(BURST_PRETRIGGER), "spi_history": eng(history, "s", 3)}
 
 
 FACTS = {"serial-uart": serial_uart_facts, "serial-i2c": serial_i2c_facts, "serial-spi": serial_spi_facts,

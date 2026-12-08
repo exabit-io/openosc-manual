@@ -6,20 +6,15 @@ Opens the panel for the optional Wireless Module. The module is a small add-on b
 SuperMini, and is not part of the instrument. Fitted to the instrument, it adds Wi-Fi and Bluetooth LE remote
 control, and a file manager for the drive that you use in a web browser.
 
-::: {.callout .safety}
-Fitting the module is a hardware modification: it means opening the instrument and soldering. The wiki warns that
-you do it entirely at your own risk, because a mistake can damage the instrument for good.
-
-Before you open the instrument, switch it off and take every probe, lead and cable off it. Then keep to this order.
-First, measure the input voltage (VIN): the module not connected, the instrument on, a separate meter set to DC volts,
-between the pads the wiki names. The wiki takes that reading with the case open and the instrument on, and the
-manufacturer's manual says not to use the instrument with a cover open: that is part of the risk. Second, switch off
-and disconnect all power, the battery included. Only then wire or solder. Never plug a USB
-cable into the module while it is connected to the instrument. Do not use the module if you think its 2.4 GHz Wi-Fi or Bluetooth LE
-transmissions could interfere with your measurements.
-
-The wiring steps and the other warnings are in the wiki:
+**This page starts from a module that is already fitted.** Fitting one is a separate hardware modification, which
+this manual does not teach. If no module is fitted to your instrument, stop here. For a person qualified for that
+work, the wiki page is
 [Mod-ESP32-C3-Wireless-Module](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module).
+
+::: {.callout .safety}
+Do not use the instrument with the front or back cover open. Never plug a USB cable into the module's own socket while
+the module is connected to the instrument. Do not use the module if you think its 2.4 GHz Wi-Fi or Bluetooth LE
+transmissions could interfere with your measurements.
 :::
 
 The panel's own rows are not pictured in this manual.

@@ -114,8 +114,8 @@ Before you move a part or a wire for any of these, disconnect every source and c
   transistor on. Check the high level on channel 1 again: it should be about {{ c.drive }}. Check that R1 is in the
   base row and that the LED's longer leg is towards R2.
 - **The transistor is warm, or at the slow rate the LED never goes out.** Take the battery off and unclip the
-  generator's signal lead at once. Check the transistor's pins against its marking. The base and the collector are
-  the two legs that must not be swapped.
+  generator's signal lead at once. Do not touch a warm transistor until it has cooled. Check the transistor's pins
+  against its marking. The base and the collector are the two legs that must not be swapped.
 - **Channel 2 has the same shape as channel 1.** The probe is on the wrong row. It must be on the collector row, where
   the LED's shorter leg meets the transistor.
 - **The off edge of channel 2 is slow and curved, and the LED glows faintly.** An X1 probe loads the collector. Set

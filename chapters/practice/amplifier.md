@@ -84,8 +84,8 @@ step 5 above, with the supplies on.
 - **Channel 1 shows the wave, channel 2 does not, and the collector reads about {{ c.collector }} on DC volts.** C1
   is not in, so the base gets no signal.
 - **The output is not inverted.** Check the transistor's legs against the description above.
-- **The transistor gets hot.** The battery is the wrong way round. Take it off at once, and unclip the generator's
-  signal lead.
+- **The transistor gets hot.** Take the battery off at once, and unclip the generator's signal lead. Do not touch the
+  transistor until it has cooled. Then check which way round the battery is: its red wire goes to the supply row.
 - **Channel 2 looks rounded off at the fast end of a sweep.** The probe's own capacitance can do that at a
   high collector resistance. Try the X10 setting on channel 2, as in
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.

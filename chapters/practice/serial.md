@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (serial-uart, serial-i2c, serial-spi); tools/circuits.py (serial facts, read from circuits/sketches: serial_uart, serial_i2c, serial_spi); book: The Art of Electronics, third edition, sections 14.7.8 (page 1038), 14.7.2 (page 1034) and 14.7.1 (pages 1032–1033) (read for the citations; nothing is copied); this manual: scope-decode/what-decoding, scope-decode/uart, scope-decode/i2c-spi, scope-trigger/edge, scope-trigger/modes, scope-first/auto-setup, scope-controls/horizontal, scope-measure/cursors, safety/usb-not-isolated !#}
+{#! sources: circuits/circuits.yml (serial-uart, serial-i2c, serial-spi); tools/circuits.py (serial facts, read from circuits/sketches: serial_uart, serial_i2c, serial_spi); book: The Art of Electronics, third edition, sections 14.7.8 (page 1038), 14.7.2 (page 1034) and 14.7.1 (pages 1032–1033) (read for the citations; nothing is copied); this manual: scope-decode/what-decoding, scope-decode/uart, scope-decode/i2c-spi, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-first/auto-setup, scope-controls/zoom-pan, practice/building, safety/usb-not-isolated !#}
 {% set u = circuits["serial-uart"].facts %}
 {% set i = circuits["serial-i2c"].facts %}
 {% set s = circuits["serial-spi"].facts %}
@@ -9,7 +9,7 @@ builds and decodes each one, as in
 **What it teaches.** Telling the buses apart, matching the decoder to the sketch, and keeping the instrument
 off the computer.
 
-**One bus at a time.** Measure one bus, then take its leads off.
+**One bus at a time.** Measure one bus, then disconnect the power bank and take its leads off.
 
 ### What you need
 
@@ -23,9 +23,9 @@ first. Run the instrument on its battery, with its USB cable out, for every meas
 ### Load the sketch, then leave the computer behind
 
 Each bus has its own sketch, named serial_uart, serial_i2c or serial_spi. See
-{{ ref("practice/sketches", "The sketches") }} for how to load one. Load it from a computer, then unplug the
-board from the computer before any probe goes on, and run it from a USB power bank: see
-{{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
+{{ ref("practice/sketches", "The sketches") }} for how to load one. Load it from a computer, with no probe on the
+board, then unplug the board from the computer. It runs from the USB power bank, which you connect last, when the
+wiring and the probes are in place: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 
 ### The serial line
 
@@ -37,8 +37,9 @@ the speed. The sketch sends the word {{ u.uart_text }}, and two line-ending char
 
 {{ bom("serial-uart") }}
 
-**Build it.** Plug the channel 1 probe tip onto the TX pin. The drawing calls it D1, and the board may print it
-TX1 or TXD. Clip its ground clip to the GND pin.
+**Build it.** With the board unplugged from the computer and from the power bank, plug the channel 1 probe tip onto
+the TX pin. The drawing calls it D1, and the board may print it TX1 or TXD. Clip its ground clip to the GND pin.
+Check both against the drawing, then connect the USB power bank to the board with its cable.
 
 **Measure it.**
 
@@ -61,10 +62,12 @@ TX1 or TXD. Clip its ground clip to the GND pin.
 
 **When it goes wrong.**
 
-- **Nothing on channel 1.** The sketch is not loaded, or the bank has switched off.
+- **Nothing on channel 1.** The board has no power (the power bank is not connected, or has switched itself off),
+  or the sketch is not loaded.
 
 ::: {.callout .try}
-Change the words the sketch sends, and load it again: the new letters appear in the table.
+Disconnect the power bank and take the probe and its clip off the board. Change the words the sketch sends, load it
+again, and build as above, the power bank last: the new letters appear in the table.
 :::
 
 **Read more.** {{ book("serial-uart") }}.
@@ -80,21 +83,29 @@ addresses, and no device is fitted at either. Its clock runs at {{ i.i2c_clock }
 
 **Build it.** Place the board as in {{ ref("practice/building", "How to build a circuit") }}, and join its data pin (A4) and clock pin (A5) to rows of their own.
 
-Before you fit a part, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: the board unplugged from the computer and from the power bank.
+Before you fit a part, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: the board unplugged from
+the computer and from the power bank.
+
 1. Put **R1** between the row of the 5V pin and the row of the data pin, A4.
 2. Put **R2** between the row of the 5V pin and the row of the clock pin, A5.
 3. Clip the channel 1 probe to the data row, and the channel 2 probe to the clock row.
 4. Clip **both** ground clips to the row of the GND pin.
+5. Check the wiring against the drawing. Then connect the USB power bank to the board with its cable.
 
 The devices on an I2C line can only pull it low. The two resistors raise it again, so both lines need one.
 
 **Measure it.**
 
-1. Set the trigger to channel 2, the clock, on a falling edge, in {{ says("Normal") }} mode, as in
-   {{ ref("scope-trigger/edge", "The edge trigger") }}.
+1. Set the trigger to channel 2, the clock, the pulse-width type, as in {{ ref("scope-trigger/advanced#idle-high-bus", "Pulse width") }}:
+   polarity {{ says("Positive") }}, because the clock idles high, and time {{ says("More than") }} with the lower limit at
+   {{ i.i2c_idle_limit }}. The gap between the two calls, {{ i.i2c_gap }}, is shorter than that, and the pause between pairs,
+   {{ i.i2c_rest }}, is longer, so the trigger fires on the first falling edge of the clock after the long pause: the first
+   call. Use the {{ says("Normal") }} mode, as in {{ ref("scope-trigger/modes", "The trigger modes") }}.
 2. Set the volts per division so that the clock swings fully on the screen, and the trigger level in the middle
-   of its swing. Set the time per division so that both calls fill the screen, as in
-   {{ ref("scope-controls/horizontal", "Time per division") }}.
+   of its swing. Set the time per division to {{ i.i2c_division }} and the pretrigger to {{ i.i2c_pretrigger }}, as in
+   {{ ref("scope-trigger/pretrigger", "Move the trigger point") }}: {{ i.i2c_history }} of idle clock comes before the trigger,
+   longer than the limit, and both calls follow it. Their clock pulses are too close to tell apart at this setting: to see
+   them, zoom in, as in {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}.
 3. Set the decoder to I2C, with the data on channel 1 and the clock on channel 2, as in
    {{ ref("scope-decode/i2c-spi", "Worked example 1: an I2C sensor") }}.
 4. Read the table. Each row is one call: the address in hex, then W for a write. The first row reads
@@ -105,6 +116,8 @@ another byte follows.
 
 - **No rows at all.** The data and clock wires are the wrong way round in the decoder. Change the
   {{ says("SDA / SCL") }} row.
+- **The top line reads {{ says("WAIT") }} and nothing appears.** The board has no power (the power bank is not
+  connected, or has switched itself off), or the trigger is not set as in step 1.
 
 **Read more.** {{ book("serial-i2c") }}.
 
@@ -116,18 +129,23 @@ another byte follows.
 
 {{ bom("serial-spi") }}
 
-**Build it.** No parts. Plug the channel 1 probe tip onto the MOSI pin, marked D11, and the channel 2 probe tip
-onto the SCK pin, marked D13. Clip both ground clips to the GND pin.
+**Build it.** No parts. With the board unplugged from the computer and from the power bank, plug the channel 1 probe
+tip onto the MOSI pin, marked D11, and the channel 2 probe tip onto the SCK pin, marked D13. Clip both ground clips to
+the GND pin. Check all of them against the drawing, then connect the USB power bank to the board with its cable.
 
 **Measure it.**
 
 1. Set the decoder to SPI, with the clock on channel 2 and the data on channel 1, as in
    {{ ref("scope-decode/i2c-spi", "Worked example 2: an SPI display") }}.
-2. Set the trigger to channel 2, the clock, on a rising edge, in {{ says("Normal") }} mode, as in
-   {{ ref("scope-trigger/edge", "The edge trigger") }}. The three bytes come as one burst.
+2. Set the trigger to channel 2, the clock, the pulse-width type, as in {{ ref("scope-trigger/advanced#idle-high-bus", "Pulse width") }},
+   but with polarity {{ says("Negative") }}, because this clock idles low: time {{ says("More than") }} with the lower limit at
+   {{ s.spi_idle_limit }}. The pause after each byte, {{ s.spi_pause }}, is shorter than that, and the pause between messages,
+   {{ s.spi_rest }}, is longer, so the trigger fires on the first rising edge of the clock after the long pause: the first of the
+   three bytes. Use the {{ says("Normal") }} mode.
 3. Set the volts per division so that the clock swings fully on the screen, with the trigger level in the middle
-   of its swing. Set the time per division so that the three bytes fill the screen, as in
-   {{ ref("scope-controls/horizontal", "Time per division") }}. The clock runs at {{ s.spi_clock }}.
+   of its swing. Set the time per division to {{ s.spi_division }} and the pretrigger to {{ s.spi_pretrigger }}:
+   {{ s.spi_history }} of idle clock comes before the trigger, longer than the limit, and the three bytes follow it. The
+   clock runs at {{ s.spi_clock }}.
 4. Read the table. Each byte is one row, in hex: {{ s.spi_message }}. The rows come apart because the sketch
    pauses {{ s.spi_pause }} after each byte.
 
@@ -135,6 +153,8 @@ onto the SCK pin, marked D13. Clip both ground clips to the GND pin.
 
 - **The three bytes merge into one row.** The Pause row is set longer than the sketch's pause of
   {{ s.spi_pause }}. Set it back to its starting value, as in the worked example.
-- **No rows.** The data and clock probes are on the wrong channels for the decoder.
+- **No rows.** The data and clock wires are the other way round for the decoder. Change the {{ says("SCLK / data") }} row.
+- **The top line reads {{ says("WAIT") }} and nothing appears.** The board has no power (the power bank is not
+  connected, or has switched itself off), or the trigger is not set as in step 2.
 
 **Read more.** {{ book("serial-spi") }}.

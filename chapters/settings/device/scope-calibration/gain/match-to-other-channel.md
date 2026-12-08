@@ -24,7 +24,8 @@ saved in `scope_gain.json` when you save the match. The V/div row of this page i
   switched off.
 - Set the same probe ratio on both channels.
 - Turn both channels on, set DC coupling and the same V/div on both. The match is refused in Roll, and when
-  the channels use different ranges or AC coupling.
+  the channels use different ranges or AC coupling. There is no Roll at a time per division faster than
+  {{ constant("roll.from_ms_per_div") }} ms.
 
 1. Hold {{ key("MENU") }} to open Settings.
 2. Choose {{ menu("Device", "Scope calibration", "Gain", "Match to other channel") }} and press

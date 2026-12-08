@@ -54,7 +54,8 @@ at 280/140.
   names GEN: that part is for the ZT-703S. On the ZT-706S no generator setting causes it, because its generator is a
   separate module that leaves the capture alone. On one ZT-706S, at a slower time per division, the row read
   `{{ board.observed.performance_page.interleave_ch1 }}` and Start measurement answered with this notice.
-- {{ says("Needs Interleave active and trigger Auto") }}: the trigger is not Auto, or Roll is on.
+- {{ says("Needs Interleave active and trigger Auto") }}: the trigger is not Auto, or Roll is on. There is no Roll at a
+  time per division faster than {{ constant("roll.from_ms_per_div") }} ms.
 - {{ says("Finish HOLD, calibration or recording first") }}: HOLD is on, or another operation is running.
 - {{ says("Factory calibration required") }}: the instrument has no usable factory calibration record.
 - *Input not quiet (N codes): ground CH1*: the input is not steady. Ground channel 1 and measure again.

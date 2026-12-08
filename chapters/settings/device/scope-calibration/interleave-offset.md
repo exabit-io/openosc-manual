@@ -46,7 +46,8 @@ To stop a measurement early, press {{ key("MENU") }} on the row. The screen says
 - {{ says("Factory calibration required") }}: the instrument has no usable factory calibration record, so the
   offset cannot be saved.
 - {{ says("Needs Interleave active and trigger Auto") }}: the trigger is not Auto, or interleave is not active. Roll
-  being on also causes it: switch Roll off.
+  being on also causes it: choose a time per division faster than {{ constant("roll.from_ms_per_div") }} ms, where
+  there is no Roll.
 - {{ says("Finish HOLD, calibration or recording first") }}: another operation is running, or HOLD is on.
 - *Input not quiet (N codes): ground CH1*: the input is not steady. Its spread is more than 10 codes. Keep channel 1
   at ground and measure again.

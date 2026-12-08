@@ -52,7 +52,8 @@ regulated 3.3 V or 5 V supply, and a multimeter to measure it.
 **The source.** Use one whose **return** you can identify, the side its voltage is counted from, and that you
 know is separated from mains. A label or battery operation does not show that. If you do not know both, do not
 connect it: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. The voltage must also be
-within the limits in {{ ref("safety/limits", "What the inputs can take") }}.
+within the limits in {{ ref("safety/limits", "What the inputs can take") }}. Take the most it can give from the source's
+label or documents, not from a meter reading. If you cannot establish it, do not connect it.
 
 **Measure it first.** Put the meter's black lead on the return and the red lead on the output. With this
 instrument's own meter, select DC volts and check the three things in
