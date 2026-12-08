@@ -10,10 +10,11 @@ control, and a file manager for the drive that you use in a web browser.
 Fitting the module is a hardware modification: it means opening the instrument and soldering. The wiki warns that
 you do it entirely at your own risk, because a mistake can damage the instrument for good.
 
-Before you open the instrument, switch it off and take every probe, lead and cable off it. Before you wire or solder,
-disconnect all power, the battery included. Always measure the input voltage (VIN) before you connect the module, with
-a separate meter set to DC volts. The wiki takes that reading with the case open and the instrument on, and the
-manufacturer's manual says not to use the instrument with a cover open: that is part of the risk. Never plug a USB
+Before you open the instrument, switch it off and take every probe, lead and cable off it. Then keep to this order.
+First, measure the input voltage (VIN): the module not connected, the instrument on, a separate meter set to DC volts,
+between the pads the wiki names. The wiki takes that reading with the case open and the instrument on, and the
+manufacturer's manual says not to use the instrument with a cover open: that is part of the risk. Second, switch off
+and disconnect all power, the battery included. Only then wire or solder. Never plug a USB
 cable into the module while it is connected to the instrument. Do not use the module if you think its 2.4 GHz Wi-Fi or Bluetooth LE
 transmissions could interfere with your measurements.
 
