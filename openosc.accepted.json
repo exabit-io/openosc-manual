@@ -13,11 +13,13 @@
  ],
  "pictures": {
   "zt703s": {
-   "bode-plot": "e3c80a5430374415e66168319231adfc",
-   "bode-results": "84a3a07041fe460a347f0aabbbc9ab14",
-   "bode-table": "3af7b392eb385f3d0b5fe64510d86a63",
-   "decode-panel": "368bec552715e4d32e0f69cfd83ac834",
-   "decode-table": "42ef6e63a3c29c53c4fe02b6ae8a9890",
+   "bode-lowpass": "d9c3b51ee5e6fd58d822471cc8f7c782",
+   "bode-lowpass-results-703": "70d57bee12458d0dc51c4c968a2c2361",
+   "bode-plot": "2de9719564193e123bfe9d1d64668e6b",
+   "bode-results": "b13361b62b682c3aeeddfea4f32165dd",
+   "bode-table": "58e93fba8f2cbbc0e70840d7ffeb8e45",
+   "decode-panel": "750112fd61511e0c9b2166b47f0ece46",
+   "decode-table": "4c7cad8260c13b9fa0eab6509c29d069",
    "dmm-ac-volts": "4d6972bb44af7249badf2d22ce6d0e6e",
    "dmm-analog": "3d443113c54e4d1a1cd8b2695415a0d2",
    "dmm-analog-negative": "960cbb1410fa2e51ba16dc0fd7ca17b5",
@@ -36,34 +38,37 @@
    "dmm-ohms-mega": "0864d2f06fa05fd55c287d828a78feb1",
    "dmm-overload": "a10cfc30cc03047e78161c2ded0a6725",
    "dmm-statistics": "94ab172c485d82789e8e48b3c8b212db",
-   "dmm-tc-manual": "5fe1ac43f574bf6b4c8a685c191cb61b",
-   "dmm-tc-mcu": "b4b1e8b1f22501d4a1b4994e7ce52f70",
-   "dmm-tc-menu": "8e8532e5720b974890e87a5147ae1ec9",
-   "dmm-tc-warning": "8ca5e572676cf182c154dbc294852734",
+   "dmm-tc-manual": "667908c880871a32a58a2133febad311",
+   "dmm-tc-mcu": "8b666fdda4ac15fec9573c6aa953446c",
+   "dmm-tc-menu": "86574089fd8cdc8424ae80507d8332bc",
+   "dmm-tc-warning": "bd84168be041aa1ffceba97ee79edf97",
    "dmm-trend": "507e2f39f6d4b8661491a9cbcc11b674",
    "dmm-trend-wave": "722256c6a06ac5d24d81649fa24dd4c6",
    "dmm-vdc": "74e98e5f6a8e62c3850d529a48614dd1",
-   "dmm-voltage-warning": "076033393358ebc083f29e8eaa5b2396",
-   "dmm-voltage-warning-row": "687887719d42d0c491911cd816ca384c",
+   "dmm-voltage-warning": "08bc715597c8d3b11db1cba4335a010e",
+   "dmm-voltage-warning-reading": "10442de43e0e597cd10cf2dd37145473",
+   "dmm-voltage-warning-row": "728965d26a0bfe98b72685118740005b",
    "generator-on-scope": "1ccb4ec6df88b986892d270787358204",
    "generator-screen-703": "4ec056e8da387325db52235d6d2db977",
-   "generator-wave-703": "6e5a2d6165dfe7d50816bd4758ddba70",
-   "generator-wave-arbitrary-703": "ad6b53c2abd215cbd26d16b9be38362e",
+   "generator-wave-703": "06601db473af8734b2d085317c2e5ba2",
+   "generator-wave-arbitrary-703": "7f833f3f9a810e71fb537c3201fc62e2",
    "meas-fft": "6eb71d98be42e8fe6a99823e828f9d3b",
    "meas-ytfft": "367ddf2c737b9eb185ecf5302c624034",
    "safety-current-a": "2ad422d9e2bf20ba3fc5709887c17bcf",
    "scope-first-hold": "7f24bd3abce916b5cff5e07450f25a3b",
    "scope-first-look": "088e9c6fc14857319f65289e66fb9d08",
    "trig-edge-just-right": "00ea3e240173a2dd26c7d3565c567f57",
-   "trig-panel": "4dae9cd9c77af550e95c80eeac219918",
+   "trig-panel": "51d09bb933fce08960ba38c18e8780c2",
    "troubleshooting-notice": "439b9438bea00ac50bb28719f946b88c"
   },
   "zt706s": {
-   "bode-plot": "e3c80a5430374415e66168319231adfc",
-   "bode-results": "84a3a07041fe460a347f0aabbbc9ab14",
-   "bode-table": "3af7b392eb385f3d0b5fe64510d86a63",
-   "decode-panel": "368bec552715e4d32e0f69cfd83ac834",
-   "decode-table": "42ef6e63a3c29c53c4fe02b6ae8a9890",
+   "bode-lowpass": "d9c3b51ee5e6fd58d822471cc8f7c782",
+   "bode-lowpass-results-706": "a5adc9aa313802e2eb8e04da57e1d685",
+   "bode-plot": "2de9719564193e123bfe9d1d64668e6b",
+   "bode-results": "b13361b62b682c3aeeddfea4f32165dd",
+   "bode-table": "58e93fba8f2cbbc0e70840d7ffeb8e45",
+   "decode-panel": "750112fd61511e0c9b2166b47f0ece46",
+   "decode-table": "4c7cad8260c13b9fa0eab6509c29d069",
    "dmm-ac-volts": "53879953744625996bcf0bc88b6be920",
    "dmm-analog": "94749f448471b8976f1e415f82d38d73",
    "dmm-analog-negative": "6b43644e6de8793c72b5feea58ab26ec",
@@ -82,32 +87,35 @@
    "dmm-ohms-mega": "0edf5ddadabb5fdbb453c559cca0b60e",
    "dmm-overload": "71058f10e3647fb1ee2553cc3395ffa5",
    "dmm-statistics": "fb6204fba41baf4ead0eaa10cc3639ad",
-   "dmm-tc-manual": "9295827fe8b1397e03b71d99b3884728",
-   "dmm-tc-mcu": "b262585a8df2fc5b8b8ccac2fed9bb1e",
-   "dmm-tc-menu": "5585103148d66e8b66f2c10c37563581",
-   "dmm-tc-warning": "906a3d1fd1f5d9e23bd3a510a5b40c99",
+   "dmm-tc-manual": "8859397fa6b5495131e20b3e53fa1d61",
+   "dmm-tc-mcu": "eab70207be50a0ee49acf48b5c93f02f",
+   "dmm-tc-menu": "4ec04585edd8e175b20cdbb43fb5f77a",
+   "dmm-tc-warning": "cf24cfe862e59d23be3addeb08ac47d1",
    "dmm-trend": "17a5304add718b10f3c7753a50e6931c",
    "dmm-trend-wave": "0926b1791f2e68d80998f50ca359f7ef",
    "dmm-vdc": "601d7cb4004a3252df19403e3ca4fbbd",
-   "dmm-voltage-warning": "076033393358ebc083f29e8eaa5b2396",
-   "dmm-voltage-warning-row": "4495ab1a7b833ad985aa4c3d99821a1e",
+   "dmm-voltage-warning": "08bc715597c8d3b11db1cba4335a010e",
+   "dmm-voltage-warning-reading": "9a80ecd70b82665e5e70348dd1182504",
+   "dmm-voltage-warning-row": "ae1fb663e70365a76f25704ebc606949",
    "generator-on-scope": "1ccb4ec6df88b986892d270787358204",
    "generator-screen-706": "627a2a36612db5cc217371c56ee8a2a3",
-   "generator-wave-706": "9edc96ede5ac30f8b0117e9481ec9af5",
-   "generator-wave-arbitrary-706": "33178cfe7ccab9286dbbbf06a0c5f13d",
+   "generator-wave-706": "7f0cb250ba5c73b56275b0d7b95f8b57",
+   "generator-wave-arbitrary-706": "0542c3623675005b4b9304ae64130fd8",
    "meas-fft": "6eb71d98be42e8fe6a99823e828f9d3b",
    "meas-ytfft": "367ddf2c737b9eb185ecf5302c624034",
    "safety-current-a": "1f7d06aac31f4ded62d1d26bc95ad404",
    "scope-first-hold": "7f24bd3abce916b5cff5e07450f25a3b",
    "scope-first-look": "088e9c6fc14857319f65289e66fb9d08",
    "trig-edge-just-right": "00ea3e240173a2dd26c7d3565c567f57",
-   "trig-panel": "4dae9cd9c77af550e95c80eeac219918",
+   "trig-panel": "51d09bb933fce08960ba38c18e8780c2",
    "troubleshooting-notice": "439b9438bea00ac50bb28719f946b88c"
   }
  },
  "screens": {
   "zt703s": [
    "bode",
+   "bode-lowpass",
+   "bode-lowpass-results",
    "bode-results",
    "bode-table",
    "decoder",
@@ -122,6 +130,7 @@
    "dmm-thermocouple-warning",
    "dmm-trend",
    "dmm-voltage-warning",
+   "dmm-voltage-warning-reading",
    "dmm-voltage-warning-row",
    "generator",
    "generator-wave",
@@ -138,6 +147,8 @@
   ],
   "zt706s": [
    "bode",
+   "bode-lowpass",
+   "bode-lowpass-results",
    "bode-results",
    "bode-table",
    "decoder",
@@ -152,6 +163,7 @@
    "dmm-thermocouple-warning",
    "dmm-trend",
    "dmm-voltage-warning",
+   "dmm-voltage-warning-reading",
    "dmm-voltage-warning-row",
    "generator",
    "generator-wave",
@@ -998,17 +1010,20 @@
    "panel/meter/voltage-warning/enabled": {
     "label": "Enabled",
     "title": "VOLTAGE WARNING",
-    "kind": "toggle"
+    "kind": "toggle",
+    "default": "On"
    },
    "panel/meter/voltage-warning/voltage-warning-dc": {
     "label": "DC threshold",
     "title": "VOLTAGE WARNING",
-    "kind": "number"
+    "kind": "number",
+    "default": "60 V"
    },
    "panel/meter/voltage-warning/voltage-warning-ac": {
     "label": "AC threshold",
     "title": "VOLTAGE WARNING",
-    "kind": "number"
+    "kind": "number",
+    "default": "30 V"
    },
    "panel/meter/voltage-warning/voltage-warning-color": {
     "label": "Reading color",
@@ -1032,7 +1047,8 @@
      "Blue",
      "Violet",
      "Paper"
-    ]
+    ],
+    "default": "Default"
    },
    "panel/meter/appearance/count": {
     "label": "Preset",
@@ -3680,17 +3696,20 @@
    "panel/meter/voltage-warning/enabled": {
     "label": "Enabled",
     "title": "VOLTAGE WARNING",
-    "kind": "toggle"
+    "kind": "toggle",
+    "default": "On"
    },
    "panel/meter/voltage-warning/voltage-warning-dc": {
     "label": "DC threshold",
     "title": "VOLTAGE WARNING",
-    "kind": "number"
+    "kind": "number",
+    "default": "60 V"
    },
    "panel/meter/voltage-warning/voltage-warning-ac": {
     "label": "AC threshold",
     "title": "VOLTAGE WARNING",
-    "kind": "number"
+    "kind": "number",
+    "default": "30 V"
    },
    "panel/meter/voltage-warning/voltage-warning-color": {
     "label": "Reading color",
@@ -3714,7 +3733,8 @@
      "Blue",
      "Violet",
      "Paper"
-    ]
+    ],
+    "default": "Default"
    },
    "panel/meter/appearance/count": {
     "label": "Preset",
