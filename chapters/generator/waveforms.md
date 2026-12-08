@@ -24,7 +24,7 @@ low parts are the same length.
 1. Hold {{ key("MODE") }} to open the generator screen, as in {{ ref("generator/what-for", "What a signal generator is for") }}.
 2. Press {{ key("F1") }}. The Wave panel opens, with the Wave row selected.
 3. Press {{ key("MENU") }} to open the list of shapes. Choose one with {{ key("↑") }} or {{ key("↓") }}.
-4. Press {{ key("MENU") }} to keep it. Press {{ key("F4") }} to go back to the generator screen.
+4. Press {{ key("MENU") }} to keep it. Press {{ key("F4") }}, which reads {{ says("Back") }}, to go back to the generator screen.
 
 The six shapes are named on the screen as {{ says("Sine") }}, {{ says("Square") }}, {{ says("Triangle") }},
 {{ says("Half sine") }}, {{ says("Positive sine") }} and {{ says("Sawtooth") }}.

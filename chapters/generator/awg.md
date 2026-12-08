@@ -79,7 +79,8 @@ At a sample rate of 20 000 S/s, this table repeats 1000 times a second on either
 3. Choose the {{ says("AWG file") }} row and press {{ key("MENU") }}. Choose your file with {{ key("↑") }} or
    {{ key("↓") }}, and press {{ key("MENU") }} to load it.
 4. Press {{ key("F2") }} to open the sample-rate editor. Set the sample rate to 20 000 S/s, and press {{ key("MENU") }} to apply it.
-5. Press {{ key("F4") }} to turn the output on. The shape starts to repeat.
+5. Press {{ key("F4") }}, which reads {{ says("Back") }} here, to go back to the generator screen. There, press
+   {{ key("F4") }}, which reads {{ says("Output") }}, to turn the output on. The shape starts to repeat.
 
 The repetition frequency is the sample rate divided by the number of points.
 
