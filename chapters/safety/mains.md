@@ -48,11 +48,13 @@ These give you real signals and real readings, with no mains wiring in reach:
 1. **Batteries.** AA, AAA or a 9 V block. Start with
    {{ ref("dmm-first/battery", "Measure a battery") }}.
 2. **USB power from a power bank**, through a small breakout board that brings its wires out.
-3. **The output of a plug-in adapter**, the low-voltage cable, never its plug or the socket. Read
-   the label first. Use it only if all three are true: you know that its output is separated from mains, its
-   case and cable are undamaged, and the label gives a DC output below {{ board.manual.caution_dc }} or an AC output below {{ board.manual.caution_ac }}. The label
-   says what the output is meant to give; it does not show that the output is separated from mains. If you do not
-   know that it is, use a battery instead.
+3. **The DC output of a plug-in adapter**, the low-voltage cable, never its plug or the socket. Read
+   the label first. Use it only if all four are true: you know that its output is separated from mains, its
+   case and cable are undamaged, the label gives a DC output below {{ board.manual.caution_dc }}, and the label's
+   drawing shows which wire is negative. The label says what the output is meant to give; it does not show that the
+   output is separated from mains. If you do not know that it is, use a battery instead. An adapter with an AC output
+   has no negative wire: it belongs only to the exercise in {{ ref("dmm-functions/ac-voltage", "AC voltage") }}, with
+   the conditions given there.
 4. **The instrument's own generator**, into its own oscilloscope. See
    {{ ref("generator/what-for", "What a signal generator is for") }}.
 
@@ -72,6 +74,6 @@ touch its bare metal.
 
 ::: {.callout .try}
 Collect the plug-in adapters you own and read their labels. For each, find the line that gives the
-output, and the drawing that shows which wire is negative. Then note what the label does not tell you: whether the
-output is separated from mains.
+output and whether it is DC or AC. For a DC output, find the drawing that shows which wire is negative; an AC output
+has none. Then note what the label does not tell you: whether the output is separated from mains.
 :::

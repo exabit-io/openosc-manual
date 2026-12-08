@@ -25,8 +25,10 @@ The jack marked **VΩHz** is the one OpenOSC's screen calls **V**.
 Check these against your own instrument. The manufacturer's manual does not agree with the case about
 the **mA** jack. Its drawing of the jacks shows {{ board.manual.ma_drawing }}. Its table says the jack
 takes up to {{ board.manual.ma_table }}, which is also as far as the meter's mA ranges go. The case
-allows less than that. Never exceed what is printed beside the jack on **your** instrument, and use the **10A**
-jack for more current.
+allows less than that. Never exceed what is printed beside the jack on **your** instrument. Before you choose
+either jack, work out the largest current the circuit could draw, including the moment it is switched on; if you
+cannot, do not measure current. Use the **10A** jack when that current is more than the **mA** jack takes, and only if
+it stays below the marking beside the **10A** jack. See {{ ref("safety/current-jacks", "The current jacks") }}.
 {% else %}
 ::: {.callout .safety}
 Check these against your own instrument before you rely on them. The authors of this manual have not
@@ -35,7 +37,10 @@ does not match the case. What is printed beside the jack on **your** instrument 
 :::
 
 The manufacturer's table agrees with its drawing: the **mA** jack is for up to
-{{ board.manual.ma_table }}. Use the **10A** jack for more current.
+{{ board.manual.ma_table }}. Before you choose either jack, work out the largest current the circuit could draw,
+including the moment it is switched on; if you cannot, do not measure current. Use the **10A** jack when that current is
+more than the **mA** jack takes, and only if it stays below the marking beside the **10A** jack. See
+{{ ref("safety/current-jacks", "The current jacks") }}.
 {% endif %}
 
 As ranges, not as ratings: the multimeter's voltage ranges go to 1000.0 V DC and 750.0 V AC.
@@ -125,9 +130,10 @@ probe (page 28).
 1. Look at the case and the insulation near the input jacks for cracks or damage. Do not use a
    damaged instrument.
 2. Check that the front and rear covers are closed.
-3. Find out how far from zero the circuit's voltage can get, either way, spikes included. The label of its power
-   supply says what the supply is meant to give, not that the circuit is separated from mains. If you cannot find
-   out, do not connect.
+3. Find out how far from zero the circuit's voltage can get, either way, spikes included, from the documents of the
+   circuit or the equipment it belongs to. A multimeter's reading shows a steady level, not the spikes, and the
+   oscilloscope shows them only once they are on its input. The label of its power supply says what the supply is
+   meant to give, not that the circuit is separated from mains. If you cannot find out, do not connect.
 4. Find the point that is the circuit's common, and put every ground clip on it, as in
    {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. If you do not know which point it is, do not
    connect.

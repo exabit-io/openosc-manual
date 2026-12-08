@@ -6,7 +6,7 @@ breadboard, how to read a drawing, and how the generator is connected.
 **What it teaches.** Which holes of a breadboard are joined, how to find out for yourself, and how to read the drawings
 in this chapter.
 
-{{ circuit("symbols", "The symbols used in every circuit drawing. A dot is a joint. An open circle is a place to connect something, named beside it. The battery's red wire goes to +9 V, and its black wire goes to ground.") }}
+{{ circuit("symbols", "The symbols used in every circuit drawing. A dot is a joint. An open circle is a place to connect something, named beside it. The battery's long line is its plus end, marked +. Its red wire goes to +9 V, and its black wire goes to ground.") }}
 
 ### What you need
 
@@ -36,10 +36,12 @@ Keep the list you wrote. Every circuit assumes the pattern you found, and the dr
 - **A dot** is a joint. Wires and parts that meet at a dot are connected.
 - **An open circle** is a place to connect something: a probe, the generator's signal, a meter lead, the ground clips or
   the power bank. Each is named beside it, and the lead or clip with that name goes there.
-- **The battery** is drawn with its long line as plus. Its red wire goes to +9 V. A breadboard has no row marked +9 V,
-  so use one of its long rails at the edge, usually the one marked + or red, and treat that rail as +9 V. Use the same
-  rail every time, and check it against the drawing before the red wire goes in. Its black
-  wire goes to the ground symbol.
+- **The battery** is drawn with its long line as plus, and the legend marks the two ends + and −. Drawings, and this
+  manual, speak of current going round the circuit from plus to minus: that is the convention, while the electrons
+  themselves move from minus to plus. Neither changes which terminal is which, or how a part is connected.
+  The battery's red wire goes to +9 V. A breadboard has no row marked +9 V, so use one of its long rails at the edge,
+  usually the one marked + or red, and treat that rail as +9 V. Use the same rail every time, and check it against the
+  drawing before the red wire goes in. The battery's black wire goes to the ground symbol.
 - **Every ground symbol** is the ground row. The open circle labelled "ground clip" or "ground clips" shows where the
   clips go on that row. In the generator circuits it is labelled "ground clips, GEN ground".
 - **Every part** has its name beside it, such as R1 or C1. The same name is in the parts list of the circuit.
@@ -147,8 +149,10 @@ steps say otherwise:
   every supply and check for 0 V, as in "Stay safe while you build" above, then test the holes again with the
   continuity function.
 - **The trace jumps, or looks noisy.** A ground clip is not on the ground row. Move it, and check again.
-- **A part is warm.** Disconnect the battery at once. Check that the battery is the right way round and that every
-  polarised part is turned as the drawing shows.
+- **A part is warm, or smells.** At once, disconnect every supply the drawing shows: take the battery's clip off,
+  unplug the small computer board's USB cable, and unclip the generator's signal lead. Do not touch the warm part
+  until it has cooled. Then check for 0 V as in "Stay safe while you build" above, and check that the battery is the
+  right way round and that every polarised part is turned as the drawing shows.
 - **The reading is far from nine volts.** The battery is flat, or its clip is not pressed onto its wire ends.
 
 ::: {.callout .try}

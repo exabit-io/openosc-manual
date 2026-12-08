@@ -12,8 +12,10 @@ GPL-3.0. Anyone who gets a copy can get its source, under the same licence.
 
 **Fonts.** The manual's own text is set in two typefaces, Atkinson Hyperlegible Next and Atkinson
 Hyperlegible Mono, by the Braille Institute of America. They are under the SIL Open Font License 1.1. The
-manual's files do not contain them; the build downloads them from their official source and keeps their
-licence file beside them. The firmware uses IBM Plex Sans, Noto Sans Mono and Noto Sans SC, also under the
+manual's source files do not contain them: building the manual from its source downloads them from their official
+source and keeps their licence file beside them. A PDF of the manual carries inside it the parts of them it uses, so
+it needs nothing downloaded to be read or printed. A few characters these typefaces do not have are taken from fonts
+installed on the computer that built the PDF; its font properties list them. The firmware uses IBM Plex Sans, Noto Sans Mono and Noto Sans SC, also under the
 SIL Open Font License 1.1.
 
 **Other components.** The firmware includes third-party code, each with its own licence file. The main ones
