@@ -11,7 +11,7 @@ seconds.
 before it updated. You want to see the change as it happens.
 
 ::: {.callout .jargon}
-A **trigger** is the rule that tells the instrument where each picture starts. The trigger is explained in
+A **trigger** is the rule that picks the moment each picture is lined up on. The trigger is explained in
 {{ ref("scope-trigger", "Trigger") }}. In Roll mode, with the trigger set to Auto, the picture does not wait
 for one.
 :::
