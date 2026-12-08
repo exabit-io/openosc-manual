@@ -11,9 +11,9 @@ Display, then Brightness.
 
 **Text on the screen** is quoted the way the screen shows it, like {{ says("HOLD") }}.
 
-**Pictures of the screen** are generated from the firmware itself for every release, so they match
-what your {{ board.label }} draws.^[They come from a simulator on a computer, not from a camera. The
-readings and waveforms in them are made up for the picture: yours will differ.]
+**Pictures of the screen** were drawn by the screen code of OpenOSC {{ version }} itself, built for the
+{{ board.label }} and run on a computer. None of them is a photograph of an instrument. The readings and
+waveforms in them are test values: yours will differ.
 
 Coloured boxes mark things worth stopping for:
 
