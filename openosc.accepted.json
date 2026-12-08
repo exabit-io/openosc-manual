@@ -1,14 +1,15 @@
 {
- "ref": "v0.23.3",
- "commit": "c43a72cfd7157e053195212ccc4015cb267f7cf5",
- "wiki": "0207a713f435c46bd3cae3b961af03af2e5bd6e7",
+ "ref": "v0.23.19",
+ "commit": "f0b9c4fe09ccfd8ea2b88beb1a5ed1658ade3db1",
+ "wiki": "0eb24a864f86bfbc70c0a3b10cb88b6b218db3cc",
  "files": [
-  "OpenOSC-ESP32-C3-v0.23.3.zip",
-  "OpenOSC-Firmware-ZT703S-v0.23.3.OSC",
-  "OpenOSC-Firmware-ZT706S-v0.23.3.OSC",
-  "OpenOSC-Localized-Firmware-v0.23.3.zip",
-  "OpenOSC-Recovery-ZT703S-v0.23.3.ZTK",
-  "OpenOSC-Recovery-ZT706S-v0.23.3.ZTK"
+  "OpenOSC-ESP32-C3-v0.23.19.zip",
+  "OpenOSC-ESP32-S3-v0.23.19.zip",
+  "OpenOSC-Firmware-ZT703S-v0.23.19.OSC",
+  "OpenOSC-Firmware-ZT706S-v0.23.19.OSC",
+  "OpenOSC-Localized-Firmware-v0.23.19.zip",
+  "OpenOSC-Recovery-ZT703S-v0.23.19.ZTK",
+  "OpenOSC-Recovery-ZT706S-v0.23.19.ZTK"
  ],
  "pictures": {
   "zt703s": {
@@ -16,41 +17,44 @@
    "bode-results": "84a3a07041fe460a347f0aabbbc9ab14",
    "bode-table": "3af7b392eb385f3d0b5fe64510d86a63",
    "decode-panel": "368bec552715e4d32e0f69cfd83ac834",
-   "decode-table": "6efb64f7bf2e21fb5dc566e5b11ed5bd",
-   "dmm-ac-volts": "f088d80de890834f7d92bcefb713d3f6",
-   "dmm-analog-negative": "960cbb1410fa2e51ba16dc0fd7ca17b5",
+   "decode-table": "42ef6e63a3c29c53c4fe02b6ae8a9890",
+   "dmm-ac-volts": "4d6972bb44af7249badf2d22ce6d0e6e",
    "dmm-analog": "3d443113c54e4d1a1cd8b2695415a0d2",
+   "dmm-analog-negative": "960cbb1410fa2e51ba16dc0fd7ca17b5",
+   "dmm-capacitance": "534a80f7ba0ae58659b778b8bc3a45e9",
    "dmm-capacitance-micro": "fea063bf84bed4b5dfd212e9e9a14c3f",
    "dmm-capacitance-milli": "e71aa99180390aad92555f5b1c95354f",
-   "dmm-capacitance-pico": "6f41d2ae9256db42f303ee7705942b4b",
-   "dmm-capacitance": "534a80f7ba0ae58659b778b8bc3a45e9",
-   "dmm-continuity-open": "09d3298e68d69931e4181c5eb3a4425c",
+   "dmm-capacitance-pico": "5a8e80f22974a2d718f61ba11dda3657",
    "dmm-continuity": "cfa8acf3095f655265ee2e46e0c79abf",
+   "dmm-continuity-open": "09d3298e68d69931e4181c5eb3a4425c",
    "dmm-diode": "d4e9fe086771ead7c8a51f355bd78140",
    "dmm-hold": "413d00727a46a6ee3a152e09f2923dc9",
    "dmm-large": "d395a513cb7ad9c6638214f8aeb374ee",
    "dmm-millivolts": "a691be91f34183e42fdca42c52269559",
    "dmm-negative": "47698387d071dccb201a032fc93ddc4c",
-   "dmm-ohms-mega": "0864d2f06fa05fd55c287d828a78feb1",
    "dmm-ohms": "b25324ead6a089125383ea542829a62a",
+   "dmm-ohms-mega": "0864d2f06fa05fd55c287d828a78feb1",
    "dmm-overload": "a10cfc30cc03047e78161c2ded0a6725",
    "dmm-statistics": "94ab172c485d82789e8e48b3c8b212db",
-   "dmm-tc-manual": "4d68270eb8f42454ba227e0890325376",
-   "dmm-tc-mcu": "27e2d0a0788af206971a17b746f26ba4",
-   "dmm-tc-menu": "65776cb0037b28bccd398f4d1c2c1b49",
-   "dmm-tc-warning": "948b17ffebbdbd6fca5d27d5e5fcc2d0",
-   "dmm-trend-wave": "722256c6a06ac5d24d81649fa24dd4c6",
+   "dmm-tc-manual": "5fe1ac43f574bf6b4c8a685c191cb61b",
+   "dmm-tc-mcu": "b4b1e8b1f22501d4a1b4994e7ce52f70",
+   "dmm-tc-menu": "8e8532e5720b974890e87a5147ae1ec9",
+   "dmm-tc-warning": "8ca5e572676cf182c154dbc294852734",
    "dmm-trend": "507e2f39f6d4b8661491a9cbcc11b674",
+   "dmm-trend-wave": "722256c6a06ac5d24d81649fa24dd4c6",
    "dmm-vdc": "74e98e5f6a8e62c3850d529a48614dd1",
-   "generator-on-scope": "ee26b4ff3bc141aa794b478af14859dc",
-   "generator-screen-703": "5f289490c553de00aeacc0c2b424f984",
-   "generator-wave-703": "ade1046f052403bff7023c58ec901bab",
-   "meas-fft": "70afe4966e0d49c1196e7797bbcf5673",
-   "meas-ytfft": "237d4c39560cc12883483361d7ae09ee",
+   "dmm-voltage-warning": "076033393358ebc083f29e8eaa5b2396",
+   "dmm-voltage-warning-row": "687887719d42d0c491911cd816ca384c",
+   "generator-on-scope": "1ccb4ec6df88b986892d270787358204",
+   "generator-screen-703": "4ec056e8da387325db52235d6d2db977",
+   "generator-wave-703": "6e5a2d6165dfe7d50816bd4758ddba70",
+   "generator-wave-arbitrary-703": "ad6b53c2abd215cbd26d16b9be38362e",
+   "meas-fft": "6eb71d98be42e8fe6a99823e828f9d3b",
+   "meas-ytfft": "367ddf2c737b9eb185ecf5302c624034",
    "safety-current-a": "2ad422d9e2bf20ba3fc5709887c17bcf",
-   "scope-first-hold": "116b17166f35fafa253a0553390bc4d9",
-   "scope-first-look": "1b245c640fefc5ce8ac691918557b061",
-   "trig-edge-just-right": "d9e4195b1a6f276621d30bd1190f6bcc",
+   "scope-first-hold": "7f24bd3abce916b5cff5e07450f25a3b",
+   "scope-first-look": "088e9c6fc14857319f65289e66fb9d08",
+   "trig-edge-just-right": "00ea3e240173a2dd26c7d3565c567f57",
    "trig-panel": "4dae9cd9c77af550e95c80eeac219918",
    "troubleshooting-notice": "439b9438bea00ac50bb28719f946b88c"
   },
@@ -59,41 +63,44 @@
    "bode-results": "84a3a07041fe460a347f0aabbbc9ab14",
    "bode-table": "3af7b392eb385f3d0b5fe64510d86a63",
    "decode-panel": "368bec552715e4d32e0f69cfd83ac834",
-   "decode-table": "6efb64f7bf2e21fb5dc566e5b11ed5bd",
-   "dmm-ac-volts": "36f87827584373836e7c91342bc7b049",
-   "dmm-analog-negative": "6b43644e6de8793c72b5feea58ab26ec",
+   "decode-table": "42ef6e63a3c29c53c4fe02b6ae8a9890",
+   "dmm-ac-volts": "53879953744625996bcf0bc88b6be920",
    "dmm-analog": "94749f448471b8976f1e415f82d38d73",
+   "dmm-analog-negative": "6b43644e6de8793c72b5feea58ab26ec",
+   "dmm-capacitance": "534a80f7ba0ae58659b778b8bc3a45e9",
    "dmm-capacitance-micro": "fea063bf84bed4b5dfd212e9e9a14c3f",
    "dmm-capacitance-milli": "e71aa99180390aad92555f5b1c95354f",
-   "dmm-capacitance-pico": "6f41d2ae9256db42f303ee7705942b4b",
-   "dmm-capacitance": "534a80f7ba0ae58659b778b8bc3a45e9",
-   "dmm-continuity-open": "e61169eae7514dba0f1a61121c7f4abc",
+   "dmm-capacitance-pico": "5a8e80f22974a2d718f61ba11dda3657",
    "dmm-continuity": "bf4ce04679814483257ce6d87807e266",
+   "dmm-continuity-open": "e61169eae7514dba0f1a61121c7f4abc",
    "dmm-diode": "d4e9fe086771ead7c8a51f355bd78140",
    "dmm-hold": "3f28af909e18694f3ba085b27f307909",
    "dmm-large": "33d088451b1232ce0c607fe048715709",
    "dmm-millivolts": "ae07acae55bd826337f90683d0f691ad",
    "dmm-negative": "fc27cd6b395d0c2158585ad2eadc6dee",
-   "dmm-ohms-mega": "b0695efccbc6b466fe274c457641ccb4",
    "dmm-ohms": "b5047382f3d4d4569b0c09786f89ae9e",
+   "dmm-ohms-mega": "0edf5ddadabb5fdbb453c559cca0b60e",
    "dmm-overload": "71058f10e3647fb1ee2553cc3395ffa5",
    "dmm-statistics": "fb6204fba41baf4ead0eaa10cc3639ad",
-   "dmm-tc-manual": "708f666afcd3ebef5278198bc40a91be",
-   "dmm-tc-mcu": "27e2d0a0788af206971a17b746f26ba4",
-   "dmm-tc-menu": "65776cb0037b28bccd398f4d1c2c1b49",
-   "dmm-tc-warning": "948b17ffebbdbd6fca5d27d5e5fcc2d0",
-   "dmm-trend-wave": "0926b1791f2e68d80998f50ca359f7ef",
+   "dmm-tc-manual": "9295827fe8b1397e03b71d99b3884728",
+   "dmm-tc-mcu": "b262585a8df2fc5b8b8ccac2fed9bb1e",
+   "dmm-tc-menu": "5585103148d66e8b66f2c10c37563581",
+   "dmm-tc-warning": "906a3d1fd1f5d9e23bd3a510a5b40c99",
    "dmm-trend": "17a5304add718b10f3c7753a50e6931c",
+   "dmm-trend-wave": "0926b1791f2e68d80998f50ca359f7ef",
    "dmm-vdc": "601d7cb4004a3252df19403e3ca4fbbd",
-   "generator-on-scope": "ee26b4ff3bc141aa794b478af14859dc",
-   "generator-screen-706": "d15d9aa73fc3628cd7e95a67adb3372a",
-   "generator-wave-706": "2aebfd1a6d2659b259130cc19afe943d",
-   "meas-fft": "70afe4966e0d49c1196e7797bbcf5673",
-   "meas-ytfft": "237d4c39560cc12883483361d7ae09ee",
+   "dmm-voltage-warning": "076033393358ebc083f29e8eaa5b2396",
+   "dmm-voltage-warning-row": "4495ab1a7b833ad985aa4c3d99821a1e",
+   "generator-on-scope": "1ccb4ec6df88b986892d270787358204",
+   "generator-screen-706": "627a2a36612db5cc217371c56ee8a2a3",
+   "generator-wave-706": "9edc96ede5ac30f8b0117e9481ec9af5",
+   "generator-wave-arbitrary-706": "33178cfe7ccab9286dbbbf06a0c5f13d",
+   "meas-fft": "6eb71d98be42e8fe6a99823e828f9d3b",
+   "meas-ytfft": "367ddf2c737b9eb185ecf5302c624034",
    "safety-current-a": "1f7d06aac31f4ded62d1d26bc95ad404",
-   "scope-first-hold": "116b17166f35fafa253a0553390bc4d9",
-   "scope-first-look": "1b245c640fefc5ce8ac691918557b061",
-   "trig-edge-just-right": "d9e4195b1a6f276621d30bd1190f6bcc",
+   "scope-first-hold": "7f24bd3abce916b5cff5e07450f25a3b",
+   "scope-first-look": "088e9c6fc14857319f65289e66fb9d08",
+   "trig-edge-just-right": "00ea3e240173a2dd26c7d3565c567f57",
    "trig-panel": "4dae9cd9c77af550e95c80eeac219918",
    "troubleshooting-notice": "439b9438bea00ac50bb28719f946b88c"
   }
@@ -107,13 +114,18 @@
    "decoder-panel",
    "dmm",
    "dmm-analog",
+   "dmm-high-voltage",
+   "dmm-high-voltage-analog",
    "dmm-thermocouple",
    "dmm-thermocouple-manual",
    "dmm-thermocouple-mcu",
    "dmm-thermocouple-warning",
    "dmm-trend",
+   "dmm-voltage-warning",
+   "dmm-voltage-warning-row",
    "generator",
    "generator-wave",
+   "generator-wave-arbitrary",
    "notice",
    "scope",
    "scope-fft-gen",
@@ -132,13 +144,18 @@
    "decoder-panel",
    "dmm",
    "dmm-analog",
+   "dmm-high-voltage",
+   "dmm-high-voltage-analog",
    "dmm-thermocouple",
    "dmm-thermocouple-manual",
    "dmm-thermocouple-mcu",
    "dmm-thermocouple-warning",
    "dmm-trend",
+   "dmm-voltage-warning",
+   "dmm-voltage-warning-row",
    "generator",
    "generator-wave",
+   "generator-wave-arbitrary",
    "notice",
    "scope",
    "scope-fft-gen",
@@ -173,10 +190,12 @@
     "kind": "choice",
     "options": [
      "English",
-     "简体中文",
-     "Русский",
-     "Español",
-     "Українська"
+     "Deutsch",
+     "\u7b80\u4f53\u4e2d\u6587",
+     "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+     "Espa\u00f1ol",
+     "\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430",
+     "Fran\u00e7ais"
     ],
     "default": "English"
    },
@@ -244,6 +263,18 @@
     "kind": "toggle",
     "default": "Off"
    },
+   "settings/display/adjustment-popups": {
+    "label": "Adjustment pop-ups",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "DMM",
+     "Scope",
+     "Both"
+    ],
+    "default": "Off"
+   },
    "settings/display/scope-shortcuts": {
     "label": "Scope shortcuts",
     "title": "DISPLAY",
@@ -299,6 +330,16 @@
      "Classic: hold setup"
     ],
     "default": "Quick: tap setup"
+   },
+   "settings/display/scope-shortcuts/auto-offset": {
+    "label": "AUTO vertical offset",
+    "title": "SCOPE SHORTCUTS",
+    "kind": "choice",
+    "options": [
+     "Auto",
+     "Keep 0 V"
+    ],
+    "default": "Auto"
    },
    "settings/display/scope-shortcuts/f2-hold": {
     "label": "F2 hold",
@@ -587,6 +628,12 @@
     ],
     "default": "Off"
    },
+   "settings/device/power/generator-reference": {
+    "label": "1 kHz reference",
+    "title": "POWER",
+    "kind": "toggle",
+    "default": "On"
+   },
    "settings/device/power/battery-gain": {
     "label": "Battery gain",
     "title": "POWER",
@@ -762,7 +809,7 @@
     ]
    },
    "panel/meter/measurement/appearance": {
-    "label": "APPEARANCE",
+    "label": "Appearance",
     "title": "MEASUREMENT",
     "kind": "page"
    },
@@ -793,6 +840,11 @@
    },
    "panel/meter/measurement/hold-row": {
     "label": "Hold",
+    "title": "MEASUREMENT",
+    "kind": "page"
+   },
+   "panel/meter/measurement/voltage-warning-row": {
+    "label": "Voltage warning",
     "title": "MEASUREMENT",
     "kind": "page"
    },
@@ -846,12 +898,17 @@
     "title": "MEASUREMENT",
     "kind": "choice",
     "options": [
-     "°C",
-     "°F"
+     "\u00b0C",
+     "\u00b0F"
     ]
    },
    "panel/meter/measurement/meter-serial": {
     "label": "Serial 115200",
+    "title": "MEASUREMENT",
+    "kind": "toggle"
+   },
+   "panel/meter/measurement/meter-diode-tones": {
+    "label": "Diode tones",
     "title": "MEASUREMENT",
     "kind": "toggle"
    },
@@ -936,6 +993,45 @@
      "Delayed",
      "Stable",
      "Auto"
+    ]
+   },
+   "panel/meter/voltage-warning/enabled": {
+    "label": "Enabled",
+    "title": "VOLTAGE WARNING",
+    "kind": "toggle"
+   },
+   "panel/meter/voltage-warning/voltage-warning-dc": {
+    "label": "DC threshold",
+    "title": "VOLTAGE WARNING",
+    "kind": "number"
+   },
+   "panel/meter/voltage-warning/voltage-warning-ac": {
+    "label": "AC threshold",
+    "title": "VOLTAGE WARNING",
+    "kind": "number"
+   },
+   "panel/meter/voltage-warning/voltage-warning-color": {
+    "label": "Reading color",
+    "title": "VOLTAGE WARNING",
+    "kind": "choice",
+    "options": [
+     "Default",
+     "White",
+     "Silver",
+     "Gray",
+     "Graphite",
+     "Black",
+     "Navy",
+     "Amber",
+     "Orange",
+     "Yellow",
+     "Red",
+     "Green",
+     "Cyan",
+     "Sky",
+     "Blue",
+     "Violet",
+     "Paper"
     ]
    },
    "panel/meter/appearance/count": {
@@ -1927,6 +2023,14 @@
      "16",
      "64"
     ],
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-fft-thd": {
+    "label": "THD",
+    "title": "FFT",
+    "kind": "toggle",
     "variants": [
      "FFT"
     ]
@@ -2746,10 +2850,12 @@
     "kind": "choice",
     "options": [
      "English",
-     "简体中文",
-     "Русский",
-     "Español",
-     "Українська"
+     "Deutsch",
+     "\u7b80\u4f53\u4e2d\u6587",
+     "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+     "Espa\u00f1ol",
+     "\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430",
+     "Fran\u00e7ais"
     ],
     "default": "English"
    },
@@ -2817,6 +2923,18 @@
     "kind": "toggle",
     "default": "Off"
    },
+   "settings/display/adjustment-popups": {
+    "label": "Adjustment pop-ups",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "DMM",
+     "Scope",
+     "Both"
+    ],
+    "default": "Off"
+   },
    "settings/display/scope-shortcuts": {
     "label": "Scope shortcuts",
     "title": "DISPLAY",
@@ -2872,6 +2990,16 @@
      "Classic: hold setup"
     ],
     "default": "Quick: tap setup"
+   },
+   "settings/display/scope-shortcuts/auto-offset": {
+    "label": "AUTO vertical offset",
+    "title": "SCOPE SHORTCUTS",
+    "kind": "choice",
+    "options": [
+     "Auto",
+     "Keep 0 V"
+    ],
+    "default": "Auto"
    },
    "settings/display/scope-shortcuts/f2-hold": {
     "label": "F2 hold",
@@ -3160,6 +3288,12 @@
     ],
     "default": "Off"
    },
+   "settings/device/power/generator-reference": {
+    "label": "1 kHz reference",
+    "title": "POWER",
+    "kind": "toggle",
+    "default": "On"
+   },
    "settings/device/power/battery-gain": {
     "label": "Battery gain",
     "title": "POWER",
@@ -3307,6 +3441,11 @@
     "kind": "information",
     "default": "Factory"
    },
+   "settings/device/scope-calibration/interleave-offset/start-measurement": {
+    "label": "Start measurement",
+    "title": "INTERLEAVE OFFSET",
+    "kind": "action"
+   },
    "settings/device/scope-calibration/interleave-offset/save": {
     "label": "Save",
     "title": "INTERLEAVE OFFSET",
@@ -3362,7 +3501,7 @@
     ]
    },
    "panel/meter/measurement/appearance": {
-    "label": "APPEARANCE",
+    "label": "Appearance",
     "title": "MEASUREMENT",
     "kind": "page"
    },
@@ -3393,6 +3532,11 @@
    },
    "panel/meter/measurement/hold-row": {
     "label": "Hold",
+    "title": "MEASUREMENT",
+    "kind": "page"
+   },
+   "panel/meter/measurement/voltage-warning-row": {
+    "label": "Voltage warning",
     "title": "MEASUREMENT",
     "kind": "page"
    },
@@ -3446,8 +3590,8 @@
     "title": "MEASUREMENT",
     "kind": "choice",
     "options": [
-     "°C",
-     "°F"
+     "\u00b0C",
+     "\u00b0F"
     ]
    },
    "panel/meter/hold/mode": {
@@ -3531,6 +3675,45 @@
      "Delayed",
      "Stable",
      "Auto"
+    ]
+   },
+   "panel/meter/voltage-warning/enabled": {
+    "label": "Enabled",
+    "title": "VOLTAGE WARNING",
+    "kind": "toggle"
+   },
+   "panel/meter/voltage-warning/voltage-warning-dc": {
+    "label": "DC threshold",
+    "title": "VOLTAGE WARNING",
+    "kind": "number"
+   },
+   "panel/meter/voltage-warning/voltage-warning-ac": {
+    "label": "AC threshold",
+    "title": "VOLTAGE WARNING",
+    "kind": "number"
+   },
+   "panel/meter/voltage-warning/voltage-warning-color": {
+    "label": "Reading color",
+    "title": "VOLTAGE WARNING",
+    "kind": "choice",
+    "options": [
+     "Default",
+     "White",
+     "Silver",
+     "Gray",
+     "Graphite",
+     "Black",
+     "Navy",
+     "Amber",
+     "Orange",
+     "Yellow",
+     "Red",
+     "Green",
+     "Cyan",
+     "Sky",
+     "Blue",
+     "Violet",
+     "Paper"
     ]
    },
    "panel/meter/appearance/count": {
@@ -4522,6 +4705,14 @@
      "16",
      "64"
     ],
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-fft-thd": {
+    "label": "THD",
+    "title": "FFT",
+    "kind": "toggle",
     "variants": [
      "FFT"
     ]
