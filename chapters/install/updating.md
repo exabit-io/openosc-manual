@@ -15,11 +15,15 @@ A new version of OpenOSC is installed through Recovery. You do not need to insta
    {{ menu("Settings", "Files & USB", "Recovery / USB files") }} and press {{ key("MENU") }}. At
    {{ says("OPEN RECOVERY?") }}, press {{ key("↓") }} to reach {{ says("Open Recovery") }} and press
    {{ key("MENU") }}.
-4. Carry on with steps 2 to 9 of {{ ref("install/firmware", "Step 2: install the firmware") }}: connect
-   the cable, copy the file into `/openosc/UPDATE/`, copy off the drive anything you cannot replace, eject it,
-   and only then choose {{ says("UPDATE FIRMWARE") }}. Copy first as in
-   {{ ref("install/empty-drive#save", "Save your files first") }}: if a file you cannot replace will not copy, stop
-   there and update nothing.
+4. Connect the cable. Before you put anything on the drive, copy to your computer every file on it that you can
+   read and want to keep. If a file you cannot replace will not copy, stop: add nothing to the drive, update
+   nothing and ask in the project's [Discussions](https://github.com/bve/OpenOSC/discussions), as in
+   {{ ref("install/empty-drive#save", "Save your files first") }}. A drive that looks empty or damaged is not ready for an
+   update: see {{ ref("install/empty-drive", "If the drive looks empty") }}.
+5. Now copy the `.OSC` into `/openosc/UPDATE/`. Wait for the copy to finish, then eject the drive and wait until
+   the computer says you can remove it.
+6. Carry on with steps 6 to 10 of {{ ref("install/firmware", "Step 2: install the firmware") }}: choose
+   {{ says("UPDATE FIRMWARE") }}, pick your file and confirm.
 
 Your settings, themes and calibration files are on the storage, and an update keeps them. A new
 option starts at its default. A file the new version cannot read is renamed to `.bad` and replaced
@@ -34,7 +38,8 @@ of them differently.
 Recovery and firmware have the same version numbers, but a new firmware usually works with the
 previous Recovery. The release notes say when it does not. To update Recovery, install the new `.ZTK`
 through the factory update mode, exactly as in
-{{ ref("install/recovery", "Step 1: install Recovery") }}. Then install the `.OSC` as above.
+{{ ref("install/recovery", "Step 1: install Recovery") }}. Copying the `.ZTK` writes to the drive too, so copy off
+what you want to keep before you put the file on it. Then install the `.OSC` as above.
 
 ### Other languages
 

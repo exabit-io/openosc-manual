@@ -30,7 +30,8 @@ The repair and the format on this page are menu items of Recovery, so you need
 2. If a file you cannot replace will not copy, stop. Choose nothing that writes, do not start the firmware,
    which writes to the drive too, and ask in the project's
    [Discussions](https://github.com/bve/OpenOSC/discussions).
-3. Close the files on the computer, eject the drive, and wait until the computer says you can remove it.
+3. If you are installing firmware, put the new file on the drive now, not before. Close the files on the
+   computer, eject the drive, and wait until the computer says you can remove it.
 4. Only then choose the item on the instrument.
 
 These write to the drive: {{ says("UPDATE FIRMWARE") }} and {{ says("BACKUP FACTORY BOOT") }}, which can write

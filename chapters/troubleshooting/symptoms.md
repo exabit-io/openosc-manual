@@ -15,7 +15,7 @@ from the converters to memory without the processor doing each copy.
 | --- | --- | --- |
 | The reading shows {{ says("NO VALUE") }}. | The meter has no number yet: its display shows blanks or dashes. {{ says("NO VALUE") }} during a range change is normal. | Wait for the range change to finish. Auto and manual range are explained in {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
 | The reading shows OL and the {{ says("OVERLOAD") }} badge. | The input is above the range you are on. | In AUTO the meter moves up by itself. In MANUAL, step up to a larger range. See {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
-| Continuity or diode test shows OL. | These have no range to step up. OL means an open path or a reverse-biased diode. | Disconnect the supply first, if the part is in a circuit: {{ ref("practice/building#safe", "Stay safe while you build") }}. Then see {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}. |
+| Continuity or diode test shows OL. | These have no range to step up. OL means an open path or a reverse-biased diode. | If the part is in a circuit, disconnect every supply first: {{ ref("practice/building#safe", "Stay safe while you build") }}. Then see {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}. |
 | The reading shows {{ says("INVALID") }}. | A reading that cannot be interpreted. | Report it: {{ ref("troubleshooting/symptoms#report", "Reporting a problem") }}. |
 
 ### Oscilloscope

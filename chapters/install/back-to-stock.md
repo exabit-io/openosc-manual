@@ -16,7 +16,9 @@ switch on, so it can always put the factory firmware back.
 2. Switch the instrument off. Hold {{ key("F1") }} while switching it on, and release it when the
    screen shows {{ says("USB: Disk Driver") }}, as in
    {{ ref("install/recovery", "Step 1: install Recovery") }}.
-3. Connect it to your computer and copy the file into the `firmware` folder on the drive.
+3. Connect it to your computer. First copy off the drive anything you want to keep. If a file you cannot
+   replace will not copy, stop and ask in the project's [Discussions](https://github.com/bve/OpenOSC/discussions).
+   Then copy the file into the `firmware` folder on the drive.
 4. Wait. The factory bootloader replaces both OpenOSC Recovery and OpenOSC with the factory firmware.
 
 Your calibration and the factory settings are stored in the factory block, which OpenOSC never writes,

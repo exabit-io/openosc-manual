@@ -29,8 +29,10 @@ Recovery goes on through the factory update mode, the same way an official updat
 {% if board.id == "zt703s" %}
    It is named `FLASH`.
 {% endif %}
-5. Copy `{{ files.recovery }}` into the `firmware` folder on that
-   drive. You may rename the file, but keep `.ZTK` in capitals.
+5. First copy to your computer anything on that drive that you want to keep. If a file you cannot replace will
+   not copy, stop and ask in the project's [Discussions](https://github.com/bve/OpenOSC/discussions). Then copy
+   `{{ files.recovery }}` into the `firmware` folder on the drive. You may rename the file, but keep `.ZTK` in
+   capitals.
 6. Wait. The instrument installs the file and then deletes it from the drive.
 7. The instrument restarts into **OpenOSC Recovery** and shows its menu. If it does not restart by
    itself, restart it.

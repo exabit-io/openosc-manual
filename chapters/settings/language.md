@@ -19,5 +19,5 @@ A localised firmware file carries the font pack for its language, and {{ ref("in
 is missing, the instrument stays in the language it had and shows
 {{ says("Language fonts not found; install the firmware .OSC in Recovery") }}. Install the firmware file
 again in Recovery to restore the pack. {{ ref("install/updating", "Updating later") }} gives the steps. Before
-Recovery writes anything, copy your files as in {{ ref("install/empty-drive#save", "Save your files first") }}: if a
+you put the file on the drive, copy your files off it, as in {{ ref("install/empty-drive#save", "Save your files first") }}: if a
 file you cannot replace will not copy, stop there.
