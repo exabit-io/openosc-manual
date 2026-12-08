@@ -88,8 +88,8 @@ slow frequency channel 2 dips below zero. How much depends on the diode and its 
 
 ### When it goes wrong
 
-- **Channel 2 is far lower, or below zero.** D1 is the wrong way round: switch the output off, then turn it so its
-  stripe is on the output row.
+- **Channel 2 is far lower, or below zero.** D1 is the wrong way round. Take the generator's signal lead off the
+  circuit, then turn D1 so its stripe is on the output row.
 - **Channel 1 shows a square wave where you expect your sine.** The generator's output is off, and the screen is
   sending its test square. Switch the output on, as in {{ ref("generator/background", "Keeping the output on") }}.
 - **Channel 2 stays near zero.** The peaks do not reach the diode's drop, about {{ c.diode_drop }}. Raise the level,

@@ -83,7 +83,8 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 - **The output drifts for a second after power-on,** while C2 charges.
 
 ::: {.callout .try}
-Replace R2 with a plain wire. The op-amp now copies its input at the same size, which is how a follower works.
+Disconnect the battery and take the generator's signal lead off the circuit. Replace R2 with a plain wire, then
+connect both again. The op-amp now copies its input at the same size, which is how a follower works.
 Look at channel 2 against channel 1.
 :::
 

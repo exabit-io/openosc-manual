@@ -27,9 +27,10 @@ You also need a remote control, both probes and the ground clips, as in
 3. Put the board in place, as {{ ref("practice/building", "How to build a circuit") }} describes. Join its 5V pin to the
    supply row and its GND pin to the ground row.
 4. Put **C1** between the supply row and the ground row, close to the receiver.
-5. Clip the channel 1 probe to the output row. Clip the ground clip to the ground row.
-6. If the board is plugged into a computer, unplug it before any probe goes on. Then connect the USB power bank to the
-   board with its cable. The board's program does not matter for this circuit: it only supplies power.
+5. If the board is plugged into a computer, unplug it now. No probe goes on while a computer is connected.
+6. Clip the channel 1 probe to the output row. Clip the ground clip to the ground row.
+7. Connect the USB power bank to the board with its cable. The board's program does not matter for this circuit: it only
+   supplies power.
 
 ### Measure it
 

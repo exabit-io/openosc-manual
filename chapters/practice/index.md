@@ -9,8 +9,8 @@ Take the circuits in order. The first ones need only the multimeter and a batter
 build on what the earlier ones taught.
 
 ::: {.callout .safety}
-Every circuit here runs from a 9 V battery or from the instrument's own generator. None of them is
-connected to mains, and none may be. Read {{ ref("safety/limits", "What the inputs can take") }} and
+Every circuit here runs from a 9 V battery, from the instrument's own generator, or, for the small computer
+board, from a USB power bank. None of them is connected to mains, and none may be. Read {{ ref("safety/limits", "What the inputs can take") }} and
 {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} first.
 :::
 

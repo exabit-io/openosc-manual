@@ -91,8 +91,10 @@ either board.
   belongs on a breadboard. See {{ ref("safety/battery", "Battery and charging") }}.
 - The instrument's USB port is not isolated from its measurement inputs. Before you connect a computer, read
   {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} and {{ ref("computer/usb-modes", "USB modes") }}.
-- Disconnect the battery before you change a part. Some parts have a side that matters: an electrolytic capacitor and an
-  LED do not work if they are the wrong way round.
+- Before you change a part or a wire, take the supply away: disconnect the battery, unplug the power bank, and take the
+  generator's signal lead off the circuit. Switching the generator's output off is not enough. While the output is off,
+  the instrument puts a 1 kHz square on the signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
+- Some parts have a side that matters: an electrolytic capacitor and an LED do not work if they are the wrong way round.
 
 ### Build it
 
@@ -101,8 +103,12 @@ either board.
    and is not.
 3. Put the wires in one at a time, and check each against the drawing.
 4. Join the ground row. Put the generator's ground and the probes' ground clips on it.
-5. Connect the battery last: its red wire to the rail for +9 V, its black wire to the ground row. Then measure that rail
-   on DC volts. A battery is rarely exactly 9 V, so the reading is close to nine volts, not equal to it.
+5. Check every wire against the drawing once more.
+6. Connect the supply last, and only the one the drawing shows. A battery: its red wire to the rail for +9 V, its black
+   wire to the ground row. The small computer board: its USB cable to the power bank. The generator: its signal lead to
+   the point marked GEN.
+7. With a battery, measure the +9 V rail on DC volts. A battery is rarely exactly 9 V, so the reading is close to nine
+   volts, not equal to it.
 
 ### When it goes wrong
 
