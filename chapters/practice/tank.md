@@ -62,7 +62,9 @@ has two wire leads, one at each end.
 
 Three points show a peak. A Bode plot measures many frequencies in turn and draws the whole curve.
 
-1. Leave the circuit as it is and run the analyzer, as in {{ ref("scope-bode/run", "Run a Bode plot") }}.
+1. Leave the circuit as it is and run the analyzer, as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The peak is
+   narrow, so set {{ says("Points/decade") }} to its largest choice, and Start and Stop close around the peak: with few
+   points the two 3 dB points are found less exactly.
 2. Read the curve from left to right. It rises to a peak and falls on both sides.
 3. The peak is at {{ c.resonance }}, for these parts. For an ideal coil, with no wire resistance, Q is about
    {{ c.q_ideal }}, and the peak is about {{ c.bandwidth_ideal }} wide between the two points where it has
