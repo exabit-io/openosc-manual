@@ -142,7 +142,7 @@ Do not use the instrument near explosive gases or vapours, or in damp surroundin
 can make results less accurate: recharge it promptly.
 
 ::: {.callout .safety}
-Above 25 V AC or 36 V DC there is a risk of serious harm to your body. When you measure more than
+Above {{ board.manual.caution_ac }} AC or {{ board.manual.caution_dc }} DC, the manufacturer warns, there is a risk of serious harm to your body. When you measure more than
 that with an oscilloscope probe, also keep the cover of the USB port firmly closed, so that you
 cannot touch its bare metal.
 :::

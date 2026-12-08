@@ -1,4 +1,4 @@
-{#! sources: zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p5-6), probe safety (both, PDF p13); wiki:USB-and-Remote-Mode; src:include/openosc/measurement/dmm/voltage_warning.hpp; docs/SCPI_DESKTOP.md (Multimeter voltage warning); release:v0.23.7 !#}
+{#! sources: zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p5-6), probe safety (both, PDF p13); wiki:USB-and-Remote-Mode; src:include/openosc/measurement/dmm/voltage_warning.hpp; docs/SCPI_DESKTOP.md (Multimeter voltage warning); release:v0.23.7; board:manual.caution_dc, board:manual.caution_ac (the manufacturer's caution, PDF p5-6) !#}
 **Mains** is the electricity in the wall sockets of a building, and in the wiring behind them. It is
 not a place to learn with this instrument, and this manual contains no mains measurements. Whatever
 the markings beside the jacks allow, do not measure mains while you are learning.
@@ -6,7 +6,7 @@ the markings beside the jacks allow, do not measure mains while you are learning
 The reasons:
 
 - Mains is far above the level at which the manufacturer warns of serious harm to the body:
-  25 V AC or 36 V DC.
+  {{ board.manual.caution_ac }} AC or {{ board.manual.caution_dc }} DC.
 - The ground clips of the two oscilloscope probes are joined to each other. In the manufacturer's
   words: "The ground line between the two channels is the same, and during measurements, the ground
   clip is always grounded or connected to the same potential."
@@ -50,7 +50,7 @@ These give you real signals and real readings, with no mains wiring in reach:
 2. **USB power from a power bank**, through a small breakout board that brings its wires out.
 3. **The output of a plug-in adapter**, the low-voltage cable, never its plug or the socket. Read
    the label first. Use it only if all three are true: you know that its output is separated from mains, its
-   case and cable are undamaged, and the label gives a DC output below 36 V or an AC output below 25 V. The label
+   case and cable are undamaged, and the label gives a DC output below {{ board.manual.caution_dc }} or an AC output below {{ board.manual.caution_ac }}. The label
    says what the output is meant to give; it does not show that the output is separated from mains. If you do not
    know that it is, use a battery instead.
 4. **The instrument's own generator**, into its own oscilloscope. See
@@ -64,7 +64,7 @@ do not connect. Running on battery takes the computer out of the path, nothing m
 safe.
 :::
 
-### Cautions for any voltage above 25 V AC or 36 V DC
+### Cautions for any voltage above {{ board.manual.caution_ac }} AC or {{ board.manual.caution_dc }} DC
 
 Keep your fingers behind the protective collar of the probe, and do not touch the metal tip. When you
 use an oscilloscope probe, make sure the cover of the USB port is firmly closed, so that you cannot
