@@ -2,13 +2,13 @@
 Every term this manual explains in a box, in alphabetical order. Each term links to the section where it is explained.
 
 AC
-:   Alternating current, like the mains, which changes direction many times a second. {{ ref("dmm-first/battery", "Measure a battery") }}
+:   Short for alternating current: a current that changes direction many times a second, like the mains. An AC voltage changes its polarity in the same way. {{ ref("dmm-first/battery", "Measure a battery") }}
 
 AC coupling
 :   The coupling mode that blocks the steady part of a signal, so only the part that changes is drawn. {{ ref("scope-controls/vertical", "Volts per division") }}
 
 AC peak
-:   The highest value an alternating voltage reaches in each cycle, counted from its middle. For a sine wave it is more than the number a multimeter shows for the same AC voltage, its RMS. {{ ref("safety/limits", "What the inputs can take") }}
+:   In the manufacturer's input limits, written DC+AC peak: the voltage at its farthest from zero, at any instant. Take the highest and the lowest voltage the signal reaches, spikes included, leave off the minus sign, and use the larger. It is more than the number a multimeter shows for the same AC voltage, its RMS. {{ ref("safety/limits", "What the inputs can take") }}
 
 Accuracy
 :   A figure written ±(0.5%+3) means the true value is within 0.5 % of the number you see, plus 3 steps of its last digit. {{ ref("reference/specifications", "Specifications") }}
@@ -21,7 +21,7 @@ ADC code
 
 {% if board.id == "zt706s" %}
 Amplitude
-:   The height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen is the module's nominal figure, which has not been measured on hardware. {{ ref("generator/level-module", "Output level") }}
+:   The height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen is the module's nominal figure.{% if board.observed is defined and board.observed.generator_sine is defined %} On one ZT-706S, a 1 kHz sine set to {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on a second ZT-706S, with only its probe as the load: what one instrument showed, not a specification.{% endif %} {{ ref("generator/level-module", "Output level") }}
 {% endif %}
 
 Anode
@@ -66,7 +66,7 @@ dBm
 :   A power level in decibels, compared with one milliwatt. The meter shows the level of an AC voltage across a 50 Ω reference. {{ ref("dmm-functions/ac-voltage", "The level in dBm") }}
 
 DC
-:   Direct current: a voltage that keeps one direction, like a battery's. Batteries, USB power and most electronics are DC. {{ ref("dmm-first/battery", "Measure a battery") }}
+:   Short for direct current: a current that flows in one direction only. A DC voltage keeps the same polarity, like a battery's, and DC volts is the meter function that measures it. Batteries, USB power and most electronics give or use DC. {{ ref("dmm-first/battery", "Measure a battery") }}
 
 DC coupling
 :   The coupling mode that shows all of a signal, including any steady voltage it sits on. {{ ref("scope-controls/vertical", "Volts per division") }}
@@ -114,7 +114,7 @@ Gain (calibration)
 :   How the instrument turns the converter's numbers into volts. A gain correction makes one range read a known voltage correctly. {{ ref("settings/device/scope-calibration/gain/channel", "Channel") }}
 
 Ground
-:   The point that voltages in a circuit are measured from. On this instrument it is the ground clip of each probe; the two clips are joined inside. It is not the same as earth, the protective wire of a building's mains wiring. {{ ref("safety/mains", "Mains electricity") }}
+:   The point that voltages in a circuit are measured from. On this instrument it is the ground clip of each probe and the generator's ground terminal, all joined inside. It is not the same as earth, the protective wire of a building's mains wiring. {{ ref("safety/mains", "Mains electricity") }}
 
 Gzip
 :   The compression used for .GZ files. Most computers can unpack one with a standard tool. {{ ref("files/captures", "Saving waveforms") }}
@@ -212,7 +212,7 @@ SHA-256
 :   A checksum like CRC32: a short number computed from a file, so that a copy which differs from the original shows up. {{ ref("troubleshooting/recovery-screens", "Recovery") }}
 
 Short
-:   A path with almost no resistance, which is what the beep is telling you about. {{ ref("dmm-first/continuity", "Find a broken wire") }}
+:   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }}
 
 {% if board.id == "zt703s" %}
 Spur
