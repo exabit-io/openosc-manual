@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; docs/SCOPE_TRIGGERS.md; src:src/ui/screens/scope_status.cpp; src:src/ui/screens/scope_screen.cpp; src:src/application/instruments/editor_keys.cpp; src:src/application/data_actions.cpp; src:src/instrument/scope_capture.cpp !#}
+{#! sources: wiki:Oscilloscope; docs/SCOPE_TRIGGERS.md; release:v0.23.5; src:src/ui/screens/scope_status.cpp; src:src/ui/screens/scope_screen.cpp; src:src/application/instruments/editor_keys.cpp; src:src/application/data_actions.cpp; src:src/instrument/scope_capture.cpp !#}
 The mode decides what the oscilloscope does when the trigger does *not* happen.
 
 | Mode | If no trigger comes | Use it for |
@@ -8,7 +8,7 @@ The mode decides what the oscilloscope does when the trigger does *not* happen.
 | {{ says("Single") }} | Waits, takes one picture, then stops | Something that happens once |
 
 Auto is the mode to start in: the screen is never empty. Normal and Single only show what the trigger
-caught.
+caught. Which crossing the trigger takes is in {{ ref("scope-trigger/edge", "Which crossing counts") }}.
 
 ### Change the mode
 

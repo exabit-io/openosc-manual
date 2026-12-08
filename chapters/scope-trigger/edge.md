@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; wiki:Controls; docs/SCOPE_TRIGGERS.md; src:src/ui/editors/trigger_editor.cpp; src:src/ui/screens/scope_status.cpp; src:src/ui/scope/markers.cpp; src:src/application/instruments/scope_keys.cpp; locales/en.json; screenshots trig-edge-just-right, trig-panel !#}
+{#! sources: wiki:Oscilloscope; wiki:Controls; docs/SCOPE_TRIGGERS.md; release:v0.23.5; src:src/acquisition/trigger_record.cpp; src:src/acquisition/trigger_search.cpp; src:src/ui/editors/trigger_editor.cpp; src:src/ui/screens/scope_status.cpp; src:src/ui/scope/markers.cpp; src:src/application/instruments/scope_keys.cpp; locales/en.json; screenshots trig-edge-just-right, trig-panel !#}
 The **edge trigger** is the one you will use nearly all the time. It lines the picture up where the
 signal passes one voltage going one way. Use it for any repeating signal: a test square wave, a
 sensor output, a clock line on a circuit board.
@@ -40,6 +40,12 @@ the left edge. On your instrument it starts a quarter of the way across, and you
 Hold {{ key("F3") }} to set the level to the middle of the signal in one go. It also moves the
 trigger point to the middle of the screen. The signal has to be captured first.
 :::
+
+### Which crossing counts
+
+In Normal and Single, the trigger takes the first crossing of the level after the trigger has armed. With
+{{ says("Noise reject") }} on, the signal must first move away from the level. In Auto, it takes the crossing
+nearest the trigger point instead, so the picture lines up with the trigger point.
 
 ### Too high, too low, just right
 
