@@ -18,9 +18,9 @@ times a second.
 :::
 
 {% if board.id == "zt706s" %}
-{{ shot("generator-wave-706", "The Wave panel of the generator on the ZT-706S. The Wave row is set to Sine, and the Amplitude row sits below Duty.") }}
+{{ shot("generator-wave-arbitrary-706", "The Wave panel with Arbitrary chosen, before a file is loaded. The Amplitude row says the codes 0 to 4095 are sent as 8-bit values, and the Sample rate card shows the rate in use.") }}
 {% endif %}{% if board.id == "zt703s" %}
-{{ shot("generator-wave-703", "The Wave panel of the generator on the ZT-703S. The Wave row is set to Sine, and the Level row reads Dedicated.") }}
+{{ shot("generator-wave-arbitrary-703", "The Wave panel with Arbitrary chosen, before a file is loaded. The Level row says the file's codes go to the DAC as 0 to 4095, and the Sample rate card shows the rate in use.") }}
 {% endif %}
 
 ### Make the file

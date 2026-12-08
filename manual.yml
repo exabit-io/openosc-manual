@@ -285,7 +285,7 @@ parts:
           - id: awg
             title: Your own waveforms
             brief: Arbitrary waveform playback from a CSV file, on both models; per-model limits; the ZT706S output has not been run on hardware yet.
-            sources: [docs/AWG.md, wiki:Signal-Generator, locales/en.json, src:include/openosc/generator/waveform.hpp, src:include/openosc/generator/module_wave.hpp, screenshot generator-wave-706, screenshot generator-wave-703]
+            sources: [docs/AWG.md, wiki:Signal-Generator, locales/en.json, src:include/openosc/generator/waveform.hpp, src:include/openosc/generator/module_wave.hpp, screenshot generator-wave-arbitrary-706, screenshot generator-wave-arbitrary-703]
             open:
               - "ZT-706S: the arbitrary output has not been run on hardware yet (docs/AWG.md). Its sample rates and levels are nominal."
               - "The file list (AWG FILES) and the AWG file row once a file is loaded are not pictured. Their words come from locales/en.json."

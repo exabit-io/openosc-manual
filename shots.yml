@@ -131,6 +131,16 @@ shots:
     screen: generator
     boards: [zt706s]
     alt: The generator screen with the output off. The top left reads Off. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line Amplitude 3.0 V, module nominal under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (3.0 V) and Output (Off). The Wave card is the one highlighted.
+  generator-wave-arbitrary-706:
+    tool: screens
+    screen: generator-wave-arbitrary
+    boards: [zt706s]
+    alt: The Wave panel of the generator, page 1 of 2, with Arbitrary chosen and no file loaded. The top left reads Off. The rows are Wave (Arbitrary), Duty (Not available) and Amplitude (Codes 0-4095 as 8-bit), with a More arrow below. The cards along the bottom read Wave (AWG), Sample rate (1.024MS/s), Params (Codes 8-bit) and Output (Off).
+  generator-wave-arbitrary-703:
+    tool: screens
+    screen: generator-wave-arbitrary
+    boards: [zt703s]
+    alt: The Wave panel of the generator, page 1 of 2, with Arbitrary chosen and no file loaded. The top left reads Off. The rows are Wave (Arbitrary), Duty (Not available) and Level (DAC codes 0-4095), with a More arrow below. The cards along the bottom read Wave (AWG), Sample rate (1.024MS/s), Params (DAC codes) and Output (Off).
   generator-wave-703:
     tool: screens
     screen: generator-wave
