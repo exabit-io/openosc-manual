@@ -10,8 +10,10 @@ to anything other than a computer.
 **The USB port is not isolated from the measurement inputs.** While the instrument is connected to a computer, the ground clips
 of both probes are joined to the computer's USB ground. Measuring a circuit with another ground potential, such as
 mains-powered equipment, a car or anything not floating, can short that potential through the instrument and the computer: it
-can damage both and is dangerous. For such measurements, unplug the USB cable and run on battery, or use a USB isolator.
-Never measure mains voltages with the USB cable connected.
+can damage both and is dangerous. Unplugging the USB cable, running on battery or using a USB isolator only takes the
+computer out of that path: the ground clips of both probes and the generator's ground stay joined to each other. None of
+them shows that a circuit is separated from mains. If you do not know which point is the circuit's common, or do not know
+that it is separated from mains, do not connect.
 
 The same warning is in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}, with the reasons.
 :::
@@ -64,8 +66,9 @@ notes give the full steps.
   there is no link to take control over. Choose **Enabled** in the USB controller row, then choose USB Remote again.
 - **The screen says {{ says("USB Auto: no computer found") }} when you choose USB Remote.** The controller is on Auto and
   no computer is connected. Connect the computer, or choose **Enabled**.
-- **You measure a circuit that is not floating.** This is the case of the warning above. Unplug the USB cable first, and
-  check the rules in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
+- **You are about to measure a circuit that may not be floating.** This is the case of the warning above. Do not
+  connect until you know the circuit's common and that the circuit is separated from mains: see
+  {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. Unplugging the cable does not tell you either.
 
 ::: {.callout .try}
 Connect the instrument to a computer with the USB controller on Enabled. Check that the computer lists the instrument. Then set

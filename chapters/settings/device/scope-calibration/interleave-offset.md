@@ -18,7 +18,7 @@ for that run mode, {{ says("Measuring...") }} while the measurement runs, and th
    {{ says("Auto: CH1, 10/25 ns") }}. Auto works only in the 200/100 and 280/140 run modes.
 2. Set the oscilloscope to channel 1 alone, the trigger to Auto, Roll off, and RUN on. Set the time per division to
    10 or 25 ns/div too: that is recommended, and Auto interleave needs it.
-3. Connect channel 1 to ground.
+3. Take the channel 1 probe off any circuit, and connect its tip to its own ground clip.
 
 **The measurement.**
 
@@ -39,8 +39,10 @@ To stop a measurement early, press {{ key("MENU") }} on the row. The screen says
 
 - {{ says("Turn Interleave CH1 on first (Performance)") }}: interleave is off. Turn it on, as above.
 - {{ says("Needs CH1 alone at 10/25 ns, no Roll/GEN") }}: channel 2 is on. With Auto interleave, it can also mean the
-  time per division is not 10 or 25 ns/div, Roll is on, the generator is streaming, or the run mode is 360/90.
-  Change the setup, as above.
+  time per division is not 10 or 25 ns/div, Roll is on, the run mode is 360/90, or the generator output is on with
+  a wave made by its converter (every output but a square made with PWM: see
+  {{ ref("generator/level-dac", "Output level") }}). The Interleave CH1 row names what it waits for first. Change
+  the setup, as above.
 - {{ says("Factory calibration required") }}: the instrument has no usable factory calibration record, so the
   offset cannot be saved.
 - {{ says("Needs Interleave active and trigger Auto") }}: the trigger is not Auto, or interleave is not active. Roll

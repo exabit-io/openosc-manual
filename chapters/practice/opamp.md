@@ -62,8 +62,9 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
    {{ ref("scope-measure/readouts", "Choose the readouts") }}, and divide channel 2 by channel 1. The answer is about
    {{ c.gain }}, so channel 2 should read about {{ c.out_expected }} peak to peak, and stay under about
    {{ c.out_limit }} peak to peak.
-5. Press {{ key("MODE") }} to get the multimeter, and set it to DC volts, as in
-   {{ ref("dmm-functions/dc-voltage", "How to measure") }}. Touch the red lead to pin 3, then to pin 1. The black lead
+5. Press {{ key("MODE") }} to get the multimeter, set it to DC volts as in
+   {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}. Touch the red lead to pin 3, then to pin 1. The black lead
    stays in the ground row. Both should read about {{ c.bias }}. Press {{ key("MODE") }} to go back to the
    oscilloscope.
 6. Run a Bode plot as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The low end of the response is about
@@ -75,22 +76,35 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 7. Show the spectrum of channel 2 as in {{ ref("scope-measure/math-fft", "MATH and FFT") }}. With a small level, the
    output shows one line at the input's frequency. Extra lines mean the output is distorted.
 
+### Before you change anything
+
+C2 can stay charged after the battery is off. So before you move a part or a wire, follow
+{{ ref("practice/building#safe", "Stay safe while you build") }}, and for C2 push a spare {{ c.drain_r }} resistor from
+the row where R1 and C2 meet to the ground row. Leave it there for at least {{ c.drain }}, take it out, and check
+that C2 reads close to 0 V.
+
 ### When it goes wrong
 
+For the DC volts readings below, set up the meter as in step 5 of Measure it, with the supplies on.
+
+- **Channel 1 is flat.** The output is off with
+  {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} switched off, or the signal lead is not on
+  the terminal or not on R5.
 - **Channel 2 shows no wave, and pin 1 reads near 0 V or near the supply on DC volts.** The output is stuck at a
   rail: the chip is the wrong way round, pin 8 or pin 4 is not on its rail, or pin 2 is not joined to R1 and R2.
   Check pin 8 on DC volts: it should read the battery's voltage.
-- **Channel 2 shows a square wave, not your sine.** The output is off. The screen sends its test square, and the
-  chip amplifies it. Switch the output on, as in {{ ref("generator/background", "Keeping the output on") }}.
-- **Channel 2 shows no wave, and pin 1 reads about {{ c.bias }} on DC volts.** C1 is not in, so the input gets no
-  signal.
+- **Channel 2 shows a 1 kHz square, not your sine.** The generator's output is off, and the chip is amplifying the
+  1 kHz reference: not a fault. Switch the output on, as in {{ ref("generator/background", "Keeping the output on") }}.
+- **Channel 1 shows the wave, channel 2 does not, and pin 1 reads about {{ c.bias }} on DC volts.** C1 is not in, so
+  the input gets no signal.
 - **The tops of channel 2 are flat.** The divider should keep the input small, so check R5 and R6 against the
   drawing.
 - **The output drifts for a second after power-on,** while C2 charges.
 
 ::: {.callout .try}
-Disconnect the battery and take the generator's signal lead off the circuit. Replace R2 with a plain wire, then
-connect both again. The op-amp now copies its input at the same size, which is how a follower works.
+Take the battery off and unclip the generator's signal lead, and empty C2 as under "Before you change anything"
+above. Replace R2 with a plain wire, check the circuit, then connect both again. The op-amp now copies its input at
+the same size, which is how a follower works.
 Look at channel 2 against channel 1.
 :::
 

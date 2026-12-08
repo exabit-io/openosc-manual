@@ -10,7 +10,8 @@ computer to drive it.
 
 ::: {.callout .safety}
 Remote control does not change the USB isolation rule. While the instrument is on a computer, the ground clips of both
-probes are joined to the computer's USB ground. {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} gives the rule.
+probes are joined to the computer's USB ground. Do not leave probes on a circuit unless you know its common and that it
+is separated from mains. {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} gives the rule.
 :::
 
 ### How the computer connects
@@ -22,17 +23,19 @@ Each command line ends with a line feed, or with a carriage return and a line fe
 terminal program, set the program to send one of these when you press Enter.
 
 Two things matter for a stable connection. Plug the cable straight into the computer, because USB hubs are a known cause of
-disconnects. And the instrument's active screen sets the identity it reports: the oscilloscope profile while the oscilloscope
-is in use, and the multimeter profile while the multimeter is in use. Switching between the two reconnects the USB link,
-which takes about 0.3 seconds, so reopen the connection and check the answer to `*IDN?`.
+disconnects. And the instrument's active screen sets the identity it reports, unless parallel mode is on (below): the
+oscilloscope profile while the oscilloscope is in use, and the multimeter profile while the multimeter is in use.
+Switching between the two reconnects the USB link, which takes about 0.3 seconds, so reopen the connection and check the
+answer to `*IDN?`.
 
 The profile name is not the model of your instrument. It is `DS1052` for the oscilloscope profile and `XDM1041` for the
 multimeter profile, names that existing programs recognise. To read the model and the firmware version, send
 `SYST:CAP?` and look for `MODEL=` and `FW=` in the answer.
 
 A program can also turn on **parallel mode** with `SYST:PAR ON`. The oscilloscope, the multimeter and the generator are
-then served in one connection: changing screens does not reconnect it, and `*IDN?` keeps the same profile name. Parallel
-mode is off by default. `SYST:PAR?` answers `1` or `0`, and `SYST:PAR OFF` turns it off.
+then served in one connection: changing screens does not reconnect it, and `*IDN?` keeps the profile name that was in
+force when parallel mode was turned on. Parallel mode is off by default. `SYST:PAR?` answers `1` or `0`, and
+`SYST:PAR OFF` turns it off. Then the identity follows the screen again, which can reconnect the link.
 
 ### Remote mode
 
@@ -83,12 +86,13 @@ The following programs are made by other people. The project lists them and link
 - **ngscopeclient**: oscilloscope acquisition, analysis and decoding on Linux, over USBTMC.
 
 The **Wireless Module**, an optional add-on for either model, provides SCPI over Wi-Fi or Bluetooth LE, and a browser
-file manager. It is described in its own installation instructions on the project wiki.
+file manager: see {{ ref("settings/wireless-module", "Wireless Module") }}.
 
 ::: {.callout .try}
-Connect the instrument to a computer in the multimeter screen, and send `*IDN?` from a terminal or a program. The
-profile in the answer is `XDM1041`. Then switch the instrument to the oscilloscope screen, reconnect, and send `*IDN?`
-again: it now says `DS1052`. If the name does not change, a program has left parallel mode on. Send `SYST:PAR OFF`.
+Connect the instrument to a computer in the multimeter screen. First send `SYST:PAR?` from a terminal or a program. If
+the answer is `1`, a program has left parallel mode on: send `SYST:PAR OFF`, and reopen the connection if it drops.
+Now send `*IDN?`. The profile in the answer is `XDM1041`. Switch the instrument to the oscilloscope screen, reconnect,
+and send `*IDN?` again: it now says `DS1052`.
 :::
 
 For the saved files that a program can download, see {{ ref("files", "Screenshots and saved data") }}.

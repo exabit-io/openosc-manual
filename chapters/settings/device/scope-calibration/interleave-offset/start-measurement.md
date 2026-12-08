@@ -1,21 +1,30 @@
 {#! fingerprint: 08dbc7fae87a1e2b !#}
-{#! open: ZT-706S, Interleave offset > Start measurement: not run on a ZT-706S (release:v0.23.12 names a ZT-703S only), and no picture. !#}
-{#! sources: src:src/ui/settings/catalog.cpp; src:src/ui/settings/properties.cpp; src:src/application/interleave_calibration.cpp; src:src/instrument/scope_capture.cpp; src:include/openosc/acquisition/interleave.hpp; src:include/openosc/calibration/interleave_measurement.hpp; src:src/calibration/interleave_measurement.cpp; locales/en.json; docs/SCPI_DESKTOP.md; release:v0.23.12 !#}
+{#! open: ZT-706S, Interleave offset > Start measurement: the Interleave CH1 row reading 'Auto, active' has not been seen on an instrument; neither 'Measuring...' nor 'Interleave offset saved' was seen in the one run (from the source). Firmware version of that instrument not recorded. No picture. !#}
+{#! sources: src:src/ui/settings/catalog.cpp; src:src/ui/settings/properties.cpp; src:src/application/interleave_calibration.cpp; src:src/instrument/scope_capture.cpp; src:include/openosc/acquisition/interleave.hpp; src:include/openosc/calibration/interleave_measurement.hpp; src:src/calibration/interleave_measurement.cpp; src:src/instrument/data_access.cpp; locales/en.json; docs/SCPI_DESKTOP.md; release:v0.23.12; board:observed.performance_page, observed.interleave_offset_page, observed.interleave_offset_measured (the owner's photographs of one ZT-706S, 2026-12-08) !#}
 Start measurement finds the offset between the two converters for you, from a grounded channel 1, and saves it.
 You do not need to set the value by hand first.
 
-The project's release notes report testing this on a ZT-703S, not on a ZT-706S.
+The project's release notes report testing this on a ZT-703S. We saw it run once, on one ZT-706S at 10 ns/div with
+channel 1 on a 10:1 probe: after the confirmation, Offset, In force and Saved all read
+{{ board.observed.interleave_offset_measured.saved }}, where before Offset and In force had read
+{{ board.observed.interleave_offset_measured.before }} and Saved {{ says("Factory") }}. Your value will be
+your own instrument's.
 
-**Before you start.** The measurement runs only when the setup is right.
+**Before you start.** The measurement runs only when the setup is right, and the
+{{ ref("settings/device/performance/interleave-ch1", "Interleave CH1") }} row must read {{ says("Auto, active") }} (or
+{{ says("On, active") }}, if you chose On).
 
 1. Disconnect channel 1 from any circuit, and clip the probe tip to its own ground clip.
-2. Hold {{ key("MENU") }} to open Settings. Set {{ menu("Device", "Performance", "Run mode") }} to **280/140**.
-   This model measures the offset only there. See {{ ref("settings/device/performance/run-mode", "Run mode") }}.
+2. Hold {{ key("MENU") }} to open Settings. Set {{ menu("Device", "Performance", "Run mode") }} to **280/140**:
+   in the list choose `CPU 280 MHz  ADC 140`, and the row then reads `280 MHz`. This model measures the offset only
+   there. See {{ ref("settings/device/performance/run-mode", "Run mode") }}.
 3. Check that {{ menu("Device", "Performance", "Interleave CH1") }} is not {{ says("Off") }}. The default is
    {{ says("Auto: factory rules") }}.
 4. On the oscilloscope, switch channel 2 off, set the trigger to Auto and Roll off, and leave the oscilloscope
    running, not in HOLD.
 5. With {{ says("Auto: factory rules") }}, set the time per division to 10 or 25 ns/div.
+6. Hold {{ key("MENU") }} and look at {{ menu("Device", "Performance", "Interleave CH1") }}. If it reads `waits:`,
+   the words after it name the first thing that is missing. Put that right and look again.
 
 **The measurement.**
 
@@ -41,7 +50,10 @@ at 280/140.
 - {{ says("Turn Interleave CH1 on first (Performance)") }}: Interleave CH1 is Off.
 - A message that ends in `280 MHz`: another run mode is running. Choose 280/140.
 - {{ says("Needs CH1 alone at 10/25 ns, no Roll/GEN") }}: channel 2 is on. With Auto, it can also mean that the
-  time per division is not 10 or 25 ns/div, or that Roll is on.
+  time per division is not 10 or 25 ns/div, or that Roll is on. The Interleave CH1 row says which. The notice also
+  names GEN: that part is for the ZT-703S. On the ZT-706S no generator setting causes it, because its generator is a
+  separate module that leaves the capture alone. On one ZT-706S, at a slower time per division, the row read
+  `{{ board.observed.performance_page.interleave_ch1 }}` and Start measurement answered with this notice.
 - {{ says("Needs Interleave active and trigger Auto") }}: the trigger is not Auto, or Roll is on.
 - {{ says("Finish HOLD, calibration or recording first") }}: HOLD is on, or another operation is running.
 - {{ says("Factory calibration required") }}: the instrument has no usable factory calibration record.

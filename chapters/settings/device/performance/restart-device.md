@@ -18,5 +18,6 @@ To stop without a restart, choose Cancel.
 
 **What can go wrong.** If the settings cannot be saved, the restart is refused. The screen says
 {{ says("Restart refused: settings not saved; power off or Recovery") }}. Power the instrument off instead, or
-open Recovery, which can repair the storage. Changes that could not be saved may be lost. A restart is also
-refused while the storage is still busy, with a message that says so.
+open Recovery, which can repair the storage. A repair writes to the drive, so before you choose one, copy your
+files as in {{ ref("install/empty-drive", "Save your files first") }}. Changes that could not be saved may be
+lost. A restart is also refused while the storage is still busy, with a message that says so.

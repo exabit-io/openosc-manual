@@ -28,10 +28,11 @@ The default is {% if board.id == "zt706s" %}Auto{% else %}Off{% endif %}.
 - **On: CH1 alone.** Interleave runs whenever channel 1 is the only channel on. It works in every
   run mode and on every time per division, Roll included.
 - **Auto.** The instrument decides. {% if board.id == "zt706s" %}It interleaves channel 1 alone at
-  10 or 25 ns/div in the 280/140 run mode. Auto waits during Roll and during internal captures.
+  10 or 25 ns/div in the 280/140 run mode (the Run mode row reads `280 MHz`). Auto waits during Roll and during
+  internal captures. The generator never makes it wait on this model.
 {% else %}It
   interleaves channel 1 alone at 10 or 25 ns/div in the 200/100 and 280/140 run modes. Auto waits during Roll,
-  during internal captures and while the generator streams.
+  during internal captures and while the generator output is on with a wave made by its converter, not by PWM.
 {% endif +%}
 
 The fastest rates are 200 MS/s in 200/100, 280 MS/s in 280/140 and 180 MS/s in 360/90. At slower times
@@ -57,4 +58,6 @@ fine comb on the trace. Measure the offset under {{ menu("Device", "Scope calibr
 **What can go wrong.**
 
 - If the row reads `On, waits: CH2 on`, turn channel 2 off on the oscilloscope.
+- If the row reads `waits:`, the words after it name the first thing that is missing, so look again after you
+  have put it right.
 - In Auto, the instrument waits during Roll. If you need interleave in Roll, choose On instead.

@@ -18,10 +18,15 @@ Calibration is for the oscilloscope. The multimeter is not affected by any of th
 - **Interleave.** Interleave CH1 samples CH1 with two converters in turn. Its offset is corrected separately.
   The ZT-703S also has a gain and timing correction for it.
 
-Each correction is stored as a file in `/openosc/CALIBRATION` on the drive, and you can switch it off at any
-time. {{ ref("settings/device/scope-calibration/use-factory-zero", "Use factory zero") }} and
-{{ ref("settings/device/scope-calibration/gain/use-factory-gain", "Use factory gain") }} switch the
-corrections off. The measured values stay in the files.
+Each correction is stored as a file in `/openosc/CALIBRATION` on the drive. Not all are saved at the same
+moment, and not all are undone the same way:
+{{ ref("settings/device/scope-calibration/use-factory-zero", "Use factory zero") }} and
+{{ ref("settings/device/scope-calibration/gain/use-factory-gain", "Use factory gain") }} switch the zero and
+gain corrections off and leave the measured values in the files.
+{% if board.id == "zt706s" %}For the interleave offset,
+{{ ref("settings/device/scope-calibration/interleave-offset/reset-to-factory", "Reset to factory") }} replaces
+your saved value with the built-in one.{% else %}The two interleave corrections have no row that switches them
+off.{% endif %} The table in {{ ref("calibration/how#effect", "When a result takes effect") }} has them all.
 
 ### What calibration cannot fix
 
@@ -53,8 +58,9 @@ files in `/openosc/CALIBRATION` on the drive. Those are the corrections describe
 - Before you rely on a precise voltage from the oscilloscope, and you have a DC reference you trust.
 - When a grounded input does not sit on the zero line.
 - When two channels show different readings of one signal.
-- When your saved zero or gain values were made with an older version of OpenOSC. This firmware samples
-  differently for Hardware zero, Software zero and the zero step of Gain, so run those again.
+- When your zero or gain was measured with an OpenOSC earlier than v0.23.15. Since that release, Hardware zero,
+  Software zero and the zero step of Gain sample faster than the converter's lowest specified rate in every run
+  mode. Run those again to update what an earlier version saved.
 
 Switch the instrument on and let it warm up for a few minutes first. The manufacturer's manual says the
 instrument is factory-calibrated, and that a baseline offset can come from large changes in temperature or from

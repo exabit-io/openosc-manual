@@ -20,4 +20,4 @@ on the channel you mean. The default is CH1.
 **What can go wrong.** Changing the channel does not change any calibration. It only changes which
 channel the next measurement uses. The rows below it show the values for the channel you chose.
 
-For the whole procedure, see {{ ref("calibration/how", "Running the calibrations") }}.
+For the whole procedure, see {{ ref("calibration/how#gain", "Running the calibrations") }}.

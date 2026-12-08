@@ -9,7 +9,7 @@ every shown voltage 20 mV higher. The battery level on the top bar changes with 
 percentage or the icon, chosen under {{ menu("Display", "Battery") }}.
 
 **When to change it.** Only if the instrument's battery reading differs from a figure you can trust, taken with
-a separate meter. The battery is inside the case, and the manufacturer says not to use the instrument with the
+a separate meter set to DC volts. The battery is inside the case, and the manufacturer says not to use the instrument with the
 front or rear cover open. Do not open it to take a reading while it runs. Without such a figure, leave the
 offset at 0 mV.
 

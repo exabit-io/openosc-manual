@@ -56,8 +56,9 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
    {{ ref("scope-measure/readouts", "Choose the readouts") }}, and divide channel 2 by channel 1. The answer is
    about {{ c.gain }}, so channel 2 should read about {{ c.out_expected }} peak to peak. Your answer will differ a
    little: the gain of a transistor varies from one part to the next.
-5. Press {{ key("MODE") }} to get the multimeter, and set it to DC volts, as in
-   {{ ref("dmm-functions/dc-voltage", "How to measure") }}. Touch the red lead to the base row, then to the emitter
+5. Press {{ key("MODE") }} to get the multimeter, set it to DC volts as in
+   {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}. Touch the red lead to the base row, then to the emitter
    row, then to the collector row. The black lead stays in the ground row. The base is about {{ c.base }}, the
    emitter about {{ c.emitter }}, and the collector about {{ c.collector }}. The emitter's current is about
    {{ c.current }}. Your readings will differ a little from these. Press {{ key("MODE") }} to go back to the
@@ -69,15 +70,22 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 
 ### When it goes wrong
 
-- **Channel 1 shows a square wave where you expect your sine.** The generator's output is off, and the screen is
-  sending its test square. Switch the output on, as in
-  {{ ref("generator/background", "Keeping the output on") }}.
+Before you move a part or a wire for any of these, disconnect every source and check for 0 V, as in
+{{ ref("practice/building#safe", "Stay safe while you build") }}. For the DC volts readings below, set up the meter as in
+step 5 above, with the supplies on.
+
+- **Channel 1 shows a 1 kHz square where you expect your sine.** The generator's output is off, and that square is
+  the {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}, not a fault. Switch the output on,
+  as in {{ ref("generator/background", "Keeping the output on") }}.
+- **Channel 1 is flat.** The output is off with 1 kHz reference switched off, or the signal lead is not on the
+  terminal or not on R5.
 - **Channel 2 shows no wave, and the collector reads close to the battery's voltage on DC volts.** The transistor
   is off. Check the base on DC volts: it should be about {{ c.base }}.
-- **Channel 2 shows no wave, and the collector reads about {{ c.collector }} on DC volts.** C1 is not in, so the
-  base gets no signal.
+- **Channel 1 shows the wave, channel 2 does not, and the collector reads about {{ c.collector }} on DC volts.** C1
+  is not in, so the base gets no signal.
 - **The output is not inverted.** Check the transistor's legs against the description above.
-- **The transistor gets hot.** The battery is the wrong way round. Disconnect it at once.
+- **The transistor gets hot.** The battery is the wrong way round. Take it off at once, and unclip the generator's
+  signal lead.
 - **Channel 2 looks rounded off at the fast end of a sweep.** The probe's own capacitance can do that at a
   high collector resistance. Try the X10 setting on channel 2, as in
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.

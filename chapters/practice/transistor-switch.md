@@ -19,7 +19,8 @@ You also need both probes.
 
 ### Test the LED first
 
-Do this before anything is built or powered. Turn the multimeter to the diode test, not to continuity. Continuity
+Do this before anything is built or powered. Put the black lead in the COM jack and the red lead in the V jack, and
+turn the multimeter to the diode test, not to continuity: the hint at the top reads {{ says("COM+V") }}. Continuity
 beeps for a path and cannot tell you which way round an LED is. The diode test shows the LED's forward voltage when
 current can pass, and {{ says("OL") }} when it cannot. Put the red lead on the LED's anode, which is usually its longer leg, and the black lead on the other leg: a
 forward voltage shows.
@@ -63,7 +64,8 @@ generator goes on last.
    - On this model, the level is the amplitude. Raise the Amplitude until channel 1's high level reads about {{ c.drive }}:
      {{ ref("generator/level-module", "Output level") }}.
 {% endif %}
-   - That level turns the transistor fully on with room to spare. The figures below assume it.
+   - The figures below assume that level. Whether it turns your transistor fully on, the collector's low level in
+     step 5 shows.
 
 3. Set the wave to {{ c.blink }}, so the LED can be seen to blink. Watch it light while the wave is high and go out while the
    wave is low.
@@ -83,11 +85,12 @@ generator goes on last.
 | Transistor on | high | about {{ c.collector_on }} | lit |
 
 - With the transistor on, the LED carries about {{ c.led_current }}, from the supply, through R2 and the LED, into the
-  collector. The figure assumes a forward voltage of {{ led.forward }} for the LED. Your LED may differ, so measure its
-  forward voltage before you rely on the figure.
+  collector. The figure assumes a forward voltage of {{ led.forward }} for the LED. Your LED may differ: compare with
+  what the diode test showed before you built the circuit.
 - With the transistor on, the base carries about {{ c.base_current }} through R1. That figure assumes the high level of
   about {{ c.drive }} from step 2.
-- The collector's low level depends on your transistor. Write down what yours reads.
+- The collector's low level depends on your transistor. Write down what yours reads. If it is well above
+  {{ c.collector_on }} while the signal is high, the transistor is not fully on.
 - The collector does not reach the full supply when the transistor is off. The LED still drops part of the supply, even
   at the tiny current the probe takes, so the collector reads about {{ c.collector_off }}.
 
@@ -100,11 +103,19 @@ base itself, move the channel 1 tip to the base row. The wave there is much smal
 
 ### When it goes wrong
 
-- **The LED stays dark.** The high level is too low for the base to turn the transistor on. Check the high level on
-  channel 1 again: it should be about {{ c.drive }}. Check that R1 is in the base row and that the LED's longer leg is
-  towards R2.
-- **The LED is lit all the time, or the transistor is warm.** Disconnect the generator and the battery at once.
-  Check the transistor's pins against its marking. The base and the collector are the two legs that must not be swapped.
+Before you move a part or a wire for any of these, disconnect every source and check for 0 V, as in
+{{ ref("practice/building#safe", "Stay safe while you build") }}.
+
+- **Channel 1 shows a 1 kHz square whatever you set.** The generator's output is off, and that square is the
+  {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}, not a fault. Switch the output on.
+- **Channel 1 is flat.** The output is off with 1 kHz reference switched off, or the signal lead is not on the
+  terminal or not on R1.
+- **The LED stays dark, and channel 1 shows your square.** The high level is too low for the base to turn the
+  transistor on. Check the high level on channel 1 again: it should be about {{ c.drive }}. Check that R1 is in the
+  base row and that the LED's longer leg is towards R2.
+- **The transistor is warm, or at the slow rate the LED never goes out.** Take the battery off and unclip the
+  generator's signal lead at once. Check the transistor's pins against its marking. The base and the collector are
+  the two legs that must not be swapped.
 - **Channel 2 has the same shape as channel 1.** The probe is on the wrong row. It must be on the collector row, where
   the LED's shorter leg meets the transistor.
 - **The off edge of channel 2 is slow and curved, and the LED glows faintly.** An X1 probe loads the collector. Set
@@ -113,7 +124,7 @@ base itself, move the channel 1 tip to the base row. The wave there is much smal
 
 ::: {.callout .try}
 Measure the delay with the cursors at {{ c.scope_rate }}, then at a faster rate, and say what changes. Do not change R2
-or R1 without working out the LED current or the base current first.
+or R1 without working out the LED current or the base current first, and disconnect every source before you do.
 :::
 
 **Read more.** {{ book("transistor-switch") }}.

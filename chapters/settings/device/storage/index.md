@@ -3,7 +3,8 @@ Storage shows the instrument's own memory for files: the external flash chip, it
 code, which identifies the chip. Below these is the state of the file system. It reads {{ says("FAT: Mounted") }} when the
 files can be used, and {{ says("Storage full") }} when no space is free. The free space follows, in KiB. If the storage
 cannot be used, the page gives the reason, such as {{ says("External NOR unavailable") }} or
-{{ says("FAT mount failed") }}, with an error code. For a damaged file system, see {{ ref("troubleshooting/recovery-screens", "Recovery") }}.
+{{ says("FAT mount failed") }}, with an error code. For a damaged file system, see
+{{ ref("troubleshooting/recovery-screens", "Recovery") }}, and copy your files before you let it write anything.
 
 The drive can be smaller than the chip. {{ says("FORMAT EXTERNAL DISK") }} in
 {{ ref("troubleshooting/recovery-screens", "Recovery") }} makes a drive of 14 MiB, and OpenOSC keeps a **journal**
@@ -13,4 +14,6 @@ file system is less likely to be damaged. A file that takes many blocks can stil
 on your computer as always.
 
 A drive formatted earlier keeps its old layout, without the journal, and installing an update does not change it.
-If you want the journal, update Recovery and the firmware first, copy your files to your computer, then format.
+If you want the journal, update Recovery and the firmware first. A format erases the drive, so copy your files to
+your computer and eject the drive before you start it, as in
+{{ ref("install/empty-drive", "Save your files first") }}.

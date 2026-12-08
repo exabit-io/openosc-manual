@@ -16,9 +16,12 @@ saved in `scope_gain.json` when you save the match. The V/div row of this page i
 - Select the oscilloscope as the instrument. Otherwise the screen says {{ says("Select Scope first") }}.
 - Enable RUN, and finish any other operation first. Otherwise the screen says
   {{ says("Enable RUN and finish other operations") }}.
-- Connect both probe tips to the same stable square wave, and both ground clips to its ground. While the
-  oscilloscope is in use and the generator output is off, the instrument puts a 1 kHz square on the generator's
-  signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
+- Connect both probe tips to the same stable square wave, and both ground clips to its ground, one and the same
+  point. With a source of your own, you must know which point that is and that the source is separated from mains,
+  or leave it unconnected: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
+- While the oscilloscope is in use and the generator output is off, the instrument puts a 1 kHz square on the
+  generator's signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is
+  switched off.
 - Set the same probe ratio on both channels.
 - Turn both channels on, set DC coupling and the same V/div on both. The match is refused in Roll, and when
   the channels use different ranges or AC coupling.
@@ -29,9 +32,9 @@ saved in `scope_gain.json` when you save the match. The V/div row of this page i
 3. Follow the rows on the match page. It measures the signal, and then shows the new correction and how
    far the two channels differ near their edges. If it says {{ says("Under 60 codes: lower V/div") }} or
    {{ says("Input at the ADC limit: raise V/div") }}, change V/div on both channels and measure again. With equal
-   probe ratios, use {{ says("Swap probes") }} too, as in {{ ref("calibration/how", "Running the calibrations") }}.
+   probe ratios, use {{ says("Swap probes") }} too, as in {{ ref("calibration/how#match", "Running the calibrations") }}.
 4. Save the correction if the result is right. Choose Cancel to leave it as it was.
 
 **How to undo it.** Choose {{ menu("Device", "Scope calibration", "Gain", "Use factory gain") }}. It switches
 off the gain corrections, both channels. For the full procedure, see
-{{ ref("calibration/how", "Running the calibrations") }}.
+{{ ref("calibration/how#match", "Running the calibrations") }}.

@@ -1,4 +1,4 @@
-{#! sources: wiki:Calibration; zoyi:Safety Instructions (PDF p. 6); locales/en.json; src:src/application/zero_calibration.cpp; src:src/application/settings/actions.cpp; src:src/application/confirmation.cpp; src:src/application/interleave_calibration.cpp; src:src/application/gain_match.cpp; screenshot troubleshooting-notice; release:v0.23.12; release:v0.23.15 !#}
+{#! sources: wiki:Calibration; zoyi:Safety Instructions (PDF p. 6); locales/en.json; src:src/application/zero_calibration.cpp; src:src/application/settings/actions.cpp; src:src/application/confirmation.cpp; src:src/application/interleave_calibration.cpp; src:src/application/gain_match.cpp; src:include/openosc/calibration/gain_calibration.hpp; src:src/calibration/gain_calibration.cpp; screenshot troubleshooting-notice; release:v0.23.12; release:v0.23.15 !#}
 Each procedure starts from a row in {{ ref("settings/device/scope-calibration", "Scope calibration") }}
 ({{ menu("Settings", "Device", "Scope calibration") }}). Each row's own page explains its controls.
 
@@ -46,8 +46,20 @@ Use one zero at a time. While Hardware zero is in force, Software zero is refuse
 
 ### Gain
 
-Gain corrects the scale of one range of one channel. You need a steady DC voltage that you know, such as a
-regulated 3.3 V or 5 V supply measured with a good multimeter.
+{{ place("gain") }}Gain corrects the scale of one range of one channel. You need a steady DC voltage that you know, such as a
+regulated 3.3 V or 5 V supply, and a multimeter to measure it.
+
+**The source.** Use one whose **return** you can identify, the side its voltage is counted from, and that you
+know is separated from mains. A label or battery operation does not show that. If you do not know both, do not
+connect it: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. The voltage must also be
+within the limits in {{ ref("safety/limits", "What the inputs can take") }}.
+
+**Measure it first.** Put the meter's black lead on the return and the red lead on the output. With this
+instrument's own meter, select DC volts and check the three things in
+{{ ref("dmm-first/battery#check", "Measure a battery") }}. Write down the reading with its sign, then take both leads
+off the source and press {{ key("MODE") }} to go back to the oscilloscope.
+
+**A worked example: a positive voltage.**
 
 1. Set the probe ratio on the channel first ({{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}).
 2. Open the {{ ref("settings/device/scope-calibration/gain", "Gain") }} page.
@@ -55,19 +67,17 @@ regulated 3.3 V or 5 V supply measured with a good multimeter.
    {{ ref("settings/device/scope-calibration/gain/probe", "Probe") }} row is read-only: check that it shows yours.
 4. Set {{ ref("settings/device/scope-calibration/gain/vdiv", "V/div") }} to the range to correct. This is the
    input range, before the probe ratio: with a 10:1 probe the screen shows ten times this value.
-5. Enter the voltage at the tip in
+5. Enter the voltage you measured, a positive figure, in
    {{ ref("settings/device/scope-calibration/gain/reference-at-tip", "Reference at tip") }}.
-6. Check {{ ref("settings/device/scope-calibration/gain/expected-span", "Expected span") }}. It must be between
-   40 and 110 codes, or between −40 and −110 for a negative voltage. Otherwise
-   {{ says("Expected span must be 40..110 codes") }} and the measurement cannot start. Choose another V/div, or
-   apply a different voltage, measure it again and enter what you measured. Never change only the number: the gain
-   is computed from it.
-7. Take the probe off any circuit. Clip its ground clip to the negative side of your voltage source, and leave it
-   there.
-8. Select {{ ref("settings/device/scope-calibration/gain/start-measurement", "Start measurement") }} and press
+6. Check {{ ref("settings/device/scope-calibration/gain/expected-span", "Expected span") }}. It must be from 40 to
+   110 codes, counted without the sign. Otherwise {{ says("Expected span must be 40..110 codes") }} and the
+   measurement cannot start. Choose another V/div, or apply a different voltage, measure it again and enter what
+   you measured. Never change only the number: the gain is computed from it.
+7. Take the probe off any circuit. Clip its ground clip to the source's return, and leave it there.
+8. Select {{ ref("settings/device/scope-calibration/gain/start-measurement#steps", "Start measurement") }} and press
    {{ key("MENU") }}. The screen asks, for the channel you chose, {{ says("CONNECT CH1 TIP TO GND") }}. Press {{ key("↓") }}, then
    {{ key("MENU") }}, to confirm. Hold the tip on the ground clip while the zero is measured.
-9. The screen asks you to apply the reference. Move only the tip, to the positive side of the source, then choose
+9. The screen asks you to apply the reference. Move only the tip, to the output you measured, then choose
    {{ says("Reference applied") }} and press {{ key("MENU") }}.
 10. The review shows the measured span, the correction and the gain in force. Choose {{ says("Save") }} to keep
    the result, or {{ says("Cancel") }} to discard it. A correction must be between 0.8 and 1.25.
@@ -75,13 +85,27 @@ regulated 3.3 V or 5 V supply measured with a good multimeter.
 A new gain applies to new captures. A held capture keeps the scale it was taken with. Before you rely on it, check
 it: measure a second voltage that you know on the same V/div, on a new capture.
 
+**A negative voltage.** A gain can also be measured with a voltage below zero, if your source has an output
+that is negative against the same return, as one side of a split supply is.
+
+1. Measure that output as before, with the black lead on the return. The meter shows a minus sign.
+2. Enter the figure **with its minus sign** in Reference at tip. Expected span is then negative too, and the same
+   40 to 110 applies to it without the sign.
+3. Follow the steps above. The ground clip stays on the return, and in step 9 the tip goes to the negative output.
+
+Do not make a negative voltage by exchanging the clip and the tip. The clip is joined to the instrument's ground:
+it belongs on the return. If the screen answers *failed: reference of the wrong sign*, the sign you entered and
+the voltage on the tip do not agree.
+
 ### Match the two channels
 
-Match to other channel corrects the gain of one channel so that it reads the same as the other one.
+{{ place("match") }}Match to other channel corrects the gain of one channel so that it reads the same as the other one.
 
 1. Connect both probe tips to one steady square wave. {% if board.id == "zt703s" %}The oscilloscope's probe
    calibration output is one.{% else %}The probe calibration square wave has been seen at the GEN port of a
-   ZT-706S, but its use for this match has not been tested.{% endif %} Join both probe ground clips to the source's ground. For the USB caution, see
+   ZT-706S, but its use for this match has not been tested.{% endif %} Join both probe ground clips to the source's
+   ground, one and the same point. With a source of your own, you must know which point that is and that the source
+   is separated from mains, or leave it unconnected: see
    {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 2. Turn both channels on, set DC coupling and RUN, and set the same probe ratio on both channels.
 3. Set the same V/div on both channels, so the square wave is large but stays on the screen. The match page says
@@ -103,7 +127,7 @@ Interleave CH1 is experimental on this model. Its offset is measured on its own.
 
 1. Turn on {{ ref("settings/device/performance/interleave-ch1", "Interleave CH1") }} for the run mode you use.
    Run the oscilloscope with CH1 on, CH2 off, the trigger on Auto.
-2. Connect CH1 to ground.
+2. Take the CH1 probe off any circuit, and connect its tip to its own ground clip.
 3. Open {{ ref("settings/device/scope-calibration/interleave-offset", "Interleave offset") }} and press
    {{ key("MENU") }}. Confirm {{ says("GROUND CH1?") }}. The row shows {{ says("Measuring...") }}, then the value.
 4. Repeat for each run mode you use. Until a run mode has a value, its row shows {{ says("Not measured") }}.
@@ -111,20 +135,24 @@ Interleave CH1 is experimental on this model. Its offset is measured on its own.
 Gain and timing is a separate, experimental measurement,
 {{ ref("settings/device/scope-calibration/interleave-gain-and-timing", "Interleave gain & timing") }}, which needs
 clean sine waves of 2, 12 and 24 MHz from an external signal generator: the instrument's own sine stops far lower
-(see {{ ref("reference/specifications", "Specifications") }}). Its saved profile is read only at start, so restart the instrument to use it.
+(see {{ ref("reference/specifications", "Specifications") }}). Connect only a generator whose output ground you know
+and that you know is separated from mains. Its saved profile is read only at start, so restart the instrument to use it.
 {% endif %}
 
 {% if board.id == "zt706s" %}
 ### Interleave offset (ZT-706S)
 
-The offset of the interleaved CH1 can be measured or set by hand. Neither way is reported as tested on a
-ZT-706S.
+The offset of the interleaved CH1 can be measured or set by hand. The project reports neither as tested on a
+ZT-706S; we saw one measurement save a value on one instrument, as
+{{ ref("settings/device/scope-calibration/interleave-offset/start-measurement", "Start measurement") }} says.
 
 **Measure it.**
 
 1. Ground channel 1: connect its probe tip to its ground clip.
-2. Choose run mode 280/140, switch channel 2 off, set the trigger to Auto, and keep the oscilloscope running.
-   With Interleave CH1 on Auto, set 10 or 25 ns/div.
+2. Choose run mode 280/140 (`CPU 280 MHz  ADC 140` in the list), switch channel 2 off, set the trigger to Auto,
+   and keep the oscilloscope running. With Interleave CH1 on Auto, set 10 or 25 ns/div. Before you go on, the
+   {{ ref("settings/device/performance/interleave-ch1", "Interleave CH1") }} row must read {{ says("Auto, active") }} (or
+   {{ says("On, active") }}).
 3. Open {{ ref("settings/device/scope-calibration/interleave-offset/start-measurement", "Start measurement") }},
    press {{ key("MENU") }} and confirm {{ says("GROUND CH1?") }}. The value is measured and saved. That page lists
    the messages if it refuses.
@@ -140,6 +168,8 @@ ZT-706S.
 {% endif %}
 
 ### When a result takes effect
+
+{{ place("effect") }}Each kind is saved and undone in its own way:
 
 | Procedure | Saved and in use | To switch it off |
 | --- | --- | --- |

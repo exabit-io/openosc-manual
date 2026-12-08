@@ -30,7 +30,8 @@ record. A new profile takes effect after a restart.
   {{ says("Enable RUN and stop GEN / other operations") }}.
 - An external signal generator is needed: it gives clean sine waves of 2, 12 and 24 MHz. The instrument's own
   sine stops far lower (see {{ ref("reference/specifications", "Specifications") }}). The panel cannot check the
-  generator.
+  generator. Connect only one whose output ground you know and that you know is separated from mains: put the
+  ground clip on that ground, and see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 
 If the input has clipped, the instrument widens the CH1 range, and the panel does not open. The screen says
 {{ says("Reduce sine level or change CH1 scale") }}. Reduce the sine level. The wider range stays until you change
@@ -72,7 +73,8 @@ If a capture setting is changed during the measurement, the panel closes with
 
 **If the file is full.** When the screen says {{ says("All four profile slots are used") }}, the file holds four
 profiles already. The menu has no row to remove one profile. The file can be removed through Recovery, which shows
-the storage as a USB drive. Removing it deletes all four profiles. Then restart the instrument.
+the storage as a USB drive. Removing it deletes all four profiles, so copy it to your computer first if you may want
+them back. Eject the drive before you leave Recovery. Then restart the instrument.
 
 **Where the correction applies.** Without a matching profile, only the DC offset is corrected. In Roll, during a zero
 calibration, and after an automatic range step, the profile is not applied, and again only the DC offset is

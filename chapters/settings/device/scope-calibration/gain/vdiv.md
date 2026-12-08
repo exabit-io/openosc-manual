@@ -7,8 +7,8 @@ one range only, so you repeat the measurement for each range you use.
 The eleven ranges run from 20 mV/div to 10 V/div. The default is 100 mV/div.
 
 **When to change it.** Choose the range you use most for your measurements, then measure its gain. A
-reference voltage must give between 40 and 110 ADC codes on the range, so a large reference needs a
-large range. The {{ menu("Device", "Scope calibration", "Gain", "Expected span") }} row shows whether the
+reference voltage must give 40 to 110 ADC codes on the range, counted without the sign, so a large reference
+needs a large range. The {{ menu("Device", "Scope calibration", "Gain", "Expected span") }} row shows whether the
 choice is good.
 
 1. Hold {{ key("MENU") }} to open Settings.

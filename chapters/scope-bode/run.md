@@ -19,7 +19,7 @@ The analyzer refuses to start, and says why, if any of these is missing:
 - The oscilloscope is running. If the top line says {{ says("STOP") }}, press {{ key("HOLD") }} to run it.
 - Both CH1 and CH2 are on.
 - The record on the screen is not interleaved. Set {{ ref("settings/device/performance/interleave-ch1", "the Interleave CH1 row") }} to {{ says("Off") }}.
-  With {{ says("Auto") }} the instrument can interleave at 10 or 25 ns/div, and then the row reads `Auto, active` and the analyzer
+  With {{ says("Auto") }} the instrument can interleave at 10 or 25 ns/div, and then the row reads {{ says("Auto, active") }} and the analyzer
   refuses. After you change the row, take a new record: press {{ key("HOLD") }} to stop, then press it again to run.
 
 ### Wiring
