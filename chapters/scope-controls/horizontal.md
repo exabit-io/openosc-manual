@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; wiki:Performance-Profiles; wiki:Controls; src:include/openosc/acquisition/timebases.hpp; src:include/openosc/acquisition/sample_plan.hpp; locales/en.json !#}
+{#! sources: wiki:Oscilloscope; wiki:Performance-Profiles; wiki:Controls; src:include/openosc/acquisition/timebases.hpp; src:include/openosc/acquisition/sample_plan.hpp; locales/en.json; src:include/openosc/input/scope_scale_repeat.hpp; release:v0.23.9 !#}
 The horizontal settings decide how much time the screen shows, from left to right. Time per division is the
 main one. Behind it are two settings you rarely need to touch: how many numbers the instrument keeps for each
 picture, and how often it takes them. They are explained here because the memory label on the screen refers
@@ -23,6 +23,8 @@ number of readings divided by the sample rate. A record is the block of readings
    the list of time values.
 3. Watch the wave. With more time per division, one wave takes fewer divisions. With less time per division, it
    takes more.
+
+Holding an arrow on the Scale card repeats the step about twice a second. Each tap still takes one step at once.
 
 The range is from 10 nanoseconds to 20 seconds per division. The card shows the value after the volts, in the same line: the time
 per division is the second number.

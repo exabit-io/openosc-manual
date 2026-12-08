@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; wiki:Controls; zoyi:vertical (ZT-706S manual, PDF p16); zoyi:vertical (ZT-703S manual, PDF p16); zoyi:probe (ZT-703S manual, PDF p14); zoyi:specifications (ZT-703S manual, PDF p39); src:include/openosc/acquisition/ranges.hpp; src:include/openosc/ui/scope/display_scale.hpp; src:src/ui/editors/channel_editor.cpp; locales/en.json !#}
+{#! sources: wiki:Oscilloscope; wiki:Controls; zoyi:vertical (ZT-706S manual, PDF p16); zoyi:vertical (ZT-703S manual, PDF p16); zoyi:probe (ZT-703S manual, PDF p14); zoyi:specifications (ZT-703S manual, PDF p39); src:include/openosc/acquisition/ranges.hpp; src:include/openosc/ui/scope/display_scale.hpp; src:src/ui/editors/channel_editor.cpp; locales/en.json; src:include/openosc/input/scope_scale_repeat.hpp; release:v0.23.9 !#}
 Each channel has its own vertical settings. They decide how many volts one division of the grid stands for,
 where the channel's zero sits on the screen, and how the input is connected. You change them with the
 same keys you used in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
@@ -20,6 +20,8 @@ steady voltage the signal sits on. **AC coupling** blocks the steady part, so on
 2. Press {{ key("↑") }} or {{ key("↓") }}. The number on the card changes, and the wave grows or shrinks.
 3. Keep pressing until the whole wave fits the grid, with room above and below it.
 4. Press {{ key("F1") }} again to switch to the other channel, if both are on.
+
+Holding an arrow on the Scale card repeats the step about twice a second. Each tap still takes one step at once.
 
 The range runs from 20 mV to 10 V per division. The probe ratio multiplies the number: with a 10:1 probe
 set on the instrument, the scale shows ten times as many volts. See
