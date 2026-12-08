@@ -199,7 +199,9 @@ the output. OpenOSC's limits are:
 | Sawtooth | 200 kHz |
 
 An external generator module makes the signal. The amplitude is set in volts in steps of 0.1 V, and
-the duty cycle of the square wave from 1 % to 100 %. The amplitude is nominal, not calibrated.
+the duty cycle of the square wave from 1 % to 100 %. The amplitude is nominal, not calibrated. The highest frequency of
+each shape is in {{ ref("generator/waveforms", "How high the frequency can go") }}, and the sine's highest frequency
+falls as the amplitude rises, as {{ ref("generator/level-module", "Output level") }} explains.
 
 As OpenOSC sets it.
 {% else %}
