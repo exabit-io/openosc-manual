@@ -1,4 +1,4 @@
-{#! sources: wiki:Controls (Status bar); wiki:Oscilloscope (memory label); wiki:Multimeter; zoyi:Oscilloscope Mode Main Interface (PDF pp. 8-10); src:src/ui/screens/scope_status.cpp; src:src/ui/application_view.cpp; screenshot dmm-vdc; screenshot scope-first-look !#}
+{#! sources: wiki:Controls (Status bar); wiki:Oscilloscope (memory label); wiki:Multimeter; zoyi:Oscilloscope Mode Main Interface (PDF pp. 8-10); src:src/ui/screens/scope_status.cpp; src:src/ui/application_view.cpp; src:include/openosc/companion/wireless_glyph.hpp; screenshot dmm-vdc; screenshot scope-first-look !#}
 The top line of the screen is the **status bar**. It tells you what the instrument is doing right now:
 whether it is live or frozen, whether the oscilloscope is waiting for a trigger, and what the battery
 is doing. Read it before you read the numbers. This page covers the multimeter and oscilloscope screens.
@@ -18,6 +18,8 @@ Their items differ, so each has its own part below.
   {{ ref("dmm-tools/ranges", "Auto and manual range") }} explains the choice.
 - The **battery** icon sits in the top right corner. {{ ref("settings/display/battery", "Battery") }}
   changes it to show volts or a percentage instead.
+- A small **wireless** icon appears near the battery once a Wireless Module has been fitted and has answered.
+  See {{ ref("settings/wireless-module", "Wireless Module") }}.
 
 ### The oscilloscope
 
@@ -48,7 +50,8 @@ Their items differ, so each has its own part below.
   oscilloscope is using: 200, 280 or 360 MHz. It only appears when
   {{ ref("settings/display/clock-indicator", "Clock indicator") }} is On.
 - **Small icons** show the state of the rest of the instrument. A USB icon shows that a computer is
-  connected. A generator icon shows that the signal generator's output is on.
+  connected. A generator icon shows that the signal generator's output is on. A wireless icon appears once a
+  {{ ref("settings/wireless-module", "Wireless Module") }} has been fitted and has answered.
 - **The battery** is at the top right, as on the multimeter. While the battery charges, the icon shows a
   plus sign, and the text modes show {{ says("CHG") }}.
 

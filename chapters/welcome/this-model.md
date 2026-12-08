@@ -1,4 +1,4 @@
-{#! sources: wiki:Supported-Devices; zoyi:Overview (ZT-703S manual, PDF p. 5); boards/zt703s.yml; boards/zt706s.yml; src:include/openosc/board/capabilities.hpp; src:src/ui/settings/properties.cpp !#}
+{#! sources: wiki:Supported-Devices; zoyi:Overview (ZT-703S manual, PDF p. 5); boards/zt703s.yml; boards/zt706s.yml; src:include/openosc/board/capabilities.hpp; src:src/ui/settings/properties.cpp; wiki:Mod-ESP32-C3-Wireless-Module; release:v0.23.19 !#}
 OpenOSC runs on two instruments, the ZT-703S and the ZT-706S. They share the screen, the keys, the
 storage and most of the hardware. They differ in the details in the table below. If you have a manual
 or a video about the other model, the table tells you which parts of it apply to yours.
@@ -11,7 +11,7 @@ or a video about the other model, the table tells you which parts of it apply to
 | Signal generator | Built-in DAC output. Square waves also by PWM. | External generator module, up to 10 MHz for sine waves. |
 | Generator level | DAC level profiles: Low, High and Custom codes | Amplitude in volts, in 0.1 V steps |
 | File names | Contain `ZT703S` | Contain `ZT706S` |
-| Optional ESP32-C3 Wireless Module | Hardware tested | Build checked |
+| Optional Wireless Module (ESP32-C3 or ESP32-S3) | ESP32-C3 hardware tested | ESP32-C3 build checked |
 
 Each model's manual leaves out the sections that do not apply to it. A sentence that applies to one model
 only says which model it is.
