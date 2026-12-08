@@ -5,124 +5,155 @@
 from: v0.23.3
 to: v0.23.19
 releases:
-  v0.23.4: ''
-  v0.23.5: ''
-  v0.23.6: ''
-  v0.23.7: ''
-  v0.23.8: ''
-  v0.23.9: ''
-  v0.23.10: ''
-  v0.23.11: ''
-  v0.23.12: ''
-  v0.23.13: ''
-  v0.23.14: ''
-  v0.23.15: ''
-  v0.23.16: ''
-  v0.23.17: ''
-  v0.23.18: ''
-  v0.23.19: ''
+  v0.23.4: "Pretrigger marker centred on its guide: scope-trigger/pretrigger (editor-2); the generator-on-scope, scope-first-look and scope-first-hold pictures show only that marker change. Module relay, web admin and C3 slot upgrade: outside our scope (optional modification, wiki pointer)."
+  v0.23.5: "1 kHz reference switch: new settings/device/power/generator-reference (editor-3) and R7 wording everywhere the reference was assumed (scope-first, tour/jacks, generator chapter, practice, calibration, troubleshooting). Edge trigger first confirmed crossing: scope-trigger/edge 'Which crossing counts', modes (editor-2). Module signal strength: settings/wireless-module; the other module items are outside our scope."
+  v0.23.6: "Keep 0 V: new settings/display/scope-shortcuts/auto-offset and scope-first/auto-setup (editor-1). Pulse width More than across an idle interval: scope-trigger/advanced (editor-2); practice/onewire keeps its reset trigger, which already works. UART annotations per character: scope-decode/what-decoding, uart, practice/serial (editor-2)."
+  v0.23.7: "Voltage warning: new dmm-tools/voltage-warning with the two menu screens, and one sentence in safety/mains that the triangle is an aid, not a test (editor-4, lead editor). Base colors for the status bar and F1-F4 cards: dmm-tools/analog. Module trusted hostnames: outside our scope."
+  v0.23.8: "French: listed from the firmware's languages variable in settings/language and install/before (senior-a). Ukrainian corrections: the manual quotes no Ukrainian text."
+  v0.23.9: "Auto-Hold live indicators: dmm-tools/hold (editor-4, checked by senior-b against meter_screen.cpp). Scale-card repeat about twice a second: tour/keys, scope-controls/vertical, horizontal, reference/key-sheet (editor-1)."
+  v0.23.10: "German: listed from the languages variable (senior-a). Fixed ranges keep prefix and decimals: dmm-tools/ranges (editor-4). Continuity first reading sooner: no section speaks of the wait, no change. Module IPv6 mDNS, Panel pulse widths: outside our scope."
+  v0.23.11: "Adjustment pop-ups (first form): settings/display/adjustment-popups, tour/screen (editor-1). THD: scope-measure/math-fft (editor-2). dBm on AC volts: dmm-functions/ac-voltage, glossary, picture dmm-ac-volts (editor-4). ZT-703S interleave five captures and error against the limit: interleave-gain-and-timing (senior-b)."
+  v0.23.12: "Generator badge and Output card in the display language: generator chapter, scope-first/first-signal, practice/tank, pwm (editor-1). ZT-706S Interleave offset Start measurement: new section, offset, interleave-ch1, calibration/how, menu map (senior-b). Auto Setup keeps the edge slope: scope-first/auto-setup (editor-1)."
+  v0.23.13: "SCPI order and timeouts: computer/ states nothing about either, no change (senior-b)."
+  v0.23.14: "Interleave wizard reuses the clock settings: no step or message changes (senior-b)."
+  v0.23.15: "ZT-703S three tones, fit check, review after 24 MHz: interleave-gain-and-timing, calibration/how; zero and gain sampling changed: calibration/when says to run them again after an update (senior-b)."
+  v0.23.16: "AUTO Ω first reading: no section speaks of the wait (editor-4). Adjustment pop-ups Off/DMM/Scope/Both, a saved On read as Both (editor-1). 14 MiB drive and journal, old drives keep their layout: settings/device/storage, troubleshooting/recovery-screens, install/empty-drive, updating, reference/specifications (senior-a)."
+  v0.23.17: "Persistence restart fixed: no section warned of it. Cursors colour for both pairs: scope-measure/cursors, reference/menu-map (editor-1). Panel v0.33.0: outside our scope."
+  v0.23.18: "Dark Signal theme at start-up: no section describes the start-up colours; install/firmware's logo sentence is still true (senior-a)."
+  v0.23.19: "ESP32-S3, the status-bar icon, the state restored at start: settings/wireless-module, welcome/this-model, tour/screen (senior-b). Diode tones on the ZT-703S: dmm-functions/continuity-diode, ZT-703S edition only, pointing to the wiki (editor-4). SYST:WIRE:BUZZ: computer/ lists no wireless commands. ESP32 files named as the module's in install/before (senior-a)."
+rows:
+  settings/language: "The two new languages on the Language row: settings/language prints the list from the firmware's languages (senior-a)."
+  panel/meter/measurement/appearance: "The MEASUREMENT menu row now reads Appearance: dmm-tools/analog quotes Appearance (checked by the lead editor); the Settings page title APPEARANCE is unchanged, and the sections that quote it mean that page."
 texts:
-  settings_adjustment_popups: ''
-  settings_auto_offset: ''
-  auto_offset_keep_zero: ''
-  settings_generator_reference: ''
-  meter_diode_tones: ''
-  voltage_warning_row: ''
-  voltage_warning_title: ''
-  voltage_warning_dc: ''
-  voltage_warning_ac: ''
-  voltage_warning_color: ''
-  voltage_warning_notice: ''
-  match_reference_frequency: ''
-  match_sine_error_limit: ''
-  companion_wifi_signal: ''
-  companion_ap_signal: ''
-  companion_ble_signal: ''
-  companion_signal_good: ''
-  companion_signal_fair: ''
-  companion_signal_weak: ''
-  companion_signal_value: ''
-  adjustment_for_run: ''
-  controls_fft_thd: ''
-  gain_reference_voltage: ''
+  settings_adjustment_popups: "The row's own section, settings/display/adjustment-popups (editor-1)."
+  settings_auto_offset: "The row's own section, settings/display/scope-shortcuts/auto-offset (editor-1)."
+  auto_offset_keep_zero: "Keep 0 V: settings/display/scope-shortcuts/auto-offset and scope-first/auto-setup (editor-1)."
+  settings_generator_reference: "The row's own section, settings/device/power/generator-reference (editor-3)."
+  meter_diode_tones: "dmm-functions/continuity-diode, ZT-703S edition only (editor-4)."
+  voltage_warning_row: "dmm-tools/voltage-warning and its picture dmm-voltage-warning-row (editor-4)."
+  voltage_warning_title: "dmm-tools/voltage-warning and its picture dmm-voltage-warning (editor-4)."
+  voltage_warning_dc: "dmm-tools/voltage-warning (editor-4)."
+  voltage_warning_ac: "dmm-tools/voltage-warning (editor-4)."
+  voltage_warning_color: "dmm-tools/voltage-warning (editor-4)."
+  voltage_warning_notice: "The page's line 'Danger sign at or above a threshold', shown in the picture dmm-voltage-warning and described in dmm-tools/voltage-warning (editor-4)."
+  match_reference_frequency: "settings/device/scope-calibration/interleave-gain-and-timing names the three reference tones (senior-b)."
+  match_sine_error_limit: "interleave-gain-and-timing describes the sine error against its limit (senior-b)."
+  companion_wifi_signal: "settings/wireless-module, signal strength (senior-b)."
+  companion_ap_signal: "settings/wireless-module: the weakest joined device in access point mode (senior-b)."
+  companion_ble_signal: "settings/wireless-module, signal strength (senior-b)."
+  companion_signal_good: "settings/wireless-module (senior-b)."
+  companion_signal_fair: "settings/wireless-module (senior-b)."
+  companion_signal_weak: "settings/wireless-module (senior-b)."
+  companion_signal_value: "settings/wireless-module gives the dBm value with its word; the format string itself is not quoted (senior-b)."
+  adjustment_for_run: "Not quoted: the title of a pop-up over a held capture; settings/display/adjustment-popups describes the pop-ups in words (editor-1)."
+  controls_fft_thd: "scope-measure/math-fft, the THD row (editor-2)."
+  gain_reference_voltage: "settings/device/scope-calibration/gain pages name the reference voltage (senior-b)."
 pictures:
-  decode-table: ''
-  dmm-ac-volts: ''
-  dmm-tc-manual: ''
-  dmm-tc-mcu: ''
-  dmm-tc-menu: ''
-  dmm-tc-warning: ''
-  generator-on-scope: ''
-  generator-screen-703: ''
-  generator-wave-703: ''
-  meas-fft: ''
-  meas-ytfft: ''
-  scope-first-hold: ''
-  scope-first-look: ''
-  trig-edge-just-right: ''
-  generator-screen-706: ''
-  generator-wave-706: ''
+  decode-table: "Changed (pretrigger marker); the panel's fixture labels differ from the instrument's, as its caption says. A picture with the instrument's labels needs a new screen (review finding 23, project lead)."
+  dmm-ac-volts: "Now shows the dBm line under the reading; used for dBm in dmm-functions/ac-voltage, caption and alt updated (editor-4)."
+  dmm-tc-manual: "Rows moved (Junction source on page five, no B range on the manual junction row); alt and caption updated (editor-4)."
+  dmm-tc-mcu: "The MCU row reads Live; alt and caption updated (editor-4)."
+  dmm-tc-menu: "Reset statistics now on page four; alt and caption updated (editor-4)."
+  dmm-tc-warning: "On page five now; alt and caption still true, no change (editor-4)."
+  generator-on-scope: "Only the pretrigger marker moved (v0.23.4); generator symbol and alt unchanged (editor-1)."
+  generator-screen-703: "Badge and Output card read Off; the Wave card is highlighted; alt updated (editor-1)."
+  generator-wave-703: "Top left and Output card read Off; alt updated (editor-1)."
+  meas-fft: "Checked beside the old picture; captions and alt in scope-measure/math-fft still true (editor-2)."
+  meas-ytfft: "Checked beside the old picture; captions and alt still true (editor-2)."
+  scope-first-hold: "23 pixels at the trigger marker (pretrigger centred); alt still true, no change (editor-3)."
+  scope-first-look: "23 pixels at the trigger marker; alt still true, no change (editor-3)."
+  trig-edge-just-right: "Checked beside the old picture; scope-trigger/edge and scope-measure/readouts still describe it correctly (editor-2)."
+  generator-screen-706: "Badge and Output card read Off; the Wave card is highlighted; alt updated; open line on the highlighted card (editor-1)."
+  generator-wave-706: "Badge and Output card read Off; alt updated (editor-1)."
+  dmm-capacitance-pico: "Now AUTO 9.999 nF, 38 pF, on both boards (the emulator's range fix, patches/0005): dmm-functions/capacitance caption and alt updated (editor-4)."
+  dmm-ohms-mega: "ZT-706S: now AUTO 6.6 MΩ, 2.8062 (the emulator's range fix, patches/0005); the ZT-703S picture is unchanged. dmm-functions/resistance and dmm-first/resistor say about 2.8 MΩ on both boards (editor-4, editor-3)."
+screens:
+  dmm-high-voltage: "Not used: the firmware's test value is a mains-level 230.4 V AC, and the manual never asks the reader to measure mains. The triangle and the dBm line are described in words and in dmm-ac-volts (lead editor's decision)."
+  dmm-high-voltage-analog: "Not used, for the same reason as dmm-high-voltage."
 sources:
-  README.md: ''
-  docs/SCOPE_TRIGGERS.md: ''
-  docs/SCPI_DESKTOP.md: ''
-  include/openosc/board/capabilities.hpp: ''
-  include/openosc/board/zt703s.hpp: ''
-  include/openosc/calibration/interleave_measurement.hpp: ''
-  include/openosc/generator/waveform.hpp: ''
-  include/openosc/measurement/dmm/function.hpp: ''
-  include/openosc/settings/instrument_preferences.hpp: ''
-  include/openosc/settings/preferences.hpp: ''
-  include/openosc/settings/scope_keys.hpp: ''
-  include/openosc/ui/format/meter.hpp: ''
-  include/openosc/ui/settings/calibration_rows.hpp: ''
-  locales/languages.json: ''
-  src/acquisition/auto_setup.cpp: ''
-  src/application/controller.cpp: ''
-  src/application/data_actions.cpp: ''
-  src/application/data_display.cpp: ''
-  src/application/instruments/auto_setup.cpp: ''
-  src/application/instruments/editor_keys.cpp: ''
-  src/application/instruments/meter_keys.cpp: ''
-  src/application/instruments/scope_keys.cpp: ''
-  src/application/interleave_calibration.cpp: ''
-  src/application/interleave_match.cpp: ''
-  src/application/settings/actions.cpp: ''
-  src/application/settings_actions.cpp: ''
-  src/application/zero_calibration.cpp: ''
-  src/calibration/interleave_match_wizard.cpp: ''
-  src/decode/protocols/uart.cpp: ''
-  src/decode/table_text.cpp: ''
-  src/instrument/interleave_match.cpp: ''
-  src/instrument/scope_capture.cpp: ''
-  src/instrument/zero_calibration.cpp: ''
-  src/measurement/dmm/function.cpp: ''
-  src/recovery/controller.cpp: ''
-  src/recovery/fat_actions.cpp: ''
-  src/recovery/format.cpp: ''
-  src/ui/application_view.cpp: ''
-  src/ui/components/analog_dial.cpp: ''
-  src/ui/components/battery_indicator.cpp: ''
-  src/ui/components/function_symbols.cpp: ''
-  src/ui/editors/gain_progress.cpp: ''
-  src/ui/editors/meter_properties.cpp: ''
-  src/ui/editors/trigger_editor.cpp: ''
-  src/ui/scope/control_groups.cpp: ''
-  src/ui/scope/control_properties.cpp: ''
-  src/ui/scope/controls.cpp: ''
-  src/ui/scope/cursor_drawing.cpp: ''
-  src/ui/scope/markers.cpp: ''
-  src/ui/scope/spectrum_drawing.cpp: ''
-  src/ui/screens/generator_screen.cpp: ''
-  src/ui/screens/meter_screen.cpp: ''
-  src/ui/settings/catalog.cpp: ''
-  src/ui/settings/properties.cpp: ''
+  README.md: "New drive paragraph used in settings/device/storage and install; language and file lists come from the helpers (senior-a)."
+  docs/SCOPE_TRIGGERS.md: "Roll with Edge (scope-controls/roll, editor-1); first edge after an idle interval (scope-trigger/advanced, editor-2)."
+  docs/SCPI_DESKTOP.md: "Keep 0 V (auto-offset, editor-1); the voltage warning (dmm-tools/voltage-warning, editor-4); parallel mode and identity (computer/remote, senior-b); the reference paragraph (generator-reference, editor-3)."
+  include/openosc/board/capabilities.hpp: "Adds diodeTones: dmm-functions/continuity-diode, ZT-703S only (editor-4); this-model unaffected (senior-b)."
+  include/openosc/board/zt703s.hpp: "The ZT-703S gains the diode-tones capability: dmm-functions/continuity-diode, ZT-703S edition only (editor-4)."
+  include/openosc/calibration/interleave_measurement.hpp: "Comment only; limits unchanged (senior-b)."
+  include/openosc/generator/waveform.hpp: "ReferencePolicy gains the setting: generator-reference and R7 everywhere (editor-3, editor-1)."
+  include/openosc/measurement/dmm/function.hpp: "dBm for AC volts: dmm-functions/ac-voltage (editor-4)."
+  include/openosc/settings/instrument_preferences.hpp: "Voltage warning and diode-tone settings: dmm-tools/voltage-warning, continuity-diode (editor-4); the probe-ratio default is unchanged (editor-3)."
+  include/openosc/settings/preferences.hpp: "generatorReference (default on), adjustment pop-ups, keep offset, companion state: generator-reference, adjustment-popups, auto-offset, wireless-module (editor-3, editor-1, senior-b); power-off statements unchanged (senior-a)."
+  include/openosc/settings/scope_keys.hpp: "keepOffset: settings/display/scope-shortcuts/auto-offset (editor-1)."
+  include/openosc/ui/format/meter.hpp: "Path corrected in continuity-diode's sources (it is under include/openosc/); no text change (editor-4)."
+  include/openosc/ui/settings/calibration_rows.hpp: "The Offset editor opens at the value in force: interleave-offset/offset (senior-b)."
+  locales/languages.json: "French and German: printed through the languages variable (senior-a)."
+  src/acquisition/auto_setup.cpp: "The slope is kept on an edge trigger: scope-first/auto-setup (editor-1)."
+  src/application/controller.cpp: "restoreCompanion: settings/wireless-module (senior-b); language and screenshot keys unchanged (senior-a)."
+  src/application/data_actions.cpp: "Key-repeat plumbing for the Scale card (tour/keys, editor-1) and the voltage-warning panel's keys (dmm-tools/voltage-warning, editor-4)."
+  src/application/data_display.cpp: "The held reading and the live bar: dmm-tools/hold (editor-4); the generator icon follows the output only: generator/background (editor-1)."
+  src/application/instruments/auto_setup.cpp: "Start of Auto Setup: scope-first/auto-setup (editor-1)."
+  src/application/instruments/editor_keys.cpp: "Trigger mode and slope pop-ups: settings/display/adjustment-popups (editor-1)."
+  src/application/instruments/meter_keys.cpp: "Group keys and the DMM pop-up: dmm-first/which-jack (checked by editor-3 and senior-b), adjustment-popups (editor-1); no other text change (editor-4)."
+  src/application/instruments/scope_keys.cpp: "Scale repeat: tour/keys, scope-controls/vertical, horizontal (editor-1); the waveform save is unchanged (senior-a)."
+  src/application/interleave_calibration.cpp: "The ZT-706S measurement: interleave-offset/start-measurement, calibration/how (senior-b)."
+  src/application/interleave_match.cpp: "New rows: interleave-gain-and-timing (senior-b)."
+  src/application/settings/actions.cpp: "One added action for the ZT-706S Start measurement row; other citing pages unaffected (senior-b)."
+  src/application/settings_actions.cpp: "The Offset follows the value in force: offset (senior-b); the reference row (editor-3); battery rows and Language unchanged (senior-b, senior-a)."
+  src/application/zero_calibration.cpp: "Draft handling only, messages unchanged; calibration/how gives when each result takes effect (senior-b)."
+  src/calibration/interleave_match_wizard.cpp: "Fit check and five captures: interleave-gain-and-timing (senior-b)."
+  src/decode/protocols/uart.cpp: "Character starts for the per-character annotations: scope-decode/uart (editor-2)."
+  src/decode/table_text.cpp: "ok from the error flags, the IR repeat rows: scope-decode/what-decoding, practice/infrared (editor-2)."
+  src/instrument/interleave_match.cpp: "Clock held during the tones: no user-visible step (senior-b)."
+  src/instrument/scope_capture.cpp: "Measurement on both models: start-measurement; the ZT-706S never shows 'active uncal.': interleave-ch1 (senior-b)."
+  src/instrument/zero_calibration.cpp: "Rows refused while an offset measurement runs: offset (senior-b)."
+  src/measurement/dmm/function.cpp: "voltageDbm for AC volts and AC millivolts, not with REL: dmm-functions/ac-voltage (editor-4)."
+  src/recovery/controller.cpp: "The disk's own error on the status line: troubleshooting/recovery-screens, FORMAT INTERRUPTED (senior-a)."
+  src/recovery/fat_actions.cpp: "Same error source; no text change (senior-a)."
+  src/recovery/format.cpp: "Format works on an unopened volume: covered by 'format again' in recovery-screens (senior-a)."
+  src/ui/application_view.cpp: "The pop-up's duration (adjustment-popups, editor-1); the wireless icon (tour/screen, senior-b); the generator icon (background, editor-1)."
+  src/ui/components/analog_dial.cpp: "Read; the dial text needed no change (editor-4)."
+  src/ui/components/battery_indicator.cpp: "The battery icon's colours follow the multimeter's base colours; settings/display/battery and safety/battery name no icon colour, no change (lead editor)."
+  src/ui/components/function_symbols.cpp: "The warning sign: described in words in dmm-tools/voltage-warning (editor-4)."
+  src/ui/editors/gain_progress.cpp: "The gain screens' row now reads the reference voltage (gain_reference_voltage): the gain pages name it (senior-b)."
+  src/ui/editors/meter_properties.cpp: "Row order of the MEASUREMENT menu (Voltage warning row): the thermocouple pictures' pages moved, alts updated (editor-4)."
+  src/ui/editors/trigger_editor.cpp: "Time limits from 1 ns: scope-trigger/advanced (editor-2)."
+  src/ui/scope/control_groups.cpp: "FFT THD added: scope-measure/math-fft (editor-2); cited for the square grid's place (open line, editor-3)."
+  src/ui/scope/control_properties.cpp: "The FFT THD switch: scope-measure/math-fft (editor-2)."
+  src/ui/scope/controls.cpp: "FftThd added (math-fft, editor-2); SquareGrid unchanged (what-it-shows, editor-3)."
+  src/ui/scope/cursor_drawing.cpp: "One colour for all cursor lines and readouts: scope-measure/cursors (editor-1)."
+  src/ui/scope/markers.cpp: "The pretrigger marker centred on its guide: scope-trigger/pretrigger (editor-2)."
+  src/ui/scope/spectrum_drawing.cpp: "The THD readout: scope-measure/math-fft (editor-2)."
+  src/ui/screens/generator_screen.cpp: "Badge and Output card use the catalogue's On/Off: generator chapter, first-signal (editor-1, editor-3)."
+  src/ui/screens/meter_screen.cpp: "Live gauges under Auto-Hold (dmm-tools/hold) and the warning triangle (voltage-warning) (editor-4)."
+  src/ui/settings/catalog.cpp: "The four new rows have their sections (editor-1, editor-3, senior-b)."
+  src/ui/settings/properties.cpp: "Pop-up, AUTO vertical offset, reference and Start measurement rows: their sections; Language row unchanged (editor-1, editor-3, senior-b, senior-a)."
+  docs/TRANSLATING.md: "German and French added to its language list: the manual prints the list from the firmware (senior-a); each localized file carries its font pack, as our text says."
+  include/openosc/calibration/interleave_match_wizard.hpp: "Three tones and five captures: interleave-gain-and-timing (senior-b)."
+  include/openosc/calibration/zero_sampler.hpp: "The zero sampling changed: calibration/when says to run zero and gain again after an update (senior-b)."
+  include/openosc/instrument/data_access.hpp: "Comments only; scopeEnabled (parallel mode keeps the reference on behind the multimeter) is cited in generator-reference (editor-3, senior-b)."
+  include/openosc/measurement/dmm/display_prefix.hpp: "A fixed range keeps the packet's unit and decimals: dmm-tools/ranges (editor-4)."
+  include/openosc/measurement/dmm/session.hpp: "held() and gaugeReading(): Manual HOLD stops the statistics, the live gauges follow under Auto only: dmm-tools/statistics, hold (editor-4, senior-b)."
+  include/openosc/ui/components/function_symbols.hpp: "The danger sign: described in words in dmm-tools/voltage-warning (editor-4)."
+  src/acquisition/auto_setup_vertical.cpp: "The Keep 0 V branch: scope-first/auto-setup, auto-offset (editor-1)."
+  src/acquisition/trigger_qualifier.cpp: "More than counts a pulse that began before the record: scope-trigger/advanced (editor-2)."
+  src/acquisition/trigger_record.cpp: "The first confirmed crossing in Normal and Single: scope-trigger/edge (editor-2)."
+  src/acquisition/trigger_search.cpp: "Crossing confirmation across the two ADCs: edge's open note says the text does not describe the interleaved case (editor-2)."
+  src/application/companion/menu.cpp: "Signal rows and the restored state: settings/wireless-module (senior-b)."
+  src/application/instruments/scope_editor_keys.cpp: "The coupling pop-up: settings/display/adjustment-popups (editor-1)."
+  src/application/instruments/service.cpp: "Diode tones service and the DMM function pop-up: continuity-diode (editor-4), adjustment-popups (editor-1)."
+  src/decode/result.cpp: "UART character starts for the annotations: scope-decode/uart (editor-2)."
+  src/i18n/catalog.cpp: "The generated catalogue: every new text is answered under texts: (French and German strings are not quoted)."
+  src/instrument/poll.cpp: "referenceAllowed passes the setting: generator-reference (editor-3)."
+  src/measurement/dmm/session.cpp: "Statistics stop while held: dmm-tools/statistics (editor-4, senior-b)."
+  src/scpi/common.cpp: "Profile names and parallel mode: computer/remote (senior-b)."
+  src/scpi/system.cpp: "SYST:CAP?: computer/remote (senior-b)."
+  src/settings/preferences_json.cpp: "A saved On read as Both (adjustment-popups, editor-1); reference_output saved only when Off (generator-reference, editor-3)."
+  src/ui/components/decode_strip.cpp: "Per-character labels and idle gaps on the wave: scope-decode/what-decoding, uart (editor-2)."
+  src/ui/components/meter_summary.cpp: "The dBm line beside the frequency: dmm-functions/ac-voltage (editor-4)."
 wiki:
-  Mod-ESP32-C3-Wireless-Module: ''
-  Oscilloscope: ''
-  Trigger-Level-Screenshot-Comparison: ''
+  Mod-ESP32-C3-Wireless-Module: "S3 and the buzzer added: settings/wireless-module and welcome/this-model follow it; the buzzer is pointed to from dmm-functions/continuity-diode (senior-b, editor-4)."
+  Oscilloscope: "Trigger text checked: no statement of ours contradicted (editor-2); tour/screen cites it only for the memory label (senior-b)."
+  Trigger-Level-Screenshot-Comparison: "New page; no contradiction with our trigger statements (editor-2)."
 languages:
-  fr: ''
-  de: ''
+  fr: "Printed from the languages variable in settings/language and install/before (senior-a)."
+  de: "Printed from the languages variable in settings/language and install/before (senior-a)."
 files:
-  OpenOSC-ESP32-S3-{version}.zip: ''
+  OpenOSC-ESP32-S3-{version}.zip: "install/before says the ESP32 files are for the optional Wireless Module only (senior-a)."
