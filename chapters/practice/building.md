@@ -96,6 +96,17 @@ either board.
   the instrument puts a 1 kHz square on the signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
 - Some parts have a side that matters: an electrolytic capacitor and an LED do not work if they are the wrong way round.
 
+### Before each circuit
+
+The instrument keeps its settings from one circuit to the next, so check these before you start, unless the circuit's
+steps say otherwise:
+
+- Both channels on DC coupling, as in {{ ref("scope-controls/vertical", "Volts per division") }}.
+- The probe ratio of each channel matching the switch on its probe, as in
+  {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
+- The edge trigger in Auto mode, and the oscilloscope running, not stopped, as in
+  {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}.
+
 ### Build it
 
 1. Check the holes you will use, as in the section above.

@@ -11,7 +11,10 @@ box. No shop and no price is named here, because both change faster than a manua
 
 {{ shopping() }}
 
-You also need the instrument with its two probes and its test leads.
+You also need the instrument with its two probes and its test leads. The circuits with a small computer
+board also need a USB power bank, and a computer with a USB data cable to load the sketches. The remote-control
+circuit needs an infrared remote control: {{ ref("practice/infrared", "Signals from a remote control") }} says which
+kind its decoder reads.
 
 ### Check the pack when it arrives
 

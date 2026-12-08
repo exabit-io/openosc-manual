@@ -20,10 +20,13 @@ capacitor is added in the second part, after the first part is built and measure
 
 1. Push the push button across the centre gap. It has four pins, joined in pairs, so use two diagonal pins, one from
    each side, as in {{ ref("practice/timer-oneshot", "One pulse from a push button") }}.
-2. Put **R1** between the +9 V rail and the row where one pin of the button is. This row is the node.
-3. Join the row of the button's other diagonal pin to the ground row with a jumper wire.
-4. Clip the channel 1 probe to the node. Clip the ground clip to the ground row.
-5. Connect the battery last: its red wire to the +9 V rail, its black wire to the ground row.
+2. Check the button before anything else goes in. Set the multimeter to continuity, as in
+   {{ ref("dmm-first/continuity", "Find a broken wire") }}, and touch the leads to the rows of the two diagonal pins. It
+   should stay silent with the button released, and beep while you press it.
+3. Put **R1** between the +9 V rail and the row where one pin of the button is. This row is the node.
+4. Join the row of the button's other diagonal pin to the ground row with a jumper wire.
+5. Clip the channel 1 probe to the node. Clip the ground clip to the ground row.
+6. Connect the battery last: its red wire to the +9 V rail, its black wire to the ground row.
 
 ### Measure it: the first part
 
