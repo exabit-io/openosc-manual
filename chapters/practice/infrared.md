@@ -44,13 +44,16 @@ the computer and from the power bank.
    near the supply.
 2. Set the time per division to 50 ms, as in {{ ref("scope-controls/horizontal", "Time per division") }}, and the pretrigger
    to 25 %, so that the leader is a quarter of the way across the screen and the repeats follow it on the right. A frame takes about {{ c.frame }}. A held key sends the next frame
-   {{ c.period_early }} to {{ c.period_late }} after the first one starts, so one record must hold both: a repeat is over
-   {{ c.two_frames }} after the leader begins. Set the mode to {{ says("Single") }}, as in
+   {{ c.period_early }} to {{ c.period_late }} after the first one starts. A short repeat is over at {{ c.repeat_end_early }} to
+   {{ c.repeat_end_late }} from the first leader; a remote that sends the whole code again is over by {{ c.two_frames }}. One record
+   must hold both: {{ c.after_trigger }} lie after the leader. Set the mode to {{ says("Single") }}, as in
    {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. Set the trigger to channel 1 on the falling edge, at the
    middle of the swing, halfway between the high and low levels. The pretrigger is set in step 2: {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. To catch the leader alone, a pulse-width
    trigger does the job: polarity negative, time more than {{ c.leader_limit }}, as in
    {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}.
-3. Point the remote at the receiver, press one key and hold it for about half a second. The scope catches the first
+3. Read the top line before you make the event. If it reads {{ says("SGL WAIT") }}, the scope is armed. If it reads {{ says("SINGLE") }}
+   or {{ says("STOP") }}, press {{ key("HOLD") }} to arm it, and wait until the top line reads {{ says("SGL WAIT") }}. Then point the remote
+   at the receiver, press one key and hold it for about half a second. The scope catches the first
    frame, and the first repeat is in the same record. Zoom in on the captured record to read each frame, as in
    {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}. Each whole frame starts with a leader: a low burst
    of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. A repeat has a shorter space. Each bit starts with a burst of about
@@ -65,7 +68,8 @@ the computer and from the power bank.
 ### When it goes wrong
 
 - **The output never drops low.** The receiver is not powered: check that the supply row is at {{ c.supply }} and the ground
-  row at zero. Or the legs are in the wrong order. Check the receiver's type and its data sheet.
+  row at zero. Or the legs are in the wrong order. Before you touch a leg, disconnect every supply the drawing shows, as in
+  {{ ref("practice/building#safe", "Stay safe while you build") }}, and check the leg order against the receiver's data sheet.
 - **The decoder shows nothing, although the bursts are on the screen.** Check that the protocol is the infrared one and that
   its channel is channel 1. The decoder reads only the NEC format. A remote in another format shows only a fragment row,
   with no address or command.
@@ -73,7 +77,8 @@ the computer and from the power bank.
   after the first. Set the time per division to 50 ms, as in step 2.
 - **Decoded rows show a check failure, or the frames do not line up.** The light is too strong or too weak, or the remote's
   batteries are low. Point the remote straight at the receiver, and move the receiver away from lamps and sunlight.
-- **The output is noisy even with no remote.** C1 is missing. Put it across the supply, as close to the receiver as you can.
+- **The output is noisy even with no remote.** C1 is missing. Before you fit it, disconnect every supply the drawing shows, as in
+  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then put it across the supply, as close to the receiver as you can.
 
 ::: {.callout .try}
 Hold a key and count the rows in the record. Does your remote send a short repeat, or the whole code again? Why might

@@ -57,7 +57,7 @@ Check before you go on: C2's plus leg faces the generator.
    is in use, the instrument can still put a 1 kHz square on the signal terminal, unless
    {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
 5. Discharge both capacitors. C1 empties through R1 by itself. C2 does not, once its lead is off: its free side leads nowhere.
-   Hold a {{ c.drain_r }} resistor across C2 for {{ c.drain }}, then take it off. Then press {{ key("MODE") }} to get the multimeter,
+   Hold a {{ c.drain_r }} resistor across C2 for at least {{ c.drain_wait }}, then take it off. Then press {{ key("MODE") }} to get the multimeter,
    select DC volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}. Read across C1, the output row to the ground row, and across C2, the point
    marked GEN to the input row. Both should read close to 0 V. Press {{ key("MODE") }} to get the

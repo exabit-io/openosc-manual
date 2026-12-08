@@ -68,7 +68,7 @@ Do not rely on the beep alone for a diode: read the number too.
 {% if board.id == "zt703s" %}
 ### Diode tones
 
-The Measurement panel has one more diode option on this model: {{ menu("Measurement", "Diode tones") }}. When it is on, a connected Wireless Module plays a sound for each diode reading through its buzzer. The module has to be wired to the buzzer first. This manual does not describe that wiring: the wiki page for the module has the steps and their warnings, in its section on the buzzer, at [Mod-ESP32-C3-Wireless-Module](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module).
+The Measurement panel has one more diode option on this model: {{ menu("Measurement", "Diode tones") }}. When it is on, a connected Wireless Module plays a sound for each diode reading through its buzzer. The module has to be wired to the buzzer first. That is part of fitting it, which this manual does not teach. For a person qualified for that work, the wiki page is [Mod-ESP32-C3-Wireless-Module](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module), section on the buzzer.
 
 With a diode reading, the sounds are these. The bands are approximate.
 
