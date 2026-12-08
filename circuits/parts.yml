@@ -4,8 +4,7 @@
 # The parts are deliberately the most common ones there are: any assortment of the kind named has them.
 # Other numbers of a part, all typical values from data sheets, not promises: an LED's voltage at a few
 # milliamperes (`forward`) and at a few microamperes (`forward_low`), a transistor's voltage when fully on
-# (`saturation`), a diode's voltage at about a tenth of a milliampere (also `forward`), how far below its supply an LM358's output stays (`high_drop`), how long a DS18B20's bus is
-# held low to reset it, in seconds (`reset_low`), the carrier an infrared receiver listens for, in hertz
+# (`saturation`), a diode's voltage at about a tenth of a milliampere (also `forward`), how far below its supply an LM358's output stays (`high_drop`), the carrier an infrared receiver listens for, in hertz
 # (`carrier`), the resistance of a coil's wire, in ohms (`resistance`: small coils of an assortment have about
 # 10 to 30 Ω). `polar: true` marks a capacitor with a plus side.
 parts:
@@ -30,7 +29,7 @@ parts:
   # LM358 and LM358A, 1.2 MHz for the LM358B and LM358BA. Other makers' parts differ.
   u-opamp: {kind: ic, high_drop: 1.5, gbw: 7.0e+5, gbw_b: 1.2e+6, text: "LM358", name: "Dual op-amp LM358, 8-pin DIP", buy: opamps}
   rv-10k:  {kind: potentiometer, value: 1.0e+4, text: "10 kΩ", name: "Potentiometer 10 kΩ, linear (marked B103), with pins that fit a breadboard", buy: pots}
-  u-ds18b20: {kind: ic, reset_low: 4.8e-4, text: "DS18B20", name: "Temperature sensor DS18B20, three legs (TO-92 package)", buy: sensors}
+  u-ds18b20: {kind: ic, text: "DS18B20", name: "Temperature sensor DS18B20, three legs (TO-92 package)", buy: sensors}
   u-irrx:  {kind: ic, carrier: 3.8e+4, text: "38 kHz receiver", name: "Infrared receiver for remote controls, 38 kHz, three legs in the order out, ground, supply (TSOP38238, VS1838B or the like)", buy: irreceivers}
   sw-push: {kind: switch, text: "push button", name: "Push button (tactile switch), 6 mm, with pins", buy: buttons}
   bt-9v:   {kind: battery, value: 9.0, text: "9 V", name: "9 V battery with a snap-on clip that has wire leads", buy: battery}
