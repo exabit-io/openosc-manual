@@ -1,4 +1,4 @@
-{#! sources: wiki:Screenshots-and-Captures; wiki:Third-Party-Applications; src:src/data/recorders.cpp; src:src/data/csv.cpp; src:include/openosc/data/csv.hpp; src:src/application/captures.cpp; src:src/application/instruments/scope_keys.cpp; locales/en.json !#}
+{#! sources: wiki:Screenshots-and-Captures; wiki:Third-Party-Applications; src:src/data/recorders.cpp; src:src/data/csv.cpp; src:include/openosc/data/csv.hpp; src:src/application/captures.cpp; src:src/application/instruments/scope_keys.cpp; locales/en.json; src:src/data/fat_file.cpp; src:src/application/instruments/service.cpp !#}
 A **saved waveform** is a file holding a copy of the oscilloscope's record: the numbers behind the picture on the screen, not the
 picture itself. Use one when you want to measure a trace on a computer, compare two saved waveforms, or keep a signal for later.
 A saved waveform file is larger than a screenshot, so the instrument saves it in a compressed form.
@@ -17,6 +17,10 @@ decompression tool and a spreadsheet.
 4. Wait until the save is finished. The instrument writes the file while it runs, and a second save cannot start until the
    first one has finished.
 
+While it is being written, the file's name ends in `.TMP`. It gets its `.GZ` name only when it is complete and has been
+read back. So a `.GZ` file is a finished one. A `.TMP` file left on the drive was never finished, for example because the
+power failed during the save.
+
 The file goes into the **CAPTURES** folder, `/openosc/CAPTURES`. Its name has a number:
 
 | Choice | File name |
@@ -25,7 +29,7 @@ The file goes into the **CAPTURES** folder, `/openosc/CAPTURES`. Its name has a 
 | Save waveform RAW.gz | `CAPnnnnn.RAW.GZ` |
 
 Both are compressed. A file that ends in `.GZ` is a gzip archive: you must decompress it on a computer before you can
-read the data. A long record needs room on the storage, and a save that does not fit says so.
+read the data. A long record needs room on the storage.
 
 ### What the files contain
 
@@ -48,10 +52,11 @@ first. A spreadsheet cannot open a RAW file.
 `.GZ` files, and most computers can unpack one with a standard tool.
 :::
 
-### When the save is refused
+### When a save fails
 
-The instrument checks the free space before it writes. When there is not enough, the screen says how much a save needs and
-how much is free, and it suggests a change: for example, try RAW.gz or a shorter record. If the screen says that the
+The instrument cannot tell in advance how small the compressed file will be. It writes the file in pieces, and if the
+storage fills up it stops, deletes what it had written and says that there is not enough free space. Try a shorter record,
+or, for CSV.gz, try RAW.gz. If the screen says that the
 waveform workspace is busy, another task is using the memory the save needs, such as writing a picture. Wait a moment and
 try again.
 
