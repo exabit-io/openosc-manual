@@ -62,6 +62,9 @@ DAC code
 dBFS
 :   A scale of strength measured downwards from the largest signal the instrument can record, which is 0. {{ ref("scope-measure/math-fft", "MATH and FFT") }}
 
+dBm
+:   A power level in decibels, compared with one milliwatt. The meter shows the level of an AC voltage across a 50 Ω reference. {{ ref("dmm-functions/ac-voltage", "The level in dBm") }}
+
 DC
 :   Direct current: a voltage that keeps one direction, like a battery's. Batteries, USB power and most electronics are DC. {{ ref("dmm-first/battery", "Measure a battery") }}
 

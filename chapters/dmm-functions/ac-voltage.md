@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/function.cpp; src:src/ui/screens/meter_screen.cpp; src:src/measurement/dmm/decoder.cpp; zoyi:specifications (ZT-706S manual, PDF pp35-36; ZT-703S manual, PDF pp35-36); zoyi:voltage; zoyi:measurement; screenshots dmm-ac-volts !#}
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/function.cpp; src:include/openosc/measurement/dmm/function.hpp; src:src/ui/components/meter_summary.cpp; release:v0.23.11; src:src/ui/screens/meter_screen.cpp; src:src/measurement/dmm/decoder.cpp; zoyi:specifications (ZT-706S manual, PDF pp35-36; ZT-703S manual, PDF pp35-36); zoyi:voltage; zoyi:measurement; screenshots dmm-ac-volts !#}
 **AC voltage** measures a voltage that keeps changing direction, many times every second. The mains supply in a
 house is AC, and so is the output of many transformers and adapters. "AC" is short for alternating current. The
 reading is still in volts.
@@ -26,7 +26,8 @@ way too. It is the number that matters for most jobs.
 The meter shows the word {{ says("RMS") }} in the line of small text when it reports a true RMS reading. True
 RMS means the meter works out the heating value from the wave itself, so it stays accurate when the wave is not a
 smooth curve. The manufacturer's manual lists True RMS among the multimeter's features (page 31), and gives the AC voltage
-frequency response as 40 Hz to 1 kHz (page 32).
+frequency response as 40 Hz to 1 kHz (page 32). The RMS value is a size, so it is never negative. The heating comparison is
+for the same resistor in both cases, and the manufacturer gives its frequency figures only for the band above.
 
 ::: {.callout .jargon}
 **RMS** stands for root mean square. For a steady DC voltage it is the same as the voltage itself. For an AC
@@ -45,7 +46,7 @@ voltage it is the DC voltage that delivers the same heating power.
    same size of reading.
 5. Read the large number. Its unit is at the top right.
 
-{{ shot("dmm-ac-volts", "AC volts: the top left reads AC, and the reading is about 20 V on this picture. Your reading is what your source gives.") }}
+{{ shot("dmm-ac-volts", "AC volts: the top left reads AC, and the reading is about 20 V on this picture, with its level in dBm under the digits. Your reading is what your source gives.") }}
 
 Below the reading, the lowest, highest and average values appear, as for DC. The picture above shows them for
 this AC reading.
@@ -56,6 +57,13 @@ When the meter reports a true RMS reading, it also reports the frequency of the 
 line of its own. In the digital view the line sits under the digits. In the analog view the frequency sits under the
 jacks at the top right, with the RMS word before them. The frequency is in hertz (Hz), and a kilohertz value is shown
 in kHz.
+
+### The level in dBm
+
+For an AC voltage the meter can also show the level in dBm, for a 50 Ω reference. It appears on the line beside the
+frequency, when the meter can work it out. It is not shown for DC readings, or while the meter's REL holds a reference.
+dBm is a power level: 0 dBm is one milliwatt across 50 Ω, and every 10 dB is ten times the power. See
+{{ ref("reference/glossary", "Glossary") }} for the word.
 
 ### The measuring range
 
