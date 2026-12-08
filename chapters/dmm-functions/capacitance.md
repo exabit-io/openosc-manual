@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/display_prefix.hpp; src:src/measurement/dmm/function.cpp; zoyi:capacitance; zoyi:specifications; screenshots dmm-capacitance, dmm-capacitance-pico, dmm-capacitance-micro, dmm-capacitance-milli !#}
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:include/openosc/measurement/dmm/display_prefix.hpp; src:src/measurement/dmm/function.cpp; zoyi:capacitance; zoyi:specifications; screenshots dmm-capacitance, dmm-capacitance-pico, dmm-capacitance-micro, dmm-capacitance-milli !#}
 **Capacitance** is how much electric charge a part can store. A capacitor is the part that stores it: a small
 component that holds charge and gives it back. The multimeter measures how much a capacitor holds, and shows the
 answer in farads. A farad is a very large unit, so most capacitors read in picofarads (pF), nanofarads (nF) or

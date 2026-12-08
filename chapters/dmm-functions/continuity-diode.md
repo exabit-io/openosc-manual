@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/function.cpp; src:src/ui/components/function_symbols.cpp; src:src/ui/format/meter.hpp; zoyi:continuity; zoyi:diode; screenshots dmm-continuity, dmm-continuity-open, dmm-diode !#}
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/function.cpp; src:src/ui/components/function_symbols.cpp; src:include/openosc/ui/format/meter.hpp; zoyi:continuity; zoyi:diode; screenshots dmm-continuity, dmm-continuity-open, dmm-diode !#}
 **Continuity** and the **diode test** share one key, {{ key("F2") }}, and both are for small, low-voltage checks of
 parts. Continuity is the quick test of a connection, with a beeper. The diode test tells you which way a diode
 conducts and how much voltage it needs to do so. Both are used with the power off.

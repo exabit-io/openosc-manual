@@ -94,7 +94,7 @@ parts:
           - id: power
             title: Switching on and off
             brief: Power on, hold to power off, auto power off, what is saved at power-off and what a battery pull loses.
-            sources: [wiki:Controls, wiki:Settings-Menu, wiki:Troubleshooting, "zoyi:Panel Function Keys (ZT-706S and ZT-703S manuals, PDF p. 11)", src:src/input/gestures.hpp, src:include/openosc/settings/preferences.hpp, src:locales/en.json]
+            sources: [wiki:Controls, wiki:Settings-Menu, wiki:Troubleshooting, "zoyi:Panel Function Keys (ZT-706S and ZT-703S manuals, PDF p. 11)", src:include/openosc/input/gestures.hpp, src:include/openosc/settings/preferences.hpp, src:locales/en.json]
             open:
               - "The power-up screen is not pictured: the emulator does not show the start-up."
       - id: install
@@ -170,7 +170,7 @@ parts:
             brief: One table mapping every function to its key and jacks, and the on-screen jack hint. Close with the habit of returning the red lead to V.
             sources: [wiki:Multimeter]
             open:
-              - "COM+mA hint and the milliamp screens: no emulator key reaches a milliamp function (F4 always selects millivolts), so the hint is from src/measurement/dmm/terminals.hpp."
+              - "COM+mA hint and the milliamp screens: no emulator key reaches a milliamp function (F4 always selects millivolts), so the hint is from include/openosc/measurement/dmm/terminals.hpp."
       - id: dmm-functions
         title: Every multimeter function
         brief: Chapter text. One section per function, each with what it is for, when to use it, how, and what can go wrong.

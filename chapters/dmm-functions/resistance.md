@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/display_prefix.hpp; src:src/ui/screens/meter_screen.cpp; zoyi:resistance; zoyi:specifications (ZT-706S manual, PDF p37; ZT-703S manual, PDF p37); screenshots dmm-ohms, dmm-ohms-mega !#}
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:include/openosc/measurement/dmm/display_prefix.hpp; src:src/ui/screens/meter_screen.cpp; zoyi:resistance; zoyi:specifications (ZT-706S manual, PDF p37; ZT-703S manual, PDF p37); screenshots dmm-ohms, dmm-ohms-mega !#}
 **Resistance** tells you how hard it is for electricity to pass through a part, a wire or a path. The unit is the
 ohm, written Ω. Resistors, the thin wires in a fuse or heater, and the body of a switch all have a resistance. The
 multimeter measures it with its own small signal, so the part must not be connected to anything that has power.

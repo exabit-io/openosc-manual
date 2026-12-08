@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/terminals.hpp; zoyi:specifications (ZT-706S manual, PDF p36; ZT-703S manual, PDF p36); zoyi:voltage; screenshots dmm-vdc, dmm-statistics, dmm-negative !#}
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:include/openosc/measurement/dmm/terminals.hpp; zoyi:specifications (ZT-706S manual, PDF p36; ZT-703S manual, PDF p36); zoyi:voltage; screenshots dmm-vdc, dmm-statistics, dmm-negative !#}
 **DC voltage** measures a steady voltage that keeps one direction, like the voltage of a battery, a power
 adapter or the supply rail of a small board. "DC" is short for direct current, and "V" is the unit: volts.
 Most of the voltages you will ever read on a small electronic project are DC.
