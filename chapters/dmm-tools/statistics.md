@@ -108,12 +108,12 @@ overload is left out of the statistics, and it shows as a gap in the trend. A re
   value.
 
 ::: {.callout .try}
-Select DC volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Clip the battery's two wires into
-two breadboard rows, one wire to each row, and touch the probes to those two rows. Read the battery's voltage. Clip the battery
+Select DC volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Push the two wires of the battery clip into two breadboard rows, one wire to each row, then clip it onto the battery. Touch the
+probes to those two rows. Read the battery's voltage. Clip the battery
 off, fit a 10 kΩ resistor between the two rows, and clip the battery on again. With the probes still on the rows, reset the
 statistics, so that MIN records the battery and not open probes, and let the trend run for a minute. Write down the MIN and MAX.
-Clip the battery off, take the resistor out, and clip the battery on again. Watch the trend, and write down the MIN and MAX
-again. A small load draws little current, so the voltage may hardly move, and that is a result too. Clip the battery off when you
+Clip the battery off, take the resistor out, and clip the battery on again. Reset the statistics again, so that the second MIN is
+not the unpowered moment, then watch the trend and write down the MIN and MAX again. A small load draws little current, so the voltage may hardly move, and that is a result too. Clip the battery off when you
 are done.
 :::
 
