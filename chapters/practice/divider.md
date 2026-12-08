@@ -83,9 +83,11 @@ is loading the divider. The lower resistor is the one it loads.
   explains when that matters.
 
 ::: {.callout .try}
-Predict before you measure. Put the resistor from the variations row in place of **R2** instead, so that the top
-resistor is the small one. Will the reading on row B rise or fall? Work out the answer from the two resistors, and
-then measure it with the same meter setting.
+Predict before you measure. Disconnect the battery. Put **R1** back on top, and the resistor from the variations row in
+place of **R2**, so that the top resistor is the small one. Will the reading on row B rise or fall? Work out the answer
+from the two resistors. Then reconnect the battery, set the meter back to DC volts, as in
+{{ ref("dmm-functions/dc-voltage", "DC voltage") }}, and measure: the answer is far above what the millivolt function
+can show. The meter now sits across the large resistor, so it can pull the reading further below your answer.
 :::
 
 **Read more.** {{ book("divider") }}.
