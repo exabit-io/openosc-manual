@@ -42,9 +42,21 @@ Each section in `manual.yml` lists its `sources`:
 | `src:<path>`, `docs/...`, `README.md` | the firmware checkout: `./openosc` after a build, or `OPENOSC_ROOT` |
 | `zoyi:<topic>` | the manufacturer's manual for the instrument (not in this repository) |
 | `issue:<n>` | the issue of that number on GitHub |
+| `release:<tag>` | the notes of that release on GitHub (`build/release/delta.md` prints them) |
 | `board:<key>` | a fact in `boards/<board>.yml`, whose comment names where it comes from |
 
-When the wiki and the source code disagree, the source code of this checkout is right.
+When the wiki and the source code disagree, the source code of this checkout is right. A release note is
+the maintainer's claim: where the source lets you check it, check it.
+
+**The sources line is read by tools.** A firmware file is cited by its path from the top of the firmware
+checkout (`src:include/openosc/measurement/dmm/terminals.hpp`; a line range may follow,
+`src:src/generator/waveform.cpp:69-78`). `tools/check.py` refuses a path the firmware does not have. When
+a later release changes a cited file or wiki page, `tools/release.py` names your section as one to read
+again. So cite the file a fact really comes from, and only files you read.
+
+**Lists the firmware knows are not typed.** `languages` holds the languages of the firmware in its own
+order (`language.english`, `language.name`, `language.code`; `languages | length` for the number), and
+`release_files` the names of the files attached to the pinned release.
 
 **What is printed on the instrument** (`board.markings`), the leaflet of the probe in the box
 (`board.probe`) and the table on the box (`board.box`) are in the board file. Print a limit from there
@@ -67,6 +79,10 @@ lists what was found, with the page and the section. The usual causes and their 
   inline code token breaks in the middle and still hangs over the edge a little.
 - **Columns of a wide table.** Pandoc takes the relative widths from the numbers of dashes in the line
   under the heading: `|---|------|------|` gives the first column a fifth of the width.
+
+The same check fails on a **heading left alone at the foot of a page** and on a **table row cut in two
+by a page break**. The style sheet prevents both (a table breaks only between rows, and its head stays
+with the first row), so a failure means something new: tell whoever looks after `assets/manual.css`.
 
 ## What a section file looks like
 
@@ -176,6 +192,26 @@ goes wrong**; one thing to try; **Read more** with the citation.
 - **A new circuit** needs an entry in `circuits/circuits.yml` (parts, `book`, `exercises`, `alt`), its
   parts in `circuits/parts.yml`, a drawing function and, for its numbers, a facts function in
   `tools/circuits.py`, and a section in `manual.yml`. Look at the drawing before you describe it.
+
+## When the firmware moves to a new release
+
+`python3 tools/release.py` (after a build of both boards) writes `build/release/delta.md`: everything
+the new release changes that the manual could be touched by. Each item names the sections that cite or
+show the thing, and for a changed source file the command that shows the diff. What closes an item:
+
+- A **new Settings row**: write its section, with its fingerprint line.
+- A **new text** of the firmware: quote it with `says()` or `menu()` where the manual explains the
+  feature. If the manual deliberately says nothing about it, the record gets a line saying why.
+- A **text the manual quotes that is gone**: correct the section. Nothing else closes it.
+- A **changed picture**: put the old and the new one side by side, then read its `alt` in `shots.yml`
+  and every sentence that describes it. Then one record line.
+- A **changed source or wiki page**: read the diff with the citing sections beside it. One record line:
+  which sections changed, or why none had to.
+- A **release**: one record line saying what the manual did about each point of its notes.
+
+The record is `reviews/<tag>.yml`. One person edits it; the others send their lines. Write a line so that
+the person who merges the pull request can check it: "settings/display/adjustment-popups written;
+scope-controls/scale names the pop-up" and not "done".
 
 ## Finishing a section
 

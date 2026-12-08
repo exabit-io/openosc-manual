@@ -11,7 +11,8 @@ The manuals are built, not maintained by hand:
 - each build writes a **work list** of sections that are missing or out of date, which an AI agent
   works through under review. See [DESIGN.md](DESIGN.md).
 
-Status: work in progress. The pipeline builds both manuals; most sections are not written yet.
+Status: both manuals are written for the release named in `openosc.accepted.json`. While `openosc.lock`
+names a newer one, `build/release/delta.md` lists what is still to do.
 
 ## Build
 
@@ -27,7 +28,9 @@ Output: `build/<board>/OpenOSC-Manual-<NAME>-v<version>.html`, `-A4.pdf`, `-Lett
 
 The firmware is fetched for you: `tools/openosc.py` clones the OpenOSC release pinned in `openosc.lock`
 into `./openosc` and applies `patches/`. Set `OPENOSC_ROOT` to build against your own checkout instead.
-To move to a new firmware release: `python3 tools/openosc.py --pin v0.24.0`, rebuild, read the work list.
+To move to a new firmware release: `python3 tools/openosc.py --pin v0.24.0`, rebuild, then
+`python3 tools/release.py` lists what the release changes for the manual. The steps are in
+[DESIGN.md](DESIGN.md), "When OpenOSC publishes a release".
 
 ## Layout
 
@@ -43,7 +46,11 @@ To move to a new firmware release: `python3 tools/openosc.py --pin v0.24.0`, reb
 | `tools/build.py` | The build: firmware, fonts, screenshots, inventory, Jinja2, Pandoc, WeasyPrint |
 | `tools/inventory.py`, `tools/inventory/*.cpp` | The feature inventory: host programs compiled against the firmware |
 | `tools/shots.py`, `tools/fonts.py`, `tools/openosc.py` | Single steps of the build |
-| `openosc.lock`, `patches/` | The firmware release the manual describes, and changes it needs that OpenOSC has not merged yet |
+| `openosc.lock`, `patches/` | The firmware release the manual is built against, and changes it needs that OpenOSC has not merged yet |
+| `openosc.accepted.json`, `reviews/<tag>.yml` | The release the text was last brought into line with, and the record of each move to a newer one |
+| `tools/release.py` | What a new release changes for the manual, and what is still open |
+| `tools/check.py`, `tools/pdf.py` | Checks on the text of a section, and on every page of the PDF |
+| `circuits/`, `tools/circuits.py` | The practice circuits: data, drawings and computed numbers |
 | `fonts.lock.json` | SHA-256 of the pinned font files |
 
 Writing or changing a section: [AUTHORING.md](AUTHORING.md). How the automation works:

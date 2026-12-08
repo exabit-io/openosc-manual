@@ -97,5 +97,57 @@
    "trig-panel": "4dae9cd9c77af550e95c80eeac219918",
    "troubleshooting-notice": "439b9438bea00ac50bb28719f946b88c"
   }
+ },
+ "screens": {
+  "zt703s": [
+   "bode",
+   "bode-results",
+   "bode-table",
+   "decoder",
+   "decoder-panel",
+   "dmm",
+   "dmm-analog",
+   "dmm-thermocouple",
+   "dmm-thermocouple-manual",
+   "dmm-thermocouple-mcu",
+   "dmm-thermocouple-warning",
+   "dmm-trend",
+   "generator",
+   "generator-wave",
+   "notice",
+   "scope",
+   "scope-fft-gen",
+   "scope-fft-gen-long",
+   "scope-trigger",
+   "scope-ytfft-gen",
+   "scope-ytfft-gen-decoder",
+   "scope-ytfft-gen-long",
+   "scope-ytfft-unavailable"
+  ],
+  "zt706s": [
+   "bode",
+   "bode-results",
+   "bode-table",
+   "decoder",
+   "decoder-panel",
+   "dmm",
+   "dmm-analog",
+   "dmm-thermocouple",
+   "dmm-thermocouple-manual",
+   "dmm-thermocouple-mcu",
+   "dmm-thermocouple-warning",
+   "dmm-trend",
+   "generator",
+   "generator-wave",
+   "notice",
+   "scope",
+   "scope-fft-gen",
+   "scope-fft-gen-long",
+   "scope-trigger",
+   "scope-ytfft-gen",
+   "scope-ytfft-gen-decoder",
+   "scope-ytfft-gen-long",
+   "scope-ytfft-unavailable"
+  ]
  }
 }

@@ -14,6 +14,7 @@ at the two, and lists every difference a reader could meet:
   text      a text the firmware gained (locales/en.json): a new label is a new feature somewhere
   quote     a text the manual quotes with says() or menu() that the firmware no longer has
   picture   a screenshot that no longer shows what it did
+  screen    a screen the firmware's own screen test gained: its authors drew a new feature there
   source    a firmware file some section cites as its source, when its content changed
   wiki      a wiki page some section cites, when it changed; and every new wiki page
   language  a language the firmware gained or lost
@@ -47,8 +48,8 @@ import openosc  # noqa: E402
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "build" / "release"
 # The kinds a person closes with a line in the record, and the record's heading for each.
-RECORD = {"release": "releases", "text": "texts", "picture": "pictures", "source": "sources", "wiki": "wiki",
-          "language": "languages", "file": "files"}
+RECORD = {"release": "releases", "text": "texts", "picture": "pictures", "screen": "screens", "source": "sources",
+          "wiki": "wiki", "language": "languages", "file": "files"}
 SOURCES = re.compile(r"\{#!\s*sources:(.*?)!#\}", re.S)
 CALL = r'%s\(\s*((?:"[^"]*"\s*,?\s*)+)\)'
 STRINGS = re.compile(r'"([^"]*)"')
@@ -134,6 +135,11 @@ def notes(wanted):
     OUT.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(found, indent=1, ensure_ascii=False) + "\n")
     return {tag: found.get(tag, "") for tag in wanted}
+
+
+def screens(board):
+    """The names of the screens the firmware's screen test drew for a board (tools/shots.py)."""
+    return {path.stem for path in (REPO / "build" / board / "screens").glob("*.png")}
 
 
 def record_path(ref):
@@ -305,6 +311,14 @@ class Delta:
         for entry in worklist["stale"]:
             self.add("section", f"{board}: {entry['file']}",
                      f"the firmware changed {' › '.join(entry['feature']['path'])} since the section was written")
+        # A screen the screen test did not have before is closed by a picture of shots.yml that shows it.
+        catalog = yaml.safe_load((REPO / "shots.yml").read_text())["shots"]
+        used = {shot["screen"]: name for name, shot in catalog.items() if shot.get("tool") == "screens"}
+        known = self.accepted.get("screens", {}).get(board)
+        for name in sorted(screens(board) - set(known or screens(board))):
+            self.add("screen", f"{board}/{name}", "new screen in the firmware's screen test", answer=name,
+                     evidence=f"shots.yml: {used[name]}" if name in used else None,
+                     detail=f"build/{board}/screens/{name}.png")
         accepted = self.accepted.get("pictures", {}).get(board, {})
         for name, entry in sorted(pictures.items()):
             if name in accepted and accepted[name] != entry["pixels"]:
@@ -329,10 +343,11 @@ class Delta:
         (OUT / "delta.json").write_text(json.dumps(
             {"from": self.accepted["ref"], "to": self.lock["ref"], "items": self.items, "information": self.information},
             indent=1, ensure_ascii=False) + "\n")
-        kinds = ["build", "release", "section", "text", "quote", "picture", "source", "wiki", "language", "file"]
+        kinds = ["build", "release", "section", "text", "quote", "picture", "screen", "source", "wiki", "language", "file"]
         titles = {"build": "Boards to build first", "release": "Releases in between", "section": "Settings rows",
                   "text": "Texts the firmware gained", "quote": "Texts the manual quotes that are gone",
-                  "picture": "Pictures that changed", "source": "Cited firmware files that changed",
+                  "picture": "Pictures that changed", "screen": "New screens of the firmware's screen test",
+                  "source": "Cited firmware files that changed",
                   "wiki": "Wiki pages", "language": "Languages", "file": "Files of the release"}
         lines = [f"# From OpenOSC {self.accepted['ref']} to {self.lock['ref']}: what changes for the manual", "",
                  "Written by tools/release.py. An item is closed by evidence the tool can see, or by a line in "
@@ -364,6 +379,14 @@ class Delta:
         if self.information:
             lines += ["", "## For information", "", *(f"- {line}" for line in self.information)]
         (OUT / "delta.md").write_text("\n".join(lines) + "\n")
+        # The same without the release notes and the details: short enough for the text of an issue.
+        short = lines[:lines.index("## " + titles[next(kind for kind in kinds if any(i["kind"] == kind for i in self.items))]) - 1]
+        for kind in kinds:
+            mine = [item for item in self.items if item["kind"] == kind and item["open"]]
+            if mine:
+                short += ["", f"**{titles[kind]}, open:**", ""]
+                short += [f"- `{item['key']}`: {item['what']}" for item in mine]
+        (OUT / "summary.md").write_text("\n".join(short) + "\n")
 
     def write_record(self):
         """Add an empty line to the record for every open item a person has to close."""
@@ -391,7 +414,8 @@ class Delta:
             shots = json.loads((REPO / "build" / board / "shots/shots.json").read_text())
             pictures[board] = {name: entry["pixels"] for name, entry in sorted(shots.items())}
         entry = {"ref": self.lock["ref"], "commit": self.lock["commit"], "wiki": self.lock.get("wiki"),
-                 "files": self.lock.get("files"), "pictures": pictures}
+                 "files": self.lock.get("files"), "pictures": pictures,
+                 "screens": {board: sorted(screens(board)) for board in boards()}}
         openosc.ACCEPTED.write_text(json.dumps(entry, indent=1) + "\n")
 
 

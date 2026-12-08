@@ -1,0 +1,102 @@
+name: Watch for a new OpenOSC release
+
+# Once a day: is there an OpenOSC release newer than the one in openosc.lock? If there is, build the
+# manuals against it and file an issue that lists what the release changes for the manual
+# (tools/release.py). Nothing is committed here. Moving the lock is a commit on a branch, by a person or
+# by the agent, and it reaches main through a pull request that a person merges.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Is there a newer release, and is it news?
+        id: latest
+        run: |
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import sys
+          sys.path.insert(0, "tools")
+          import openosc
+          newest = list(openosc.tags())[-1]
+          behind = openosc.numbers(newest) > openosc.numbers(openosc.lock()["ref"])
+          print(f"tag={newest}")
+          print(f"behind={'true' if behind else 'false'}")
+          EOF
+          tag=$(grep '^tag=' "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2)
+          known=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --search "in:title \"OpenOSC $tag is out\"" --json number --jq length)
+          echo "known=$known" >> "$GITHUB_OUTPUT"
+
+      - name: Install build tools
+        if: steps.latest.outputs.behind == 'true' && steps.latest.outputs.known == '0'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libx11-dev pandoc
+          python -m pip install jinja2==3.1.6 pyyaml==6.0.2 weasyprint==70.0 schemdraw==0.19
+
+      - name: Build against the new release and list what it changes
+        if: steps.latest.outputs.behind == 'true' && steps.latest.outputs.known == '0'
+        id: build
+        run: |
+          tag="${{ steps.latest.outputs.tag }}"
+          mkdir -p build/release
+          {
+            echo "OpenOSC $tag is newer than the release this manual is built against."
+            echo "This list was made by the workflow run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID;"
+            echo "its files (the full list with the release notes, and draft manuals) are attached to that run."
+            echo
+            echo "To start the work: \`python3 tools/openosc.py --pin $tag\` on a branch, then the steps of DESIGN.md,"
+            echo "\"When OpenOSC publishes a release\"."
+            echo
+          } > build/release/issue.md
+          if python tools/openosc.py --pin "$tag" > build/release/build.log 2>&1 \
+              && python tools/build.py --all >> build/release/build.log 2>&1; then
+            echo "The manuals build against $tag." >> build/release/issue.md
+          else
+            {
+              echo "**The manuals do not build against $tag.** The end of the log:"
+              echo
+              echo '```'
+              tail -n 25 build/release/build.log
+              echo '```'
+            } >> build/release/issue.md
+          fi
+          echo >> build/release/issue.md
+          if python tools/release.py >> build/release/build.log 2>&1 && [ -f build/release/summary.md ]; then
+            head -c 55000 build/release/summary.md >> build/release/issue.md
+          else
+            echo "tools/release.py could not compare the releases; see the log of the run." >> build/release/issue.md
+          fi
+
+      - name: File the issue
+        if: steps.latest.outputs.behind == 'true' && steps.latest.outputs.known == '0'
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "OpenOSC ${{ steps.latest.outputs.tag }} is out: what it changes for the manual" \
+            --body-file build/release/issue.md
+
+      - name: Upload the list and the draft manuals
+        if: steps.latest.outputs.behind == 'true' && steps.latest.outputs.known == '0'
+        uses: actions/upload-artifact@v7
+        with:
+          name: OpenOSC-release-watch
+          path: |
+            build/release
+            build/*/OpenOSC-Manual-*.pdf
+            build/*/worklist.json
