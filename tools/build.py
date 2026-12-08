@@ -209,6 +209,7 @@ class Book:
             "sketch_archive": SKETCH_ARCHIVE,
             # Rows of the firmware's panels, read by tools/inventory.py: what a row offers is printed, not typed.
             "choices": self.choices, "default": self.default, "panel": self.panel, "settings_tree": self.settings_tree,
+            "constant": self.constant,
         }
 
     # ---- what a section can call ----------------------------------------------------------------
@@ -360,8 +361,18 @@ class Book:
         """What a Settings row is set to on an instrument whose settings were never changed."""
         row = self.row(ident)
         if not row.get("default"):
-            fail(f"default({ident!r}): only a Settings row with a value has a default in the inventory")
+            fail(f"default({ident!r}): the inventory has a default only for a Settings row and for the rows of a panel "
+                 "that tools/inventory/panels_dump.cpp builds from the firmware's default settings")
         return self.says(row["default"])
+
+    def constant(self, name):
+        """A limit of the firmware that no row of a panel shows, read from the firmware's own header by
+        tools/inventory/panels_dump.cpp: constant("voltage_warning.min_volts") prints 10."""
+        constants = self.inventory().get("constants", {})
+        if name not in constants:
+            fail(f"constant({name!r}): the inventory has " + (", ".join(sorted(constants)) or "none")
+                 + "; add it to tools/inventory/panels_dump.cpp, read from the firmware's header")
+        return constants[name]
 
     def panel(self, ident):
         """A panel of the instrument as a tree, read from the firmware: every row with what it offers. Rows

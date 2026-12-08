@@ -150,7 +150,8 @@ def dump_panels(model, out, dumper=None):
                    cwd=root, check=True)
     listing = subprocess.run([str(binary)], check=True, capture_output=True, text=True,
                              env={**os.environ, "ASAN_OPTIONS": "detect_leaks=0"}).stdout
-    return json.loads(listing)["panels"]
+    dumped = json.loads(listing)
+    return dumped["panels"], dumped.get("constants", {})
 
 
 def unwalked():
@@ -181,8 +182,8 @@ def panel_rows(panels, features):
             entry = rows.setdefault(ident, {"id": ident, "label": row["name"], "panel": panel["id"], "title": panel["title"],
                                             "kind": row["kind"], "options": [], "variants": []})
             entry["options"] += [option for option in row.get("options", []) if option not in entry["options"]]
-            if panel["id"] == "settings":
-                entry["default"] = row["value"]
+            if panel["id"] == "settings" or panel.get("defaults"):
+                entry["default"] = row["value"]  # as a new instrument shows it
             elif panel["variant"]:
                 entry["variants"].append(panel["variant"])
     for entry in rows.values():
@@ -228,10 +229,12 @@ def build(board):
     facts = yaml.safe_load((MANUAL / "boards" / f"{board}.yml").read_text())
     out = REPO / "build" / board
     features = settings_features(dump_settings(str(facts["openosc_board"]), out / "inventory"))
-    panels = dump_panels(str(facts["openosc_board"]), out / "inventory")
+    panels, constants = dump_panels(str(facts["openosc_board"]), out / "inventory")
     inventory = {"board": board, "version": openosc.version(), "features": features, "languages": languages(),
                  "texts": {key: entry["text"] for key, entry in texts().items()},
-                 "panels": panels, "rows": panel_rows(panels, features), "unwalked": unwalked()}
+                 "panels": panels, "rows": panel_rows(panels, features), "unwalked": unwalked(),
+                 # Limits of the firmware that no row shows (panels_dump.cpp): constant("voltage_warning.min_volts").
+                 "constants": constants}
     (out / "inventory.json").write_text(json.dumps(inventory, indent=1) + "\n")
     return inventory
 

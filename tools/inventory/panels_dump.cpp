@@ -50,7 +50,10 @@ static const char *kindName(PropertyKind kind) {
 }
 // One panel: `id` is ours and stable (scope/trigger), `variant` the choice that gives this set of rows
 // (the trigger type, the decoder's protocol, the generator's shape), empty when there is only one.
-static void panel(const char *id, const char *variant, const PropertyList &list) {
+// `defaults`: the panel was built from the firmware's own default settings, so each row's value is what a
+// new instrument shows. tools/inventory.py records it as the row's default. Say so only for a panel whose
+// constructor was read: most of the panels below are opened on a made-up state.
+static void panel(const char *id, const char *variant, const PropertyList &list, bool defaults = false) {
     std::printf("%s{\"id\":", first ? "" : ",\n");
     first = false;
     quoted(id);
@@ -58,7 +61,7 @@ static void panel(const char *id, const char *variant, const PropertyList &list)
     quoted(variant);
     std::printf(",\"title\":");
     quoted(list.title());
-    std::printf(",\"soft_key\":%d,\"rows\":[", list.softKey());
+    std::printf(",\"defaults\":%s,\"soft_key\":%d,\"rows\":[", defaults ? "true" : "false", list.softKey());
     char text[160];
     for (unsigned row = 0; row < list.count(); ++row) {
         if (row) std::putchar(',');
@@ -137,8 +140,8 @@ int main() {
     panel("meter/measurement", "", measurement);
     MeterHoldProperties hold;
     variants("meter/hold", hold, MeterHoldProperties::Mode);
-    MeterVoltageWarningProperties warning;
-    panel("meter/voltage-warning", "", warning);
+    MeterVoltageWarningProperties warning; // Its constructor takes dmm::VoltageWarning's own defaults.
+    panel("meter/voltage-warning", "", warning, true);
     MeterAppearanceProperties appearance(0, 0, MeterAppearance(), MeterRole::Reading, &Theme::builtin());
     panel("meter/appearance", "", appearance);
     MeterLogProperties log;
@@ -192,6 +195,12 @@ int main() {
         parameters.begin(chosen.settings(), false);
         panel("generator/parameters", name, parameters);
     }
-    std::printf("\n]}\n");
+    // Limits and constants of the firmware that no row shows but the text has to state. Each is read from the
+    // firmware's own header here, so the manual never types one: {{ constant("voltage_warning.min_volts") }}.
+    std::printf("\n],\"constants\":{");
+    std::printf("\"voltage_warning.min_volts\":%u,\"voltage_warning.max_volts\":%u,\"voltage_warning.release_percent\":%d",
+                unsigned(dmm::VoltageWarning::MinVolts), unsigned(dmm::VoltageWarning::MaxVolts),
+                int(dmm::VoltageWarning::Release * 100 + 0.5));
+    std::printf("}}\n");
     return 0;
 }
