@@ -49,6 +49,7 @@ jobs:
           path: |
             build/*/OpenOSC-Manual-*.pdf
             build/*/OpenOSC-Manual-*.html
+            build/*/OpenOSC-Manual-Sketches.zip
             build/*/assets
             build/*/fonts
             build/*/shots

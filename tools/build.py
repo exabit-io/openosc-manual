@@ -28,6 +28,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 
 import jinja2
 import yaml
@@ -44,6 +45,7 @@ REPO = Path(__file__).resolve().parents[1]
 MANUAL = REPO
 WEASYPRINT = "70.0"
 PAGES = {"a4": ("A4", "A4"), "letter": ("Letter", "letter")}
+SKETCH_ARCHIVE = "OpenOSC-Manual-Sketches.zip"  # the practice part's sketches, as files
 LONG_SCREEN_TEXT = 20  # characters
 PANDOC_FROM = "markdown+smart+bracketed_spans+fenced_divs+implicit_figures+inline_notes+pipe_tables+definition_lists"
 
@@ -155,6 +157,8 @@ class Book:
             # the languages in the firmware's order (.code, .name in the language itself, .english),
             # and the names of the files attached to the release.
             "languages": inventory.languages(), "release_files": openosc.lock().get("files") or [],
+            # The archive of the sketches the build writes beside the manual (sketches()).
+            "sketch_archive": SKETCH_ARCHIVE,
         }
 
     # ---- what a section can call ----------------------------------------------------------------
@@ -254,6 +258,19 @@ class Book:
             if line.startswith("```"):
                 fail(f"{path.relative_to(MANUAL)}:{number} starts with ```, which would end the code block")
         return f"\n\n```{{.wide}}\n{code}\n```\n\n"
+
+    def sketches(self):
+        """Write the sketches as an archive beside the manual, one folder per sketch as the Arduino program
+        wants them, so that nobody has to copy code out of a PDF across page breaks. The same bytes every
+        time: sorted names and a fixed date."""
+        target = self.out / SKETCH_ARCHIVE
+        with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+            for path in sorted((MANUAL / "circuits/sketches").glob("*/*.ino")):
+                entry = zipfile.ZipInfo(f"{path.parent.name}/{path.name}", date_time=(1980, 1, 1, 0, 0, 0))
+                entry.compress_type = zipfile.ZIP_DEFLATED
+                entry.external_attr = 0o644 << 16
+                archive.writestr(entry, path.read_bytes())
+        return target
 
     def shopping(self):
         """Every pack the circuits need, derived from their parts lists."""
@@ -490,7 +507,7 @@ def build(board, formats, release, any_weasyprint):
     shots.take(board)
     paths = book.render()
     book.assemble(paths)
-    outputs = []
+    outputs = [book.sketches()]
     if "html" in formats:
         book.pandoc(paths, f"{book.name}.html", print_variant=False)
         outputs.append(book.out / f"{book.name}.html")
