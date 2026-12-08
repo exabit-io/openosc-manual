@@ -132,6 +132,13 @@ def decoder_seconds(protocol, name):
     return int(found[0]) * 1e-9
 
 
+def drain(resistor, capacitor):
+    """For a capacitor that would stay charged once every source is disconnected: the resistor to put across it
+    (drain_r) and five time constants (drain), after which under 1 % of the voltage is left. The probes' own
+    resistance is not counted: they may be off the circuit."""
+    return {"drain": eng(5 * resistor * capacitor, "s", 2), "drain_r": eng(resistor, "Ω")}
+
+
 def rc_facts(v):
     """A resistor into a capacitor: the step response and the low-pass filter."""
     tau = v["R1"] * v["C1"]
@@ -148,7 +155,8 @@ def rc_facts(v):
             # For the step: the fastest square wave whose half period still lasts five time constants,
             # the one the section uses, and how far the capacitor has got after one and after five.
             "square_max": eng(1 / (10 * tau), "Hz", 2), "square": eng(1 / (20 * tau), "Hz", 2),
-            "one_tau_share": percent(1 - math.exp(-1)), "five_tau_share": percent(1 - math.exp(-5))}
+            "one_tau_share": percent(1 - math.exp(-1)), "five_tau_share": percent(1 - math.exp(-5)),
+            **drain(v["R1"], v["C1"])}  # C1: with the generator off the circuit, nothing empties it
 
 
 def highpass_facts(v):
@@ -162,7 +170,7 @@ def highpass_facts(v):
     return {"tau": eng(tau, "s"), "five_tau": eng(5 * tau, "s"), "cutoff": eng(cutoff, "Hz"), "cutoff_hz": cutoff,
             "tenth": eng(cutoff / 10, "Hz", 2), "ten_times": eng(cutoff * 10, "Hz", 2),
             "share_tenth": share(0.1), "share_cutoff": share(1), "share_ten_times": share(10),
-            "lead_cutoff": "45°", "bigger_r_cutoff": eng(cutoff / 10, "Hz")}
+            "lead_cutoff": "45°", "bigger_r_cutoff": eng(cutoff / 10, "Hz"), **drain(v["R1"], v["C1"])}
 
 
 PWM_HZ = 1000.0  # the square wave the pwm section sets; on the ZT-703S a square wave is made by PWM from 1 kHz up
@@ -173,7 +181,7 @@ def pwm_facts(v):
     tau = v["R1"] * v["C1"]
     return {"tau": eng(tau, "s"), "five_tau": eng(5 * tau, "s"), "cutoff": eng(1 / (2 * math.pi * tau), "Hz"),
             "pwm_hz": eng(PWM_HZ, "Hz", 2), "period_pwm": eng(1 / PWM_HZ, "s", 2),
-            "ripple": percent(0.25 / (PWM_HZ * tau))}
+            "ripple": percent(0.25 / (PWM_HZ * tau)), **drain(v["R1"], v["C1"])}
 
 
 def divider_facts(v):
@@ -219,7 +227,8 @@ def rectifier_facts(v):
             "f_fast": eng(FAST_HZ, "Hz", 2), "period_fast": eng(1 / FAST_HZ, "s", 2),
             "f_slow": eng(SLOW_HZ, "Hz", 2), "period_slow": eng(1 / SLOW_HZ, "s", 2),
             "ripple_fast": percent(1 - math.exp(-1 / (FAST_HZ * tau))),
-            "ripple_slow": percent(1 - math.exp(-1 / (SLOW_HZ * tau)))}
+            "ripple_slow": percent(1 - math.exp(-1 / (SLOW_HZ * tau))),
+            **drain(v["R2"], v["C2"])}  # C2; R1 stays across C1 and empties that one
 
 
 def astable_facts(v):
@@ -295,7 +304,8 @@ def opamp_facts(v):
             "gain": f"{gain:.0f}", "bias": volts(v["BT1"] / 2),
             "gbw": eng(v["U1_gbw"], "Hz", 2), "gbw_b": eng(v["U1_gbw_b"], "Hz", 2),  # the two LM358 kinds
             "bandwidth": eng(v["U1_gbw"] / gain, "Hz", 2), "bandwidth_b": eng(v["U1_gbw_b"] / gain, "Hz", 2),
-            "low_cutoff": eng(low, "Hz", 2), "reduction": f"{(v['R5'] + v['R6']) / v['R6']:.0f}"}
+            "low_cutoff": eng(low, "Hz", 2), "reduction": f"{(v['R5'] + v['R6']) / v['R6']:.0f}",
+            **drain(v["R1"], v["C2"])}  # C2: its only other path is through the unpowered chip
 
 
 def relaxation_facts(v):
@@ -337,7 +347,8 @@ def bounce_facts(v):
     tau = v["R1"] * v["C1"]
     return {"pressed_current": eng(v["BT1"] / v["R1"], "A", 2), "half": volts(v["BT1"] / 2), "tau": eng(tau, "s", 2),
             "rise": eng(2.2 * tau, "s", 2),  # from a tenth to nine tenths of the way, with the capacitor
-            "low_level": volts(0.1 * v["BT1"]), "high_level": volts(0.9 * v["BT1"]), "rise_limit": eng(tau, "s", 2)}
+            "low_level": volts(0.1 * v["BT1"]), "high_level": volts(0.9 * v["BT1"]), "rise_limit": eng(tau, "s", 2),
+            **drain(v["R1"], v["C1"])}
 
 
 BOARD_VOLTS = 5.0  # what the small computer board's pins and its 5V pin give
@@ -363,7 +374,8 @@ def slow_rc_facts(v):
             "half_time": eng(math.log(2) * tau, "s", 2), "one_tau_voltage": volts(v["BT1"] * (1 - math.exp(-1))),
             "start_current": eng(v["BT1"] / v["R1"], "A", 2),
             "discharge_current": eng(v["BT1"] / v["R2"], "A", 2), "discharge_tau": eng(v["R2"] * v["C1"], "s", 2),
-            "pressed_voltage": volts(v["BT1"] * v["R2"] / (v["R1"] + v["R2"]), 2)}
+            "pressed_voltage": volts(v["BT1"] * v["R2"] / (v["R1"] + v["R2"]), 2),
+            **drain(v["R2"], v["C1"])}  # with SW1 held, once the battery is off
 
 
 def pot_facts(v):
