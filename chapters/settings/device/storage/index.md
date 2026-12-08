@@ -16,4 +16,4 @@ on your computer as always.
 A drive formatted earlier keeps its old layout, without the journal, and installing an update does not change it.
 If you want the journal, update Recovery and the firmware first. A format erases the drive, so copy your files to
 your computer and eject the drive before you start it, as in
-{{ ref("install/empty-drive", "Save your files first") }}.
+{{ ref("install/empty-drive#save", "Save your files first") }}.

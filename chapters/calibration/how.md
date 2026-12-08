@@ -21,7 +21,7 @@ A **code** is one step of the number the instrument's converter makes from a vol
 
 ### Hardware zero (PWM)
 
-Hardware zero moves the analog offset of both channels, with a signal called PWM, until a grounded input reads
+{{ place("hardware-zero") }}Hardware zero moves the analog offset of both channels, with a signal called PWM, until a grounded input reads
 exactly zero. Use it in most cases.
 
 1. Take both probes off any circuit. Ground both inputs: connect each probe tip to its ground clip.
