@@ -1,0 +1,43 @@
+{# The page after the cover, in every edition and every format: what this manual is, what was checked, whose
+   risk the work is, and the two legal paragraphs. The paragraphs in capital letters are the publisher's
+   disclaimer (additional terms under section 7(a) of the GPL-3.0). They are in capitals and in a frame on
+   purpose: a disclaimer has to be conspicuous to count. Do not reword them without the owner. Everything that
+   differs between editions comes from the build: the board file (label, manual_tested), the pinned release
+   (version, prerelease) and the build date (year). #}
+<section class="notice">
+  <p class="notice-title">Before you use this manual</p>
+
+  <p><strong>This is not the manufacturer's manual.</strong> It was written independently, for OpenOSC, an
+  open-source firmware for the {{ board.label }}. Neither ZOYI, the maker of the instrument, nor the maintainer
+  of OpenOSC has checked or approved it. The ratings and warnings on your instrument and in the manufacturer's
+  manual come first. Where this manual differs from them, follow them.</p>
+
+  <p><strong>What was checked.</strong> This edition describes OpenOSC {{ version }}{% if prerelease %}, which
+  its author published as a pre-release, not as a stable release{% endif %}. The text was checked against the
+  source code of that firmware. The pictures of the screen were made on a computer, not photographed from an
+  instrument. {{ board.manual_tested }}</p>
+
+  <p><strong>Your work is your own responsibility.</strong> Electricity can injure or kill, start a fire and
+  destroy equipment. Replacing the firmware of an instrument can leave it unusable and can end the
+  manufacturer's warranty. You decide what you connect, measure and install, and you carry the risk of it. If
+  you are not sure that a step is within the ratings of your instrument, do not take it.</p>
+
+  <div class="notice-legal">
+    <p><strong>NO WARRANTY.</strong> THIS MANUAL IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND,
+    EXPRESS OR IMPLIED, INCLUDING THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+    PURPOSE, AND ANY WARRANTY THAT IT IS ACCURATE OR COMPLETE. IT MAY CONTAIN ERRORS.</p>
+
+    <p><strong>LIMITATION OF LIABILITY.</strong> TO THE FULLEST EXTENT THE LAW ALLOWS, EXABIT, INC., ITS
+    OFFICERS, EMPLOYEES AND AGENTS, AND EVERYONE WHO CONTRIBUTED TO THIS MANUAL, ARE NOT LIABLE FOR ANY INJURY,
+    DEATH, LOSS OR DAMAGE THAT COMES FROM USING THIS MANUAL OR RELYING ON IT, INCLUDING DAMAGE TO AN INSTRUMENT
+    OR TO ANYTHING CONNECTED TO IT, AND LOSS OF DATA. THIS APPLIES EVEN IF THE INJURY, LOSS OR DAMAGE RESULTS
+    FROM THEIR NEGLIGENCE, AND EVEN IF THEY WERE TOLD THAT IT COULD HAPPEN.</p>
+  </div>
+
+  <p class="notice-small"><strong>Copyright and licence.</strong> Copyright &copy; {{ year }} Exabit, Inc. You
+  may copy, change and share this manual under the GNU General Public License, version 3 (GPL-3.0):
+  <a href="https://www.gnu.org/licenses/gpl-3.0.html">gnu.org/licenses/gpl-3.0.html</a>. The two paragraphs in
+  capital letters are additional terms under section 7(a) of that licence, which has its own disclaimer in
+  sections 15 and 16. Product names and trademarks belong to their owners and are used here only to name the
+  products. More is in &ldquo;{{ licence_title }}&rdquo; at the end of this manual.</p>
+</section>

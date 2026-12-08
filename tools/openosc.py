@@ -142,7 +142,8 @@ def version():
 
 
 def pin(ref):
-    """Point openosc.lock at a release: its commit, the wiki as it is now, and the names of the release's files."""
+    """Point openosc.lock at a release: its commit, the wiki as it is now, the names of the release's files,
+    and whether its author published it as a pre-release."""
     known = tags()
     if ref not in known:
         raise SystemExit(f"openosc: no release tag {ref} in {lock()['repository']}")
@@ -154,6 +155,7 @@ def pin(ref):
     if release is None:
         raise SystemExit(f"openosc: could not read the files of release {ref} from GitHub; nothing was changed")
     entry["files"] = sorted(asset["name"] for asset in release["assets"])
+    entry["prerelease"] = bool(release.get("prerelease"))  # as its author published it: the manual says so
     LOCK.write_text(json.dumps(entry, indent=2) + "\n")
 
 

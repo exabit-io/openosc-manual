@@ -109,6 +109,12 @@ dd { margin: 0 0 0.4em 1.4em; }
 .cover-meta { color: #8fa0b8; font-size: 0.9em; }
 .cover-screen { image-rendering: pixelated; border: 10px solid #05080e; border-radius: 12px; }
 
+/* The notice after the cover (templates/notice.html). The disclaimer stands in a frame: it has to be seen. */
+.notice-title { font-weight: 800; line-height: 1.2; }
+.notice-legal { border: 1.5pt solid var(--ink); padding: 0.7em 0.9em 0.1em; margin: 1.1em 0; }
+.notice-legal p { font-size: 0.9em; line-height: 1.45; }
+.notice-small { font-size: 0.9em; color: var(--muted); }
+
 /* ------------------------------------------------------------------ the web page */
 @media screen {
   html { font-size: 17px; }
@@ -122,6 +128,8 @@ dd { margin: 0 0 0.4em 1.4em; }
   .cover-title { font-size: clamp(2.6rem, 8vw, 4.6rem); margin-top: 1rem; }
   .cover-tagline { font-size: 1.2rem; margin: 1.4rem auto 2rem; }
   .cover-screen { width: 320px; height: 240px; }
+  .notice { margin-top: 2.5rem; }
+  .notice-title { font-size: 1.45rem; padding-top: 1rem; border-top: 4px solid var(--ch1); }
   nav#TOC { max-width: 44rem; margin: 2.5rem auto; padding: 0 1.25rem; }
   .toc-title { font-size: 1.45rem; font-weight: 800; margin: 0 0 0.6rem; }
   nav#TOC > ul { list-style: none; padding: 0; }
@@ -187,6 +195,9 @@ dd { margin: 0 0 0.4em 1.4em; }
   .cover-tagline { font-size: 14pt; line-height: 1.4; margin: 12mm 0 0; }
   .cover-screen { width: 480px; height: 360px; margin-top: 16mm; }
   .cover-meta { position: absolute; left: 22mm; bottom: 18mm; margin: 0; }
+
+  .notice { page: front; break-after: page; }
+  .notice-title { font-size: 20pt; margin: 0 0 10pt; padding-top: 10pt; border-top: 3pt solid var(--ch1); }
 
   /* Footnotes at the foot of the page: manual/assets/footnotes.lua writes each note as span.footnote. */
   span.footnote { float: footnote; footnote-policy: line; margin-top: 4pt; font-size: 8.5pt; line-height: 1.35; color: var(--ink); text-align: left; font-weight: 400; font-style: normal; }
