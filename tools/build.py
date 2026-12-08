@@ -126,6 +126,8 @@ TREE_WIDTH, TREE_NAME = 100, 30  # a line of a `wide` code block; where the dots
 
 def tree_offers(row):
     """What a row of a panel offers, in the notation of the menu map: [a | b] are choices."""
+    if row.get("offers"):
+        return row["offers"]  # put together from the variants of the panel (Book.panel)
     options = row.get("options") or []
     if row["kind"] == "choice" and len(options) > 8:
         return f"[{len(options)} choices: {options[0]} … {options[-1]}]"
@@ -177,6 +179,9 @@ class Book:
         self.context = {
             "board": self.board, "other_boards": others, "version": self.version,
             "date": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).strftime("%B %Y"),
+            # For the notice page and for any section that has to say it: the release as its author published it.
+            "prerelease": bool(openosc.lock().get("prerelease")),
+            "year": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).year,
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
             "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite, "the_book": self.book,
             # How many circuits there are to build: one per section (the serial section has three drawings).
@@ -336,10 +341,27 @@ class Book:
             text += tree_rows(first["rows"], "", True)
         else:
             names = [[row["name"] for row in panel["rows"]] for panel in variants]
-            common = [row for row in variants[0]["rows"] if all(row["name"] in listed for listed in names)]
+            common = [dict(row) for row in variants[0]["rows"] if all(row["name"] in listed for listed in names)]
             shared = {row["name"] for row in common}
+            # A row every variant has may still offer something else in one of them: the generator's Duty is
+            # a number with Square and only shown with every other shape. The row then says which is which,
+            # the smaller groups by name and the largest as "otherwise".
+            for row in common:
+                groups = {}
+                for panel in variants:
+                    same = next(found for found in panel["rows"] if found["name"] == row["name"])
+                    groups.setdefault(tree_offers(same), []).append(panel["variant"])
+                if len(groups) > 1:
+                    ordered = sorted(groups.items(), key=lambda item: len(item[1]))
+                    row["offers"] = "; ".join([f"with {', '.join(names)}: {offer}" for offer, names in ordered[:-1]]
+                                              + [f"otherwise {ordered[-1][0]}"])
             own = [(panel["variant"], [row for row in panel["rows"] if row["name"] not in shared]) for panel in variants]
             own = [(variant, rows) for variant, rows in own if rows]
+            # Variants with the same rows of their own share one branch: "with Sine, Square, Triangle:".
+            merged = {}
+            for variant, rows in own:
+                merged.setdefault(tuple((row["name"], tree_offers(row)) for row in rows), ([], rows))[0].append(variant)
+            own = [(", ".join(names), rows) for names, rows in merged.values()]
             text += tree_rows(common, "", not own)
             for index, (variant, rows) in enumerate(own):
                 final = index == len(own) - 1
@@ -550,11 +572,14 @@ class Book:
         shutil.copytree(MANUAL / "assets", self.out / "assets", ignore=shutil.ignore_patterns("*.lua"))
         shutil.copytree(fonts.ensure(), self.out / "fonts")
         title = self.env.from_string(self.manifest["title"]).render(self.context)
-        cover = jinja2.Environment(loader=jinja2.FileSystemLoader(str(MANUAL / "templates")),
-                                   undefined=jinja2.StrictUndefined, autoescape=True).get_template("cover.html")
-        (self.out / "cover.html").write_text(cover.render(
+        templates = jinja2.Environment(loader=jinja2.FileSystemLoader(str(MANUAL / "templates")),
+                                       undefined=jinja2.StrictUndefined, autoescape=True)
+        (self.out / "cover.html").write_text(templates.get_template("cover.html").render(
             self.context, title=title, manifest=self.manifest,
             tagline=self.env.from_string(self.manifest["tagline"]).render(self.context)))
+        # The page after the cover: what the manual is, what was checked, and the publisher's disclaimer.
+        (self.out / "notice.html").write_text(templates.get_template("notice.html").render(
+            self.context, licence_title=self.titles.get("reference/licence", "Licence and credits")))
         (self.out / "meta.yaml").write_text(yaml.safe_dump({
             "pagetitle": f"{title} · OpenOSC {self.version}", "lang": "en", "toc-title": "Contents"}))
         self.name = f"OpenOSC-Manual-{self.board['name']}-v{self.version}"
@@ -564,7 +589,8 @@ class Book:
                    "--toc", "--toc-depth=2", "--number-sections", "--section-divs", "--wrap=none",
                    "--metadata-file", "meta.yaml", "--css", "assets/manual.css",
                    "--template", str(MANUAL / "templates/page.html"),
-                   "--include-before-body", "cover.html", "--output", output]
+                   "--include-before-body", "cover.html", "--include-before-body", "notice.html",
+                   "--output", output]
         if print_variant:
             command += ["--lua-filter", str(MANUAL / "assets/footnotes.lua")]
         run(command, cwd=self.out)

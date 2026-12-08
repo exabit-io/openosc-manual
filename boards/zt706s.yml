@@ -6,6 +6,10 @@ label: ZT-706S               # as printed on the instrument
 openosc_board: 706           # scripts/emulator.py --board, -DOPENOSC_BOARD
 status: >-                   # wiki: Supported-Devices
   Runs on users' units. The OpenOSC maintainer does not own one, so some features are untested on this model.
+# What the people who wrote this manual did on this model (the owner's two instruments: the case markings, the generator's terminals and the readings under `observed`).
+# Printed on the notice page after the cover (templates/notice.html): keep it true.
+manual_tested: >-
+  Only a few of its steps were tried on a real ZT-706S. Where the text gives something that was seen on an instrument, it says so.
 dmm:
   counts: 66000              # include/openosc/board/zt706s.hpp (DmmCounts::Counts66000)
   counts_text: "66,000"
@@ -61,6 +65,32 @@ observed:
   probe_reference:                               # the square wave at the signal terminal while the generator output is off
     peak_to_peak: "3.16 V"                       # read as 316 mV with the probe at X10 and the channel at 1:1 (the owner confirmed the X10)
     frequency: "0.996 kHz"                       # the frequency readout; the firmware's nominal figures are 1 kHz and 3.0 V
+    # A second look (the owner's photographs, 2026-12-08): probe at X10, channel at 10:1, 1 V/div, 500 µs/div.
+    readout_peak_to_peak: "3.45 V to 3.49 V"     # the Vpp readout, which includes the spikes on the edges
+    readout_rms: "2.06 V"
+    readout_duty: "50 %"
+    readout_frequency: "996 Hz"
+  # The owner, 2026-12-08, with a continuity tester on one ZT-706S: "No continuity between COM jack and probe's
+  # ground clip nor the ground hook on the right side. I hear relays clicking on and off while modes change
+  # and the unit turns on and off." Which function was selected, and whether the instrument was on, is not
+  # recorded. A continuity test is not an isolation rating and no source gives one: the text reports what
+  # was seen and never says or suggests that the meter is isolated from the oscilloscope.
+  com_to_scope_ground:
+    probe_ground_clip: "no continuity"
+    generator_ground_terminal: "no continuity"
+  # Settings > Device > Performance and Scope calibration > Interleave offset as a real ZT-706S shows them
+  # (the owner's photographs, 2026-12-08; the firmware version of that instrument was not recorded).
+  # At 500 µs/div with Interleave CH1 on "Auto: factory rules": nobody has yet seen "Auto, active" or a
+  # finished Start measurement on a ZT-706S.
+  performance_page:
+    run_mode: "280 MHz"                          # the list: "CPU 200 MHz  ADC 100", "CPU 280 MHz  ADC 140", "CPU 360 MHz  ADC 90"
+    interleave_ch1: "Auto, waits: 10/25 ns"      # the list: "Off", "On: CH1 alone", "Auto: factory rules"
+    record_memory: "64K total points"
+  interleave_offset_page:
+    offset: "-1.0 codes"
+    in_force: "-1.0 codes"
+    saved: "Factory"
+    start_measurement_refused: "Needs CH1 alone at 10/25 ns, no Roll/GEN"   # the time base was 500 µs/div
 probe:                                           # leaflet "P2000 1X&10X Oscilloscope Probe" in the box
   model: P2060
   attenuation: "1X and 10X"
