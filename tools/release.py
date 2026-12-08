@@ -116,10 +116,11 @@ def tree(repo, commit):
     return found
 
 
-def literals(repo, commit):
+def literals(repo, commit, *folders):
     """Every string literal of the firmware's source at a commit: texts that are not in the catalogue
     (Recovery, status words, measurement tags) are among them."""
-    listing = git(repo, "grep", "-h", "-o", "-E", r'"([^"\\]|\\.)*"', commit, "--", "src", "include", check=False)
+    listing = git(repo, "grep", "-h", "-o", "-E", r'"([^"\\]|\\.)*"', commit, "--", *(folders or ("src", "include")),
+                  check=False)
     return {line[1:-1].replace('\\"', '"').replace("\\\\", "\\") for line in listing.splitlines()}
 
 
@@ -237,6 +238,14 @@ class Delta:
             note = f" ({new[key]['note']})" if new[key]["note"] else ""
             self.add("text", key, f"new text “{new[key]['text']}”{note}", where=used.get(key, ()),
                      evidence=f"quoted in {', '.join(quoted)}" if quoted else None)
+        # Recovery draws its own texts; they are literals of its source, not catalogue entries. A new
+        # one that reads like a message on its screen (capitals, at least two words) is a new text too.
+        recovery = ("src/recovery", "include/openosc/recovery")
+        for text in sorted(literals(self.firmware, self.new, *recovery) - literals(self.firmware, self.old, *recovery)):
+            if re.fullmatch(r"[A-Z0-9][A-Z0-9 .,/?!:'()&+%-]{5,}", text) and " " in text:
+                where = self.said.get(text, ())
+                self.add("text", f"recovery: {text}", f"new text of Recovery “{text}”",
+                         evidence=f"quoted in {', '.join(sorted(set(where)))}" if where else None)
         # A text the manual quotes that the firmware had and no longer has, catalogue or source literal.
         had = {variant for entry in old.values() for variant in entry["variants"]} | literals(self.firmware, self.old)
         has = {variant for entry in new.values() for variant in entry["variants"]} | literals(self.firmware, self.new)
