@@ -83,12 +83,17 @@ Someone looks at each, with its alt text and its caption, and `tools/release.py 
 An edition is numbered the way a Debian package is: the OpenOSC release it describes, a hyphen, and the
 manual's own revision of that release, starting at 1 (`0.23.19-1`, `0.23.19-2`, `0.24.0-1`). `editions.yml`
 lists them, newest first, each with what changed for a reader. The cover prints the revision, the second page
-the whole number, and the files carry it: `OpenOSC-Manual-ZT706S-v0.23.19-1-Letter.pdf`.
+the whole number, and the files carry it: `OpenOSC-Manual-ZT706S-v0.23.19-2-Letter.pdf`.
+
+A number names one document. A copy that left the house under a number, for a review for example, has used
+that number up, even though it was never published: the next build that differs takes the next revision, and
+the entry of the copy says that it was not published. That is why the first published edition for OpenOSC
+0.23.19 is `0.23.19-2`.
 
 ```sh
 python3 tools/edition.py                 # the edition this tree builds
 #   ... the pull request is merged to main; in editions.yml the entry has its changes and today's date ...
-git tag v0.23.19-1 && git push origin v0.23.19-1
+git tag v0.23.19-2 && git push origin v0.23.19-2
 ```
 
 The tag starts the workflow `Publish an edition`. It refuses a tag that is not the edition the tree builds,
@@ -98,7 +103,7 @@ board's A4 and Letter PDF, the sketches of the practice part, and `SHA256SUMS`. 
 pre-release when the firmware release is one, as OpenOSC marks its own.
 
 - **The same OpenOSC release again** (corrections, new pictures): add the next revision on top of
-  `editions.yml` with its changes, merge, tag `v0.23.19-2`. An entry that has been published is never edited.
+  `editions.yml` with its changes, merge, tag `v0.23.19-3`. An entry that has been published is never edited.
 - **A new OpenOSC release**: `0.24.0-1`, after the steps of "When OpenOSC publishes a release".
 - **An older release, corrected later**: a branch `edition/0.23.19` from that edition's tag, the next revision
   for that release in its `editions.yml`, and the tag on that branch.
@@ -128,6 +133,13 @@ releases of a private repository open only for its members.
 | `--board` for the screen test; settled time base in the emulator and the screen test | carried in `patches/`, not yet proposed to OpenOSC |
 | Patches as one stack: `tools/openosc.py` remembers which stack a checkout carries and re-applies all of it when a patch changes | works |
 | A notice page after the cover (`templates/notice.html`): what the manual is, what was checked, the disclaimer | works |
+| Printed page numbers: `tools/pdf.py` compares every "(page N)" and every number of the contents with the page its target is on, sets the ones WeasyPrint left a page behind and lays the book out again; one that stays wrong fails the build | works (0.23.19-1 printed three that were one page low) |
+| A section with `page: own` that runs onto a second page fails the build (`tools/pdf.py`) | works |
+| Tagged PDFs: headings, lists, tables and each picture's text are marked for screen readers; a drawing's text is its `<title>` (`described()` in `tools/build.py`) | works |
+| The sketches inside every PDF as attached files (`tools/pdf.py --attach`), described by their first line | works |
+| Sketches compiled on the host (`tools/sketches.py`, `tools/sketch_host/`): each sketch as C++ against stand-ins for the Arduino core and the Wire, SPI and OneWire libraries, warnings as errors, then run; the 1-Wire sketch against a sensor and four faults. The build runs it | works. Not a build for a board: nobody has compiled a sketch with the Arduino program or run one |
+| Every battery in the circuit drawings from one helper (`cell()` in `tools/circuits.py`) that reads the drawn plates back and fails the build when the long plate is not at the plus end | works |
+| Panels the build cannot read (`panels_elsewhere` in `manual.yml`): the menu map names them, and the build fails when the firmware gains a list of rows inside a source file that is not named there | works: the Bode setup page, the Wireless Module panel, the Layout pages |
 
 ## What is next, in order
 

@@ -163,6 +163,17 @@ def unwalked():
     return sorted(name for name in found if name not in NOT_PANELS and not re.search(rf"\b{name}\b", dumper))
 
 
+def private_panels():
+    """Panels whose rows nothing here can read: a list of rows that the firmware defines inside one source
+    file (a class in an unnamed namespace), where panels_dump.cpp cannot name it. [{"class", "source"}]. The
+    menu map has to say that they are missing from its trees (manual.yml, `panels_elsewhere`)."""
+    found = []
+    for source in sorted((openosc.root() / "src").rglob("*.cpp")):
+        for name in re.findall(r"class\s+(\w+)\s+(?:final\s+)?:\s*public\s+(?:ui::)?PropertyList\b", source.read_text()):
+            found.append({"class": name, "source": str(source.relative_to(openosc.root()))})
+    return found
+
+
 def panel_rows(panels, features):
     """One entry per row of every panel. A Settings row takes the id of its feature; any other row is
     <panel id>/<its text id, or its label>."""
@@ -233,6 +244,7 @@ def build(board):
     inventory = {"board": board, "version": openosc.version(), "features": features, "languages": languages(),
                  "texts": {key: entry["text"] for key, entry in texts().items()},
                  "panels": panels, "rows": panel_rows(panels, features), "unwalked": unwalked(),
+                 "private_panels": private_panels(),
                  # Limits of the firmware that no row shows (panels_dump.cpp): constant("voltage_warning.min_volts").
                  "constants": constants}
     (out / "inventory.json").write_text(json.dumps(inventory, indent=1) + "\n")

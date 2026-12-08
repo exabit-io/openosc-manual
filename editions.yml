@@ -4,11 +4,20 @@
 #
 # The revision starts at 1 with every OpenOSC release and goes up by one each time the manual for that same
 # release is published again (corrections, new pictures). The cover prints it and the files carry it.
+# A number names one document: a copy that left the house under a number (a review copy) has used it up, and
+# its entry says that it was not published.
 # `date` is empty until the edition is published: the tag v<version> publishes it (DESIGN.md, "Publishing an
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
-- version: 0.23.19-1
+- version: 0.23.19-2
   date:
   changes:
     - The first published edition, for the ZT-706S and the ZT-703S, each as an A4 and a Letter PDF.
     - Describes OpenOSC 0.23.19, which its author published as a pre-release of the firmware.
+    - Each PDF is tagged for screen readers and carries the five sketches of the practice part inside it as attached files.
+# 0.23.19-1 was handed out for review on 8 December 2026 and never published: it has no tag and no release.
+# Seven of its circuit drawings showed the battery with its short plate at plus. Do not publish it.
+- version: 0.23.19-1
+  date:
+  changes:
+    - A review copy. Not published.
