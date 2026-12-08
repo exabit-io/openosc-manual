@@ -117,22 +117,22 @@ shots:
     tool: screens
     screen: generator
     boards: [zt703s]
-    alt: The generator screen with the output off. The top left reads OFF. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line DAC 600-3600, factory label 2.5V under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (Dedicated) and Output (OFF).
+    alt: The generator screen with the output off. The top left reads Off. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line DAC 600-3600, factory label 2.5V under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (Dedicated) and Output (Off). The Wave card is the one highlighted.
   generator-screen-706:
     tool: screens
     screen: generator
     boards: [zt706s]
-    alt: The generator screen with the output off. The top left reads OFF. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line Amplitude 3.0 V, module nominal under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (3.0 V) and Output (OFF).
+    alt: The generator screen with the output off. The top left reads Off. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line Amplitude 3.0 V, module nominal under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (3.0 V) and Output (Off). The Wave card is the one highlighted.
   generator-wave-703:
     tool: screens
     screen: generator-wave
     boards: [zt703s]
-    alt: The Wave panel of the generator, page 1 of 2. The rows are Wave (Sine), Duty (Not available) and Level (Dedicated). A More arrow shows there is another page. A sine wave is drawn below the rows.
+    alt: The Wave panel of the generator, page 1 of 2. The top left reads Off, and the Output card reads Off. The rows are Wave (Sine), Duty (Not available) and Level (Dedicated). A More arrow shows there is another page. A sine wave is drawn below the rows.
   generator-wave-706:
     tool: screens
     screen: generator-wave
     boards: [zt706s]
-    alt: The Wave panel of the generator, page 1 of 2. The rows are Wave (Sine), Duty (Not available) and Amplitude (3.0 V (max 5.0) nom.). A More arrow shows there is another page. A sine wave is drawn below the rows.
+    alt: The Wave panel of the generator, page 1 of 2. The top left reads Off, and the Output card reads Off. The rows are Wave (Sine), Duty (Not available) and Amplitude (3.0 V (max 5.0) nom.). A More arrow shows there is another page. A sine wave is drawn below the rows.
   troubleshooting-notice:
     tool: screens
     screen: notice

@@ -46,7 +46,7 @@ says so with the note {{ says("Amplitude clamped to shape limit") }}.
 
 ### Duty
 
-The duty of a square wave is set in the Params panel, not here. The steps are in
+The Duty row is in the Wave panel and in the Params panel, for a square wave. The steps are in
 {{ ref("generator/waveforms", "Waveform and frequency") }}.
 
 ### When it goes wrong

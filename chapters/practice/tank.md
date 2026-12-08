@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (tank); tools/circuits.py (tank_facts); book: The Art of Electronics, third edition, section 1.7.14, page 53 (read for the citation; nothing is copied); this manual: generator/background, generator/waveforms, generator/level-dac, generator/level-module, scope-first/auto-setup, scope-controls/horizontal, scope-bode/run, scope-measure/cursors, scope-measure/readouts, scope-measure/math-fft, scope-trigger/edge, dmm-functions/resistance !#}
+{#! sources: circuits/circuits.yml (tank); tools/circuits.py (tank_facts); book: The Art of Electronics, third edition, section 1.7.14, page 53 (read for the citation; nothing is copied); this manual: generator/background, generator/waveforms, generator/level-dac, generator/level-module, scope-first/auto-setup, scope-controls/horizontal, scope-bode/run, scope-measure/cursors, scope-measure/readouts, scope-measure/math-fft, scope-trigger/edge, dmm-functions/resistance; release:v0.23.12 !#}
 {% set c = circuits["tank"].facts %}
 A coil and a capacitor together prefer one frequency. A signal at that frequency passes through best;
 a signal at any other frequency is held back. The pair also rings. A sudden change sets it swinging at
@@ -37,7 +37,7 @@ has two wire leads, one at each end.
 ### Measure it
 
 1. Set the generator to a sine wave, as in {{ ref("generator/waveforms", "Waveform and frequency") }}, and
-   switch its output on. Check that the output reads ON on the generator screen, and that its symbol shows
+   switch its output on. Check that the output reads {{ says("On") }} on the generator screen, and that its symbol shows
    in the top bar of the oscilloscope, as in {{ ref("generator/background", "Tell whether the output is on") }}.
    Then look at channel 1 first: its height and shape are what the generator really puts out, whatever
    its screen says.
