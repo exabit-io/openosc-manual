@@ -3,7 +3,7 @@
 Adjustment pop-ups shows a short message over the picture when a key changes a setting, so that you can read the new
 value without going to the cards.
 
-**The choices.** {{ says("Off") }} (the default), {{ says("DMM") }}, {{ says("Scope") }} and {{ says("Both") }}.
+**The choices.** {{ choices("settings/display/adjustment-popups") }}. The default is {{ default("settings/display/adjustment-popups") }}.
 
 - {{ says("Off") }}: no pop-ups.
 - {{ says("DMM") }}: on the multimeter, the pop-up shows the function after the meter confirms it.

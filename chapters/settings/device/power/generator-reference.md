@@ -4,7 +4,7 @@
 {#! open: ZT-703S: the generator terminals are reported but not checked on a ZT-703S. !#}
 {#! sources: src:src/ui/settings/catalog.cpp; src:src/ui/settings/properties.cpp; src:include/openosc/generator/waveform.hpp; src:src/generator/output.cpp; src:src/generator/module_output.cpp; src:src/instrument/poll.cpp; src:include/openosc/instrument/data_access.hpp; src:include/openosc/settings/preferences.hpp; src:src/settings/preferences_json.cpp; docs/SCPI_DESKTOP.md; release:v0.23.5; locales/en.json !#}
 The 1 kHz reference is a square wave that the instrument puts out by itself, for checking a probe. This row
-switches it on and off. It is on by default.
+switches it on and off. Unless you change it, it is {{ default("settings/device/power/generator-reference") }}.
 
 **What it is for.** While the oscilloscope is the instrument in use and your own generator output is off, the
 instrument drives a 1 kHz square wave out of the generator. You use it to check and adjust a probe, as in
@@ -14,7 +14,7 @@ instrument drives a 1 kHz square wave out of the generator. You use it to check 
 Turn it off if you do not want the instrument to put this square wave out while your output is off. The sources
 do not say why you would do that, so the choice is yours.
 
-The choices are {{ says("Off") }} and {{ says("On") }} (the default).
+The choices are {{ choices("settings/device/power/generator-reference") }}.
 
 1. Hold {{ key("MENU") }} to open Settings.
 2. Choose {{ menu("Device", "Power", "1 kHz reference") }} and press {{ key("MENU") }}. The row flips to the other

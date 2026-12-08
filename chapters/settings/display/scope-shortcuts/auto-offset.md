@@ -3,7 +3,7 @@
 AUTO vertical offset decides what Auto Setup does with each channel's 0 V line. How Auto Setup works is in
 {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 
-**The choices.** {{ says("Auto") }} (the default) and {{ says("Keep 0 V") }}.
+**The choices.** {{ choices("settings/display/scope-shortcuts/auto-offset") }}. The default is {{ default("settings/display/scope-shortcuts/auto-offset") }}.
 
 - {{ says("Auto") }}: Auto Setup moves a channel's 0 V line when that lets the waveform be drawn bigger.
 - {{ says("Keep 0 V") }}: each channel keeps its 0 V line where you placed it. Auto Setup changes only the volts per
