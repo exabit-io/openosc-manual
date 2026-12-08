@@ -1,10 +1,13 @@
-{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; src:include/openosc/decode/protocols/uart.hpp; src:src/decode/protocols/uart.cpp; src:src/decode/job.cpp; src:src/application/instruments/editor_keys.cpp; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/application/instruments/decoder_keys.cpp; src:src/decode/table_text.cpp; locales/en.json !#}
+{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; release:v0.23.6; src:src/decode/result.cpp; src:src/ui/components/decode_strip.cpp; src:include/openosc/decode/protocols/uart.hpp; src:src/decode/protocols/uart.cpp; src:src/decode/job.cpp; src:src/application/instruments/editor_keys.cpp; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/application/instruments/decoder_keys.cpp; src:src/decode/table_text.cpp; locales/en.json !#}
 **Serial**, or **UART**, sends data down one wire, one bit after another, with no clock wire. Both
 ends must agree on the speed. It is what an Arduino's serial monitor uses. Decode it to see whether your
 board is sending anything, and what.
 
 ::: {.callout .jargon}
-**Baud** is the speed of a serial line in bits per second. The usual values include 9600 and 115200.
+**Baud** is the speed of a serial line in symbols per second. On a line with two levels, one symbol is one bit, so the
+speed is in bits per second. The usual values include 9600 and 115200. At 115200 baud a byte with a start bit, eight data
+bits and a stop bit takes 10 bits, so the line carries at most 11,520 bytes a second, and fewer once the idle gaps
+between bytes are counted.
 :::
 
 ### Wiring
@@ -58,6 +61,12 @@ you reach the bytes at the end, eight to a line with their characters beside the
 The status column reads {{ says("ok") }} for a good byte. {{ says("PE") }} is a parity error,
 {{ says("FE") }} a framing error and {{ says("BRK") }} a break, a line held low for longer than a
 character.
+
+### See each byte on the wave
+
+Set {{ says("View") }} to {{ says("Wave + annotations") }} to see the bytes on the waveform. Each character is
+labelled in its own part of the wave, from its start to the end of its frame, so the idle gaps between characters
+stay visible. A 9-bit value shows three hex digits. A character too narrow for a label is marked by a tick only.
 
 ### When it reads rubbish
 

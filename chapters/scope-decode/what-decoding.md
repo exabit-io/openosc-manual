@@ -1,4 +1,4 @@
-{#! sources: wiki:Protocol-Decoders; src:src/application/data_display.cpp; src:include/openosc/decode/protocols/uart.hpp; src:src/application/instruments/scope_keys.cpp; src:src/ui/editors/decoder_properties.cpp; src:src/application/instruments/decoder_keys.cpp; src:src/decode/table_text.cpp; src:include/openosc/decode/settings.hpp; locales/en.json; screenshots decode-panel, decode-table !#}
+{#! sources: wiki:Protocol-Decoders; release:v0.23.6; src:src/ui/components/decode_strip.cpp; src:src/application/data_display.cpp; src:include/openosc/decode/protocols/uart.hpp; src:src/application/instruments/scope_keys.cpp; src:src/ui/editors/decoder_properties.cpp; src:src/application/instruments/decoder_keys.cpp; src:src/decode/table_text.cpp; src:include/openosc/decode/settings.hpp; locales/en.json; screenshots decode-panel, decode-table !#}
 Chips talk to each other by switching a wire between high and low very fast. On the screen that is
 a row of square wiggles. A **decoder** reads the wiggles and shows you the numbers being sent. Use
 it when a gadget you are building does not respond and you want to see what is really on the wire.
@@ -42,14 +42,15 @@ The {{ says("View") }} row chooses what you see:
 |---|---|
 | {{ says("Decoder only") }} | A table of the decoded data. This is the starting choice |
 | {{ says("Split") }} | The waveform above, the table below |
-| {{ says("Wave + annotations") }} | The waveform with the values written underneath |
+| {{ says("Wave + annotations") }} | The waveform, with each item's value written on its own part of it |
 
 {{ shot("decode-table", "The split view with made-up test data: waveforms above, decoded rows below, the arrow on the selected row. On your instrument the four labels at the bottom read Protocol, View, Jump (HOLD only while running) and Scope, not the oscilloscope labels drawn here.") }}
 
 In the table, each row is one item: a run of characters, a transaction or a frame, depending on the
 protocol. The first column is the time, then an identifier where the
 protocol has one ({{ says("--") }} where it has none), the data in hex, and a status. {{ says("ok") }}
-means nothing was wrong with it.
+means the decoder found no error in that item, in the part of the signal that was captured. It says nothing about
+transactions outside the record.
 
 ### Keys on the table and split views
 

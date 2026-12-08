@@ -1,4 +1,4 @@
-{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; src:include/openosc/decode/protocols/onewire.hpp; src:src/decode/job.cpp; docs/DECODER_RS485_DMX512.md; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/decode/table_text.cpp; locales/en.json !#}
+{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; src:include/openosc/decode/protocols/onewire.hpp; src:include/openosc/decode/protocols/ws2812.hpp; src:src/decode/job.cpp; docs/DECODER_RS485_DMX512.md; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/decode/table_text.cpp; locales/en.json !#}
 Choose any of these as {{ says("Protocol") }} in the decoder panel. See
 {{ ref("scope-decode/what-decoding", "What a decoder does") }} for the views and keys. Each paragraph
 says what the bus is and which settings matter.
@@ -62,7 +62,10 @@ transaction, starting at a reset pulse. The identifier is the ROM command sent a
 bytes that follow are in the data column.
 
 **WS2812** is the signal for chains of colour LEDs. Probe the data input (DIN). Each row is one LED, with
-its number and its green, red and blue bytes, in that order.
+its number and its green, red and blue bytes, in that order. The decoder takes a low of 50 µs or more as the reset that
+ends one refresh cycle. A WS2812B-V5 strip latches only after 280 µs of low, so on such a strip a low of 50 to 280 µs
+inside a refresh cycle starts a new count in the decoder while the LEDs keep shifting. Rows after that low may not match
+the LEDs.
 
 **IR remote** decodes the signal of an infrared receiver wired to a channel, in the NEC format. Each row
 shows the address and command, or a repeat.
