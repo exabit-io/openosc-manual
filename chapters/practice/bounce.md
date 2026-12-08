@@ -33,7 +33,7 @@ capacitor is added in the second part, after the first part is built and measure
 
 1. Set the channel 1 probe to X10, as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Its input is in
    parallel with R1, so X10 changes the node least. Then check the node: select DC volts and check the three things in
-   {{ ref("dmm-first/battery", "Measure a battery") }} first. With the button
+   {{ ref("dmm-first/battery#check", "Measure a battery") }} first. With the button
    released, the node reads close to the battery's voltage. With the button pressed, it reads close to zero. When the
    button is pressed, {{ c.pressed_current }} flows through R1 and the button.
 2. Halfway between the node's two levels is {{ c.half }}. That is the trigger level to use.
@@ -52,7 +52,7 @@ capacitor is added in the second part, after the first part is built and measure
 ### Build it: the second part
 
 1. Disconnect the battery. Press the button once and let it go, so that the node empties. Select DC volts and check the three
-   things in {{ ref("dmm-first/battery", "Measure a battery") }}, then check that the node reads close to 0 V. Then put **C1** across the button: between
+   things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, then check that the node reads close to 0 V. Then put **C1** across the button: between
    the node and the ground row. It is a ceramic capacitor, so either leg can go to either row. Check its mark against the parts list. A ceramic capacitor can be a fifth away
    from its mark, so the rise in the second part can be a fifth slower or faster than the figure.
 2. Connect the battery again, and clip the probe to the node as before.

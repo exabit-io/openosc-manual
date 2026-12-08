@@ -40,7 +40,7 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
 1. Before you measure, turn both channels on, and set the channel 2 probe to X10, as in
    {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Set both channels to DC coupling, as in
    {{ ref("scope-controls/vertical", "Open the channel panel") }}: on AC the steady voltages and the thresholds are lost.
-   Then select DC volts and check the three things in {{ ref("dmm-first/battery", "Measure a battery") }} before the probes
+   Then select DC volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }} before the probes
    touch the chip: pins 4 and 8 at the +9 V rail, pin 1 at the ground row.
 2. Auto Setup has nothing to fit while both channels are flat, so set the scales by hand. Set the volts per division
    so that the 9 V supply fits the grid: {{ ref("scope-controls/vertical", "Volts per division") }}. Set the time per
@@ -57,7 +57,7 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
    tap gives one pulse of that length. Holding the button longer than the pulse keeps the output high until you let go,
    and the pulse then lasts as long as your hold.
 5. Watch the timing capacitor. First disconnect the battery. Select DC volts and check the three things in
-   {{ ref("dmm-first/battery", "Measure a battery") }}, and check that C1 reads close to 0 V, as in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that C1 reads close to 0 V, as in
    {{ ref("practice/building", "Stay safe while you build") }}. Then move the channel 2 probe from pin 2 to the junction of
    R2, C1 and pins 6 and 7, and connect the battery last. Trigger on
    channel 1 on the rising edge, as in {{ ref("scope-trigger/edge", "The edge trigger") }}, because channel 2 no longer

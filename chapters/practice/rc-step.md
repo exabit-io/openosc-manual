@@ -124,7 +124,7 @@ much.
 Replace **R1** with a larger resistor from the resistor pack. First follow the steps in
 {{ ref("practice/building", "Stay safe while you build") }}: unclip the generator's signal lead, hold another resistor of
 {{ c.drain_r }} across C1 for {{ c.drain }}, and select DC volts and check the three things in
-{{ ref("dmm-first/battery", "Measure a battery") }} before you check that C1 reads close to 0 V. Then change R1, connect
+{{ ref("dmm-first/battery#check", "Measure a battery") }} before you check that C1 reads close to 0 V. Then change R1, connect
 the generator last, and work out the new time constant first, before you measure the time to reach
 {{ c.one_tau_share }} again.
 :::

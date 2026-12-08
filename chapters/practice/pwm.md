@@ -56,13 +56,13 @@ guide, and check them against your own parts.
    division so that the climb, which takes about {{ c.five_tau }}, fits across the screen. Then empty C1. Follow the
    steps in {{ ref("practice/building", "Stay safe while you build") }}: unclip the generator's signal lead, hold a
    resistor of {{ c.drain_r }} across C1 for {{ c.drain }}, and check with DC volts that C1 reads close to 0 V. Select DC
-   volts and check the three things in {{ ref("dmm-first/battery", "Measure a battery") }} first. Take the resistor away,
+   volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Take the resistor away,
    and clip the generator's signal lead back on, with the trigger armed. The capacitor climbs, and the armed trigger
    catches the climb.
 5. Read the steady level with the multimeter on DC volts, as in
    {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. Check the three things in
-   {{ ref("dmm-first/battery", "Measure a battery") }} before the probes touch anything: the top left reads DC, the unit
-   is V, and the hint reads COM+V. The black lead goes to the ground row, and the red lead to the middle row. Wait
+   {{ ref("dmm-first/battery#check", "Measure a battery") }} before the probes touch anything: the top left reads {{ says("DC") }}, the unit
+   is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. The black lead goes to the ground row, and the red lead to the middle row. Wait
    {{ c.five_tau }} after any change of duty before you read. Turn the meter's statistics on, as in
    {{ ref("dmm-tools/statistics", "Statistics") }}, and read the average once it settles. The steady level is the low
    level plus the duty times the difference between high and low, give or take the ripple. Write the duty as a
@@ -91,7 +91,7 @@ guide, and check them against your own parts.
 - **C1 is warm, or smells.** Disconnect the generator at once. It is probably the wrong way round. Before you replace
   it, follow the steps in {{ ref("practice/building", "Stay safe while you build") }}: unclip the generator's signal lead,
   hold a resistor of {{ c.drain_r }} across C1 for {{ c.drain }}. Select DC volts and check the three things in
-  {{ ref("dmm-first/battery", "Measure a battery") }}, and check that it reads close to 0 V. Then replace it, and check its
+  {{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that it reads close to 0 V. Then replace it, and check its
   stripe before you start again.
 
 ::: {.callout .try}

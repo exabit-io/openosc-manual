@@ -81,7 +81,8 @@ panel, which starts at 25.0 °C for a manual junction. The temperature section e
   function instead, as in {{ ref("dmm-functions/dc-voltage", "DC voltage") }}.
 
 ::: {.callout .try}
-Measure the battery first, on DC volts. Then disconnect the battery, put a 10 kΩ resistor and a 100 Ω resistor in series
+Measure the battery first, on DC volts, with the three checks in
+{{ ref("dmm-first/battery#check", "Measure a battery") }}. Then disconnect the battery, put a 10 kΩ resistor and a 100 Ω resistor in series
 across its terminals, and connect the battery again last. Measure across the 100 Ω resistor only, in millivolts, with the three
 checks of step 3. That is a small share of the battery's voltage. The second reading is a small fraction of the first, and the
 millivolt range shows its digits. Write down which function you used for each reading.
