@@ -30,8 +30,8 @@ frequency response as 40 Hz to 1 kHz (page 32). The RMS value is a size, so it i
 for the same resistor in both cases, and the manufacturer gives its frequency figures only for the band above.
 
 ::: {.callout .jargon}
-**RMS** stands for root mean square. For a steady DC voltage it is the same as the voltage itself. For an AC
-voltage it is the DC voltage that delivers the same heating power.
+**RMS** stands for root mean square. For a steady DC voltage it is the size of the voltage, without its sign. For an
+AC voltage it is the steady voltage that heats the same resistor just as much.
 :::
 
 ### How to measure
