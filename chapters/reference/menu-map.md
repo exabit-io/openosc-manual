@@ -124,7 +124,7 @@ Oscilloscope panels
 ├── Measurements ...................... channel readouts, Measure over [Screen | Full record]
 ├── Cursors ........................... Channel, Time cursors, Voltage cursors
 ├── Layout ............................ the order of the waveform, the readouts and the soft keys
-├── Colors ............................ Scheme, Element, Reset element, Reset all
+├── Colors ............................ Scheme, Element (Cursors: both pairs of cursors), Reset element, Reset all
 ├── Acquisition ....................... Time / div, Record memory, Captured, Sample rate,
 │                                        Rolling, Deep memory
 ├── Analyze →
