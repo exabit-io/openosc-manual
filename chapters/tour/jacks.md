@@ -91,7 +91,7 @@ port, and it connects the instrument to a computer.
 
 ::: {.callout .safety}
 The USB port is {{ ref("safety/usb-not-isolated", "not isolated") }} from the measurement inputs. While the instrument is connected to a computer,
-the probe ground and the inputs are tied to the computer's USB ground. Measuring a circuit with another
+the ground clips of both probes are joined to the computer's USB ground. Measuring a circuit with another
 ground potential, such as mains-powered equipment, a car or anything not floating, can short that
 potential through the instrument and the computer: it can damage both and is dangerous. For such
 measurements, unplug the USB cable and run on battery, or use a USB isolator. Never measure mains

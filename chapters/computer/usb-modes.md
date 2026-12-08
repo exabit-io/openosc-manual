@@ -7,8 +7,8 @@ controller** setting decides whether the data side is switched on, and when.
 to anything other than a computer.
 
 ::: {.callout .safety}
-**The USB port is not isolated from the measurement inputs.** While the instrument is connected to a computer, the probe ground
-and the inputs are tied to the computer's USB ground. Measuring a circuit with another ground potential, such as
+**The USB port is not isolated from the measurement inputs.** While the instrument is connected to a computer, the ground clips
+of both probes are joined to the computer's USB ground. Measuring a circuit with another ground potential, such as
 mains-powered equipment, a car or anything not floating, can short that potential through the instrument and the computer: it
 can damage both and is dangerous. For such measurements, unplug the USB cable and run on battery, or use a USB isolator.
 Never measure mains voltages with the USB cable connected.
@@ -23,7 +23,7 @@ Open {{ menu("Settings", "Files & USB", "USB controller") }}. The row offers thr
 | Choice | What it does | When to use it |
 |------------|----------------------------------------------|----------------------------------------|
 | **Enabled** | USB data is on, in the 200/100 performance profile. | The default. Use it when a program on the computer must reach the instrument. |
-| **Disabled** | The application's USB data controller is off. The cable still connects power and ground, so Disabled does not isolate the instrument: the probe ground and the inputs stay tied to the computer's USB ground. | When you want the USB data link off, for example to stop a program reaching the instrument. |
+| **Disabled** | The application's USB data controller is off. The cable still connects power and ground, so Disabled does not isolate the instrument: the ground clips of both probes stay joined to the computer's USB ground. | When you want the USB data link off, for example to stop a program reaching the instrument. |
 | **Auto** | The instrument switches the data controller on when a computer is there, and off when none is. | When you connect to a computer now and then and do not want the controller running in between. |
 
 USB data works only in the **200/100** performance profile. {{ ref("scope-controls/performance", "Performance profiles") }}

@@ -9,8 +9,8 @@ computer to drive it.
 {{ ref("computer/usb-modes", "USB modes") }}.
 
 ::: {.callout .safety}
-Remote control does not change the USB isolation rule. While the instrument is on a computer, its probe ground and inputs
-are tied to the computer's USB ground. {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} gives the rule.
+Remote control does not change the USB isolation rule. While the instrument is on a computer, the ground clips of both
+probes are joined to the computer's USB ground. {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} gives the rule.
 :::
 
 ### How the computer connects

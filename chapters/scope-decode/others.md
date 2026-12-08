@@ -24,17 +24,17 @@ channels is negative while the line is idle, set {{ says("Polarity") }} to
 **Connecting to an RS-485 pair.** The probe ground clips set the reference for both channels, and they
 are connected to each other inside the instrument.
 
-1. Connect the **CH1 tip to Data+** and the **CH2 tip to Data−**.
-2. Connect **both ground clips to one verified common signal reference** of the bus. This is the signal
-   common of the transceiver you measure at, or the DMX512 data link common. **Verify it with a meter
-   before you clip on.** Never clip a ground lead to Data+ or Data−. The clip would short that line to
-   the instrument's ground.
-3. Check that each line's voltage to that reference stays within the instrument's rated input range for
-   the probe and V/div in use ({{ ref("safety/limits", "What the inputs can take") }}). EIA-485 allows
-   −7 V to +12 V of common mode, so measure Data+ and Data− against the reference first.
-4. Measure low-voltage circuits only. If there is no safe common reference, or the equipment is mains
+1. Measure low-voltage circuits only. If there is no safe common reference, or the equipment is mains
    powered and its common may float, use an **isolated RS-485 receiver**. Measure its logic output with
    {{ says("Receiver RO on CH1/CH2") }} as the source, on one channel.
+2. Find **one verified common signal reference** of the bus. This is the signal common of the transceiver
+   you measure at, or the DMX512 data link common. **Verify it with a meter** before any probe goes on.
+3. With the meter, measure Data+ and Data− against that reference. Each must stay within the instrument's
+   rated input range for the probe and V/div in use ({{ ref("safety/limits", "What the inputs can take") }}).
+   EIA-485 allows −7 V to +12 V of common mode.
+4. Connect **both ground clips** to that reference. Never clip a ground lead to Data+ or Data−. The clip
+   would short that line to the instrument's ground.
+5. Connect the **CH1 tip to Data+** and the **CH2 tip to Data−**.
 
 A USB connection ties the instrument's ground to the computer's ground. Check the reference with the
 intended USB connection in place before attaching the probes.

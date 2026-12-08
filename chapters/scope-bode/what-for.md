@@ -41,7 +41,7 @@ CH1 and its output on CH2. The result is one point on the plot for each frequenc
 
 ::: {.callout .safety}
 The USB port is not isolated from the measurement inputs. While the instrument is connected to a computer,
-the probe ground and the inputs are tied to the computer's USB ground. For a circuit that is not floating,
+the ground clips of both probes are joined to the computer's USB ground. For a circuit that is not floating,
 unplug the USB cable and run on battery. Read {{ ref("safety/usb-not-isolated", "the USB isolation section") }}
 before you connect a circuit.
 :::

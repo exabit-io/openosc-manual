@@ -10,7 +10,7 @@ The reasons:
 - The ground clips of the two oscilloscope probes are joined to each other. In the manufacturer's
   words: "The ground line between the two channels is the same, and during measurements, the ground
   clip is always grounded or connected to the same potential."
-- With the USB cable plugged into a computer, the probe ground and the inputs are tied to the
+- With the USB cable plugged into a computer, the ground clips of both probes are joined to the
   computer's ground. See {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 
 ::: {.callout .jargon}
