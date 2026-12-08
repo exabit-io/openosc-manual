@@ -352,7 +352,8 @@ parts:
             open:
               - "No picture of the Settings rows: the emulator does not reach them. The steps name the rows and follow the source and the wiki. The on-screen texts are checked against locales/en.json, not against a picture."
               - "The wiki gives time figures (for example about 15 s for Hardware zero, and 300 s without an answer to a gain prompt). The source does not confirm them here, so they are left out."
-              - "ZT-706S, Interleave offset page: the wiki says it has not been tested on a ZT-706S."
+              - "ZT-706S, Interleave offset: the wiki says the page that sets it by hand has not been tested on a ZT-706S, and no source reports the measurement run on one."
+              - "Gain: that the probe's ground clip stays on the source's negative side while only the tip moves is ordinary practice built on the ground clip's role, not a step the wiki spells out."
 
   - title: When something goes wrong
     chapters:

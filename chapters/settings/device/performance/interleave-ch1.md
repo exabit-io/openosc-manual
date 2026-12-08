@@ -1,4 +1,5 @@
 {#! fingerprint: 1401af1b0a10558f !#}
+{#! open: ZT-706S, Interleave CH1 row: that it reads active, never 'active uncal.', is from the source; not seen on an instrument. !#}
 {#! sources: src:src/ui/settings/catalog.cpp; src:src/ui/settings/properties.cpp; src:include/openosc/acquisition/interleave.hpp; src:src/instrument/scope_capture.cpp; wiki:Performance-Profiles !#}
 Interleave CH1 makes channel 1 sample twice as fast. The oscilloscope has two converters (ADCs) that
 turn the signal into numbers. With interleave on, both take turns on channel 1.
@@ -37,14 +38,20 @@ The fastest rates are 200 MS/s in 200/100, 280 MS/s in 280/140 and 180 MS/s in 3
 per division the rates are slower, as usual.
 
 The row shows what is in force, and it starts with the mode: `On` or `Auto`. It reads `On, active` when
+{% if board.id == "zt706s" %}
+interleave runs. When a condition is missing, it reads `On, waits:` and names it, for
+example `On, waits: CH2 on`. In Auto the row reads `Auto, active` or `Auto, waits:` in the same way.
+{% else %}
 interleave runs with a measured offset for the running profile. It reads `On, active uncal.` when interleave runs
 and that offset has not been measured yet. When a condition is missing, it reads `On, waits:` and names it, for
 example `On, waits: CH2 on`. In Auto the row reads `Auto, active` or `Auto, waits:` in the same way.
+{% endif %}
 
 {% if board.id == "zt703s" %}On this model interleave is an addition by OpenOSC. The factory firmware
 does not use it, so treat it as experimental. Without a measured offset, the two converters can leave a
 fine comb on the trace. Measure the offset under {{ menu("Device", "Scope calibration", "Interleave offset") }}.
-{% else %}On this model the offset between the two converters can be set by hand under {{ menu("Device", "Scope calibration", "Interleave offset") }}.
+{% else %}On this model the offset between the two converters can be measured, or set by hand, under
+{{ menu("Device", "Scope calibration", "Interleave offset") }}.
 {% endif +%}
 
 **What can go wrong.**

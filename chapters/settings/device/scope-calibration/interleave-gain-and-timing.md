@@ -1,5 +1,6 @@
 {#! fingerprint: 7b89d4e8f7ade61a !#}
-{#! sources: src:src/ui/settings/catalog.cpp; src:src/application/interleave_match.cpp; src:src/calibration/interleave_match_wizard.cpp; src:src/calibration/interleave_match_file.cpp; src:src/instrument/scope_capture.cpp; src:src/instrument/interleave_match.cpp; src:locales/en.json; wiki:Calibration; wiki:Performance-Profiles !#}
+{#! open: ZT-703S, Interleave gain & timing: written from the source (three tones); wiki:Calibration still describes eleven tones up to 66 MHz. No picture. !#}
+{#! sources: src:src/ui/settings/catalog.cpp; src:src/application/interleave_match.cpp; src:src/calibration/interleave_match_wizard.cpp; src:src/calibration/interleave_match_file.cpp; src:src/instrument/scope_capture.cpp; src:src/instrument/interleave_match.cpp; src:include/openosc/calibration/interleave_match_wizard.hpp; src:locales/en.json; wiki:Calibration; wiki:Performance-Profiles; release:v0.23.11; release:v0.23.14; release:v0.23.15 !#}
 Interleave gain & timing matches the second converter to the first when channel 1 runs interleaved. The two
 converters can differ slightly in gain, which is how big their readings are, and in timing, which is when they
 sample. That difference shows in the trace as a spur, a small false peak. This row measures it with a sine wave and
@@ -27,7 +28,7 @@ record. A new profile takes effect after a restart.
   {{ says("Use CH1 Interleave, Auto and 10/25 ns") }}.
 - Enable RUN, and stop the instrument's own generator. Otherwise the screen says
   {{ says("Enable RUN and stop GEN / other operations") }}.
-- An external signal generator is needed: it gives a clean sine wave from 2 MHz to 66 MHz. The instrument's own
+- An external signal generator is needed: it gives clean sine waves of 2, 12 and 24 MHz. The instrument's own
   sine stops far lower (see {{ ref("reference/specifications", "Specifications") }}). The panel cannot check the
   generator.
 
@@ -40,25 +41,28 @@ too, then open the panel again.
 
 1. Hold {{ key("MENU") }} to open Settings and choose
    {{ menu("Device", "Scope calibration", "Interleave gain & timing") }}. Press {{ key("MENU") }}. The panel opens.
-2. The rows show the capture rate, for example 200 MS/s, and the progress of the measurement. The reference row
-   shows the frequency to apply, for example 2 MHz, and the notice says {{ says("Apply the requested sine to CH1") }}.
-   Feed a clean sine of that frequency into channel 1, below clipping, and press {{ key("MENU") }} on
-   {{ says("Measure tone") }}. The row shows {{ says("Measuring...") }} while it measures.
-3. Repeat for each tone. The first six fit the correction: 2, 12, 24, 39, 54 and 66 MHz. The next five check it:
-   6, 17, 31, 42 and 60 MHz. The progress row counts them as Fit 1/6 to 6/6, then Check 1/5 to 5/5.
-4. At the end, the review shows how many check tones passed, and the median improvement of the spur in dB. Press
-   {{ key("MENU") }} on {{ says("Save profile") }}. The screen says {{ says("Profile saved. Restart to apply.") }}.
-   Restart the instrument to apply it.
+2. The panel shows {{ says("Capture rate") }}, for example 200 MS/s, {{ says("Progress") }} and
+   {{ says("Reference frequency") }}, the frequency to apply, for example 2 MHz. The notice says
+   {{ says("Apply the requested sine to CH1") }}. Feed a clean sine of that frequency into channel 1, below
+   clipping, and press {{ key("MENU") }} on {{ says("Measure tone") }}. The row shows {{ says("Measuring...") }}
+   while it measures.
+3. Repeat for each tone. There are three: 2, 12 and 24 MHz. Progress counts them from `Fit 1/3` to `Fit 3/3`.
+4. After the 24 MHz tone the instrument fits the correction and checks it on its own, then shows the review.
+   Press {{ key("MENU") }} on {{ says("Save profile") }}. The screen says
+   {{ says("Profile saved. Restart to apply.") }}. Restart the instrument to apply it. The check covers these three
+   frequencies only.
 
 **If a tone fails.** The notice gives the reason, and you can measure that tone again:
 
-- {{ says("Need a clean sine. Check signal.") }}: the signal is noisy or distorted.
+- {{ says("Need a clean sine. Check signal.") }}: the signal is noisy or distorted. The instrument tries up to five
+  fresh captures before it says so. {{ says("Capture rate") }} then changes to {{ says("Sine error / limit") }},
+  with one figure for each converter, A and B. A figure above 1 means that converter's samples were refused.
 - {{ says("Check generator frequency.") }}: the frequency is not the one the page asks for.
 - {{ says("Check sine level and frequency.") }}: the input clips, or the signal is too small. Change the sine level
   or the CH1 scale.
 - {{ says("No fresh capture. Retry.") }}: no new capture arrived. Check that RUN is on, then measure the tone again.
 
-If the fit or the check fails, the panel shows {{ says("Calibration failed") }}, with the reason
+If the fit or the check after the third tone fails, the panel shows {{ says("Calibration failed") }}, with the reason
 ({{ says("Fit exceeds calibration limits.") }} or {{ says("Profile failed the tone checks.") }}). Cancel is then the only
 choice, and nothing is saved.
 

@@ -97,6 +97,7 @@ Settings
         │   ├── Offset ................ ±16 codes, in 0.1 steps
         │   ├── In force .............. shown
         │   ├── Saved ................. shown
+        │   ├── Start measurement ..... action (measure with CH1 grounded)
         │   ├── Save .................. action
         │   ├── Cancel ................ action
         │   └── Reset to factory ...... action
