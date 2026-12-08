@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (onewire); tools/circuits.py (onewire facts, read from circuits/sketches/onewire/onewire.ino); book: The Art of Electronics, third edition, section 15.8.1, page 1079 (read for the citation; nothing is copied); this manual: scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-controls/vertical, scope-controls/zoom-pan, files/captures, safety/usb-not-isolated !#}
+{#! sources: circuits/circuits.yml (onewire); src:include/openosc/decode/protocols/onewire.hpp (its reset and presence limits); tools/circuits.py (onewire facts, read from circuits/sketches/onewire/onewire.ino); book: The Art of Electronics, third edition, section 15.8.1, page 1079 (read for the citation; nothing is copied); this manual: scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-controls/vertical, scope-controls/zoom-pan, files/captures, safety/usb-not-isolated !#}
 {% set c = circuits["onewire"].facts %}
 A DS18B20 is a temperature sensor that talks on one wire. The board pulls that wire low to start each
 exchange, and the sensor answers on the same wire. The board sends commands and reads back the sensor's
@@ -40,11 +40,11 @@ first, and run the instrument on its battery, with its USB cable out, for every 
 1. Set the volts per division so that the whole swing of the data wire, from its low level to its high one,
    fills most of the screen, as in {{ ref("scope-controls/vertical", "Vertical") }}. Set the time per division so
    that a whole exchange fits, as in {{ ref("scope-controls/horizontal", "Time per division") }}. The reset alone
-   lasts {{ c.reset }}.
-2. Set the trigger to a pulse that is low for longer than a reset, as in
+   lasts at least {{ c.reset }}.
+2. Set the trigger to a pulse that is low for longer than the sensor's answer, as in
    {{ ref("scope-trigger/advanced", "Pulse width") }}: polarity {{ says("Negative") }}, time
    {{ says("More than") }} with the lower limit at {{ c.reset_limit }}, and the level in the middle of the swing.
-   The sensor's answer is shorter, so only the reset fires.
+   The sensor's answer is shorter than the limit, and the reset is at least {{ c.reset }}, so only the reset fires.
 3. Choose {{ says("Normal") }} mode, as in {{ ref("scope-trigger/modes", "The trigger modes") }}. The trigger fires
    at the end of the reset, so set the pretrigger, as in {{ ref("scope-trigger/pretrigger", "Pretrigger") }}, so
    that the reset is still on the screen to the left of the trigger point.

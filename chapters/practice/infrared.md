@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (infrared); circuits/parts.yml (a-nano, u-irrx, c-100n); tools/circuits.py (infrared_facts, draw_infrared); openosc/src/decode/protocols/ir.cpp and openosc/include/openosc/decode/protocols/ir.hpp (only the NEC format is decoded; other formats give fragment rows); safety/usb-not-isolated; this manual: practice/building, scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-first/probe, scope-first/auto-setup, scope-measure/cursors, files/screenshots !#}
+{#! sources: circuits/circuits.yml (infrared); circuits/parts.yml (a-nano, u-irrx, c-100n); tools/circuits.py (infrared_facts, draw_infrared); openosc/src/decode/protocols/ir.cpp and openosc/include/openosc/decode/protocols/ir.hpp (only the NEC format is decoded; other formats give fragment rows; the frame periods of 108 and 110 ms are given there); safety/usb-not-isolated; this manual: practice/building, scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-first/probe, scope-first/auto-setup, scope-measure/cursors, files/screenshots !#}
 {% set c = circuits["infrared"].facts %}
 A remote control sends each key as short bursts of infrared light, switched on and off at about {{ c.carrier }}. A
 receiver on the breadboard turns those bursts into a signal you can see. The receiver's output stays high when there is
@@ -13,7 +13,7 @@ instrument decodes one format of infrared code into an address and a command.
 
 {{ bom("infrared") }}
 
-You also need a remote control, both probes and the ground clips, as in
+You also need a remote control that sends the NEC format, both probes and the ground clips, as in
 {{ ref("practice/building", "How to build a circuit") }}. The instrument's USB port is not isolated. Read
 {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} before you connect a computer to anything here.
 
@@ -38,20 +38,23 @@ You also need a remote control, both probes and the ground clips, as in
    pointed at the receiver, the line is flat, and Auto Setup has nothing to fit. Set the volts per division by hand so
    that the {{ c.supply }} level is on the screen, because Auto Setup needs a moving picture to fit. The output stays high,
    near the supply.
-2. Set the time per division so that a whole frame of about {{ c.frame }} fits, as in
-   {{ ref("scope-controls/horizontal", "Time per division") }}. Set the mode to {{ says("Single") }}, as in
+2. Set the time per division to 20 ms, so that the ten divisions hold more than one frame, as in
+   {{ ref("scope-controls/horizontal", "Time per division") }}. A frame takes about {{ c.frame }}, and a held key sends
+   the next frame a fixed time after the first one starts, so one record must hold both. Set the mode to {{ says("Single") }}, as in
    {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. Set the trigger to channel 1 on the falling edge, at the
    middle of the swing, halfway between the high and low levels. Set the pretrigger so that the leader stays on the
    screen: {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. To catch the leader alone, a pulse-width
    trigger does the job: polarity negative, time more than {{ c.leader_limit }}, as in
    {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}.
-3. Point the remote at the receiver and press one key. The scope catches the frame. It starts with a leader: a low burst
-   of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. Each bit starts with a burst of about
+3. Point the remote at the receiver, press one key and hold it for about half a second. The scope catches the first
+   frame, and the first repeat is in the same record. Each whole frame starts with a leader: a low burst
+   of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. A repeat has a shorter space. Each bit starts with a burst of about
    {{ c.bit_low }}. Use two cursors on the leader, as in {{ ref("scope-measure/cursors", "Cursors") }}, to read it.
 4. Decode the frame. Open the decoder, set the protocol to {{ says("IR remote") }}, and set the channel to channel 1: see
    {{ ref("scope-decode/what-decoding", "Open the decoder") }} and {{ ref("scope-decode/others", "The other decoders") }}.
-   Each decoded row shows the address and the command, in hexadecimal. Hold the key, and the rows after the first say
-   repeat.
+   Each whole frame row shows the address and the command, in hexadecimal. A short repeat shows as a row marked
+   repeat, with no bytes. A remote that sends the whole code again shows another whole frame, with the same address
+   and command.
 5. Save the picture with the decoded rows as a screenshot: {{ ref("files/screenshots", "Screenshots") }}.
 
 ### When it goes wrong
@@ -61,13 +64,15 @@ You also need a remote control, both probes and the ground clips, as in
 - **The decoder shows nothing, although the bursts are on the screen.** Check that the protocol is the infrared one and that
   its channel is channel 1. The decoder reads only the NEC format. A remote in another format shows only a fragment row,
   with no address or command.
+- **Only one frame shows, although the key is held.** The record is too short for the next frame, which starts a fixed time
+  after the first. Set the time per division to 20 ms, as in step 2.
 - **Decoded rows show a check failure, or the frames do not line up.** The light is too strong or too weak, or the remote's
   batteries are low. Point the remote straight at the receiver, and move the receiver away from lamps and sunlight.
 - **The output is noisy even with no remote.** C1 is missing. Put it across the supply, as close to the receiver as you can.
 
 ::: {.callout .try}
-Hold a key. The first row shows the address and the command, and the rows after it say repeat and carry no bytes. Why
-might a remote send a short repeat instead of the whole code again?
+Hold a key and count the rows in the record. Does your remote send a short repeat, or the whole code again? Why might
+a remote choose one or the other?
 :::
 
 This circuit has no book citation. For the format and the other decoders, see
