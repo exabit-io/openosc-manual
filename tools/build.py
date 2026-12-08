@@ -35,6 +35,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import circuits  # noqa: E402
+import front  # noqa: E402
 import fonts  # noqa: E402
 import inventory  # noqa: E402
 import openosc  # noqa: E402
@@ -185,7 +186,7 @@ class Book:
             "prerelease": bool(openosc.lock().get("prerelease")),
             "year": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).year,
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
-            "place": self.place,
+            "place": self.place, "front": self.front,
             "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite, "the_book": self.book,
             # How many circuits there are to build: one per section (the serial section has three drawings).
             "circuit_count": len({entry.get("section", name) for name, entry in self.circuits.items()
@@ -252,6 +253,15 @@ class Book:
             fail(f"{self.current_file}: place({name!r}) is marked twice in this section")
         self.places.add(ident)
         return f"[]{{#{ident}}}"
+
+    def front(self, caption):
+        """Our own drawing of the front of the instrument, as a numbered figure (tools/front.py): the screen,
+        the keys and the jacks with the words the case carries, from `front_panel` and `markings` in the board
+        file. Only for a board whose front was read off an instrument: {% if board.front_panel is defined %}."""
+        drawing = front.svg(self.board).replace(
+            "<svg ", f'<svg role="img" aria-label="{html.escape(front.alt(self.board), quote=True)}" ', 1)
+        return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
+                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
 
     # ---- practice circuits (circuits/*.yml, tools/circuits.py) ------------------------------------
 
