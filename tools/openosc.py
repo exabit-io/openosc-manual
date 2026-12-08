@@ -5,7 +5,12 @@
   otherwise                       clone the release pinned in openosc.lock into ./openosc and apply patches/
 
   python3 tools/openosc.py                # prepare the checkout and print its path, version and commit
-  python3 tools/openosc.py --pin v0.24.0  # point openosc.lock at another tag (then rebuild and read the work list)
+  python3 tools/openosc.py --pin v0.24.0  # point openosc.lock at another tag (then rebuild and run tools/release.py)
+  python3 tools/openosc.py --latest       # the newest release tag of the repository, and whether the lock is behind
+
+openosc.lock names the release the manual is built against: the tag, its commit, the wiki's commit at the
+time of pinning and the names of the release's files. openosc.accepted.json names the release the text was
+last brought into line with; tools/release.py lists what lies between the two.
 
 patches/ holds changes the manual needs that OpenOSC has not merged yet. A patch that is already in the
 checkout is skipped, so the file can stay until the pinned release contains it.
@@ -15,10 +20,14 @@ from functools import cache
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
+import sys
+import urllib.request
 
 REPO = Path(__file__).resolve().parents[1]
 LOCK = REPO / "openosc.lock"
+ACCEPTED = REPO / "openosc.accepted.json"
 
 
 def git(path, *arguments, check=True):
@@ -34,6 +43,75 @@ def apply_patches(path):
         git(path, "apply", str(patch))
 
 
+def lock():
+    return json.loads(LOCK.read_text())
+
+
+def accepted():
+    return json.loads(ACCEPTED.read_text())
+
+
+def have(path, repository, commit):
+    """Make `commit` readable in the checkout at `path`: a shallow fetch of that one commit when it is not there."""
+    if git(path, "cat-file", "-e", f"{commit}^{{commit}}", check=False).returncode != 0:
+        git(path, "fetch", "--quiet", "--depth", "1", repository, commit)
+
+
+def wiki_repository():
+    return re.sub(r"(\.git)?$", ".wiki.git", lock()["repository"], count=1)
+
+
+@cache
+def wiki():
+    """A clone of the project's wiki, the main source of the manual's facts: OPENOSC_WIKI, or ./openosc-wiki.
+    Nothing is checked out at a fixed commit; callers read pages with `git show <commit>:<Page>.md`."""
+    given = os.environ.get("OPENOSC_WIKI")
+    path = Path(given).resolve() if given else REPO / "openosc-wiki"
+    if not (path / ".git").exists():
+        subprocess.run(["git", "clone", "--quiet", wiki_repository(), str(path)], check=True)
+    for commit in {lock().get("wiki"), accepted().get("wiki") if ACCEPTED.exists() else None} - {None}:
+        if git(path, "cat-file", "-e", f"{commit}^{{commit}}", check=False).returncode != 0:
+            git(path, "fetch", "--quiet", "origin")
+    return path
+
+
+def numbers(tag):
+    """v0.23.19 -> (0, 23, 19); None for a tag that is not a release."""
+    match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", tag)
+    return tuple(map(int, match.groups())) if match else None
+
+
+def tags():
+    """Every release tag of the repository, oldest first, with the commit each one points at."""
+    listing = subprocess.run(["git", "ls-remote", "--tags", lock()["repository"]], check=True, capture_output=True,
+                             text=True).stdout.split()
+    commits = dict(zip(listing[1::2], listing[0::2]))
+    found = {}
+    for ref, commit in commits.items():
+        tag = ref[len("refs/tags/"):].removesuffix("^{}")
+        if numbers(tag):
+            found[tag] = commits.get(f"refs/tags/{tag}^{{}}", commit)  # An annotated tag: the commit, not the tag object.
+    return dict(sorted(found.items(), key=lambda item: numbers(item[0])))
+
+
+def github(path):
+    """A public GitHub API document about the firmware's repository, or None when it cannot be had."""
+    name = re.match(r"https://github\.com/([^/]+/[^/]+?)(\.git)?$", lock()["repository"])
+    if not name:
+        return None
+    request = urllib.request.Request(f"https://api.github.com/repos/{name.group(1)}/{path}",
+                                     headers={"User-Agent": "openosc-manual-tools", "Accept": "application/vnd.github+json"})
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")  # CI: a higher request limit.
+    if token:
+        request.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(request, timeout=30) as reply:
+            return json.load(reply)
+    except OSError as error:
+        print(f"openosc: {request.full_url}: {error}", file=sys.stderr)
+        return None
+
+
 @cache
 def root():
     """The firmware checkout: OPENOSC_ROOT, or ./openosc at the commit of openosc.lock with patches applied."""
@@ -43,18 +121,18 @@ def root():
         if "--board" not in (path / "scripts/emulator.py").read_text():
             raise SystemExit(f"openosc: {path} has no scripts/emulator.py --board: apply patches/ to it")
         return path
-    lock = json.loads(LOCK.read_text())
+    pinned = lock()
     path = REPO / "openosc"
     if not (path / ".git").exists():
-        subprocess.run(["git", "-c", "advice.detachedHead=false", "clone", "--quiet", "--depth", "1", "--branch", lock["ref"],
-                        lock["repository"],
+        subprocess.run(["git", "-c", "advice.detachedHead=false", "clone", "--quiet", "--depth", "1", "--branch", pinned["ref"],
+                        pinned["repository"],
                         str(path)], check=True)
-    if git(path, "rev-parse", "HEAD").stdout.strip() != lock["commit"]:
+    if git(path, "rev-parse", "HEAD").stdout.strip() != pinned["commit"]:
         git(path, "checkout", "--quiet", ".")  # Drop applied patches before moving to another release.
-        git(path, "fetch", "--quiet", "--depth", "1", "origin", "tag", lock["ref"])
-        git(path, "checkout", "--quiet", "--detach", lock["commit"])
-    if git(path, "rev-parse", "HEAD").stdout.strip() != lock["commit"]:
-        raise SystemExit(f"openosc: {lock['ref']} is not {lock['commit']}: openosc.lock is out of date")
+        git(path, "fetch", "--quiet", "--depth", "1", "origin", "tag", pinned["ref"])
+        git(path, "checkout", "--quiet", "--detach", pinned["commit"])
+    if git(path, "rev-parse", "HEAD").stdout.strip() != pinned["commit"]:
+        raise SystemExit(f"openosc: {pinned['ref']} is not {pinned['commit']}: openosc.lock is out of date")
     apply_patches(path)
     return path
 
@@ -64,21 +142,31 @@ def version():
 
 
 def pin(ref):
-    lock = json.loads(LOCK.read_text())
-    listing = subprocess.run(["git", "ls-remote", lock["repository"], f"refs/tags/{ref}^{{}}", f"refs/tags/{ref}"],
-                             check=True, capture_output=True, text=True).stdout.split()
-    if not listing:
-        raise SystemExit(f"openosc: no tag {ref} in {lock['repository']}")
-    # An annotated tag is listed twice: the tag object, and `<ref>^{}` with the commit it points at.
-    commits = dict(zip(listing[1::2], listing[0::2]))
-    lock.update(ref=ref, commit=commits.get(f"refs/tags/{ref}^{{}}", commits[f"refs/tags/{ref}"]))
-    LOCK.write_text(json.dumps(lock, indent=2) + "\n")
+    """Point openosc.lock at a release: its commit, the wiki as it is now, and the names of the release's files."""
+    known = tags()
+    if ref not in known:
+        raise SystemExit(f"openosc: no release tag {ref} in {lock()['repository']}")
+    entry = lock()
+    entry.update(ref=ref, commit=known[ref])
+    entry["wiki"] = subprocess.run(["git", "ls-remote", wiki_repository(), "HEAD"], check=True, capture_output=True,
+                                   text=True).stdout.split()[0]
+    release = github(f"releases/tags/{ref}")
+    if release is None:
+        raise SystemExit(f"openosc: could not read the files of release {ref} from GitHub; nothing was changed")
+    entry["files"] = sorted(asset["name"] for asset in release["assets"])
+    LOCK.write_text(json.dumps(entry, indent=2) + "\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pin", metavar="TAG")
+    parser.add_argument("--latest", action="store_true", help="name the newest release; exit status 1 when the lock is older")
     arguments = parser.parse_args()
+    if arguments.latest:
+        newest = list(tags())[-1]
+        behind = numbers(newest) > numbers(lock()["ref"])
+        print(f"openosc: newest release {newest}, openosc.lock has {lock()['ref']}" + (": behind" if behind else ""))
+        sys.exit(1 if behind else 0)
     if arguments.pin:
         pin(arguments.pin)
     print(f"openosc: {root()}  version {version()}  commit {git(root(), 'rev-parse', '--short', 'HEAD').stdout.strip()}")

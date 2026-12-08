@@ -17,8 +17,8 @@ Two sources:
   python3 tools/shots.py --board zt706s --screens  # write every screen of the screen test to
                                                    # build/zt706s/screens/<name>.png and list the names
 
-Output: build/<board>/shots/<id>.png and shots.json (id, keys and SHA-256 of every picture: compare
-two versions' shots.json to see which screens changed).
+Output: build/<board>/shots/<id>.png and shots.json (id, keys, the file's SHA-256 and a hash of the picture
+alone: tools/release.py compares the pictures of two releases with it).
 """
 import argparse
 import hashlib
@@ -77,6 +77,21 @@ def recompress(path):
             body, written = zlib.compress(pixels, 9), True
         out.append(struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body)))
     path.write_bytes(b"".join(out))
+
+
+def pixels(path):
+    """A hash of a PNG's picture and nothing else: the same screen gives the same value whatever wrote or
+    compressed the file. tools/release.py compares it between releases."""
+    data = Path(path).read_bytes()
+    packed, offset = [], 8
+    while offset < len(data):
+        length, kind = struct.unpack_from(">I4s", data, offset)
+        if kind == b"IHDR":
+            packed.insert(0, data[offset + 8:offset + 8 + length])
+        elif kind == b"IDAT":
+            packed.append(data[offset + 8:offset + 8 + length])
+        offset += 12 + length
+    return hashlib.sha256(packed[0] + zlib.decompress(b"".join(packed[1:]))).hexdigest()[:32]
 
 
 def png(width, height, rows):
@@ -163,7 +178,7 @@ def take(board, only=None):
             recompress(target)
             source = {"keys": str(shot.get("keys", ""))}
         result[name] = target
-        index[name] = {**source, "sha256": hashlib.sha256(target.read_bytes()).hexdigest()}
+        index[name] = {**source, "sha256": hashlib.sha256(target.read_bytes()).hexdigest(), "pixels": pixels(target)}
     # Two ids with the same picture mean a key sequence did nothing: the text would describe a screen
     # the reader does not see.
     seen = {}

@@ -1,4 +1,4 @@
-{#! sources: src:build/zt706s/inventory.json (Settings rows and pages, both models); wiki:Menu-Map; src:locales/en.json !#}
+{#! sources: tools/inventory.py (the Settings rows and pages of both models, read from the firmware); wiki:Menu-Map; src:locales/en.json !#}
 Every panel and menu of the {{ board.label }}, as a tree. Read it from the top. A `→` marks a sub-page.
 Values in `[ ]` are the choices of a row. *action* runs when you press {{ key("MENU") }}, and "asks first"
 means a question comes up before anything changes.

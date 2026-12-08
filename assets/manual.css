@@ -89,7 +89,7 @@ figure { counter-increment: figure; }
 .callout.stub { border-color: #9aa5b3; background: repeating-linear-gradient(135deg, #f3f5f8, #f3f5f8 8px, #e9edf2 8px, #e9edf2 16px); }
 .callout.stub::before { content: "Not written yet"; color: var(--muted); }
 
-table { border-collapse: collapse; margin: 1em 0; width: 100%; font-size: 0.94em; break-inside: avoid; }
+table { border-collapse: collapse; margin: 1em 0; width: 100%; font-size: 0.94em; }
 th { text-align: left; font-weight: 700; border-bottom: 1.25pt solid var(--ink); padding: 0.35em 0.6em 0.35em 0; }
 td { border-bottom: 0.5pt solid var(--rule); padding: 0.35em 0.6em 0.35em 0; vertical-align: top; }
 ul { padding-left: 1.4em; margin: 0 0 0.85em; }
@@ -147,10 +147,13 @@ dd { margin: 0 0 0.4em 1.4em; }
   ol > li:first-child { break-after: avoid; }
   p, li { orphans: 2; widows: 2; }
   /* Long things may break across pages instead of leaving half a page empty before them: a printed
-     sketch or text drawing between its lines, a table of several pages between its rows. */
+     sketch or text drawing between its lines. */
   pre.wide { break-inside: auto; orphans: 4; widows: 4; }
-  .long-table table { break-inside: auto; }
-  .long-table tr { break-inside: avoid; }
+  /* A table breaks between its rows, never inside one, and its head stays with the first row. A table
+     that had to stay whole left its heading alone at the foot of the page before it whenever it was
+     longer than the room left (WeasyPrint 70 does not carry the heading over with it). */
+  tr { break-inside: avoid; }
+  thead { break-after: avoid; }
   /* A part's title page carries no running heads: they would still name the part before it. */
   h1.part { page: part; }
   p, li, dd { orphans: 3; widows: 3; }
