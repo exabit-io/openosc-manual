@@ -81,11 +81,19 @@ than its RMS value.
 The probe has a leaflet of its own. The probe in the box of the instrument photographed for this
 manual is a {{ board.probe.model }}, and its leaflet gives its limit in another measure:
 "{{ board.probe.max_input }}". That is an RMS figure, not a peak. Compare the signal's RMS value with it, and the
-signal's peak with the manual's figure above. Both apply, and neither raises the other. The leaflet's curve shows
-that its figure holds for slow signals only: from some tens of kilohertz upward, the voltage the probe may take falls
-as the frequency rises. If your probe is a different one, read the leaflet that came with it.
+signal's peak with the manual's figure above. Both apply, and neither raises the other.
+{% if board.probe.derating is defined %}The leaflet's curve, "{{ board.probe.derating.title }}", shows that its
+figure holds for slow signals only. Read from that small graph, the full figure holds up to
+{{ board.probe.derating.level_up_to }}; at 1 MHz the curve is down to {{ board.probe.derating.at_1_mhz }}, and at the
+highest frequencies to {{ board.probe.derating.lowest }}, all RMS. These are readings of a small graph: the curve in
+the leaflet is the authority.{% else %}The leaflet's curve shows that its figure holds for slow signals only: the
+voltage the probe may take falls as the frequency rises.{% endif %} If your probe is a different one, read the
+leaflet that came with it.
 
 The leaflet also says: "{{ board.probe.combination }}"
+{% else %}
+The probe has a leaflet of its own. It gives the probe's limit and a curve of how that limit falls as the frequency
+rises. Read it, and obey both the leaflet and the table above.
 {% endif %}
 The same holds for the whole chain from the circuit to the instrument: the input, the probe, and any lead, clip or
 adapter between them. The lowest rating among them is the one that applies.

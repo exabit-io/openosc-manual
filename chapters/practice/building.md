@@ -94,7 +94,7 @@ either board.
   {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} and {{ ref("computer/usb-modes", "USB modes") }}.
 - Some parts have a side that matters: an electrolytic capacitor and an LED do not work if they are the wrong way round.
 
-Every circuit in this chapter refers back to these steps. Follow them before you take out or put in a part, move a
+{{ place("safe") }}Every circuit in this chapter refers back to these steps. Follow them before you take out or put in a part, move a
 wire, or test a circuit that has been powered with continuity, resistance, diode or capacitance:
 
 1. Disconnect every supply the drawing shows: take the battery's clip off, unplug the small computer board's USB cable
