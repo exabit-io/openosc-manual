@@ -63,7 +63,7 @@ not for this function.
 
 ### The third press
 
-A third press of {{ key("F4") }} goes to the thermocouple temperature. The temperature uses the junction set in the
+{{ place("third") }}A third press of {{ key("F4") }} goes to the thermocouple temperature. The temperature uses the junction set in the
 panel, which starts at 25.0 °C for a manual junction. The temperature section explains the junction and the probe.
 
 ::: {.callout .jargon}

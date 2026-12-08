@@ -82,7 +82,7 @@ When you finish, move the red lead back to the **V** jack. The reason is in {{ r
 - **The reading is zero while current flows.** The probes are not in series with the loop: one of them is on one side of the
   break, or they are across a part, or across the battery. Across the battery they make a short circuit through the meter.
   Disconnect the battery at once, before you move either lead, and then check the fuse as in
-  {{ ref("safety/current-jacks", "If a fuse has blown") }}. Otherwise put the meter in series, so that it is the only path across the
+  {{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}. Otherwise put the meter in series, so that it is the only path across the
   break.
 - **Overheating or a smell from the leads.** At once, switch off or disconnect the circuit's supply: take the battery's clip
   off. Then, with the clip still off, check the circuit and the jack.

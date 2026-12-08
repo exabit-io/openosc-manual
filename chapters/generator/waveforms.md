@@ -61,7 +61,7 @@ On the ZT-703S, the duty of a square wave can be set from 0 % to 100 %, and each
 
 ### How high the frequency can go
 
-Each shape has a highest frequency. The instrument will not go above it.
+{{ place("highest") }}Each shape has a highest frequency. The instrument will not go above it.
 
 {% if board.id == "zt706s" %}
 | Shape | Highest frequency on the ZT-706S |

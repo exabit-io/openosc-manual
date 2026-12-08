@@ -58,7 +58,7 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
    and the pulse then lasts as long as your hold.
 5. Watch the timing capacitor. First disconnect the battery. Select DC volts and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that C1 reads close to 0 V, as in
-   {{ ref("practice/building", "Stay safe while you build") }}. Then move the channel 2 probe from pin 2 to the junction of
+   {{ ref("practice/building#safe", "Stay safe while you build") }}. Then move the channel 2 probe from pin 2 to the junction of
    R2, C1 and pins 6 and 7, and connect the battery last. Press {{ key("MODE") }} to go back to the scope: the meter
    captures nothing. Set the trigger to channel 1 on the rising edge, as in {{ ref("scope-trigger/edge", "The edge trigger") }},
    because channel 2 no longer shows the button's edge. Then read the top line. If it reads {{ says("SGL WAIT") }}, press the

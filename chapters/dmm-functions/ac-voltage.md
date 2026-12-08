@@ -72,7 +72,7 @@ in kHz.
 
 ### The level in dBm
 
-For an AC voltage the meter can also show the level in dBm, for a 50 Ω reference. It appears on the line beside the
+{{ place("dbm") }}For an AC voltage the meter can also show the level in dBm, for a 50 Ω reference. It appears on the line beside the
 frequency, when the meter can work it out. It is not shown for DC readings, or while the meter's REL holds a reference.
 dBm is the power that the measured RMS voltage would give across 50 Ω, compared with one milliwatt: 0 dBm is one milliwatt, and
 every 10 dB is ten times the power. It is equivalent to the voltage: the meter does not measure a power. See

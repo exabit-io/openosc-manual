@@ -21,7 +21,7 @@ high, which is the size of the instrument's own screen. Menus and the Bode plot 
 and a question waiting for your answer, cannot.
 
 A screenshot keeps the picture, not the numbers behind it. For the samples of a trace, save a waveform instead: see
-{{ ref("files/captures", "Saved waveforms") }}.
+{{ ref("files/captures#manage", "Saved waveforms") }}.
 
 ::: {.callout .tip}
 Take the picture before you change the screen. A screenshot shows the instant you take it, not the screen you saw a

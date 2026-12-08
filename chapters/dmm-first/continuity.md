@@ -38,7 +38,7 @@ prohibited to apply voltage in the continuity and diode modes.
 
 ### What the beep means
 
-The buzzer is a quick yes-or-no. A beep means the resistance between the two tips is below the meter's
+{{ place("beep") }}The buzzer is a quick yes-or-no. A beep means the resistance between the two tips is below the meter's
 threshold. It does not mean the cable is good, and it does not name a short. No number is given for the threshold.
 The number on the screen shows the resistance between the tips, and it is useful only for comparing one path with
 another.

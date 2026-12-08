@@ -44,7 +44,7 @@ trigger point to the middle of the screen. The signal has to be captured first.
 
 ### Which crossing counts
 
-In Normal and Single, the trigger takes the first crossing of the level after the trigger has armed. With
+{{ place("crossing") }}In Normal and Single, the trigger takes the first crossing of the level after the trigger has armed. With
 {{ says("Noise reject") }} on, the signal must first move away from the level. In Auto, it takes the crossing
 nearest the trigger point instead, so the picture lines up with the trigger point.
 

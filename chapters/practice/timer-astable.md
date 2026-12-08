@@ -73,7 +73,7 @@ channel 2 lines up with an edge of channel 1.
 
 1. Disconnect the battery. Select DC volts and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that C1 reads close to 0 V, as in
-   {{ ref("practice/building", "Stay safe while you build") }}: the chip drains it, so no resistor is needed.
+   {{ ref("practice/building#safe", "Stay safe while you build") }}: the chip drains it, so no resistor is needed.
 2. Swap C1 for the larger electrolytic capacitor from the variations in the parts list. This kind has a plus
    side and a minus side: the leg beside the stripe is minus and goes to ground.
 3. Put the resistor from the variations and the LED in a chain from pin 3 to ground. The LED's shorter leg goes to
@@ -97,7 +97,7 @@ channel 2 lines up with an edge of channel 1.
 ::: {.callout .try}
 Disconnect the battery. Select DC volts and check the three things in
 {{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that C1 reads close to 0 V, as in
-{{ ref("practice/building", "Stay safe while you build") }}. Then swap R2 for a resistor ten times its value, from the same
+{{ ref("practice/building#safe", "Stay safe while you build") }}. Then swap R2 for a resistor ten times its value, from the same
 pack, and connect the battery last. Before you measure, say whether the high
 time gets longer or shorter, and why. Then measure it and compare it with the high time above.
 :::

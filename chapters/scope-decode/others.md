@@ -67,7 +67,7 @@ stop bits to match. The identifier column shows the device address.
 carries, choose the frame's ID on the {{ says("Length of ID") }} row, then set the count on the row
 below, {{ says("ID 0x00 bytes") }}, whose number follows the ID you chose.
 
-**1-Wire** is used by some temperature sensors. Choose the data line (DQ) channel. Each row is one
+{{ place("onewire") }}**1-Wire** is used by some temperature sensors. Choose the data line (DQ) channel. Each row is one
 transaction, starting at a reset pulse. The identifier is the ROM command sent after the reset, and the
 bytes that follow are in the data column.
 

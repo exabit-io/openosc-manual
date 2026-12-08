@@ -79,7 +79,7 @@ generator's signal lead: switching the output off does not remove the 1 kHz refe
 reference setting is off.
 If you clip the generator or a probe to a circuit that is not one of ours, put all the clips on one identified common
 point. If you do not know which point that is, or that the circuit is separated from mains, stop. See
-{{ ref("safety/usb-not-isolated", "What to do") }}.
+{{ ref("safety/usb-not-isolated#what-to-do", "What to do") }}.
 {% if board.manual.generator_caution %}
 The manufacturer's manual says that the oscilloscope input and the generator output share a common ground, so pay attention
 to polarity when using them.

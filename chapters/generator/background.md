@@ -10,7 +10,7 @@ the result. Or you have finished and want to connect something else: unclip the 
 Switching the output off is not enough: the 1 kHz reference can still be on the terminal, as explained below. Before
 you clip the generator to a circuit that is not one of ours, put all the clips on one identified common point, and stop
 if you do not know which point that is, or that the circuit is separated from mains. See
-{{ ref("safety/usb-not-isolated", "What to do") }}.
+{{ ref("safety/usb-not-isolated#what-to-do", "What to do") }}.
 
 {{ shot("generator-on-scope", "The oscilloscope screen with a small orange sine symbol in the top bar, just left of the memory label. It shows the generator output is on.") }}
 

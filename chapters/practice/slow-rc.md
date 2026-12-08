@@ -90,7 +90,7 @@ may end a little lower than the table, and it may arrive a little sooner.
 
 ::: {.callout .try}
 Replace **R1** with a smaller resistor from the resistor pack in the shopping list. First follow the steps in
-{{ ref("practice/building", "Stay safe while you build") }}: disconnect the battery, hold the button for {{ c.drain }}, which
+{{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect the battery, hold the button for {{ c.drain }}, which
 puts R2 across C1 and empties it. Then select DC volts and check the three things in
 {{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that the reading is close to 0 V. Then change R1, and connect the
 battery last. Predict whether the reading reaches half the battery's voltage sooner or later, and then measure it.

@@ -63,7 +63,7 @@ dBFS
 :   A scale of strength measured downwards from the largest signal the instrument can record, which is 0. {{ ref("scope-measure/math-fft", "MATH and FFT") }}
 
 dBm
-:   A power level in decibels, compared with one milliwatt. The meter shows the level of an AC voltage across a 50 Ω reference. {{ ref("dmm-functions/ac-voltage", "The level in dBm") }}
+:   A power level in decibels, compared with one milliwatt. The meter shows the level of an AC voltage across a 50 Ω reference. {{ ref("dmm-functions/ac-voltage#dbm", "The level in dBm") }}
 
 DC
 :   Short for direct current: a current that flows in one direction only. A DC voltage keeps the same polarity, like a battery's, and DC volts is the meter function that measures it. Batteries, USB power and most electronics give or use DC. {{ ref("dmm-first/battery", "Measure a battery") }}

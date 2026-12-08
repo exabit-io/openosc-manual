@@ -50,7 +50,7 @@ first, and run the instrument on its battery, with its USB cable out, for every 
    at the end of the reset, so set the pretrigger, as in {{ ref("scope-trigger/pretrigger", "Pretrigger") }}, so
    that the reset is still on the screen to the left of the trigger point.
 4. Open the decoder with protocol 1-Wire and the data line on channel 1, as in
-   {{ ref("scope-decode/others", "1-Wire") }}. Each row is one exchange, starting at a reset.
+   {{ ref("scope-decode/others#onewire", "1-Wire") }}. Each row is one exchange, starting at a reset.
 5. Read one capture at a time. The sketch sends a conversion ({{ c.skip }} and {{ c.convert }}, which asks the sensor to start
    a reading, about {{ c.convert_time }} on the wire), waits {{ c.wait }}, then reads the sensor's memory ({{ c.skip }} and
    {{ c.read }}, and nine bytes come back, about {{ c.read_time }}). It starts the next conversion at once, with no wait on the wire.

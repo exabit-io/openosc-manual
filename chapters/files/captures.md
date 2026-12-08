@@ -62,7 +62,7 @@ try again.
 
 ### Managing saved waveforms
 
-Open {{ menu("Settings", "Files & USB", "Waveforms") }} to list the saved waveforms with their names and sizes. Select a file with
+{{ place("manage") }}Open {{ menu("Settings", "Files & USB", "Waveforms") }} to list the saved waveforms with their names and sizes. Select a file with
 the arrow keys, press {{ key("F3") }} to ask to delete it, then press {{ key("↓") }} to choose the delete answer, and
 {{ key("MENU") }} to confirm. {{ key("F4") }} goes back to {{ menu("Settings", "Files & USB") }}.
 

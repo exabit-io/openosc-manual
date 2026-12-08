@@ -8,7 +8,7 @@ The mode decides what the oscilloscope does when the trigger does *not* happen.
 | {{ says("Single") }} | Waits, takes one picture, then stops | Something that happens once |
 
 Auto is the mode to start in: the screen is never empty. Normal and Single only show what the trigger
-caught. Which crossing the trigger takes is in {{ ref("scope-trigger/edge", "Which crossing counts") }}.
+caught. Which crossing the trigger takes is in {{ ref("scope-trigger/edge#crossing", "Which crossing counts") }}.
 
 ### Change the mode
 

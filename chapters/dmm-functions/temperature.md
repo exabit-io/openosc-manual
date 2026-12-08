@@ -32,7 +32,7 @@ or the supplier's data.
    other two choices, **MCU at startup** and **MCU live**, use the temperature inside the instrument's processor instead.
 5. Press {{ key("F4") }} to close the panel. Then press {{ key("F1") }} to return to the voltage group: the top left reads {{ says("DC") }}
    and the hint reads {{ says("COM+V") }}. Press {{ key("F4") }} until the thermometer symbol appears: the thermocouple is the third
-   press of {{ key("F4") }} in that group, as in {{ ref("dmm-functions/millivolts", "The third press") }}. The unit is set in {{ menu("Measurement", "Temp units") }}:
+   press of {{ key("F4") }} in that group, as in {{ ref("dmm-functions/millivolts#third", "The third press") }}. The unit is set in {{ menu("Measurement", "Temp units") }}:
    °C or °F.
 6. Touch the tip of the probe to the place you want to measure, and read the number.
 
@@ -85,7 +85,7 @@ connected.
   you trust, and type it in as the manual junction. Or use a probe whose type has a window that includes that temperature.
 - **A broken probe.** The meter does not detect an open thermocouple in this mode, so a broken probe may still give a
   reading. With the probe disconnected from any circuit, check its wires with a continuity test. A beep means the resistance
-  between the two tips is below the meter's threshold, as in {{ ref("dmm-first/continuity", "What the beep means") }}; it does not
+  between the two tips is below the meter's threshold, as in {{ ref("dmm-first/continuity#beep", "What the beep means") }}; it does not
   by itself show that the probe is sound.
 - **The reading moves when you touch the probe.** The probe or its plug is warming in your hand. Measure with the probe
   held still.

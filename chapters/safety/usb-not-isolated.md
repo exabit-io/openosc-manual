@@ -62,7 +62,7 @@ different potentials.
 
 ### What to do
 
-1. Before you connect a probe or a test lead, look whether the USB cable is plugged in.
+1. {{ place("what-to-do") }}Before you connect a probe or a test lead, look whether the USB cable is plugged in.
 2. Find the point that is the circuit's common, its ground. Check that you know the circuit is separated from mains,
    as a circuit that runs only from a battery is. If you do not know which point is the common, or do
    not know that the circuit is separated from mains, stop here: do not connect. A label, running on battery or a USB
