@@ -384,6 +384,19 @@ def pot_facts(v):
 
 
 RESET_LIMIT = 400e-6  # "longer than": above the sensor's longest answer (240 µs) and below the board's reset
+# What the OneWire library's code spends, from its source (Paul Stoffregen, OneWire.cpp): a reset is 480 µs low and
+# 480 µs released; a bit's slot is 65 to 70 µs. Computed from the code, not measured.
+ONEWIRE_RESET, ONEWIRE_BIT = 960e-6, 68e-6
+SCRATCHPAD = 9  # bytes the sketch reads back
+
+
+def sketch_wait(sketch, comment):
+    """The milliseconds of the one delay() in a sketch whose comment starts with `comment`, in seconds."""
+    path = REPO / "circuits/sketches" / sketch / f"{sketch}.ino"
+    found = re.findall(rf"delay\((\d+)\);\s*// {comment}", path.read_text())
+    if len(found) != 1:
+        raise SystemExit(f"circuits: {path}: {len(found)} delays commented {comment!r}, and a fact needs exactly one")
+    return int(found[0]) / 1000
 
 
 def onewire_facts(v):
@@ -396,11 +409,18 @@ def onewire_facts(v):
             "presence_max": eng(presence_max, "s", 2), "presence_end": eng(presence_end, "s", 2),
             # What the sketch sends, as the decoder shows it: the library's "skip ROM" (CC), then these two.
             "skip": "CC", "convert": f"{number('onewire', 'CONVERT_COMMAND'):02X}",
+            # On the wire: the two command bytes after a reset; then the sketch waits; then the two command bytes
+            # and the sensor's memory, and the next conversion follows at once.
+            "convert_time": eng(ONEWIRE_RESET + 2 * 8 * ONEWIRE_BIT, "s", 1),
+            "read_time": eng(ONEWIRE_RESET + (2 + SCRATCHPAD) * 8 * ONEWIRE_BIT, "s", 1),
+            "wait": eng(sketch_wait("onewire", "the sensor needs"), "s", 2),
             "read": f"{number('onewire', 'READ_COMMAND'):02X}"}
 
 
 # The NEC remote-control format the decoder reads: the receiver's output is low during a burst of the carrier.
 LEADER_LOW, LEADER_HIGH, BIT_BURST = 9e-3, 4.5e-3, 560e-6
+REPEAT_HIGH = 2.25e-3             # the shorter space of the repeat frame
+REPEAT_EARLY, REPEAT_LATE = 108e-3, 110e-3  # from one frame's start to the next: the two data sheets differ (ir.hpp)
 
 
 def infrared_facts(v):
@@ -408,13 +428,17 @@ def infrared_facts(v):
     # command each followed by its opposite, so it always holds 16 zeros and 16 ones. A zero is a burst and
     # a pause as long as the burst; a one is a burst and a pause three times as long.
     frame = LEADER_LOW + LEADER_HIGH + 16 * 2 * BIT_BURST + 16 * 4 * BIT_BURST + BIT_BURST
-    return {"frame": eng(frame, "s", 2),
+    return {"frame": eng(frame, "s", 2), "repeat_frame": eng(LEADER_LOW + REPEAT_HIGH + BIT_BURST, "s", 2),
+            "period_early": eng(REPEAT_EARLY, "s", 3), "period_late": eng(REPEAT_LATE, "s", 3),
+            # From the first leader's start to the end of the second frame, whichever kind it is.
+            "two_frames": eng(REPEAT_LATE + frame, "s", 2),
             "supply": volts(BOARD_VOLTS, 0), "carrier": eng(v["U1_carrier"], "Hz", 2),
             "leader_low": eng(LEADER_LOW, "s", 2), "leader_high": eng(LEADER_HIGH, "s", 2),
             "bit_low": eng(BIT_BURST, "s", 2), "leader_limit": eng(LEADER_LOW - 1e-3, "s", 2)}
 
 
 BOARD_CLOCK = 16_000_000  # the ATmega328P board's crystal
+UART_IDLE_LIMIT = 100e-6  # "high for longer than": more than any high inside the burst, so only the idle line passes
 
 
 def serial_uart_facts(v):
@@ -425,7 +449,12 @@ def serial_uart_facts(v):
     real = BOARD_CLOCK / (8 * (divider + 1))
     sent = (text + "\r\n").encode("ascii")  # println adds the two line-ending bytes
     burst = len(sent) * 10 / real            # a start bit, eight data bits and a stop bit each (Serial's default)
+    line = "".join("0" + format(byte, "08b")[::-1] + "1" for byte in sent)  # the bits as they leave, low bit first
+    longest_high = max(len(run) for run in line.split("0")) / real
+    if not 2 * longest_high < UART_IDLE_LIMIT < number("serial_uart", "LINE_MS") / 1000 - burst:
+        raise SystemExit("circuits: serial_uart: UART_IDLE_LIMIT no longer tells the idle line from the burst")
     return {"uart_burst": f"{burst * 1000:.1f} ms",
+            "uart_high": eng(longest_high, "s", 2), "uart_idle_limit": eng(UART_IDLE_LIMIT, "s", 2),
             "uart_baud": f"{baud}", "uart_real": f"{round(real, -2):.0f}",
             "uart_line": eng(number("serial_uart", "LINE_MS") / 1000, "s", 2),
             "uart_text": text, "uart_bytes": " ".join(f"{byte:02X}" for byte in sent)}
