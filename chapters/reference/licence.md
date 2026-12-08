@@ -26,7 +26,7 @@ and the readings in them are test values or calculated.
 
 **This edition.** This is edition {{ edition }} of the manual: it describes OpenOSC {{ version }}, and it is the
 manual's revision {{ revision }} for that release.{% if downloads %} The newest edition, the sketches and the list of
-what changed in each edition are published at {{ downloads }}. Look there for corrections before you rely on a page.{% endif %}
+what changed in each edition are published at {{ downloads }}. Look there for corrections before you rely on a page.{% endif +%}
 
 **Trademarks.** ZT-703S and ZT-706S are products of ZOYI. OpenOSC is not affiliated with or endorsed by ZOYI.
 
