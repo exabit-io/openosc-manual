@@ -69,7 +69,9 @@ def pin(ref):
                              check=True, capture_output=True, text=True).stdout.split()
     if not listing:
         raise SystemExit(f"openosc: no tag {ref} in {lock['repository']}")
-    lock.update(ref=ref, commit=listing[0])
+    # An annotated tag is listed twice: the tag object, and `<ref>^{}` with the commit it points at.
+    commits = dict(zip(listing[1::2], listing[0::2]))
+    lock.update(ref=ref, commit=commits.get(f"refs/tags/{ref}^{{}}", commits[f"refs/tags/{ref}"]))
     LOCK.write_text(json.dumps(lock, indent=2) + "\n")
 
 
