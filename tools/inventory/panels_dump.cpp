@@ -5,6 +5,7 @@
 // firmware gains appears in the manual's inventory by itself. What this file does know is which panels
 // exist and how each is opened: a panel class the firmware adds has to be added to main() below, and
 // tools/inventory.py says so when it finds a PropertyList class that is not named here.
+#include "openosc/acquisition/request.hpp"
 #include "openosc/ui/editors/decoder_properties.hpp"
 #include "openosc/ui/editors/generator_editor.hpp"
 #include "openosc/ui/editors/measurement_editor.hpp"
@@ -201,6 +202,24 @@ int main() {
     std::printf("\"voltage_warning.min_volts\":%u,\"voltage_warning.max_volts\":%u,\"voltage_warning.release_percent\":%d",
                 unsigned(dmm::VoltageWarning::MinVolts), unsigned(dmm::VoltageWarning::MaxVolts),
                 int(dmm::VoltageWarning::Release * 100 + 0.5));
+    // The slowest-to-fastest edge of Roll: the smallest time per division at which a request with Rolling Auto
+    // on and an Edge trigger in Auto mode rolls. ScopeRequest::rolling() holds the rule; it is asked, not read.
+    {
+        ScopeRequest request;
+        request.rollAuto = true;
+        request.trigger.mode = scope::TriggerMode::Auto;
+        uint64_t low = 1, high = 100000000000ULL;  // 1 ns and 100 s per division
+        request.timebaseNs = high;
+        if (!request.rolling() || request.trigger.qualified()) {
+            std::fprintf(stderr, "panels_dump: a default Edge trigger in Auto mode no longer rolls at 100 s/div\n");
+            return 1;
+        }
+        while (low < high) {
+            request.timebaseNs = low + (high - low) / 2;
+            if (request.rolling()) high = request.timebaseNs; else low = request.timebaseNs + 1;
+        }
+        std::printf(",\"roll.from_ms_per_div\":%llu", static_cast<unsigned long long>(low / 1000000));
+    }
     std::printf("}}\n");
     return 0;
 }
