@@ -165,8 +165,8 @@ dd { margin: 0 0 0.4em 1.4em; }
   /* `page: own` in manual.yml: a sheet to print by itself starts on a new page. */
   section.own-page { break-before: page; }
   /* Set a little smaller, so that a sheet of about 500 words and a table stays on its one page. */
-  section.own-page > p, section.own-page > table { font-size: 0.92em; }
-  section.own-page > table td, section.own-page > table th { padding-top: 2.5pt; padding-bottom: 2.5pt; }
+  section.own-page > p, section.own-page > table { font-size: 0.9em; }
+  section.own-page > table td, section.own-page > table th { padding-top: 2pt; padding-bottom: 2pt; }
   /* A part's title page carries no running heads: they would still name the part before it. */
   h1.part { page: part; }
   p, li, dd { orphans: 3; widows: 3; }

@@ -1,6 +1,11 @@
 {#! sources: tools/inventory.py (every tree on this page is printed from the firmware's own menus and panels, as built for the model; nothing is typed); src:include/openosc/ui/editors/property_list.hpp; src:src/ui/settings/catalog.cpp; wiki:Menu-Map !#}
-Every menu and panel of the {{ board.label }}, as trees. The build of this manual reads them out of the
+The menus and panels of the {{ board.label }}, as trees. The build of this manual reads them out of the
 firmware, so they show OpenOSC {{ version }} exactly: each row by the name on the screen, and what the row offers.
+
+A few panels are not in the trees, because the firmware builds them where the build of this manual cannot
+read their rows. A row that opens one of them is in its tree, and the panel behind it is described elsewhere:
+
+{{ panels_elsewhere() }}
 
 | In the tree | Means |
 |---|---|

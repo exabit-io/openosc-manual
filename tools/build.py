@@ -18,7 +18,7 @@ What it does, in order:
  5. weasyprint the print variant to PDF, once per page size
 
 Output: build/<board>/OpenOSC-Manual-<NAME>-v<edition>.html, -A4.pdf and -Letter.pdf, where the edition is the
-OpenOSC release and the manual's revision of it (editions.yml): 0.23.19-1.
+OpenOSC release and the manual's revision of it (editions.yml): 0.23.19-2.
 """
 import argparse
 import datetime
@@ -53,6 +53,29 @@ SKETCH_ARCHIVE = "OpenOSC-Manual-Sketches.zip"  # the practice part's sketches, 
 SKETCHES_CHECKED = False
 LONG_SCREEN_TEXT = 20  # characters
 PANDOC_FROM = "markdown+smart+bracketed_spans+fenced_divs+implicit_figures+inline_notes+pipe_tables+definition_lists"
+
+
+def sketch_files():
+    """The sketches of the practice part: [(the file, what its first line says it does)]."""
+    found = []
+    for path in sorted((MANUAL / "circuits/sketches").glob("*/*.ino")):
+        first = path.read_text().split("\n", 1)[0]
+        said = re.fullmatch(rf"// {re.escape(path.name)}: (.+)", first)
+        if not said or "=" in said.group(1):
+            fail(f"{path.relative_to(MANUAL)}: the first line has to be `// {path.name}: what the sketch does`, without "
+                 "an equals sign: it becomes the description of the file attached to the PDF")
+        found.append((path, f"Sketch for an Arduino Uno or Nano: {said.group(1)}"))
+    return found
+
+
+def described(drawing, text):
+    """A drawing (SVG) with the words that stand for it, for a reader who cannot see it: as `aria-label`, which
+    a screen reader takes from the web page, and as the drawing's <title>, which WeasyPrint writes into the
+    tagged PDF as the figure's alternative text."""
+    drawing = drawing[drawing.index("<svg"):]
+    head, rest = drawing.split(">", 1)
+    head = head.replace("<svg", f'<svg role="img" aria-label="{html.escape(text, quote=True)}"', 1)
+    return f"{head}><title>{html.escape(text, quote=False)}</title>{rest}"
 
 
 class BuildError(SystemExit):
@@ -195,6 +218,12 @@ class Book:
             "edition": self.edition["version"], "revision": self.edition["revision"],
             "downloads": (f"https://github.com/{self.manifest['publication']['repository']}/releases"
                           if self.manifest["publication"]["public"] else ""),
+            # Where a reader reports a mistake in this manual (not in OpenOSC): empty while the repository is
+            # private, like `downloads`.
+            "corrections": (f"https://github.com/{self.manifest['publication']['repository']}/issues"
+                            if self.manifest["publication"]["public"] else ""),
+            # The names of the sketch files that every PDF carries inside it as attachments (pdf()).
+            "attached_sketches": [path.name for path, _ in sketch_files()],
             "year": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).year,
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
             "place": self.place, "front": self.front,
@@ -211,7 +240,7 @@ class Book:
             "sketch_archive": SKETCH_ARCHIVE,
             # Rows of the firmware's panels, read by tools/inventory.py: what a row offers is printed, not typed.
             "choices": self.choices, "default": self.default, "panel": self.panel, "settings_tree": self.settings_tree,
-            "constant": self.constant,
+            "constant": self.constant, "panels_elsewhere": self.panels_elsewhere,
         }
 
     # ---- what a section can call ----------------------------------------------------------------
@@ -270,8 +299,7 @@ class Book:
         """Our own drawing of the front of the instrument, as a numbered figure (tools/front.py): the screen,
         the keys and the jacks with the words the case carries, from `front_panel` and `markings` in the board
         file. Only for a board whose front was read off an instrument: {% if board.front_panel is defined %}."""
-        drawing = front.svg(self.board).replace(
-            "<svg ", f'<svg role="img" aria-label="{html.escape(front.alt(self.board), quote=True)}" ', 1)
+        drawing = described(front.svg(self.board), front.alt(self.board))
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
                 f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
 
@@ -286,9 +314,7 @@ class Book:
         """The drawing of a circuit as a numbered figure. The SVG goes into the page itself, so its
         text is set in the page's own typeface, on screen and in print."""
         entry = self._circuit(name)
-        drawing = circuits.svg(entry, self.parts)
-        drawing = drawing[drawing.index("<svg"):].replace(
-            "<svg ", f'<svg role="img" aria-label="{html.escape(entry["alt"], quote=True)}" ', 1)
+        drawing = described(circuits.svg(entry, self.parts), entry["alt"])
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
                 f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
 
@@ -375,6 +401,33 @@ class Book:
             fail(f"constant({name!r}): the inventory has " + (", ".join(sorted(constants)) or "none")
                  + "; add it to tools/inventory/panels_dump.cpp, read from the firmware's header")
         return constants[name]
+
+    def panels_elsewhere(self):
+        """The panels that the menu map's trees do not show, each with the sections that describe it, as a
+        list. `panels_elsewhere` in manual.yml names them; the firmware is asked whether the list is whole: a
+        list of rows that it defines inside one source file (tools/inventory.py, private_panels) has to be
+        named there, and a named one has to exist."""
+        listed = self.manifest.get("panels_elsewhere") or []
+        root = openosc.root()
+        for entry in listed:
+            source = root / entry["source"]
+            if not source.exists() or not re.search(rf"class\s+{entry['class']}\b", source.read_text()):
+                fail(f"manual.yml, panels_elsewhere: {entry['source']} has no class {entry['class']} in OpenOSC "
+                     f"{self.version}: the panel moved or is gone; read the firmware and correct the entry")
+        named = {(entry["class"], entry["source"]) for entry in listed}
+        for found in self.inventory().get("private_panels", []):
+            if (found["class"], found["source"]) not in named:
+                fail(f"the firmware has a panel that the build cannot read, {found['class']} in {found['source']}: "
+                     "add it to panels_elsewhere in manual.yml with the section that describes its rows, so that "
+                     "the menu map says it is missing from the trees")
+        lines = []
+        for entry in listed:
+            sections = [section for section in entry.get("sections", []) if section in self.ids]
+            if "in_tree" in entry or not sections:
+                continue
+            links = " and ".join(self.ref(section, self.titles[section]) for section in sections)
+            lines.append(f"- {entry['what']}: see {links}.")
+        return "\n".join(lines)
 
     def panel(self, ident):
         """A panel of the instrument as a tree, read from the firmware: every row with what it offers. Rows
@@ -547,12 +600,14 @@ class Book:
             children = rows_of(ident)
             if feature is not None:
                 self.ids[ident] = anchor(feature)
+                self.titles[ident] = " \u203a ".join(path)
                 relative = ident[len(prefix):]
                 items.append((f"## {' \u203a '.join(path)} {{#{anchor(feature)}}}",
                               f"{chapter['id']}/{relative}/index.md", {"feature": feature, "optional": True}))
             for child in children:
                 if child["kind"] == "row":
                     self.ids[child["id"]] = anchor(child)
+                    self.titles[child["id"]] = child["label"]
                     relative = child["id"][len(prefix):]
                     level = "##" if feature is None else "###"
                     items.append((f"{level} {child['label']} {{#{anchor(child)}}}",
@@ -670,13 +725,19 @@ class Book:
         # tools/pdf.py renders with WeasyPrint as a library and then looks at every page for text or
         # pictures beyond the page's content area. Status 3: the PDF is written, but something sticks out.
         command = [weasyprint_python(), str(MANUAL / "tools/pdf.py"), "print.html", target,
-                   "--stylesheet", f"page-{page}.css", "--report", f"layout-{page}.json"]
+                   "--stylesheet", f"page-{page}.css", "--report", f"layout-{page}.json", "--date", str(self.epoch)]
+        # The sketches go into the PDF itself as attached files: a reader who has the PDF and nothing else can
+        # save them from it and does not have to copy code off the pages.
+        for path, description in sketch_files():
+            command += ["--attach", f"{path}={path.name}={description}"]
         result = subprocess.run(command, cwd=self.out, env={**os.environ, "SOURCE_DATE_EPOCH": str(self.epoch)},
                                 capture_output=True, text=True)
         if result.returncode == 3:
             self.outside.append(f"{label}:\n{result.stdout.rstrip()}")
         elif result.returncode != 0:
             fail(f"tools/pdf.py failed with status {result.returncode}\n{result.stderr.strip()}")
+        elif result.stdout.strip():  # what it put right by itself: page numbers that WeasyPrint left a page behind
+            print(f"manual: {self.board['id']}: {label}:\n{result.stdout.rstrip()}")
         return self.out / target
 
 

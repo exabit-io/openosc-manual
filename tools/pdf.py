@@ -13,15 +13,29 @@ build, so the build has to notice.
 Two more things a reader trips over are looked for on every page: a heading left alone at the foot of a
 page with its text on the next one, and a table row cut in two by a page break.
 
+A page number printed in a reference ("page 304", and the numbers of the contents) comes from CSS
+(`target-counter`), and WeasyPrint can leave one a page behind: it lays the book out, fills the numbers in,
+and when a filled-in number moves a heading over a page break, a reference laid out earlier keeps the old
+number. So every printed number is compared with the page its target is on. A number that is wrong is
+written into a small stylesheet for that one target and the book is laid out again, until every number is
+right; if that does not settle, the wrong numbers are reported like everything else.
+
+The PDF is written tagged: headings, lists, tables and the text that stands for each picture are marked in
+it, so that a screen reader can read the book in order and find its way by the headings. Files named with
+--attach are stored inside the PDF, where a PDF program lists them as attachments: the sketches of the
+practice part, for a reader who has the PDF and nothing else.
+
 The PDF is written in every case, so the page can be looked at. Exit status 3 when something is found.
 It reads private attributes of WeasyPrint's layout (`Page._page_box`), which is why the build pins the
 WeasyPrint version.
 """
 import argparse
+import datetime
 import json
+import re
 import sys
 
-from weasyprint import CSS, HTML
+from weasyprint import CSS, HTML, Attachment
 from weasyprint.formatting_structure import boxes
 
 TOLERANCE = 1.0  # CSS pixels (1/96 inch): rounding, and the overhang of an italic letter
@@ -104,20 +118,114 @@ def breaks(document):
     return found
 
 
+def own_pages(document):
+    """Sections made to be printed as one sheet (`page: own` in manual.yml, the class own-page) that run onto
+    a second page."""
+    seen = {}
+
+    def walk(box, number):
+        element = getattr(box, "element", None)
+        if element is not None and "own-page" in (element.get("class") or "").split():
+            seen.setdefault(element.get("id") or "", set()).add(number)
+            return
+        for child in getattr(box, "children", ()):
+            walk(child, number)
+
+    for number, page in enumerate(document.pages, 1):
+        walk(page._page_box, number)
+    return [{"page": max(pages), "section": section, "problem": "a section made for one page runs onto another",
+             "text": f"pages {min(pages)} to {max(pages)}"} for section, pages in seen.items() if len(pages) > 1]
+
+
+NUMBER = re.compile(r"(\d+)\)?\s*$")
+ROUNDS = 4  # layouts at most, to get every printed page number right
+
+
+def printed(box, number, contents, found):
+    """Collects the page numbers that references print: {the link's element: [page it is printed on, in the
+    contents?, target, text]}. A reference broken over two lines is two boxes of one element."""
+    element = getattr(box, "element", None)
+    if element is not None and element.get("id") == "TOC":
+        contents = True
+    if getattr(box, "element_tag", "") == "a::after" and element is not None and (element.get("href") or "").startswith("#"):
+        if contents or "xref" in (element.get("class") or "").split():
+            entry = found.setdefault(id(element), [number, contents, element.get("href")[1:], ""])
+            entry[3] += "".join(leaf.text for leaf in box.descendants() if isinstance(leaf, boxes.TextBox))
+        return
+    for child in getattr(box, "children", ()):
+        printed(child, number, contents, found)
+
+
+def references(document):
+    """(how many page numbers are printed, the wrong ones). A wrong one is {"page", "target", "contents",
+    "printed", "target_page"}."""
+    where, found = {}, {}
+    for number, page in enumerate(document.pages, 1):
+        for name in page.anchors:
+            where.setdefault(name, number)
+        printed(page._page_box, number, False, found)
+    wrong = []
+    for number, contents, target, text in found.values():
+        said = NUMBER.search(text)
+        if target not in where or not said:
+            wrong.append({"page": number, "target": target, "contents": contents, "printed": text.strip(), "target_page": where.get(target)})
+        elif int(said.group(1)) != where[target]:
+            wrong.append({"page": number, "target": target, "contents": contents, "printed": int(said.group(1)), "target_page": where[target]})
+    return len(found), wrong
+
+
+def corrections(wrong, fixed):
+    """A stylesheet that prints the right number for each target whose number came out wrong. It is handed
+    to WeasyPrint beside the page's own stylesheets, where a rule only wins with `!important`."""
+    for item in wrong:
+        if item["target_page"] is not None:
+            fixed[(item["target"], item["contents"])] = item["target_page"]
+    rules = []
+    for (target, contents), number in sorted(fixed.items()):
+        if contents:
+            rules.append(f'nav#TOC a[href="#{target}"]::after {{ content: leader(".") "{number}" !important; }}')
+        else:
+            rules.append(f'a.xref[href="#{target}"]::after {{ content: " (page {number})" !important; }}')
+    return "@media print {\n" + "\n".join(rules) + "\n}\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("html")
     parser.add_argument("pdf")
     parser.add_argument("--stylesheet", action="append", default=[])
     parser.add_argument("--report", help="write what was found to this JSON file")
+    parser.add_argument("--attach", action="append", default=[], metavar="FILE=NAME=DESCRIPTION",
+                        help="store this file inside the PDF under this name, with this description")
+    parser.add_argument("--date", type=int, help="the time of the attachments, in seconds since 1970 (the build's own time)")
     arguments = parser.parse_args()
-    document = HTML(filename=arguments.html).render(stylesheets=[CSS(filename=name) for name in arguments.stylesheet])
-    document.write_pdf(arguments.pdf)
-    found, broken = outside(document), breaks(document)
+    stylesheets = [CSS(filename=name) for name in arguments.stylesheet]
+    fixed, history = {}, []
+    for layout in range(1, ROUNDS + 1):
+        extra = [CSS(string=corrections([], fixed))] if fixed else []
+        document = HTML(filename=arguments.html).render(stylesheets=stylesheets + extra)
+        count, wrong = references(document)
+        if count and len(wrong) > max(20, count // 10):
+            sys.exit(f"pdf: {len(wrong)} of {count} printed page numbers differ from the page of their target, first "
+                     f"{wrong[0]}: the pages are no longer numbered from 1 at the first sheet, or WeasyPrint's boxes "
+                     "changed: read references() in tools/pdf.py")
+        history.append(wrong)
+        if not wrong:
+            break
+        corrections(wrong, fixed)
+    stamp = datetime.datetime.fromtimestamp(arguments.date, datetime.timezone.utc) if arguments.date is not None else None
+    attachments = []
+    for item in arguments.attach:
+        filename, name, description = item.split("=", 2)
+        attachments.append(Attachment(filename=filename, name=name, description=description, created=stamp, modified=stamp,
+                                      relationship="Supplement"))
+    document.write_pdf(arguments.pdf, pdf_tags=True, attachments=attachments or None)
+    found, broken = outside(document), breaks(document) + own_pages(document)
     if arguments.report:
         with open(arguments.report, "w") as report:
-            json.dump({"pages": len(document.pages), "outside": found, "breaks": broken}, report, indent=1,
-                      ensure_ascii=False)
+            json.dump({"pages": len(document.pages), "outside": found, "breaks": broken,
+                       "references": {"printed": count, "layouts": len(history), "corrected": history[:-1] if not wrong else history,
+                                      "wrong": wrong}}, report, indent=1, ensure_ascii=False)
             report.write("\n")
     pages = {}
     for item in found:
@@ -126,7 +234,14 @@ def main():
         print(f"  page {page}, #{section}: {len(texts)} piece(s) outside the page, first: {texts[0]!r}")
     for item in broken:
         print(f"  page {item['page']}, #{item['section']}: {item['problem']}: {item['text']!r}")
-    return 3 if found or broken else 0
+    if len(history) > 1:
+        targets = sorted({item["target"] for round in history for item in round})
+        print(f"  {count} printed page numbers checked; {len(targets)} target(s) needed their number set by hand in "
+              f"{len(history)} layouts: {', '.join(targets)[:200]}")
+    for item in wrong:
+        print(f"  page {item['page']}: a reference to #{item['target']} prints {item['printed']!r}, and its target is on "
+              f"page {item['target_page']}")
+    return 3 if found or broken or wrong else 0
 
 
 if __name__ == "__main__":

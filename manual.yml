@@ -14,6 +14,27 @@
 publication:
   repository: exabit-io/openosc-manual
   public: false
+# panels_elsewhere: panels whose rows the build cannot read out of the firmware, so the trees of the menu map
+#   do not show them. The map names them ({{ panels_elsewhere() }}) with the sections that describe them.
+#   `class` and `source` say where the firmware defines the panel: the build stops when one is gone, and when
+#   the firmware has a list of rows inside a source file that is not named here. `in_tree` instead of
+#   `sections`: the rows are in a tree after all, by another way, and the map says nothing.
+panels_elsewhere:
+  - class: Rows
+    source: src/application/bode.cpp
+    what: The setup page of the Bode analyzer
+    sections: [scope-bode/run]
+  - class: CompanionRows
+    source: src/application/companion/menu.cpp
+    what: The panel of the Wireless Module
+    sections: [settings/wireless-module]
+  - class: ArrangementProperties
+    source: include/openosc/ui/editors/arrangement_properties.hpp
+    what: The Layout pages, which have one row for each place on the screen
+    sections: [settings/display/generator-layout, dmm-tools/analog]
+  - class: MatchRows
+    source: src/application/interleave_match.cpp
+    in_tree: The Interleave offset page. The Settings tree has its rows, read from the firmware's catalog.
 title: "{{ board.label }} User Manual"
 tagline: Your first oscilloscope, multimeter and signal generator, explained from the first key press.
 cover_shot: scope-first-look
