@@ -30,7 +30,9 @@ temperature function sits on the same key, as described in {{ ref("dmm-functions
    {{ says("COM+V") }} at the top.
 3. Press {{ key("F4") }} until the top right of the screen shows **mV** and the top left shows {{ says("DC") }}. If you are
    on a current function, or on temperature, press {{ key("F1") }} first to return to voltage, then press
-   {{ key("F4") }} once. On a voltage function, {{ key("F4") }} goes to DC millivolts, and a second press goes to AC.
+   {{ key("F4") }} once. On a voltage function, {{ key("F4") }} goes to DC millivolts, and a second press goes to AC. Check the three things before the
+   probes touch the signal: the top left reads {{ says("DC") }}, the unit beside the number is mV, and the hint at the top reads
+   {{ says("COM+V") }}. DC alone is not enough: the current functions show it too.
 4. Touch the red probe to the positive point of the signal and the black probe to its negative or ground point.
 5. Read the large number. Its unit is at the top right: mV.
 
@@ -79,8 +81,9 @@ panel, which starts at 25.0 °C for a manual junction. The temperature section e
   function instead, as in {{ ref("dmm-functions/dc-voltage", "DC voltage") }}.
 
 ::: {.callout .try}
-Put a 10 kΩ resistor and a 100 Ω resistor in series across a battery. Measure the battery first, then measure across
-the 100 Ω resistor only, which takes a small share of the battery's voltage. The second reading is a small fraction of the first, and the
+Measure the battery first, on DC volts. Then disconnect the battery, put a 10 kΩ resistor and a 100 Ω resistor in series
+across its terminals, and connect the battery again last. Measure across the 100 Ω resistor only, in millivolts, with the three
+checks of step 3. That is a small share of the battery's voltage. The second reading is a small fraction of the first, and the
 millivolt range shows its digits. Write down which function you used for each reading.
 :::
 

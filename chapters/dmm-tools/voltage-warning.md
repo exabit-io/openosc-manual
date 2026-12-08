@@ -30,7 +30,10 @@ menu: see {{ ref("tour/panels", "How every menu works") }}.
 ### When the triangle appears
 
 For a V DC or V AC reading, the triangle appears when the reading reaches its threshold. It stays on until the reading
-falls below 95 per cent of the threshold, so that it does not flicker at the limit.
+falls below 95 per cent of the threshold, so that it does not flicker at the limit. The comparison is of the size of the
+reading, not its sign: a steady voltage of either sign is compared by its size.
+
+{{ shot("dmm-voltage-warning-reading", "A calculated screen, not a measurement: a reading of minus 12.345 V on DC volts, with the DC threshold at its lowest setting. The triangle shows, because the size of the reading reaches the threshold.") }}
 
 The triangle also appears when the meter reports an overload (OL), in V and mV. It appears too when the meter's own
 HOLD or REL is on. These are the HOLD and REL that the meter sets itself, not OpenOSC's: then the meter sends only the
@@ -56,7 +59,11 @@ selected and on the data the meter reports, so use a suitable measurement proced
 before you touch a point.
 
 The thresholds are settings of this meter's firmware. They are not the manufacturer's safety limits, which are in
-{{ ref("safety/mains", "Mains electricity") }}.
+{{ ref("safety/mains", "Mains electricity") }}. A reading below a threshold can still be above the manufacturer's caution
+level, so the triangle being off does not show that a reading is within any limit.
+
+Changing a threshold, or switching the warning off, changes only what the screen shows. It does not change any rating of
+the instrument, which is in {{ ref("safety/limits", "What the inputs can take") }}.
 
 ### Over a computer
 

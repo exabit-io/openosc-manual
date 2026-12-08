@@ -7,13 +7,17 @@ conducts and how much voltage it needs to do so. Both are used with the power of
 diode or an LED.
 
 ::: {.callout .safety}
-Before you use continuity or the diode test, disconnect the power source of the circuit, including the generator: unclip its signal lead first, because switching the output off is not enough. Discharge all
-high-voltage capacitors. It is strictly prohibited to apply voltage in the continuity and diode modes.
+Before you use continuity or the diode test, do the steps in {{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect
+the power source of the circuit, including the generator, and unclip its signal lead first, because switching the output off is
+not enough. Check with DC volts that the points you will touch read close to 0 V, and discharge any capacitor first. It is
+strictly prohibited to apply voltage in the continuity and diode modes.
 :::
 
 ### Continuity
 
-Continuity answers one question: is there a path between the two probes? It sounds a buzzer when there is. The
+Continuity answers one question: is the resistance between the two probes below the meter's threshold? When it is, the buzzer
+sounds. A beep means exactly that: a resistance below the threshold. It is not proof of a short, and it is not proof that a
+cable is good. The
 section {{ ref("dmm-first/continuity", "Find a broken wire") }} walks through it step by step, and the picture below
 shows the screen with the continuity symbol.
 
@@ -32,8 +36,8 @@ measures the voltage across the diode when it lets current through. That voltage
 
 1. Switch on, and make sure the leads are in COM and the voltage and resistance jack, as in
    {{ ref("dmm-first/which-jack", "Which jack, which function") }}.
-2. Press {{ key("F2") }} until the top left shows the diode symbol, a triangle with a bar, and the bar at the bottom
-   of the screen reads 0 V to 3.3 V. From continuity, one more press of {{ key("F2") }} goes to diode.
+2. Press {{ key("F2") }} until the top left shows the diode symbol, a triangle with a bar, the bar at the bottom of the screen
+   reads 0 V to 3.3 V, and the hint at the top reads {{ says("COM+V") }}. From continuity, one more press of {{ key("F2") }} goes to diode.
 3. Touch the **red** probe to the diode's positive lead (the anode) and the **black** probe to its negative lead
    (the cathode).
 4. Read the number. It is the forward voltage, in volts, at the small test current the meter uses. The forward voltage depends
@@ -81,7 +85,7 @@ With a diode reading, the sounds are these. The bands are approximate.
 - **A number both ways round.** The pattern does not match a working diode. A good diode gives a number one way only.
 - **A reading that jumps.** The probes are on a poor contact, or the part is still connected to a circuit. Disconnect the
   part first.
-- **OL on continuity.** Nothing joins the probes. This is the picture of a break.
+- **OL on continuity.** The meter measures no path between the probes, so no beep sounds. Check that both probes touch the part.
 
 ::: {.callout .try}
 Test an LED both ways round. Note which way gives a forward voltage, and which way gives {{ says("OL") }}. That tells you

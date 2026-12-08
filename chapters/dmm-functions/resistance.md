@@ -7,8 +7,10 @@ multimeter measures it with its own small signal, so the part must not be connec
 a kit.
 
 ::: {.callout .safety}
-Before you measure resistance, disconnect every power source from the part, including the generator: unclip its
-signal lead first, because switching the output off is not enough. Discharge all capacitors. It is strictly prohibited to apply voltage in this range.
+Before you measure resistance, do the steps in {{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect every power
+source from the part, including the generator, and unclip its signal lead first, because switching the output off is not enough.
+Check with DC volts that the points you will touch read close to 0 V, and discharge every capacitor first. It is strictly
+prohibited to apply voltage in this range.
 :::
 
 ### When you would use it
@@ -22,7 +24,8 @@ use continuity instead: {{ ref("dmm-functions/continuity-diode", "Continuity and
 1. Switch the instrument on, and press {{ key("MODE") }} once if the screen shows a waveform grid.
 2. Plug the black lead into **COM** and the red lead into the jack for voltage and resistance. The screen shows
    {{ says("COM+V") }} at the top.
-3. Press {{ key("F2") }} once. The top left shows a zigzag, the resistor symbol, and the resistance group at the
+3. Press {{ key("F2") }} once, and check the three things before the probes touch the part: the top left shows the zigzag resistor
+   symbol, the unit beside the number is Ω, kΩ or MΩ, and the hint at the top reads {{ says("COM+V") }}. The resistance group at the
    bottom is highlighted.
 4. Touch one probe to each end of the part. The order does not matter.
 5. Read the number. Its unit is at the top right.
@@ -49,8 +52,8 @@ The meter chooses the range for you. The label beside {{ says("AUTO") }} shows t
 
 Every lead and probe adds a little resistance of its own. For most jobs it does not matter. For a small resistance, it
 does. The {{ key("REL") }} key takes a reading as the reference and shows the difference from it afterwards. The steps are in
-{{ ref("dmm-tools/relative", "Relative measurement") }}. In short: touch the probe tips together, press
-{{ key("REL") }}, and the reading goes to zero. From then on the meter shows the part's resistance without the leads.
+{{ ref("dmm-tools/relative", "Relative measurement") }}. In short: with resistance selected, as in step 3 above, touch the probe
+tips together, press {{ key("REL") }}, and the reading goes to zero. From then on the meter shows the part's resistance without the leads.
 The status word at the top then ends with {{ says("REL") }}.
 
 If there is no valid reading to take as the reference, the meter refuses and says so.

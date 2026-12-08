@@ -16,7 +16,8 @@ You also need both probes.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}. Take the supply away before you push a part in or move a wire: see
+{{ ref("practice/building#safe", "Stay safe while you build") }}.
 
 1. Push **C1** into the breadboard with its two legs in two different rows.
 2. Push **R1** in with one leg in the row where one leg of C1 is, and its other leg in a free row. That
@@ -86,11 +87,19 @@ A sharp edge makes the filter's output spike and then die away.
    {{ board.observed.generator_sine.frequency }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak,
    standing on the zero line.
    {% endif %}
-4. Press {{ key("MODE") }} to get the multimeter, and set it to DC volts, as in
-   {{ ref("dmm-functions/dc-voltage", "How to measure") }}. The red lead goes to the row where C1 and R1 meet, and
-   the black lead to the ground row. The reading is close to zero, because the filter has removed the steady part. A near-zero reading proves nothing by itself: step 3 shows whether channel 1 had a steady part.
+4. Press {{ key("MODE") }} to get the multimeter. Select DC volts, as in
+   {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }} before the probes touch anything. The red lead goes to the row where C1 and R1 meet, and
+   the black lead to the ground row. The reading is close to zero, because the filter has removed the steady part.
+   The meter and the probes are on one circuit here, with one common. Never connect the meter's leads and a probe to
+   two circuits at different potentials: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. A near-zero reading proves nothing by itself: step 3 shows whether channel 1 had a steady part.
 
 ### When it goes wrong
+
+Before you move a wire or a part below, unclip the generator's signal lead, then drain C1: hold {{ c.drain_r }} across it
+for {{ c.drain }}, and check with DC volts that it reads close to 0 V. Take the drain resistor off before you connect the lead
+again. The steps are in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+
 
 - **Channel 2 looks like channel 1 at every frequency.** R1 is not on the ground row, or both legs of C1 are in
   one row, which shorts C1.
@@ -100,9 +109,10 @@ A sharp edge makes the filter's output spike and then die away.
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 - **The output is much smaller than expected.** The generator's level is low. Look at channel 1 first.
 - **The spikes are not visible.** The time per division is too long. Set it to about the time constant.
-- **Channel 1 shows a square wave of a frequency you did not set.** The generator's output is off, and the screen is
-  sending its test square. Switch the output on, as in
-  {{ ref("generator/background", "Keeping the output on") }}.
+- **Channel 1 shows a square wave of a frequency you did not set.** The generator's output is off, and the instrument is
+  sending its 1 kHz reference square to the signal terminal. With the output off, that square is the reference, not a fault: it
+  is there while the oscilloscope is in use and {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is on, and it
+  is absent when that setting is off. Switch the output on, as in {{ ref("generator/background", "Keeping the output on") }}.
 
 ::: {.callout .try}
 Set the generator to a square wave of {{ c.ten_times }}, and look at channel 2 against channel 1. The edges

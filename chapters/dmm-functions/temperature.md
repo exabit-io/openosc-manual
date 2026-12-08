@@ -23,17 +23,20 @@ or the supplier's data.
 ### How to measure
 
 1. Switch the instrument on, and press {{ key("MODE") }} once if the screen shows a waveform grid.
-2. Plug the thermocouple into **COM** and the **V** jack.
+2. Plug the thermocouple into **COM** and the **V** jack. The probe's own label shows which wire is positive: that wire goes to
+   the V side, and the other wire to COM.
 3. Open {{ menu("Measurement", "Thermocouple type") }} with {{ key("MENU") }}, and choose the type that matches your probe.
    The types are B, E, J, K, N, R, S and T. The default is K.
 4. Choose {{ menu("Measurement", "Junction source") }}. The default is **Manual**, with a manual junction of 25.0 °C.
    Set it to the temperature where the probe's wires meet the instrument's leads, between −50.0 °C and 100.0 °C. The
    other two choices, **MCU at startup** and **MCU live**, use the temperature inside the instrument's processor instead.
-5. Press {{ key("F4") }} to close the panel. Then press {{ key("F4") }} until the thermometer symbol appears. The unit is set in {{ menu("Measurement", "Temp units") }}:
+5. Press {{ key("F4") }} to close the panel. Then press {{ key("F1") }} to return to the voltage group: the top left reads {{ says("DC") }}
+   and the hint reads {{ says("COM+V") }}. Press {{ key("F4") }} until the thermometer symbol appears: the thermocouple is the third
+   press of {{ key("F4") }} in that group, as in {{ ref("dmm-functions/millivolts", "The third press") }}. The unit is set in {{ menu("Measurement", "Temp units") }}:
    °C or °F.
 6. Touch the tip of the probe to the place you want to measure, and read the number.
 
-These are the thermocouple rows of the Measurement panel. The panel has five pages; the first picture is page four.
+These are the thermocouple rows of the Measurement panel. The first picture is page four, and the others are page five.
 
 {{ shot("dmm-tc-menu", "The Measurement panel, page four: Reset statistics, CSV logging off, Session log, and Thermocouple type B. More arrow at the foot.") }}
 
@@ -81,12 +84,15 @@ connected.
   type to clear the note: the type must match the probe. Measure the temperature at the instrument's terminals with a thermometer
   you trust, and type it in as the manual junction. Or use a probe whose type has a window that includes that temperature.
 - **A broken probe.** The meter does not detect an open thermocouple in this mode, so a broken probe may still give a
-  reading. Check the probe with a continuity test before you trust a reading.
+  reading. With the probe disconnected from any circuit, check its wires with a continuity test. A beep means the resistance
+  between the two tips is below the meter's threshold, as in {{ ref("dmm-first/continuity", "What the beep means") }}; it does not
+  by itself show that the probe is sound.
 - **The reading moves when you touch the probe.** The probe or its plug is warming in your hand. Measure with the probe
   held still.
 
 ::: {.callout .try}
-Touch the probe tip to your own skin, then to a cold drink can, and compare the two readings. Then change the unit to
+With the thermocouple selected, as in step 5, touch the probe tip to your own skin, then to a cold drink can, and compare the
+two readings. Then change the unit to
 °F, and check that the reading converts to the same temperature in the other unit.
 :::
 

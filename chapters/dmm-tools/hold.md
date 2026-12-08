@@ -1,7 +1,8 @@
 {#! sources: src:include/openosc/measurement/dmm/session.hpp; wiki:Multimeter; wiki:Controls; src:include/openosc/measurement/dmm/hold.hpp; src:src/ui/screens/meter_screen.cpp; release:v0.23.9; src:src/measurement/dmm/hold.cpp; src:src/application/instruments/meter_hold.cpp; src:src/ui/editors/meter_hold_properties.cpp; screenshots dmm-hold !#}
 {{ key("HOLD") }} freezes the reading on the screen, so you can take the probes away and still read the number. It works
 on the multimeter's own screen. Four hold modes decide what the key does: the simple
-freeze, and three that wait for the reading to settle before they freeze it. The simple freeze is the mode the meter
+freeze, and three more. Delayed freezes the first valid reading after its countdown. Stable and Auto wait for the reading to
+settle before they freeze it. The simple freeze is the mode the meter
 starts in.
 
 **You need:** the {{ board.label }}, the test leads, and anything to measure, such as a battery.
@@ -14,7 +15,8 @@ live readings.
 
 While the digits are held, the bar graph, the analog needle and the range freeze with them.
 
-1. Put the probes on the thing you want to measure, and read the number.
+1. Select DC volts, and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Then put the probes on the thing
+   you want to measure, and read the number.
 2. Press {{ key("HOLD") }}. The badge turns red and reads {{ says("HOLD") }}.
 3. Take the probes away. The number stays on the screen.
 4. Press {{ key("HOLD") }} again. The badge turns green and the readings are live.
@@ -85,5 +87,6 @@ Set the mode to Delayed in the panel, and press {{ key("HOLD") }} on a battery. 
 number it holds. Press {{ key("HOLD") }} again to release it. Repeat with Manual and compare how the two behave.
 :::
 
-For the statistics that keep running while you hold a reading, see {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}.
+For what the statistics and the trend do in each mode, see {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}:
+Manual HOLD pauses them, and the other three modes keep counting the live readings.
 For the keys in general, see {{ ref("tour/keys", "The keys") }}.

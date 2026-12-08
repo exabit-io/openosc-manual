@@ -10,8 +10,9 @@ shows the plain reading again.
 
 Use {{ key("REL") }} when a small amount is in the way of the number you want. The three common cases are:
 
-- **Lead resistance.** Every lead and probe adds a little resistance. Touch the probe tips together, press
-  {{ key("REL") }}, and the leads' own resistance is taken away from every reading after that.
+- **Lead resistance.** Every lead and probe adds a little resistance. On resistance, as in
+  {{ ref("dmm-functions/resistance", "How to measure") }}, touch the probe tips together, press {{ key("REL") }}, and the leads' own
+  resistance is taken away from every reading after that.
 - **Comparing parts.** Set the reference on one part, then measure another part. The screen shows how much the second
   one differs from the first.
 - **Drift.** Set the reference when a value is steady, then watch the difference as time passes. A slow change shows
@@ -19,7 +20,9 @@ Use {{ key("REL") }} when a small amount is in the way of the number you want. T
 
 ### How to use it
 
-1. Put the probes on the thing that will be the reference, and wait until the reading is steady.
+1. Select the function you want, and check its three things before the probes touch anything: for voltage, as in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}; for resistance, as in {{ ref("dmm-functions/resistance", "How to measure") }}.
+   Then put the probes on the thing that will be the reference, and wait until the reading is steady.
 2. Press {{ key("REL") }}. The reading now shows zero, because the value on the screen is measured from the reference.
 3. Move the probes to the next thing you want to compare. The screen shows the difference from the reference, with a
    sign: a minus sign means the new value is lower.
@@ -49,7 +52,7 @@ statistics are described in {{ ref("dmm-tools/statistics", "Statistics and the t
 - **The reference disappears.** Changing the function clears it. Set the reference again after you change the function.
 
 ::: {.callout .try}
-Touch the probe tips together and press {{ key("REL") }} on a resistance reading. The screen should show zero. Then hold a
+On resistance, as in {{ ref("dmm-functions/resistance", "How to measure") }}, touch the probe tips together and press {{ key("REL") }}. The screen should show zero. Then hold a
 resistor between the probes and read the difference. Press {{ key("REL") }} again to clear it, and note what the
 plain reading is when the leads are apart.
 :::

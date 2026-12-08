@@ -8,9 +8,10 @@ microfarads (µF).
 film capacitor from a kit is the easiest first part.
 
 ::: {.callout .safety}
-Before you test a capacitor, disconnect the circuit's power, including the generator: unclip its signal lead first, because
-switching the output off is not enough. Discharge all high-voltage capacitors. The
-manufacturer's manual asks for this. Do not touch the terminals of a capacitor that may still hold charge.
+Before you test a capacitor, do the steps in {{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect the circuit's
+power, including the generator, and unclip its signal lead first, because switching the output off is not enough. Check with DC
+volts that the points you will touch read close to 0 V. The manufacturer's manual asks for the capacitor to be discharged. Do not
+touch the terminals of a capacitor that may still hold charge.
 :::
 
 ::: {.callout .jargon}
@@ -28,10 +29,13 @@ is the value the design needs, or to see whether an old electrolytic capacitor h
 1. Switch the instrument on, and make sure the power of the circuit is off and the capacitor is discharged.
 2. Plug the black lead into **COM** and the red lead into the jack for voltage and resistance. The screen shows
    {{ says("COM+V") }} at the top.
-   Before you select capacitance, set DC volts and touch the probes to the capacitor's two leads. If a voltage shows, the
+      Before you select capacitance, select DC volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}, and touch the probes to the capacitor's two leads. If a voltage shows, the
    capacitor is still charged. Do not go on until the voltage reads zero.
 3. Press {{ key("F2") }} until the top left shows the capacitor symbol: two short parallel plates. From voltage, that
-   is the fourth press of {{ key("F2") }}: resistance, continuity, diode, then capacitance.
+   is the fourth press of {{ key("F2") }}: resistance, continuity, diode, then capacitance. Check the three things: the unit beside
+   the number is a farad unit (pF, nF or µF), and the hint at the top reads {{ says("COM+V") }}. The hint also reads COM+V on
+   resistance and diode, so check the symbol as well.
 4. If the capacitor is polarised, with a + and a − on its body, touch the **red** probe to the + terminal and the
    **black** probe to the − terminal. A ceramic or film capacitor has no polarity, so either way round works.
 5. Wait until the reading settles. The manufacturer's manual says to read the value once it stabilises. Then read the

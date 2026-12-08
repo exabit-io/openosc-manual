@@ -174,7 +174,7 @@ shots:
   dmm-voltage-warning-reading:
     tool: screens
     screen: dmm-voltage-warning-reading
-    alt: The multimeter on DC volts reading minus 12.345. Beside DC at the top left stands the warning sign, a yellow triangle with a black rim and a black lightning mark. The line continues with COM+V, AUTO, 66 V and the unit V. Below the reading are MIN minus 12.348, MAX minus 12.345 and AVG minus 12.347, and a bar graph that runs from 0 to 66 V.
+    alt: The multimeter on DC volts reading minus 12.345. Beside DC at the top left stands the warning sign, a yellow triangle with a black rim and a black lightning mark. The line continues with COM+V, AUTO with the range label beside it, and the unit V. Below the reading are MIN minus 12.348, MAX minus 12.345 and AVG minus 12.347, and a bar graph that runs across the range.
   troubleshooting-notice:
     tool: screens
     screen: notice

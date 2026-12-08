@@ -78,8 +78,11 @@ shows at a glance, even when each single reading looks normal.
 An intermittent fault is one that comes and goes: a loose connector, a cable that breaks when it moves, a switch that
 sometimes fails to make contact. A single reading may miss it. Statistics and the trend catch it:
 
-1. Reset the statistics, and set the trend window to a few minutes.
-2. Connect the leads to the circuit, and move the cable, the connector or the switch slowly while you watch the screen.
+1. Reset the statistics, and set the trend window to a few minutes. Select the function you are testing, and check its three
+   things before the leads touch the circuit, as in {{ ref("dmm-first/battery#check", "Measure a battery") }}.
+2. Connect the leads to the circuit, and move the cable, the connector or the switch slowly while you watch the screen. The fault
+   shows only while the circuit runs, so do this only on a circuit whose voltages are within the limits in
+   {{ ref("safety/limits", "What the inputs can take") }}, and never on mains.
 3. Look at the MIN and MAX afterwards. If the MAX or MIN has moved far from the reading at rest, something changed,
    even though the reading now looks normal.
 4. Look at the trend to see when the change happened.
@@ -97,10 +100,11 @@ overload is left out of the statistics, and it shows as a gap in the trend. A re
   value.
 
 ::: {.callout .try}
-Set the meter to DC volts, and put the probes on the battery to read its voltage. Reset the statistics now, with the
-probes already on the battery, so that MIN records the battery and not open probes. Connect a 10 kΩ resistor across
-the battery, and let the trend run for a minute. Write down the MIN and
-MAX. Disconnect the resistor, watch the trend, and write down the MIN and MAX again. A small load draws little current, so
+Select DC volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Read the battery's voltage with the probes
+on its terminals. Disconnect the battery, fit a 10 kΩ resistor across its terminals, and connect the battery last. With the probes
+still on the battery, reset the statistics, so that MIN records the battery and not open probes, and let the trend run for a
+minute. Write down the MIN and MAX. Disconnect the battery again, take the resistor off, and connect the battery last. Watch the
+trend, and write down the MIN and MAX again. A small load draws little current, so
 the voltage may hardly move, and that is a result too. Disconnect the battery when you are done.
 :::
 

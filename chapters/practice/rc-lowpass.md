@@ -17,7 +17,8 @@ You also need both probes.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}. Take the supply away before you push a part in or move a wire: see
+{{ ref("practice/building#safe", "Stay safe while you build") }}.
 
 1. Push **R1** into the breadboard with its two legs in two different rows.
 2. Put one leg of **C1** into the row where one leg of R1 is. Put its other leg into a free row. That
@@ -88,6 +89,11 @@ draws the whole curve.
 
 ### When it goes wrong
 
+Before you move a wire or a part below, unclip the generator's signal lead, then drain C1: hold {{ c.drain_r }} across it
+for {{ c.drain }}, and check with DC volts that it reads close to 0 V. Take the drain resistor off before you connect the lead
+again. The steps are in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+
+
 - **Channel 2 looks the same as channel 1 at every frequency.** C1 is not connected. Check that one of
   its legs shares a row with R1 and the other is in the ground row.
 - **Channel 2 is a flat line.** The row where R1 and C1 meet is joined to ground, or R1 is not
@@ -97,7 +103,9 @@ draws the whole curve.
 - **The traces jump or look noisy.** A ground clip is not on the ground row.
 
 ::: {.callout .try}
-Swap R1 for a resistor ten times as large, from the same pack, and run the Bode plot again. Ten times the resistance gives a tenth of
+Before you swap R1, unclip the generator's signal lead and drain C1 as under "When it goes wrong", and check with DC volts
+that C1 reads close to 0 V. Swap R1 for a resistor ten times as large, from the same pack, check the wiring against the drawing,
+clip the signal lead back on last, and run the Bode plot again. Ten times the resistance gives a tenth of
 the cutoff frequency: about {{ c.bigger_r_cutoff }}. The whole curve moves to the left.
 :::
 

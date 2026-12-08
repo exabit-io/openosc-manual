@@ -32,12 +32,14 @@ push; current tells you the flow, and the flow is what drains a battery.
 3. Open the loop at a different point from the battery, for example by lifting the lead between the resistor and the LED.
    The meter will bridge this gap, so the current has to pass through it.
 4. Plug the black lead into **COM**. Plug the red lead into the jack the screen will name: **10A** for amps. For a small
-   loop you may use the **mA** jack. Choose the jack from the largest current the loop could carry, not from the first value you see. With a 9 V battery and a 1 kΩ resistor, the current is under 10 mA, far below every mA rating printed for that jack: see
-   {{ ref("safety/current-jacks", "The current jacks") }}.
-5. Press {{ key("F3") }}. The top left shows {{ says("DC") }}, the unit at the top right is A, and the hint reads
-   {{ says("COM+10A") }}. The current group at the bottom is highlighted.
-6. For the milliamp jack, press {{ key("F4") }} while the current group is shown. The screen then shows mA, and the hint
-   reads COM+mA. Press {{ key("F4") }} again for AC milliamps. To go back to amps, press {{ key("F3") }}: that gives DC
+   loop you may use the **mA** jack. Choose the jack from the largest current the loop could carry, including the surge when it is first connected, not from
+   the first value you see. Check that number against the rating marked on the meter's mA jack, as in
+   {{ ref("safety/current-jacks", "The current jacks") }}. With a 9 V battery and a 1 kΩ resistor, the current is under 10 mA.
+5. Press {{ key("F3") }}, and check the three things before the probes touch anything: the top left reads {{ says("DC") }}, the unit at the
+   top right is A, and the hint reads {{ says("COM+10A") }}. DC alone is not enough: the voltage functions show it too. The current
+   group at the bottom is highlighted.
+6. For the milliamp jack, press {{ key("F4") }} while the current group is shown. Check the three things again: the top left reads
+   {{ says("DC") }}, the unit is mA, and the hint reads COM+mA. Press {{ key("F4") }} again for AC milliamps. To go back to amps, press {{ key("F3") }}: that gives DC
    amps, and a further press gives AC amps.
 7. Touch the probe tips across the gap in the loop, so that the current has to pass through the meter.
 8. Reconnect the battery. Read the number. The unit at the top right is the one the meter is using.
@@ -77,8 +79,11 @@ When you finish, move the red lead back to the **V** jack. The reason is in {{ r
   reconnected after the probes are in place. With the power off, also check the LED's orientation, the fuse and the contacts.
 - **{{ says("OL") }} on the screen.** The current is more than this meter can show in the jack and range it is on. Stop,
   disconnect the battery, and check the jack in {{ ref("safety/current-jacks", "The current jacks") }}.
-- **The reading is zero while current flows.** The probes do not bridge the break. They are on one side of it, or across a
-  part or the battery instead. The meter must be the only path across the break. Put them in series.
+- **The reading is zero while current flows.** The probes are not in series with the loop: one of them is on one side of the
+  break, or they are across a part, or across the battery. Across the battery they make a short circuit through the meter.
+  Disconnect the battery at once, before you move either lead, and then check the fuse as in
+  {{ ref("safety/current-jacks", "If a fuse has blown") }}. Otherwise put the meter in series, so that it is the only path across the
+  break.
 - **Overheating or a smell from the leads.** Disconnect the battery at once, and check the circuit and the jack.
 
 ::: {.callout .try}

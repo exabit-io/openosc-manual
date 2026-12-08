@@ -17,17 +17,28 @@ connect the leads to anything. Keep your fingers behind the protective shield of
 Use AC voltage to check a transformer or a low-voltage adapter that is labelled AC, or to see whether a supply
 is really AC or DC.
 
+::: {.callout .safety}
+Before a probe touches an adapter's or a transformer's output, check that its case and cable are undamaged. The label
+says what the output is meant to give; it does not show that the output is separated from mains. If you do not know that it
+is, use a battery instead. Put the black lead on one output wire, the one the drawing on the label marks as the common. If the
+label does not show which wire is which, do not connect.
+:::
+
 ### RMS: the number you read
 
 An AC voltage keeps going up and down, so it has no single steady value. The number the meter shows is the
 **RMS** value: a steady DC voltage that would heat a resistor by the same amount. Mains voltages are quoted this
 way too. It is the number that matters for most jobs.
 
-The meter shows the word {{ says("RMS") }} in the line of small text when it reports a true RMS reading. True
-RMS means the meter works out the heating value from the wave itself, so it stays accurate when the wave is not a
-smooth curve. The manufacturer's manual lists True RMS among the multimeter's features (page 31), and gives the AC voltage
+The meter shows the word {{ says("RMS") }} in the line of small text when it reports a true RMS reading. True RMS means the meter works out the heating value from the wave itself, so it can measure a wave that is not a smooth
+curve. The manufacturer's manual lists True RMS among the multimeter's features (page 31), and gives the AC voltage
 frequency response as 40 Hz to 1 kHz (page 32). The RMS value is a size, so it is never negative. The heating comparison is
 for the same resistor in both cases, and the manufacturer gives its frequency figures only for the band above.
+
+A wave with high peaks compared with its RMS value (a high crest factor), or with harmonics above the band, can read less
+accurately than a plain sine wave. Neither the manual nor the firmware gives a figure for these, so this manual prints none.
+Whether the AC reading includes a steady DC part is not established yet.
+
 
 ::: {.callout .jargon}
 **RMS** stands for root mean square. For a steady DC voltage it is the size of the voltage, without its sign. For an
@@ -40,8 +51,9 @@ AC voltage it is the steady voltage that heats the same resistor just as much.
    multimeter.
 2. Plug the black lead into the jack marked **COM**, and the red lead into the **V** jack. The screen shows
    {{ says("COM+V") }} at the top.
-3. Press {{ key("F1") }} until the top left of the screen shows {{ says("AC") }}. Each press moves to the next
-   voltage function, so keep pressing if the screen shows DC or a different function.
+3. Press {{ key("F1") }} until the top left of the screen shows {{ says("AC") }}, the unit beside the number is V, and the hint at the
+   top reads {{ says("COM+V") }}. AC alone is not enough: the current functions show it too. Each press moves to the next voltage
+   function, so keep pressing if the screen shows DC or a different function.
 4. Touch the probes to the two points of the source. An AC source has no polarity, so either way round gives the
    same size of reading.
 5. Read the large number. Its unit is at the top right.
@@ -101,7 +113,8 @@ and AC only (page 23).
   the probes and check the limits in {{ ref("safety/limits", "What the inputs can take") }} before you try again.
 
 ::: {.callout .try}
-Measure the AC output of a low-voltage transformer or adapter whose output is printed on its label: an AC output below
+Read the caution above before you start. Select AC volts, as in {{ ref("dmm-functions/ac-voltage", "How to measure") }}, and
+check the three things in it. Then measure the AC output of a low-voltage transformer or adapter whose output is printed on its label: an AC output below
 25 V, the caution level in {{ ref("safety/mains", "Mains electricity") }}. Never use the mains side, and unplug the USB
 cable first. Compare the reading with the label, and write the two numbers down next to each other.
 :::

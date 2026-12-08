@@ -4,12 +4,13 @@ adapter or the supply rail of a small board. "DC" is short for direct current, a
 Most of the voltages you will ever read on a small electronic project are DC.
 
 **You need:** the {{ board.label }}, the red and the black test lead, and something with a DC supply, such as a
-battery. {{ ref("dmm-first/battery", "Measure a battery") }} is the first thing to try.
+battery. {{ ref("dmm-first/battery#check", "Measure a battery") }} is the first thing to try.
 
 ::: {.callout .jargon}
 **Ground**, also called 0 V or the common point, is the point that other voltages are measured against. On a
-battery it is usually the negative end. Every voltage reading is a difference between two points, and ground
-is one of them.
+battery it is usually the negative end. Every voltage reading is a difference between two points: the number on the
+screen is the potential of the red tip minus the potential of the black (COM) tip. Ground is often one of the two,
+but neither tip has to be on ground. Each may touch any point of the circuit that the input limits below allow.
 :::
 
 ::: {.callout .safety}
@@ -21,7 +22,14 @@ Do not connect the leads to anything you have not checked against those pages.
 ### When you would use it
 
 Use DC voltage to check that a battery still has charge, that a power adapter gives the voltage printed on it,
-and that a small board gets power at the point you expect. A supply rail is a wire that carries the power to
+and that a small board gets power at the point you expect.
+
+::: {.callout .safety}
+Before a probe touches an adapter's output, check that its case and cable are undamaged. The label says what the
+output is meant to give; it does not show that the output is separated from mains. If you do not know that it is, use a
+battery instead. Put the black lead on the output's negative wire, as the drawing on the label shows. If the label does not
+show which wire is which, do not connect.
+::: A supply rail is a wire that carries the power to
 the parts of a board; measuring it tells you whether the power is there at all.
 
 ### How to measure
@@ -30,8 +38,10 @@ the parts of a board; measuring it tells you whether the power is there at all.
    multimeter.
 2. Plug the black lead into the jack marked **COM**, and the red lead into the **V** jack. The screen shows
    {{ says("COM+V") }} at the top.
-3. Press {{ key("F1") }} until the top left of the screen shows {{ says("DC") }}. Each press moves to the next
-   voltage function, so if the screen shows AC, press {{ key("F1") }} again.
+3. Press {{ key("F1") }} until the top left of the screen shows {{ says("DC") }}, the unit beside the number is V, and the hint at the top
+   reads {{ says("COM+V") }}. DC alone is not enough: the current functions show it too. If any of the three differs, check that
+   the red lead is in the V jack, then press {{ key("F1") }} until all three are right. Each press moves to the next voltage
+   function, so if the screen shows AC, press {{ key("F1") }} again.
 4. Touch the red probe to the positive point and the black probe to the negative or ground point. On a small
    board, ground is the metal rail or pin the manufacturer labels GND, or the negative end of the battery.
 5. Read the large number. Its unit is at the top right.
@@ -80,7 +90,7 @@ both readings. Then swap the probes on one of them and check that only the minus
   before you try again.
 - **The reading is low even though the battery is new.** A battery that is partly used, or one that is
   connected through a load, reads lower. Compare it with a second battery, and see
-  {{ ref("dmm-first/battery", "Measure a battery") }}.
+  {{ ref("dmm-first/battery#check", "Measure a battery") }}.
 
 For the same measurement with AC supplies, see {{ ref("dmm-functions/ac-voltage", "AC voltage") }}. For small voltages,
 below the top of the millivolt range, see {{ ref("dmm-functions/millivolts", "Millivolts") }}.
