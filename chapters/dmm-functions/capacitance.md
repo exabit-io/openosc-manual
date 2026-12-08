@@ -66,8 +66,8 @@ For the range label and how the meter chooses, see {{ ref("dmm-tools/ranges", "A
   leads and the capacitor's connection before you change anything else.
 - **A reading of a live circuit.** Do not measure a capacitor in a circuit that has power. Disconnect it, discharge it,
   then measure.
-- **A reading that is too low.** Another part is in parallel with the capacitor, and it changes the reading. Lift one lead
-  of the capacitor, then measure again.
+- **A reading that is too low.** Another part is in parallel with the capacitor, and it changes the reading. With the circuit's supply still
+  off, lift one lead of the capacitor, then measure again.
 
 ::: {.callout .try}
 Measure two capacitors from a kit, a small one and a larger one if you have both. Write both values with their units.

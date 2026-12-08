@@ -95,7 +95,8 @@ sometimes fails to make contact. A single reading may miss it. Statistics and th
    resistance moves MAX.
 4. Look at the trend to see when the change happened.
 
-The meter takes about three readings a second, so a spike shorter than that may not reach the statistics at all. An
+The meter takes about three readings a second, so a spike shorter than that may not be among the readings at all. The
+statistics show the readings the meter received; they do not establish a peak or a spike. An
 overload is left out of the statistics, and it shows as a gap in the trend. A reading with no value is left out as well.
 
 ### What can go wrong

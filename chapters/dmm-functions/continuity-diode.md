@@ -83,8 +83,8 @@ With a diode reading, the sounds are these. The bands are approximate.
 - **{{ says("OL") }} with the probes the right way round.** The diode may be faulty, or open. A poor contact also gives OL, and the
   meter's test voltage may be too low to light an LED. Check the probe tips, the jacks and the leads before you call the part broken.
 - **A number both ways round.** The pattern does not match a working diode. A good diode gives a number one way only.
-- **A reading that jumps.** The probes are on a poor contact, or the part is still connected to a circuit. Disconnect the
-  part first.
+- **A reading that jumps.** The probes are on a poor contact, or the part is still connected to a circuit. Switch off or
+  disconnect the circuit's supply first, then take the part out.
 - **OL on continuity.** The meter measures no path between the probes, so no beep sounds. Check that both probes touch the part.
 
 ::: {.callout .try}

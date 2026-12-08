@@ -14,14 +14,14 @@ connect the leads to anything. Keep your fingers behind the protective shield of
 
 ### When you would use it
 
-Use AC voltage to check a transformer or a low-voltage adapter that is labelled AC, or to see whether a supply
-is really AC or DC.
+Use AC voltage to check a low-voltage AC source that you know is isolated from mains, such as the output of a transformer
+whose isolation is known. For a source you do not know, see the caution in the box below.
 
 ::: {.callout .safety}
-Before a probe touches an adapter's or a transformer's output, check that its case and cable are undamaged. The label
-says what the output is meant to give; it does not show that the output is separated from mains. If you do not know that it
-is, use a battery instead. Put the black lead on one output wire, the one the drawing on the label marks as the common. If the
-label does not show which wire is which, do not connect.
+Use only an AC source that you know is isolated from mains, with an undamaged case and cable. Its label says what the output
+is meant to give; it does not show that the output is separated from mains. An isolated AC output has no negative terminal, so
+the two leads go on its two terminals, either way round. If you do not know that the source is isolated, or you have none,
+skip the exercise at the end of this section.
 :::
 
 ### RMS: the number you read
@@ -74,7 +74,8 @@ in kHz.
 
 For an AC voltage the meter can also show the level in dBm, for a 50 Ω reference. It appears on the line beside the
 frequency, when the meter can work it out. It is not shown for DC readings, or while the meter's REL holds a reference.
-dBm is a power level: 0 dBm is one milliwatt across 50 Ω, and every 10 dB is ten times the power. See
+dBm is the power that the measured RMS voltage would give across 50 Ω, compared with one milliwatt: 0 dBm is one milliwatt, and
+every 10 dB is ten times the power. It is equivalent to the voltage: the meter does not measure a power. See
 {{ ref("reference/glossary", "Glossary") }} for the word.
 
 ### The measuring range
@@ -113,9 +114,11 @@ and AC only (page 23).
   the probes and check the limits in {{ ref("safety/limits", "What the inputs can take") }} before you try again.
 
 ::: {.callout .try}
-Read the caution above before you start. Select AC volts, as in {{ ref("dmm-functions/ac-voltage", "How to measure") }}, and
-check the three things in it. Then measure the AC output of a low-voltage transformer or adapter whose output is printed on its label: an AC output below {{ board.manual.caution_ac }}, the caution level in {{ ref("safety/mains", "Mains electricity") }}. Never use the mains side, and unplug the USB
-cable first. Compare the reading with the label, and write the two numbers down next to each other.
+Read the caution above before you start. Unplug the instrument's USB cable first. Select AC volts, as in {{ ref("dmm-functions/ac-voltage", "How to measure") }}, and
+check the three things in it. With a known isolated source whose output is below {{ board.manual.caution_ac }}, the caution level in
+{{ ref("safety/mains", "Mains electricity") }}, and whose frequency is inside the band given in the RMS section above, put the two leads
+on its two terminals, either way round, and read the voltage. Compare the reading with the label, and write the two numbers
+down next to each other. Never use the mains side. If you have no such source, skip this exercise.
 :::
 
 For DC voltage, see {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. For small voltages, below the top of the millivolt range, see

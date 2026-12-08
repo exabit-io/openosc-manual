@@ -75,8 +75,8 @@ When you finish, move the red lead back to the **V** jack. The reason is in {{ r
 
 ### What can go wrong
 
-- **The loop does not light the LED.** The circuit is not closed. Check each connection, and that the battery is
-  reconnected after the probes are in place. With the power off, also check the LED's orientation, the fuse and the contacts.
+- **The loop does not light the LED.** The circuit is not closed. Take the battery's clip off first. Then check each
+  connection, and reconnect the battery after the probes are in place. With the power off, also check the LED's orientation, the fuse and the contacts.
 - **{{ says("OL") }} on the screen.** The current is more than this meter can show in the jack and range it is on. Stop,
   disconnect the battery, and check the jack in {{ ref("safety/current-jacks", "The current jacks") }}.
 - **The reading is zero while current flows.** The probes are not in series with the loop: one of them is on one side of the
@@ -84,7 +84,8 @@ When you finish, move the red lead back to the **V** jack. The reason is in {{ r
   Disconnect the battery at once, before you move either lead, and then check the fuse as in
   {{ ref("safety/current-jacks", "If a fuse has blown") }}. Otherwise put the meter in series, so that it is the only path across the
   break.
-- **Overheating or a smell from the leads.** Disconnect the battery at once, and check the circuit and the jack.
+- **Overheating or a smell from the leads.** At once, switch off or disconnect the circuit's supply: take the battery's clip
+  off. Then, with the clip still off, check the circuit and the jack.
 
 ::: {.callout .try}
 Make the loop with a 9 V battery, a 1 kΩ resistor and an LED. Measure the current in the loop. Then change the resistor

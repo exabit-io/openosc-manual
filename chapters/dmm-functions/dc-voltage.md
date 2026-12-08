@@ -76,8 +76,11 @@ voltage. The sign tells you which end of a supply is which, so you can use it on
 {{ shot("dmm-negative", "A negative reading on DC volts: the minus sign sits in front of the digits, -12.345 V.") }}
 
 ::: {.callout .try}
-Measure two batteries that you know are different, such as a new one and an old one from a drawer. Write down
-both readings. Then swap the probes on one of them and check that only the minus sign changes.
+Measure two DC supplies that you know are different: two batteries, such as a new one and an old one from a drawer, or a
+battery and a DC adapter whose output is labelled. Unplug the instrument's USB cable before a probe touches the adapter. Check that its case and cable are
+undamaged and that you know it is separated from mains; if you do not know that, use a second battery instead. The black lead
+goes on the output's negative wire, as the drawing on the label shows; if the label does not show which wire is which, do not
+connect. Write down both readings. Then swap the probes on one of them and check that only the minus sign changes.
 :::
 
 ### What can go wrong
