@@ -79,7 +79,10 @@ An intermittent fault is one that comes and goes: a loose connector, a cable tha
 sometimes fails to make contact. A single reading may miss it. Statistics and the trend catch it:
 
 1. Reset the statistics, and set the trend window to a few minutes. For a cable, connector or switch, select resistance, as in
-   {{ ref("dmm-functions/resistance", "How to measure") }}, and check its three things before the leads touch the part.
+   {{ ref("dmm-functions/resistance", "How to measure") }}, and check the three things before the leads touch the part: the top left
+   shows the resistor symbol, the unit beside the number is Ω, kΩ or MΩ, the black lead is in COM, and the hint at the top reads
+   {{ says("COM+V") }}. For a fault that shows as a voltage, select DC volts and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}.
 2. Disconnect every source first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Connect the leads to the two
    ends of the cable, connector or switch, clip them on rather than holding them, and move the part slowly while you watch the
    screen on resistance. Only a fault that shows as a voltage needs the circuit running. For that, select DC volts, as in
@@ -87,7 +90,9 @@ sometimes fails to make contact. A single reading may miss it. Statistics and th
    that stays below the manufacturer's caution voltages, {{ board.manual.caution_dc }} DC and {{ board.manual.caution_ac }} AC.
    Above that, or if you do not know, do not do it. Touch only insulated parts.
 3. Look at the MIN and MAX afterwards. If the MAX or MIN has moved far from the reading at rest, something changed,
-   even though the reading now looks normal.
+   even though the reading now looks normal. A break shows as {{ says("OL") }}, and MIN and MAX leave out an overload, so an
+   unmoved MIN and MAX do not mean there is no fault: look for a gap in the trend. A poor contact that only raises the
+   resistance moves MAX.
 4. Look at the trend to see when the change happened.
 
 The meter takes about three readings a second, so a spike shorter than that may not reach the statistics at all. An
@@ -103,13 +108,13 @@ overload is left out of the statistics, and it shows as a gap in the trend. A re
   value.
 
 ::: {.callout .try}
-Select DC volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Read the battery's voltage with the probes
-on its terminals. Disconnect the battery, fit a 10 kΩ resistor with one leg on the battery's positive terminal and the other on its negative
-terminal, and connect the battery last. With the probes
-still on the battery, reset the statistics, so that MIN records the battery and not open probes, and let the trend run for a
-minute. Write down the MIN and MAX. Disconnect the battery again, take the resistor off, and connect the battery last. Watch the
-trend, and write down the MIN and MAX again. A small load draws little current, so
-the voltage may hardly move, and that is a result too. Disconnect the battery when you are done.
+Select DC volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Clip the battery's two wires into
+two breadboard rows, one wire to each row, and touch the probes to those two rows. Read the battery's voltage. Clip the battery
+off, fit a 10 kΩ resistor between the two rows, and clip the battery on again. With the probes still on the rows, reset the
+statistics, so that MIN records the battery and not open probes, and let the trend run for a minute. Write down the MIN and MAX.
+Clip the battery off, take the resistor out, and clip the battery on again. Watch the trend, and write down the MIN and MAX
+again. A small load draws little current, so the voltage may hardly move, and that is a result too. Clip the battery off when you
+are done.
 :::
 
 For the statistics that the session log records on the instrument, see {{ ref("dmm-tools/logging", "Logging to a file") }}.
