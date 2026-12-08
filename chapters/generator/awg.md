@@ -1,4 +1,4 @@
-{#! sources: docs/AWG.md; wiki:Signal-Generator; wiki:Recovery; locales/en.json; src:include/openosc/generator/waveform.hpp; src:include/openosc/generator/module_wave.hpp; screenshot generator-wave-706; screenshot generator-wave-703 !#}
+{#! sources: docs/AWG.md; wiki:Signal-Generator; wiki:Recovery; locales/en.json; src:include/openosc/generator/waveform.hpp; src:include/openosc/generator/module_wave.hpp; release:v0.23.12; screenshot generator-wave-706; screenshot generator-wave-703 !#}
 An arbitrary waveform is a shape you draw yourself. You write down one number for each point of the shape, put the
 numbers in a text file, and the generator plays the shape over and over. Each number is a code from 0 to 4095, and
 the codes set the height of the wave at each point, from the lowest to the highest.
@@ -18,9 +18,9 @@ times a second.
 :::
 
 {% if board.id == "zt706s" %}
-{{ shot("generator-wave-706", "The Wave panel of the generator on the ZT-706S. The Wave row is set to Sine, and the Amplitude row sits below Duty.") }}
+{{ shot("generator-wave-arbitrary-706", "The Wave panel with Arbitrary chosen, before a file is loaded. The Amplitude row says the codes 0 to 4095 are sent as 8-bit values, and the Sample rate card shows the rate in use.") }}
 {% endif %}{% if board.id == "zt703s" %}
-{{ shot("generator-wave-703", "The Wave panel of the generator on the ZT-703S. The Wave row is set to Sine, and the Level row reads Dedicated.") }}
+{{ shot("generator-wave-arbitrary-703", "The Wave panel with Arbitrary chosen, before a file is loaded. The Level row says the file's codes go to the DAC as 0 to 4095, and the Sample rate card shows the rate in use.") }}
 {% endif %}
 
 ### Make the file
@@ -32,23 +32,35 @@ The file is plain text with one code on each line. Use a spreadsheet or a text e
 - Lines that start with `#` are comments and are ignored. Blank lines are allowed.
 - Both LF and CRLF line endings work.
 
-This file has a heading and four points:
+This file has a heading and 20 points. It rises from the lowest code to the highest, in even steps. Both models accept
+20 points: the ZT-703S accepts from 2 to 1024, and the ZT-706S from 20 to 255.
 
 ```csv
 code
-500
-1000
-1500
-2000
+0
+216
+431
+647
+862
+1078
+1293
+1509
+1724
+1940
+2155
+2371
+2586
+2802
+3017
+3233
+3448
+3664
+3879
+4095
 ```
 
-{% if board.id == "zt703s" %}
-On the ZT-703S this four-point table repeats at 10 Hz when the sample rate is 40 S/s, since 40 divided by 4 is 10.
-The ZT-703S accepts from 2 to 1024 points in one file.
-{% endif %}{% if board.id == "zt706s" %}
-On the ZT-706S a file needs at least 20 codes, and it accepts up to 255. The four-point example above is too short for
-this model.
-{% endif %}
+At a sample rate of 20 000 S/s, this table repeats 1000 times a second on either model.
+
 
 ### Put the file on the instrument
 
@@ -66,7 +78,7 @@ this model.
 2. Choose the shape {{ says("Arbitrary") }}. The Wave card shows it as AWG.
 3. Choose the {{ says("AWG file") }} row and press {{ key("MENU") }}. Choose your file with {{ key("↑") }} or
    {{ key("↓") }}, and press {{ key("MENU") }} to load it.
-4. Press {{ key("F2") }} to open the sample-rate editor. Set the sample rate, and press {{ key("MENU") }} to apply it.
+4. Press {{ key("F2") }} to open the sample-rate editor. Set the sample rate to 20 000 S/s, and press {{ key("MENU") }} to apply it.
 5. Press {{ key("F4") }} to turn the output on. The shape starts to repeat.
 
 The repetition frequency is the sample rate divided by the number of points.
@@ -101,15 +113,13 @@ follow the stock firmware's protocol, and its sample rates and levels are nomina
 - **The file is refused.** The instrument says why. The reasons are the ones the screen uses, for example that a line is
   not a code from 0 to 4095, that a code is above 4095, that there are too few or too many codes for the model, that the
   file is not a text file, or that it is larger than 64 KiB. Fix the file and copy it again.
-- **Nothing comes out.** Check that the output reads ON on the generator screen, and that the file is loaded. A restart
+- **Nothing comes out.** Check that the output reads {{ says("On") }} on the generator screen, and that the file is loaded. A restart
   clears the table, so load it again.
 - **The shape repeats too fast or too slowly.** The repetition frequency is the sample rate divided by the number of
   points. Change the sample rate with {{ key("F2") }}, or the file's number of points.
 
-{% if board.id == "zt703s" %}
 ::: {.callout .try}
-Make the four-point file above, and copy it to the instrument as shown. Load it, set the sample rate to 40 S/s, and
-turn the output on. Then look at the wave on the oscilloscope, with the probe on the output as in
-{{ ref("generator/what-for", "What a signal generator is for") }}.
+Make the 20-point file above, and copy it to the instrument as shown. Load it, set the sample rate to 20 000 S/s, and
+turn the output on. The wave should repeat 1000 times a second. Look at it on the oscilloscope, with the probe on the
+output as in {{ ref("generator/what-for", "What a signal generator is for") }}.
 :::
-{% endif %}

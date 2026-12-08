@@ -1,4 +1,11 @@
-{#! sources: README.md; wiki:Installation; wiki:Supported-Devices; wiki:Releases-and-Versioning !#}
+{#! sources: README.md; wiki:Installation; wiki:Supported-Devices; wiki:Releases-and-Versioning; src:locales/languages.json; release:v0.23.8; release:v0.23.10 !#}
+{% set files = namespace() %}
+{% for name in release_files %}
+{% if board.name in name and name.endswith(".ZTK") %}{% set files.recovery = name %}{% endif %}
+{% if board.name in name and name.endswith(".OSC") %}{% set files.firmware = name %}{% endif %}
+{% if "Localized" in name %}{% set files.localized = name %}{% endif %}
+{% endfor %}
+{% set others = languages | rejectattr("code", "equalto", "en") | list %}
 Collect everything before you touch the instrument. You do this once, and it saves you from stopping
 halfway.
 
@@ -28,11 +35,11 @@ it is based on.
 1. **The instrument, charged.** See {{ ref("safety/battery", "Battery and charging") }}.
 2. **A computer** with a USB port.
 3. **A USB cable that carries data**, not a cable that only charges.
-4. **Two files for OpenOSC {{ version }}**, from the releases page of OpenOSC,
-   `https://github.com/bve/OpenOSC/releases`:
+4. **Two files for OpenOSC {{ version }}**, from the page of that release,
+   <https://github.com/bve/OpenOSC/releases/tag/v{{ version }}>:
 
-   - `OpenOSC-Recovery-{{ board.name }}-v{{ version }}.ZTK`, for step 1;
-   - `OpenOSC-Firmware-{{ board.name }}-v{{ version }}.OSC`, for step 2.
+   - `{{ files.recovery }}`, for step 1;
+   - `{{ files.firmware }}`, for step 2.
 
 5. **The manufacturer's firmware file** (`.ZTK`) for your model, downloaded from the manufacturer.
    You need it only to go back, but it is wise to have it before you change anything. See
@@ -41,8 +48,12 @@ it is based on.
 This manual describes OpenOSC {{ version }}. A release that the releases page marks as
 *Pre-release* is a test build, and the one it marks as *Latest* may be older than this manual.
 
-For a language other than English, download `OpenOSC-Localized-Firmware-v{{ version }}.zip` as well,
-and take the `.OSC` for your model and language out of it. The plain `.OSC` is English only.
+For a language other than English, download `{{ files.localized }}` as well,
+and take the `.OSC` for your model and language out of it. The plain `.OSC` is English only. The other
+languages are {% for language in others %}{{ language.english }}{% if loop.revindex > 2 %}, {% elif loop.revindex == 2 %} and {% endif %}{% endfor %}.
+
+The files on the releases page with `ESP32` in their names are for the optional
+{{ ref("settings/wireless-module", "Wireless Module") }}. You do not need them to install OpenOSC.
 
 ::: {.callout}
 All these files must be for **{{ board.name }}**. Check the name before you copy anything.
@@ -51,13 +62,15 @@ All these files must be for **{{ board.name }}**. Check the name before you copy
 ### Check that the download is intact
 
 A **checksum** is a long number worked out from every byte of a file. If a download is damaged, the
-number changes. The release notes list the **SHA-256** checksum of every file.
+number changes. The release's page lists, under **SHA-256**, the checksum of every file of OpenOSC. The
+manufacturer's file is not on that list.
 
-1. Work out the checksum of each file you downloaded:
+1. Work out the checksum of each OpenOSC file you downloaded. If you took the localised ZIP, check the ZIP
+   itself, before you take your `.OSC` out of it:
    - Windows: `certutil -hashfile FILE SHA256`
    - macOS: `shasum -a 256 FILE`
    - Linux: `sha256sum FILE`
-2. Compare it with the one in the release notes. The two must be identical.
+2. Compare it with the one on the release's page. The two must be identical.
 3. If they differ, delete the file and download it again.
 
 Replace `FILE` with the name of the file.

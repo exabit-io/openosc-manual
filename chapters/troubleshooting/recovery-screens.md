@@ -1,7 +1,7 @@
-{#! sources: wiki:Recovery; src:src/recovery/catalog.cpp; src:src/recovery/screens.cpp; src:src/recovery/controller.cpp; src:src/recovery/actions.cpp; src:src/recovery/volume.cpp; src:src/recovery/backup.cpp; src:src/recovery/fat_actions.cpp; src:src/recovery/fat_screens.cpp; src:src/recovery/format.cpp; src:src/recovery/disconnect.cpp; src:src/update/image.cpp; src:include/openosc/recovery/action.hpp !#}
+{#! sources: wiki:Recovery; src:src/recovery/catalog.cpp; src:src/recovery/screens.cpp; src:src/recovery/controller.cpp; src:src/recovery/actions.cpp; src:src/recovery/volume.cpp; src:src/recovery/backup.cpp; src:src/recovery/fat_actions.cpp; src:src/recovery/fat_screens.cpp; src:src/recovery/format.cpp; src:src/recovery/disconnect.cpp; src:src/update/image.cpp; src:include/openosc/recovery/action.hpp; README.md (Recovery); src:include/openosc/storage/block_journal.hpp; src:src/storage/block_journal.cpp; release:v0.23.16 !#}
 Recovery installs firmware, shows you the drive and repairs the storage. It opens by itself when no firmware
 is installed, or when you hold {{ key("F2") }} while the instrument starts. For how to install with it, see
-{{ ref("install/recovery", "Step 1: install Recovery") }}. This page says what each item and message means.
+{{ ref("install/recovery", "Step 1: install Recovery") }}.
 
 ::: {.callout .jargon}
 **FAT.** The file system: the way the drive keeps its files, folders and free space. **CRC32** and **SHA-256** are
@@ -14,6 +14,7 @@ unit's calibration and settings. Recovery never writes to it. See
 
 Keys: {{ key("↑") }} and {{ key("↓") }} move through the menu, {{ key("MENU") }} takes the highlighted choice,
 {{ key("F4") }} goes back. In a question, {{ key("F2") }} takes the left answer and {{ key("F3") }} the right.
+Eject the drive on your computer before you choose an item that writes to it.
 
 ### The main menu
 
@@ -77,11 +78,16 @@ on an instrument you have used, format only as a last resort, with {{ says("FORM
 
 {{ says("FORMAT EXTERNAL DISK?") }} asks first. If it first asks {{ says("DISCONNECT USB DISK?") }}, press
 {{ key("F3") }}. The format screen says {{ says("ALL FILES AND USER ZERO WILL BE LOST") }}, and
-{{ says("FACTORY / RECOVERY / APPLICATION ARE KEPT.") }}. Press {{ key("F3") }} to confirm. Settings and calibration
-files are lost too. After {{ says("FORMAT COMPLETE") }}, press {{ key("MENU") }} to return to the menu. The drive
+{{ says("FACTORY / RECOVERY / APPLICATION ARE KEPT.") }}. Press {{ key("F3") }} to confirm. Settings, calibration
+files and the fonts of another language are lost too. After {{ says("FORMAT COMPLETE") }}, press {{ key("MENU") }} to return to the menu. The drive
 comes back with the `/openosc/UPDATE/` folder already made. A {{ says("FORMAT FAILED") }} line gives the reason.
+A cut-off format may leave {{ says("FORMAT INTERRUPTED. FORMAT DISK AGAIN") }} in the menu's status line: format
+again. The new drive has a journal, described under {{ ref("settings/device/storage", "Storage") }}: format it here,
+not on your computer.
 
 ### The USB drive
+
+You **eject** on the computer; the instrument **disconnects**.
 
 | Message | What it means | What to do |
 | --- | --- | --- |

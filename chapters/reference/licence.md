@@ -1,4 +1,4 @@
-{#! sources: LICENSE and README.md of the manual; openosc/LICENSE; openosc/README.md; openosc/CONTRIBUTING.md !#}
+{#! sources: LICENSE and README.md of the manual; tools/shots.py (how the screen pictures are made); openosc/LICENSE; openosc/README.md; openosc/CONTRIBUTING.md !#}
 This manual and the OpenOSC firmware are both licensed under the GNU General Public License, version 3
 (GPL-3.0). The licence text comes with the firmware source.
 
@@ -17,6 +17,10 @@ SIL Open Font License 1.1.
 **Other components.** The firmware includes third-party code, each with its own licence file. The main ones
 are STM32CubeH7 (ST), CMSIS-DSP (Arm, Apache-2.0), zlib (zlib licence), FatFs (ChaN), LVGL 9.6.0 (MIT) and
 ArduinoJson 6.21.5 (MIT).
+
+**This edition.** This edition describes OpenOSC {{ version }} on the {{ board.label }}. Every picture of a
+screen in it was drawn by the screen code of that firmware, built for the {{ board.label }} and run on a computer.
+None of them is a photograph of an instrument, and the readings in them are test values.
 
 **Trademarks.** ZT-703S and ZT-706S are products of ZOYI. OpenOSC is not affiliated with or endorsed by ZOYI. Product names and trademarks belong to their owners.
 

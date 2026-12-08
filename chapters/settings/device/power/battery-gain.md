@@ -1,5 +1,5 @@
 {#! fingerprint: 966e29affbb4ce06 !#}
-{#! sources: src:src/ui/settings/properties.cpp; src:include/openosc/power/battery.hpp; src:src/application/power_policy.cpp; src:src/application/settings_actions.cpp; wiki:Settings-Menu !#}
+{#! sources: src:src/ui/settings/properties.cpp; src:include/openosc/power/battery.hpp; src:src/application/power_policy.cpp; src:src/application/settings_actions.cpp; wiki:Settings-Menu; zoyi:Safety Instructions (both manuals, "front or rear cover open") !#}
 Battery gain is a calibration value. It corrects the battery level the instrument shows. It does not
 change the battery itself, and it does not change when the instrument switches off for a low battery.
 
@@ -7,9 +7,14 @@ change the battery itself, and it does not change when the instrument switches o
 makes every shown voltage 1 % higher. The battery level shown on the top bar changes with it, as the
 volts, the percentage or the icon, chosen under {{ menu("Display", "Battery") }}.
 
-**When to change it.** Only when the battery reading on the instrument differs from a reference
-multimeter. Measure the battery with the multimeter first, then set the gain so the instrument shows the
-same voltage. Use {{ menu("Device", "Power", "Battery offset") }} for a fixed difference instead.
+**When to change it.** Only if the instrument's battery reading differs from a figure you can trust, taken with
+a separate meter. The battery is inside the case, and the manufacturer says not to use the instrument with the
+front or rear cover open. Do not open it to take a reading while it runs. Without such a figure, leave the
+gain at 0.0 %.
+
+**Gain or offset?** One comparison cannot tell them apart, since either one can make a single reading agree. It
+takes comparisons at two different battery levels to see whether the difference grows with the voltage.
+Use {{ menu("Device", "Power", "Battery offset") }} for a fixed difference instead.
 
 The range is −10.0 % to +10.0 %. The default is 0.0 %.
 

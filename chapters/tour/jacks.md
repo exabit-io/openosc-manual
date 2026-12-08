@@ -65,9 +65,11 @@ instrument before you rely on it.
 ![The signal generator's two terminals{% if board.generator_terminals_checked %} on the {{ board.label }}{% else %}, as they are on the ZT-706S{% endif %}, with the cover open.](assets/generator-terminals-zt706s.svg){alt="A long opening in the side of the case with three things in a row. A round terminal with a hole, named Ground. A flat terminal with an opening, named Signal. The USB socket."}
 
 To look at the signal, hook the oscilloscope probe onto the signal terminal. The same terminal gives the
-1 kHz square wave for checking a probe: see {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
+1 kHz square wave for checking a probe, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off: see
+{{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
 To feed the signal into a circuit, put a lead with a small hook clip on each terminal, one for the signal
-and one for the ground.
+and one for the ground. With the output OFF, the 1 kHz reference can still be on the signal terminal. Disconnect the
+signal lead before you change the wiring or connect another circuit: switching the output off is not enough.
 
 ::: {.callout .safety}
 Do not apply any external voltage to the signal generator output port.
@@ -78,8 +80,8 @@ The manufacturer's manual for the ZT-706S gives this caution. It also says that 
 signal generator output port share a common ground, so pay attention to polarity when you use both at once. The
 caution is in {{ ref("safety/limits", "What the inputs can take") }}.
 {% else %}
-The ZT-703S manual does not give this caution for the generator output. Its note on the serial output (manufacturer's manual, page 28)
-says that the ground of that port is the same as the ground of the oscilloscope probe, and that
+The ZT-703S manual does not give this caution for the generator output. Its note on the serial output (manufacturer's manual, page 28), which is the signal generator
+output port, says that the ground of that port is the same as the ground of the oscilloscope probe, and that
 the probe must not be used to measure circuit waveforms while a computer is connected. Readings sent to a computer
 are covered in {{ ref("dmm-tools/logging", "Logging to a file") }}.
 {% endif %}
@@ -91,7 +93,7 @@ port, and it connects the instrument to a computer.
 
 ::: {.callout .safety}
 The USB port is {{ ref("safety/usb-not-isolated", "not isolated") }} from the measurement inputs. While the instrument is connected to a computer,
-the probe ground and the inputs are tied to the computer's USB ground. Measuring a circuit with another
+the ground clips of both probes are joined to the computer's USB ground. Measuring a circuit with another
 ground potential, such as mains-powered equipment, a car or anything not floating, can short that
 potential through the instrument and the computer: it can damage both and is dangerous. For such
 measurements, unplug the USB cable and run on battery, or use a USB isolator. Never measure mains

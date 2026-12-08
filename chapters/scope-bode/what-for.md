@@ -1,4 +1,5 @@
-{#! sources: wiki:Bode-Analyzer; src:src/application/bode.cpp; src:include/openosc/settings/bode_preferences.hpp; RC low-pass cutoff 1/(2πRC), stated generally; screenshot bode; locales/en.json !#}
+{#! sources: wiki:Bode-Analyzer; circuits/circuits.yml (rc-lowpass); src:src/application/bode.cpp; src:include/openosc/settings/bode_preferences.hpp; RC low-pass cutoff 1/(2πRC), stated generally; screenshot bode; locales/en.json !#}
+{% set c = circuits["rc-lowpass"].facts %}
 A circuit changes the signals that pass through it. A filter lets some frequencies through and weakens
 others. A **Bode plot** shows exactly how a circuit treats each frequency: how much it weakens or
 strengthens the signal, and how much it delays it. The {{ board.label }} draws that plot itself, with its
@@ -10,7 +11,8 @@ own signal generator and its two oscilloscope inputs.
 :::
 
 ::: {.callout .jargon}
-**Phase** is how far the output lags behind the input, in time. The plot measures it in degrees. A
+**Phase** is how far the output is shifted from the input in time, measured in degrees of one cycle. The output
+can lag, coming later, or lead, coming earlier. A
 phase of 0° means the output follows the input exactly. A phase of −90° means it lags by a quarter of a
 cycle.
 :::
@@ -18,7 +20,7 @@ cycle.
 The simplest filter is a **low-pass filter** made of two parts: a resistor and a capacitor. Put the
 resistor in the wire from the input to the output. Put the capacitor from the output to the ground
 point. Low frequencies pass through almost unchanged. High frequencies are weakened, and the output
-lags further behind. For example, a 1 kΩ resistor and a 100 nF capacitor. The cutoff frequency is 1 ÷ (2π × R × C), about 1.6 kHz
+lags further behind. For example, a 1 kΩ resistor and a 100 nF capacitor. The cutoff frequency is 1 ÷ (2π × R × C), which is {{ c.cutoff }}
 for these parts. The default sweep runs from 100 Hz to 100 kHz, so this cutoff falls inside it.
 
 ::: {.callout .jargon}
@@ -27,11 +29,16 @@ point. Below it the filter passes most of the signal. Above it the filter weaken
 The Bode plot finds that point for you.
 :::
 
+A sweep of this filter should show three readings. Well below the cutoff, at {{ c.tenth }}, the gain is {{ c.share_tenth }}
+of its passband level. At the cutoff, {{ c.cutoff }}, it is {{ c.share_cutoff }}, the −3 dB point, and the phase lags by about
+{{ c.lag_cutoff }}. At {{ c.ten_times }}, ten times the cutoff, it is {{ c.share_ten_times }}.
+
 {{ shot("bode-plot", "A Bode plot with sample numbers, not a measurement of any circuit. Gain is blue and phase is yellow.") }}
 
 Read the plot from left to right. The frequency runs along the bottom, from 10 Hz to 100 kHz. Each
 label is ten times the one before it. The blue gain curve shows how much the output is weakened at each
-frequency. The yellow phase curve shows how far it lags.
+frequency. The yellow phase curve shows how far it lags. Phase and gain are separate readings: two circuits can show the same phase and
+still differ in gain.
 
 The {{ board.label }} makes the plot by playing a sine wave into the circuit at one frequency after another.
 It compares the signal going into the circuit with the signal coming out. The circuit's input is read on
@@ -41,7 +48,7 @@ CH1 and its output on CH2. The result is one point on the plot for each frequenc
 
 ::: {.callout .safety}
 The USB port is not isolated from the measurement inputs. While the instrument is connected to a computer,
-the probe ground and the inputs are tied to the computer's USB ground. For a circuit that is not floating,
+the ground clips of both probes are joined to the computer's USB ground. For a circuit that is not floating,
 unplug the USB cable and run on battery. Read {{ ref("safety/usb-not-isolated", "the USB isolation section") }}
 before you connect a circuit.
 :::

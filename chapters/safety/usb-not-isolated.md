@@ -1,6 +1,7 @@
-{#! sources: wiki:USB-and-Remote-Mode; wiki:Multimeter; zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p6), multimeter extended functions (ZT-703S manual, PDF p32) !#}
+{#! sources: wiki:USB-and-Remote-Mode; wiki:Multimeter; zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p6), multimeter extended functions (ZT-703S manual, PDF p32), signal generator notes: the generator output shares the oscilloscope's ground (ZT-706S manual, PDF p25) !#}
 The USB port is **not isolated** from the measurement inputs. While the cable is plugged into a
-computer, the probe ground and the inputs are tied to the computer's USB ground. This is easy to
+computer, the ground clips of both probes are joined to the computer's USB ground, and each probe tip measures from
+that ground. This is easy to
 forget, and forgetting it can damage the instrument and the computer, and can be dangerous.
 
 ::: {.callout .jargon}
@@ -39,14 +40,15 @@ is plugged into. You want to look at a signal, so you clip the probe's ground cl
    clip, the instrument and the USB cable, straight to the computer's ground. That is a **short
    circuit**: a path with almost nothing to limit the current.
 
-The same applies to the two probes: their ground clips are joined inside. Two clips on two different
-points of one circuit connect those points to each other, whether or not USB is plugged in.
+The same applies to the two probes: their ground clips are joined inside, and to the ground of the generator output.
+Two clips on two different points of one circuit connect those points to each other, whether or not USB is plugged
+in.
 
 ### What to do
 
 1. Before you connect a probe or a test lead, look whether the USB cable is plugged in.
 2. If the circuit may have a different ground from your computer, unplug the cable and run on
-   battery, or use a USB isolator.
+   battery, or use a USB isolator. An isolator does not part the two ground clips: they stay joined to each other.
 3. Clip the ground clip only to a point that you know is the circuit's ground.
 4. Clip both probes' ground clips to the same point.
 5. Never measure mains voltages with the USB cable connected. See

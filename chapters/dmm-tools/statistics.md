@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; wiki:Controls; src:src/measurement/dmm/statistics.cpp; src:src/application/instruments/meter_keys.cpp; src:src/ui/editors/meter_properties.cpp; src:include/openosc/settings/instrument_preferences.hpp; screenshots dmm-vdc, dmm-statistics, dmm-large, dmm-trend, dmm-trend-wave, dmm-analog !#}
+{#! sources: src:src/measurement/dmm/session.cpp; src:include/openosc/measurement/dmm/session.hpp; wiki:Multimeter; wiki:Controls; src:src/measurement/dmm/statistics.cpp; src:src/application/instruments/meter_keys.cpp; src:src/ui/editors/meter_properties.cpp; src:include/openosc/settings/instrument_preferences.hpp; screenshots dmm-vdc, dmm-statistics, dmm-large, dmm-trend, dmm-trend-wave, dmm-analog !#}
 A single reading shows one moment. **Statistics** remember the others: the **MIN** (the lowest value since you started),
 the **MAX** (the highest) and the **AVG** (the average of all of them). The **trend chart** shows how the reading has moved
 over the last minute or so. Together they catch what a single reading misses, such as a short drop, a slow drift, or a
@@ -64,6 +64,10 @@ right, so the newest reading is always at the edge.
 If you hold a reading with {{ key("HOLD") }} in manual mode, the chart pauses and two dashed lines mark where the break
 is. When the readings resume, the line carries on from there. An overload breaks the line too.
 
+Manual HOLD, and the meter's own HOLD, pause the statistics and the trend, because a held reading is one value and
+nothing new is added. Delayed, Stable and Auto keep the digits on a held value, but the statistics and the trend keep
+counting the live readings, so MIN, MAX and the average can change while the digits are held.
+
 ::: {.callout .jargon}
 **Trend** means direction over time. A trend chart is a picture of how a value has moved, so a slow drop or a sudden step
 shows at a glance, even when each single reading looks normal.
@@ -93,9 +97,11 @@ overload is left out of the statistics, and it shows as a gap in the trend. A re
   value.
 
 ::: {.callout .try}
-Connect a 10 kΩ resistor across a battery, and measure the voltage across the battery with the trend on the screen. Let it
-run for a minute. Then disconnect the resistor, and watch the trend rise. Reset the statistics, and note how far the MIN and
-MAX moved from the reading at rest. Disconnect the battery when you are done.
+Set the meter to DC volts, and put the probes on the battery to read its voltage. Reset the statistics now, with the
+probes already on the battery, so that MIN records the battery and not open probes. Connect a 10 kΩ resistor across
+the battery, and let the trend run for a minute. Write down the MIN and
+MAX. Disconnect the resistor, watch the trend, and write down the MIN and MAX again. A small load draws little current, so
+the voltage may hardly move, and that is a result too. Disconnect the battery when you are done.
 :::
 
 For the statistics that the session log records on the instrument, see {{ ref("dmm-tools/logging", "Logging to a file") }}.

@@ -17,7 +17,8 @@ the centre line. Calibrate the software zero only for a small drift, and use thi
 reasons, see {{ ref("calibration/when", "When to calibrate") }}.
 
 **Warning.** This procedure takes any DC voltage on an input as an offset. If an input is not really
-grounded, the run either fails or stores a wrong zero. Connect both inputs to ground before you start.
+grounded, the run either fails or stores a wrong zero. Take both probes off any circuit, and connect both inputs
+to ground before you start.
 
 1. Hold {{ key("MENU") }} to open Settings. The oscilloscope must be the selected instrument, or the
    screen says {{ says("Select Scope first") }}.

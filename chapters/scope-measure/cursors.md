@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; wiki:Settings-Menu; src:src/ui/scope/cursor_control.cpp; src:src/ui/scope/cursor_drawing.cpp; src:src/application/instruments/scope_keys.cpp; src:include/openosc/ui/editors/scope_actions.hpp; locales/en.json !#}
+{#! sources: wiki:Oscilloscope; wiki:Settings-Menu; src:src/ui/scope/cursor_control.cpp; src:src/ui/scope/cursor_drawing.cpp; src:src/application/instruments/scope_keys.cpp; src:include/openosc/ui/editors/scope_actions.hpp; release:v0.23.17; locales/en.json !#}
 **Cursors** are two rulers you slide over the picture. The oscilloscope tells you the distance
 between them. Use them to measure exactly the part you care about: one pulse, the delay between two
 edges, the height of one step. Automatic {{ ref("scope-measure/readouts", "readouts") }} cannot know
@@ -6,6 +6,9 @@ which part that is.
 
 **Time cursors** are two upright lines, {{ says("A") }} and {{ says("B") }}. **Voltage cursors** are
 two level lines, {{ says("a") }} and {{ says("b") }}.
+
+Both pairs of cursors share one colour. Its lines, their letters and their readouts are drawn in the colour of the
+{{ says("Cursors") }} element, which you set in {{ menu("Analyze", "Colors") }}.
 
 ### Measure with time cursors
 

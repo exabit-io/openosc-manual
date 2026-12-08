@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; docs/SCOPE_TRIGGERS.md; src:src/ui/screens/scope_status.cpp; src:src/ui/screens/scope_screen.cpp; src:src/application/instruments/editor_keys.cpp; src:src/application/data_actions.cpp; src:src/instrument/scope_capture.cpp !#}
+{#! sources: wiki:Oscilloscope; docs/SCOPE_TRIGGERS.md; release:v0.23.5; src:src/ui/screens/scope_status.cpp; src:src/ui/screens/scope_screen.cpp; src:src/application/instruments/editor_keys.cpp; src:src/application/data_actions.cpp; src:src/instrument/scope_capture.cpp !#}
 The mode decides what the oscilloscope does when the trigger does *not* happen.
 
 | Mode | If no trigger comes | Use it for |
@@ -8,7 +8,7 @@ The mode decides what the oscilloscope does when the trigger does *not* happen.
 | {{ says("Single") }} | Waits, takes one picture, then stops | Something that happens once |
 
 Auto is the mode to start in: the screen is never empty. Normal and Single only show what the trigger
-caught.
+caught. Which crossing the trigger takes is in {{ ref("scope-trigger/edge", "Which crossing counts") }}.
 
 ### Change the mode
 
@@ -38,7 +38,8 @@ called Roll, which has no trigger. See {{ ref("scope-controls/roll", "Slow signa
 
 Suppose you want to see what a signal does at the moment you connect it.
 
-1. Connect the probe to the instrument's own test signal first, and set up the
+1. Connect the probe to the instrument's own test signal first, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off (then use a 1 kHz square
+   wave from your generator, as in {{ ref("generator/what-for", "What a signal generator is for") }}), and set up the
    {{ ref("scope-trigger/edge", "edge trigger") }} so that the picture stands still. This puts the
    level in the right place.
 2. Take the probe tip off the signal.

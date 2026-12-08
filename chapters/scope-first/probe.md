@@ -8,7 +8,7 @@ probe.
 **What it is for.** Making the volts on the screen match the volts at the probe tip.
 
 **When would I use it.** Every time you change the switch on the probe, and once when you first connect a
-probe. You also need it when a reading looks ten times too big or too small.
+probe. You also need it when a voltage reading looks ten times too big or too small.
 
 ::: {.callout .safety}
 Keep your fingers behind the safety collar on the probe body. Do not touch the metal parts on the top of the probe
@@ -41,8 +41,8 @@ The manufacturer's manual gives one reason for using X10: to use the full bandwi
 switch to 10, or use a probe with a higher specification. The X10 range also takes a higher input voltage, as the probe's limits show.
 
 ::: {.callout .why}
-If the probe switch is at X10 and the instrument is at 1:1, every reading is ten times too small. The
-instrument reads one tenth of the voltage at the tip and does not know it.
+If the probe switch is at X10 and the instrument is at 1:1, every voltage reading is ten times too small. The
+instrument reads one tenth of the voltage at the tip and does not know it. Time and frequency readings do not change.
 {% if board.observed is defined and board.observed.probe_reference is defined %}
 This happened to the owner of the instrument photographed for this manual: with the probe at X10 and the instrument
 at 1:1, the {{ board.observed.probe_reference.peak_to_peak }} test signal at the signal terminal read as about a tenth
@@ -55,10 +55,15 @@ Always set the instrument to match the switch.
 
 The manufacturer's manual recommends a compensation check when you first connect a probe to the
 oscilloscope. Probes that have not been compensated, or that have compensation deviations, may give
-measurement errors. The check uses a 1 kHz square wave.
+measurement errors. The check uses a 1 kHz square wave. If {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off, set your generator to a 1 kHz square wave, as in {{ ref("generator/what-for", "What a signal generator is for") }}.
+
+{% if board.probe is defined %}Before you adjust, set the probe switch to X10 and the channel to 10:1, as the leaflet asks for the
+X10 position. {% else %}Before you adjust, set the probe switch and the channel's ratio to the same value, as described above. {% endif +%}
 
 1. Connect the probe to channel 1 and to a 1 kHz square wave, as described in
-   {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
+   {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The ground clip needs no connection for this
+   check: inside the instrument, the probe's ground is already joined to the ground of the generator output, as
+   {{ ref("tour/jacks", "Jacks and connectors") }} explains. Leave the clip free, away from anything metal.
 2. Press {{ key("AUTO") }} and look at the square wave on the screen.
 3. Look at the top corners of the square wave. The manufacturer's manual names three results: **Compensation Normal**,
    **Overcompensation** and **Undercompensation**. An overcompensated probe overshoots at the corners. An
@@ -68,8 +73,7 @@ measurement errors. The check uses a 1 kHz square wave.
 
 {% if board.probe is defined %}
 The leaflet of the {{ board.probe.model }} probe, the one in the box of the instrument photographed for
-this manual, adds two things. Set the switch on the probe to X10 before you adjust: the leaflet says
-the trimmer is for the X10 position. The trimmer is the small screw in the body of the plug that goes
+this manual, adds two things. The leaflet says the trimmer is for the X10 position. The trimmer is the small screw in the body of the plug that goes
 into the instrument, and the rod is what the leaflet calls the adjustment tool. Turn the trimmer until
 the top of the square wave is flat.
 {% endif %}
@@ -77,27 +81,27 @@ the top of the square wave is flat.
 {% if board.id == "zt706s" %}
 {% if board.generator_terminals is defined %}
 On this model the 1 kHz square wave comes from the signal terminal, {{ board.generator_terminals.signal }}, one of two
-bare terminals under the rubber cover marked **{{ board.markings.generator }}** and USB, while the generator output is off,
+bare terminals under the rubber cover marked **{{ board.markings.generator }}** and USB, while the generator output is off, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off,
 as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on a ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off.
 {% else %}
-On this model the 1 kHz square wave comes from the signal generator output port (marked **{{ board.markings.generator }}**, under the rubber cover on the right side) while the generator output is off,
+On this model the 1 kHz square wave comes from the signal generator output port (marked **{{ board.markings.generator }}**, under the rubber cover on the right side) while the generator output is off, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off,
 as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on a ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off.
 {% endif %}
 {% endif %}
 
 {% if board.id == "zt703s" %}
-On this model the 1 kHz square wave comes from the signal generator output port while the generator output is off,
+On this model the 1 kHz square wave comes from the signal generator output port while the generator output is off, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off,
 as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
 {% endif %}
 
 ### When it goes wrong
 
-- **The reading is ten times too big or too small.** Check the probe switch first. Then check the Position
+- **The voltage reading is ten times too big or too small.** Check the probe switch first. Then check the Position
   card. The two must match.
 - **The corners of the square wave are not flat.** The probe needs compensating, as above.
 
 ::: {.callout .try}
 Set the instrument to 10:1 with the probe switch at X10. Look at the Position card and the picture. Then
-set the instrument back to 1:1 and look again. The same signal now reads ten times smaller on the screen.
+set the instrument back to 1:1 and look again. The same signal's voltage now reads ten times smaller on the screen.
 Put the instrument back to 10:1 before you finish, so that it matches the switch.
 :::

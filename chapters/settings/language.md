@@ -1,9 +1,11 @@
 {#! fingerprint: cd5b644af4b1f058 !#}
-{#! sources: wiki:Settings-Menu; README.md (OpenOSC firmware, Step 2 and localized files); src:src/ui/settings/properties.cpp; src:src/application/settings_actions.cpp; src:src/application/controller.cpp; src:scripts/i18n.py; src:locales/languages.json; src:locales/en.json !#}
+{#! sources: wiki:Settings-Menu; README.md (OpenOSC firmware, Step 2 and localized files); src:src/ui/settings/properties.cpp; src:src/application/settings_actions.cpp; src:src/application/controller.cpp; src:scripts/i18n.py; src:locales/languages.json; src:locales/en.json; docs/TRANSLATING.md; release:v0.23.8; release:v0.23.10 !#}
+{% set others = languages | rejectattr("code", "equalto", "en") | list %}
 The language of the menus and the messages. Which languages you can choose depends on the firmware file you
 installed. The standard firmware file holds English only. A localised firmware file holds English and one
-other language: Simplified Chinese, Russian, Spanish or Ukrainian. Each is written in its own language, such
-as 简体中文 or Русский. The list shows only the languages in your file.
+other language: {% for language in others %}{{ language.english }}{% if loop.revindex > 2 %}, {% elif loop.revindex == 2 %} or {% endif %}{% endfor %}.
+Each is written in its own language, such as {{ others[0].name }} or {{ others[-1].name }}. The list shows only the
+languages in your file.
 
 **When to change it.** When your firmware file holds a language you read better than English. The screens
 are drawn again in the new language when you choose it.

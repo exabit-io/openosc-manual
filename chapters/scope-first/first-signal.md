@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; wiki:Signal-Generator; wiki:Controls; zoyi:generator (ZT-706S manual, PDF p25); zoyi:generator (ZT-703S manual, PDF p7, PDF p24); zoyi:serial-output (ZT-703S manual, PDF p32); src:include/openosc/generator/module_output.hpp; screenshot scope-first-look; board:markings !#}
+{#! sources: wiki:Oscilloscope; wiki:Signal-Generator; wiki:Controls; zoyi:generator (ZT-706S manual, PDF p25); zoyi:generator (ZT-703S manual, PDF p7, PDF p24); zoyi:serial-output (ZT-703S manual, PDF p32); src:include/openosc/generator/module_output.hpp; release:v0.23.12; screenshot scope-first-look; board:markings !#}
 The first thing to see on the screen should be a signal you already know. A square wave is the easiest
 shape to recognise: it jumps between two levels and stays on each level for a while. If the screen shows
 one, the probe, the channel and the screen are all working.
@@ -16,12 +16,12 @@ Where the square wave comes from depends on the model. Read the part for your {{
 {% if board.id == "zt703s" %}
 ### The ZT-703S test signal
 
-While the generator output is {{ says("OFF") }}, the oscilloscope screen drives the signal generator output port with a 1 kHz square wave at 50 % duty. It is the signal used to adjust the X10 probes. The port is on the right-hand side of the instrument, below the USB interface (manufacturer's manual, page 3). After you switch the instrument on, the generator
+While the generator output is {{ says("Off") }}, the oscilloscope screen drives the signal generator output port with a 1 kHz square wave at 50 % duty, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. It is the signal used to adjust the X10 probes. The port is on the right-hand side of the instrument, below the USB interface (manufacturer's manual, page 3). After you switch the instrument on, the generator
 output is off by default. It comes on again only if **Generator at startup** is set to {{ says("Restore last") }}
 and the output was on when you last switched the instrument off.
 
 1. Switch the instrument on. Hold {{ key("MODE") }} for about one second to open the generator screen. Check that
-   the output reads {{ says("OFF") }}, and leave it off. Tap {{ key("MODE") }} to go back to the oscilloscope.
+   the output reads {{ says("Off") }}, and leave it off. Tap {{ key("MODE") }} to go back to the oscilloscope.
 2. Connect the probe to the **CH1** input and to the signal generator output port, so that channel 1 sees the square wave. The manufacturer's manual says to connect the probe to the signal output port for the measurement.
 3. Read the picture. A square wave jumps between two flat levels. Count the divisions between the levels
    as you learned in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
@@ -40,16 +40,16 @@ The ZT-706S has its own 1 kHz square wave for probe checks. OpenOSC's documentat
 signal works on this model again from version 0.22.11. {% if board.generator_terminals is defined %}
 The firmware sends the square wave out of the signal terminal, {{ board.generator_terminals.signal }}. The two bare
 terminals sit under the rubber cover marked **{{ board.markings.generator }}** and USB. The square wave is sent
-while the generator output is {{ says("OFF") }} and the oscilloscope is the screen in use. It is a 1 kHz, 50 % square wave.
+while the generator output is {{ says("Off") }} and the oscilloscope is the screen in use, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. It is a 1 kHz, 50 % square wave.
 {% else %}
 The firmware sends the square wave out of the signal generator
 output port, which is under the rubber cover on the right side of the instrument and marked **{{ board.markings.generator }}**,
-while the generator output is {{ says("OFF") }} and the oscilloscope is the screen in use. It is a 1 kHz, 50 % square wave.
+while the generator output is {{ says("Off") }} and the oscilloscope is the screen in use, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. It is a 1 kHz, 50 % square wave.
 {% endif %}
 The firmware's source gives its amplitude as nominally 3.0 V.
 The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on a ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off.
 
-1. Hold {{ key("MODE") }} for about one second to open the generator screen. Check that the output reads {{ says("OFF") }},
+1. Hold {{ key("MODE") }} for about one second to open the generator screen. Check that the output reads {{ says("Off") }},
    and leave it off.
 2. Tap {{ key("MODE") }} to go back to the oscilloscope screen.
 3. Connect the probe to the **CH1** input.
@@ -68,6 +68,7 @@ described in {{ ref("generator/what-for", "What a signal generator is for") }}.
 
 ::: {.callout .safety}
 Do not apply any external voltage to the signal generator output port.
+With the output OFF, the 1 kHz square can still be on the generator output while the oscilloscope is in use. Disconnect the probe or lead from the output before you change the wiring or connect another circuit. Switching the output off is not enough.
 {% if board.manual.generator_caution %}
 The manufacturer's manual says that the oscilloscope input and the generator output share a common ground, so pay attention
 to polarity when using them.
@@ -82,7 +83,8 @@ oscilloscope probe (page 28): mind which wire is which.
 
 - **The screen shows a flat line.** The probe is not reaching the signal, or the scale is too large for
   it. Check the connections first. Then change the scale as shown in
-  {{ ref("scope-first/what-it-shows", "What the grid means") }}.
+  {{ ref("scope-first/what-it-shows", "What the grid means") }}. If you expected the 1 kHz reference and nothing
+  is there, it may be switched off: see {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}.
 - **The square wave looks rounded or has a bump at each corner.** The probe may not be adjusted to the
   channel. Compensating the probe is covered in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 - **The screen shows the multimeter.** Press {{ key("MODE") }} to switch to the oscilloscope.

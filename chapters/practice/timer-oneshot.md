@@ -38,31 +38,36 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
 ### Measure it
 
 1. Before you measure, set the channel 2 probe to X10, as in
-   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Then check the chip with the multimeter on DC
-   volts: pins 4 and 8 at the +9 V rail, pin 1 at the ground row.
+   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Set both channels to DC coupling, as in
+   {{ ref("scope-controls/vertical", "Open the channel panel") }}: on AC the steady voltages and the thresholds are lost.
+   Then check the chip with the multimeter on DC volts: pins 4 and 8 at the +9 V rail, pin 1 at the ground row.
 2. Auto Setup has nothing to fit while both channels are flat, so set the scales by hand. Set the volts per division
    so that the 9 V supply fits the grid: {{ ref("scope-controls/vertical", "Volts per division") }}. Set the time per
-   division so that ten divisions are longer than {{ c.pulse }}: {{ ref("scope-controls/horizontal", "Time per division") }}.
+   division so that the whole pulse fits on the grid with room after its end: {{ ref("scope-controls/horizontal", "Time per division") }}.
 3. Set the trigger to channel 2 on the falling edge, and set the mode to Single, as in
    {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. The picture waits for one trigger. Press the button once:
    the oscilloscope catches the pulse and stops. To catch the next one, press {{ key("HOLD") }} to arm it again, as in
    {{ ref("scope-first/run-stop", "Freeze and look") }}.
 4. Measure the pulse with two cursors, from the rising edge of channel 1 to the falling edge, as in
    {{ ref("scope-measure/cursors", "Cursors") }}. The reading should be close to {{ c.pulse }}. The capacitor is
-   electrolytic, and it can be a fifth away from its marked value, so the pulse can be a little longer or shorter.
+   electrolytic, and it can be a fifth away from its marked value, so the pulse can be a little longer or shorter. A short
+   tap gives one pulse of that length. Holding the button longer than the pulse keeps the output high until you let go,
+   and the pulse then lasts as long as your hold.
 5. Watch the timing capacitor. Move the channel 2 probe from pin 2 to the junction of R2, C1 and pins 6 and 7. Trigger on
    channel 1 on the rising edge, as in {{ ref("scope-trigger/edge", "The edge trigger") }}, because channel 2 no longer
    shows the button's edge. Arm the scope with {{ key("HOLD") }} and press the button. The voltage climbs during the
    pulse and reaches {{ c.two_thirds }}, and then the output goes low. Zoom in on the rising edge of the captured picture
    to see the climb: {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. Zoom and pan are refused in Roll, so keep Roll off
    for this step.
-6. To catch the pulse with a trigger rather than by hand, use a pulse-width trigger: set the polarity to positive, the time
-   condition to more than, and the lower limit to {{ c.pulse_limit }}. Use Normal or Single mode. The pulse-width trigger
+6. To catch the pulse with a trigger rather than by hand, use a pulse-width trigger on channel 1: set the polarity to
+   positive, the level halfway between the output's low and its high, the time condition to more than, and the lower limit
+   to {{ c.pulse_limit }}. Use Normal or Single mode. The pulse-width trigger
    fires when the pulse ends, so the pulse lies before the trigger point. Move the pretrigger so that the whole pulse is on
    the screen before it: {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. The trigger settings are in
    {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}.
-7. Slow the time per division until the picture scrolls, which is Roll mode: see
-   {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}. Then set the trigger back to Auto, because Roll needs it.
+7. Before Roll, set the trigger mode back to Auto and the trigger type back to Edge, and make sure the top line does not read
+   STOP: press {{ key("HOLD") }} if it does. Then slow the time per division until the picture scrolls, which is Roll mode:
+   see {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}.
 
 ### When it goes wrong
 

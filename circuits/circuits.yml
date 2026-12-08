@@ -127,7 +127,7 @@ circuits:
     alt: An op-amp on a 9 volt supply. The generator's signal is made smaller by a {R5} and a {R6} resistor and reaches the plus input through a {C1} capacitor. Two {R3} resistors hold the plus input at half the supply. A {R2} resistor from the output to the minus input, and a {R1} resistor with a {C2} capacitor to ground, set the gain. Channel 1 looks at the reduced signal and channel 2 at the output. The battery, with a {C3} capacitor across it, is drawn beside the circuit.
     parts: {BT1: bt-9v, U1: u-opamp, R1: r-10k, R2: r-100k, R3: r-100k, R4: r-100k, R5: r-10k, R6: r-1k, C1: c-1u, C2: c-10u, C3: c-100n}
     book: [{section: "4.2.2", title: "Noninverting amplifier", page: "226"}]
-    exercises: [generator/waveforms, scope-bode/run, scope-measure/readouts, scope-measure/math-fft]
+    exercises: [generator/waveforms, generator/level-module, generator/level-dac, scope-bode/run, scope-measure/readouts, scope-measure/math-fft]
   relaxation:
     title: An oscillator from one op-amp
     drawing: relaxation
@@ -142,7 +142,7 @@ circuits:
     alt: An Arduino Uno or Nano board powered from a USB power bank. Its transmit pin goes to channel 1. The ground clips go to the board's ground pin.
     parts: {A1: a-nano}
     book: [{section: "14.7.8", title: "Asynchronous serial (RS-232, RS-485)", page: "1038"}]
-    exercises: [scope-decode/what-decoding, scope-decode/uart, scope-trigger/modes, scope-first/auto-setup]
+    exercises: [scope-decode/what-decoding, scope-decode/uart, scope-trigger/modes]
   serial-i2c:
     title: Serial signals from a small computer board
     section: serial

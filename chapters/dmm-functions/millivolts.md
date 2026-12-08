@@ -75,8 +75,8 @@ panel, which starts at 25.0 °C for a manual junction. The temperature section e
   electrical.
 - **The reading is zero but the signal should be there.** Check that the signal is connected to the probes and
   that the function is millivolts, not a current function. The top left and the jack hint tell you which.
-- **{{ says("OL") }} on the screen.** The signal is bigger than the top range can show. Check the source before you
-  connect again.
+- **{{ says("OL") }} on the screen.** The signal is bigger than the millivolt range can show. Measure it on the volt
+  function instead, as in {{ ref("dmm-functions/dc-voltage", "DC voltage") }}.
 
 ::: {.callout .try}
 Put a 10 kΩ resistor and a 100 Ω resistor in series across a battery. Measure the battery first, then measure across

@@ -1,10 +1,10 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/charge.hpp; src:src/measurement/dmm/terminals.hpp; src:src/application/instruments/meter_keys.cpp; zoyi:current (ZT-706S manual, PDF pp29-30; ZT-703S manual, PDF pp29-30); screenshot safety-current-a !#}
+{#! sources: wiki:Multimeter; src:include/openosc/measurement/dmm/charge.hpp; src:include/openosc/measurement/dmm/terminals.hpp; src:src/application/instruments/meter_keys.cpp; zoyi:current (ZT-706S manual, PDF pp29-30; ZT-703S manual, PDF pp29-30); screenshot safety-current-a !#}
 **Current** is the flow of electricity through a circuit, measured in amps (A) or, for small currents, in
 milliamps (mA). A thousand milliamps make one amp. To measure current you do not touch the probes across a part,
 as you do for voltage. You put the meter **in series**: the current must go through the meter, the way water in a
 pipe must go through a meter on the pipe.
 
-**You need:** the {{ board.label }}, the red and the black test lead, a small battery, a resistor, and an LED. The
+**You need:** the {{ board.label }}, the red and the black test lead, a 9 V battery, a 1 kΩ resistor, and an LED. The
 circuit is a loop: the battery, the resistor and the LED, joined in one line.
 
 ::: {.callout .safety}
@@ -32,8 +32,8 @@ push; current tells you the flow, and the flow is what drains a battery.
 3. Open the loop at a different point from the battery, for example by lifting the lead between the resistor and the LED.
    The meter will bridge this gap, so the current has to pass through it.
 4. Plug the black lead into **COM**. Plug the red lead into the jack the screen will name: **10A** for amps. For a small
-   loop you may use the **mA** jack. If you do not know how much current there is, the manufacturer's manual says to test first on the
-   10A jack, then choose the jack and range from the value you see.
+   loop you may use the **mA** jack. Choose the jack from the largest current the loop could carry, not from the first value you see. With a 9 V battery and a 1 kΩ resistor, the current is under 10 mA, far below every mA rating printed for that jack: see
+   {{ ref("safety/current-jacks", "The current jacks") }}.
 5. Press {{ key("F3") }}. The top left shows {{ says("DC") }}, the unit at the top right is A, and the hint reads
    {{ says("COM+10A") }}. The current group at the bottom is highlighted.
 6. For the milliamp jack, press {{ key("F4") }} while the current group is shown. The screen then shows mA, and the hint
@@ -45,8 +45,10 @@ push; current tells you the flow, and the flow is what drains a battery.
 
 {{ shot("safety-current-a", "DC amps: the hint reads COM+10A, and the reading is 1.2342 A on this picture. The function is in the current group at the bottom.") }}
 
-The range label beside {{ says("AUTO") }} shows the largest value the range can show. The ranges on the {{ board.label }} are given
-in {{ ref("dmm-tools/ranges", "Auto and manual range") }}.
+The current ranges are in {{ ref("reference/specifications", "Specifications") }}, and the ratings of the jacks are in
+{{ ref("safety/limits", "What the inputs can take") }}.
+
+The range label beside {{ says("AUTO") }} shows the largest value the range can show.
 
 ### What the screen shows while you measure
 
@@ -72,16 +74,16 @@ When you finish, move the red lead back to the **V** jack. The reason is in {{ r
 ### What can go wrong
 
 - **The loop does not light the LED.** The circuit is not closed. Check each connection, and that the battery is
-  reconnected after the probes are in place.
+  reconnected after the probes are in place. With the power off, also check the LED's orientation, the fuse and the contacts.
 - **{{ says("OL") }} on the screen.** The current is more than this meter can show in the jack and range it is on. Stop,
   disconnect the battery, and check the jack in {{ ref("safety/current-jacks", "The current jacks") }}.
-- **The reading is zero while current flows.** The probes are not in the loop: they are across a gap, or on one side of
-  the part only. Put them in series.
+- **The reading is zero while current flows.** The probes do not bridge the break. They are on one side of it, or across a
+  part or the battery instead. The meter must be the only path across the break. Put them in series.
 - **Overheating or a smell from the leads.** Disconnect the battery at once, and check the circuit and the jack.
 
 ::: {.callout .try}
-Make the loop with a small battery, a resistor and an LED. Measure the current in the loop. Then change the resistor
-for a different one, measure again, and compare the two readings. A larger resistor should let less current flow.
+Make the loop with a 9 V battery, a 1 kΩ resistor and an LED. Measure the current in the loop. Then change the resistor
+for a larger one, measure again, and compare the two readings. A larger resistor should let less current flow.
 :::
 
 For the connections that make up a measurement, see {{ ref("dmm-first/which-jack", "Which jack, which function") }}.

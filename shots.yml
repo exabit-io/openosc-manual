@@ -59,7 +59,7 @@ shots:
     alt: The multimeter screen measuring resistance in megohms.
   dmm-ac-volts:
     keys: "1,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,r"
-    alt: The multimeter screen measuring AC volts.
+    alt: The multimeter screen measuring AC volts, with the level in dBm for a 50 Ω reference under the reading.
   dmm-capacitance:
     keys: "2,2,2,2"
     alt: The multimeter screen in capacitance mode, with a reading in nanofarads.
@@ -71,7 +71,7 @@ shots:
     alt: The multimeter screen measuring a large capacitance, in microfarads.
   dmm-capacitance-pico:
     keys: "2,2,2,2,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down,Down"
-    alt: The multimeter screen measuring capacitance in picofarads.
+    alt: The multimeter screen measuring capacitance in picofarads, with the range label beside AUTO showing nanofarads.
   dmm-diode:
     keys: "2,2,2"
     alt: The multimeter screen in diode mode, with a reading in volts.
@@ -88,19 +88,27 @@ shots:
   dmm-tc-manual:
     tool: screens
     screen: dmm-thermocouple-manual
-    alt: "The Measurement panel on its fifth page, with Manual junction set to -10.0 °C and the range B 0..100 after it, and Temp units set to °C."
+    alt: "The Measurement panel on its fifth page, with Junction source set to Manual, Manual junction at -10.0 °C, and Temp units set to °C."
   dmm-tc-mcu:
     tool: screens
     screen: dmm-thermocouple-mcu
-    alt: "The Measurement panel with Junction source set to MCU live, showing the live junction temperature of -10.0 °C and the range B 0..100."
+    alt: "The Measurement panel with Junction source set to Live, showing the processor's live junction temperature of -10.0 °C and the range B 0..100."
   dmm-tc-menu:
     tool: screens
     screen: dmm-thermocouple
-    alt: "The Measurement panel on its fourth page, with CSV logging off, Session log, Thermocouple type set to B, Junction source set to Manual, and a More arrow at the bottom."
+    alt: "The Measurement panel on its fourth page, with Reset statistics, CSV logging off, Session log, Thermocouple type set to B, and a More arrow at the bottom."
   dmm-tc-warning:
     tool: screens
     screen: dmm-thermocouple-warning
     alt: "The Measurement panel with a note at its foot that reads Type B: junction 0..100 °C."
+  dmm-voltage-warning-row:
+    tool: screens
+    screen: dmm-voltage-warning-row
+    alt: "The Measurement panel on its third page, with Voltage warning selected and set to On, below Bar scale unit, Relative and Hold."
+  dmm-voltage-warning:
+    tool: screens
+    screen: dmm-voltage-warning
+    alt: "The Voltage warning panel: the note reads Danger sign at or above a threshold, Enabled is on, the DC and AC thresholds are shown, and Reading color is Default."
   dmm-analog-negative:
     tool: screens
     screen: dmm-analog
@@ -117,22 +125,32 @@ shots:
     tool: screens
     screen: generator
     boards: [zt703s]
-    alt: The generator screen with the output off. The top left reads OFF. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line DAC 600-3600, factory label 2.5V under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (Dedicated) and Output (OFF).
+    alt: The generator screen with the output off. The top left reads Off. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line DAC 600-3600, factory label 2.5V under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (Dedicated) and Output (Off). The Wave card is the one highlighted.
   generator-screen-706:
     tool: screens
     screen: generator
     boards: [zt706s]
-    alt: The generator screen with the output off. The top left reads OFF. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line Amplitude 3.0 V, module nominal under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (3.0 V) and Output (OFF).
+    alt: The generator screen with the output off. The top left reads Off. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line Amplitude 3.0 V, module nominal under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (3.0 V) and Output (Off). The Wave card is the one highlighted.
+  generator-wave-arbitrary-706:
+    tool: screens
+    screen: generator-wave-arbitrary
+    boards: [zt706s]
+    alt: The Wave panel of the generator, page 1 of 2, with Arbitrary chosen and no file loaded. The top left reads Off. The rows are Wave (Arbitrary), Duty (Not available) and Amplitude (Codes 0-4095 as 8-bit), with a More arrow below. The cards along the bottom read Wave (AWG), Sample rate (1.024MS/s), Params (Codes 8-bit) and Output (Off).
+  generator-wave-arbitrary-703:
+    tool: screens
+    screen: generator-wave-arbitrary
+    boards: [zt703s]
+    alt: The Wave panel of the generator, page 1 of 2, with Arbitrary chosen and no file loaded. The top left reads Off. The rows are Wave (Arbitrary), Duty (Not available) and Level (DAC codes 0-4095), with a More arrow below. The cards along the bottom read Wave (AWG), Sample rate (1.024MS/s), Params (DAC codes) and Output (Off).
   generator-wave-703:
     tool: screens
     screen: generator-wave
     boards: [zt703s]
-    alt: The Wave panel of the generator, page 1 of 2. The rows are Wave (Sine), Duty (Not available) and Level (Dedicated). A More arrow shows there is another page. A sine wave is drawn below the rows.
+    alt: The Wave panel of the generator, page 1 of 2. The top left reads Off, and the Output card reads Off. The rows are Wave (Sine), Duty (Not available) and Level (Dedicated). A More arrow shows there is another page. A sine wave is drawn below the rows.
   generator-wave-706:
     tool: screens
     screen: generator-wave
     boards: [zt706s]
-    alt: The Wave panel of the generator, page 1 of 2. The rows are Wave (Sine), Duty (Not available) and Amplitude (3.0 V (max 5.0) nom.). A More arrow shows there is another page. A sine wave is drawn below the rows.
+    alt: The Wave panel of the generator, page 1 of 2. The top left reads Off, and the Output card reads Off. The rows are Wave (Sine), Duty (Not available) and Amplitude (3.0 V (max 5.0) nom.). A More arrow shows there is another page. A sine wave is drawn below the rows.
   troubleshooting-notice:
     tool: screens
     screen: notice

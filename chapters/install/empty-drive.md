@@ -19,14 +19,24 @@ this drive.
 - The computer shows the drive as empty, or with a garbage name, or cannot create folders on it.
 - Making the folder by hand on the computer does not help.
 
+The repair and the format on this page are menu items of Recovery, so you need
+{{ ref("install/recovery", "Step 1: install Recovery") }} done first.
+
+### Save your files first
+
+A repair and a format both write to the drive. Before either one, copy every file you can still read to your
+computer, even from a new instrument. If files that matter to you will not copy, stop here and ask in the
+project's [Discussions](https://github.com/bve/OpenOSC/discussions) before anything changes the drive.
+
 ### First, try the repair
 
 Eject the drive on the computer before you press any key on the instrument.
 
 1. In Recovery, choose {{ says("CHECK / REPAIR FAT") }} and press {{ key("MENU") }}. If it asks
    {{ says("DISCONNECT USB DISK?") }}, press {{ key("F3") }}.
-2. Read {{ says("FAT CHECK REPORT") }}. The check only reads the disk. Look at the verdict at the top.
-3. If it says {{ says("FAT COPY RESTORE AVAILABLE") }}, press {{ key("MENU") }}, then {{ key("F3") }}
+2. Read {{ says("FAT CHECK REPORT") }}. So far nothing has been written: the check only reads. Look at the verdict
+   at the top.
+3. Steps 3 and 4 **write to the drive**. If it says {{ says("FAT COPY RESTORE AVAILABLE") }}, press {{ key("MENU") }}, then {{ key("F3") }}
    at {{ says("RESTORE FAT COPY?") }}. Keep the power on, then read the new report and carry on.
 4. If it says {{ says("REPAIR AVAILABLE") }}, press {{ key("MENU") }}, then {{ key("F3") }} at
    {{ says("REPAIR FAT?") }}. The question warns that {{ says("UNLINKED DATA WILL BE FREED.") }} Keep
@@ -40,23 +50,26 @@ instrument.
 
 ### If it says REPAIR ON PC REQUIRED
 
-The drive is too damaged for this repair. If the instrument is new, there is nothing on it to lose.
-On an instrument you have used, format only as a last resort.
+The drive is too damaged for this repair. A format **erases the drive**, so use it only as a last resort.
 
 1. Copy every file you can still read to your computer first.
 2. Eject the drive. In Recovery, choose {{ says("FORMAT EXTERNAL DISK") }} and press
    {{ key("MENU") }}. If it asks {{ says("DISCONNECT USB DISK?") }}, press {{ key("F3") }} first.
 3. Read the warning, {{ says("ALL FILES AND USER ZERO WILL BE LOST") }}, and press {{ key("F3") }}.
 4. Wait for {{ says("FORMAT COMPLETE") }} and press {{ key("MENU") }}. The drive now has the
-   `/openosc/UPDATE/` folder.
+   `/openosc/UPDATE/` folder. It is a little smaller than the storage chip:
+   {{ ref("settings/device/storage", "Storage") }} says why.
 
 ::: {.callout .safety}
-Formatting erases **every file on the drive**, including your settings and your own calibration
-corrections. It does not touch the factory calibration, the factory bootloader, Recovery or the
-installed firmware.
+Formatting erases **every file on the drive**, including your settings, your own calibration corrections and
+the fonts of a language other than English. It does not touch the factory calibration, the factory
+bootloader, Recovery or the installed firmware.
 :::
 
 The author of OpenOSC advised this, and it worked for the person who first reported the problem.
+
+If you use another language, install your localised `.OSC` again afterwards, as in
+{{ ref("install/updating", "Updating later") }}.
 
 ### Other times you may meet it
 

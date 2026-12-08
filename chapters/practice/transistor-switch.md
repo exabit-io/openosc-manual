@@ -77,7 +77,7 @@ generator goes on last.
 {% endif %}
 5. Read the collector's two levels, as in {{ ref("scope-measure/readouts", "Automatic measurements") }}, or with the cursors.
 
-| State | Base | Collector, channel 2 | LED |
+| State | Signal into R1, channel 1 | Collector, channel 2 | LED |
 |----|-----|-----|-----|
 | Transistor off | low | about {{ c.collector_off }} | dark |
 | Transistor on | high | about {{ c.collector_on }} | lit |
@@ -87,12 +87,16 @@ generator goes on last.
   forward voltage before you rely on the figure.
 - With the transistor on, the base carries about {{ c.base_current }} through R1. That figure assumes the high level of
   about {{ c.drive }} from step 2.
+- The collector's low level depends on your transistor. Write down what yours reads.
 - The collector does not reach the full supply when the transistor is off. The LED still drops part of the supply, even
   at the tiny current the probe takes, so the collector reads about {{ c.collector_off }}.
 
-Then use two cursors on the two edges to measure the delay between the base's edge and the collector's edge, as in
-{{ ref("scope-measure/cursors", "Cursors") }}. If one edge is too small to read, make the time per division faster
-until one edge fills the screen: see {{ ref("scope-controls/horizontal", "Time per division") }}.
+Then use two cursors to measure the delay from the edge on channel 1 to the edge on channel 2, as in
+{{ ref("scope-measure/cursors", "Cursors") }}. Take each edge halfway up. Make the time per division faster until the
+two edges are well apart: see {{ ref("scope-controls/horizontal", "Time per division") }}.
+
+Channel 1 is on the generator's side of R1, so this is the delay from the drive to the collector. To time from the
+base itself, move the channel 1 tip to the base row. The wave there is much smaller.
 
 ### When it goes wrong
 

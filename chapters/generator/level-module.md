@@ -1,4 +1,4 @@
-{#! sources: wiki:Signal-Generator; wiki:Supported-Devices; src:include/openosc/generator/capabilities.hpp; src:include/openosc/generator/module_wave.hpp; src:src/generator/module_wave.cpp:20-31; locales/en.json; screenshot generator-wave-706 !#}
+{#! sources: wiki:Signal-Generator; board:observed (generator_sine, one ZT-706S, read by a second one); wiki:Supported-Devices; src:include/openosc/generator/capabilities.hpp; src:include/openosc/generator/module_wave.hpp; src:src/generator/module_wave.cpp:20-31; locales/en.json; screenshot generator-wave-706 !#}
 On the ZT-706S, the output level is an amplitude: the height of the wave, set in volts. You set it in steps of
 0.1 V. The instrument shows the amplitude on the Wave panel and in the Params card, and the figures on the screen
 are the module's nominal values.
@@ -14,7 +14,11 @@ signal.
 
 ::: {.callout .jargon}
 {{ says("Amplitude") }} is the height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen
-is the nominal figure for the module. It has not been measured on hardware, so read the true size from the oscilloscope.
+is the nominal figure for the module.{% if board.observed is defined and board.observed.generator_sine is defined %} One
+measurement: one ZT-706S was set to a 1 kHz sine of {{ board.observed.generator_sine.setting }}, and a second ZT-706S read
+it as {{ board.observed.generator_sine.peak_to_peak }} peak to peak, from {{ board.observed.generator_sine.lowest }} up,
+with only its X10 probe as the load. That is what one instrument did, not a specification.{% endif %} Read the true size
+from the oscilloscope.
 :::
 
 ### Set the amplitude
@@ -46,7 +50,7 @@ says so with the note {{ says("Amplitude clamped to shape limit") }}.
 
 ### Duty
 
-The duty of a square wave is set in the Params panel, not here. The steps are in
+The Duty row is in the Wave panel and in the Params panel, for a square wave. The steps are in
 {{ ref("generator/waveforms", "Waveform and frequency") }}.
 
 ### When it goes wrong

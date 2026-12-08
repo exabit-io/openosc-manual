@@ -59,18 +59,20 @@ it.
 {% endif %}
 The manufacturer's manual gives the highest voltage by the position of the switch on the probe, and
 warns that more than this may damage the instrument. The voltage counted is the DC voltage plus the
-highest point of any alternating voltage on top of it.
+peak of any alternating voltage on top of it. Count it the same way below zero: when the DC voltage is
+negative, the lowest point of the wave is the one that counts.
 
 | Probe switch | Maximum input voltage |
 |:------|:-----------|
 | **X1** range | {{ board.manual.scope_x1 }} |
 | **X10** range | {{ board.manual.scope_x10 }} |
 
-"<" means "less than". The manufacturer's probe notes call these the specifications of the probe.
+"<" means "less than". The manufacturer's probe notes call these the specifications of the probe. How
+far the volts per division reach on the screen is not a rating either.
 
 ::: {.callout .jargon}
-**AC peak** is the highest value an alternating voltage reaches in each cycle. It is more than the
-number a multimeter normally shows for the same AC voltage. That number is called **RMS**.
+**AC peak** is the highest value an alternating voltage reaches in each cycle, counted from its middle. For
+a sine wave it is more than the number a multimeter shows for the same AC voltage. That number is called **RMS**.
 :::
 
 {% if board.probe is defined %}

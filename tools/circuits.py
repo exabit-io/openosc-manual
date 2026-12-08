@@ -22,6 +22,9 @@ import sys
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import openosc  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[1]
 INK, MUTED, CH1, CH2, GEN, RED = "#1c2430", "#566273", "#b88a00", "#1d74d0", "#1b7a43", "#b3261e"
 FONT = "Atkinson Hyperlegible Next"
@@ -117,6 +120,16 @@ def constant(sketch, name):
 def number(sketch, name):
     """A constant that is a number, decimal or 0x hexadecimal."""
     return int(constant(sketch, name), 0)
+
+
+def decoder_seconds(protocol, name):
+    """The limit `name` (in ns) that the firmware's own decoder uses, from the pinned checkout, in seconds: a
+    new release that changes it changes the manual. A header without exactly one `name = number` stops the build."""
+    path = openosc.root() / f"include/openosc/decode/protocols/{protocol}.hpp"
+    found = re.findall(rf"\b{name} = (\d+)\b", path.read_text())
+    if len(found) != 1:
+        raise SystemExit(f"circuits: {path}: {len(found)} values named {name}, and a fact needs exactly one")
+    return int(found[0]) * 1e-9
 
 
 def rc_facts(v):
@@ -279,7 +292,9 @@ def opamp_facts(v):
     # The LM358's output reaches ground, but not its supply: the half nearer a limit clips first.
     out_limit = 2 * min(v["BT1"] - v["U1_high_drop"] - v["BT1"] / 2, v["BT1"] / 2)
     return {**sine_test(OPAMP_CH1, gain, out_limit),
-            "gain": f"{gain:.0f}", "bias": volts(v["BT1"] / 2), "bandwidth": eng(1e6 / gain, "Hz", 2),
+            "gain": f"{gain:.0f}", "bias": volts(v["BT1"] / 2),
+            "gbw": eng(v["U1_gbw"], "Hz", 2), "gbw_b": eng(v["U1_gbw_b"], "Hz", 2),  # the two LM358 kinds
+            "bandwidth": eng(v["U1_gbw"] / gain, "Hz", 2), "bandwidth_b": eng(v["U1_gbw_b"] / gain, "Hz", 2),
             "low_cutoff": eng(low, "Hz", 2), "reduction": f"{(v['R5'] + v['R6']) / v['R6']:.0f}"}
 
 
@@ -360,9 +375,13 @@ RESET_LIMIT = 400e-6  # "longer than": above the sensor's longest answer (240 µ
 
 
 def onewire_facts(v):
+    # The decoder's limits are the sensor's data sheet's (onewire.hpp, the comment above the class).
+    presence_max = decoder_seconds("onewire", "PresenceLowMaxNs")
+    presence_end = decoder_seconds("onewire", "PresenceHighMaxNs") + presence_max  # the latest start, then the longest low
     return {"supply": volts(BOARD_VOLTS, 0), "pull_current": eng(BOARD_VOLTS / v["R1"], "A", 2),
             "monitor_baud": f"{number('onewire', 'MONITOR_BAUD')}",
-            "reset": eng(v["U1_reset_low"], "s", 2), "reset_limit": eng(RESET_LIMIT, "s", 2),
+            "reset": eng(decoder_seconds("onewire", "ResetLowMinNs"), "s", 2), "reset_limit": eng(RESET_LIMIT, "s", 2),
+            "presence_max": eng(presence_max, "s", 2), "presence_end": eng(presence_end, "s", 2),
             # What the sketch sends, as the decoder shows it: the library's "skip ROM" (CC), then these two.
             "skip": "CC", "convert": f"{number('onewire', 'CONVERT_COMMAND'):02X}",
             "read": f"{number('onewire', 'READ_COMMAND'):02X}"}
@@ -392,9 +411,12 @@ def serial_uart_facts(v):
     # What the board really sends: Arduino's divider in double-speed mode, in whole numbers as it does it.
     divider = (BOARD_CLOCK // 4 // baud - 1) // 2
     real = BOARD_CLOCK / (8 * (divider + 1))
-    return {"uart_baud": f"{baud}", "uart_real": f"{round(real, -2):.0f}",
+    sent = (text + "\r\n").encode("ascii")  # println adds the two line-ending bytes
+    burst = len(sent) * 10 / real            # a start bit, eight data bits and a stop bit each (Serial's default)
+    return {"uart_burst": f"{burst * 1000:.1f} ms",
+            "uart_baud": f"{baud}", "uart_real": f"{round(real, -2):.0f}",
             "uart_line": eng(number("serial_uart", "LINE_MS") / 1000, "s", 2),
-            "uart_text": text, "uart_bytes": " ".join(f"{byte:02X}" for byte in (text + "\r\n").encode("ascii"))}
+            "uart_text": text, "uart_bytes": " ".join(f"{byte:02X}" for byte in sent)}
 
 
 def serial_i2c_facts(v):

@@ -17,6 +17,7 @@ and the number is counted in codes. More codes means a larger voltage on the scr
   which, for example `N codes (under 40)`.
 
 **What to do.** If the row is outside 40 to 110, choose another range in
-{{ menu("Device", "Scope calibration", "Gain", "V/div") }}, or change the reference in
-{{ menu("Device", "Scope calibration", "Gain", "Reference at tip") }}. The Start measurement row
+{{ menu("Device", "Scope calibration", "Gain", "V/div") }}. Or apply a different voltage, measure it with a
+multimeter, and enter that figure in {{ menu("Device", "Scope calibration", "Gain", "Reference at tip") }}. Do not
+change the figure without changing the voltage: the gain is computed from it. The Start measurement row
 refuses to run until the span is in range, and says {{ says("Expected span must be 40..110 codes") }}.

@@ -46,13 +46,15 @@ frequency applied can differ when the instrument cannot make your value exactly.
 
 Duty is set only for a square wave. For the other shapes the Duty row reads {{ says("Not available") }}.
 
-1. Press {{ key("F3") }} to open the Params panel.
+1. Press {{ key("F1") }} to open the Wave panel, or {{ key("F3") }} to open the Params panel. Both have a
+   {{ says("Duty") }} row.
 2. Choose the {{ says("Duty") }} row and press {{ key("MENU") }} to start editing.
 3. Press {{ key("←") }}, {{ key("→") }}, {{ key("↑") }} or {{ key("↓") }} to change the value.
 4. Press {{ key("MENU") }} to keep it, or {{ key("F4") }} to put back the value you had.
 
 {% if board.id == "zt706s" %}
-On the ZT-706S, the duty of a square wave can be set from 1 % to 100 %, and each step is 1 %.
+On the ZT-706S, the duty of a square wave can be set from 1 % to 100 %, and each step is 1 %. At 100 % the output
+stays at its high level and does not go low.
 {% endif %}{% if board.id == "zt703s" %}
 On the ZT-703S, the duty of a square wave can be set from 0 % to 100 %, and each step is 0.5 %.
 {% endif %}

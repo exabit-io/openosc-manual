@@ -1,4 +1,4 @@
-{#! sources: wiki:Bode-Analyzer; zoyi:Signal Generator Operation Guide (ZT-706S manual, PDF p. 25); zoyi:Safety Instructions (ZT-703S manual, PDF pp. 5-6); zoyi:Multimeter Extended Functions (ZT-703S manual, PDF p. 32); src:src/application/bode.cpp; src:src/application/data_display.cpp; src:include/openosc/settings/bode_preferences.hpp; src:include/openosc/acquisition/bode.hpp; src:src/ui/components/bode_view.cpp; screenshot bode-results; screenshot bode-table; locales/en.json !#}
+{#! sources: wiki:Bode-Analyzer; zoyi:Signal Generator Operation Guide (ZT-706S manual, PDF p. 25); zoyi:Safety Instructions (ZT-703S manual, PDF pp. 5-6); zoyi:Multimeter Extended Functions (ZT-703S manual, PDF p. 32); src:src/application/bode.cpp; src:src/application/data_display.cpp; src:src/application/bode_csv_file.cpp; src:include/openosc/settings/bode_preferences.hpp; src:include/openosc/acquisition/bode.hpp; src:src/ui/components/bode_view.cpp; screenshot bode-results; screenshot bode-table; locales/en.json !#}
 A **sweep** is one run of the analyzer. It plays a sine wave at each frequency in turn, measures the
 circuit at each one, and draws the result. The circuit must be wired before you start, and the
 oscilloscope must be running.
@@ -17,6 +17,8 @@ The analyzer refuses to start, and says why, if any of these is missing:
 - The oscilloscope is running. If the top line says {{ says("STOP") }}, press {{ key("HOLD") }} to run it.
 - Both CH1 and CH2 are on.
 - Interleave CH1 is off. It is set in {{ ref("settings/device/performance/interleave-ch1", "the Interleave CH1 row") }}.
+  The analyzer refuses while the record on the screen is interleaved, so after you change the row, take a new record:
+  press {{ key("HOLD") }} to stop, then press it again to run.
 
 ### Wiring
 
@@ -70,10 +72,12 @@ The setup rows keep their values when you switch off.
 | --- | --- | --- |
 | {{ says("Start") }}, {{ says("Stop") }} | The lowest and highest frequency. The top is limited by the highest frequency the generator can play. | 100 Hz, 100 kHz |
 | {{ says("Points/decade") }} | How many points are measured in each factor of ten: 5, 10, 20 or 50. | 10 |
-| {{ says("Settle") }} | How long to wait after each frequency change before measuring: 0 to 2000 ms. Give slow circuits more time. | 50 ms |
+| {{ says("Settle") }} | How long to wait after each frequency change before measuring: 0, 20, 50, 100, 200, 500, 1000 or 2000 ms. Give slow circuits more time. | 50 ms |
 | {{ says("Averages") }} | How many records are averaged at each point: 1, 3 or 10. | 1 |
 | {{ says("Drive") }} | The level of the sine wave. The first choice is the generator's own level, shown as GEN with that level. | GEN |
+{% if board.id == "zt703s" %}
 | {{ says("Custom low code") }}, {{ says("Custom high code") }} | Shown only when Drive is Custom. DAC codes from 0 to 4095. | 0 and 1600 |
+{% endif %}
 
 {% if board.id == "zt706s" %}
 On the ZT-706S the sweep plays the generator's amplitude. Set it on the generator screen before the sweep.
@@ -86,7 +90,8 @@ On the ZT-703S, the other choices of Drive are Dedicated, Low, High and Custom. 
 
 1. Choose {{ says("Run sweep") }} and press {{ key("MENU") }}. The sweep starts.
 2. Wait. At low frequencies one capture can take several seconds.
-3. To stop early, press {{ key("F1") }}. The points measured so far stay on the plot, the table and the CSV file.
+3. To stop early, press {{ key("F1") }}. The points measured so far stay on the plot and in the table. They go to a CSV
+   file only if you save it, as in {{ ref("scope-bode/run", "Save the sweep") }} below.
 
 When the sweep ends, the plot is on the screen. To reach the rows {{ says("Show plot") }},
 {{ says("Results") }} and {{ says("Save CSV") }}, press {{ key("F2") }}. Those rows appear only after a sweep.
@@ -122,15 +127,34 @@ Unusable points show a message, such as {{ says("CH1 clipped") }} or
 V/div on that channel, so the whole wave fits, and run the sweep again.
 
 To open the Results page, press {{ key("F2") }}, choose {{ says("Results") }} and press {{ key("MENU") }}. It
-lists the peak gain, the two points where the gain is 3 dB down, the bandwidth between them, and the gain and
-phase margins.
+lists the peak gain, the points where the gain is 3 dB down, the bandwidth between them, and the gain and phase
+margins.
 
 {{ shot("bode-results", "The rows of the Results page. This picture has nothing measured, so every value shows two dashes.") }}
+
+Some results stay blank, and that is correct. They are worked out from the points of your sweep only.
+
+- **The −3 dB points.** They are worked out by interpolating between the two points either side of the level, so they
+  need a point on each side. A low-pass filter has its peak at the bottom of the sweep: it gives one −3 dB point, and
+  the bandwidth stays blank. A band-pass filter has its peak in the middle, so it gives both points if the sweep reaches far
+  enough on each side of the peak, and the bandwidth is the distance between them.
+- **The gain margin** is how far below 0 dB the gain is at the frequency where the phase crosses −180°. It stays blank if
+  the phase does not cross −180° inside the sweep. **The phase margin** is 180° plus the phase at the frequency where the
+  gain crosses 0 dB. It stays blank if the gain does not cross 0 dB.
+- **The margins describe a feedback loop.** They are read from the curve you measured. They mean something about stability
+  only when the sweep measured the loop gain of a feedback loop. For an ordinary filter, read them as numbers.
+
+The −3 dB points are not sweep points. Their accuracy depends on the spacing of the points. At 10 points per decade, each
+point is about 26 % above the one before it: about 4 kHz at 16 kHz. At 50 points per decade the step is about 4.7 %: about
+0.75 kHz at 16 kHz. For a narrow peak, set {{ says("Points/decade") }} to 50, set {{ says("Start") }} and {{ says("Stop") }} close
+around the peak, for example 10 kHz and 25 kHz, and run the sweep again.
 
 ### Save the sweep
 
 Press {{ key("F2") }} to open the setup rows. Choose {{ says("Save CSV") }} and press {{ key("MENU") }}. The file
-goes to `/openosc/FRA`, one row for each point, named FRA with a number and ending in .CSV.
+goes to `/openosc/FRA`, one row for each point measured, named FRA with five digits and ending in .CSV. It holds the
+points of the last sweep, whether it finished or was stopped early. Save before you start another sweep: a new sweep
+clears the points on the screen.
 
 ### What can go wrong
 

@@ -16,9 +16,16 @@ chain. A **fuse** is a part that melts and opens the path when too much current 
 
 There are two current jacks: **mA** for small currents and **10A** for larger ones. The black lead
 always stays in **COM**. What each is rated for is in
-{{ ref("safety/limits", "What the inputs can take") }}. If you do not know how big the current is,
-the manufacturer says to try the **10A** jack first, then choose the jack and range from what you
-read.
+{{ ref("safety/limits", "What the inputs can take") }}. If you do not know how big the current is, the manufacturer
+says to try the **10A** jack first, then choose the jack and range from what you read. That protects the meter only if
+the current cannot be larger than what is printed beside that jack: {{ board.markings.a_jack }}. Before you connect the
+meter, work out the largest current the circuit could draw, from its voltage and its resistance. If that could reach the
+marking, do not measure it.
+
+The limit of the **mA** jack is what is printed beside it: {{ board.markings.ma_jack }}.{% if board.id == "zt706s" %} The
+manufacturer's manual gives other figures for this jack. {{ ref("safety/limits", "What the inputs can take") }} says where
+they come from: obey the marking on the case.{% endif %} No source gives the rating of the fuse behind the jack, so keep
+mA measurements well below the marking.
 
 The screen tells you which jacks the selected function uses: {{ says("COM+10A") }} for the large
 jack, {{ says("COM+mA") }} for the small one, and {{ says("COM+V") }} for everything else.
@@ -56,7 +63,7 @@ can damage the instrument and endanger you.
 The manufacturer's warranty does not cover blown fuses. To replace one (manufacturer's manual,
 page 30):
 
-1. Remove the test leads and switch the instrument off.
+1. Remove the test leads, the probes, the generator leads and the USB cable, and switch the instrument off.
 2. Unscrew the four screws on the back cover and take the cover off.
 3. Take out the old fuse and fit a new one of the same model.
 4. Refit the back cover and tighten the screws.
@@ -65,7 +72,8 @@ page 30):
 The back of the case says: "{{ board.markings.back }}".
 {% endif %}
 The manufacturer's manual does not state the ratings of the fuses, so read the markings on the old
-one and replace it with the same. Apart from the battery and the fuses, the manufacturer says not to
+one and replace it with the same model. If you cannot read them, ask the seller or the manufacturer which fuse it is.
+Do not choose a fuse by its size. Apart from the battery and the fuses, the manufacturer says not to
 repair or change the instrument unless you are qualified to do it and have the calibration, testing
 and maintenance instructions.
 

@@ -1,16 +1,18 @@
-{#! sources: wiki:Oscilloscope; wiki:Settings-Menu; docs/SCOPE_TRIGGERS.md; src:src/application/instruments/scope_keys.cpp; src:src/ui/editors/trigger_editor.cpp; src:src/ui/scope/viewport.cpp; src:src/settings/instrument_preferences.cpp; locales/en.json !#}
+{#! sources: wiki:Oscilloscope; wiki:Settings-Menu; docs/SCOPE_TRIGGERS.md; release:v0.23.4; src:src/ui/scope/markers.cpp; src:src/application/instruments/scope_keys.cpp; src:src/ui/editors/trigger_editor.cpp; src:src/ui/scope/viewport.cpp; src:src/settings/instrument_preferences.cpp; locales/en.json !#}
 Often the interesting part is what happened **just before** something: what led up to a glitch, or
 what a signal did before a button was pressed. The oscilloscope can show you that.
 
 It records all the time into its memory, throwing away the oldest samples as new ones arrive. When
 the trigger happens, the recent past is still there. The **pretrigger** setting says how much of the
-saved picture comes from before the trigger and how much from after.
+saved picture comes from before the trigger and how much from after. The **trigger** is the event the oscilloscope
+finds in the signal; the pretrigger setting places that event in the saved picture.
 
 ::: {.callout .jargon}
 **Pretrigger**: the share of the picture recorded before the trigger, from 0 % to 100 %.
 :::
 
-The small triangle above the grid marks the moment of the trigger. Everything to its left happened
+The small triangle above the grid marks the moment of the trigger: its tip sits on the dashed guide that runs
+down through the picture. Everything to its left happened
 before, everything to its right after. A new instrument starts at 25 %, so the triangle sits a
 quarter of the way across. For example, at 200 µs per division the ten divisions cover 2 ms: you
 see 0.5 ms before the trigger and 1.5 ms after it.
@@ -39,7 +41,7 @@ once.
 
 - **The picture is stopped.** After {{ key("HOLD") }} or a finished Single capture, {{ key("←") }},
   {{ key("→") }} and {{ says("Center trigger") }} set up the next capture. The picture on screen does
-  not change, and the arrow keys' message ends in {{ says("for RUN") }}. But after a finished Single,
+  not change, and the arrow keys' message ends in "for RUN". But after a finished Single,
   changing {{ says("Pretrigger") }} as a number in the trigger panel arms the oscilloscope again, and
   the next trigger replaces your picture. Save it first.
 - **The display is rolling.** {{ ref("scope-controls/roll", "Roll") }} has no trigger point to move. The message reads

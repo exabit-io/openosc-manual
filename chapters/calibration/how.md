@@ -1,4 +1,4 @@
-{#! sources: wiki:Calibration; zoyi:Safety Instructions (PDF p. 6); locales/en.json; src:src/application/zero_calibration.cpp; src:src/application/settings/actions.cpp; src:src/application/confirmation.cpp; src:src/application/interleave_calibration.cpp; src:src/application/gain_match.cpp; screenshot troubleshooting-notice !#}
+{#! sources: wiki:Calibration; zoyi:Safety Instructions (PDF p. 6); locales/en.json; src:src/application/zero_calibration.cpp; src:src/application/settings/actions.cpp; src:src/application/confirmation.cpp; src:src/application/interleave_calibration.cpp; src:src/application/gain_match.cpp; screenshot troubleshooting-notice; release:v0.23.12; release:v0.23.15 !#}
 Each procedure starts from a row in {{ ref("settings/device/scope-calibration", "Scope calibration") }}
 ({{ menu("Settings", "Device", "Scope calibration") }}). Each row's own page explains its controls.
 
@@ -12,7 +12,8 @@ Each procedure starts from a row in {{ ref("settings/device/scope-calibration", 
 - In a zero run, {{ key("F4") }}, {{ key("MENU") }} or {{ key("MODE") }} cancels at any time. In a gain or match
   run, {{ key("MENU") }} takes the highlighted row, and {{ key("F4") }} or {{ key("MODE") }} cancels. A result is
   saved only when the whole procedure succeeds.
-- A zero or gain run switches the generator off, and it stays off afterwards.
+- A zero or gain run switches the generator off. Afterwards the output stays off, but with the oscilloscope in use the 1 kHz
+  reference can come back on the generator output, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
 
 ::: {.callout .jargon}
 A **code** is one step of the number the instrument's converter makes from a voltage.
@@ -23,7 +24,7 @@ A **code** is one step of the number the instrument's converter makes from a vol
 Hardware zero moves the analog offset of both channels, with a signal called PWM, until a grounded input reads
 exactly zero. Use it in most cases.
 
-1. Ground both inputs: connect each probe tip to its ground clip.
+1. Take both probes off any circuit. Ground both inputs: connect each probe tip to its ground clip.
 2. Open {{ ref("settings/device/scope-calibration/hardware-zero-pwm", "Hardware zero (PWM)") }} and press
    {{ key("MENU") }}.
 3. The screen asks {{ says("GROUND BOTH SCOPE INPUTS?") }}. Press {{ key("↓") }}, then {{ key("MENU") }}.
@@ -57,16 +58,22 @@ regulated 3.3 V or 5 V supply measured with a good multimeter.
 5. Enter the voltage at the tip in
    {{ ref("settings/device/scope-calibration/gain/reference-at-tip", "Reference at tip") }}.
 6. Check {{ ref("settings/device/scope-calibration/gain/expected-span", "Expected span") }}. It must be between
-   40 and 110 codes. Otherwise {{ says("Expected span must be 40..110 codes") }} and the measurement cannot start.
-7. Select {{ ref("settings/device/scope-calibration/gain/start-measurement", "Start measurement") }} and press
+   40 and 110 codes, or between −40 and −110 for a negative voltage. Otherwise
+   {{ says("Expected span must be 40..110 codes") }} and the measurement cannot start. Choose another V/div, or
+   apply a different voltage, measure it again and enter what you measured. Never change only the number: the gain
+   is computed from it.
+7. Take the probe off any circuit. Clip its ground clip to the negative side of your voltage source, and leave it
+   there.
+8. Select {{ ref("settings/device/scope-calibration/gain/start-measurement", "Start measurement") }} and press
    {{ key("MENU") }}. The screen asks, for the channel you chose, {{ says("CONNECT CH1 TIP TO GND") }}. Press {{ key("↓") }}, then
-   {{ key("MENU") }}, to confirm. Keep the tip on ground while the zero is measured.
-8. The screen asks you to apply the reference to the tip. Connect the voltage, then choose
+   {{ key("MENU") }}, to confirm. Hold the tip on the ground clip while the zero is measured.
+9. The screen asks you to apply the reference. Move only the tip, to the positive side of the source, then choose
    {{ says("Reference applied") }} and press {{ key("MENU") }}.
-9. The review shows the measured span, the correction and the gain in force. Choose {{ says("Save") }} to keep
+10. The review shows the measured span, the correction and the gain in force. Choose {{ says("Save") }} to keep
    the result, or {{ says("Cancel") }} to discard it. A correction must be between 0.8 and 1.25.
 
-A new gain applies to new captures. A held capture keeps the scale it was taken with.
+A new gain applies to new captures. A held capture keeps the scale it was taken with. Before you rely on it, check
+it: measure a second voltage that you know on the same V/div, on a new capture.
 
 ### Match the two channels
 
@@ -77,7 +84,8 @@ Match to other channel corrects the gain of one channel so that it reads the sam
    ZT-706S, but its use for this match has not been tested.{% endif %} Join both probe ground clips to the source's ground. For the USB caution, see
    {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 2. Turn both channels on, set DC coupling and RUN, and set the same probe ratio on both channels.
-3. Set the same V/div on both channels, so the square wave is clear on the screen.
+3. Set the same V/div on both channels, so the square wave is large but stays on the screen. The match page says
+   {{ says("Under 60 codes: lower V/div") }} or {{ says("Input at the ADC limit: raise V/div") }} if it is not.
 4. Open the Gain page, and set Channel to the channel to correct.
 5. Select {{ ref("settings/device/scope-calibration/gain/match-to-other-channel", "Match to other channel") }} and press
    {{ key("MENU") }}. Then choose {{ says("Measure") }}. The refusals to check are {{ says("Select Scope first") }},
@@ -101,15 +109,27 @@ Interleave CH1 is experimental on this model. Its offset is measured on its own.
 4. Repeat for each run mode you use. Until a run mode has a value, its row shows {{ says("Not measured") }}.
 
 Gain and timing is a separate, experimental measurement,
-{{ ref("settings/device/scope-calibration/interleave-gain-and-timing", "Interleave gain & timing") }}, which needs a
-clean sine wave up to 66 MHz from an external signal generator: the instrument's own sine stops far lower
+{{ ref("settings/device/scope-calibration/interleave-gain-and-timing", "Interleave gain & timing") }}, which needs
+clean sine waves of 2, 12 and 24 MHz from an external signal generator: the instrument's own sine stops far lower
 (see {{ ref("reference/specifications", "Specifications") }}). Its saved profile is read only at start, so restart the instrument to use it.
 {% endif %}
 
 {% if board.id == "zt706s" %}
 ### Interleave offset (ZT-706S)
 
-This page sets the offset of the interleaved CH1 by hand. It has not been tested on a ZT-706S yet.
+The offset of the interleaved CH1 can be measured or set by hand. Neither way is reported as tested on a
+ZT-706S.
+
+**Measure it.**
+
+1. Ground channel 1: connect its probe tip to its ground clip.
+2. Choose run mode 280/140, switch channel 2 off, set the trigger to Auto, and keep the oscilloscope running.
+   With Interleave CH1 on Auto, set 10 or 25 ns/div.
+3. Open {{ ref("settings/device/scope-calibration/interleave-offset/start-measurement", "Start measurement") }},
+   press {{ key("MENU") }} and confirm {{ says("GROUND CH1?") }}. The value is measured and saved. That page lists
+   the messages if it refuses.
+
+**Or set it by hand.**
 
 1. Open {{ ref("settings/device/scope-calibration/interleave-offset", "Interleave offset") }}.
 2. Select {{ ref("settings/device/scope-calibration/interleave-offset/offset", "Offset") }} and set it with the arrows.
@@ -118,6 +138,21 @@ This page sets the offset of the interleaved CH1 by hand. It has not been tested
    {{ ref("settings/device/scope-calibration/interleave-offset/cancel", "Cancel") }} goes back to the saved value,
    and {{ ref("settings/device/scope-calibration/interleave-offset/reset-to-factory", "Reset to factory") }} to the built-in one.
 {% endif %}
+
+### When a result takes effect
+
+| Procedure | Saved and in use | To switch it off |
+| --- | --- | --- |
+| Hardware zero, Software zero | as soon as the run succeeds | Use factory zero (both) |
+| Gain, Match to other channel | when you choose Save | Use factory gain (both channels, every range) |
+| Interleave offset, measured | as soon as the run succeeds | {% if board.id == "zt706s" %}Reset to factory{% else %}no row: measure again{% endif %} |
+{% if board.id == "zt706s" %}
+| Interleave offset, typed | in use at once, saved by Save | Cancel (before Save), Reset to factory |
+{% else %}
+| Interleave gain & timing | saved by Save profile, used after a restart | no row: see that page |
+{% endif %}
+
+A new result replaces the old one. Switching a correction off does not bring back an older value.
 
 ### Reloading and switching corrections off
 

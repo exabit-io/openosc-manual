@@ -1,4 +1,4 @@
-{#! sources: zoyi:Panel Function Keys (ZT-706S and ZT-703S manuals, PDF p. 11); zoyi:Battery Charging (PDF p. 33); wiki:Controls; wiki:Settings-Menu; wiki:Troubleshooting; src:src/input/gestures.hpp; src:include/openosc/settings/preferences.hpp; src:locales/en.json !#}
+{#! sources: zoyi:Panel Function Keys (ZT-706S and ZT-703S manuals, PDF p. 11); zoyi:Battery Charging (PDF p. 33); wiki:Controls; wiki:Settings-Menu; wiki:Troubleshooting; src:include/openosc/input/gestures.hpp; src:include/openosc/settings/preferences.hpp; src:locales/en.json !#}
 The red {{ key("POWER") }} key is also {{ ref("dmm-tools/relative", "REL") }}. A short press is {{ key("REL") }}.
 Holding the key is how you switch the {{ board.label }} on and off. Switching off is the
 moment the instrument saves its settings, so it matters how you do it.

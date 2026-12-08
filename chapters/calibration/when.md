@@ -1,4 +1,4 @@
-{#! sources: wiki:Calibration; zoyi:Baseline Calibration (ZT-703S manual, PDF p. 23; ZT-706S manual, PDF p. 23); src:include/openosc/calibration/scope_calibration.hpp; src:src/application/data_display.cpp; src:src/calibration/record.cpp; src:src/update/internal_flash.cpp; src:include/openosc/storage/layout.hpp; locales/en.json; screenshot troubleshooting-notice !#}
+{#! sources: wiki:Calibration; zoyi:Baseline Calibration (ZT-703S manual, PDF p. 23; ZT-706S manual, PDF p. 23); src:include/openosc/calibration/scope_calibration.hpp; src:src/application/data_display.cpp; src:src/calibration/record.cpp; src:src/update/internal_flash.cpp; src:include/openosc/storage/layout.hpp; locales/en.json; screenshot troubleshooting-notice; src:include/openosc/calibration/zero_sampler.hpp; release:v0.23.15 !#}
 The oscilloscope's readings can drift a little from the true value. A grounded input may not sit exactly on
 the zero line, the scale of a range may be slightly off, and the two channels may not agree on one signal.
 The factory has corrected all of these. Calibration lets you make your own corrections on top of the factory
@@ -53,6 +53,8 @@ files in `/openosc/CALIBRATION` on the drive. Those are the corrections describe
 - Before you rely on a precise voltage from the oscilloscope, and you have a DC reference you trust.
 - When a grounded input does not sit on the zero line.
 - When two channels show different readings of one signal.
+- When your saved zero or gain values were made with an older version of OpenOSC. This firmware samples
+  differently for Hardware zero, Software zero and the zero step of Gain, so run those again.
 
 Switch the instrument on and let it warm up for a few minutes first. The manufacturer's manual says the
 instrument is factory-calibrated, and that a baseline offset can come from large changes in temperature or from

@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; wiki:Controls; src:include/openosc/measurement/dmm/hold.hpp; src:src/measurement/dmm/hold.cpp; src:src/application/instruments/meter_hold.cpp; src:src/ui/editors/meter_hold_properties.cpp; screenshots dmm-hold !#}
+{#! sources: src:include/openosc/measurement/dmm/session.hpp; wiki:Multimeter; wiki:Controls; src:include/openosc/measurement/dmm/hold.hpp; src:src/ui/screens/meter_screen.cpp; release:v0.23.9; src:src/measurement/dmm/hold.cpp; src:src/application/instruments/meter_hold.cpp; src:src/ui/editors/meter_hold_properties.cpp; screenshots dmm-hold !#}
 {{ key("HOLD") }} freezes the reading on the screen, so you can take the probes away and still read the number. It works
 on the multimeter's own screen. Four hold modes decide what the key does: the simple
 freeze, and three that wait for the reading to settle before they freeze it. The simple freeze is the mode the meter
@@ -11,6 +11,8 @@ starts in.
 In **Manual** mode, a press of {{ key("HOLD") }} freezes the reading at that moment. The green {{ says("LIVE") }} badge at
 the top left turns into a red {{ says("HOLD") }} badge, and the number stops. Press {{ key("HOLD") }} again to go back to
 live readings.
+
+While the digits are held, the bar graph, the analog needle and the range freeze with them.
 
 1. Put the probes on the thing you want to measure, and read the number.
 2. Press {{ key("HOLD") }}. The badge turns red and reads {{ says("HOLD") }}.
@@ -46,8 +48,11 @@ The **Min readings** row sets how many readings must be in the window, from 2 to
 in turn. The badge shows {{ says("A-WAIT") }} while it looks for a steady reading, and {{ says("A-HOLD") }} while it holds one.
 A held reading stays on the screen until the value moves away from it by more than the **Rearm threshold**, which is in
 digits; the default is 20. For voltage, current and capacitance, a reading inside the **Zero threshold** (default 50 digits) counts as the probes
-being disconnected. Auto then takes no new reading: the held value stays on the screen, and the search starts again when
-the reading comes back.
+being disconnected. Auto then takes no new reading: the held value stays on the screen, and the search starts again when the reading comes back.
+
+While Auto holds a reading, the bar graph, the analog needle and the range keep following the live measurement, so you
+still see the reading move when you move the probes. Manual HOLD, or the meter's own HOLD, freezes them with the
+digits.
 
 ::: {.callout .jargon}
 **Digits** here means units of the last digit the screen shows. On a reading of 12.345 V the last digit is thousandths of a

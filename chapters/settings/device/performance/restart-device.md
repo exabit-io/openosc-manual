@@ -1,6 +1,8 @@
 {#! fingerprint: 289357446b542260 !#}
 {#! sources: src:src/ui/settings/catalog.cpp; src:src/application/settings/actions.cpp; src:src/application/shutdown.cpp; src:include/openosc/ui/editors/confirmation.hpp; wiki:Settings-Menu !#}
-Restart device switches the instrument off and on again from the menu. It saves the settings first.
+Restart device resets the instrument's processor from the menu, so that the firmware starts again from the
+beginning. It saves the settings first. The power is not switched off on the way. To cut the power, switch the
+instrument off with the power key.
 
 **When to use it.** Use it when a message tells you to restart. On the ZT703S, for example, a saved interleave gain
 and timing profile needs a restart before it is used. You do not need it for normal changes: most settings take effect

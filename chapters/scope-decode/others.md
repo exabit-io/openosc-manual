@@ -1,4 +1,4 @@
-{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; src:include/openosc/decode/protocols/onewire.hpp; src:src/decode/job.cpp; docs/DECODER_RS485_DMX512.md; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/decode/table_text.cpp; locales/en.json !#}
+{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; src:include/openosc/decode/protocols/onewire.hpp; src:include/openosc/decode/protocols/ws2812.hpp; src:src/decode/job.cpp; docs/DECODER_RS485_DMX512.md; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/decode/table_text.cpp; locales/en.json !#}
 Choose any of these as {{ says("Protocol") }} in the decoder panel. See
 {{ ref("scope-decode/what-decoding", "What a decoder does") }} for the views and keys. Each paragraph
 says what the bus is and which settings matter.
@@ -24,17 +24,17 @@ channels is negative while the line is idle, set {{ says("Polarity") }} to
 **Connecting to an RS-485 pair.** The probe ground clips set the reference for both channels, and they
 are connected to each other inside the instrument.
 
-1. Connect the **CH1 tip to Data+** and the **CH2 tip to Data−**.
-2. Connect **both ground clips to one verified common signal reference** of the bus. This is the signal
-   common of the transceiver you measure at, or the DMX512 data link common. **Verify it with a meter
-   before you clip on.** Never clip a ground lead to Data+ or Data−. The clip would short that line to
-   the instrument's ground.
-3. Check that each line's voltage to that reference stays within the instrument's rated input range for
-   the probe and V/div in use ({{ ref("safety/limits", "What the inputs can take") }}). EIA-485 allows
-   −7 V to +12 V of common mode, so measure Data+ and Data− against the reference first.
-4. Measure low-voltage circuits only. If there is no safe common reference, or the equipment is mains
+1. Measure low-voltage circuits only. If there is no safe common reference, or the equipment is mains
    powered and its common may float, use an **isolated RS-485 receiver**. Measure its logic output with
    {{ says("Receiver RO on CH1/CH2") }} as the source, on one channel.
+2. Find **one verified common signal reference** of the bus. This is the signal common of the transceiver
+   you measure at, or the DMX512 data link common. **Verify it with a meter** before any probe goes on.
+3. With the meter, measure Data+ and Data− against that reference. Each must stay within the instrument's
+   rated input range for the probe and V/div in use ({{ ref("safety/limits", "What the inputs can take") }}).
+   EIA-485 allows −7 V to +12 V of common mode.
+4. Connect **both ground clips** to that reference. Never clip a ground lead to Data+ or Data−. The clip
+   would short that line to the instrument's ground.
+5. Connect the **CH1 tip to Data+** and the **CH2 tip to Data−**.
 
 A USB connection ties the instrument's ground to the computer's ground. Check the reference with the
 intended USB connection in place before attaching the probes.
@@ -62,7 +62,10 @@ transaction, starting at a reset pulse. The identifier is the ROM command sent a
 bytes that follow are in the data column.
 
 **WS2812** is the signal for chains of colour LEDs. Probe the data input (DIN). Each row is one LED, with
-its number and its green, red and blue bytes, in that order.
+its number and its green, red and blue bytes, in that order. The decoder takes a low of 50 µs or more as the reset that
+ends one refresh cycle. A WS2812B-V5 strip latches only after 280 µs of low, so on such a strip a low of 50 to 280 µs
+inside a refresh cycle starts a new count in the decoder while the LEDs keep shifting. Rows after that low may not match
+the LEDs.
 
 **IR remote** decodes the signal of an infrared receiver wired to a channel, in the NEC format. Each row
 shows the address and command, or a repeat.

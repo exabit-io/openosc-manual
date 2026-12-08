@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/ui/components/analog_dial.cpp; src:src/application/instruments/layout_keys.cpp; src:src/ui/editors/meter_properties.cpp; screenshots dmm-analog, dmm-analog-negative !#}
+{#! sources: wiki:Multimeter; src:src/ui/components/analog_dial.cpp; src:src/application/instruments/layout_keys.cpp; src:src/ui/editors/meter_properties.cpp; screenshots dmm-analog, dmm-analog-negative; release:v0.23.7 !#}
 The **analog dial** shows the reading as a needle sweeping across a scale, like the dial of an older meter. The digits
 are still there, underneath, so you lose nothing by looking at the dial. What the needle adds is movement: you see the
 direction and the size of a change before you can read the number.
@@ -30,7 +30,8 @@ the numbers on the dial change when the range changes. The range label sits in t
 - The **needle** points to the reading on the scale. It moves smoothly towards each new reading, between the readings
   themselves, so a change looks like a sweep rather than a jump.
 - The **digits** under the dial are the same reading as on the other views, in the same unit. A negative reading has
-  a minus sign in front of them, and the needle sits at the low end of the scale.
+  a minus sign in front of them, and the needle sits at the low end of the scale. Zero also rests the needle at the low end,
+so read the digits: only a minus sign shows a negative reading.
 - The **MIN, MAX and AVG** values sit between the dial and the big digits, as described in
   {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}.
 - When the reading is an overload, the dial and the digits both show {{ says("OL") }}, as they do on the other views.
@@ -43,6 +44,9 @@ For diode readings, the dial uses a scale from 0 to 3.3 V on both models, the sa
 
 The analog view has its own layout. Its rows and blocks can be arranged in {{ menu("Measurement", "Layout") }}, which is
 separate from the digital layout. The colours of the dial come from {{ menu("Measurement", "Appearance") }}.
+
+The **Base colors** row of the same panel offers {{ says("Dark") }}, {{ says("Amber") }} and {{ says("Paper") }}. Amber and
+Paper colour the top status bar and the F1–F4 cards as well as the reading area. Dark follows the instrument's theme.
 
 The **Preset** row of Appearance has two choices:
 
@@ -66,7 +70,8 @@ peak or a null is a common way of tuning a circuit, and the needle shows which w
 
 ::: {.callout .try}
 Use a 10 kΩ trimmer (a small adjustable resistor with three pins). A trimmer of a very low value across a battery gets
-hot, so use one of this value. Connect its two outer pins to the battery's two ends, so the battery never touches the
+hot, so use one of this value. Before you connect the battery, set the meter to DC volts, with the black lead in COM and the red lead in the V jack.
+Connect its two outer pins to the battery's two ends, so the battery never touches the
 middle pin directly, and measure between the middle pin and one outer pin on the dial. Turn the
 trimmer slowly one way, then back, and find the point where the needle reaches its highest position. Write down the digits
 at that point, and disconnect the battery when you are done.

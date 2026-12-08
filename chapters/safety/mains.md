@@ -1,4 +1,4 @@
-{#! sources: zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p5-6), probe safety (both, PDF p13); wiki:USB-and-Remote-Mode !#}
+{#! sources: zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p5-6), probe safety (both, PDF p13); wiki:USB-and-Remote-Mode; src:include/openosc/measurement/dmm/voltage_warning.hpp; docs/SCPI_DESKTOP.md (Multimeter voltage warning); release:v0.23.7 !#}
 **Mains** is the electricity in the wall sockets of a building, and in the wiring behind them. It is
 not a place to learn with this instrument, and this manual contains no mains measurements. Whatever
 the markings beside the jacks allow, do not measure mains while you are learning.
@@ -10,13 +10,14 @@ The reasons:
 - The ground clips of the two oscilloscope probes are joined to each other. In the manufacturer's
   words: "The ground line between the two channels is the same, and during measurements, the ground
   clip is always grounded or connected to the same potential."
-- With the USB cable plugged into a computer, the probe ground and the inputs are tied to the
+- With the USB cable plugged into a computer, the ground clips of both probes are joined to the
   computer's ground. See {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 
 ::: {.callout .jargon}
 **Ground** is the point that voltages in a circuit are measured from. On this instrument it is the
-metal clip on each probe lead. A **live** point is one that has a voltage on it, measured from
-ground.
+ground clip of each probe; the two clips are joined inside. It is not the same as **earth**, the
+protective wire of a building's mains wiring. A **live** point is one that has a voltage on it,
+measured from ground.
 :::
 
 ### The ground clip and a live point
@@ -35,6 +36,10 @@ dangerous. **Never measure mains voltages with the USB cable connected.**
 
 Do not read this as permission to probe mains on battery power. Nothing in the manufacturer's
 manual or in OpenOSC says that it is safe.
+
+The multimeter can also show a warning triangle when a voltage reaches a threshold you set, as in
+{{ ref("dmm-tools/voltage-warning", "Voltage warning") }}. The triangle is an aid, not a test. No triangle does not mean
+that a point is free of voltage: check that with a suitable method before you touch it.
 
 ### What to practise on instead
 

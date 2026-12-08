@@ -9,30 +9,32 @@ check them before you touch a circuit.
 ### The table
 
 The function keys are {{ key("F1") }} to {{ key("F4") }} under the screen. Each key has a group of functions, and each
-press of a key moves on to the next function in its group. The presses in the table count from a function in another
-group. If the meter is already in the group, press the key until the function you want shows. For example, on DC volts
-{{ key("F1") }} once gives AC. On a current function, {{ key("F4") }} selects milliamps rather than millivolts, so press
-{{ key("F1") }} first to get back to voltage.
+press moves on to the next function in its group. Press the key until the function you want shows; do not count presses,
+because the count depends on the function you were using before. With {{ says("DMM: remember function") }} on, a group key
+returns to the function you last used in that group, so the same rule holds. On a current function, {{ key("F4") }} selects
+milliamps rather than millivolts, so press {{ key("F1") }} first to get back to a voltage group.
 
-| What you measure | Press | Red lead in | Hint at the top of the screen |
+| What you measure | Press until it shows | Red lead in | Hint at the top of the screen |
 | --- | --- | --- | --- |
-| DC voltage | {{ key("F1") }} once | V | {{ says("COM+V") }} |
-| AC voltage | {{ key("F1") }} twice | V | {{ says("COM+V") }} |
-| Resistance | {{ key("F2") }} once | V | {{ says("COM+V") }} |
-| Continuity | {{ key("F2") }} twice | V | {{ says("COM+V") }} |
-| Diode | {{ key("F2") }} three times | V | {{ says("COM+V") }} |
-| Capacitance | {{ key("F2") }} four times | V | {{ says("COM+V") }} |
-| DC millivolts | {{ key("F4") }} once | V | {{ says("COM+V") }} |
-| AC millivolts | {{ key("F4") }} twice | V | {{ says("COM+V") }} |
-| Temperature (thermocouple) | {{ key("F4") }} three times | V | {{ says("COM+V") }} |
-| DC current | {{ key("F3") }} once | 10A | {{ says("COM+10A") }} |
-| AC current | {{ key("F3") }} twice | 10A | {{ says("COM+10A") }} |
-| DC milliamps | {{ key("F3") }} once, then {{ key("F4") }} | mA | {{ says("COM+mA") }} |
-| AC milliamps | {{ key("F3") }} once, then {{ key("F4") }} twice | mA | {{ says("COM+mA") }} |
+| DC voltage | {{ key("F1") }} until {{ says("DC") }} shows at the top left | V | {{ says("COM+V") }} |
+| AC voltage | {{ key("F1") }} until {{ says("AC") }} shows at the top left | V | {{ says("COM+V") }} |
+| Resistance | {{ key("F2") }} until the zigzag resistor symbol shows | V | {{ says("COM+V") }} |
+| Continuity | {{ key("F2") }} until the speaker symbol shows | V | {{ says("COM+V") }} |
+| Diode | {{ key("F2") }} until the diode symbol shows | V | {{ says("COM+V") }} |
+| Capacitance | {{ key("F2") }} until the capacitor symbol shows | V | {{ says("COM+V") }} |
+| DC millivolts | {{ key("F4") }} until the unit reads mV and {{ says("DC") }} shows | V | {{ says("COM+V") }} |
+| AC millivolts | {{ key("F4") }} until the unit reads mV and {{ says("AC") }} shows | V | {{ says("COM+V") }} |
+| Temperature (thermocouple) | {{ key("F4") }} past AC millivolts, once the junction is set | V | {{ says("COM+V") }} |
+| DC current | {{ key("F3") }} until {{ says("DC") }} shows | 10A | {{ says("COM+10A") }} |
+| AC current | {{ key("F3") }} until {{ says("AC") }} shows | 10A | {{ says("COM+10A") }} |
+| DC milliamps | {{ key("F3") }}, then {{ key("F4") }} until {{ says("DC") }} shows with the unit mA | mA | {{ says("COM+mA") }} |
+| AC milliamps | {{ key("F3") }}, then {{ key("F4") }} until {{ says("AC") }} shows with the unit mA | mA | {{ says("COM+mA") }} |
 
 The **V** jack is the one for voltage, resistance, continuity, diode, capacitance and temperature. The
 current jacks are marked **10A** and **mA**. The black lead always goes into **COM**. The manufacturer prints the
-voltage jack as VΩHz (manufacturer's manual, page 24).
+voltage jack as VΩHz (manufacturer's manual, page 24). On AC volts, frequency is a second readout beside the
+reading, when it is available. The oscilloscope has its own frequency counter: see
+{{ ref("scope-measure/counter", "The frequency counter") }}.
 {% if board.id == "zt706s" %}
 On the ZT-706S, {{ key("F1") }} has a third position: the AC anti-interference measurement (VFC). The manufacturer's
 manual describes it for this model only, and it is reached with one more press of {{ key("F1") }} after AC voltage.
@@ -41,7 +43,7 @@ On the ZT-703S, {{ key("F1") }} goes DC then AC only, as the manufacturer's manu
 anti-interference position on this model.
 {% endif %}
 
-The third press of {{ key("F4") }} takes you to temperature, for a thermocouple plugged into COM and V.
+{{ key("F4") }} reaches temperature only after AC millivolts, and only when the junction is set. Without the junction, the next press of {{ key("F4") }} from AC millivolts goes back to DC millivolts.
 {{ ref("dmm-functions/temperature", "Temperature") }} explains the probe and the junction setting.
 
 {{ shot("dmm-vdc", "Voltage: the hint at the top reads COM+V, so the red lead goes in the V jack.") }}
@@ -81,8 +83,8 @@ After any current measurement, move the red lead back to the V jack before you d
   not a fault by itself; see {{ ref("dmm-tools/ranges", "Auto and manual range") }}.
 
 ::: {.callout .try}
-Put the red lead in the V jack and press {{ key("F1") }} once. Then press {{ key("F1") }} again and watch the
-top left change from DC to AC. Press {{ key("F4") }} once and read the unit: millivolts. Put the lead back on
+Put the red lead in the V jack and press {{ key("F1") }} until DC shows. Then press {{ key("F1") }} again and watch the
+top left change to AC. Press {{ key("F4") }} until the unit reads millivolts. Put the lead back on
 V when you are done, and check the hint once more.
 :::
 

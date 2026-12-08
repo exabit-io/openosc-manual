@@ -1,5 +1,5 @@
 {#! fingerprint: 6010100f4bf25ee6 !#}
-{#! sources: src:src/ui/settings/properties.cpp; src:include/openosc/power/battery.hpp; src:src/application/power_policy.cpp; src:src/application/settings_actions.cpp; wiki:Settings-Menu !#}
+{#! sources: src:src/ui/settings/properties.cpp; src:include/openosc/power/battery.hpp; src:src/application/power_policy.cpp; src:src/application/settings_actions.cpp; wiki:Settings-Menu; zoyi:Safety Instructions (both manuals, "front or rear cover open") !#}
 Battery offset is a calibration value. It corrects the battery level the instrument shows by adding a
 fixed number of millivolts (mV). A millivolt is a thousandth of a volt. Like the gain, it changes only
 what is shown, not the battery.
@@ -8,10 +8,14 @@ what is shown, not the battery.
 every shown voltage 20 mV higher. The battery level on the top bar changes with it, as the volts, the
 percentage or the icon, chosen under {{ menu("Display", "Battery") }}.
 
-**When to change it.** Only when the battery reading on the instrument differs from a reference
-multimeter by a fixed amount. Measure the battery with the multimeter first, then set the offset so the
-instrument shows the same voltage. Use {{ menu("Device", "Power", "Battery gain") }} for a difference that
-grows with the voltage.
+**When to change it.** Only if the instrument's battery reading differs from a figure you can trust, taken with
+a separate meter. The battery is inside the case, and the manufacturer says not to use the instrument with the
+front or rear cover open. Do not open it to take a reading while it runs. Without such a figure, leave the
+offset at 0 mV.
+
+**Gain or offset?** One comparison cannot tell them apart, since either one can make a single reading agree. It
+takes comparisons at two different battery levels to see whether the difference grows with the voltage.
+Use {{ menu("Device", "Power", "Battery gain") }} for a difference that grows with the voltage.
 
 The range is −250 mV to +250 mV. The default is 0 mV.
 

@@ -37,7 +37,7 @@ fit on one page.
 | Top (robust high), Bottom (robust low) | Top, Bot | Highest and lowest level, ignoring a stray spike |
 
 ::: {.callout .jargon}
-**RMS** (root mean square) is the steady voltage that would deliver the same power as your wiggly one.
+**RMS** (root mean square) is the steady voltage that would heat the same resistor just as much as your wiggly one. It is a size, never negative.
 :::
 
 A cramped box may use shorter names. {{ says("Amp") }} leaves out a stray spike that

@@ -2,15 +2,14 @@
 {% set u = circuits["serial-uart"].facts %}
 {% set i = circuits["serial-i2c"].facts %}
 {% set s = circuits["serial-spi"].facts %}
-A small computer board talks to other chips over three common buses: a serial line, I2C and SPI. This
-section builds each one on the same board and decodes it, as in
+A small computer board talks to other chips over three buses: serial, I2C and SPI. This section
+builds and decodes each one, as in
 {{ ref("scope-decode/what-decoding", "What decoding does") }}.
 
 **What it teaches.** Telling the buses apart, matching the decoder to the sketch, and keeping the instrument
 off the computer.
 
-**One bus at a time.** The oscilloscope has two channels. Measure one bus, take its leads off, then build the
-next.
+**One bus at a time.** Measure one bus, then take its leads off.
 
 ### What you need
 
@@ -49,11 +48,12 @@ TX1 or TXD. Clip its ground clip to the GND pin.
    {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Normal") }}, as in
    {{ ref("scope-trigger/modes", "The trigger modes") }}. A burst comes once in a long while, so Normal waits
    for it.
-3. Set the volts per division so that the whole swing, from low to high, fills the screen, and the trigger level
-   in the middle of that swing. Set the time per division so that one burst fills the screen. Do not rely on
-   {{ ref("scope-first/auto-setup", "Auto Setup") }} for a burst this rare.
+3. Set the volts per division so that the whole swing fills the screen, with the trigger level in the
+   middle. Set the time per division to 100 µs. Set the pretrigger low, as in
+   {{ ref("scope-trigger/pretrigger", "Move the trigger point") }}, so that all seven bytes lie right of the trigger. Do not rely on {{ ref("scope-first/auto-setup", "Auto Setup") }} for a burst this rare.
 4. Read the table. The word {{ u.uart_text }} comes out as {{ u.uart_bytes }} in hex, and each line repeats
-   once every {{ u.uart_line }}.
+   once every {{ u.uart_line }}. For the wave view, set {{ says("View") }} to
+   {{ says("Wave + annotations") }}: {{ ref("scope-decode/uart", "See each byte on the wave") }}.
 5. The board really sends at about {{ u.uart_real }} baud, and the decoder copes. For nonsense rows, press
    {{ says("Detect baud") }}, as in {{ ref("scope-decode/uart", "Let it find the speed") }}.
 
@@ -95,7 +95,8 @@ The devices on an I2C line can only pull it low. The two resistors raise it agai
 3. Set the decoder to I2C, with the data on channel 1 and the clock on channel 2, as in
    {{ ref("scope-decode/i2c-spi", "Worked example 1: an I2C sensor") }}.
 4. Read the table. Each row is one call: the address in hex, then W for a write. The first row reads
-   {{ i.i2c_first }}W, and the second {{ i.i2c_second }}W. Each shows {{ says("NAK") }}: no device answered.
+   {{ i.i2c_first }}W, and the second {{ i.i2c_second }}W. Each shows {{ says("NAK") }}: no device answered. A NAK after a read's last byte is normal; the decoder flags one only when
+another byte follows.
 
 **When it goes wrong.**
 
@@ -118,8 +119,7 @@ onto the SCK pin, marked D13. Clip both ground clips to the GND pin.
 **Measure it.**
 
 1. Set the decoder to SPI, with the clock on channel 2 and the data on channel 1, as in
-   {{ ref("scope-decode/i2c-spi", "Worked example 2: an SPI display") }}. The decoder reads one data wire and no
-   select wire, and its panel says so.
+   {{ ref("scope-decode/i2c-spi", "Worked example 2: an SPI display") }}.
 2. Set the trigger to channel 2, the clock, on a rising edge, in {{ says("Normal") }} mode, as in
    {{ ref("scope-trigger/edge", "The edge trigger") }}. The three bytes come as one burst.
 3. Set the volts per division so that the clock swings fully on the screen, with the trigger level in the middle

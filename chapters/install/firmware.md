@@ -1,4 +1,8 @@
 {#! sources: README.md (Step 2); wiki:Installation; wiki:Updating; wiki:Recovery; src:src/recovery/screens.cpp; src:src/recovery/actions.cpp; src:src/recovery/controller.cpp !#}
+{% set files = namespace() %}
+{% for name in release_files %}
+{% if board.name in name and name.endswith(".OSC") %}{% set files.firmware = name %}{% endif %}
+{% endfor %}
 Recovery now installs the OpenOSC firmware for you. The same steps update the firmware later.
 
 In Recovery, {{ key("↑") }} and {{ key("↓") }} move through the menu, {{ key("MENU") }} takes the
@@ -8,7 +12,7 @@ highlighted choice and {{ key("F4") }} goes back. In a question with two answers
 1. Start Recovery. It opens by itself when no firmware is installed. Later, hold {{ key("F2") }}
    while the instrument starts.
 2. Connect the instrument to your computer. Recovery shows its storage as a USB drive.
-3. Copy `OpenOSC-Firmware-{{ board.name }}-v{{ version }}.OSC` into the folder `/openosc/UPDATE/` on
+3. Copy `{{ files.firmware }}` into the folder `/openosc/UPDATE/` on
    that drive.
 4. Wait for the copy to finish, then eject the drive safely on the computer.
 5. On the instrument, choose {{ says("UPDATE FIRMWARE") }} and press {{ key("MENU") }}. If it asks

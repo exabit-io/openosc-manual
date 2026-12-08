@@ -1,4 +1,4 @@
-{#! sources: wiki:Controls; zoyi:Panel Function Keys (PDF p. 11); src:include/openosc/platform/input.hpp; src:include/openosc/input/gestures.hpp; src:src/application/settings_actions.cpp !#}
+{#! sources: wiki:Controls; zoyi:Panel Function Keys (PDF p. 11); src:include/openosc/platform/input.hpp; src:include/openosc/input/gestures.hpp; src:src/application/settings_actions.cpp; src:include/openosc/input/scope_scale_repeat.hpp; release:v0.23.9 !#}
 The {{ board.label }} has nine keys and four arrow keys. Both models have the same keys. Most keys do
 more than one thing, so this page lists them all. Other pages point back here.
 
@@ -52,7 +52,8 @@ A key that is held down when the instrument starts must be let go before the ins
 
 The four arrow keys change the selected value, such as a voltage per division or a frequency. In a
 menu they move from one row to the next. Hold an arrow key and it repeats: first after 0.4 seconds, then
-every 0.08 seconds.
+every 0.08 seconds. On the Scale card, under F1, a held arrow repeats about twice a second instead. Each tap still
+takes one step at once.
 
 ::: {.callout .try}
 Press {{ key("MODE") }}. The screen changes from the oscilloscope to the multimeter, or back. Press

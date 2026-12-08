@@ -1,4 +1,4 @@
-{#! sources: zoyi:specifications (ZT-703S manual, PDF p35-39; ZT-706S manual, PDF p35-39), overview and run modes (both manuals, PDF p5, p23), signal generator output (ZT-703S manual, PDF p25); wiki:Supported-Devices; wiki:Oscilloscope; wiki:Performance-Profiles; wiki:Signal-Generator; wiki:Multimeter; wiki:FAQ; src:include/openosc/generator/capabilities.hpp; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/record_codec.cpp !#}
+{#! sources: zoyi:specifications (ZT-703S manual, PDF p35-39; ZT-706S manual, PDF p35-39), overview and run modes (both manuals, PDF p5, p23), signal generator output (ZT-703S manual, PDF p25); wiki:Supported-Devices; wiki:Oscilloscope; wiki:Performance-Profiles; wiki:Signal-Generator; wiki:Multimeter; wiki:FAQ; src:include/openosc/generator/capabilities.hpp; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/record_codec.cpp; README.md (Recovery); src:include/openosc/storage/block_journal.hpp !#}
 Look here when you want to know what the instrument can do, or whether a difference between two
 readings is bigger than the instrument's own uncertainty.
 
@@ -21,7 +21,8 @@ steps of its last digit.
 :::
 
 For example, on DC voltage the figure is ±(0.05%+3). On the {% if board.id == "zt706s" %}66.000{% else %}25.000{% endif %} V range, a reading of 12.000 V can
-be off by 0.05 % of 12 V, which is 0.006 V, plus 3 steps of 0.001 V: ±0.009 V in all.
+be off by 0.05 % of 12 V, which is 0.006 V, plus 3 steps of 0.001 V: ±0.009 V in all. When you compare two
+readings, allow for the error of each of them.
 
 ### Multimeter (manufacturer)
 
@@ -156,7 +157,9 @@ The list of continuity, diode test and frequency is from the manufacturer's manu
 | Record length | Up to 128 Kbyte |
 | Trigger | Auto, normal, single; rising or falling edge |
 
-From the manufacturer's manual, page 35; the 30 MHz figure of the normal mode, page 19.
+From the manufacturer's manual, page 35; the 30 MHz figure of the normal mode, page 19. The manual does not say
+what "Low frequency" means here or for which coupling: with DC coupling the oscilloscope also shows steady levels.
+The record length is in bytes; OpenOSC counts its record in points, below.
 
 The largest voltage the inputs may take is in
 {{ ref("safety/limits", "What the inputs can take") }}.
@@ -216,7 +219,8 @@ As OpenOSC sets it.
 
 ### Storage and case
 
-The storage is a 16 MiB chip inside the instrument.
+The storage is a 16 MiB chip inside the instrument. A format by OpenOSC Recovery makes a 14 MiB drive on it. The space
+outside the drive holds a journal, which protects the drive if the power fails during a write.
 
 | | |
 |:--|:--|

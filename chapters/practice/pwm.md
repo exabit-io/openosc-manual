@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (pwm); tools/circuits.py (rc_facts, pwm facts); book: The Art of Electronics, third edition, section 13.2.8, page 888 (read for the citation; nothing is copied); this manual: generator/background, generator/waveforms, generator/level-module, scope-first/auto-setup, scope-trigger/edge, scope-trigger/modes, scope-measure/readouts, scope-measure/cursors, scope-measure/math-fft, scope-controls/vertical, dmm-functions/dc-voltage, dmm-tools/statistics !#}
+{#! sources: circuits/circuits.yml (pwm); tools/circuits.py (rc_facts, pwm facts); book: The Art of Electronics, third edition, section 13.2.8, page 888 (read for the citation; nothing is copied); this manual: generator/background, generator/waveforms, generator/level-module, scope-first/auto-setup, scope-trigger/edge, scope-trigger/modes, scope-measure/readouts, scope-measure/cursors, scope-measure/math-fft, scope-controls/vertical, dmm-functions/dc-voltage, dmm-tools/statistics; release:v0.23.12 !#}
 {% set c = circuits["pwm"].facts %}
 A pulsed output does one of two things: it is high, or it is low. Measured slowly, it looks like a
 steady voltage between those two levels. The part of each cycle spent high sets where that voltage sits.
@@ -36,7 +36,7 @@ guide, and check them against your own parts.
 
 1. Set the generator to a square wave at {{ c.pwm_hz }}, as in
    {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on. Check that the
-   output reads ON, and that its symbol shows in the top bar, as in
+   output reads {{ says("On") }}, and that its symbol shows in the top bar, as in
    {{ ref("generator/background", "Tell whether the output is on") }}. Look at channel 1 first, and let Auto
    Setup find the picture, as in {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 {% if board.id == "zt703s" %}
@@ -72,7 +72,8 @@ guide, and check them against your own parts.
 
 ### When it goes wrong
 
-- **Channel 2 is zero.** The middle row is joined to the ground row, or C1 is not in the ground row.
+- **Channel 2 is zero.** The middle row is joined to the ground row, or R1 is not joined to the point marked GEN.
+- **Channel 2 shows the same pulses as channel 1.** C1 is not in the ground row, so nothing smooths the pulses.
 - **The meter's reading keeps creeping.** It has not settled. Wait about {{ c.five_tau }} after the change.
 - **Nothing changes when you change the duty.** The output is off. The oscilloscope puts out its own
   reference square wave, which looks like yours. Check ON, as in step 1.

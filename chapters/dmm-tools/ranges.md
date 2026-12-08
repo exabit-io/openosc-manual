@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; wiki:Controls; src:src/measurement/dmm/ranges.cpp; src:src/application/instruments/meter_keys.cpp; src:src/measurement/dmm/meter_commands.cpp; src:src/measurement/dmm/display_prefix.hpp; zoyi:specifications (ZT-706S manual, PDF p36; ZT-703S manual, PDF p36); screenshots dmm-vdc, dmm-ohms, dmm-capacitance, dmm-overload !#}
+{#! sources: wiki:Multimeter; wiki:Controls; src:src/measurement/dmm/ranges.cpp; src:src/application/instruments/meter_keys.cpp; src:src/measurement/dmm/meter_commands.cpp; src:include/openosc/measurement/dmm/display_prefix.hpp; release:v0.23.10; zoyi:specifications (ZT-706S manual, PDF p36; ZT-703S manual, PDF p36); screenshots dmm-vdc, dmm-ohms, dmm-capacitance, dmm-overload !#}
 A **range** is the band of values the meter can show at one setting. Each range has a top value, and the meter
 measures and shows numbers up to that value with a fixed number of digits. A small range shows small changes in
 finer steps. A large range shows the same kind of number, but its steps are bigger.
@@ -32,7 +32,8 @@ further short press of {{ key("AUTO") }} moves to the next range. The same key w
 has ranges.
 
 Once you are in {{ says("MANUAL") }}, the arrow keys step the range: {{ key("↑") }} and {{ key("↓") }} move to the neighbouring range,
-one step at a time. They change the range only in {{ says("MANUAL") }}; in {{ says("AUTO") }} they do nothing to the range.
+one step at a time. They change the range only in {{ says("MANUAL") }}; in {{ says("AUTO") }} they do nothing to the range. In {{ says("MANUAL") }} the reading also keeps the unit and the
+decimal places of its range, so the number does not change its prefix as the value changes.
 
 To return to automatic, hold {{ key("AUTO") }} for about two seconds. The label returns to {{ says("AUTO") }}.
 

@@ -1,7 +1,7 @@
-{#! sources: wiki:SCPI-Reference; wiki:Third-Party-Applications; wiki:USB-and-Remote-Mode; docs/SCPI_DESKTOP.md; src:src/application/remote/mode.cpp; locales/en.json !#}
+{#! sources: wiki:SCPI-Reference; wiki:Third-Party-Applications; wiki:USB-and-Remote-Mode; docs/SCPI_DESKTOP.md; src:src/application/remote/mode.cpp; src:src/scpi/common.cpp; src:src/scpi/system.cpp; locales/en.json !#}
 **SCPI** (Standard Commands for Programmable Instruments) is a plain-text language that a computer uses to talk to an
-instrument. A program sends a line such as `*IDN?` and the instrument answers with its name, its profile, its serial number
-and its firmware version. Commands can set a range, read a measurement, start a capture or save a file, so a computer can
+instrument. A program sends a line such as `*IDN?` and the instrument answers with `OpenOSC`, a profile name, its serial
+number and its firmware version. Commands can set a range, read a measurement, start a capture or save a file, so a computer can
 do the job of the front panel. You do not need to know SCPI to use the instrument; this page is for when you want a
 computer to drive it.
 
@@ -9,8 +9,8 @@ computer to drive it.
 {{ ref("computer/usb-modes", "USB modes") }}.
 
 ::: {.callout .safety}
-Remote control does not change the USB isolation rule. While the instrument is on a computer, its probe ground and inputs
-are tied to the computer's USB ground. {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} gives the rule.
+Remote control does not change the USB isolation rule. While the instrument is on a computer, the ground clips of both
+probes are joined to the computer's USB ground. {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} gives the rule.
 :::
 
 ### How the computer connects
@@ -18,11 +18,21 @@ are tied to the computer's USB ground. {{ ref("safety/usb-not-isolated", "The US
 On current operating systems the instrument appears as a USB instrument with two interfaces. The **USBTMC** interface
 carries SCPI and binary waveforms, and is used by programs built on a VISA library. The **CDC** interface is a virtual
 serial port that carries the same SCPI commands as text. The serial port needs no driver on current systems.
+Each command line ends with a line feed, or with a carriage return and a line feed. If a command gets no answer in a
+terminal program, set the program to send one of these when you press Enter.
 
 Two things matter for a stable connection. Plug the cable straight into the computer, because USB hubs are a known cause of
 disconnects. And the instrument's active screen sets the identity it reports: the oscilloscope profile while the oscilloscope
 is in use, and the multimeter profile while the multimeter is in use. Switching between the two reconnects the USB link,
 which takes about 0.3 seconds, so reopen the connection and check the answer to `*IDN?`.
+
+The profile name is not the model of your instrument. It is `DS1052` for the oscilloscope profile and `XDM1041` for the
+multimeter profile, names that existing programs recognise. To read the model and the firmware version, send
+`SYST:CAP?` and look for `MODEL=` and `FW=` in the answer.
+
+A program can also turn on **parallel mode** with `SYST:PAR ON`. The oscilloscope, the multimeter and the generator are
+then served in one connection: changing screens does not reconnect it, and `*IDN?` keeps the same profile name. Parallel
+mode is off by default. `SYST:PAR?` answers `1` or `0`, and `SYST:PAR OFF` turns it off.
 
 ### Remote mode
 
@@ -42,11 +52,13 @@ in local mode.
 A few of the commands in the project's reference show how the language reads:
 
 - `*IDN?` asks for the instrument's identity.
+- `SYST:CAP?` lists what the instrument is and can do.
 - `SYST:REM ON` and `SYST:REM OFF` enter and leave Remote.
 - `DISP:DATA?` returns the screen as a bitmap block of 320 by 240 pixels.
 - `SYST:REC` closes the files and restarts the instrument into {{ ref("install/recovery", "Recovery") }}, where its storage shows as a drive.
-- `MMEM:CAT? "CAPTURES"` lists the files in a folder, and `MMEM:DATA?` downloads one. This is how a program reads
-  screenshots and captures; {{ ref("files", "Screenshots and saved data") }} says what the folders hold.
+- `MMEM:CAT? "CAPTURES"` lists the files in a folder.
+- `MMEM:DATA? "CAPTURES/NAME"` downloads one file: put a name from that list in place of `NAME`. This is how a program
+  reads screenshots and captures; {{ ref("files", "Screenshots and saved data") }} says what the folders hold.
 
 The full list of commands, with their values and errors, is in the project's SCPI reference at
 https://github.com/bve/OpenOSC/wiki/SCPI-Reference. The desktop extensions for the oscilloscope, the multimeter and
@@ -74,9 +86,9 @@ The **Wireless Module**, an optional add-on for either model, provides SCPI over
 file manager. It is described in its own installation instructions on the project wiki.
 
 ::: {.callout .try}
-Connect the instrument to a computer in the multimeter screen, and send `*IDN?` from a terminal or a program. Note the
-profile in the answer. Then switch the instrument to the oscilloscope screen, reconnect, and send `*IDN?` again. The
-two answers should show the change of profile.
+Connect the instrument to a computer in the multimeter screen, and send `*IDN?` from a terminal or a program. The
+profile in the answer is `XDM1041`. Then switch the instrument to the oscilloscope screen, reconnect, and send `*IDN?`
+again: it now says `DS1052`. If the name does not change, a program has left parallel mode on. Send `SYST:PAR OFF`.
 :::
 
 For the saved files that a program can download, see {{ ref("files", "Screenshots and saved data") }}.

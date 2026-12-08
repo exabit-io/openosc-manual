@@ -9,7 +9,8 @@ to check.
 
 ::: {.callout .safety}
 Only test continuity on a part that is **not powered**. Before you use continuity, disconnect the power
-source of the circuit and discharge all high-voltage capacitors. It is strictly prohibited to apply voltage
+source of the circuit, including the generator: unclip its signal lead first, because switching the output off is not enough.
+Discharge all high-voltage capacitors. It is strictly prohibited to apply voltage
 in the continuity and diode modes.
 :::
 
@@ -17,11 +18,17 @@ in the continuity and diode modes.
    the multimeter.
 2. Plug the black lead into the jack marked **COM**, and the red lead into the jack for voltage and
    resistance. The screen shows {{ says("COM+V") }} at the top.
-3. Press {{ key("F2") }} once. The screen shows the resistance symbol. Press {{ key("F2") }} again. The
-   symbol at the top left becomes a speaker, and the continuity group at the bottom of the screen is
-   highlighted. Continuity is now the function in use.
-4. Touch the red probe to one end of the cable and the black probe to the other end.
-5. Listen and look. If the two ends are joined, the beeper sounds and the screen shows a small number in
+3. Press {{ key("F2") }} until the resistance symbol shows. Press {{ key("F2") }} again until the symbol at the
+   top left becomes a speaker, and the continuity group at the bottom of the screen is highlighted. Continuity is now
+   the function in use.
+4. Check the meter on parts you know, before you test the cable:
+   - touch the two tips together: it beeps;
+   - hold them apart in the air: the screen shows {{ says("OL") }} and the beeper is silent;
+   - test one loose wire that you know is good: it beeps;
+   - test one resistor from the pack: it stays silent. Switch to the resistance function, as in step 3, and read
+     its value in ohms.
+5. Touch the red probe to one end of the cable and the black probe to the other end.
+6. Listen and look. If the two ends are joined, the beeper sounds and the screen shows a small number in
    ohms. If the cable is broken, nothing sounds and the number is replaced by {{ says("OL") }}.
 
 {{ shot("dmm-continuity", "Continuity mode with its speaker symbol at the top left. The reading shown is 12.298 Ω; yours will show a value for your cable.") }}
@@ -37,9 +44,10 @@ comparing one path with another.
 
 ### What open looks like on screen
 
-When the path is broken, nothing joins the two probes, and the meter cannot find a value. The display
-shows {{ says("OL") }}, the badge at the top left shows {{ says("OVERLOAD") }}, and the buzzer stays silent.
-This is the picture of an open circuit: the break is between your probes.
+When the path is broken, the meter cannot find a value. The display shows {{ says("OL") }}, the badge at the top left
+shows {{ says("OVERLOAD") }}, and the buzzer stays silent. That is what an open path looks like. Silence alone does not prove a
+break: a path with a resistance above the threshold also stays silent, and another path between the probes can make the
+buzzer sound even when the cable is broken. Check a wire you know is good before you trust a silence.
 
 ::: {.callout .jargon}
 **Open** means a break: no path for the current to follow. **Short** is the opposite: a path with almost no

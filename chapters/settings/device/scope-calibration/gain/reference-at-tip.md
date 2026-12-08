@@ -8,8 +8,8 @@ example `3.300V`. It can be positive or negative. The field accepts values up to
 of the field, not what the input can take: see {{ ref("safety/limits", "What the inputs can take") }}. The default
 is 3.300 V.
 
-**When to change it.** Set it to the voltage that the supply really gives, as measured with a multimeter.
-The value must give between 40 and 110 ADC codes on the chosen range, see
+**When to change it.** Set it to the voltage that the supply really gives, as measured with a multimeter. Never
+change it only to make a figure fit. The value must give between 40 and 110 ADC codes on the chosen range, see
 {{ menu("Device", "Scope calibration", "Gain", "Expected span") }}.
 
 1. Hold {{ key("MENU") }} to open Settings.

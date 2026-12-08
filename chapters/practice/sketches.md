@@ -6,6 +6,8 @@
 {% set onewire = circuits["onewire"].facts %}
 Some practice circuits use an Arduino Uno or Nano, a small computer board, to make signals. A **sketch** is
 Arduino's name for a program that runs on such a board. Here are the sketches those circuits name, and how to load them.
+The same files come with this manual as `{{ sketch_archive }}`, one folder per sketch, so you do not have to copy them
+from these pages.
 
 These sketches were checked by reading them. The authors of this manual have **not** run them on a board.
 

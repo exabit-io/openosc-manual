@@ -8,8 +8,8 @@ a drawer. A length of pencil lead also works: graphite conducts a little, so it 
 read.
 
 ::: {.callout .safety}
-Before you measure resistance, make sure that all power sources in the circuit are turned off and all
-capacitors are completely discharged. It is strictly prohibited to apply voltage in this range.
+Before you measure resistance, disconnect every power source from the part, including the generator: unclip its
+signal lead first, because switching the output off is not enough. Discharge all capacitors. It is strictly prohibited to apply voltage in this range.
 :::
 
 1. Switch the instrument on. If the screen shows a grid with waveforms, press {{ key("MODE") }} once to
@@ -32,9 +32,9 @@ The unit changes as the number grows, so you do not have to convert anything. Th
 the ohm are prefixes:
 
 - **k** means a thousand. 10.602 kΩ is 10 602 Ω.
-- **M** means a million. The next picture is 2.806 MΩ, which is 2 806 000 Ω.
+- **M** means a million. The next picture is about 2.8 MΩ, which is about 2 800 000 Ω.
 
-{{ shot("dmm-ohms-mega", "Resistance in megohms: 2.806 MΩ.") }}
+{{ shot("dmm-ohms-mega", "Resistance in megohms: about 2.8 MΩ.") }}
 
 ::: {.callout .jargon}
 **Ohm** is the unit of resistance, written Ω (the Greek letter omega). **Prefix** is the small letter
@@ -48,13 +48,11 @@ still soldered or wired into a board shares the path with the rest of that circu
 is not the resistor's own value. Lift one end of the part out of the circuit, or take it out completely,
 before you measure.
 
-### Touching both probes with your fingers
+### Keep your fingers off the tips
 
-Hold one probe tip in each hand, or press a finger on each tip, with no part between them. The meter now
-reads your own body, because the path between its probes runs through your hands. The number is not the
-resistance of anything you are holding, and it changes when your skin gets drier or wetter, or when you
-press harder. That is what the number is telling you, and it is a useful lesson: a reading only means
-something when you know what the meter is connected to.
+Hold each probe by its handle, with your fingers behind the protective collar. If you hold the bare tips, the meter
+reads your own body, because the path between its probes runs through your hands. The number is not the resistance of
+anything you are holding. A reading only means something when you know what the meter is connected to.
 
 ### What can go wrong
 

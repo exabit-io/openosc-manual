@@ -8,15 +8,20 @@ do nothing while the computer has control of the instrument (USB Remote, see {{ 
 
 ### Taking one
 
-1. Set up the screen you want to keep. Any screen works: the multimeter, the oscilloscope, a panel.
-2. Hold {{ key("HOLD") }} for one second. The screen shows a notice that the screenshot is saving, with a percentage that
-   counts up while the picture is written.
+1. Set up the screen you want to keep. To keep a moving trace or reading, press {{ key("HOLD") }} once first: it stops
+   the oscilloscope's picture, or holds the multimeter's reading.
+2. Hold {{ key("HOLD") }} for one second. The instrument then takes a copy of the screen and writes it to a file. A notice
+   shows a percentage that counts up.
 3. When the file is saved, the screen shows a notice: {{ says("Image saved as") }} and the file's name.
 
-{{ shot("dmm-vdc", "An example of what a screenshot keeps: the multimeter on DC volts. The picture is taken from the screen as it is at the moment you hold HOLD.") }}
+{{ shot("dmm-vdc", "An example of what a screenshot keeps: the multimeter on DC volts. The instrument copies the screen when the one-second hold is complete.") }}
 
 The picture is the screen exactly as it is drawn. It is saved as a lossless PNG file, 320 pixels wide and 240 pixels
-high, which is the size of the instrument's own screen.
+high, which is the size of the instrument's own screen. Menus and the Bode plot can be saved too. The calibration screens,
+and a question waiting for your answer, cannot.
+
+A screenshot keeps the picture, not the numbers behind it. For the samples of a trace, save a waveform instead: see
+{{ ref("files/captures", "Saved waveforms") }}.
 
 ::: {.callout .tip}
 Take the picture before you change the screen. A screenshot shows the instant you take it, not the screen you saw a
@@ -72,10 +77,13 @@ picture format that the viewer can still open.
 
 ### What can go wrong
 
-- **Pressing {{ key("HOLD") }} does nothing.** The instrument is in USB Remote, where the local keys are locked. If the screen says
-  {{ says("Screenshot workspace busy") }}, the picture memory is in use; wait a moment and press {{ key("HOLD") }} again.
-- **The picture is not what you expected.** The screen changed while the picture was written. Press {{ key("HOLD") }} again on the
-  screen you want.
+- **Holding {{ key("HOLD") }} saves nothing.** The instrument is in USB Remote, where the local keys are locked, or you are on
+  a calibration screen or at a question.
+- **The screen says it is busy:** {{ says("SCREENSHOT WORKSPACE BUSY") }}, {{ says("Screenshot: acquisition busy") }} or
+  {{ says("Screenshot: USB screen transfer in progress") }}. Wait a moment and try again.
+- **{{ says("NOT ENOUGH FREE SPACE") }}.** Delete old files from the storage.
+- **The picture is not what you expected.** It shows the screen as it was one second after you pressed, when the hold was
+  complete. Freeze the screen first, as in step 1, and take it again.
 - **The file does not appear on the computer.** Check the `SCREENSHOTS` folder itself, and whether the screenshot was
   finished (a file still named `.TMP` is not).
 
