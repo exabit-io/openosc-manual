@@ -7,8 +7,8 @@ multimeter measures it with its own small signal, so the part must not be connec
 a kit.
 
 ::: {.callout .safety}
-Before you measure resistance, make sure that all power sources in the circuit are turned off and all capacitors are
-completely discharged. It is strictly prohibited to apply voltage in this range.
+Before you measure resistance, disconnect every power source from the part, including the generator: unclip its
+signal lead first, because switching the output off is not enough. Discharge all capacitors. It is strictly prohibited to apply voltage in this range.
 :::
 
 ### When you would use it
@@ -34,7 +34,7 @@ use continuity instead: {{ ref("dmm-functions/continuity-diode", "Continuity and
 The meter puts the number in the unit that keeps it between one and a thousand. A reading in ohms changes to kΩ
 (thousands of ohms) and then to MΩ (millions of ohms) as it grows, so you read the value without converting it.
 
-{{ shot("dmm-ohms-mega", "Resistance in megohms: 2.806 MΩ on this picture.") }}
+{{ shot("dmm-ohms-mega", "Resistance in megohms: about 2.8 MΩ on this picture.") }}
 
 The meter chooses the range for you. The label beside {{ says("AUTO") }} shows the largest value that range can show. On the
 {{ board.label }} the resistance ranges are:
@@ -59,7 +59,7 @@ If there is no valid reading to take as the reference, the meter refuses and say
 
 - **A reading that is too low.** Something else is connected to the part, or the part is not out of its circuit. See
   {{ ref("dmm-first/resistor", "Measure a resistor") }}.
-- **A reading that changes when you touch the part.** Your fingers are in the path. Measure with the probe tips only.
+- **A reading that changes when you touch the part.** Your fingers are in the path. Hold the probes by their handles, with your fingers behind the collars, and touch only the tips to the part.
 - **{{ says("OL") }} on the screen.** The part is open, the probes touch nothing, or the value is larger than the meter
   can show in the range it is on. A broken wire usually shows this.
 - **A reading in the wrong unit.** Check the unit at the top right. It is not a fault; the meter changes the unit as the

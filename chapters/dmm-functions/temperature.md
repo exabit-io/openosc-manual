@@ -35,13 +35,13 @@ or the supplier's data.
 
 These are the thermocouple rows of the Measurement panel. The panel has five pages; the first picture is page four.
 
-{{ shot("dmm-tc-menu", "The Measurement panel: Thermocouple type is B and Junction source is Manual. More arrow at the foot.") }}
+{{ shot("dmm-tc-menu", "The Measurement panel, page four: Reset statistics, CSV logging off, Session log, and Thermocouple type B. More arrow at the foot.") }}
 
-{{ shot("dmm-tc-manual", "Page five: the Manual junction at -10.0 °C, and Temp units in °C. This picture shows -10.0 °C; a new instrument starts at 25.0 °C.") }}
+{{ shot("dmm-tc-manual", "Page five: Junction source is Manual, the Manual junction is -10.0 °C, and Temp units is °C. This picture shows -10.0 °C; a new instrument starts at 25.0 °C.") }}
 
 With Junction source set to **MCU live**, the same row shows the processor's temperature instead of a value you typed:
 
-{{ shot("dmm-tc-mcu", "Junction source set to MCU live: the row shows the live junction temperature, here -10.0 °C, with the range B 0..100.") }}
+{{ shot("dmm-tc-mcu", "Junction source set to MCU live: the row reads Live, with the processor's junction temperature, here -10.0 °C, and the range B 0..100.") }}
 
 If the junction is outside the window of the type you chose, the panel shows a note at its foot:
 
@@ -77,8 +77,9 @@ connected.
 
 - **The reading is far from what you expect.** The type in the panel does not match the probe, or the junction value is
   not the temperature at the instrument's terminals. Check both.
-- **A note about the junction window.** The cold junction temperature is outside the window for the type. Change the
-  junction, or the type.
+- **A note about the junction window.** The cold junction temperature is outside the window for the type. Do not change the
+  type to clear the note: the type must match the probe. Measure the temperature at the instrument's terminals with a thermometer
+  you trust, and type it in as the manual junction. Or use a probe whose type has a window that includes that temperature.
 - **A broken probe.** The meter does not detect an open thermocouple in this mode, so a broken probe may still give a
   reading. Check the probe with a continuity test before you trust a reading.
 - **The reading moves when you touch the probe.** The probe or its plug is warming in your hand. Measure with the probe

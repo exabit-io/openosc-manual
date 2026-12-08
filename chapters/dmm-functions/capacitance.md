@@ -8,7 +8,8 @@ microfarads (µF).
 film capacitor from a kit is the easiest first part.
 
 ::: {.callout .safety}
-Before you test a capacitor, disconnect the circuit's power and discharge all high-voltage capacitors. The
+Before you test a capacitor, disconnect the circuit's power, including the generator: unclip its signal lead first, because
+switching the output off is not enough. Discharge all high-voltage capacitors. The
 manufacturer's manual asks for this. Do not touch the terminals of a capacitor that may still hold charge.
 :::
 
@@ -27,6 +28,8 @@ is the value the design needs, or to see whether an old electrolytic capacitor h
 1. Switch the instrument on, and make sure the power of the circuit is off and the capacitor is discharged.
 2. Plug the black lead into **COM** and the red lead into the jack for voltage and resistance. The screen shows
    {{ says("COM+V") }} at the top.
+   Before you select capacitance, set DC volts and touch the probes to the capacitor's two leads. If a voltage shows, the
+   capacitor is still charged. Do not go on until the voltage reads zero.
 3. Press {{ key("F2") }} until the top left shows the capacitor symbol: two short parallel plates. From voltage, that
    is the fourth press of {{ key("F2") }}: resistance, continuity, diode, then capacitance.
 4. If the capacitor is polarised, with a + and a − on its body, touch the **red** probe to the + terminal and the
@@ -42,7 +45,7 @@ The meter chooses the unit from the size of the value, as it does for resistance
 and larger values in nanofarads, then microfarads. The top microfarad unit is the largest one the meter shows: above
 one millifarad, the reading switches to microfarads, while the range label beside {{ says("AUTO") }} keeps the millifarad range.
 
-{{ shot("dmm-capacitance-pico", "A small capacitor: 37.8 pF, in picofarads.") }}
+{{ shot("dmm-capacitance-pico", "A small capacitor: 38 pF, in picofarads, with the range label beside AUTO reading 9.999 nF.") }}
 
 {{ shot("dmm-capacitance-micro", "A capacitor in microfarads: 8.077 µF, with the range label beside AUTO reading 9.999 µF.") }}
 
@@ -59,6 +62,8 @@ For the range label and how the meter chooses, see {{ ref("dmm-tools/ranges", "A
   leads and the capacitor's connection before you change anything else.
 - **A reading of a live circuit.** Do not measure a capacitor in a circuit that has power. Disconnect it, discharge it,
   then measure.
+- **A reading that is too low.** Another part is in parallel with the capacitor, and it changes the reading. Lift one lead
+  of the capacitor, then measure again.
 
 ::: {.callout .try}
 Measure two capacitors from a kit, a small one and a larger one if you have both. Write both values with their units.

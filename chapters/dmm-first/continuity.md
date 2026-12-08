@@ -9,7 +9,8 @@ to check.
 
 ::: {.callout .safety}
 Only test continuity on a part that is **not powered**. Before you use continuity, disconnect the power
-source of the circuit and discharge all high-voltage capacitors. It is strictly prohibited to apply voltage
+source of the circuit, including the generator: unclip its signal lead first, because switching the output off is not enough.
+Discharge all high-voltage capacitors. It is strictly prohibited to apply voltage
 in the continuity and diode modes.
 :::
 
