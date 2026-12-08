@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; wiki:USB-and-Remote-Mode; zoyi:safety instructions (PDF p6); src:src/ui/scope/control_properties.cpp; src:src/ui/scope/control_groups.cpp; src:src/application/instruments/analyze_keys.cpp; src:src/ui/components/scope_footer.cpp; src:src/ui/scope/spectrum_drawing.cpp; locales/en.json; screenshots meas-fft, meas-ytfft !#}
+{#! sources: src:src/acquisition/spectrum.cpp; wiki:Oscilloscope; wiki:USB-and-Remote-Mode; zoyi:safety instructions (PDF p6); release:v0.23.11; src:include/openosc/acquisition/spectrum_thd.hpp; src:src/acquisition/spectrum_thd.cpp; src:src/ui/scope/control_properties.cpp; src:src/ui/scope/control_groups.cpp; src:src/application/instruments/analyze_keys.cpp; src:src/ui/components/scope_footer.cpp; src:src/ui/scope/spectrum_drawing.cpp; locales/en.json; screenshots meas-fft, meas-ytfft !#}
 **MATH** draws a third trace made from channel 1 and channel 2. **FFT** turns a waveform around: it
 shows which frequencies are in it.
 
@@ -18,16 +18,19 @@ two points: the two clips are joined inside the instrument, so that can short th
 3. Set {{ says("MATH") }} to {{ says("CH1+CH2") }} or {{ says("CH1-CH2") }}.
 4. Press {{ key("F4") }} until you are back on the waveform.
 
-A green trace appears, labelled {{ says("MATH 1+2") }} or {{ says("MATH 1-2") }}. It reads
+A third trace appears. It reads
 {{ says("MATH N/A") }} if one channel is off. To change its size, press {{ key("F1") }} until the
 MATH trace is selected, then {{ key("↑") }} or {{ key("↓") }}. {{ says("MATH coupling") }} in the
-same panel removes its steady offset with {{ says("Remove DC") }}.
+same panel removes its steady offset with {{ says("Remove DC") }}. The difference is made from two inputs that share one
+ground. Each input must stay within its own limits, as in {{ ref("safety/limits", "What the inputs can take") }}, even when the
+difference on the screen is small.
 
 ### What a spectrum is
 
 A waveform shows voltage against time. A **spectrum** shows strength against frequency. A pure tone
-(a sine wave) is one tall spike at its own frequency. A square wave has a spike at its frequency and
-smaller ones at three, five, seven times that frequency. A noisy signal fills the bottom with grass.
+(a sine wave) is one tall spike at its own frequency. A square wave that is high for half of each cycle (a 50 % duty
+cycle) has a spike at its frequency and smaller ones at three, five, seven times that frequency, and none at even
+multiples. A noisy signal fills the bottom with grass.
 
 ::: {.callout .jargon}
 **FFT** (fast Fourier transform) is the calculation that finds the frequencies in a waveform.
@@ -63,6 +66,7 @@ The FFT settings are:
 | {{ says("FFT remove DC") }} | On or off. On takes out the steady part of the signal |
 | {{ says("FFT full rate") }} | Off covers the whole capture; on uses one short stretch of it, for a wider range of frequencies |
 | {{ says("FFT averages") }} | {{ says("Off") }}, 4, 16 or 64 pictures averaged |
+| {{ says("THD") }} | {{ says("Off") }} or on. On shows the total harmonic distortion of the peak; see below |
 
 The spectrum uses up to 2048 points of the capture.
 
@@ -73,9 +77,30 @@ To see waveform and spectrum at once, press {{ key("F4") }}, choose {{ says("Dis
  To leave the FFT, set
 {{ says("FFT source") }} to {{ says("Off") }} or {{ says("View") }} to {{ says("Y-T") }}.
 
+### Read the distortion
+
+The THD readout gives the total harmonic distortion of the spectrum's peak: how much of its size is in its
+harmonics.
+
+1. Press {{ key("F4") }}, choose {{ says("Display") }}, then {{ says("FFT") }}, and set {{ says("THD") }} to
+   {{ says("On") }}.
+2. Read the readout. It gives the percentage and the harmonic range it covers, from H2 up to H5 at most. Only
+   the second harmonic may be measured, and then it reads H2 alone. Noise is not counted.
+3. A dash means there is no estimate. That happens for a weak or noisy tone, a peak at full scale, a peak too
+   close to 0 Hz, a second harmonic above the shown band, and, with the Rectangular window, a tone that is not on a bin.
+
 ### If the spectrum looks odd
 
-- **A tall spike at the far left.** That is the steady part of the signal. Check that
-  {{ says("FFT remove DC") }} is on.
+- **A tall spike at the far left.** That is the steady part of the signal. A wave that never goes below zero has one
+  too: at 25 % duty it is a quarter of the high level. Check that {{ says("FFT remove DC") }} is on.
+- **Even multiples of the frequency.** The duty cycle is not 50 %. On the {{ says("Linear") }} scale of {{ says("FFT scale") }}, at 25 % duty the second spike is about 71 % as tall
+  as the first (3 dB lower on dBFS), and the fourth is missing. Set the duty of the square wave as in
+  {{ ref("generator/waveforms", "Set the duty of a square wave") }}.
+- **A line in the wrong place.** Frequencies above half the sample rate cannot be shown. They fold back into the
+  spectrum at a lower frequency, and the band close to the top is not shown, because aliases cannot be told apart there.
+  The sample rate is on the Acquisition panel: see {{ ref("scope-controls/horizontal", "Change the time per division") }}.
+- **More detail after zooming.** Zooming a stopped trace adds no samples. A longer record gives finer steps: with {{ says("FFT full rate") }} off, a record of
+  10 ms has steps of 100 Hz, because the step is one over the record's length. With it on, the step is the sample rate
+  divided by 2048.
 - **Nothing at the frequency you expect.** The screen covers a limited range; change the time per division
   and look again.
