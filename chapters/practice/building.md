@@ -21,8 +21,9 @@ Most holes on a breadboard are joined in short runs, and the long rows at the ed
 The pattern is not the same on every board, and a split rail or a gap in the wrong place spoils a circuit. So test your
 own board before you trust it.
 
-1. Turn the multimeter to the continuity function, as in {{ ref("dmm-first/continuity", "Find a broken wire") }}.
-   Its beep means that the two leads are joined.
+1. With nothing in the breadboard, turn the multimeter to the continuity function, as in
+   {{ ref("dmm-first/continuity", "Find a broken wire") }}. It beeps when the resistance between the leads is below
+   its threshold: here, that the two holes are joined.
 2. Touch the leads to two holes in the same short run, then to two holes on either side of the centre gap, and then
    to two holes in the same long rail. Write down which pairs beep and which do not.
 3. Check each long rail along its length. Some boards split a rail in the middle. If yours does, a circuit that uses
@@ -46,7 +47,7 @@ Keep the list you wrote. Every circuit assumes the pattern you found, and the dr
 
 Every ground in these circuits is one connection: the ground row. The battery's black wire, the generator's ground, both
 ground clips of the probes, and the meter's black lead when the drawing says so, all go there. Connect the ground row
-first, and check it with the continuity function.
+first, and check it with the continuity function before any supply is connected.
 
 ### Connect the generator
 
@@ -91,16 +92,31 @@ either board.
   belongs on a breadboard. See {{ ref("safety/battery", "Battery and charging") }}.
 - The instrument's USB port is not isolated from its measurement inputs. Before you connect a computer, read
   {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} and {{ ref("computer/usb-modes", "USB modes") }}.
-- Before you change a part or a wire, take the supply away: disconnect the battery, unplug the power bank, and take the
-  generator's signal lead off the circuit. Switching the generator's output off is not enough. While the output is off,
-  the instrument puts a 1 kHz square on the signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
 - Some parts have a side that matters: an electrolytic capacitor and an LED do not work if they are the wrong way round.
+
+Every circuit in this chapter refers back to these steps. Follow them before you take out or put in a part, move a
+wire, or test a circuit that has been powered with continuity, resistance, diode or capacitance:
+
+1. Disconnect every supply the drawing shows: take the battery's clip off, unplug the small computer board's USB cable
+   from the power bank or the computer, and unclip the generator's signal lead from the circuit. Switching the
+   generator's output off is not enough. While the output is off, the instrument puts a 1 kHz square on the signal
+   terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
+2. Select DC volts, as in {{ ref("dmm-first/battery", "Measure a battery") }}. Hold the probes across each capacitor in
+   the circuit, the red one on the leg marked + if it has one, and then across the supply rails. Each reading must
+   be close to 0 V.
+3. If a reading is not close to 0 V, wait a minute and measure again. Where a circuit's own steps tell you to hold a
+   resistor across a capacitor, do that, for the time they give, and measure again.
+4. Only now change the part or the wire, or select continuity, resistance, diode or capacitance.
+5. When you have finished, check the circuit against the drawing, connect the supply last as in step 6 of "Build it"
+   below, and repeat the measurement that sent you here.
 
 ### Before each circuit
 
 The instrument keeps its settings from one circuit to the next, so check these before you start, unless the circuit's
 steps say otherwise:
 
+- Every channel the drawing uses switched on. A channel left off by the last circuit shows nothing. See
+  {{ ref("scope-controls/vertical", "Volts per division") }} for the channel panel and its {{ says("Enabled") }} row.
 - Both channels on DC coupling, as in {{ ref("scope-controls/vertical", "Volts per division") }}.
 - The probe ratio of each channel matching the switch on its probe, as in
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
@@ -118,13 +134,15 @@ steps say otherwise:
 6. Connect the supply last, and only the one the drawing shows. A battery: its red wire to the rail for +9 V, its black
    wire to the ground row. The small computer board: its USB cable to the power bank. The generator: its signal lead to
    the point marked GEN.
-7. With a battery, measure the +9 V rail on DC volts. A battery is rarely exactly 9 V, so the reading is close to nine
-   volts, not equal to it.
+7. With a battery, measure the +9 V rail: select DC volts as in {{ ref("dmm-first/battery", "Measure a battery") }},
+   black probe on the ground row, red probe on the rail. A battery is rarely exactly 9 V, so the reading is close to
+   nine volts, not equal to it.
 
 ### When it goes wrong
 
-- **Nothing happens, though every part is in.** The holes are not joined the way the drawing assumes. Test them again
-  with the continuity function.
+- **Nothing happens, though every part is in.** The holes may not be joined the way the drawing assumes. Disconnect
+  every supply and check for 0 V, as in "Stay safe while you build" above, then test the holes again with the
+  continuity function.
 - **The trace jumps, or looks noisy.** A ground clip is not on the ground row. Move it, and check again.
 - **A part is warm.** Disconnect the battery at once. Check that the battery is the right way round and that every
   polarised part is turned as the drawing shows.
