@@ -57,10 +57,10 @@ Check before you go on: C2's plus leg faces the generator.
    is in use, the instrument can still put a 1 kHz square on the signal terminal, unless
    {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
 5. Discharge both capacitors. C1 empties through R1 by itself. C2 does not, once its lead is off: its free side leads nowhere.
-   Hold a {{ c.drain_r }} resistor across C2 for {{ c.drain }}. Then press {{ key("MODE") }} to get the multimeter, select DC
-   volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
+   Hold a {{ c.drain_r }} resistor across C2 for {{ c.drain }}, then take it off. Then press {{ key("MODE") }} to get the multimeter,
+   select DC volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}. Read across C1, the output row to the ground row, and across C2, the point
-   marked GEN to the input row. Both should read close to 0 V. Take the drain resistor off, and press {{ key("MODE") }} to get the
+   marked GEN to the input row. Both should read close to 0 V. Press {{ key("MODE") }} to get the
    oscilloscope back.
 6. Take C1 out. Check the wiring against the drawing, and clip the generator's signal lead back on to GEN. Set the time per
    division so that a few cycles fill the screen, as in {{ ref("scope-controls/horizontal", "Change the time per division") }}.
@@ -69,7 +69,7 @@ Check before you go on: C2's plus leg faces the generator.
    {{ ref("scope-controls/vertical", "Change the volts per division") }} and
    {{ ref("scope-controls/vertical", "Move the wave up or down") }}. Compare the peaks. The peak on channel 2 is lower
    than the peak on channel 1 by about the diode's drop, {{ c.diode_drop }}.
-8. Before you put C1 back, repeat step 5: unclip the generator's signal lead, drain C2, and check that the output row reads close
+8. Before you put C1 back, repeat steps 4 and 5: unclip the generator's signal lead, drain C2, and check that the output row reads close
    to 0 V. Put C1 back, check the wiring against the drawing, and clip the signal lead back on to GEN. Channel 2 is now a steady
    level with a wobble. Measure the wobble with the readouts, as in
    {{ ref("scope-measure/readouts", "Choose the readouts") }}: read channel 2's {{ says("Vpp") }} and its
@@ -111,8 +111,9 @@ slow frequency channel 2 dips below zero. How much depends on the diode and its 
   its 1 kHz reference square to the signal terminal. With the output off, that square is the reference, not a fault: it is
   there while the oscilloscope is in use and {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is on, and
   it is absent when that setting is off. Switch the output on, as in {{ ref("generator/background", "Keeping the output on") }}.
-- **Channel 2 stays near zero.** The peaks do not reach the diode's drop, about {{ c.diode_drop }}. Raise the level,
-  as in step 1.
+- **Channel 2 stays near zero.** If channel 1 is flat too, nothing reaches the circuit: the signal lead is off, or the output is
+  off and the {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Otherwise the peaks do not reach
+  the diode's drop, about {{ c.diode_drop }}. Raise the level, as in step 1.
 - **The DC reading is close to zero.** The meter is on AC volts. AC volts block a steady level, so the output
   reads nearly nothing. Use DC volts for the output.
 - **The output falls a long way between its peaks at {{ c.f_slow }}.** That is the wobble at a low frequency,

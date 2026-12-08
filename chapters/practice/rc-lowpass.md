@@ -89,14 +89,15 @@ draws the whole curve.
 
 ### When it goes wrong
 
-Before you move a wire or a part below, unclip the generator's signal lead, then drain C1: hold {{ c.drain_r }} across it
+Before you move a wire or a part below, unclip the generator's signal lead, then drain C1: hold a {{ c.drain_r }} resistor across it
 for {{ c.drain }}, and check with DC volts that it reads close to 0 V. Take the drain resistor off before you connect the lead
 again. The steps are in {{ ref("practice/building#safe", "Stay safe while you build") }}.
 
 
 - **Channel 2 looks the same as channel 1 at every frequency.** C1 is not connected. Check that one of
   its legs shares a row with R1 and the other is in the ground row.
-- **Channel 2 is a flat line.** The row where R1 and C1 meet is joined to ground, or R1 is not
+- **Channel 2 is a flat line.** If channel 1 is flat too, nothing reaches the circuit: the signal lead is off, or the output is
+  off and the {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Otherwise, the row where R1 and C1 meet is joined to ground, or R1 is not
   connected to the generator.
 - **The cutoff is ten times too high.** The capacitor is the wrong one. Read its marking, and compare it with
   the parts list, which gives the marking of each capacitor.

@@ -96,14 +96,15 @@ A sharp edge makes the filter's output spike and then die away.
 
 ### When it goes wrong
 
-Before you move a wire or a part below, unclip the generator's signal lead, then drain C1: hold {{ c.drain_r }} across it
+Before you move a wire or a part below, unclip the generator's signal lead, then drain C1: hold a {{ c.drain_r }} resistor across it
 for {{ c.drain }}, and check with DC volts that it reads close to 0 V. Take the drain resistor off before you connect the lead
 again. The steps are in {{ ref("practice/building#safe", "Stay safe while you build") }}.
 
 
 - **Channel 2 looks like channel 1 at every frequency.** R1 is not on the ground row, or both legs of C1 are in
   one row, which shorts C1.
-- **Channel 2 is a flat line.** Both legs of R1 are in one row, which shorts R1, or the channel 2 probe is not on
+- **Channel 2 is a flat line.** If channel 1 is flat too, nothing reaches the circuit: the signal lead is off, or the output is
+  off and the {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Otherwise, both legs of R1 are in one row, which shorts R1, or the channel 2 probe is not on
   the row where C1 and R1 meet, or the lead is not on C1.
 - **The readings are ten times off.** The probe's switch and the scope's setting do not match. See
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
