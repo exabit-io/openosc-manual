@@ -30,7 +30,7 @@ left. The numbers run down the left side and back up the right side, so pin 8 fa
 
 ### Measure it
 
-1. Set both channels to match the switch on your probes, as in
+1. Turn both channels on, and set both to match the switch on your probes, as in
    {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Set both channels to DC coupling, as in
    {{ ref("scope-controls/vertical", "Open the channel panel") }}, so that the steady voltages and the thresholds show.
    Then let Auto Setup find the picture.
@@ -71,7 +71,9 @@ channel 2 lines up with an edge of channel 1.
 
 ### Slow it down until you can see it
 
-1. Disconnect the battery.
+1. Disconnect the battery. Select DC volts and check the three things in
+   {{ ref("dmm-first/battery", "Measure a battery") }}, and check that C1 reads close to 0 V, as in
+   {{ ref("practice/building", "Stay safe while you build") }}: the chip drains it, so no resistor is needed.
 2. Swap C1 for the larger electrolytic capacitor from the variations in the parts list. This kind has a plus
    side and a minus side: the leg beside the stripe is minus and goes to ground.
 3. Put the resistor from the variations and the LED in a chain from pin 3 to ground. The LED's shorter leg goes to
@@ -82,16 +84,19 @@ channel 2 lines up with an edge of channel 1.
 
 ### When it goes wrong
 
-- **Nothing on channel 1.** Check pin 8 and pin 4 at +9 V and pin 1 at ground, with the multimeter on
-  DC volts. Then check that the chip is the right way round.
+- **Nothing on channel 1.** Check pin 8 and pin 4 at +9 V and pin 1 at ground. Select DC volts and check the three things in
+  {{ ref("dmm-first/battery", "Measure a battery") }} first. Then check that the chip is the right way round.
 - **The output stays high or stays low.** Pin 6 and pin 2 are not joined, or C1 is not connected.
-- **The frequency is far off.** A resistor is the wrong value. Measure R1 and R2 out of the circuit.
+- **The frequency is far off.** A resistor is the wrong value. Measure R1 and R2 out of the circuit, with the battery disconnected.
 - **The picture will not stand still.** The trigger is on channel 2 or its level is outside the signal.
 - **The chip gets warm.** Disconnect the battery at once. The chip is in backwards or the battery's
   wires are swapped.
 
 ::: {.callout .try}
-Swap R2 for a resistor ten times its value, from the same pack. Before you measure, say whether the high
+Disconnect the battery. Select DC volts and check the three things in
+{{ ref("dmm-first/battery", "Measure a battery") }}, and check that C1 reads close to 0 V, as in
+{{ ref("practice/building", "Stay safe while you build") }}. Then swap R2 for a resistor ten times its value, from the same
+pack, and connect the battery last. Before you measure, say whether the high
 time gets longer or shorter, and why. Then measure it and compare it with the high time above.
 :::
 

@@ -20,9 +20,10 @@ capacitor is added in the second part, after the first part is built and measure
 
 1. Push the push button across the centre gap. It has four pins, joined in pairs, so use two diagonal pins, one from
    each side, as in {{ ref("practice/timer-oneshot", "One pulse from a push button") }}.
-2. Check the button before anything else goes in. Set the multimeter to continuity, as in
-   {{ ref("dmm-first/continuity", "Find a broken wire") }}, and touch the leads to the rows of the two diagonal pins. It
-   should stay silent with the button released, and beep while you press it.
+2. Check the button before anything else goes in. Select continuity, as in
+   {{ ref("dmm-first/continuity", "Find a broken wire") }}: the black lead in COM, the red lead in VΩHz, and the hint reads
+   {{ says("COM+V") }}. Touch the leads to the rows of the two diagonal pins. It should stay silent with the button
+   released, and beep while you press it. A beep means the resistance between the tips is below the meter's threshold.
 3. Put **R1** between the +9 V rail and the row where one pin of the button is. This row is the node.
 4. Join the row of the button's other diagonal pin to the ground row with a jumper wire.
 5. Clip the channel 1 probe to the node. Clip the ground clip to the ground row.
@@ -31,7 +32,8 @@ capacitor is added in the second part, after the first part is built and measure
 ### Measure it: the first part
 
 1. Set the channel 1 probe to X10, as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Its input is in
-   parallel with R1, so X10 changes the node least. Then check the node with the multimeter on DC volts. With the button
+   parallel with R1, so X10 changes the node least. Then check the node: select DC volts and check the three things in
+   {{ ref("dmm-first/battery", "Measure a battery") }} first. With the button
    released, the node reads close to the battery's voltage. With the button pressed, it reads close to zero. When the
    button is pressed, {{ c.pressed_current }} flows through R1 and the button.
 2. Halfway between the node's two levels is {{ c.half }}. That is the trigger level to use.
@@ -49,8 +51,9 @@ capacitor is added in the second part, after the first part is built and measure
 
 ### Build it: the second part
 
-1. Disconnect the battery. Put **C1** across the button: between the node and the ground row. It is a ceramic capacitor,
-   so either leg can go to either row. Check its mark against the parts list. A ceramic capacitor can be a fifth away
+1. Disconnect the battery. Press the button once and let it go, so that the node empties. Select DC volts and check the three
+   things in {{ ref("dmm-first/battery", "Measure a battery") }}, then check that the node reads close to 0 V. Then put **C1** across the button: between
+   the node and the ground row. It is a ceramic capacitor, so either leg can go to either row. Check its mark against the parts list. A ceramic capacitor can be a fifth away
    from its mark, so the rise in the second part can be a fifth slower or faster than the figure.
 2. Connect the battery again, and clip the probe to the node as before.
 

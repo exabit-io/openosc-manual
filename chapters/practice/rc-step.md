@@ -27,7 +27,9 @@ the ground of the oscilloscope probe (manufacturer's manual, page 28).
 
 ### Build it
 
-1. Check **C1** on its own first, as in {{ ref("dmm-functions/capacitance", "Capacitance") }}.
+1. Check **C1** on its own first, out of the circuit, with nothing connected to it. Select capacitance, as in
+   {{ ref("dmm-functions/capacitance", "Capacitance") }}: the top left shows the capacitor symbol, the hint reads
+   {{ says("COM+V") }}, and the unit at the top right is F.
 2. Push **R1** into the breadboard, with one leg in row A and the other in row B.
 3. Push **C1** in with one leg in row B and the other in row C, the ground row.
 4. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the
@@ -46,8 +48,10 @@ The generator's level is not established on either board, so look at it first.
    circuit. Keep the frequency at or below {{ c.square_max }}, so that each half of the wave lasts at least
    {{ c.five_tau }}, which is five time constants.
 2. Switch the generator's output on, as in {{ ref("generator/background", "Keeping the output on") }}.
-3. Let Auto Setup find the picture: {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. If channel 1 shows
-   nothing, see {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
+3. Turn both channels on, and let Auto Setup find the picture: {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. If channel 1 shows
+   nothing, see {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. With the output off, a flat channel 1
+   can be normal when the 1 kHz reference setting is off, the oscilloscope is not in use, a zero calibration runs, or the
+   multimeter's serial output is on.
 4. Set the level until the square is clear. Set the volts per division for channel 1 as in
    {{ ref("scope-controls/vertical", "Volts per division") }}, so that the square fills about half the screen.
 {% if board.id == "zt706s" %}
@@ -99,11 +103,15 @@ much.
 ### When it goes wrong
 
 - **Channel 1 shows a square wave of a frequency you did not set.** The generator's output may be off. With the output
-  off, the oscilloscope can drive the generator output with its own test square. See
-  {{ ref("generator/background", "Keeping the output on") }}.
+  off, a 1 kHz square on channel 1 is the reference, not your wave: switch the output on and check that it reads
+  {{ says("On") }}. See {{ ref("generator/background", "Keeping the output on") }}. With the output off, no square at all
+  is normal when the 1 kHz reference setting is off, the oscilloscope is not in use, a zero calibration runs, or the
+  multimeter's serial output is on.
 - **Channel 2 is the same as channel 1 at every frequency.** C1 is not connected. One leg must be in row B and the
   other in row C.
-- **Channel 2 is flat.** R1 and C1 do not meet in one row, or a ground clip is not on row C.
+- **Channel 2 is flat.** R1 and C1 do not meet in one row, or a ground clip is not on row C. If the output is off,
+  a flat channel 2 can be normal when the 1 kHz reference setting is off, the oscilloscope is not in use, a zero
+  calibration runs, or the multimeter's serial output is on. Switch the output on before you look for a fault.
 - **The curve slides across the screen.** The trigger is not on channel 1. Set the edge trigger as in step 3.
 - **The picture is ten times too large or too small.** The probe switch does not match the setting on the instrument.
   See {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
@@ -113,8 +121,12 @@ much.
 {% endif %}
 
 ::: {.callout .try}
-Replace **R1** with a larger resistor from the resistor pack. Work out the new time constant first, then measure the time
-to reach {{ c.one_tau_share }} again.
+Replace **R1** with a larger resistor from the resistor pack. First follow the steps in
+{{ ref("practice/building", "Stay safe while you build") }}: unclip the generator's signal lead, hold another resistor of
+{{ c.drain_r }} across C1 for {{ c.drain }}, and select DC volts and check the three things in
+{{ ref("dmm-first/battery", "Measure a battery") }} before you check that C1 reads close to 0 V. Then change R1, connect
+the generator last, and work out the new time constant first, before you measure the time to reach
+{{ c.one_tau_share }} again.
 :::
 
 **Read more.** {{ book("rc-step") }}.

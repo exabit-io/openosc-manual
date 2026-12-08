@@ -77,6 +77,9 @@ oscilloscope. You will know exactly what the wave should look like, so you can s
 Do not apply any external voltage to the signal generator output port. Before you change the wiring, unclip the
 generator's signal lead: switching the output off does not remove the 1 kHz reference from the terminal, unless the 1 kHz
 reference setting is off.
+If you clip the generator or a probe to a circuit that is not one of ours, put all the clips on one identified common
+point. If you do not know which point that is, or that the circuit is separated from mains, stop. See
+{{ ref("safety/usb-not-isolated", "What to do") }}.
 {% if board.manual.generator_caution %}
 The manufacturer's manual says that the oscilloscope input and the generator output share a common ground, so pay attention
 to polarity when using them.
@@ -90,7 +93,10 @@ oscilloscope probe (page 28): mind which wire is which.
 ### When it goes wrong
 
 - **The wave does not appear.** The output may still be off. Check the output word on the generator screen, which
-  reads {{ says("Off") }} when it is off. Press {{ key("F4") }} to turn it on.
+  reads {{ says("Off") }} when it is off. Press {{ key("F4") }} to turn it on. With the output off, a 1 kHz square on
+  the oscilloscope is the reference, not your wave. No square at all with the output off is normal when the 1 kHz
+  reference setting is off, the oscilloscope is not in use, a zero calibration runs, or the multimeter's serial output
+  is on.
 - **The top-left word reads {{ says("OUTPUT ERROR") }} or {{ says("NO ACK") }}.** {{ says("OUTPUT ERROR") }} means the
   output has an error. {{ says("NO ACK") }} means the output module did not answer, so the output state is unknown.
 - **The wave on the oscilloscope does not match the frequency you set.** Check the time per division first, as in

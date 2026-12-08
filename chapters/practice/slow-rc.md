@@ -38,8 +38,9 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 
 ### Measure it
 
-1. Set the multimeter to DC volts, as in {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. Plug the black lead into
-   COM and the red lead into VΩHz. Touch the red lead to row B and the black lead to row C.
+1. Select DC volts, as in {{ ref("dmm-functions/dc-voltage", "DC voltage") }}, and check the three things in
+   {{ ref("dmm-first/battery", "Measure a battery") }} before the probes touch anything: the top left reads DC, the unit is V, and the hint reads {{ says("COM+V") }}. Plug the black lead into COM
+   and the red lead into VΩHz. Touch the red lead to row B and the black lead to row C.
 2. Start the log, as in {{ ref("dmm-tools/logging", "Logging to a file") }}, and switch to the analog view, as in
    {{ ref("dmm-tools/analog", "The analog dial") }}, before you press the button. Push the two lead tips into rows B and
    C so that they stay there, and your hand is free for the button.
@@ -88,8 +89,11 @@ may end a little lower than the table, and it may arrive a little sooner.
   against the parts list.
 
 ::: {.callout .try}
-Replace **R1** with a smaller resistor from the resistor pack in the shopping list. Predict whether the reading reaches
-half the battery's voltage sooner or later, and then measure it.
+Replace **R1** with a smaller resistor from the resistor pack in the shopping list. First follow the steps in
+{{ ref("practice/building", "Stay safe while you build") }}: disconnect the battery, hold the button for {{ c.drain }}, which
+puts R2 across C1 and empties it. Then select DC volts and check the three things in
+{{ ref("dmm-first/battery", "Measure a battery") }}, and check that the reading is close to 0 V. Then change R1, and connect the
+battery last. Predict whether the reading reaches half the battery's voltage sooner or later, and then measure it.
 :::
 
 **Read more.** {{ book("slow-rc") }}.

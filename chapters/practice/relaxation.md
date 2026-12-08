@@ -36,10 +36,11 @@ Pins 1, 2 and 3 are the first op-amp's output, minus input and plus input. Pins 
 
 ### Measure it
 
-1. Set the channel 2 probe to X10 before you measure, as in
+1. Turn both channels on. Set the channel 2 probe to X10 before you measure, as in
    {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. An X1 probe adds its own load to the capacitor's
-   node and changes the rate, so the frequency you read would be wrong. Then check the chip with the multimeter on DC
-   volts: pin 8 at the +9 V rail, pin 4 at the ground row. Let Auto Setup find the picture:
+   node and changes the rate, so the frequency you read would be wrong. Then select DC volts and check the three things in
+   {{ ref("dmm-first/battery", "Measure a battery") }} before the probes touch the chip: pin 8 at the +9 V rail, pin 4 at
+   the ground row. Let Auto Setup find the picture:
    {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 2. Trigger on channel 1's rising edge, as in {{ ref("scope-trigger/edge", "The edge trigger") }}. Channel 1, the output,
    rises to about {{ c.top }} and falls to close to the ground row. The output is a square-like wave, and its edges slope

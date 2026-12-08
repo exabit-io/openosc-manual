@@ -1,4 +1,4 @@
-{#! sources: wiki:Performance-Profiles; wiki:Supported-Devices; wiki:Oscilloscope; src:include/openosc/board/capabilities.hpp; src:src/ui/settings/properties.cpp; locales/en.json !#}
+{#! sources: wiki:Performance-Profiles; wiki:Supported-Devices; wiki:Oscilloscope; src:include/openosc/board/capabilities.hpp; src:src/ui/settings/properties.cpp; board:observed.performance_page (one ZT-706S); locales/en.json !#}
 The instrument has three performance profiles. Each one sets how fast the processor runs and how many readings
 per second the oscilloscope takes from each channel. The 280/140 profile takes the most readings, so a fast edge
 has more points on it. The default, 200/100, is the only profile that also keeps the USB data connection working.
@@ -27,6 +27,11 @@ sample rate puts more points on each fast edge.
 | **360/90** | 360 MHz | 90 MS/s | No |
 
 The sample rate shown is the highest one. A slower time per division uses a slower sample rate, as usual.
+
+This manual calls each profile by its two numbers. Its entry in the list reads as the processor clock, then the capture
+rate: the 280/140 profile is {{ says("CPU 280 MHz  ADC 140") }}, and the 200/100 profile is {{ says("CPU 200 MHz  ADC 100") }}. The Run mode row shows
+the processor clock alone.{% if board.observed is defined and board.observed.performance_page is defined %} On one
+ZT-706S, with the 280/140 profile chosen, the row read {{ says(board.observed.performance_page.run_mode) }}.{% endif %}
 
 ### Change the profile
 
@@ -79,7 +84,7 @@ or 25 nanoseconds per division, in the 200 and 280 MHz profiles. The default is 
 The offset corrections for it are measured in {{ ref("calibration", "Calibration") }}.
 {% endif %}
 
-The row on the Performance page shows what is in force. It reads {{ says("On, active") }} when interleave runs. When
+The row on the Performance page shows what is in force. It reads {{ says("Auto, active") }} when interleave runs. When
 interleave waits for a condition, the row names the reason, such as {{ says("CH2 on") }}, {{ ref("scope-controls/roll", "Roll") }} or {{ says("run mode") }}. The
 automatic setting waits during Roll.{% if board.id == "zt703s" %} On the ZT-703S it also waits while the generator
 streams from its DAC.
@@ -93,6 +98,6 @@ streams from its DAC.
 {% endif %}- **Interleave does not work.** It needs channel 2 off, and the row shows what it is waiting for.
 
 ::: {.callout .try}
-Look at the Run mode row, then choose 280/140. Look at the USB row in the table: with that profile, the USB data
-connection does not work. Change back to 200/100 before you finish, so the connection keeps working.
+Look at the Run mode row, then choose the entry {{ says("CPU 280 MHz  ADC 140") }} (the 280/140 profile). Look at the USB row in the
+table: with that profile, the USB data connection does not work. Change back to 200/100 before you finish, so the connection keeps working.
 :::

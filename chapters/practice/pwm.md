@@ -37,8 +37,8 @@ guide, and check them against your own parts.
 1. Set the generator to a square wave at {{ c.pwm_hz }}, as in
    {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on. Check that the
    output reads {{ says("On") }}, and that its symbol shows in the top bar, as in
-   {{ ref("generator/background", "Tell whether the output is on") }}. Look at channel 1 first, and let Auto
-   Setup find the picture, as in {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
+   {{ ref("generator/background", "Tell whether the output is on") }}. Turn both channels on. Look at channel 1
+   first, and let Auto Setup find the picture, as in {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 {% if board.id == "zt703s" %}
    On the ZT-703S, keep the square at this frequency.
 {% else %}
@@ -53,15 +53,22 @@ guide, and check them against your own parts.
 4. The capacitor settles quickly to its steady level, so there is no rise to see. Set up the trigger first:
    channel 2, a rising edge at a level below the steady value, as in
    {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Single") }}. Set the time per
-   division so that the climb, which takes about {{ c.five_tau }}, fits across the screen. Then short C1 for a
-   moment with a jumper wire across its legs, and take the wire away. The armed trigger catches the climb.
+   division so that the climb, which takes about {{ c.five_tau }}, fits across the screen. Then empty C1. Follow the
+   steps in {{ ref("practice/building", "Stay safe while you build") }}: unclip the generator's signal lead, hold a
+   resistor of {{ c.drain_r }} across C1 for {{ c.drain }}, and check with DC volts that C1 reads close to 0 V. Select DC
+   volts and check the three things in {{ ref("dmm-first/battery", "Measure a battery") }} first. Take the resistor away,
+   and clip the generator's signal lead back on, with the trigger armed. The capacitor climbs, and the armed trigger
+   catches the climb.
 5. Read the steady level with the multimeter on DC volts, as in
-   {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. The black lead goes to the ground row, and the red lead
-   to the middle row. Wait {{ c.five_tau }} after any change of duty before you read. Turn the meter's
-   statistics on, as in {{ ref("dmm-tools/statistics", "Statistics") }}, and read the average once it settles.
-   The steady level is the low level plus the duty times the difference between high and low, give or take
-   the ripple.
-6. The steady level has a small wobble. To see it, set channel 2 to AC coupling and turn down its volts per
+   {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. Check the three things in
+   {{ ref("dmm-first/battery", "Measure a battery") }} before the probes touch anything: the top left reads DC, the unit
+   is V, and the hint reads COM+V. The black lead goes to the ground row, and the red lead to the middle row. Wait
+   {{ c.five_tau }} after any change of duty before you read. Turn the meter's statistics on, as in
+   {{ ref("dmm-tools/statistics", "Statistics") }}, and read the average once it settles. The steady level is the low
+   level plus the duty times the difference between high and low, give or take the ripple. Write the duty as a
+   fraction: 50 % is 0.50.
+6. Go back to the oscilloscope with {{ key("MODE") }}, and check that the top line does not read {{ says("STOP") }}:
+   press {{ key("HOLD") }} if it does. Then the steady level has a small wobble. To see it, set channel 2 to AC coupling and turn down its volts per
    division, as in {{ ref("scope-controls/vertical", "Vertical") }}: fewer volts per division makes the wobble
    look bigger. The wobble comes once every {{ c.period_pwm }}. At half duty it is about {{ c.ripple }} of the
    difference between the high and low levels. Measure it with the cursors, as in
@@ -75,12 +82,17 @@ guide, and check them against your own parts.
 - **Channel 2 is zero.** The middle row is joined to the ground row, or R1 is not joined to the point marked GEN.
 - **Channel 2 shows the same pulses as channel 1.** C1 is not in the ground row, so nothing smooths the pulses.
 - **The meter's reading keeps creeping.** It has not settled. Wait about {{ c.five_tau }} after the change.
-- **Nothing changes when you change the duty.** The output is off. The oscilloscope puts out its own
-  reference square wave, which looks like yours. Check ON, as in step 1.
+- **Nothing changes when you change the duty.** The output is off, and a 1 kHz square with the output off is the
+  reference, not your wave. Switch the output on, and check that it reads {{ says("On") }}, as in step 1. No square at
+  all with the output off is normal when the 1 kHz reference setting is off, the oscilloscope is not in use, a zero
+  calibration runs, or the multimeter's serial output is on.
 - **The steady level is not 9 V times the duty.** This circuit is not run from the battery. The level comes
   from the pulses, which step 2 measures.
-- **C1 is warm, or smells.** Disconnect the generator at once. It is probably the wrong way round.
-  Replace it, and check its stripe before you start again.
+- **C1 is warm, or smells.** Disconnect the generator at once. It is probably the wrong way round. Before you replace
+  it, follow the steps in {{ ref("practice/building", "Stay safe while you build") }}: unclip the generator's signal lead,
+  hold a resistor of {{ c.drain_r }} across C1 for {{ c.drain }}. Select DC volts and check the three things in
+  {{ ref("dmm-first/battery", "Measure a battery") }}, and check that it reads close to 0 V. Then replace it, and check its
+  stripe before you start again.
 
 ::: {.callout .try}
 Set the duty near one end of its range, then near the other. Once the reading has settled, the steady

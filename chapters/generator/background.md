@@ -7,7 +7,10 @@ whether it is running, and what the instrument does when it starts.
 
 **When would I use it.** You are testing a circuit with the generator and you switch to the oscilloscope to watch
 the result. Or you have finished and want to connect something else: unclip the generator's signal lead first.
-Switching the output off is not enough: the 1 kHz reference can still be on the terminal, as explained below.
+Switching the output off is not enough: the 1 kHz reference can still be on the terminal, as explained below. Before
+you clip the generator to a circuit that is not one of ours, put all the clips on one identified common point, and stop
+if you do not know which point that is, or that the circuit is separated from mains. See
+{{ ref("safety/usb-not-isolated", "What to do") }}.
 
 {{ shot("generator-on-scope", "The oscilloscope screen with a small orange sine symbol in the top bar, just left of the memory label. It shows the generator output is on.") }}
 
@@ -43,7 +46,9 @@ While the oscilloscope is in use and the generator output is off, the instrument
 signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. It is
 there so that you can check a probe, and it is not the wave you set. The two models do this in the way described in
 {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
-If you see a square wave on the output when you did not turn the output on, this is the reason.
+If you see a square wave on the output when you did not turn the output on, this is the reference, not a fault. No
+square at all with the output off is normal when the reference setting is off, the oscilloscope is not in use, a zero
+calibration runs, or the multimeter's serial output is on.
 {% if board.id == "zt703s" %}
 On the ZT-703S the square wave is made by the timer as PWM, at 1 kHz and 50 % duty, and it comes out of the signal generator
 output port.
@@ -68,7 +73,9 @@ shows the note {{ says("GEN on DAC: Scope max sample rate /2 while it runs") }} 
 - **A square wave is still on the output after you switched the output off.** With the output off and the oscilloscope
   on screen, the instrument puts its 1 kHz reference square wave on the terminal, unless the reference is switched off.
   It is not your signal. Unclip the generator's signal lead before you change the circuit. The sine symbol in the top
-  bar being gone shows only that your signal is off.
+  bar being gone shows only that your signal is off. If there is no square at all with the output off, that is normal
+  when the reference setting is off, the oscilloscope is not in use, a zero calibration runs, or the multimeter's serial
+  output is on.
 - **The output is on after you switched the instrument on.** Check {{ menu("Settings", "Device", "Power", "Generator at startup") }}.
   It may be set to {{ says("Restore last") }}.
 

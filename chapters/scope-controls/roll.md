@@ -29,10 +29,11 @@ slower. A pulse-width, runt, rise/fall time or video trigger does not roll.
 4. Press {{ key("F4") }} until you are back on the picture. One press returns you to the ANALYZE panel, not to the picture.
 5. If the F1 card is not lit, press {{ key("F1") }} once to select the scale. Then press {{ key("→") }} until the time
    per division is 200 milliseconds or longer. Each press moves to the next time value.
-6. Look at the Trigger card. If it reads {{ says("CH1 AUTO") }}, leave it. If it does not, press {{ key("F3") }} until
-   the card reads AUTO. If the Trigger card is not lit, press {{ key("F3") }} once first.
-7. Check the trigger type. Press {{ key("MENU") }} to open the trigger panel. If the {{ says("Type") }} row reads
+6. Press {{ key("F3") }} to select the Trigger card, even if it already reads {{ says("CH1 AUTO") }}. If it does not read
+   AUTO, keep pressing {{ key("F3") }} until it does.
+7. With the Trigger card selected, press {{ key("MENU") }} to open the trigger panel. If the {{ says("Type") }} row reads
    {{ says("Edge") }}, leave it. If it reads anything else, choose {{ says("Edge") }}. Press {{ key("F4") }} to close the panel.
+8. Check that the top line reads {{ says("RUN") }}. If it reads {{ says("STOP") }}, press {{ key("HOLD") }}.
 
 Now the picture scrolls. The newest part of the wave appears at the right edge of the grid, and the older part
 moves to the left and leaves the screen. The word at the top left reads {{ says("ROLL") }} while the picture is
@@ -61,6 +62,6 @@ Roll has its own controls, so some of the usual ones are not there. The instrume
   a trigger, as explained in {{ ref("scope-trigger", "Trigger") }}.
 
 ::: {.callout .try}
-Turn Roll on. If the F1 card is not lit, press {{ key("F1") }} once. Then press {{ key("←") }} to make the time per
+Before you turn Roll on, check the four settings above: Rolling reads Auto, the trigger mode and type are Auto and Edge, and the top line reads RUN. Then, if the F1 card is not lit, press {{ key("F1") }} once. Then press {{ key("←") }} to make the time per
 division faster, one step at a time. Watch the picture until it stops scrolling. Then press {{ key("→") }} to make it slow again.
 :::

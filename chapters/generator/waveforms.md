@@ -66,14 +66,14 @@ Each shape has a highest frequency. The instrument will not go above it.
 {% if board.id == "zt706s" %}
 | Shape | Highest frequency on the ZT-706S |
 | --- | --- |
-| Sine | 10 MHz |
+| Sine | 10 MHz, at a low amplitude |
 | Square | 2 MHz |
 | Triangle | 2 MHz |
 | Half sine | 2 MHz |
 | Positive sine | 2 MHz |
 | Sawtooth | 200 kHz |
 
-The highest sine depends on the amplitude as well. That is explained in
+The sine's figure holds only at a low amplitude: the highest sine depends on the amplitude as well. That is explained in
 {{ ref("generator/level-module", "Output level") }}.
 {% endif %}
 
