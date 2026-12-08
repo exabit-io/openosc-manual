@@ -170,6 +170,8 @@ class Book:
         self.circuits, self.parts, self.kits, self.book = circuits.load()
         self.titles = {}  # chapter and section ids -> titles, filled by plan()
         self.found = None  # the board's inventory, built when a chapter or a helper first needs it
+        # Places inside sections: place("name") marks one, ref("chapter/section#name") links to it.
+        self.places, self.wanted_places, self.current_id, self.current_file = set(), [], None, None
         # "{#" opens a Pandoc heading attribute ({#sec-id}), so Jinja2 comments use {#! ... !#} here.
         self.env = jinja2.Environment(
             loader=jinja2.FileSystemLoader(str(MANUAL / "chapters")), undefined=jinja2.StrictUndefined,
@@ -183,6 +185,7 @@ class Book:
             "prerelease": bool(openosc.lock().get("prerelease")),
             "year": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).year,
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
+            "place": self.place,
             "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite, "the_book": self.book,
             # How many circuits there are to build: one per section (the serial section has three drawings).
             "circuit_count": len({entry.get("section", name) for name, entry in self.circuits.items()
@@ -228,10 +231,27 @@ class Book:
         return f'`<span class="{name}">{html.escape(text, quote=False)}</span>`{{=html}}'
 
     def ref(self, target, text):
-        """A link to another chapter or section by its id in manual.yml; the PDF adds the page number."""
-        if target not in self.ids:
+        """A link to another chapter or section by its id in manual.yml; the PDF adds the page number.
+        "chapter/section#name" links to the place that section marks with place("name"): in a long section
+        the step the reader is sent to can be pages after the heading."""
+        section, _, name = target.partition("#")
+        if section not in self.ids:
             fail(f"ref({target!r}) is not a chapter or section id of manual.yml for {self.board['id']}")
-        return f"[{text}](#{self.ids[target]}){{.xref}}"
+        if not name:
+            return f"[{text}](#{self.ids[section]}){{.xref}}"
+        self.wanted_places.append((f"{self.ids[section]}--{name}", target, self.current_file))
+        return f"[{text}](#{self.ids[section]}--{name}){{.xref}}"
+
+    def place(self, name):
+        """Marks a place inside the section being written, for ref("chapter/section#name", ...) elsewhere:
+        {{ place("save") }} at the start of the paragraph or step. It prints nothing."""
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+            fail(f"{self.current_file}: place({name!r}): a name is lower-case letters, digits and hyphens")
+        ident = f"{self.current_id}--{name}"
+        if ident in self.places:
+            fail(f"{self.current_file}: place({name!r}) is marked twice in this section")
+        self.places.add(ident)
+        return f"[]{{#{ident}}}"
 
     # ---- practice circuits (circuits/*.yml, tools/circuits.py) ------------------------------------
 
@@ -464,7 +484,9 @@ class Book:
                     key = f"{chapter['id']}/{section['id']}"
                     self.ids[key] = f"sec-{chapter['id']}-{section['id']}"
                     self.titles[key] = section["title"]
-                    items.append((f"## {section['title']} {{#{self.ids[key]}}}", f"{key}.md", section))
+                    # `page: own` in manual.yml: the section starts on a new page (a sheet meant to be printed alone).
+                    own = " .own-page" if section.get("page") == "own" else ""
+                    items.append((f"## {section['title']} {{#{self.ids[key]}{own}}}", f"{key}.md", section))
         return items
 
     def derived(self, chapter):
@@ -514,6 +536,8 @@ class Book:
         paths = []
         for index, (heading, template, node) in enumerate(self.plan()):
             heading = self.env.from_string(heading).render(self.context)
+            anchor = re.search(r"\{#([^}\s]+)", heading)
+            self.current_id, self.current_file = anchor.group(1) if anchor else None, f"chapters/{template}"
             body = ""
             notes = [str(note) for note in node.get("open", [])] if isinstance(node, dict) else []
             if template and (MANUAL / "chapters" / template).exists():
@@ -560,6 +584,10 @@ class Book:
             fail(f"{self.board['id']}: a paragraph, heading or box lost the blank line before it when the template was "
                  "rendered, so it would run on into the text above. A block tag at the end of the line above "
                  "swallows the line break: write it as {% endif +%}.\n  " + "\n  ".join(self.glued))
+        missing = [f"{where}: ref({target!r}): that section marks no such place with place()"
+                   for ident, target, where in self.wanted_places if ident not in self.places]
+        if missing:
+            fail("\n  ".join(missing))
         unused = sorted(set(self.catalog) - self.used_shots - {self.manifest.get("cover_shot")})
         if unused:
             print(f"manual: {self.board['id']}: screenshots no section uses: {', '.join(unused)}")

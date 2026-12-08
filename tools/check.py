@@ -156,7 +156,7 @@ class Checker:
         # A practice circuit must link every section its data says it exercises, or the coverage table lies.
         if path.parent.name == "practice":
             for target in dict.fromkeys(self.exercises.get(path.stem, [])):
-                if not re.search(r'ref\(\s*"' + re.escape(target) + '"', text):
+                if not re.search(r'ref\(\s*"' + re.escape(target) + '(#[a-z0-9-]+)?"', text):
                     error(f'circuits.yml says this circuit exercises {target}, but the section never links it with '
                           f'ref("{target}", ...): add a step that uses it, or have it dropped from the data')
         count = words(body)

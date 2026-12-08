@@ -151,6 +151,30 @@ shots:
     screen: generator-wave
     boards: [zt706s]
     alt: The Wave panel of the generator, page 1 of 2. The top left reads Off, and the Output card reads Off. The rows are Wave (Sine), Duty (Not available) and Amplitude (3.0 V (max 5.0) nom.). A More arrow shows there is another page. A sine wave is drawn below the rows.
+  # A finished Bode sweep to compare one's own with (patches/0007): an ideal RC low-pass, 1 kΩ and 100 nF,
+  # calculated, not measured. The markers and results are the firmware's own analysis of those points. The
+  # values are those of practice/rc-lowpass (circuits.yml: r-1k, c-100n): if that circuit changes, change the
+  # patch. Every caption has to say that this is a calculated example.
+  bode-lowpass:
+    tool: screens
+    screen: bode-lowpass
+    alt: The Bode screen after a finished sweep of a calculated RC low-pass. The top right reads Done, 31 of 31 valid. The blue gain curve stays near 0 dB up to about 1 kHz and then falls to about minus 36 dB at 100 kHz. The yellow phase curve falls from 0 degrees towards minus 90 degrees. Cursor A stands on point 13 at 1.58 kHz, minus 2.99 dB and minus 44.9 degrees, where the gain curve carries the tag fc. Cursor B is at the left edge. The labels along the bottom read Run Sweep, Setup, Gain View and Exit Bode.
+  bode-lowpass-results-706:
+    tool: screens
+    screen: bode-lowpass-results
+    boards: [zt706s]
+    alt: The Bode Results page after the same calculated sweep. Peak gain reads minus 0.02 dB at 100 Hz, the row minus 3 dB fc reads 1.59 kHz, and minus 3 dB low, Bandwidth, Gain margin and Phase margin each show two dashes. Below a line, the run reads 100 Hz to 100 kHz, 10 per decade, settle 50 ms, average 1, and the drive reads from GEN, sine, 3.0 V, module nominal. Two more lines give the rules for the minus 3 dB points and the margins. The labels along the bottom read Run Sweep, Setup, Plot View and Exit Bode.
+  bode-lowpass-results-703:
+    tool: screens
+    screen: bode-lowpass-results
+    boards: [zt703s]
+    alt: The Bode Results page after the same calculated sweep. Peak gain reads minus 0.02 dB at 100 Hz, the row minus 3 dB fc reads 1.59 kHz, and minus 3 dB low, Bandwidth, Gain margin and Phase margin each show two dashes. Below a line, the run reads 100 Hz to 100 kHz, 10 per decade, settle 50 ms, average 1, and the drive reads from GEN, sine, Dedicated level. Two more lines give the rules for the minus 3 dB points and the margins. The labels along the bottom read Run Sweep, Setup, Plot View and Exit Bode.
+  # The warning sign on a voltage the manual does ask its reader to measure (patches/0007): the DC threshold
+  # at its lowest, 10 V. The firmware's own warning screens show 230.4 V AC and are not used.
+  dmm-voltage-warning-reading:
+    tool: screens
+    screen: dmm-voltage-warning-reading
+    alt: The multimeter on DC volts reading minus 12.345. Beside DC at the top left stands the warning sign, a yellow triangle with a black rim and a black lightning mark. The line continues with COM+V, AUTO, 66 V and the unit V. Below the reading are MIN minus 12.348, MAX minus 12.345 and AVG minus 12.347, and a bar graph that runs from 0 to 66 V.
   troubleshooting-notice:
     tool: screens
     screen: notice

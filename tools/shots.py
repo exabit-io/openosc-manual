@@ -24,6 +24,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import struct
 import subprocess
 import sys
@@ -122,8 +123,18 @@ def screens(board):
     """Run the firmware's screen test for the board and return {screen name: PNG path} of its English screens."""
     model = str(load_board(board)["openosc_board"])
     firmware = openosc.root()
-    subprocess.run([sys.executable, str(firmware / "scripts/test_ui_screens.py"), "--board", model, "--screenshots"],
-                   cwd=firmware, check=True, stdout=subprocess.DEVNULL)
+    # The test checks every language and fails when a text does not fit in one of them. The manual uses the
+    # English screens only: a finding in another language is the firmware's to fix and is only named here.
+    test = subprocess.run([sys.executable, str(firmware / "scripts/test_ui_screens.py"), "--board", model, "--screenshots"],
+                          cwd=firmware, capture_output=True, text=True)
+    verdicts = dict(re.findall(r"^(\S+)\s+(passed|FAILED):", test.stdout, re.M))
+    if verdicts.get("en") != "passed":
+        raise SystemExit(f"shots: the firmware's screen test did not pass in English (status {test.returncode})\n"
+                         + test.stdout[-2000:] + test.stderr[-2000:])
+    for language, verdict in verdicts.items():
+        if verdict != "passed":
+            print(f"shots: {board}: the firmware's screen test fails in language {language!r} "
+                  f"({firmware / 'build/tests'}: report.tsv); the manual's pictures are the English ones")
     source = firmware / ("build/tests/ui_screens" if model == "703" else f"build/tests/ui_screens-{model}")
     out = REPO / "build" / board / "screens"
     out.mkdir(parents=True, exist_ok=True)
