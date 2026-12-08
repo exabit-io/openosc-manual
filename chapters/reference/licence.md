@@ -24,6 +24,10 @@ ArduinoJson 6.21.5 (MIT).
 {{ version }}, built for the {{ board.label }} and run on a computer. None of them is a photograph of an instrument,
 and the readings in them are test values or calculated.
 
+**This edition.** This is edition {{ edition }} of the manual: it describes OpenOSC {{ version }}, and it is the
+manual's revision {{ revision }} for that release.{% if downloads %} The newest edition, the sketches and the list of
+what changed in each edition are published at {{ downloads }}. Look there for corrections before you rely on a page.{% endif %}
+
 **Trademarks.** ZT-703S and ZT-706S are products of ZOYI. OpenOSC is not affiliated with or endorsed by ZOYI.
 
 **How to contribute.** Bug reports, test results from hardware, corrections to the documentation and code are
