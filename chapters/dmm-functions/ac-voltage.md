@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/function.cpp; src:include/openosc/measurement/dmm/function.hpp; src:src/ui/components/meter_summary.cpp; release:v0.23.11; src:src/ui/screens/meter_screen.cpp; src:src/measurement/dmm/decoder.cpp; zoyi:specifications (ZT-706S manual, PDF pp35-36; ZT-703S manual, PDF pp35-36); zoyi:voltage; zoyi:measurement; screenshots dmm-ac-volts !#}
+{#! sources: board:manual.caution_ac; wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/function.cpp; src:include/openosc/measurement/dmm/function.hpp; src:src/ui/components/meter_summary.cpp; release:v0.23.11; src:src/ui/screens/meter_screen.cpp; src:src/measurement/dmm/decoder.cpp; zoyi:specifications (ZT-706S manual, PDF pp35-36; ZT-703S manual, PDF pp35-36); zoyi:voltage; zoyi:measurement; screenshots dmm-ac-volts !#}
 **AC voltage** measures a voltage that keeps changing direction, many times every second. The mains supply in a
 house is AC, and so is the output of many transformers and adapters. "AC" is short for alternating current. The
 reading is still in volts.
@@ -114,8 +114,7 @@ and AC only (page 23).
 
 ::: {.callout .try}
 Read the caution above before you start. Select AC volts, as in {{ ref("dmm-functions/ac-voltage", "How to measure") }}, and
-check the three things in it. Then measure the AC output of a low-voltage transformer or adapter whose output is printed on its label: an AC output below
-25 V, the caution level in {{ ref("safety/mains", "Mains electricity") }}. Never use the mains side, and unplug the USB
+check the three things in it. Then measure the AC output of a low-voltage transformer or adapter whose output is printed on its label: an AC output below {{ board.manual.caution_ac }}, the caution level in {{ ref("safety/mains", "Mains electricity") }}. Never use the mains side, and unplug the USB
 cable first. Compare the reading with the label, and write the two numbers down next to each other.
 :::
 

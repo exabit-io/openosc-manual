@@ -1,4 +1,4 @@
-{#! sources: src:include/openosc/measurement/dmm/voltage_warning.hpp; src:src/application/instruments/meter_voltage_warning.cpp; src:include/openosc/ui/editors/meter_voltage_warning_properties.hpp; src:src/ui/editors/meter_voltage_warning_properties.cpp; src:src/ui/screens/meter_screen.cpp; src:src/application/data_display.cpp;  src:include/openosc/ui/components/function_symbols.hpp; src:locales/en.json; docs/SCPI_DESKTOP.md (Multimeter voltage warning); release:v0.23.7 !#}
+{#! sources: board:manual.caution_dc; board:manual.caution_ac; src:include/openosc/measurement/dmm/voltage_warning.hpp; src:src/application/instruments/meter_voltage_warning.cpp; src:include/openosc/ui/editors/meter_voltage_warning_properties.hpp; src:src/ui/editors/meter_voltage_warning_properties.cpp; src:src/ui/screens/meter_screen.cpp; src:src/application/data_display.cpp;  src:include/openosc/ui/components/function_symbols.hpp; src:locales/en.json; docs/SCPI_DESKTOP.md (Multimeter voltage warning); release:v0.23.7 !#}
 The meter can warn you when a voltage reaches a level you set. A warning sign, a yellow triangle with a black rim,
 appears beside the function sign, and the reading can take a colour of your choice while the warning is on. The
 warning helps you notice a high voltage. It does not show that a point is safe to touch.
@@ -18,20 +18,33 @@ something you did not expect to be high.
    - {{ says("AC threshold") }}: the level for V AC readings.
    - {{ says("Reading color") }}: {{ says("Default") }}, or one of the named colours. Default keeps the colours of the
      current appearance.
-3. Left and right change a threshold by one volt, and up and down by ten volts. A threshold stays between 10 V and 250 V.
+3. Left and right change a threshold in small steps, and up and down in larger ones. A threshold stays between
+   {{ constant("voltage_warning.min_volts") }} V and {{ constant("voltage_warning.max_volts") }} V.
 
 {{ shot("dmm-voltage-warning-row", "The Measurement panel, page three: Voltage warning is selected, and it is set to On.") }}
 
 {{ shot("dmm-voltage-warning", "The Voltage warning panel with its thresholds and the reading colour. The thresholds on this picture are the defaults.") }}
 
-The defaults are on, 60 V DC and 30 V AC, with the reading in its own colour. The panel's keys are the ones of every
+By default the warning is {{ default("panel/meter/voltage-warning/enabled") }}, with a DC threshold of
+{{ default("panel/meter/voltage-warning/voltage-warning-dc") }} and an AC threshold of
+{{ default("panel/meter/voltage-warning/voltage-warning-ac") }}, and the reading colour is
+{{ default("panel/meter/voltage-warning/voltage-warning-color") }}. The panel's keys are the ones of every
 menu: see {{ ref("tour/panels", "How every menu works") }}.
 
 ### When the triangle appears
 
 For a V DC or V AC reading, the triangle appears when the reading reaches its threshold. It stays on until the reading
-falls below 95 per cent of the threshold, so that it does not flicker at the limit. The comparison is of the size of the
+falls below {{ constant("voltage_warning.release_percent") }} per cent of the threshold, so that it does not flicker at the limit. The comparison is of the size of the
 reading, not its sign: a steady voltage of either sign is compared by its size.
+
+A worked example, on paper. The figures are the default DC threshold, {{ default("panel/meter/voltage-warning/voltage-warning-dc") }},
+and the manufacturer's DC caution, {{ board.manual.caution_dc }}. The caution is not a rating: it is the level above which the
+manual says the voltage may cause serious harm. The threshold is higher than the caution. Take a steady voltage between the two,
+reached from zero, of either sign: say 48 V, or minus 48 V. The meter compares its size, 48 V, with the threshold, which is
+higher, so the triangle stays off. The triangle being off does not mean the voltage is below the caution, and nobody should
+measure such a voltage to test the warning. The same holds for AC between {{ board.manual.caution_ac }} and
+{{ default("panel/meter/voltage-warning/voltage-warning-ac") }}.
+
 
 {{ shot("dmm-voltage-warning-reading", "A calculated screen, not a measurement: a reading of minus 12.345 V on DC volts, with the DC threshold at its lowest setting. The triangle shows, because the size of the reading reaches the threshold.") }}
 
