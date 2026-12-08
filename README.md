@@ -23,7 +23,8 @@ python3 tools/build.py --board zt706s                   # web page, A4 PDF, Lett
 python3 tools/build.py --all --release                  # every board; a missing or stale section fails
 ```
 
-Output: `build/<board>/OpenOSC-Manual-<NAME>-v<version>.html`, `-A4.pdf`, `-Letter.pdf` and
+Output: `build/<board>/OpenOSC-Manual-<NAME>-v<edition>.html`, `-A4.pdf`, `-Letter.pdf` (the edition is the OpenOSC
+release and the manual's revision of it, `0.23.19-1`: `editions.yml`, and DESIGN.md "Publishing an edition") and
 `worklist.json`.
 
 The firmware is fetched for you: `tools/openosc.py` clones the OpenOSC release pinned in `openosc.lock`

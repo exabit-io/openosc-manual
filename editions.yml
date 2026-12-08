@@ -1,0 +1,14 @@
+# The editions of the manual, newest first. An edition is numbered the way a Debian package is:
+#
+#     <the OpenOSC release it describes>-<the manual's own revision of it>      0.23.19-1, 0.23.19-2, 0.24.0-1
+#
+# The revision starts at 1 with every OpenOSC release and goes up by one each time the manual for that same
+# release is published again (corrections, new pictures). The cover prints it and the files carry it.
+# `date` is empty until the edition is published: the tag v<version> publishes it (DESIGN.md, "Publishing an
+# edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
+# corrected since the edition before, most important first. It becomes the text of the release on GitHub.
+- version: 0.23.19-1
+  date:
+  changes:
+    - The first published edition, for the ZT-706S and the ZT-703S, each as an A4 and a Letter PDF.
+    - Describes OpenOSC 0.23.19, which its author published as a pre-release of the firmware.
