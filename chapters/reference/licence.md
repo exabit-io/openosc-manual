@@ -28,12 +28,14 @@ and the readings in them are test values or calculated.
 
 **This edition.** This is edition {{ edition }} of the manual: it describes OpenOSC {{ version }}, and it is the
 manual's revision {{ revision }} for that release.{% if downloads %} The newest edition, the sketches and the list of
-what changed in each edition are published at {{ downloads }}. Look there for corrections before you rely on a page.{% endif +%}
+what changed in each edition are published at {{ downloads }}. Look there for corrections before you rely on a page.{% endif %}
+{%- if corrections %} If you find a mistake in this manual, report it at {{ corrections }}, with the edition ({{ edition }}) and
+the page. Do not report it to the OpenOSC project: its author did not write this manual.{% endif +%}
 
 **Trademarks.** ZT-703S and ZT-706S are products of ZOYI. OpenOSC is not affiliated with or endorsed by ZOYI.
 
-**How to contribute.** Bug reports, test results from hardware, corrections to the documentation and code are
-all welcome. The project's contribution guide, on its GitHub page, explains where to ask a question, how to
+**How to contribute.** Bug reports, test results from hardware, corrections to the project's own documentation and code
+are all welcome. The project's contribution guide, on its GitHub page, explains where to ask a question, how to
 report a bug and how to open a pull request.
 {% if board.id == "zt706s" %}
 If you own a ZT-706S, your test reports are especially useful: the maintainer does not own one, and many features
