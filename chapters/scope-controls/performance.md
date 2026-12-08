@@ -31,7 +31,7 @@ The sample rate shown is the highest one. A slower time per division uses a slow
 This manual calls each profile by its two numbers. Its entry in the list reads as the processor clock, then the capture
 rate: the 280/140 profile is {{ says("CPU 280 MHz  ADC 140") }}, and the 200/100 profile is {{ says("CPU 200 MHz  ADC 100") }}. The Run mode row shows
 the processor clock alone.{% if board.observed is defined and board.observed.performance_page is defined %} On one
-ZT-706S, with the 280/140 profile chosen, the row read {{ says(board.observed.performance_page.run_mode) }}.{% endif %}
+ZT-706S, with the 280/140 profile chosen, the row read {{ says(board.observed.performance_page.run_mode) }}.{% endif +%}
 
 ### Change the profile
 
