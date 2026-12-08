@@ -1,4 +1,4 @@
-{#! sources: wiki:Controls (Status bar); wiki:Oscilloscope (memory label); wiki:Multimeter; zoyi:Oscilloscope Mode Main Interface (PDF pp. 8-10); src:src/ui/screens/scope_status.cpp; src:src/ui/application_view.cpp; src:include/openosc/companion/wireless_glyph.hpp; screenshot dmm-vdc; screenshot scope-first-look !#}
+{#! sources: wiki:Controls (Status bar); wiki:Oscilloscope (memory label); wiki:Multimeter; zoyi:Oscilloscope Mode Main Interface (PDF pp. 8-10); src:src/ui/screens/scope_status.cpp; src:src/ui/application_view.cpp; src:include/openosc/companion/wireless_glyph.hpp; src:src/application/instruments/scope_adjustments.cpp; release:v0.23.11; release:v0.23.16; screenshot dmm-vdc; screenshot scope-first-look !#}
 The top line of the screen is the **status bar**. It tells you what the instrument is doing right now:
 whether it is live or frozen, whether the oscilloscope is waiting for a trigger, and what the battery
 is doing. Read it before you read the numbers. This page covers the multimeter and oscilloscope screens.
@@ -54,6 +54,12 @@ Their items differ, so each has its own part below.
   {{ ref("settings/wireless-module", "Wireless Module") }} has been fitted and has answered.
 - **The battery** is at the top right, as on the multimeter. While the battery charges, the icon shows a
   plus sign, and the text modes show {{ says("CHG") }}.
+
+### Pop-ups over the picture
+
+When a key changes a setting, a short pop-up can appear over the picture with the new value. The multimeter and the
+oscilloscope each have their own choice, under {{ menu("Settings", "Display", "Adjustment pop-ups") }}. The choice is
+Off by default. {{ ref("settings/display/adjustment-popups", "Adjustment pop-ups") }} lists the choices.
 
 ### When the word changes
 

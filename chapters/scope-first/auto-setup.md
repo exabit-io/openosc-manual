@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; wiki:Controls; wiki:Settings-Menu; src:src/acquisition/auto_setup.cpp; src:src/application/instruments/auto_setup.cpp; locales/en.json !#}
+{#! sources: wiki:Oscilloscope; wiki:Controls; wiki:Settings-Menu; src:src/acquisition/auto_setup.cpp; src:src/acquisition/auto_setup_vertical.cpp; src:src/application/instruments/auto_setup.cpp; src:src/application/instruments/scope_keys.cpp; src:src/ui/scope/view_zoom.cpp; src:include/openosc/settings/scope_keys.hpp; docs/SCPI_DESKTOP.md; release:v0.23.6; release:v0.23.12; locales/en.json !#}
 Auto Setup is the instrument's own guess at the settings. It looks at a signal it can see, then sets the
 scale and the trigger so that a steady picture fills the screen. You do not need to know the signal
 first. That makes it the quickest way to see something you have never looked at before.
@@ -36,14 +36,19 @@ of the key when it is full. Letting go early cancels the hold.
 
 It changes the settings the picture depends on, so you can see what it chose:
 
-- **Volts per division.** It picks a scale so the signal fits within about three divisions above and below the
-  middle of the grid.
+- **Volts per division.** It picks a scale so the signal fits within about three divisions above and below the middle
+  of the grid. On {{ says("Keep 0 V") }} it instead fits the signal into the room your zero line leaves above and below it.
 - **Time per division.** It picks the smallest time scale in the list that shows at least three waves of the
   signal across the whole grid.
-- **The zero.** It sets each channel's zero afresh: in the middle of the grid, or away from the middle so that a signal riding on a steady voltage fits better.
-- **The trigger.** It sets an edge trigger on the channel it found the signal on. The edge is rising, and
-  the mode is Auto. The level sits in the middle of the signal.
-- **The view.** A successful Auto Setup brings the view back to normal, so any zoom or pan you had is reset.
+- **The zero.** It depends on {{ ref("settings/display/scope-shortcuts/auto-offset", "AUTO vertical offset") }}. On
+  {{ says("Auto") }}, the default, it sets each channel's zero afresh: in the middle of the grid, or away from the middle
+  so that a signal riding on a steady voltage fits better. On {{ says("Keep 0 V") }}, each channel keeps its zero line
+  where you placed it, and Auto Setup changes only the volts per division around that line.
+- **The trigger.** It sets an edge trigger on the channel it found the signal on, and the mode is Auto. The level sits
+  in the middle of the signal. The slope is kept: an edge trigger on the falling slope stays falling. A trigger of another
+  kind, such as a pulse-width trigger, becomes an edge trigger with a rising slope.
+- **The view.** A successful Auto Setup brings the view back to normal. The pan is reset, and the zoom is reset too,
+  unless {{ ref("settings/display/scope-shortcuts/keep-scope-zoom", "Keep zoom") }} is on.
 
 Read the scale on the first card at the bottom left, as shown in
 {{ ref("scope-first/what-it-shows", "What the grid means") }}.
