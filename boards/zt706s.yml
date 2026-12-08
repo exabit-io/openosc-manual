@@ -10,14 +10,18 @@ status: >-                   # wiki: Supported-Devices
 # Printed on the notice page after the cover (templates/notice.html): keep it true.
 manual_tested: >-
   Only a few of its steps were tried on a real ZT-706S. Where the text gives something that was seen on an instrument, it says so.
-# Where the manufacturer offers its own firmware and manual. The owner, 2026-12-08: "the official factory
-# website"; the page's title is "Product Downloads - zotektools" (fetched the same day). The manufacturer's
-# manual names no website. That day the list had a row ZT-706S with two files: a user manual, and a firmware
+# Where the manufacturer offers its own firmware and manual. ZOYI UK's page "Official ZOYI UK Stores"
+# (named_by, read 2026-12-08) has a card "ZOYI Factory Website: Visit the official ZOYI / Zotek factory
+# website ... Official manufacturer website" whose button leads to https://zotektools.com/. The download
+# page is that site's Support page, titled "Product Downloads - zotektools". The manufacturer's manual
+# itself names no website. The owner found both pages and sent screenshots of them. That day the list had a row ZT-706S with two files: a user manual, and a firmware
 # file whose name ends in .ZTK (ZOYI-706S-FW-V1631.ZTK, dated 2026-09-23). The file's name carries its
 # version and will change: the text names the page and the row, never the file.
 factory:
   downloads: "https://zotektools.com/?support/"
   downloads_title: "Product Downloads"
+  site: "https://zotektools.com/"
+  named_by: "https://zoyi.co.uk/content/9-official-stores"   # ZOYI UK, "Official ZOYI UK Stores"
   row: "ZT-706S"
   firmware_listed: true                          # a .ZTK file was seen in this model's row
 dmm:

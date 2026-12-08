@@ -10,13 +10,17 @@ status: >-                   # wiki: Supported-Devices
 # Printed on the notice page after the cover (templates/notice.html): keep it true.
 manual_tested: >-
   None of its steps was tried on a real ZT-703S by the people who wrote it.
-# Where the manufacturer offers its own firmware and manual. The owner, 2026-12-08: "the official factory
-# website"; the page's title is "Product Downloads - zotektools" (fetched the same day). The manufacturer's
-# manual names no website. That day the list had a row ZT-703S marked "2 files"; nobody opened it, so what
+# Where the manufacturer offers its own firmware and manual. ZOYI UK's page "Official ZOYI UK Stores"
+# (named_by, read 2026-12-08) has a card "ZOYI Factory Website: Visit the official ZOYI / Zotek factory
+# website ... Official manufacturer website" whose button leads to https://zotektools.com/. The download
+# page is that site's Support page, titled "Product Downloads - zotektools". The manufacturer's manual
+# itself names no website. The owner found both pages and sent screenshots of them. That day the list had a row ZT-703S marked "2 files"; nobody opened it, so what
 # the two files are is not known here (the ZT-706S row held a user manual and a .ZTK firmware file).
 factory:
   downloads: "https://zotektools.com/?support/"
   downloads_title: "Product Downloads"
+  site: "https://zotektools.com/"
+  named_by: "https://zoyi.co.uk/content/9-official-stores"   # ZOYI UK, "Official ZOYI UK Stores"
   row: "ZT-703S"
   firmware_listed: false                         # the row was seen, its files were not
 dmm:
