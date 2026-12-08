@@ -43,7 +43,7 @@ generator goes on last.
 5. Clip the channel 2 probe to the collector row. Clip the channel 1 probe to the free row where the signal enters R1.
    Clip both ground clips to the ground row.
 6. Connect the battery: its red wire to the +9 V rail and its black wire to the ground row.
-7. Last of all, connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its
+7. Last of all, connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its
    signal to the point marked GEN, its ground to the ground row.
 
 ### Measure it

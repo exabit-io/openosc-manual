@@ -17,13 +17,13 @@ You also need both probes.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}. Take the supply away before you push a part in or move a wire: see
+How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}. Take the supply away before you push a part in or move a wire: see
 {{ ref("practice/building#safe", "Stay safe while you build") }}.
 
 1. Push **R1** into the breadboard with its two legs in two different rows.
 2. Put one leg of **C1** into the row where one leg of R1 is. Put its other leg into a free row. That
    free row is the ground of this circuit.
-3. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of R1, the one not in C1's row.
+3. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of R1, the one not in C1's row.
 4. Clip the channel 1 probe to the leg of R1 where the generator is. Clip the channel 2 probe to the
    row where R1 and C1 meet.
 5. Clip **both** ground clips to the ground row.

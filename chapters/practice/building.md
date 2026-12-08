@@ -17,7 +17,7 @@ in this chapter.
 
 ### Find which holes are joined
 
-Most holes on a breadboard are joined in short runs, and the long rows at the edges carry the supply and the ground.
+{{ place("holes") }}Most holes on a breadboard are joined in short runs, and the long rows at the edges carry the supply and the ground.
 The pattern is not the same on every board, and a split rail or a gap in the wrong place spoils a circuit. So test your
 own board before you trust it.
 
@@ -54,7 +54,7 @@ first, and check it with the continuity function before any supply is connected.
 
 ### Connect the generator
 
-The generator's output is not a socket. Under the rubber cover beside the USB socket are two bare metal terminals.
+{{ place("generator") }}The generator's output is not a socket. Under the rubber cover beside the USB socket are two bare metal terminals.
 {% if board.markings.generator is defined %}The cover is marked {{ board.markings.generator }} and USB.
 {% endif %}Nothing plugs in. The signal terminal is
 {{ board.generator_terminals.signal }}, and the ground terminal is {{ board.generator_terminals.ground }}. A probe's hook
@@ -82,7 +82,7 @@ Connect nothing else to the generator's output, ever.
 
 ### The small computer board
 
-Some circuits here use a small computer board, an Arduino Uno or Nano. Both have the same pins. A Nano sits in the
+{{ place("board") }}Some circuits here use a small computer board, an Arduino Uno or Nano. Both have the same pins. A Nano sits in the
 breadboard, across the centre gap, with its pins in the rows. A Uno does not fit a breadboard, so it stands beside it,
 and you reach its pins with jumper wires from its sockets. Either way, run it from a USB power bank while you measure,
 not from a computer. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} before you connect a
@@ -135,7 +135,7 @@ steps say otherwise:
 3. Put the wires in one at a time, and check each against the drawing.
 4. Join the ground row. Put the generator's ground and the probes' ground clips on it.
 5. Check every wire against the drawing once more.
-6. Connect the supply last, and only the one the drawing shows. A battery: its red wire to the rail for +9 V, its black
+6. {{ place("supply") }}Connect the supply last, and only the one the drawing shows. A battery: its red wire to the rail for +9 V, its black
    wire to the ground row. The small computer board: its USB cable to the power bank. The generator: its signal lead to
    the point marked GEN.
 7. With a battery, measure the +9 V rail: select DC volts as in {{ ref("dmm-first/battery#check", "Measure a battery") }},

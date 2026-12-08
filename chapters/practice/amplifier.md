@@ -20,7 +20,7 @@ and the collector, from left to right. Other transistors have other pins: check 
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
 
 1. Push **Q1** into the breadboard with its three legs in three different rows: the emitter, the base and the
    collector.
@@ -31,7 +31,7 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
    from the input row to the ground row.
 6. Push **C1** in with its plus leg in the base row and its minus leg in the input row. C1 is an electrolytic:
    its plus leg is the longer one.
-7. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of R5.
+7. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of R5.
 8. Clip the channel 1 probe to the input row, where R5, R6 and C1 meet. Clip the channel 2 probe to the
    collector row. Clip **both** ground clips to the ground row.
 9. Connect the battery last: its red wire to the supply row, and its black wire to the ground row.

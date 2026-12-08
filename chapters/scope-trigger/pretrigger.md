@@ -44,8 +44,8 @@ once.
   not change, and the arrow keys' message ends in "for RUN". But after a finished Single,
   changing {{ says("Pretrigger") }} as a number in the trigger panel arms the oscilloscope again, and
   the next trigger replaces your picture. Save it first.
-- **The display is rolling.** {{ ref("scope-controls/roll", "Roll") }} has no trigger point to move. Roll needs RUN, Rolling
-  set to {{ says("Auto") }}, the edge trigger in {{ says("Auto") }}, and a timebase of {{ constant("roll.from_ms_per_div") }} ms per division or
+- **The display is rolling.** {{ ref("scope-controls/roll", "Roll") }} has no trigger point to move. Roll needs the scope running (the top line not {{ says("STOP") }}),
+  {{ says("Rolling") }} set to {{ says("Auto") }}, the edge trigger in {{ says("Auto") }}, and a timebase of {{ constant("roll.from_ms_per_div") }} ms per division or
   slower. The message reads {{ says("Pretrigger: not in Roll") }}.
 - **The triangle is not where you expect.** If you have moved or zoomed the picture sideways, the
   trigger point moves with it, and it can be off the edge of the screen. Hold {{ key("F2") }} to

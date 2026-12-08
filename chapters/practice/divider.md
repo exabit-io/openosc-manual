@@ -32,7 +32,7 @@ battery must not be connected, and no current may flow through the resistor.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
 
 1. Push **R1** into the breadboard, with one leg in one row and the other leg in a second row. Call the
    second row B.
@@ -66,7 +66,7 @@ row "for the variations" of the parts list in place of **R1**.
    {{ ref("practice/building#safe", "Stay safe while you build") }}.
 2. Remove **R1** and measure the variations resistor on its own, as in the first steps above. Then push it in where
    **R1** was.
-3. Connect the battery last, as in {{ ref("practice/building", "How to build a circuit") }}: its red wire to the free leg of **R1**,
+3. Connect the battery last, as in {{ ref("practice/building#supply", "How to build a circuit") }}: its red wire to the free leg of **R1**,
    and its black wire to the free leg of **R2**.
 4. Select the millivolt function, as in {{ ref("dmm-functions/millivolts", "Millivolts") }}: the top left reads {{ says("DC") }}, the
    unit is {{ says("mV") }}, and the hint reads {{ says("COM+V") }}. Put the test leads back: the red on row B and the black on row C.

@@ -27,7 +27,7 @@ the computer and from the power bank.
    not push it in until you know which leg is which.
 2. Push the receiver into the breadboard with its legs in three different rows: one for the output, one for the ground
    and one for the supply.
-3. Put the board in place, as {{ ref("practice/building", "How to build a circuit") }} describes. Join its 5V pin to the
+3. Put the board in place, as {{ ref("practice/building#board", "How to build a circuit") }} describes. Join its 5V pin to the
    supply row and its GND pin to the ground row.
 4. Select {{ says("DC voltage") }} and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Check that
    the supply row and the ground row read close to 0 V. Then put **C1** between the supply row and the ground row, close to the receiver.

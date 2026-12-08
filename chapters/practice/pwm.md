@@ -13,18 +13,18 @@ takes to settle, and why the high and low levels must be measured before the ste
 
 {{ bom("pwm") }}
 
-You also need both probes. How the generator joins the circuit is in {{ ref("practice/building", "How to build a circuit") }}.
+You also need both probes. How the generator joins the circuit is in {{ ref("practice/building#generator", "How to build a circuit") }}.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
 
 1. Push **R1** into the breadboard with its two legs in two different rows. Call the row of its left leg
    the input row, and the row of its right leg the middle row.
 2. Push **C1** into the breadboard with its plus leg in the middle row and its minus leg in the ground row.
    **C1** is an electrolytic capacitor, and it must go in this way round. The leg beside the stripe on its
    side is minus. Reversed, it can be damaged, so check the stripe before you switch on.
-3. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
+3. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
 4. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
 5. Clip **both** ground clips to the ground row.
 
@@ -55,7 +55,7 @@ guide, and check them against your own parts.
    {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Single") }}. Set the time per
    division so that the climb, which takes about {{ c.five_tau }}, fits across the screen. Then empty C1. Follow the
    steps in {{ ref("practice/building#safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold a
-   resistor of {{ c.drain_r }} across C1 for {{ c.drain }}, and check with DC volts that C1 reads close to 0 V. Select DC
+   resistor of {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and check with DC volts that C1 reads close to 0 V. Select DC
    volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Take the resistor away.
    Then press {{ key("MODE") }} to go back to the scope: the meter captures nothing, so the event is made on the scope. Read
    the top line. If it reads {{ says("SGL WAIT") }}, the scope is armed. If it reads {{ says("SINGLE") }} or {{ says("STOP") }},
@@ -96,7 +96,7 @@ guide, and check them against your own parts.
 - **C1 is warm, or smells.** At once, unclip the generator's signal lead from the circuit: switching the output off is not
   enough. Do not touch C1 until it has cooled. Then follow the steps in
   {{ ref("practice/building#safe", "Stay safe while you build") }}. Where they say to hold a resistor across a capacitor, hold one of
-  {{ c.drain_r }} across C1 for {{ c.drain }}, and check with DC volts that it reads close to 0 V. It is probably the wrong way
+  {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and check with DC volts that it reads close to 0 V. It is probably the wrong way
   round, so check its stripe before you start again.
 
 ::: {.callout .try}

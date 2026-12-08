@@ -19,7 +19,7 @@ The LM358 holds two op-amps; this circuit uses one. Leave the other safe, as ste
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
 
 1. Push the LM358 across the gap in the breadboard, with its notch at the top. Pin 1 is at the top left and
    pin 4 at the bottom left. Pin 8 is at the top right.
@@ -31,7 +31,7 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
    input row.
 5. Push **R2** from pin 1 to pin 2. Push **R1** from pin 2 to a free row, and **C2** from that row to the ground
    row, with its plus leg in R1's row.
-6. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of R5.
+6. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of R5.
 7. Clip the channel 1 probe to the input row, where R5, R6 and C1 meet. Clip the channel 2 probe to pin 1.
    Clip **both** ground clips to the ground row.
 8. Leave the second op-amp safe: join pin 7 to pin 6, and join pin 5 to the bias row. Its output then follows

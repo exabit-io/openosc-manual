@@ -16,7 +16,7 @@ You also need the multimeter and its two test leads. The oscilloscope's probes a
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
 
 1. Push **RV1** into the breadboard, with each of its three legs in a different row. The middle leg is the wiper: the
    arrow in the drawing points to it. Either outer leg can be the top, the one that **R1** joins. The other outer leg

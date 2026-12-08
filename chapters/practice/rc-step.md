@@ -12,7 +12,7 @@ through the resistor, and its voltage rises along a curve.
 {{ bom("rc-step") }}
 
 You also need both probes. How the generator and the probes join
-the breadboard is in {{ ref("practice/building", "How to build a circuit") }}.
+the breadboard is in {{ ref("practice/building#holes", "How to build a circuit") }}.
 
 ::: {.callout .safety}
 Do not apply any external voltage to the signal generator output port. Unplug the USB cable before you start, as
@@ -32,7 +32,7 @@ the ground of the oscilloscope probe (manufacturer's manual, page 28).
    {{ says("COM+V") }}, and the unit at the top right is F.
 2. Push **R1** into the breadboard, with one leg in row A and the other in row B.
 3. Push **C1** in with one leg in row B and the other in row C, the ground row.
-4. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the
+4. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the
    point marked GEN, its ground to the ground row. The point marked GEN is row A, the free leg of **R1**.
 5. Clip the channel 1 probe to the point marked GEN. Clip the channel 2 probe to row B, where R1 and C1 meet.
    Set the switch as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
@@ -122,7 +122,7 @@ much.
 
 ::: {.callout .try}
 Replace **R1** with a larger resistor from the resistor pack. First follow the steps in
-{{ ref("practice/building", "Stay safe while you build") }}: unclip the generator's signal lead, hold another resistor of
+{{ ref("practice/building#safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold another resistor of
 {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and select DC volts and check the three things in
 {{ ref("dmm-first/battery#check", "Measure a battery") }} before you check that C1 reads close to 0 V. Then change R1, connect
 the generator last, and work out the new time constant first, before you measure the time to reach

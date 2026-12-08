@@ -23,7 +23,7 @@ round.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
 
 1. Push **R1** in with one leg in row A and the other in row B. Row A is where the battery's red wire goes.
 2. Push **C1** in with its plus leg, the one not beside the stripe, in row B, and its minus leg in row C, the ground
@@ -90,7 +90,7 @@ may end a little lower than the table, and it may arrive a little sooner.
 
 ::: {.callout .try}
 Replace **R1** with a smaller resistor from the resistor pack in the shopping list. First follow the steps in
-{{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect the battery, hold the button for {{ c.drain }}, which
+{{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect the battery, hold the button for at least {{ c.drain_wait }}, which
 puts R2 across C1 and empties it. Then select DC volts and check the three things in
 {{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that the reading is close to 0 V. Then change R1, and connect the
 battery last. Predict whether the reading reaches half the battery's voltage sooner or later, and then measure it.

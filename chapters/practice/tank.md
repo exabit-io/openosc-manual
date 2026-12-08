@@ -14,11 +14,11 @@ coil has wire resistance, which lowers and widens the peak.
 
 {{ bom("tank") }}
 
-You also need both probes. How the generator joins the circuit is in {{ ref("practice/building", "How to build a circuit") }}.
+You also need both probes. How the generator joins the circuit is in {{ ref("practice/building#generator", "How to build a circuit") }}.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}. The coil
+How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}. The coil
 has two wire leads, one at each end. Before you fit a part, follow {{ ref("practice/building#safe", "Stay safe while you build") }}:
 no supply connected and the generator's signal lead unclipped.
 
@@ -32,7 +32,7 @@ no supply connected and the generator's signal lead unclipped.
 3. Push one lead of **L1** into the middle row and the other into the ground row.
 4. Push the two legs of **C1** the same way: one into the middle row, one into the ground row. **C1** is a
    ceramic capacitor, so either way round is right.
-5. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
+5. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
 6. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
 7. Clip **both** ground clips to the ground row.
 

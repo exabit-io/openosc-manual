@@ -15,7 +15,7 @@ You also need both probes and the multimeter.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}. Take the supply away
+How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}. Take the supply away
 before you push a part in or move a wire: see {{ ref("practice/building#safe", "Stay safe while you build") }}.
 
 1. Push **C2** into the breadboard with its two legs in two different rows. Its plus leg is the one toward the
@@ -25,7 +25,7 @@ before you push a part in or move a wire: see {{ ref("practice/building#safe", "
    free row.
 4. Push **R1** from the output row to the ground row, and **C1** from the output row to the ground row. C1 is
    ceramic: it has no plus side.
-5. Connect the generator to the circuit as in {{ ref("practice/building", "How to build a circuit") }}: its signal to
+5. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to
    the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of C2, the plus one.
 6. Clip the channel 1 probe to the input row, and the channel 2 probe to the output row. Clip **both** ground clips
    to the ground row.
