@@ -122,6 +122,7 @@ against them: `{#! sources: wiki:Multimeter; src:src/ui/settings/catalog.cpp; sc
 | `{{ says("HOLD") }}` | text exactly as the screen shows it |
 | `{{ shot("dmm-vdc", "Caption.") }}` | a numbered screenshot from `shots.yml` |
 | `{{ ref("dmm-first/battery", "Measure a battery") }}` | a link to a section (`chapter/section`) or chapter; the PDF adds the page |
+| `{% if board.front_panel is defined %}{{ front("The front of the instrument.") }}{% endif %}` | our own drawing of the front: screen, keys and jacks with the words on the case, from the board file. Only the ZT-706S has one: nobody on the manual has seen the front of a ZT-703S |
 | `{{ place("save") }}` and `{{ ref("scope-bode/run#save", "Save the sweep") }}` | a link to a place inside a section: `place()` marks it at the start of a step or paragraph and prints nothing. Use it when the step is more than a page after the section's heading, so that the page the PDF prints is the right one |
 | `{{ board.label }}`, `{{ board.dmm.counts_text }}` | a fact from `boards/<board>.yml` |
 | `{% if board.id == "zt706s" %} ... {% endif %}` | text for one board only |
