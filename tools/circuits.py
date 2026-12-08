@@ -521,14 +521,57 @@ def supply(d, elm, at, text="+9 V"):
     d += elm.Vdd().at(at).label(text, ofst=0.25)
 
 
+def _outer_plates(part):
+    """The middles of a drawn battery's two outer plates, the long one first, read from the lines that were drawn."""
+    plates = []
+    for segment in part.segments:
+        if len(getattr(segment, "path", ())) != 2:  # a plate is one straight line; the leads have a gap in them
+            continue
+        (ax, ay), (bx, by) = (part.transform.transform(point) for point in segment.path)
+        plates.append((math.hypot(bx - ax, by - ay), ((ax + bx) / 2, (ay + by) / 2)))
+    if len(plates) != 4:
+        raise SystemExit("circuits: the battery symbol is no longer four plates: read _outer_plates again")
+    def distance(a, b): return math.hypot(a[0] - b[0], a[1] - b[1])
+    first = min(plates, key=lambda plate: distance(plate[1], part.start))
+    last = min(plates, key=lambda plate: distance(plate[1], part.end))
+    if abs(first[0] - last[0]) < 1e-6:
+        raise SystemExit("circuits: the battery symbol's outer plates are the same length: plus cannot be told from minus")
+    return (first[1], last[1]) if first[0] > last[0] else (last[1], first[1])
+
+
+def cell(d, elm, t, heading, length, plus, at=None, text=None, signs=True):
+    """BT1. Every battery in every drawing comes from here, so that they cannot disagree: the long outer plate
+    is the plus terminal. `heading` is the way it is drawn ("up", "down", "right"), and `plus` is the end that
+    the circuit uses as plus: "start" or "end". The plus and minus signs are put beside the plates that were
+    drawn, the plus beside the long one, and the build stops if that is not the end the circuit asked for."""
+    part = elm.Battery()
+    if at is not None:
+        part = part.at(at)
+    part = getattr(part, heading)().length(length)
+    if plus == "end":  # the symbol's own long plate is at its start
+        part = part.reverse()
+    d += part.label(text or label(t, "BT1"), **({"loc": "bottom"} if text else {}))
+    long_plate, short_plate = _outer_plates(part)
+    wanted = part.start if plus == "start" else part.end
+    other = part.end if plus == "start" else part.start
+    if math.hypot(long_plate[0] - wanted[0], long_plate[1] - wanted[1]) > math.hypot(long_plate[0] - other[0], long_plate[1] - other[1]):
+        raise SystemExit(f"circuits: a battery is drawn with its long plate away from its plus end (heading {heading}, plus at its {plus})")
+    if signs:
+        middle = ((part.start[0] + part.end[0]) / 2, (part.start[1] + part.end[1]) / 2)
+        span = math.hypot(long_plate[0] - short_plate[0], long_plate[1] - short_plate[1])
+        ux, uy = (long_plate[0] - short_plate[0]) / span, (long_plate[1] - short_plate[1]) / span  # towards plus
+        sx, sy = (0.45, 0) if abs(uy) > abs(ux) else (0, 0.5)  # beside an upright battery, above a lying one
+        d += elm.Label().at((middle[0] + 0.75 * ux + sx, middle[1] + 0.75 * uy + sy)).label("+", fontsize=13)
+        d += elm.Label().at((middle[0] - 0.75 * ux + sx, middle[1] - 0.75 * uy + sy)).label("−", fontsize=13)
+    return part
+
+
 def battery(d, elm, t, at, decoupling=None):
     """The battery, drawn beside the circuit: plus to every +9 V symbol, minus to every ground symbol.
     `decoupling` names a small capacitor that sits across the supply, close to the chip."""
     d += (top := elm.Dot().at(at))
     supply(d, elm, top.center)
-    d += elm.Battery().down().length(3).reverse().label(label(t, "BT1"))
-    d += elm.Label().at((at[0] + 0.45, at[1] - 0.75)).label("+", fontsize=13)
-    d += elm.Label().at((at[0] + 0.45, at[1] - 2.25)).label("−", fontsize=13)
+    cell(d, elm, t, "down", 3, plus="start")  # it starts at the +9 V symbol
     d += elm.Ground()
     if decoupling:
         d += elm.Line().at(top.center).right().length(2.2)
@@ -537,15 +580,13 @@ def battery(d, elm, t, at, decoupling=None):
 
 
 def draw_divider(d, elm, t):
-    d += (cell := elm.Battery().up().length(6).reverse().label(label(t, "BT1")))
-    d += elm.Label().at((cell.start[0] + 0.45, cell.start[1] + 3.75)).label("+", fontsize=13)
-    d += elm.Label().at((cell.start[0] + 0.45, cell.start[1] + 2.25)).label("−", fontsize=13)
+    source = cell(d, elm, t, "up", 6, plus="end")
     d += elm.Line().right().length(3)
     d += elm.Resistor().down().label(label(t, "R1"))
     d += (middle := elm.Dot())
     d += elm.Resistor().down().label(label(t, "R2"))
     d += (bottom := elm.Dot())
-    d += elm.Line().left().tox(cell.start)
+    d += elm.Line().left().tox(source.start)
     d += elm.Line().at(middle.center).right().length(2)
     tap(d, elm, "red lead\n(VΩHz jack)", "right", RED)
     d += elm.Line().at(bottom.center).right().length(2)
@@ -558,9 +599,7 @@ def _long_leg(d, elm, plus_end, dx, dy):
 
 
 def draw_led(d, elm, t):
-    d += (cell := elm.Battery().up().length(4).reverse().label(label(t, "BT1")))
-    d += elm.Label().at((cell.start[0] + 0.45, cell.start[1] + 2.75)).label("+", fontsize=13)
-    d += elm.Label().at((cell.start[0] + 0.45, cell.start[1] + 1.25)).label("−", fontsize=13)
+    source = cell(d, elm, t, "up", 4, plus="end")
     d += elm.Line().right().length(1)
     d += elm.Resistor().right().label(label(t, "R1"))
     d += elm.Line().right().length(1.2)
@@ -570,7 +609,7 @@ def draw_led(d, elm, t):
     d += elm.Line().right().length(1.2)
     d += (light := elm.LED().down().length(4).label(label(t, "D1"), "bottom"))
     _long_leg(d, elm, light.start, -1.2, -1.3)
-    d += elm.Line().left().tox(cell.start)
+    d += elm.Line().left().tox(source.start)
 
 
 def _source(d, elm):
@@ -935,22 +974,14 @@ def draw_glitch(d, elm, t):
     tap(d, elm, "CH1", "right")
 
 
-def _cell(d, elm, t, height):
-    """The battery as a part of a multimeter circuit's loop, with its plus and minus marked."""
-    d += (cell := elm.Battery().up().length(height).reverse().label(label(t, "BT1")))
-    d += elm.Label().at((cell.start[0] + 0.45, cell.start[1] + height / 2 + 0.75)).label("+", fontsize=13)
-    d += elm.Label().at((cell.start[0] + 0.45, cell.start[1] + height / 2 - 0.75)).label("−", fontsize=13)
-    return cell
-
-
 def draw_slow_rc(d, elm, t):
-    cell = _cell(d, elm, t, 4)
+    source = cell(d, elm, t, "up", 4, plus="end")
     d += elm.Line().right().length(1)
     d += elm.Resistor().right().label(label(t, "R1"))
     d += (node := elm.Dot())
     d += elm.Capacitor(polar=True).down().length(4).label(label(t, "C1"), "bottom", ofst=0.35)
     d += (foot := elm.Dot())
-    d += elm.Line().left().tox(cell.start)
+    d += elm.Line().left().tox(source.start)
     # The button across the capacitor empties it, through R2.
     d += elm.Line().at(node.center).right().length(3.2)
     d += (second := elm.Dot())
@@ -965,12 +996,12 @@ def draw_slow_rc(d, elm, t):
 
 
 def draw_pot(d, elm, t):
-    cell = _cell(d, elm, t, 5)
+    source = cell(d, elm, t, "up", 5, plus="end")
     d += elm.Line().right().length(0.6)
     d += elm.Resistor().right().label(label(t, "R1"))
     d += (pot := elm.Potentiometer().down().length(5).label(label(t, "RV1"), "top"))
     d += (foot := elm.Dot())
-    d += elm.Line().left().tox(cell.start)
+    d += elm.Line().left().tox(source.start)
     d += elm.Line().at(pot.tap).right().length(1.6)
     tap(d, elm, "red lead\n(VΩHz jack)", "right", RED)
     d += elm.Line().at(foot.center).right().length(2.6)
@@ -1025,7 +1056,7 @@ def draw_symbols(d, elm, t):
     y = -5.6
     d += elm.BjtNpn(circle=True).at((0.6, y)).right().label("transistor", "bottom", ofst=(0, -0.5))
     d += elm.Button().at((5.2, y)).right().label("push button", "bottom")
-    d += elm.Battery().at((10.4, y)).right().reverse().label("battery: the long\nline is plus", "bottom")
+    cell(d, elm, t, "right", 3, plus="end", at=(10.4, y), text="battery: the long\nline is plus")
     y = -8.8
     d += elm.Vdd().at((1.2, y - 0.6)).label("+9 V", ofst=0.25)
     d += elm.Label().at((1.2, y - 1.2)).label("to the battery's\nred wire", "bottom")
