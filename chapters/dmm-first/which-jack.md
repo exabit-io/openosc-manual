@@ -59,8 +59,8 @@ meter telling you where the red lead has to go:
 - {{ says("COM+10A") }}: the red lead goes in the 10A jack. Current functions only.
 - {{ says("COM+mA") }}: the red lead goes in the mA jack. Current functions only.
 
-If the hint and the lead do not agree, stop and move the lead. Then read the function at the top left and in
-the bottom row again before you connect to a circuit.
+If the hint and the lead do not agree, stop and move the lead. Then read the function at the top left, the unit
+and the hint again before you connect to a circuit.
 
 ::: {.callout .safety}
 The current jacks have their own rules, including the limits for each one. Read
@@ -77,14 +77,15 @@ After any current measurement, move the red lead back to the V jack before you d
 - **The reading is in the wrong unit or makes no sense.** Check the function first: the top left shows the
   kind of measurement (a large AC or DC, a zigzag for resistance, a speaker for continuity), and the bottom
   row shows which group is active.
-- **The hint shows a jack you do not have the lead in.** Take the probes off the circuit first. Then move the lead to
-  the jack the hint names, or change the function to match the lead.
+- **The hint shows a jack you do not have the lead in.** Take the probes off the circuit first. If the function would be continuity, resistance, diode or
+  capacitance, disconnect the supply first and check with DC volts, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+  Then move the lead to the jack the hint names, or change the function to match the lead.
 - **{{ says("OL") }} on the screen.** The value is beyond what the meter can measure in this function. This is
   not a fault by itself; see {{ ref("dmm-tools/ranges", "Auto and manual range") }}.
 
 ::: {.callout .try}
-Put the red lead in the V jack and press {{ key("F1") }} until DC shows. Then press {{ key("F1") }} again and watch the
-top left change to AC. Press {{ key("F4") }} until the unit reads millivolts. Put the lead back on
+Put the red lead in the V jack and press {{ key("F1") }} until DC shows with the unit V and the hint reads {{ says("COM+V") }}.
+Then press {{ key("F1") }} again and watch the top left change to AC. Press {{ key("F4") }} until the unit reads millivolts. Put the lead back on
 V when you are done, and check the hint once more.
 :::
 

@@ -22,8 +22,9 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 
 1. Push **R1** into the breadboard, with one leg in row A and the other in row B.
 2. Push the LED in with its anode, the leg away from the flat side, in row C. Its cathode, on the flat side, goes into
-   row D. If in doubt, test the LED alone with the diode test, with the battery disconnected, as in
-   {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
+   row D. If in doubt, test the LED alone with the diode test, as in
+   {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}. Before you select the diode test, the battery
+   must be disconnected and the points checked with DC volts, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
 3. Leave rows B and C apart for now. With that gap open, no current flows and the LED stays dark.
 4. Connect the battery last. Its red wire goes to row A, the free leg of **R1**, and its black wire to row D, the
    cathode of **D1**.
@@ -38,11 +39,12 @@ be damaged.
 The current is measured in series, so the circuit has to be opened where the meter goes. Read
 {{ ref("safety/current-jacks", "Measuring current safely") }} before you start.
 
-1. Disconnect the battery's red wire from row A.
+1. Disconnect the battery: its red wire from row A. Then select DC volts and check that rows B and C read close to 0 V, as
+   in {{ ref("practice/building#safe", "Stay safe while you build") }}.
 2. Plug the black lead into COM and the red lead into the mA jack, as in
    {{ ref("dmm-first/which-jack", "Which jack, which function") }}. Press {{ key("F3") }} for current, then
    {{ key("F4") }} for the mA jack, as in {{ ref("dmm-functions/current", "Current") }}. The top left shows
-   {{ says("DC") }}, and the hint reads {{ says("COM+mA") }}. The current here is far below what the mA jack is built
+   {{ says("DC") }}, the unit is {{ says("mA") }}, and the hint reads {{ says("COM+mA") }}. The current here is far below what the mA jack is built
    for. What each jack takes is in {{ ref("safety/limits", "What the inputs can take") }}.
 3. Touch the red test lead to row B and the black test lead to row C. Together they close the gap, and the current
    now runs through the meter.
@@ -66,10 +68,12 @@ current through it. A lower drop gives a higher current, so your reading will di
 
 To measure the drop, first close the gap with a jumper wire between rows B and C, so that the loop is whole again.
 Then reconnect the battery's red wire to row A, with the red lead in VΩHz. The LED lights. Set DC volts as in
-{{ ref("dmm-functions/dc-voltage", "DC voltage") }}, and touch the red test lead to row C, the anode, and the black
+{{ ref("dmm-first/battery#check", "Measure a battery") }} (the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, the hint reads
+{{ says("COM+V") }}), and touch the red test lead to row C, the anode, and the black
 test lead to row D, the cathode. The reading is the LED's forward drop. Then disconnect the battery and take the jumper
 wire out. Do not use the diode test on the circuit
-while the battery is connected. Use it on the LED alone, with the battery disconnected, as in
+while the battery is connected. Use it on the LED alone, with the battery disconnected and checked as in
+{{ ref("practice/building#safe", "Stay safe while you build") }}. For the test, see
 {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
 
 ### When it goes wrong
@@ -77,16 +81,17 @@ while the battery is connected. Use it on the LED alone, with the battery discon
 - **The LED stays dark.** Check its direction first. The flat side goes to row D, toward the battery's negative
   side. Then check the battery and the gap: the test leads must touch rows B and C.
 - **The reading is zero, or the screen shows no current.** The gap is open, or the red lead is in the wrong jack. The
-  screen names the jacks in use, as in {{ ref("dmm-first/which-jack", "Which jack, which function") }}.
+  hint at the top of the screen names the jacks in use, as in {{ ref("dmm-first/which-jack", "Which jack, which function") }}.
 - **The current jack stops giving a reading.** Its fuse may have blown. Read
   {{ ref("safety/current-jacks", "If a fuse has blown") }}.
 - **The battery is shorted through the meter.** A red lead in the mA jack across the battery is a short through the
   fuse. Move the red lead back to the VΩHz jack before you touch the battery.
 - **The current is much larger than you expect.** The resistor is missing. Without it nothing limits the current,
-  and the fuse is at risk. Put **R1** back before you measure again.
+  and the fuse is at risk. Disconnect the battery, check with DC volts that the points you will touch read close to 0 V,
+  put **R1** back, and connect the battery last. See {{ ref("practice/building#safe", "Stay safe while you build") }}.
 
 ::: {.callout .try}
-Replace **R1** with a larger resistor from the resistor pack in the shopping list. A smaller one would let more
+Disconnect the battery and check with DC volts first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Then replace **R1** with a larger resistor from the resistor pack in the shopping list. A smaller one would let more
 current through the LED. Before you measure, work out the new current: the battery's voltage less the LED's forward
 drop, divided by the new resistance. Then measure it with the same setting.
 :::

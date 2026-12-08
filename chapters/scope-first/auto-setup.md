@@ -36,8 +36,8 @@ of the key when it is full. Letting go early cancels the hold.
 
 It changes the settings the picture depends on, so you can see what it chose:
 
-- **Volts per division.** It picks a scale so the signal fits within about three divisions above and below the middle
-  of the grid. On {{ says("Keep 0 V") }} it instead fits the signal into the room your zero line leaves above and below it.
+- **Volts per division.** It picks a scale so the signal fits within about three eighths of the grid's height above and below the middle:
+  three divisions on the standard grid, and less on the {{ says("Square grid") }}. On {{ says("Keep 0 V") }} it instead fits the signal into the room your zero line leaves above and below it.
 - **Time per division.** It picks the smallest time scale in the list that shows at least three waves of the
   signal across the whole grid.
 - **The zero.** It depends on {{ ref("settings/display/scope-shortcuts/auto-offset", "AUTO vertical offset") }}. On
@@ -57,7 +57,9 @@ Read the scale on the first card at the bottom left, as shown in
 
 Auto Setup gives a short notice when it cannot finish. The notices are these:
 
-- {{ says("Auto: no signal") }}. It found nothing it could use. Check the probe and the connection.
+- {{ says("Auto: no signal") }}. It found nothing it could use. Check the probe and the connection. If the probe is on the
+  generator's signal terminal and the output is off, the 1 kHz reference is the signal you should see, unless it is switched
+  off or the oscilloscope is not in use: see {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}.
 - {{ says("Auto: signal outside range") }}. The signal is outside the range the instrument can show.
 - {{ says("Auto: no stable capture / timeout") }}. The instrument did not get a steady picture in time.
 - {{ says("Auto needs factory calibration") }}. Auto Setup cannot run until the instrument has its factory

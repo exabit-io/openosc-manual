@@ -20,8 +20,9 @@ You also need the multimeter and its two test leads.
 Measure each resistor on its own, before you build anything. Resistance is measured with the power off: the
 battery must not be connected, and no current may flow through the resistor.
 
-1. Select resistance as in {{ ref("dmm-functions/resistance", "Resistance") }}. Plug the black lead into COM and the
-   red lead into VΩHz, as in {{ ref("dmm-first/which-jack", "Which jack, which function") }}.
+1. Plug the black lead into COM and the red lead into VΩHz, as in {{ ref("dmm-first/which-jack", "Which jack, which function") }}.
+   Then select resistance as in {{ ref("dmm-functions/resistance", "Resistance") }}: the top left shows the resistor symbol,
+   the unit is Ω, kΩ or MΩ, and the hint reads {{ says("COM+V") }}.
 2. Touch the two test leads to the two legs of **R1**, and read the value, as in
    {{ ref("dmm-first/resistor", "Measure a resistor") }}. A resistor from these packs is within a hundredth of its
    printed value, so the reading should agree closely with the parts list.
@@ -44,7 +45,10 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 
 1. Check the battery first, as in {{ ref("dmm-first/battery", "Measure a battery") }}. A battery is rarely exactly its
    rated voltage, and the output below moves in proportion to it, so use the reading you take here.
-2. Set the multimeter to DC volts, as in {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. The meter chooses its range
+2. Set the multimeter to DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }} and
+   {{ ref("dmm-functions/dc-voltage", "DC voltage") }}: the top left reads {{ says("DC") }}, the
+   unit is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. If not, move the red lead to the V jack and press {{ key("F1") }}
+   until all three are right. The meter chooses its range
    by itself, as in {{ ref("dmm-tools/ranges", "Auto and manual range") }}. Touch the red test lead to row B, the middle
    point, and the black test lead to row C. With the battery at exactly its rated voltage, the
    reading is {{ c.out }}. Yours will be close to that figure, not the same.
@@ -57,12 +61,15 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 The same two resistors give a much smaller voltage when the top resistor is much larger. Use the resistor in the
 row "for the variations" of the parts list in place of **R1**.
 
-1. Disconnect the battery's red wire from the free leg of **R1**.
+1. Disconnect the battery: its red wire from the free leg of **R1**, and its black wire from the free leg of **R2**. Then
+   select DC volts, as in the volts step above, and check that the points you will touch read close to 0 V. See
+   {{ ref("practice/building#safe", "Stay safe while you build") }}.
 2. Remove **R1** and measure the variations resistor on its own, as in the first steps above. Then push it in where
    **R1** was.
-3. Reconnect the battery's red wire.
-4. Select the millivolt function, as in {{ ref("dmm-functions/millivolts", "Millivolts") }}. Put the test leads back:
-   the red on row B and the black on row C.
+3. Connect the battery last, as in {{ ref("practice/building", "How to build a circuit") }}: its red wire to the free leg of **R1**,
+   and its black wire to the free leg of **R2**.
+4. Select the millivolt function, as in {{ ref("dmm-functions/millivolts", "Millivolts") }}: the top left reads {{ says("DC") }}, the
+   unit is {{ says("mV") }}, and the hint reads {{ says("COM+V") }}. Put the test leads back: the red on row B and the black on row C.
 5. The reading should be {{ c.mv_out }}.
 
 The reading may be lower than that. The meter is connected across the lower resistor, and its own input resistance
@@ -77,16 +84,18 @@ is loading the divider. The lower resistor is the one it loads.
 - **There is no reading, or the reading is wrong.** Check that the red lead is in VΩHz and not in a current jack. A
   red lead left in a current jack gives a wrong reading, and the current jacks are fused. See
   {{ ref("safety/current-jacks", "The current jacks") }}.
-- **A resistor reads differently with the battery on.** The battery is still connected. Disconnect it, take the
-  resistor out, and measure again.
+- **A resistor reads differently with the battery on.** The battery is still connected. Disconnect it, check with DC
+  volts that the points read close to 0 V, take the resistor out, and measure again. See
+  {{ ref("practice/building#safe", "Stay safe while you build") }}.
 - **The meter's range keeps changing.** The meter chooses its range by itself. {{ ref("dmm-tools/ranges", "Auto and manual range") }}
   explains when that matters.
 
 ::: {.callout .try}
-Predict before you measure. Disconnect the battery. Put **R1** back on top, and the resistor from the variations row in
+Predict before you measure. Disconnect the battery, and check with DC volts that the points you will touch read close to 0 V.
+Put **R1** back on top, and the resistor from the variations row in
 place of **R2**, so that the top resistor is the small one. Will the reading on row B rise or fall? Work out the answer
-from the two resistors. Then reconnect the battery, set the meter back to DC volts, as in
-{{ ref("dmm-functions/dc-voltage", "DC voltage") }}, and measure: the answer is far above what the millivolt function
+from the two resistors. Then reconnect the battery, set the meter back to DC volts (the top left reads {{ says("DC") }}, the unit
+is {{ says("V") }}, and the hint reads {{ says("COM+V") }}), as in {{ ref("dmm-first/battery#check", "Measure a battery") }}, and measure: the answer is far above what the millivolt function
 can show.
 :::
 

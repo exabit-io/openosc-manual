@@ -83,8 +83,10 @@ oscilloscope probe (page 28): mind which wire is which.
 
 - **The screen shows a flat line.** The probe is not reaching the signal, or the scale is too large for
   it. Check the connections first. Then change the scale as shown in
-  {{ ref("scope-first/what-it-shows", "What the grid means") }}. If you expected the 1 kHz reference and nothing
-  is there, it may be switched off: see {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}.
+  {{ ref("scope-first/what-it-shows", "What the grid means") }}. A 1 kHz square with the output off is the reference, not a
+  fault. No square with the output off is normal when the {{ says("1 kHz reference") }} setting is off, the oscilloscope is
+  not the instrument in use, a zero calibration is running, or the multimeter's serial output is on: see
+  {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}.
 - **The square wave looks rounded or has a bump at each corner.** The probe may not be adjusted to the
   channel. Compensating the probe is covered in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 - **The screen shows the multimeter.** Press {{ key("MODE") }} to switch to the oscilloscope.

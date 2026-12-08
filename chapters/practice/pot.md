@@ -26,8 +26,10 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 
 ### Measure it
 
-1. Set the multimeter to DC volts, as in {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. Plug the black lead into
-   COM and the red lead into VΩHz. The meter chooses its range by itself, as in
+1. Set the multimeter to DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }} and
+   {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. Plug the black lead into
+   COM and the red lead into VΩHz. The top left reads {{ says("DC") }}, the unit is {{ says("V") }}, and the hint reads
+   {{ says("COM+V") }}; if not, move the red lead to the V jack and press {{ key("F1") }} until all three are right. The meter chooses its range by itself, as in
    {{ ref("dmm-tools/ranges", "Auto and manual range") }}.
 2. Touch the red lead to the middle leg and the black lead to the bottom row. Turn the knob fully one way. The reading
    is near zero at one end of the travel and near {{ c.top }} at the other. Which end is which depends on the outer
@@ -49,7 +51,7 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
    should match the two ends.
 2. For a smooth needle instead of digits, use the analog dial, as in {{ ref("dmm-tools/analog", "The analog dial") }}.
 3. Press {{ key("MODE") }} to leave the multimeter for the oscilloscope. Clip the channel 1 probe to the middle leg, and
-   its ground clip to the bottom row. Set channel 1 to DC coupling, as in
+   its ground clip to the bottom row, the row the battery's black wire goes to. Set channel 1 to DC coupling, as in
    {{ ref("scope-controls/vertical", "Open the channel panel") }}: on AC the steady level of the trace is lost. Set the volts
    per division so that the whole swing of the knob fits on the screen. Set Roll mode as in
    {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}. Turning the knob slowly draws a trace that rises and
@@ -64,15 +66,17 @@ How a breadboard joins its holes is in {{ ref("practice/building", "How to build
 ### When it goes wrong
 
 - **The reading never changes.** The red lead is on an outer leg. Only the middle leg moves with the knob.
-- **The reading is negative.** The battery's wires or the meter's leads are the wrong way round.
-- **The reading jumps as you turn the knob.** The legs of the potentiometer are loose in the breadboard. Press each
-  leg firmly into its row.
+- **The reading is negative.** The battery's wires or the meter's leads are the wrong way round. Disconnect the battery
+  first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then swap them.
+- **The reading jumps as you turn the knob.** The legs of the potentiometer are loose in the breadboard. Disconnect the
+  battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then press each leg firmly into its row.
 - **The top reading is less than the battery's voltage.** That is expected. R1 is in series with the potentiometer, so
   the figure above is the most the reading can reach.
 
 ::: {.callout .try}
-Replace **R1** with a larger resistor from the resistor pack in the shopping list. Predict the top reading before you
-measure it. It falls, because R1 takes more of the battery's voltage.
+Disconnect the battery and check with DC volts that the points you will touch read close to 0 V, as in
+{{ ref("practice/building#safe", "Stay safe while you build") }}. Then replace **R1** with a larger resistor from the resistor pack in
+the shopping list, and connect the battery last. Predict the top reading before you measure it. It falls, because R1 takes more of the battery's voltage.
 :::
 
 **Read more.** {{ book("pot") }}.

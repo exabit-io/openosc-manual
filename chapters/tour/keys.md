@@ -2,6 +2,8 @@
 The {{ board.label }} has nine keys and four arrow keys. Both models have the same keys. Most keys do
 more than one thing, so this page lists them all. Other pages point back here.
 
+{% if board.front_panel is defined %}{{ place("front") }}{{ front("Our own drawing of the front of the ZT-706S, made from photographs of one instrument, not the manufacturer's picture. The words on the case map to this manual's names: AUTO RANGE is AUTO, HOLD SAVE is HOLD, and the red key marked REL is REL, which is also POWER.") }}{% endif +%}
+
 The case prints two of the names in full: **HOLD / SAVE** and **AUTO / RANGE**. The red key marked
 **{{ ref("dmm-tools/relative", "REL") }}** is also the power key. This manual uses the short names:
 {{ key("HOLD") }}, {{ key("AUTO") }}, {{ key("REL") }} and {{ key("POWER") }}.

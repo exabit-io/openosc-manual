@@ -64,7 +64,8 @@ X10 position. {% else %}Before you adjust, set the probe switch and the channel'
    {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The ground clip needs no connection for this
    check: inside the instrument, the probe's ground is already joined to the ground of the generator output, as
    {{ ref("tour/jacks", "Jacks and connectors") }} explains. Leave the clip free, away from anything metal.
-2. Press {{ key("AUTO") }} and look at the square wave on the screen.
+2. Press {{ key("AUTO") }} and look at the square wave on the screen. On the Quick setting, the default, a tap starts Auto
+   Setup; on the Classic setting, hold the key for two seconds. See {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 3. Look at the top corners of the square wave. The manufacturer's manual names three results: **Compensation Normal**,
    **Overcompensation** and **Undercompensation**. An overcompensated probe overshoots at the corners. An
    undercompensated probe has rounded corners. When the probe is compensated, the corners are flat.

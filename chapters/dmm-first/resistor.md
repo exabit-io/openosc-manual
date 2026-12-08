@@ -8,18 +8,21 @@ a drawer. A length of pencil lead also works: graphite conducts a little, so it 
 read.
 
 ::: {.callout .safety}
-Before you measure resistance, disconnect every power source from the part, including the generator: unclip its
-signal lead first, because switching the output off is not enough. Discharge all capacitors. It is strictly prohibited to apply voltage in this range.
+Before you select resistance, disconnect the supply first: every source the circuit uses, the battery, the USB cable of a
+computer board, and the generator's signal lead, unclipped (switching the output off is not enough). Then select DC volts
+and check that the points you will touch read close to 0 V, and only then select resistance. See
+{{ ref("practice/building#safe", "Stay safe while you build") }}. It is strictly prohibited to apply voltage in this range.
 :::
 
 1. Switch the instrument on. If the screen shows a grid with waveforms, press {{ key("MODE") }} once to
    get the multimeter.
 2. Plug the black lead into the jack marked **COM**. Plug the red lead into the jack for voltage and
-   resistance. The screen names the jacks in use at the top: it says {{ says("COM+V") }}.
+   resistance. The hint at the top of the screen names the jacks of the function now selected; step 3 checks it.
 3. Press {{ key("F2") }}. A zigzag symbol appears at the top left, which is the resistor symbol, and the
    resistance group at the bottom of the screen is highlighted. If the symbol is a speaker, a diode or a
    capacitor, press {{ key("F2") }} again: the key moves through continuity, diode and capacitance in turn,
-   and then back to resistance.
+   and then back to resistance. Check the three things before you touch the part: the resistor symbol at the top left, the
+   unit (Ω, kΩ or MΩ) and the hint, {{ says("COM+V") }}.
 4. Touch the red probe to one end of the resistor and the black probe to the other end. A resistor has no
    polarity, so either way round gives the same number.
 5. Read the large number. Its unit is at the top right: Ω, kΩ or MΩ.
@@ -46,7 +49,8 @@ put in front of a unit to multiply it: k for a thousand, M for a million.
 The meter reads everything that is connected between its two probes at the same time. A resistor that is
 still soldered or wired into a board shares the path with the rest of that circuit, so the number you see
 is not the resistor's own value. Lift one end of the part out of the circuit, or take it out completely,
-before you measure.
+before you measure. Before you lift it, disconnect the supply and check with DC volts that its points read close to 0 V, as in
+the note at the top of this page.
 
 ### Keep your fingers off the tips
 

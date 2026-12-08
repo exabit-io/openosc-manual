@@ -13,7 +13,8 @@ chips and boards send along a wire.
 
 **The signal generator** makes a known signal and sends it out of a jack. Its everyday job is to test
 something. You feed it a signal you control, and you watch what comes out at the other end, usually on
-the oscilloscope.
+the oscilloscope. To connect it to the oscilloscope, see
+{{ ref("generator/what-for", "What a signal generator is for") }}.
 
 ### What OpenOSC is
 
@@ -24,7 +25,7 @@ and the same keys, and adds its own screens and settings. The source code is pub
 OpenOSC is not affiliated with the manufacturer of the instrument. The stock firmware can always
 be put back. OpenOSC does not change the factory bootloader, your calibration or the factory settings, and
 installing the official firmware replaces OpenOSC completely. The steps are in
-{{ ref("install", "Installing OpenOSC") }}.
+{{ ref("install/back-to-stock", "Going back to the factory firmware") }}.
 
 ### Which model you have
 

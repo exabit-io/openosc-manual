@@ -8,7 +8,7 @@ or a 9 V block).
 1. Switch the instrument on. If the screen shows a grid with waveforms, you are looking at the
    oscilloscope: press {{ key("MODE") }} once to get the multimeter.
 2. Plug the black lead into the jack marked **COM** and the red lead into the jack marked **VΩHz** (the screen calls it **V**). The
-   hint at the top of the screen names the jacks of the function now selected; step 3 checks it.
+   hint at the top of the screen names the jacks of the function now selected; step 3 checks it.{% if board.front_panel is defined %} The jacks are drawn on {{ ref("tour/keys#front", "the front view") }}.{% endif +%}
 3. {{ place("check") }}Before you touch the battery, check three things: the top left reads {{ says("DC") }}, the unit beside the number is
    {{ says("V") }}, and the hint at the top reads {{ says("COM+V") }}. {{ says("DC") }} alone is not enough: the current
    functions show it too. If any of the three differs, check that the red lead is in the V jack, then press {{ key("F1") }}

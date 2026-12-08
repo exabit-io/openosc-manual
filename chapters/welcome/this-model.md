@@ -11,12 +11,37 @@ or a video about the other model, the table tells you which parts of it apply to
 | Signal generator | Built-in DAC output. Square waves also by PWM. | External generator module, up to 10 MHz for sine waves. |
 | Generator level | DAC level profiles: Low, High and Custom codes | Amplitude in volts, in 0.1 V steps |
 | File names | Contain `ZT703S` | Contain `ZT706S` |
-| Optional Wireless Module (ESP32-C3 or ESP32-S3) | ESP32-C3 hardware tested | ESP32-C3 build checked |
+| Optional Wireless Module (ESP32-C3 or ESP32-S3) | ESP32-C3 hardware tested | ESP32-C3 build checked, not hardware tested |
 
 Each model's manual leaves out the sections that do not apply to it. A sentence that applies to one model
 only says which model it is.
 
 **Test status of the {{ board.label }}.** {{ board.status }}
+
+The wireless row is the project's list of supported devices. The ESP32-S3 module is also named as working with both models
+in the release note for v0.23.19. Which of the two statements about the ZT-706S is current is not stated by the project:
+see {{ ref("settings/wireless-module", "Wireless Module") }}.
+
+### What the OpenOSC maintainer tested
+
+The maintainer's release note for v0.23.19 says: "Tested on a ZT703S with ESP32-C3 and ran offline checks for both
+models." That is the project's own check of the release. It is separate from anything this manual's authors did.
+
+{% if board.observed is defined %}
+### What this manual's authors saw on one ZT-706S
+
+These are readings from one ZT-706S, taken as described in each row. They are not a specification, and the notice at the
+front of this manual says what was checked in general.
+
+| What was done | What was read |
+| --- | --- |
+| Signal generator, sine, set to {{ board.observed.generator_sine.setting }}, measured on a second ZT-706S | {{ board.observed.generator_sine.peak_to_peak }} peak to peak, {{ board.observed.generator_sine.frequency }} |
+| Probe reference square wave at the signal terminal, generator output off, probe at X10 (first reading) | {{ board.observed.probe_reference.peak_to_peak }}, {{ board.observed.probe_reference.frequency }} |
+| Probe reference square wave, probe at X10 and the channel at 10:1, 500 µs/div (second reading) | {{ board.observed.probe_reference.readout_peak_to_peak }} peak to peak, {{ board.observed.probe_reference.readout_frequency }}, RMS {{ board.observed.probe_reference.readout_rms }}, duty {{ board.observed.probe_reference.readout_duty }} |
+| Settings, Device, Performance, Interleave CH1 set to Auto, at 500 µs/div | run mode {{ says(board.observed.performance_page.run_mode) }}; Interleave CH1 {{ board.observed.performance_page.interleave_ch1 }}; record memory {{ says(board.observed.performance_page.record_memory) }} |
+| Settings, Device, Scope calibration, Interleave offset | offset {{ says(board.observed.interleave_offset_page.offset) }}; in force {{ says(board.observed.interleave_offset_page.in_force) }}; saved {{ says(board.observed.interleave_offset_page.saved) }}; Start measurement refused with {{ says("Needs CH1 alone at 10/25 ns, no Roll/GEN") }} |
+| Settings, Device, Scope calibration, Interleave offset: Start measurement run a little later, at 10 ns/div | before {{ says(board.observed.interleave_offset_measured.before) }}; offset {{ says(board.observed.interleave_offset_measured.offset) }}; in force {{ says(board.observed.interleave_offset_measured.in_force) }}; saved {{ says(board.observed.interleave_offset_measured.saved) }} |
+{% endif %}
 
 ::: {.callout .tip}
 If a feature in this manual does not behave the way the text says on your {{ board.label }}, the

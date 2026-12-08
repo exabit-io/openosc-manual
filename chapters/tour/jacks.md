@@ -68,7 +68,9 @@ To look at the signal, hook the oscilloscope probe onto the signal terminal. The
 1 kHz square wave for checking a probe, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off: see
 {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
 To feed the signal into a circuit, put a lead with a small hook clip on each terminal, one for the signal
-and one for the ground. With the output OFF, the 1 kHz reference can still be on the signal terminal. Disconnect the
+and one for the ground. Put the ground clip on the circuit's one identified common point. If you do not know which point that
+is, or do not know that the circuit is separated from mains, do not connect; see
+{{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. With the output OFF, the 1 kHz reference can still be on the signal terminal. Disconnect the
 signal lead before you change the wiring or connect another circuit: switching the output off is not enough.
 
 ::: {.callout .safety}
@@ -95,7 +97,9 @@ port, and it connects the instrument to a computer.
 The USB port is {{ ref("safety/usb-not-isolated", "not isolated") }} from the measurement inputs. While the instrument is connected to a computer,
 the ground clips of both probes are joined to the computer's USB ground. Measuring a circuit with another
 ground potential, such as mains-powered equipment, a car or anything not floating, can short that
-potential through the instrument and the computer: it can damage both and is dangerous. For such
-measurements, unplug the USB cable and run on battery, or use a USB isolator. Never measure mains
-voltages with the USB cable connected.
+potential through the instrument and the computer: it can damage both and is dangerous. Unplugging the USB cable, running on battery or using a USB isolator only takes the computer out of that path:
+the ground clips of both probes and the generator's ground stay joined to each other. None of them shows that a
+circuit is separated from mains. If you do not know which point is the circuit's common, or do not know that it is
+separated from mains, do not connect. See {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. Never
+measure mains voltages with the USB cable connected.
 :::
