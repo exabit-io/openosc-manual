@@ -121,6 +121,35 @@ def lost_blank_lines(rendered, starts):
     return _MARK.sub("", rendered), glued
 
 
+TREE_WIDTH, TREE_NAME = 100, 30  # a line of a `wide` code block; where the dots after a row's name end
+
+
+def tree_offers(row):
+    """What a row of a panel offers, in the notation of the menu map: [a | b] are choices."""
+    options = row.get("options") or []
+    if row["kind"] == "choice" and len(options) > 8:
+        return f"[{len(options)} choices: {options[0]} … {options[-1]}]"
+    return {"choice": "[" + " | ".join(options) + "]", "toggle": "[Off | On]", "number": "a number", "action": "action",
+            "page": "→", "information": "shown, not set"}[row["kind"]]
+
+
+def tree_rows(rows, indent, closes):
+    """The rows of one panel or page as lines of a tree; `closes`: the last row ends the branch."""
+    out = []
+    for index, row in enumerate(rows):
+        prefix = indent + ("└── " if index == len(rows) - 1 and closes else "├── ")
+        head = f"{prefix}{row['name']} "
+        head += "." * max(3, TREE_NAME + len(indent) - len(head)) + " "
+        current, below = head, indent + ("    " if prefix.endswith("└── ") else "│   ")
+        for word in tree_offers(row).split(" "):
+            if len(current) + len(word) > TREE_WIDTH and current != head:
+                out.append(current.rstrip())
+                current = below + " " * (len(head) - len(below))
+            current += word + " "
+        out.append(current.rstrip())
+    return out
+
+
 class Book:
     """One board's manual: the context the templates see and the files the build writes."""
 
@@ -133,11 +162,12 @@ class Book:
         self.out = REPO / "build" / board
         self.catalog = shots.load_catalog(board)
         self.used_shots, self.stubs, self.stale = set(), [], []
+        self.open_notes = []  # what a section could not establish: `open:` in manual.yml, {#! open: ... !#} in a file
         self.outside = []  # per page size: what tools/pdf.py found beyond the page
         self.glued = []  # source lines whose block lost the blank line before it in rendering
         self.circuits, self.parts, self.kits, self.book = circuits.load()
         self.titles = {}  # chapter and section ids -> titles, filled by plan()
-        self.features = None  # the board's inventory, built when a chapter derives its sections from it
+        self.found = None  # the board's inventory, built when a chapter or a helper first needs it
         # "{#" opens a Pandoc heading attribute ({#sec-id}), so Jinja2 comments use {#! ... !#} here.
         self.env = jinja2.Environment(
             loader=jinja2.FileSystemLoader(str(MANUAL / "chapters")), undefined=jinja2.StrictUndefined,
@@ -159,6 +189,8 @@ class Book:
             "languages": inventory.languages(), "release_files": openosc.lock().get("files") or [],
             # The archive of the sketches the build writes beside the manual (sketches()).
             "sketch_archive": SKETCH_ARCHIVE,
+            # Rows of the firmware's panels, read by tools/inventory.py: what a row offers is printed, not typed.
+            "choices": self.choices, "default": self.default, "panel": self.panel, "settings_tree": self.settings_tree,
         }
 
     # ---- what a section can call ----------------------------------------------------------------
@@ -259,6 +291,82 @@ class Book:
                 fail(f"{path.relative_to(MANUAL)}:{number} starts with ```, which would end the code block")
         return f"\n\n```{{.wide}}\n{code}\n```\n\n"
 
+    def inventory(self):
+        if self.found is None:
+            self.found = inventory.build(self.board["id"])
+        return self.found
+
+    def row(self, ident):
+        rows = self.inventory()["rows"]
+        if ident not in rows:
+            fail(f"{ident!r} is not a row of the firmware on {self.board['id']}: the ids are in "
+                 f"build/{self.board['id']}/inventory.json under \"rows\"")
+        return rows[ident]
+
+    def choices(self, ident):
+        """What a row lets you choose, as the screen names it: choices("settings/display/adjustment-popups")
+        prints Off, DMM, Scope, Both. A switch prints Off, On."""
+        row = self.row(ident)
+        options = row["options"] or (["Off", "On"] if row["kind"] == "toggle" else [])
+        if not options:
+            fail(f"choices({ident!r}): the row is a {row['kind']}, it has no list of choices")
+        return ", ".join(self.says(option) for option in options)
+
+    def default(self, ident):
+        """What a Settings row is set to on an instrument whose settings were never changed."""
+        row = self.row(ident)
+        if not row.get("default"):
+            fail(f"default({ident!r}): only a Settings row with a value has a default in the inventory")
+        return self.says(row["default"])
+
+    def panel(self, ident):
+        """A panel of the instrument as a tree, read from the firmware: every row with what it offers. Rows
+        that only some variants of the panel have (a trigger type, a protocol, a wave shape) follow under
+        the variant. For the menu map, where a typed tree would go out of date with the next release."""
+        panels = [panel for panel in self.inventory()["panels"] if panel["id"] == ident]
+        if not panels:
+            fail(f"panel({ident!r}): the firmware has no such panel on {self.board['id']}; it has "
+                 + ", ".join(sorted({panel["id"] for panel in self.inventory()["panels"]})))
+        first = panels[0]
+        text = [first["title"]]
+        variants = [panel for panel in panels if panel["variant"]]
+        # A panel that is a list of pages (Display) comes first without a variant, then once per page.
+        pages = not first["variant"] and len(variants) >= 2
+        if len(variants) < 2:
+            text += tree_rows(first["rows"], "", True)
+        else:
+            names = [[row["name"] for row in panel["rows"]] for panel in variants]
+            common = [row for row in variants[0]["rows"] if all(row["name"] in listed for listed in names)]
+            shared = {row["name"] for row in common}
+            own = [(panel["variant"], [row for row in panel["rows"] if row["name"] not in shared]) for panel in variants]
+            own = [(variant, rows) for variant, rows in own if rows]
+            text += tree_rows(common, "", not own)
+            for index, (variant, rows) in enumerate(own):
+                final = index == len(own) - 1
+                text.append(("└── " if final else "├── ") + (f"{variant} →" if pages else f"with {variant}:"))
+                text += tree_rows(rows, "    " if final else "│   ", True)
+        return "\n\n```{.wide}\n" + "\n".join(text) + "\n```\n\n"
+
+    def settings_tree(self):
+        """The whole Settings menu as a tree, page inside page, every row with what it offers."""
+        found = self.inventory()
+
+        def walk(parent, indent):
+            out, children = [], [f for f in found["features"] if f["id"].rsplit("/", 1)[0] == parent]
+            for index, feature in enumerate(children):
+                last = index == len(children) - 1
+                tee = "└── " if last else "├── "
+                if feature["kind"] == "row":
+                    row = found["rows"].get(feature["id"], {"kind": "action"})
+                    out += tree_rows([{"name": feature["label"], "kind": row["kind"], "options": row.get("options", [])}],
+                                     indent, last)
+                else:
+                    note = "  (a page that only shows information)" if feature["kind"] == "information" else ""
+                    out.append(f"{indent}{tee}{feature['label']} →{note}")
+                    out += walk(feature["id"], indent + ("    " if last else "│   "))
+            return out
+        return "\n\n```{.wide}\nSettings\n" + "\n".join(walk("settings", "")) + "\n```\n\n"
+
     def sketches(self):
         """Write the sketches as an archive beside the manual, one folder per sketch as the Arduino program
         wants them, so that nobody has to copy code out of a PDF across page breaks. The same bytes every
@@ -341,10 +449,8 @@ class Book:
         """Sections generated from the firmware's own feature inventory (tools/inventory.py):
         one section per menu page, one subsection per row. `derive: settings` takes every feature whose
         id starts with settings/. Nobody lists these by hand: a row the firmware gains shows up here."""
-        if self.features is None:
-            self.features = inventory.build(self.board["id"])["features"]
         prefix = chapter["derive"] + "/"
-        mine = [f for f in self.features if f["id"].startswith(prefix)]
+        mine = [f for f in self.inventory()["features"] if f["id"].startswith(prefix)]
         items = []
 
         def anchor(feature):
@@ -387,6 +493,11 @@ class Book:
         for index, (heading, template, node) in enumerate(self.plan()):
             heading = self.env.from_string(heading).render(self.context)
             body = ""
+            notes = [str(note) for note in node.get("open", [])] if isinstance(node, dict) else []
+            if template and (MANUAL / "chapters" / template).exists():
+                notes += re.findall(r"\{#!\s*open:\s*(.*?)\s*!#\}", (MANUAL / "chapters" / template).read_text(), re.S)
+            self.open_notes += [{"file": f"chapters/{template}" if template else "manual.yml", "note": " ".join(note.split())}
+                                for note in notes]
             if template and (MANUAL / "chapters" / template).exists():
                 try:
                     marked, starts = mark_blocks((MANUAL / "chapters" / template).read_text())
@@ -418,7 +529,8 @@ class Book:
         # The work list: what a writer (a person or the agent) has to do for this board.
         import json
         (self.out / "worklist.json").write_text(json.dumps(
-            {"board": self.board["id"], "version": self.version, "missing": self.stubs, "stale": self.stale}, indent=1) + "\n")
+            {"board": self.board["id"], "version": self.version, "missing": self.stubs, "stale": self.stale,
+             "open": self.open_notes}, indent=1, ensure_ascii=False) + "\n")
         if (self.stubs or self.stale) and self.release:
             first = (self.stubs or self.stale)[0]["file"]
             fail(f"--release: {len(self.stubs)} section(s) not written and {len(self.stale)} stale, first: {first}")
@@ -519,7 +631,7 @@ def build(board, formats, release, any_weasyprint):
     sections = sum(1 for _, template, node in book.plan()
                    if template and "sections" not in node and "derive" not in node and not node.get("optional"))
     print(f"manual: {board}: {sections - len(book.stubs)} of {sections} sections written, {len(book.stubs)} missing, "
-          f"{len(book.stale)} stale (build/{board}/worklist.json)")
+          f"{len(book.stale)} stale, {len(book.open_notes)} open note(s) (build/{board}/worklist.json)")
     for path in outputs:
         print(f"  {path.relative_to(REPO)}  ({path.stat().st_size // 1024} KiB)")
     if book.outside:

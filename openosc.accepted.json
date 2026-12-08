@@ -149,5 +149,5116 @@
    "scope-ytfft-gen-long",
    "scope-ytfft-unavailable"
   ]
+ },
+ "rows": {
+  "zt703s": {
+   "settings/display": {
+    "label": "Display",
+    "title": "SETTINGS",
+    "kind": "page"
+   },
+   "settings/files-and-usb": {
+    "label": "Files & USB",
+    "title": "SETTINGS",
+    "kind": "page"
+   },
+   "settings/device": {
+    "label": "Device",
+    "title": "SETTINGS",
+    "kind": "page"
+   },
+   "settings/language": {
+    "label": "Language",
+    "title": "SETTINGS",
+    "kind": "choice",
+    "options": [
+     "English",
+     "简体中文",
+     "Русский",
+     "Español",
+     "Українська"
+    ],
+    "default": "English"
+   },
+   "settings/display/brightness": {
+    "label": "Brightness",
+    "title": "DISPLAY",
+    "kind": "number",
+    "default": "65%"
+   },
+   "settings/display/top-bar-counter": {
+    "label": "Top bar counter",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "FPS",
+     "Sample rate"
+    ],
+    "default": "FPS"
+   },
+   "settings/display/battery": {
+    "label": "Battery",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Icon",
+     "Volts",
+     "Percent"
+    ],
+    "default": "Icon"
+   },
+   "settings/display/clock-indicator": {
+    "label": "Clock indicator",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On"
+    ],
+    "default": "Off"
+   },
+   "settings/display/pan-direction": {
+    "label": "Pan direction",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Move view",
+     "Move waveform"
+    ],
+    "default": "Move view"
+   },
+   "settings/display/left-key-in-menus": {
+    "label": "Left key in menus",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Back",
+     "Step"
+    ],
+    "default": "Back"
+   },
+   "settings/display/swap-ch1-ch2": {
+    "label": "Swap CH1/CH2",
+    "title": "DISPLAY",
+    "kind": "toggle",
+    "default": "Off"
+   },
+   "settings/display/scope-shortcuts": {
+    "label": "Scope shortcuts",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "settings/display/generator-layout": {
+    "label": "Generator layout",
+    "title": "DISPLAY",
+    "kind": "action"
+   },
+   "settings/display/tooltips": {
+    "label": "Tooltips",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "settings/display/menu-contrast": {
+    "label": "Menu contrast",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Theme",
+     "High contrast"
+    ],
+    "default": "Theme"
+   },
+   "settings/display/appearance": {
+    "label": "Appearance",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "settings/display/reading-digits-size": {
+    "label": "Reading digits size",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Normal",
+     "Large"
+    ],
+    "default": "Large"
+   },
+   "settings/display/dmm-remember-function": {
+    "label": "DMM: remember function",
+    "title": "DISPLAY",
+    "kind": "toggle",
+    "default": "Off"
+   },
+   "settings/display/scope-shortcuts/auto-key": {
+    "label": "AUTO key",
+    "title": "SCOPE SHORTCUTS",
+    "kind": "choice",
+    "options": [
+     "Quick: tap setup",
+     "Classic: hold setup"
+    ],
+    "default": "Quick: tap setup"
+   },
+   "settings/display/scope-shortcuts/f2-hold": {
+    "label": "F2 hold",
+    "title": "SCOPE SHORTCUTS",
+    "kind": "choice",
+    "options": [
+     "Home view",
+     "Reset zoom & pan"
+    ],
+    "default": "Home view"
+   },
+   "settings/display/scope-shortcuts/f4-hold": {
+    "label": "F4 hold",
+    "title": "SCOPE SHORTCUTS",
+    "kind": "choice",
+    "options": [
+     "Cursor settings",
+     "Measurements",
+     "Acquisition",
+     "Record memory",
+     "Interleave CH1"
+    ],
+    "default": "Cursor settings"
+   },
+   "settings/display/scope-shortcuts/keep-scope-zoom": {
+    "label": "Keep zoom",
+    "title": "SCOPE SHORTCUTS",
+    "kind": "toggle",
+    "default": "Off"
+   },
+   "settings/display/scope-shortcuts/invert-scale-keys": {
+    "label": "Invert scale keys",
+    "title": "SCOPE SHORTCUTS",
+    "kind": "toggle",
+    "default": "Off"
+   },
+   "settings/display/tooltips/usage-tips": {
+    "label": "Usage tips",
+    "title": "TOOLTIPS",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On"
+    ],
+    "default": "On"
+   },
+   "settings/display/tooltips/action-unavailable": {
+    "label": "Action unavailable",
+    "title": "TOOLTIPS",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On"
+    ],
+    "default": "On"
+   },
+   "settings/display/tooltips/progress": {
+    "label": "Progress",
+    "title": "TOOLTIPS",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On"
+    ],
+    "default": "On"
+   },
+   "settings/display/tooltips/completions": {
+    "label": "Completions",
+    "title": "TOOLTIPS",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On"
+    ],
+    "default": "On"
+   },
+   "settings/display/tooltips/advisory-warnings": {
+    "label": "Advisory warnings",
+    "title": "TOOLTIPS",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On"
+    ],
+    "default": "On"
+   },
+   "settings/display/tooltips/critical-alerts": {
+    "label": "Critical alerts",
+    "title": "TOOLTIPS",
+    "kind": "information",
+    "default": "Always on"
+   },
+   "settings/display/appearance/reload-theme-json": {
+    "label": "Reload theme JSON",
+    "title": "APPEARANCE",
+    "kind": "action"
+   },
+   "settings/display/appearance/use-built-in-theme": {
+    "label": "Use built-in theme",
+    "title": "APPEARANCE",
+    "kind": "action"
+   },
+   "settings/files-and-usb/reload-settings-json": {
+    "label": "Reload settings JSON",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/files-and-usb/recovery-usb-files": {
+    "label": "Recovery / USB files",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/files-and-usb/usb-controller": {
+    "label": "USB controller",
+    "title": "FILES & USB",
+    "kind": "choice",
+    "options": [
+     "Disabled",
+     "Enabled (200 MHz only)",
+     "Auto (200 MHz only)"
+    ],
+    "default": "Enabled"
+   },
+   "settings/files-and-usb/usb-remote": {
+    "label": "USB Remote",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/files-and-usb/screenshots": {
+    "label": "Screenshots",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/files-and-usb/clear-screenshots": {
+    "label": "Clear screenshots",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/files-and-usb/waveforms": {
+    "label": "Waveforms",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/files-and-usb/clear-waveforms": {
+    "label": "Clear waveforms",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/device/about": {
+    "label": "About",
+    "title": "DEVICE",
+    "kind": "page"
+   },
+   "settings/device/storage": {
+    "label": "Storage",
+    "title": "DEVICE",
+    "kind": "page"
+   },
+   "settings/device/performance": {
+    "label": "Performance",
+    "title": "DEVICE",
+    "kind": "page"
+   },
+   "settings/device/power": {
+    "label": "Power",
+    "title": "DEVICE",
+    "kind": "page"
+   },
+   "settings/device/restore-settings": {
+    "label": "Restore settings",
+    "title": "DEVICE",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration": {
+    "label": "Scope calibration",
+    "title": "DEVICE",
+    "kind": "page"
+   },
+   "settings/device/performance/run-mode": {
+    "label": "Run mode",
+    "title": "PERFORMANCE",
+    "kind": "choice",
+    "options": [
+     "CPU 200 MHz  ADC 100",
+     "CPU 280 MHz  ADC 140",
+     "CPU 360 MHz  ADC 90"
+    ],
+    "default": "200 MHz"
+   },
+   "settings/device/performance/interleave-ch1": {
+    "label": "Interleave CH1",
+    "title": "PERFORMANCE",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On: CH1 alone",
+     "Auto: CH1, 10/25 ns"
+    ],
+    "default": "Off"
+   },
+   "settings/device/performance/record-memory": {
+    "label": "Record memory",
+    "title": "PERFORMANCE",
+    "kind": "choice",
+    "options": [
+     "64K total points",
+     "128K total points",
+     "256K total points",
+     "512K total points"
+    ],
+    "default": "64K total points"
+   },
+   "settings/device/performance/restart-device": {
+    "label": "Restart device",
+    "title": "PERFORMANCE",
+    "kind": "action"
+   },
+   "settings/device/power/backlight-timeout": {
+    "label": "Backlight timeout",
+    "title": "POWER",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "30 s",
+     "60 s",
+     "120 s"
+    ],
+    "default": "Off"
+   },
+   "settings/device/power/idle-backlight": {
+    "label": "Idle backlight",
+    "title": "POWER",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "5%",
+     "10%",
+     "15%",
+     "20%",
+     "25%"
+    ],
+    "default": "Off"
+   },
+   "settings/device/power/auto-power-off": {
+    "label": "Auto power off",
+    "title": "POWER",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "15 min",
+     "30 min",
+     "60 min"
+    ],
+    "default": "Off"
+   },
+   "settings/device/power/wake-on-measurement": {
+    "label": "Wake on measurement",
+    "title": "POWER",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "DMM",
+     "Scope",
+     "Both"
+    ],
+    "default": "Off"
+   },
+   "settings/device/power/power-off-hold": {
+    "label": "Power-off hold",
+    "title": "POWER",
+    "kind": "choice",
+    "options": [
+     "1 s",
+     "1.5 s",
+     "2 s"
+    ],
+    "default": "2 s"
+   },
+   "settings/device/power/generator-at-startup": {
+    "label": "Generator at startup",
+    "title": "POWER",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "Restore last"
+    ],
+    "default": "Off"
+   },
+   "settings/device/power/battery-gain": {
+    "label": "Battery gain",
+    "title": "POWER",
+    "kind": "number",
+    "default": "0.0 %"
+   },
+   "settings/device/power/battery-offset": {
+    "label": "Battery offset",
+    "title": "POWER",
+    "kind": "number",
+    "default": "0 mV"
+   },
+   "settings/device/scope-calibration/hardware-zero-pwm": {
+    "label": "Hardware zero (PWM)",
+    "title": "SCOPE CALIBRATION",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/software-zero": {
+    "label": "Software zero",
+    "title": "SCOPE CALIBRATION",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/gain": {
+    "label": "Gain",
+    "title": "SCOPE CALIBRATION",
+    "kind": "page"
+   },
+   "settings/device/scope-calibration/interleave-offset": {
+    "label": "Interleave offset",
+    "title": "SCOPE CALIBRATION",
+    "kind": "action",
+    "default": "+0.0 codes"
+   },
+   "settings/device/scope-calibration/interleave-gain-and-timing": {
+    "label": "Interleave gain & timing",
+    "title": "SCOPE CALIBRATION",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/reload-calibration-json": {
+    "label": "Reload calibration JSON",
+    "title": "SCOPE CALIBRATION",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/use-factory-zero": {
+    "label": "Use factory zero",
+    "title": "SCOPE CALIBRATION",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/gain/channel": {
+    "label": "Channel",
+    "title": "GAIN",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2"
+    ],
+    "default": "CH1"
+   },
+   "settings/device/scope-calibration/gain/vdiv": {
+    "label": "V/div",
+    "title": "GAIN",
+    "kind": "choice",
+    "options": [
+     "20mV/div",
+     "40mV/div",
+     "50mV/div",
+     "100mV/div",
+     "200mV/div",
+     "500mV/div",
+     "1V/div",
+     "2V/div",
+     "2.5V/div",
+     "5V/div",
+     "10V/div"
+    ],
+    "default": "100mV/div"
+   },
+   "settings/device/scope-calibration/gain/reference-at-tip": {
+    "label": "Reference at tip",
+    "title": "GAIN",
+    "kind": "number",
+    "default": "3.300V"
+   },
+   "settings/device/scope-calibration/gain/reference-step": {
+    "label": "Reference step",
+    "title": "GAIN",
+    "kind": "choice",
+    "options": [
+     "1mV",
+     "10mV",
+     "100mV",
+     "1V",
+     "10V"
+    ],
+    "default": "100mV"
+   },
+   "settings/device/scope-calibration/gain/probe": {
+    "label": "Probe",
+    "title": "GAIN",
+    "kind": "information",
+    "default": "1:1 (input CH1)"
+   },
+   "settings/device/scope-calibration/gain/expected-span": {
+    "label": "Expected span",
+    "title": "GAIN",
+    "kind": "information",
+    "default": "No factory scale"
+   },
+   "settings/device/scope-calibration/gain/gain-in-force": {
+    "label": "Gain in force",
+    "title": "GAIN",
+    "kind": "information",
+    "default": "x1.0000"
+   },
+   "settings/device/scope-calibration/gain/start-measurement": {
+    "label": "Start measurement",
+    "title": "GAIN",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/gain/factory-gain": {
+    "label": "Factory gain",
+    "title": "GAIN",
+    "kind": "information",
+    "default": "none / none"
+   },
+   "settings/device/scope-calibration/gain/match-to-other-channel": {
+    "label": "Match to other channel",
+    "title": "GAIN",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/gain/use-factory-gain": {
+    "label": "Use factory gain",
+    "title": "GAIN",
+    "kind": "action"
+   },
+   "panel/meter/measurement/meter-range-row": {
+    "label": "Range",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "Auto",
+     "Manual"
+    ]
+   },
+   "panel/meter/measurement/analyze-display": {
+    "label": "Display",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "Primary",
+     "Trend",
+     "Analog"
+    ]
+   },
+   "panel/meter/measurement/meter-base-colors": {
+    "label": "Base colors",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "Dark",
+     "Amber",
+     "Paper"
+    ]
+   },
+   "panel/meter/measurement/meter-base-digits": {
+    "label": "Base digits",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "IBM",
+     "Mono",
+     "Segment"
+    ]
+   },
+   "panel/meter/measurement/appearance": {
+    "label": "APPEARANCE",
+    "title": "MEASUREMENT",
+    "kind": "page"
+   },
+   "panel/meter/measurement/analyze-layout": {
+    "label": "Layout",
+    "title": "MEASUREMENT",
+    "kind": "page"
+   },
+   "panel/meter/measurement/meter-statistics": {
+    "label": "Statistics",
+    "title": "MEASUREMENT",
+    "kind": "toggle"
+   },
+   "panel/meter/measurement/meter-bar-graph": {
+    "label": "Bar graph",
+    "title": "MEASUREMENT",
+    "kind": "toggle"
+   },
+   "panel/meter/measurement/meter-bar-unit": {
+    "label": "Bar scale unit",
+    "title": "MEASUREMENT",
+    "kind": "toggle"
+   },
+   "panel/meter/measurement/meter-relative": {
+    "label": "Relative",
+    "title": "MEASUREMENT",
+    "kind": "toggle"
+   },
+   "panel/meter/measurement/hold-row": {
+    "label": "Hold",
+    "title": "MEASUREMENT",
+    "kind": "page"
+   },
+   "panel/meter/measurement/meter-reset-statistics": {
+    "label": "Reset statistics",
+    "title": "MEASUREMENT",
+    "kind": "action"
+   },
+   "panel/meter/measurement/meter-csv-logging": {
+    "label": "CSV logging",
+    "title": "MEASUREMENT",
+    "kind": "toggle"
+   },
+   "panel/meter/measurement/meter-session-log": {
+    "label": "Session log",
+    "title": "MEASUREMENT",
+    "kind": "page"
+   },
+   "panel/meter/measurement/meter-thermocouple-type": {
+    "label": "Thermocouple type",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "B",
+     "E",
+     "J",
+     "K",
+     "N",
+     "R",
+     "S",
+     "T"
+    ]
+   },
+   "panel/meter/measurement/meter-junction-source": {
+    "label": "Junction source",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "Manual",
+     "MCU at startup",
+     "MCU live"
+    ]
+   },
+   "panel/meter/measurement/meter-manual-junction": {
+    "label": "Manual junction",
+    "title": "MEASUREMENT",
+    "kind": "number"
+   },
+   "panel/meter/measurement/meter-temperature-units": {
+    "label": "Temp units",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "°C",
+     "°F"
+    ]
+   },
+   "panel/meter/measurement/meter-serial": {
+    "label": "Serial 115200",
+    "title": "MEASUREMENT",
+    "kind": "toggle"
+   },
+   "panel/meter/hold/mode": {
+    "label": "Mode",
+    "title": "HOLD",
+    "kind": "choice",
+    "options": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ],
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/hold/hold-delay": {
+    "label": "Delay",
+    "title": "HOLD",
+    "kind": "number",
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/hold/hold-stable-time": {
+    "label": "Stable time",
+    "title": "HOLD",
+    "kind": "number",
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/hold/hold-stable-band": {
+    "label": "Stable band",
+    "title": "HOLD",
+    "kind": "number",
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/hold/hold-rearm": {
+    "label": "Rearm threshold",
+    "title": "HOLD",
+    "kind": "number",
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/hold/hold-minimum-readings": {
+    "label": "Min readings",
+    "title": "HOLD",
+    "kind": "number",
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/hold/hold-zero-threshold": {
+    "label": "Zero threshold",
+    "title": "HOLD",
+    "kind": "number",
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/appearance/count": {
+    "label": "Preset",
+    "title": "APPEARANCE",
+    "kind": "choice",
+    "options": [
+     "Custom",
+     "Hybrid",
+     "Dark",
+     "Amber",
+     "Paper",
+     "Background",
+     "Reading",
+     "Unit",
+     "Function sign",
+     "Dial arc",
+     "Dial ticks",
+     "Scale numbers",
+     "Needle",
+     "Stat names",
+     "MIN value",
+     "MAX value",
+     "AVG value",
+     "Range / REL",
+     "Secondary",
+     "AUTO / MANUAL",
+     "Info line",
+     "Bar / trend",
+     "Card sign lit",
+     "Card signs",
+     "Card text",
+     "Card frame",
+     "Default",
+     "White",
+     "Silver",
+     "Gray",
+     "Graphite",
+     "Black",
+     "Navy",
+     "Orange",
+     "Yellow",
+     "Red",
+     "Green",
+     "Cyan",
+     "Sky",
+     "Blue",
+     "Violet",
+     "Custom RGB",
+     "IBM",
+     "Mono",
+     "Segment"
+    ]
+   },
+   "panel/meter/session-log/log-start": {
+    "label": "Start session",
+    "title": "SESSION LOG",
+    "kind": "action"
+   },
+   "panel/meter/session-log/mode": {
+    "label": "Mode",
+    "title": "SESSION LOG",
+    "kind": "choice",
+    "options": [
+     "Interval",
+     "Event"
+    ]
+   },
+   "panel/meter/session-log/log-interval-row": {
+    "label": "Interval",
+    "title": "SESSION LOG",
+    "kind": "choice",
+    "options": [
+     "1 s",
+     "2 s",
+     "5 s",
+     "10 s",
+     "30 s",
+     "1 min",
+     "2 min",
+     "5 min",
+     "10 min"
+    ]
+   },
+   "panel/meter/session-log/log-duration": {
+    "label": "Duration",
+    "title": "SESSION LOG",
+    "kind": "choice",
+    "options": [
+     "1 min",
+     "5 min",
+     "10 min",
+     "30 min",
+     "1 h",
+     "2 h",
+     "4 h",
+     "8 h",
+     "12 h",
+     "1 d",
+     "2 d",
+     "7 d"
+    ]
+   },
+   "panel/meter/session-log/log-event-band": {
+    "label": "Event band",
+    "title": "SESSION LOG",
+    "kind": "choice",
+    "options": [
+     "0.1 %",
+     "0.2 %",
+     "0.5 %",
+     "1.0 %",
+     "2.0 %",
+     "5.0 %",
+     "10.0 %",
+     "20.0 %",
+     "50.0 %"
+    ]
+   },
+   "panel/meter/session-log/log-estimate": {
+    "label": "Estimate",
+    "title": "SESSION LOG",
+    "kind": "information"
+   },
+   "panel/meter/session-log/log-saved-sessions": {
+    "label": "Saved sessions",
+    "title": "SESSION LOG",
+    "kind": "page"
+   },
+   "panel/scope/analyze/analyze-display": {
+    "label": "Display",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/shortcut-measurements": {
+    "label": "Measurements",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/analyze-cursors": {
+    "label": "Cursors",
+    "title": "ANALYZE",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "Time",
+     "Level",
+     "Time+Level"
+    ]
+   },
+   "panel/scope/analyze/analyze-layout": {
+    "label": "Layout",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/analyze-colors": {
+    "label": "Colors",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/shortcut-acquisition": {
+    "label": "Acquisition",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/analyze-decoder": {
+    "label": "Decoder",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/analyze-rearm-single": {
+    "label": "Rearm Single",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-save-csv": {
+    "label": "Save waveform CSV.gz",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-save-raw": {
+    "label": "Save waveform RAW.gz",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-spectrum": {
+    "label": "FFT spectrum",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-center-channels": {
+    "label": "Center channels",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-reset-pan": {
+    "label": "Reset pan",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-trigger-midpoint": {
+    "label": "Trigger 50%",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-bode": {
+    "label": "Bode (FRA)",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/channel/channel": {
+    "label": "Channel",
+    "title": "CHANNEL",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2"
+    ]
+   },
+   "panel/scope/channel/enabled": {
+    "label": "Enabled",
+    "title": "CHANNEL",
+    "kind": "toggle"
+   },
+   "panel/scope/channel/coupling": {
+    "label": "Coupling",
+    "title": "CHANNEL",
+    "kind": "choice",
+    "options": [
+     "DC",
+     "AC"
+    ]
+   },
+   "panel/scope/channel/probe": {
+    "label": "Probe",
+    "title": "CHANNEL",
+    "kind": "choice",
+    "options": [
+     "1:1",
+     "10:1",
+     "20:1",
+     "50:1",
+     "100:1",
+     "200:1",
+     "500:1",
+     "1000:1",
+     "10000:1"
+    ]
+   },
+   "panel/scope/channel/scale-per-division": {
+    "label": "Scale / div",
+    "title": "CHANNEL",
+    "kind": "choice",
+    "options": [
+     "20mV",
+     "40mV",
+     "50mV",
+     "100mV",
+     "200mV",
+     "500mV",
+     "1V",
+     "2V",
+     "2.5V",
+     "5V",
+     "10V"
+    ]
+   },
+   "panel/scope/channel/analog-zero": {
+    "label": "Analog zero",
+    "title": "CHANNEL",
+    "kind": "number"
+   },
+   "panel/scope/channel/invert": {
+    "label": "Invert",
+    "title": "CHANNEL",
+    "kind": "toggle"
+   },
+   "panel/scope/channel/trace-brightness": {
+    "label": "Trace brightness",
+    "title": "CHANNEL",
+    "kind": "choice",
+    "options": [
+     "10%",
+     "20%",
+     "30%",
+     "40%",
+     "50%",
+     "60%",
+     "70%",
+     "80%",
+     "90%",
+     "100%"
+    ]
+   },
+   "panel/scope/channel/density": {
+    "label": "Density",
+    "title": "CHANNEL",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "Colors",
+     "Mono"
+    ]
+   },
+   "panel/scope/acquisition/time-per-division": {
+    "label": "Time / div",
+    "title": "ACQUISITION",
+    "kind": "choice",
+    "options": [
+     "10ns",
+     "25ns",
+     "50ns",
+     "100ns",
+     "250ns",
+     "500ns",
+     "1us",
+     "2us",
+     "5us",
+     "10us",
+     "20us",
+     "50us",
+     "100us",
+     "200us",
+     "500us",
+     "1ms",
+     "2ms",
+     "5ms",
+     "10ms",
+     "20ms",
+     "50ms",
+     "100ms",
+     "200ms",
+     "500ms",
+     "1s",
+     "2s",
+     "5s",
+     "10s",
+     "20s"
+    ]
+   },
+   "panel/scope/acquisition/record-memory": {
+    "label": "Record memory",
+    "title": "ACQUISITION",
+    "kind": "choice",
+    "options": [
+     "64K total points",
+     "128K total points",
+     "256K total points",
+     "512K total points"
+    ]
+   },
+   "panel/scope/acquisition/captured": {
+    "label": "Captured",
+    "title": "ACQUISITION",
+    "kind": "information"
+   },
+   "panel/scope/acquisition/counter-sample-rate": {
+    "label": "Sample rate",
+    "title": "ACQUISITION",
+    "kind": "information"
+   },
+   "panel/scope/acquisition/rolling": {
+    "label": "Rolling",
+    "title": "ACQUISITION",
+    "kind": "toggle"
+   },
+   "panel/scope/acquisition/deep-memory": {
+    "label": "Deep memory",
+    "title": "ACQUISITION",
+    "kind": "choice",
+    "options": [
+     "Longer record",
+     "Higher sample rate"
+    ]
+   },
+   "panel/scope/trigger/trigger-type": {
+    "label": "Type",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ],
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-source": {
+    "label": "Source",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2"
+    ],
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-edge": {
+    "label": "Edge",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Rising",
+     "Falling"
+    ],
+    "variants": [
+     "Edge"
+    ]
+   },
+   "panel/scope/trigger/count": {
+    "label": "Level (raw)",
+    "title": "TRIGGER",
+    "kind": "number",
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Runt",
+     "Rise/fall time",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/mode": {
+    "label": "Mode",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Auto",
+     "Normal",
+     "Single"
+    ],
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-pretrigger": {
+    "label": "Pretrigger",
+    "title": "TRIGGER",
+    "kind": "number",
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-center": {
+    "label": "Center trigger",
+    "title": "TRIGGER",
+    "kind": "action",
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-noise-reject": {
+    "label": "Noise reject",
+    "title": "TRIGGER",
+    "kind": "toggle",
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/analyze-trigger-midpoint": {
+    "label": "Trigger 50%",
+    "title": "TRIGGER",
+    "kind": "action",
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-polarity": {
+    "label": "Polarity",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Positive",
+     "Negative"
+    ],
+    "variants": [
+     "Pulse width",
+     "Runt",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-time": {
+    "label": "Time",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Less than",
+     "More than",
+     "Between",
+     "Outside",
+     "Any"
+    ],
+    "variants": [
+     "Pulse width",
+     "Runt",
+     "Rise/fall time"
+    ]
+   },
+   "panel/scope/trigger/trigger-lower-limit": {
+    "label": "Lower limit",
+    "title": "TRIGGER",
+    "kind": "number",
+    "variants": [
+     "Pulse width",
+     "Runt",
+     "Rise/fall time"
+    ]
+   },
+   "panel/scope/trigger/trigger-slope": {
+    "label": "Slope",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Rise",
+     "Fall"
+    ],
+    "variants": [
+     "Rise/fall time"
+    ]
+   },
+   "panel/scope/trigger/trigger-video-standard": {
+    "label": "Standard",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "PAL/SECAM",
+     "NTSC"
+    ],
+    "variants": [
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-video-event": {
+    "label": "Sync on",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Any field",
+     "Field 1",
+     "Field 2",
+     "Any line",
+     "Line"
+    ],
+    "variants": [
+     "Video"
+    ]
+   },
+   "panel/scope/measurements/count": {
+    "label": "CH1 readout 1",
+    "title": "MEASUREMENTS",
+    "kind": "choice",
+    "options": [
+     "Frequency",
+     "Peak to peak",
+     "RMS",
+     "Period",
+     "Mean",
+     "Minimum",
+     "Maximum",
+     "AC RMS",
+     "Duty",
+     "Pulses (rising edges)",
+     "Off",
+     "Hardware frequency / FCNT",
+     "Amplitude (Top - Bottom)",
+     "Top (robust high)",
+     "Bottom (robust low)"
+    ]
+   },
+   "panel/scope/measurements/measure-over": {
+    "label": "Measure over",
+    "title": "MEASUREMENTS",
+    "kind": "choice",
+    "options": [
+     "Screen (visible window, fast)",
+     "Full record (every point)"
+    ]
+   },
+   "panel/scope/measurements/short-window": {
+    "label": "Short window f/T",
+    "title": "MEASUREMENTS",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "From the counter"
+    ]
+   },
+   "panel/scope/display/controls-view": {
+    "label": "View",
+    "title": "DISPLAY",
+    "kind": "page",
+    "options": [
+     "Y-T",
+     "X-Y",
+     "FFT",
+     "Y-T+FFT"
+    ],
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/controls-rendering": {
+    "label": "Capture rendering",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "panel/scope/display/analyze-cursors": {
+    "label": "Cursors",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "panel/scope/display/controls-history": {
+    "label": "History",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "panel/scope/display/controls-fft": {
+    "label": "FFT",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "panel/scope/display/controls-counter": {
+    "label": "Frequency counter",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "panel/scope/display/channel": {
+    "label": "Channel",
+    "title": "View",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2"
+    ],
+    "variants": [
+     "View",
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-zoom": {
+    "label": "Zoom",
+    "title": "View",
+    "kind": "choice",
+    "options": [
+     "1x",
+     "2x",
+     "4x",
+     "8x",
+     "16x",
+     "32x",
+     "64x",
+     "128x",
+     "256x"
+    ],
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/controls-pan": {
+    "label": "Horizontal position",
+    "title": "View",
+    "kind": "number",
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/trigger-center": {
+    "label": "Center trigger",
+    "title": "View",
+    "kind": "action",
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/count": {
+    "label": "CH1 visible",
+    "title": "View",
+    "kind": "toggle",
+    "options": [
+     "Off",
+     "CH1+CH2",
+     "CH1-CH2",
+     "Gate",
+     "Timed edges"
+    ],
+    "variants": [
+     "View",
+     "View",
+     "View",
+     "View",
+     "View",
+     "History",
+     "Frequency counter"
+    ]
+   },
+   "panel/scope/display/controls-grid": {
+    "label": "Grid",
+    "title": "View",
+    "kind": "choice",
+    "options": [
+     "Full",
+     "Major",
+     "Axes",
+     "None"
+    ],
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/controls-grid-brightness": {
+    "label": "Grid brightness",
+    "title": "View",
+    "kind": "choice",
+    "options": [
+     "0%",
+     "10%",
+     "20%",
+     "30%",
+     "40%",
+     "50%",
+     "60%",
+     "70%",
+     "80%",
+     "90%",
+     "100%"
+    ],
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/controls-square-grid": {
+    "label": "Square grid",
+    "title": "View",
+    "kind": "toggle",
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/controls-math-coupling": {
+    "label": "MATH coupling",
+    "title": "View",
+    "kind": "choice",
+    "options": [
+     "DC",
+     "Remove DC"
+    ],
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/controls-samples": {
+    "label": "Samples",
+    "title": "Capture rendering",
+    "kind": "choice",
+    "options": [
+     "Peak",
+     "HD mean",
+     "Auto (HD/Peak)"
+    ],
+    "variants": [
+     "Capture rendering"
+    ]
+   },
+   "panel/scope/display/controls-interpolation": {
+    "label": "Interpolation",
+    "title": "Capture rendering",
+    "kind": "choice",
+    "options": [
+     "Linear",
+     "Sinc",
+     "Spline"
+    ],
+    "variants": [
+     "Capture rendering"
+    ]
+   },
+   "panel/scope/display/controls-trace": {
+    "label": "Trace",
+    "title": "Capture rendering",
+    "kind": "choice",
+    "options": [
+     "Vectors",
+     "Points",
+     "Envelope"
+    ],
+    "variants": [
+     "Capture rendering"
+    ]
+   },
+   "panel/scope/display/controls-average": {
+    "label": "Average",
+    "title": "Capture rendering",
+    "kind": "choice",
+    "options": [
+     "1",
+     "4",
+     "16",
+     "64"
+    ],
+    "variants": [
+     "Capture rendering"
+    ]
+   },
+   "panel/scope/display/controls-peak-hold": {
+    "label": "Peak hold",
+    "title": "Capture rendering",
+    "kind": "toggle",
+    "variants": [
+     "Capture rendering"
+    ]
+   },
+   "panel/scope/display/controls-glow": {
+    "label": "Glow",
+    "title": "Capture rendering",
+    "kind": "toggle",
+    "variants": [
+     "Capture rendering"
+    ]
+   },
+   "panel/scope/display/controls-time-cursors": {
+    "label": "Time cursors",
+    "title": "Cursors",
+    "kind": "toggle",
+    "variants": [
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-voltage-cursors": {
+    "label": "Voltage cursors",
+    "title": "Cursors",
+    "kind": "toggle",
+    "variants": [
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-cursor-atime": {
+    "label": "Cursor A time",
+    "title": "Cursors",
+    "kind": "number",
+    "variants": [
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-cursor-btime": {
+    "label": "Cursor B time",
+    "title": "Cursors",
+    "kind": "number",
+    "variants": [
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-cursor-alevel": {
+    "label": "Cursor a level",
+    "title": "Cursors",
+    "kind": "number",
+    "variants": [
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-cursor-blevel": {
+    "label": "Cursor b level",
+    "title": "Cursors",
+    "kind": "number",
+    "variants": [
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-persistence": {
+    "label": "Persistence",
+    "title": "History",
+    "kind": "choice",
+    "options": [
+     "0 ms",
+     "250 ms",
+     "500 ms",
+     "1000 ms",
+     "5000 ms",
+     "10000 ms",
+     "Infinite"
+    ],
+    "variants": [
+     "History"
+    ]
+   },
+   "panel/scope/display/controls-clear": {
+    "label": "Clear history and reference",
+    "title": "History",
+    "kind": "action",
+    "variants": [
+     "History"
+    ]
+   },
+   "panel/scope/display/controls-fft-source": {
+    "label": "FFT source",
+    "title": "FFT",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "CH1",
+     "CH2"
+    ],
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-fft-window": {
+    "label": "FFT window",
+    "title": "FFT",
+    "kind": "choice",
+    "options": [
+     "Rectangular",
+     "Hann",
+     "Hamming",
+     "Blackman"
+    ],
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-fft-scale": {
+    "label": "FFT scale",
+    "title": "FFT",
+    "kind": "choice",
+    "options": [
+     "Linear",
+     "dBFS"
+    ],
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-fft-remove-dc": {
+    "label": "FFT remove DC",
+    "title": "FFT",
+    "kind": "toggle",
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-fft-full-rate": {
+    "label": "FFT full rate",
+    "title": "FFT",
+    "kind": "toggle",
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-fft-averages": {
+    "label": "FFT averages",
+    "title": "FFT",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "4",
+     "16",
+     "64"
+    ],
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-counter-source": {
+    "label": "Counter",
+    "title": "Frequency counter",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "CH1",
+     "CH2"
+    ],
+    "variants": [
+     "Frequency counter"
+    ]
+   },
+   "panel/scope/display/controls-counter-average": {
+    "label": "Readings averaged",
+    "title": "Frequency counter",
+    "kind": "choice",
+    "options": [
+     "1",
+     "3",
+     "10"
+    ],
+    "variants": [
+     "Frequency counter"
+    ]
+   },
+   "panel/scope/display/controls-counter-decimals": {
+    "label": "Decimals",
+    "title": "Frequency counter",
+    "kind": "choice",
+    "options": [
+     "Auto",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "variants": [
+     "Frequency counter"
+    ]
+   },
+   "panel/scope/display/controls-clock-correction": {
+    "label": "Clock correction",
+    "title": "Frequency counter",
+    "kind": "number",
+    "variants": [
+     "Frequency counter"
+    ]
+   },
+   "panel/scope/display/controls-no-edges": {
+    "label": "No edges counted",
+    "title": "Frequency counter",
+    "kind": "choice",
+    "options": [
+     "No signal",
+     "Trace f (~)"
+    ],
+    "variants": [
+     "Frequency counter"
+    ]
+   },
+   "panel/scope/colors/count": {
+    "label": "Scheme",
+    "title": "COLORS",
+    "kind": "choice",
+    "options": [
+     "Current",
+     "High contrast",
+     "Daylight",
+     "Amber",
+     "Background",
+     "Panels",
+     "Text",
+     "Secondary text",
+     "Grid",
+     "CH1",
+     "CH2",
+     "Math",
+     "Reference",
+     "Cursors",
+     "Trigger",
+     "Selection",
+     "Readouts",
+     "Tag text",
+     "Default",
+     "White",
+     "Silver",
+     "Gray",
+     "Graphite",
+     "Black",
+     "Navy",
+     "Orange",
+     "Yellow",
+     "Red",
+     "Green",
+     "Cyan",
+     "Sky",
+     "Blue",
+     "Violet",
+     "Paper",
+     "Custom RGB"
+    ]
+   },
+   "panel/scope/decoder/msg-protocol": {
+    "label": "Protocol",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ],
+    "variants": [
+     "Off",
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/msg-view": {
+    "label": "View",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Wave + annotations",
+     "Split",
+     "Decoder only"
+    ],
+    "variants": [
+     "Off",
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/decoder-update": {
+    "label": "Update",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Complete",
+     "Live (unavailable)"
+    ],
+    "variants": [
+     "Off",
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/decoder-hysteresis": {
+    "label": "Hysteresis",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Auto (10 % of swing)",
+     "Manual (mV)",
+     "Auto (10 %, min 3.0 V)"
+    ],
+    "variants": [
+     "Off",
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/decoder-min-pulse": {
+    "label": "Min pulse",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "Off",
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/count": {
+    "label": "RX line",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2",
+     "Unknown",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "variants": [
+     "UART (TTL)",
+     "UART (TTL)",
+     "I2C",
+     "I2C",
+     "SPI",
+     "SPI",
+     "LIN",
+     "LIN",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "WS2812",
+     "IR remote",
+     "IR remote",
+     "MDIO",
+     "MDIO",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/decoder-baud": {
+    "label": "Baud",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "UART (TTL)",
+     "LIN",
+     "RS-232",
+     "RS-485",
+     "Modbus RTU"
+    ]
+   },
+   "panel/scope/decoder/decoder-detect-baud": {
+    "label": "Detect baud",
+    "title": "DECODER",
+    "kind": "action",
+    "variants": [
+     "UART (TTL)",
+     "RS-232",
+     "RS-485"
+    ]
+   },
+   "panel/scope/decoder/decoder-data-bits": {
+    "label": "Data bits",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "variants": [
+     "UART (TTL)",
+     "RS-232",
+     "RS-485"
+    ]
+   },
+   "panel/scope/decoder/decoder-parity": {
+    "label": "Parity",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "None",
+     "Even",
+     "Odd",
+     "Mark",
+     "Space"
+    ],
+    "variants": [
+     "UART (TTL)",
+     "RS-232",
+     "RS-485",
+     "Modbus RTU"
+    ]
+   },
+   "panel/scope/decoder/decoder-stop-bits": {
+    "label": "Stop bits",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "1",
+     "1.5",
+     "2"
+    ],
+    "variants": [
+     "UART (TTL)",
+     "RS-232",
+     "RS-485",
+     "Modbus RTU"
+    ]
+   },
+   "panel/scope/decoder/decoder-bit-order": {
+    "label": "Bit order",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "LSB first",
+     "MSB first"
+    ],
+    "variants": [
+     "UART (TTL)",
+     "SPI",
+     "RS-232",
+     "RS-485"
+    ]
+   },
+   "panel/scope/decoder/decoder-idle-level": {
+    "label": "Idle level",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "High",
+     "Low (inverted)"
+    ],
+    "variants": [
+     "UART (TTL)"
+    ]
+   },
+   "panel/scope/decoder/bode-save-csv": {
+    "label": "Save CSV",
+    "title": "DECODER",
+    "kind": "action",
+    "variants": [
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/decoder-sda-scl": {
+    "label": "SDA / SCL",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "SDA CH1, SCL CH2",
+     "SDA CH2, SCL CH1"
+    ],
+    "variants": [
+     "I2C"
+    ]
+   },
+   "panel/scope/decoder/decoder-sclk-data": {
+    "label": "SCLK / data",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "SCLK CH1, data CH2",
+     "SCLK CH2, data CH1"
+    ],
+    "variants": [
+     "SPI"
+    ]
+   },
+   "panel/scope/decoder/decoder-spi-mode": {
+    "label": "SPI mode",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "0 (CPOL 0, CPHA 0)",
+     "1 (CPOL 0, CPHA 1)",
+     "2 (CPOL 1, CPHA 0)",
+     "3 (CPOL 1, CPHA 1)"
+    ],
+    "variants": [
+     "SPI"
+    ]
+   },
+   "panel/scope/decoder/decoder-word-bits": {
+    "label": "Word bits",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16"
+    ],
+    "variants": [
+     "SPI"
+    ]
+   },
+   "panel/scope/decoder/decoder-word-start": {
+    "label": "Word start",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "After a pause",
+     "Manual start"
+    ],
+    "variants": [
+     "SPI"
+    ]
+   },
+   "panel/scope/decoder/decoder-pause": {
+    "label": "Pause",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "SPI"
+    ]
+   },
+   "panel/scope/decoder/decoder-checksum": {
+    "label": "Checksum",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Classic",
+     "Enhanced"
+    ],
+    "variants": [
+     "LIN"
+    ]
+   },
+   "panel/scope/decoder/decoder-id-length": {
+    "label": "Length of ID",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "LIN"
+    ]
+   },
+   "panel/scope/decoder/trigger-source": {
+    "label": "Source",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "RXD on CH1",
+     "RXD on CH2",
+     "CANH CH1 - CANL CH2",
+     "Data+ CH1 - Data- CH2",
+     "Receiver RO on CH1/CH2"
+    ],
+    "variants": [
+     "CAN",
+     "RS-485",
+     "DMX512",
+     "Modbus RTU"
+    ]
+   },
+   "panel/scope/decoder/decoder-bit-rate": {
+    "label": "Bit rate",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "CAN"
+    ]
+   },
+   "panel/scope/decoder/decoder-sample-point": {
+    "label": "Sample point",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "CAN"
+    ]
+   },
+   "panel/scope/decoder/decoder-fd-rate": {
+    "label": "FD data rate",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "CAN"
+    ]
+   },
+   "panel/scope/decoder/decoder-fd-sample-point": {
+    "label": "FD data SP",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "CAN"
+    ]
+   },
+   "panel/scope/decoder/trigger-polarity": {
+    "label": "Polarity",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Normal (idle high)",
+     "Inverted (idle low)"
+    ],
+    "variants": [
+     "RS-485",
+     "DMX512",
+     "Modbus RTU"
+    ]
+   },
+   "panel/generator/wave/wave": {
+    "label": "Wave",
+    "title": "WAVEFORM",
+    "kind": "choice",
+    "options": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ],
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/wave/duty": {
+    "label": "Duty",
+    "title": "WAVEFORM",
+    "kind": "information",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/wave/level": {
+    "label": "Level",
+    "title": "WAVEFORM",
+    "kind": "choice",
+    "options": [
+     "Dedicated",
+     "Low",
+     "High",
+     "Custom"
+    ],
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/wave/frequency": {
+    "label": "Frequency",
+    "title": "WAVEFORM",
+    "kind": "information",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth"
+    ]
+   },
+   "panel/generator/wave/awg-file": {
+    "label": "AWG file",
+    "title": "WAVEFORM",
+    "kind": "action",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/wave/counter-sample-rate": {
+    "label": "Sample rate",
+    "title": "WAVEFORM",
+    "kind": "information",
+    "variants": [
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/duty": {
+    "label": "Duty",
+    "title": "PARAMETERS",
+    "kind": "information",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/level": {
+    "label": "Level",
+    "title": "PARAMETERS",
+    "kind": "choice",
+    "options": [
+     "Dedicated",
+     "Low",
+     "High",
+     "Custom"
+    ],
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/square-out": {
+    "label": "Square out",
+    "title": "PARAMETERS",
+    "kind": "information",
+    "options": [
+     "Factory: DAC <1kHz",
+     "PWM always"
+    ],
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/dac-minimum": {
+    "label": "DAC min",
+    "title": "PARAMETERS",
+    "kind": "number",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/dac-maximum": {
+    "label": "DAC max",
+    "title": "PARAMETERS",
+    "kind": "number",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/preset": {
+    "label": "Preset",
+    "title": "PARAMETERS",
+    "kind": "choice",
+    "options": [
+     "10Hz",
+     "50Hz",
+     "100Hz",
+     "500Hz",
+     "1kHz",
+     "2kHz",
+     "5kHz",
+     "Reference 1kHz"
+    ],
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/frequency": {
+    "label": "Frequency",
+    "title": "PARAMETERS",
+    "kind": "information",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/analyze-layout": {
+    "label": "Layout",
+    "title": "PARAMETERS",
+    "kind": "action",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   }
+  },
+  "zt706s": {
+   "settings/display": {
+    "label": "Display",
+    "title": "SETTINGS",
+    "kind": "page"
+   },
+   "settings/files-and-usb": {
+    "label": "Files & USB",
+    "title": "SETTINGS",
+    "kind": "page"
+   },
+   "settings/device": {
+    "label": "Device",
+    "title": "SETTINGS",
+    "kind": "page"
+   },
+   "settings/language": {
+    "label": "Language",
+    "title": "SETTINGS",
+    "kind": "choice",
+    "options": [
+     "English",
+     "简体中文",
+     "Русский",
+     "Español",
+     "Українська"
+    ],
+    "default": "English"
+   },
+   "settings/display/brightness": {
+    "label": "Brightness",
+    "title": "DISPLAY",
+    "kind": "number",
+    "default": "65%"
+   },
+   "settings/display/top-bar-counter": {
+    "label": "Top bar counter",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "FPS",
+     "Sample rate"
+    ],
+    "default": "FPS"
+   },
+   "settings/display/battery": {
+    "label": "Battery",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Icon",
+     "Volts",
+     "Percent"
+    ],
+    "default": "Icon"
+   },
+   "settings/display/clock-indicator": {
+    "label": "Clock indicator",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On"
+    ],
+    "default": "Off"
+   },
+   "settings/display/pan-direction": {
+    "label": "Pan direction",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Move view",
+     "Move waveform"
+    ],
+    "default": "Move view"
+   },
+   "settings/display/left-key-in-menus": {
+    "label": "Left key in menus",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Back",
+     "Step"
+    ],
+    "default": "Back"
+   },
+   "settings/display/swap-ch1-ch2": {
+    "label": "Swap CH1/CH2",
+    "title": "DISPLAY",
+    "kind": "toggle",
+    "default": "Off"
+   },
+   "settings/display/scope-shortcuts": {
+    "label": "Scope shortcuts",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "settings/display/generator-layout": {
+    "label": "Generator layout",
+    "title": "DISPLAY",
+    "kind": "action"
+   },
+   "settings/display/tooltips": {
+    "label": "Tooltips",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "settings/display/menu-contrast": {
+    "label": "Menu contrast",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Theme",
+     "High contrast"
+    ],
+    "default": "Theme"
+   },
+   "settings/display/appearance": {
+    "label": "Appearance",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "settings/display/reading-digits-size": {
+    "label": "Reading digits size",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "Normal",
+     "Large"
+    ],
+    "default": "Large"
+   },
+   "settings/display/dmm-remember-function": {
+    "label": "DMM: remember function",
+    "title": "DISPLAY",
+    "kind": "toggle",
+    "default": "Off"
+   },
+   "settings/display/scope-shortcuts/auto-key": {
+    "label": "AUTO key",
+    "title": "SCOPE SHORTCUTS",
+    "kind": "choice",
+    "options": [
+     "Quick: tap setup",
+     "Classic: hold setup"
+    ],
+    "default": "Quick: tap setup"
+   },
+   "settings/display/scope-shortcuts/f2-hold": {
+    "label": "F2 hold",
+    "title": "SCOPE SHORTCUTS",
+    "kind": "choice",
+    "options": [
+     "Home view",
+     "Reset zoom & pan"
+    ],
+    "default": "Home view"
+   },
+   "settings/display/scope-shortcuts/f4-hold": {
+    "label": "F4 hold",
+    "title": "SCOPE SHORTCUTS",
+    "kind": "choice",
+    "options": [
+     "Cursor settings",
+     "Measurements",
+     "Acquisition",
+     "Record memory",
+     "Interleave CH1"
+    ],
+    "default": "Cursor settings"
+   },
+   "settings/display/scope-shortcuts/keep-scope-zoom": {
+    "label": "Keep zoom",
+    "title": "SCOPE SHORTCUTS",
+    "kind": "toggle",
+    "default": "Off"
+   },
+   "settings/display/scope-shortcuts/invert-scale-keys": {
+    "label": "Invert scale keys",
+    "title": "SCOPE SHORTCUTS",
+    "kind": "toggle",
+    "default": "Off"
+   },
+   "settings/display/tooltips/usage-tips": {
+    "label": "Usage tips",
+    "title": "TOOLTIPS",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On"
+    ],
+    "default": "On"
+   },
+   "settings/display/tooltips/action-unavailable": {
+    "label": "Action unavailable",
+    "title": "TOOLTIPS",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On"
+    ],
+    "default": "On"
+   },
+   "settings/display/tooltips/progress": {
+    "label": "Progress",
+    "title": "TOOLTIPS",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On"
+    ],
+    "default": "On"
+   },
+   "settings/display/tooltips/completions": {
+    "label": "Completions",
+    "title": "TOOLTIPS",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On"
+    ],
+    "default": "On"
+   },
+   "settings/display/tooltips/advisory-warnings": {
+    "label": "Advisory warnings",
+    "title": "TOOLTIPS",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On"
+    ],
+    "default": "On"
+   },
+   "settings/display/tooltips/critical-alerts": {
+    "label": "Critical alerts",
+    "title": "TOOLTIPS",
+    "kind": "information",
+    "default": "Always on"
+   },
+   "settings/display/appearance/reload-theme-json": {
+    "label": "Reload theme JSON",
+    "title": "APPEARANCE",
+    "kind": "action"
+   },
+   "settings/display/appearance/use-built-in-theme": {
+    "label": "Use built-in theme",
+    "title": "APPEARANCE",
+    "kind": "action"
+   },
+   "settings/files-and-usb/reload-settings-json": {
+    "label": "Reload settings JSON",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/files-and-usb/recovery-usb-files": {
+    "label": "Recovery / USB files",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/files-and-usb/usb-controller": {
+    "label": "USB controller",
+    "title": "FILES & USB",
+    "kind": "choice",
+    "options": [
+     "Disabled",
+     "Enabled (200 MHz only)",
+     "Auto (200 MHz only)"
+    ],
+    "default": "Enabled"
+   },
+   "settings/files-and-usb/usb-remote": {
+    "label": "USB Remote",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/files-and-usb/screenshots": {
+    "label": "Screenshots",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/files-and-usb/clear-screenshots": {
+    "label": "Clear screenshots",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/files-and-usb/waveforms": {
+    "label": "Waveforms",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/files-and-usb/clear-waveforms": {
+    "label": "Clear waveforms",
+    "title": "FILES & USB",
+    "kind": "action"
+   },
+   "settings/device/about": {
+    "label": "About",
+    "title": "DEVICE",
+    "kind": "page"
+   },
+   "settings/device/storage": {
+    "label": "Storage",
+    "title": "DEVICE",
+    "kind": "page"
+   },
+   "settings/device/performance": {
+    "label": "Performance",
+    "title": "DEVICE",
+    "kind": "page"
+   },
+   "settings/device/power": {
+    "label": "Power",
+    "title": "DEVICE",
+    "kind": "page"
+   },
+   "settings/device/restore-settings": {
+    "label": "Restore settings",
+    "title": "DEVICE",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration": {
+    "label": "Scope calibration",
+    "title": "DEVICE",
+    "kind": "page"
+   },
+   "settings/device/performance/run-mode": {
+    "label": "Run mode",
+    "title": "PERFORMANCE",
+    "kind": "choice",
+    "options": [
+     "CPU 200 MHz  ADC 100",
+     "CPU 280 MHz  ADC 140",
+     "CPU 360 MHz  ADC 90"
+    ],
+    "default": "200 MHz"
+   },
+   "settings/device/performance/interleave-ch1": {
+    "label": "Interleave CH1",
+    "title": "PERFORMANCE",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "On: CH1 alone",
+     "Auto: factory rules"
+    ],
+    "default": "Auto, active"
+   },
+   "settings/device/performance/record-memory": {
+    "label": "Record memory",
+    "title": "PERFORMANCE",
+    "kind": "choice",
+    "options": [
+     "64K total points",
+     "128K total points",
+     "256K total points",
+     "512K total points"
+    ],
+    "default": "64K total points"
+   },
+   "settings/device/performance/restart-device": {
+    "label": "Restart device",
+    "title": "PERFORMANCE",
+    "kind": "action"
+   },
+   "settings/device/power/backlight-timeout": {
+    "label": "Backlight timeout",
+    "title": "POWER",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "30 s",
+     "60 s",
+     "120 s"
+    ],
+    "default": "Off"
+   },
+   "settings/device/power/idle-backlight": {
+    "label": "Idle backlight",
+    "title": "POWER",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "5%",
+     "10%",
+     "15%",
+     "20%",
+     "25%"
+    ],
+    "default": "Off"
+   },
+   "settings/device/power/auto-power-off": {
+    "label": "Auto power off",
+    "title": "POWER",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "15 min",
+     "30 min",
+     "60 min"
+    ],
+    "default": "Off"
+   },
+   "settings/device/power/wake-on-measurement": {
+    "label": "Wake on measurement",
+    "title": "POWER",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "DMM",
+     "Scope",
+     "Both"
+    ],
+    "default": "Off"
+   },
+   "settings/device/power/power-off-hold": {
+    "label": "Power-off hold",
+    "title": "POWER",
+    "kind": "choice",
+    "options": [
+     "1 s",
+     "1.5 s",
+     "2 s"
+    ],
+    "default": "2 s"
+   },
+   "settings/device/power/generator-at-startup": {
+    "label": "Generator at startup",
+    "title": "POWER",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "Restore last"
+    ],
+    "default": "Off"
+   },
+   "settings/device/power/battery-gain": {
+    "label": "Battery gain",
+    "title": "POWER",
+    "kind": "number",
+    "default": "0.0 %"
+   },
+   "settings/device/power/battery-offset": {
+    "label": "Battery offset",
+    "title": "POWER",
+    "kind": "number",
+    "default": "0 mV"
+   },
+   "settings/device/scope-calibration/hardware-zero-pwm": {
+    "label": "Hardware zero (PWM)",
+    "title": "SCOPE CALIBRATION",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/software-zero": {
+    "label": "Software zero",
+    "title": "SCOPE CALIBRATION",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/gain": {
+    "label": "Gain",
+    "title": "SCOPE CALIBRATION",
+    "kind": "page"
+   },
+   "settings/device/scope-calibration/interleave-offset": {
+    "label": "Interleave offset",
+    "title": "SCOPE CALIBRATION",
+    "kind": "page"
+   },
+   "settings/device/scope-calibration/reload-calibration-json": {
+    "label": "Reload calibration JSON",
+    "title": "SCOPE CALIBRATION",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/use-factory-zero": {
+    "label": "Use factory zero",
+    "title": "SCOPE CALIBRATION",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/gain/channel": {
+    "label": "Channel",
+    "title": "GAIN",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2"
+    ],
+    "default": "CH1"
+   },
+   "settings/device/scope-calibration/gain/vdiv": {
+    "label": "V/div",
+    "title": "GAIN",
+    "kind": "choice",
+    "options": [
+     "20mV/div",
+     "40mV/div",
+     "50mV/div",
+     "100mV/div",
+     "200mV/div",
+     "500mV/div",
+     "1V/div",
+     "2V/div",
+     "2.5V/div",
+     "5V/div",
+     "10V/div"
+    ],
+    "default": "100mV/div"
+   },
+   "settings/device/scope-calibration/gain/reference-at-tip": {
+    "label": "Reference at tip",
+    "title": "GAIN",
+    "kind": "number",
+    "default": "3.300V"
+   },
+   "settings/device/scope-calibration/gain/reference-step": {
+    "label": "Reference step",
+    "title": "GAIN",
+    "kind": "choice",
+    "options": [
+     "1mV",
+     "10mV",
+     "100mV",
+     "1V",
+     "10V"
+    ],
+    "default": "100mV"
+   },
+   "settings/device/scope-calibration/gain/probe": {
+    "label": "Probe",
+    "title": "GAIN",
+    "kind": "information",
+    "default": "1:1 (input CH1)"
+   },
+   "settings/device/scope-calibration/gain/expected-span": {
+    "label": "Expected span",
+    "title": "GAIN",
+    "kind": "information",
+    "default": "No factory scale"
+   },
+   "settings/device/scope-calibration/gain/gain-in-force": {
+    "label": "Gain in force",
+    "title": "GAIN",
+    "kind": "information",
+    "default": "x1.0000"
+   },
+   "settings/device/scope-calibration/gain/start-measurement": {
+    "label": "Start measurement",
+    "title": "GAIN",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/gain/factory-gain": {
+    "label": "Factory gain",
+    "title": "GAIN",
+    "kind": "information",
+    "default": "none / none"
+   },
+   "settings/device/scope-calibration/gain/match-to-other-channel": {
+    "label": "Match to other channel",
+    "title": "GAIN",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/gain/use-factory-gain": {
+    "label": "Use factory gain",
+    "title": "GAIN",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/interleave-offset/offset": {
+    "label": "Offset",
+    "title": "INTERLEAVE OFFSET",
+    "kind": "number",
+    "default": "0.0 codes"
+   },
+   "settings/device/scope-calibration/interleave-offset/in-force": {
+    "label": "In force",
+    "title": "INTERLEAVE OFFSET",
+    "kind": "information",
+    "default": "0.0 codes"
+   },
+   "settings/device/scope-calibration/interleave-offset/saved": {
+    "label": "Saved",
+    "title": "INTERLEAVE OFFSET",
+    "kind": "information",
+    "default": "Factory"
+   },
+   "settings/device/scope-calibration/interleave-offset/save": {
+    "label": "Save",
+    "title": "INTERLEAVE OFFSET",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/interleave-offset/cancel": {
+    "label": "Cancel",
+    "title": "INTERLEAVE OFFSET",
+    "kind": "action"
+   },
+   "settings/device/scope-calibration/interleave-offset/reset-to-factory": {
+    "label": "Reset to factory",
+    "title": "INTERLEAVE OFFSET",
+    "kind": "action"
+   },
+   "panel/meter/measurement/meter-range-row": {
+    "label": "Range",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "Auto",
+     "Manual"
+    ]
+   },
+   "panel/meter/measurement/analyze-display": {
+    "label": "Display",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "Primary",
+     "Trend",
+     "Analog"
+    ]
+   },
+   "panel/meter/measurement/meter-base-colors": {
+    "label": "Base colors",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "Dark",
+     "Amber",
+     "Paper"
+    ]
+   },
+   "panel/meter/measurement/meter-base-digits": {
+    "label": "Base digits",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "IBM",
+     "Mono",
+     "Segment"
+    ]
+   },
+   "panel/meter/measurement/appearance": {
+    "label": "APPEARANCE",
+    "title": "MEASUREMENT",
+    "kind": "page"
+   },
+   "panel/meter/measurement/analyze-layout": {
+    "label": "Layout",
+    "title": "MEASUREMENT",
+    "kind": "page"
+   },
+   "panel/meter/measurement/meter-statistics": {
+    "label": "Statistics",
+    "title": "MEASUREMENT",
+    "kind": "toggle"
+   },
+   "panel/meter/measurement/meter-bar-graph": {
+    "label": "Bar graph",
+    "title": "MEASUREMENT",
+    "kind": "toggle"
+   },
+   "panel/meter/measurement/meter-bar-unit": {
+    "label": "Bar scale unit",
+    "title": "MEASUREMENT",
+    "kind": "toggle"
+   },
+   "panel/meter/measurement/meter-relative": {
+    "label": "Relative",
+    "title": "MEASUREMENT",
+    "kind": "toggle"
+   },
+   "panel/meter/measurement/hold-row": {
+    "label": "Hold",
+    "title": "MEASUREMENT",
+    "kind": "page"
+   },
+   "panel/meter/measurement/meter-reset-statistics": {
+    "label": "Reset statistics",
+    "title": "MEASUREMENT",
+    "kind": "action"
+   },
+   "panel/meter/measurement/meter-csv-logging": {
+    "label": "CSV logging",
+    "title": "MEASUREMENT",
+    "kind": "toggle"
+   },
+   "panel/meter/measurement/meter-session-log": {
+    "label": "Session log",
+    "title": "MEASUREMENT",
+    "kind": "page"
+   },
+   "panel/meter/measurement/meter-thermocouple-type": {
+    "label": "Thermocouple type",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "B",
+     "E",
+     "J",
+     "K",
+     "N",
+     "R",
+     "S",
+     "T"
+    ]
+   },
+   "panel/meter/measurement/meter-junction-source": {
+    "label": "Junction source",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "Manual",
+     "MCU at startup",
+     "MCU live"
+    ]
+   },
+   "panel/meter/measurement/meter-manual-junction": {
+    "label": "Manual junction",
+    "title": "MEASUREMENT",
+    "kind": "number"
+   },
+   "panel/meter/measurement/meter-temperature-units": {
+    "label": "Temp units",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "°C",
+     "°F"
+    ]
+   },
+   "panel/meter/hold/mode": {
+    "label": "Mode",
+    "title": "HOLD",
+    "kind": "choice",
+    "options": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ],
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/hold/hold-delay": {
+    "label": "Delay",
+    "title": "HOLD",
+    "kind": "number",
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/hold/hold-stable-time": {
+    "label": "Stable time",
+    "title": "HOLD",
+    "kind": "number",
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/hold/hold-stable-band": {
+    "label": "Stable band",
+    "title": "HOLD",
+    "kind": "number",
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/hold/hold-rearm": {
+    "label": "Rearm threshold",
+    "title": "HOLD",
+    "kind": "number",
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/hold/hold-minimum-readings": {
+    "label": "Min readings",
+    "title": "HOLD",
+    "kind": "number",
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/hold/hold-zero-threshold": {
+    "label": "Zero threshold",
+    "title": "HOLD",
+    "kind": "number",
+    "variants": [
+     "Manual",
+     "Delayed",
+     "Stable",
+     "Auto"
+    ]
+   },
+   "panel/meter/appearance/count": {
+    "label": "Preset",
+    "title": "APPEARANCE",
+    "kind": "choice",
+    "options": [
+     "Custom",
+     "Hybrid",
+     "Dark",
+     "Amber",
+     "Paper",
+     "Background",
+     "Reading",
+     "Unit",
+     "Function sign",
+     "Dial arc",
+     "Dial ticks",
+     "Scale numbers",
+     "Needle",
+     "Stat names",
+     "MIN value",
+     "MAX value",
+     "AVG value",
+     "Range / REL",
+     "Secondary",
+     "AUTO / MANUAL",
+     "Info line",
+     "Bar / trend",
+     "Card sign lit",
+     "Card signs",
+     "Card text",
+     "Card frame",
+     "Default",
+     "White",
+     "Silver",
+     "Gray",
+     "Graphite",
+     "Black",
+     "Navy",
+     "Orange",
+     "Yellow",
+     "Red",
+     "Green",
+     "Cyan",
+     "Sky",
+     "Blue",
+     "Violet",
+     "Custom RGB",
+     "IBM",
+     "Mono",
+     "Segment"
+    ]
+   },
+   "panel/meter/session-log/log-start": {
+    "label": "Start session",
+    "title": "SESSION LOG",
+    "kind": "action"
+   },
+   "panel/meter/session-log/mode": {
+    "label": "Mode",
+    "title": "SESSION LOG",
+    "kind": "choice",
+    "options": [
+     "Interval",
+     "Event"
+    ]
+   },
+   "panel/meter/session-log/log-interval-row": {
+    "label": "Interval",
+    "title": "SESSION LOG",
+    "kind": "choice",
+    "options": [
+     "1 s",
+     "2 s",
+     "5 s",
+     "10 s",
+     "30 s",
+     "1 min",
+     "2 min",
+     "5 min",
+     "10 min"
+    ]
+   },
+   "panel/meter/session-log/log-duration": {
+    "label": "Duration",
+    "title": "SESSION LOG",
+    "kind": "choice",
+    "options": [
+     "1 min",
+     "5 min",
+     "10 min",
+     "30 min",
+     "1 h",
+     "2 h",
+     "4 h",
+     "8 h",
+     "12 h",
+     "1 d",
+     "2 d",
+     "7 d"
+    ]
+   },
+   "panel/meter/session-log/log-event-band": {
+    "label": "Event band",
+    "title": "SESSION LOG",
+    "kind": "choice",
+    "options": [
+     "0.1 %",
+     "0.2 %",
+     "0.5 %",
+     "1.0 %",
+     "2.0 %",
+     "5.0 %",
+     "10.0 %",
+     "20.0 %",
+     "50.0 %"
+    ]
+   },
+   "panel/meter/session-log/log-estimate": {
+    "label": "Estimate",
+    "title": "SESSION LOG",
+    "kind": "information"
+   },
+   "panel/meter/session-log/log-saved-sessions": {
+    "label": "Saved sessions",
+    "title": "SESSION LOG",
+    "kind": "page"
+   },
+   "panel/scope/analyze/analyze-display": {
+    "label": "Display",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/shortcut-measurements": {
+    "label": "Measurements",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/analyze-cursors": {
+    "label": "Cursors",
+    "title": "ANALYZE",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "Time",
+     "Level",
+     "Time+Level"
+    ]
+   },
+   "panel/scope/analyze/analyze-layout": {
+    "label": "Layout",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/analyze-colors": {
+    "label": "Colors",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/shortcut-acquisition": {
+    "label": "Acquisition",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/analyze-decoder": {
+    "label": "Decoder",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/analyze-rearm-single": {
+    "label": "Rearm Single",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-save-csv": {
+    "label": "Save waveform CSV.gz",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-save-raw": {
+    "label": "Save waveform RAW.gz",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-spectrum": {
+    "label": "FFT spectrum",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-center-channels": {
+    "label": "Center channels",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-reset-pan": {
+    "label": "Reset pan",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-trigger-midpoint": {
+    "label": "Trigger 50%",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/analyze/analyze-bode": {
+    "label": "Bode (FRA)",
+    "title": "ANALYZE",
+    "kind": "action"
+   },
+   "panel/scope/channel/channel": {
+    "label": "Channel",
+    "title": "CHANNEL",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2"
+    ]
+   },
+   "panel/scope/channel/enabled": {
+    "label": "Enabled",
+    "title": "CHANNEL",
+    "kind": "toggle"
+   },
+   "panel/scope/channel/coupling": {
+    "label": "Coupling",
+    "title": "CHANNEL",
+    "kind": "choice",
+    "options": [
+     "DC",
+     "AC"
+    ]
+   },
+   "panel/scope/channel/probe": {
+    "label": "Probe",
+    "title": "CHANNEL",
+    "kind": "choice",
+    "options": [
+     "1:1",
+     "10:1",
+     "20:1",
+     "50:1",
+     "100:1",
+     "200:1",
+     "500:1",
+     "1000:1",
+     "10000:1"
+    ]
+   },
+   "panel/scope/channel/scale-per-division": {
+    "label": "Scale / div",
+    "title": "CHANNEL",
+    "kind": "choice",
+    "options": [
+     "20mV",
+     "40mV",
+     "50mV",
+     "100mV",
+     "200mV",
+     "500mV",
+     "1V",
+     "2V",
+     "2.5V",
+     "5V",
+     "10V"
+    ]
+   },
+   "panel/scope/channel/analog-zero": {
+    "label": "Analog zero",
+    "title": "CHANNEL",
+    "kind": "number"
+   },
+   "panel/scope/channel/invert": {
+    "label": "Invert",
+    "title": "CHANNEL",
+    "kind": "toggle"
+   },
+   "panel/scope/channel/trace-brightness": {
+    "label": "Trace brightness",
+    "title": "CHANNEL",
+    "kind": "choice",
+    "options": [
+     "10%",
+     "20%",
+     "30%",
+     "40%",
+     "50%",
+     "60%",
+     "70%",
+     "80%",
+     "90%",
+     "100%"
+    ]
+   },
+   "panel/scope/channel/density": {
+    "label": "Density",
+    "title": "CHANNEL",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "Colors",
+     "Mono"
+    ]
+   },
+   "panel/scope/acquisition/time-per-division": {
+    "label": "Time / div",
+    "title": "ACQUISITION",
+    "kind": "choice",
+    "options": [
+     "10ns",
+     "25ns",
+     "50ns",
+     "100ns",
+     "250ns",
+     "500ns",
+     "1us",
+     "2us",
+     "5us",
+     "10us",
+     "20us",
+     "50us",
+     "100us",
+     "200us",
+     "500us",
+     "1ms",
+     "2ms",
+     "5ms",
+     "10ms",
+     "20ms",
+     "50ms",
+     "100ms",
+     "200ms",
+     "500ms",
+     "1s",
+     "2s",
+     "5s",
+     "10s",
+     "20s"
+    ]
+   },
+   "panel/scope/acquisition/record-memory": {
+    "label": "Record memory",
+    "title": "ACQUISITION",
+    "kind": "choice",
+    "options": [
+     "64K total points",
+     "128K total points",
+     "256K total points",
+     "512K total points"
+    ]
+   },
+   "panel/scope/acquisition/captured": {
+    "label": "Captured",
+    "title": "ACQUISITION",
+    "kind": "information"
+   },
+   "panel/scope/acquisition/counter-sample-rate": {
+    "label": "Sample rate",
+    "title": "ACQUISITION",
+    "kind": "information"
+   },
+   "panel/scope/acquisition/rolling": {
+    "label": "Rolling",
+    "title": "ACQUISITION",
+    "kind": "toggle"
+   },
+   "panel/scope/acquisition/deep-memory": {
+    "label": "Deep memory",
+    "title": "ACQUISITION",
+    "kind": "choice",
+    "options": [
+     "Longer record",
+     "Higher sample rate"
+    ]
+   },
+   "panel/scope/trigger/trigger-type": {
+    "label": "Type",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ],
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-source": {
+    "label": "Source",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2"
+    ],
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-edge": {
+    "label": "Edge",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Rising",
+     "Falling"
+    ],
+    "variants": [
+     "Edge"
+    ]
+   },
+   "panel/scope/trigger/count": {
+    "label": "Level (raw)",
+    "title": "TRIGGER",
+    "kind": "number",
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Runt",
+     "Rise/fall time",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/mode": {
+    "label": "Mode",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Auto",
+     "Normal",
+     "Single"
+    ],
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-pretrigger": {
+    "label": "Pretrigger",
+    "title": "TRIGGER",
+    "kind": "number",
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-center": {
+    "label": "Center trigger",
+    "title": "TRIGGER",
+    "kind": "action",
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-noise-reject": {
+    "label": "Noise reject",
+    "title": "TRIGGER",
+    "kind": "toggle",
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/analyze-trigger-midpoint": {
+    "label": "Trigger 50%",
+    "title": "TRIGGER",
+    "kind": "action",
+    "variants": [
+     "Edge",
+     "Pulse width",
+     "Runt",
+     "Rise/fall time",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-polarity": {
+    "label": "Polarity",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Positive",
+     "Negative"
+    ],
+    "variants": [
+     "Pulse width",
+     "Runt",
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-time": {
+    "label": "Time",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Less than",
+     "More than",
+     "Between",
+     "Outside",
+     "Any"
+    ],
+    "variants": [
+     "Pulse width",
+     "Runt",
+     "Rise/fall time"
+    ]
+   },
+   "panel/scope/trigger/trigger-lower-limit": {
+    "label": "Lower limit",
+    "title": "TRIGGER",
+    "kind": "number",
+    "variants": [
+     "Pulse width",
+     "Runt",
+     "Rise/fall time"
+    ]
+   },
+   "panel/scope/trigger/trigger-slope": {
+    "label": "Slope",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Rise",
+     "Fall"
+    ],
+    "variants": [
+     "Rise/fall time"
+    ]
+   },
+   "panel/scope/trigger/trigger-video-standard": {
+    "label": "Standard",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "PAL/SECAM",
+     "NTSC"
+    ],
+    "variants": [
+     "Video"
+    ]
+   },
+   "panel/scope/trigger/trigger-video-event": {
+    "label": "Sync on",
+    "title": "TRIGGER",
+    "kind": "choice",
+    "options": [
+     "Any field",
+     "Field 1",
+     "Field 2",
+     "Any line",
+     "Line"
+    ],
+    "variants": [
+     "Video"
+    ]
+   },
+   "panel/scope/measurements/count": {
+    "label": "CH1 readout 1",
+    "title": "MEASUREMENTS",
+    "kind": "choice",
+    "options": [
+     "Frequency",
+     "Peak to peak",
+     "RMS",
+     "Period",
+     "Mean",
+     "Minimum",
+     "Maximum",
+     "AC RMS",
+     "Duty",
+     "Pulses (rising edges)",
+     "Off",
+     "Hardware frequency / FCNT",
+     "Amplitude (Top - Bottom)",
+     "Top (robust high)",
+     "Bottom (robust low)"
+    ]
+   },
+   "panel/scope/measurements/measure-over": {
+    "label": "Measure over",
+    "title": "MEASUREMENTS",
+    "kind": "choice",
+    "options": [
+     "Screen (visible window, fast)",
+     "Full record (every point)"
+    ]
+   },
+   "panel/scope/measurements/short-window": {
+    "label": "Short window f/T",
+    "title": "MEASUREMENTS",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "From the counter"
+    ]
+   },
+   "panel/scope/display/controls-view": {
+    "label": "View",
+    "title": "DISPLAY",
+    "kind": "page",
+    "options": [
+     "Y-T",
+     "X-Y",
+     "FFT",
+     "Y-T+FFT"
+    ],
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/controls-rendering": {
+    "label": "Capture rendering",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "panel/scope/display/analyze-cursors": {
+    "label": "Cursors",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "panel/scope/display/controls-history": {
+    "label": "History",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "panel/scope/display/controls-fft": {
+    "label": "FFT",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "panel/scope/display/controls-counter": {
+    "label": "Frequency counter",
+    "title": "DISPLAY",
+    "kind": "page"
+   },
+   "panel/scope/display/channel": {
+    "label": "Channel",
+    "title": "View",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2"
+    ],
+    "variants": [
+     "View",
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-zoom": {
+    "label": "Zoom",
+    "title": "View",
+    "kind": "choice",
+    "options": [
+     "1x",
+     "2x",
+     "4x",
+     "8x",
+     "16x",
+     "32x",
+     "64x",
+     "128x",
+     "256x"
+    ],
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/controls-pan": {
+    "label": "Horizontal position",
+    "title": "View",
+    "kind": "number",
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/trigger-center": {
+    "label": "Center trigger",
+    "title": "View",
+    "kind": "action",
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/count": {
+    "label": "CH1 visible",
+    "title": "View",
+    "kind": "toggle",
+    "options": [
+     "Off",
+     "CH1+CH2",
+     "CH1-CH2",
+     "Gate",
+     "Timed edges"
+    ],
+    "variants": [
+     "View",
+     "View",
+     "View",
+     "View",
+     "View",
+     "History",
+     "Frequency counter"
+    ]
+   },
+   "panel/scope/display/controls-grid": {
+    "label": "Grid",
+    "title": "View",
+    "kind": "choice",
+    "options": [
+     "Full",
+     "Major",
+     "Axes",
+     "None"
+    ],
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/controls-grid-brightness": {
+    "label": "Grid brightness",
+    "title": "View",
+    "kind": "choice",
+    "options": [
+     "0%",
+     "10%",
+     "20%",
+     "30%",
+     "40%",
+     "50%",
+     "60%",
+     "70%",
+     "80%",
+     "90%",
+     "100%"
+    ],
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/controls-square-grid": {
+    "label": "Square grid",
+    "title": "View",
+    "kind": "toggle",
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/controls-math-coupling": {
+    "label": "MATH coupling",
+    "title": "View",
+    "kind": "choice",
+    "options": [
+     "DC",
+     "Remove DC"
+    ],
+    "variants": [
+     "View"
+    ]
+   },
+   "panel/scope/display/controls-samples": {
+    "label": "Samples",
+    "title": "Capture rendering",
+    "kind": "choice",
+    "options": [
+     "Peak",
+     "HD mean",
+     "Auto (HD/Peak)"
+    ],
+    "variants": [
+     "Capture rendering"
+    ]
+   },
+   "panel/scope/display/controls-interpolation": {
+    "label": "Interpolation",
+    "title": "Capture rendering",
+    "kind": "choice",
+    "options": [
+     "Linear",
+     "Sinc",
+     "Spline"
+    ],
+    "variants": [
+     "Capture rendering"
+    ]
+   },
+   "panel/scope/display/controls-trace": {
+    "label": "Trace",
+    "title": "Capture rendering",
+    "kind": "choice",
+    "options": [
+     "Vectors",
+     "Points",
+     "Envelope"
+    ],
+    "variants": [
+     "Capture rendering"
+    ]
+   },
+   "panel/scope/display/controls-average": {
+    "label": "Average",
+    "title": "Capture rendering",
+    "kind": "choice",
+    "options": [
+     "1",
+     "4",
+     "16",
+     "64"
+    ],
+    "variants": [
+     "Capture rendering"
+    ]
+   },
+   "panel/scope/display/controls-peak-hold": {
+    "label": "Peak hold",
+    "title": "Capture rendering",
+    "kind": "toggle",
+    "variants": [
+     "Capture rendering"
+    ]
+   },
+   "panel/scope/display/controls-glow": {
+    "label": "Glow",
+    "title": "Capture rendering",
+    "kind": "toggle",
+    "variants": [
+     "Capture rendering"
+    ]
+   },
+   "panel/scope/display/controls-time-cursors": {
+    "label": "Time cursors",
+    "title": "Cursors",
+    "kind": "toggle",
+    "variants": [
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-voltage-cursors": {
+    "label": "Voltage cursors",
+    "title": "Cursors",
+    "kind": "toggle",
+    "variants": [
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-cursor-atime": {
+    "label": "Cursor A time",
+    "title": "Cursors",
+    "kind": "number",
+    "variants": [
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-cursor-btime": {
+    "label": "Cursor B time",
+    "title": "Cursors",
+    "kind": "number",
+    "variants": [
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-cursor-alevel": {
+    "label": "Cursor a level",
+    "title": "Cursors",
+    "kind": "number",
+    "variants": [
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-cursor-blevel": {
+    "label": "Cursor b level",
+    "title": "Cursors",
+    "kind": "number",
+    "variants": [
+     "Cursors"
+    ]
+   },
+   "panel/scope/display/controls-persistence": {
+    "label": "Persistence",
+    "title": "History",
+    "kind": "choice",
+    "options": [
+     "0 ms",
+     "250 ms",
+     "500 ms",
+     "1000 ms",
+     "5000 ms",
+     "10000 ms",
+     "Infinite"
+    ],
+    "variants": [
+     "History"
+    ]
+   },
+   "panel/scope/display/controls-clear": {
+    "label": "Clear history and reference",
+    "title": "History",
+    "kind": "action",
+    "variants": [
+     "History"
+    ]
+   },
+   "panel/scope/display/controls-fft-source": {
+    "label": "FFT source",
+    "title": "FFT",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "CH1",
+     "CH2"
+    ],
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-fft-window": {
+    "label": "FFT window",
+    "title": "FFT",
+    "kind": "choice",
+    "options": [
+     "Rectangular",
+     "Hann",
+     "Hamming",
+     "Blackman"
+    ],
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-fft-scale": {
+    "label": "FFT scale",
+    "title": "FFT",
+    "kind": "choice",
+    "options": [
+     "Linear",
+     "dBFS"
+    ],
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-fft-remove-dc": {
+    "label": "FFT remove DC",
+    "title": "FFT",
+    "kind": "toggle",
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-fft-full-rate": {
+    "label": "FFT full rate",
+    "title": "FFT",
+    "kind": "toggle",
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-fft-averages": {
+    "label": "FFT averages",
+    "title": "FFT",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "4",
+     "16",
+     "64"
+    ],
+    "variants": [
+     "FFT"
+    ]
+   },
+   "panel/scope/display/controls-counter-source": {
+    "label": "Counter",
+    "title": "Frequency counter",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "CH1",
+     "CH2"
+    ],
+    "variants": [
+     "Frequency counter"
+    ]
+   },
+   "panel/scope/display/controls-counter-average": {
+    "label": "Readings averaged",
+    "title": "Frequency counter",
+    "kind": "choice",
+    "options": [
+     "1",
+     "3",
+     "10"
+    ],
+    "variants": [
+     "Frequency counter"
+    ]
+   },
+   "panel/scope/display/controls-counter-decimals": {
+    "label": "Decimals",
+    "title": "Frequency counter",
+    "kind": "choice",
+    "options": [
+     "Auto",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "variants": [
+     "Frequency counter"
+    ]
+   },
+   "panel/scope/display/controls-clock-correction": {
+    "label": "Clock correction",
+    "title": "Frequency counter",
+    "kind": "number",
+    "variants": [
+     "Frequency counter"
+    ]
+   },
+   "panel/scope/display/controls-no-edges": {
+    "label": "No edges counted",
+    "title": "Frequency counter",
+    "kind": "choice",
+    "options": [
+     "No signal",
+     "Trace f (~)"
+    ],
+    "variants": [
+     "Frequency counter"
+    ]
+   },
+   "panel/scope/colors/count": {
+    "label": "Scheme",
+    "title": "COLORS",
+    "kind": "choice",
+    "options": [
+     "Current",
+     "High contrast",
+     "Daylight",
+     "Amber",
+     "Background",
+     "Panels",
+     "Text",
+     "Secondary text",
+     "Grid",
+     "CH1",
+     "CH2",
+     "Math",
+     "Reference",
+     "Cursors",
+     "Trigger",
+     "Selection",
+     "Readouts",
+     "Tag text",
+     "Default",
+     "White",
+     "Silver",
+     "Gray",
+     "Graphite",
+     "Black",
+     "Navy",
+     "Orange",
+     "Yellow",
+     "Red",
+     "Green",
+     "Cyan",
+     "Sky",
+     "Blue",
+     "Violet",
+     "Paper",
+     "Custom RGB"
+    ]
+   },
+   "panel/scope/decoder/msg-protocol": {
+    "label": "Protocol",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ],
+    "variants": [
+     "Off",
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/msg-view": {
+    "label": "View",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Wave + annotations",
+     "Split",
+     "Decoder only"
+    ],
+    "variants": [
+     "Off",
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/decoder-update": {
+    "label": "Update",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Complete",
+     "Live (unavailable)"
+    ],
+    "variants": [
+     "Off",
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/decoder-hysteresis": {
+    "label": "Hysteresis",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Auto (10 % of swing)",
+     "Manual (mV)",
+     "Auto (10 %, min 3.0 V)"
+    ],
+    "variants": [
+     "Off",
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/decoder-min-pulse": {
+    "label": "Min pulse",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "Off",
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/count": {
+    "label": "RX line",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2",
+     "Unknown",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "variants": [
+     "UART (TTL)",
+     "UART (TTL)",
+     "I2C",
+     "I2C",
+     "SPI",
+     "SPI",
+     "LIN",
+     "LIN",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "WS2812",
+     "IR remote",
+     "IR remote",
+     "MDIO",
+     "MDIO",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/decoder-baud": {
+    "label": "Baud",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "UART (TTL)",
+     "LIN",
+     "RS-232",
+     "RS-485",
+     "Modbus RTU"
+    ]
+   },
+   "panel/scope/decoder/decoder-detect-baud": {
+    "label": "Detect baud",
+    "title": "DECODER",
+    "kind": "action",
+    "variants": [
+     "UART (TTL)",
+     "RS-232",
+     "RS-485"
+    ]
+   },
+   "panel/scope/decoder/decoder-data-bits": {
+    "label": "Data bits",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "variants": [
+     "UART (TTL)",
+     "RS-232",
+     "RS-485"
+    ]
+   },
+   "panel/scope/decoder/decoder-parity": {
+    "label": "Parity",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "None",
+     "Even",
+     "Odd",
+     "Mark",
+     "Space"
+    ],
+    "variants": [
+     "UART (TTL)",
+     "RS-232",
+     "RS-485",
+     "Modbus RTU"
+    ]
+   },
+   "panel/scope/decoder/decoder-stop-bits": {
+    "label": "Stop bits",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "1",
+     "1.5",
+     "2"
+    ],
+    "variants": [
+     "UART (TTL)",
+     "RS-232",
+     "RS-485",
+     "Modbus RTU"
+    ]
+   },
+   "panel/scope/decoder/decoder-bit-order": {
+    "label": "Bit order",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "LSB first",
+     "MSB first"
+    ],
+    "variants": [
+     "UART (TTL)",
+     "SPI",
+     "RS-232",
+     "RS-485"
+    ]
+   },
+   "panel/scope/decoder/decoder-idle-level": {
+    "label": "Idle level",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "High",
+     "Low (inverted)"
+    ],
+    "variants": [
+     "UART (TTL)"
+    ]
+   },
+   "panel/scope/decoder/bode-save-csv": {
+    "label": "Save CSV",
+    "title": "DECODER",
+    "kind": "action",
+    "variants": [
+     "UART (TTL)",
+     "I2C",
+     "SPI",
+     "LIN",
+     "CAN",
+     "RS-232",
+     "RS-485",
+     "DMX512",
+     "1-Wire",
+     "Modbus RTU",
+     "WS2812",
+     "IR remote",
+     "MDIO"
+    ]
+   },
+   "panel/scope/decoder/decoder-sda-scl": {
+    "label": "SDA / SCL",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "SDA CH1, SCL CH2",
+     "SDA CH2, SCL CH1"
+    ],
+    "variants": [
+     "I2C"
+    ]
+   },
+   "panel/scope/decoder/decoder-sclk-data": {
+    "label": "SCLK / data",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "SCLK CH1, data CH2",
+     "SCLK CH2, data CH1"
+    ],
+    "variants": [
+     "SPI"
+    ]
+   },
+   "panel/scope/decoder/decoder-spi-mode": {
+    "label": "SPI mode",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "0 (CPOL 0, CPHA 0)",
+     "1 (CPOL 0, CPHA 1)",
+     "2 (CPOL 1, CPHA 0)",
+     "3 (CPOL 1, CPHA 1)"
+    ],
+    "variants": [
+     "SPI"
+    ]
+   },
+   "panel/scope/decoder/decoder-word-bits": {
+    "label": "Word bits",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16"
+    ],
+    "variants": [
+     "SPI"
+    ]
+   },
+   "panel/scope/decoder/decoder-word-start": {
+    "label": "Word start",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "After a pause",
+     "Manual start"
+    ],
+    "variants": [
+     "SPI"
+    ]
+   },
+   "panel/scope/decoder/decoder-pause": {
+    "label": "Pause",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "SPI"
+    ]
+   },
+   "panel/scope/decoder/decoder-checksum": {
+    "label": "Checksum",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Classic",
+     "Enhanced"
+    ],
+    "variants": [
+     "LIN"
+    ]
+   },
+   "panel/scope/decoder/decoder-id-length": {
+    "label": "Length of ID",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "LIN"
+    ]
+   },
+   "panel/scope/decoder/trigger-source": {
+    "label": "Source",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "RXD on CH1",
+     "RXD on CH2",
+     "CANH CH1 - CANL CH2",
+     "Data+ CH1 - Data- CH2",
+     "Receiver RO on CH1/CH2"
+    ],
+    "variants": [
+     "CAN",
+     "RS-485",
+     "DMX512",
+     "Modbus RTU"
+    ]
+   },
+   "panel/scope/decoder/decoder-bit-rate": {
+    "label": "Bit rate",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "CAN"
+    ]
+   },
+   "panel/scope/decoder/decoder-sample-point": {
+    "label": "Sample point",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "CAN"
+    ]
+   },
+   "panel/scope/decoder/decoder-fd-rate": {
+    "label": "FD data rate",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "CAN"
+    ]
+   },
+   "panel/scope/decoder/decoder-fd-sample-point": {
+    "label": "FD data SP",
+    "title": "DECODER",
+    "kind": "number",
+    "variants": [
+     "CAN"
+    ]
+   },
+   "panel/scope/decoder/trigger-polarity": {
+    "label": "Polarity",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Normal (idle high)",
+     "Inverted (idle low)"
+    ],
+    "variants": [
+     "RS-485",
+     "DMX512",
+     "Modbus RTU"
+    ]
+   },
+   "panel/generator/wave/wave": {
+    "label": "Wave",
+    "title": "WAVEFORM",
+    "kind": "choice",
+    "options": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ],
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/wave/duty": {
+    "label": "Duty",
+    "title": "WAVEFORM",
+    "kind": "information",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/wave/amplitude": {
+    "label": "Amplitude",
+    "title": "WAVEFORM",
+    "kind": "number",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/wave/frequency": {
+    "label": "Frequency",
+    "title": "WAVEFORM",
+    "kind": "information",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth"
+    ]
+   },
+   "panel/generator/wave/awg-file": {
+    "label": "AWG file",
+    "title": "WAVEFORM",
+    "kind": "action",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/wave/counter-sample-rate": {
+    "label": "Sample rate",
+    "title": "WAVEFORM",
+    "kind": "information",
+    "variants": [
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/duty": {
+    "label": "Duty",
+    "title": "PARAMETERS",
+    "kind": "information",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/amplitude": {
+    "label": "Amplitude",
+    "title": "PARAMETERS",
+    "kind": "number",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/preset": {
+    "label": "Preset",
+    "title": "PARAMETERS",
+    "kind": "choice",
+    "options": [
+     "10Hz",
+     "50Hz",
+     "100Hz",
+     "500Hz",
+     "1kHz",
+     "2kHz",
+     "5kHz"
+    ],
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/frequency": {
+    "label": "Frequency",
+    "title": "PARAMETERS",
+    "kind": "information",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   },
+   "panel/generator/parameters/analyze-layout": {
+    "label": "Layout",
+    "title": "PARAMETERS",
+    "kind": "action",
+    "variants": [
+     "Sine",
+     "Square",
+     "Triangle",
+     "Half sine",
+     "Positive sine",
+     "Sawtooth",
+     "Arbitrary"
+    ]
+   }
+  }
  }
 }
