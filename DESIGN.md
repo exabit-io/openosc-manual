@@ -74,6 +74,10 @@ the release was read.
 
 `build.py` prints the number of open items while the two files differ, and `--release` fails on any.
 
+A patch of `patches/` or a change to a tool can change a picture while the release stays the same. Then
+`tools/release.py` names every picture whose pixels are not the accepted ones (and `--strict` fails).
+Someone looks at each, with its alt text and its caption, and `tools/release.py --accept` records them.
+
 ## What exists
 
 | Piece | State |
@@ -83,7 +87,7 @@ the release was read.
 | Page-foot footnotes, cross references with page numbers, numbered figures | works |
 | Practice circuits: data in `circuits/`, drawings and computed numbers from `tools/circuits.py`, shopping list and feature coverage derived | works: 26 sections |
 | Page check: every page of every PDF is searched for text or pictures beyond the page (`tools/pdf.py`); the build fails and names page and section | works |
-| Screenshots from the emulator (`keys:`) and from the firmware's screen test (`tool: screens`), declared in `shots.yml` | works: meter and scope screens by keys; 27 fixture screens per board at v0.23.19 (trigger panel, FFT, decoder, generator, Bode, thermocouple, voltage warning, notice) |
+| Screenshots from the emulator (`keys:`) and from the firmware's screen test (`tool: screens`), declared in `shots.yml` | works: meter and scope screens by keys; 31 fixture screens per board at v0.23.19 (trigger panel, FFT, decoder, generator, Bode, thermocouple, voltage warning, notice). The screen test draws views without the controller, so `patches/0007` sets F1 to F4 in each fixture the way the controller would, and adds a finished Bode sweep and the warning sign on a low voltage |
 | Inventory of the Settings menu, per board | works (85 features on the ZT706S at v0.23.19) |
 | Inventory of every panel: rows, kinds, choices, defaults (`panels_dump.cpp`); `choices()`, `default()`, `panel()`, `settings_tree()` for templates; the menu map is printed from it | works (67 panels, 251 rows on the ZT706S) |
 | Inventory of every firmware text (`locales/en.json`) and of the languages; `languages` and `release_files` for templates | works |
@@ -93,6 +97,8 @@ the release was read.
 | Page breaks: a heading alone at the foot of a page or a table row cut in two fails the build | works |
 | `--board` for the emulator | pull request bve/OpenOSC#344; carried in `patches/` until merged |
 | `--board` for the screen test; settled time base in the emulator and the screen test | carried in `patches/`, not yet proposed to OpenOSC |
+| Patches as one stack: `tools/openosc.py` remembers which stack a checkout carries and re-applies all of it when a patch changes | works |
+| A notice page after the cover (`templates/notice.html`): what the manual is, what was checked, the disclaimer | works |
 
 ## What is next, in order
 

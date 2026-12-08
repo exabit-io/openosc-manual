@@ -1,0 +1,195 @@
+Screen test: the keys of what is in front, a finished Bode sweep, the warning sign on a low voltage.
+
+The screen test draws views without the controller, so F1 to F4 kept the Scope's or the meter's cards under
+every panel, under the decoder and under the Bode analyzer. On an instrument they read otherwise, and an
+outside reviewer of the manual caught it on the decoder figure. The fixtures now set the keys the way
+ApplicationController::refreshSoftKeys does: rows go Back, the decoder has Protocol, View, Jump and Scope,
+the Bode analyzer has Run, Setup, the next view and Exit, the generator's Wave panel keeps its own.
+
+Two new sets of screens for the manual:
+- bode-lowpass and bode-lowpass-results: a finished sweep of an ideal RC low-pass (1 kOhm, 100 nF), calculated,
+  with the markers and results of the firmware's own analysis (BodeMarkers::of, BodeResults::of), so that a
+  reader has something to compare a first sweep with. The test links three more sources for it.
+- dmm-voltage-warning-reading: the warning sign on -12.345 V DC with the DC threshold at its lowest. The
+  test's own warning screens show 230.4 V AC, and the manual never asks its reader to measure mains.
+
+Drawing the decoder's keys makes the test fail in German: "Geteilte Ansicht" does not fit the F2 card
+(report.tsv: de, decoder, ParameterBar.value, 77 px in 68). That is the firmware's text on an instrument too.
+tools/shots.py needs the English screens only and says so. Not yet proposed to OpenOSC.
+
+diff --git a/scripts/test_ui_screens.py b/scripts/test_ui_screens.py
+--- a/scripts/test_ui_screens.py
++++ b/scripts/test_ui_screens.py
+@@ -29,6 +29,9 @@
+ # Sources a board's views need beyond the shared lists (as in scripts/emulator.py): the ZT706S generator
+ # editor reads its amplitude limit from the serial module's wave model, which encodes a frame to find it.
+ BOARDS = {"703": [], "706": ["src/generator/module_wave.cpp", "src/generator/frame_codec.cpp"]}
++# The finished Bode sweep (bode-lowpass) takes its markers and results from the firmware's own analysis.
++# bode.cpp holds BodeMarkers::of beside the sweep, whose frames are leased from the mailbox.
++ANALYSIS = ["src/acquisition/bode.cpp", "src/acquisition/bode_analysis.cpp", "src/acquisition/mailbox.cpp"]
+ 
+ 
+ def flags(board):
+@@ -67,7 +70,7 @@
+     cxx = ["g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", *flags(args.board)]
+     c_sources = ui_sources.lvgl(ROOT) + list(cmsis_dsp.SOURCES)
+     cpp_sources = (sorted((ROOT / "test/ui_screens").glob("*.cpp")) + ui_sources.ui(ROOT) + ui_sources.COMMON
+-                   + ui_sources.RESULTS + BOARDS[args.board])
++                   + ui_sources.RESULTS + ANALYSIS + BOARDS[args.board])
+     with ThreadPoolExecutor() as pool:
+         objects = list(pool.map(lambda s: compile_one(build, cc, s), c_sources))
+         objects += list(pool.map(lambda s: compile_one(build, cxx, s), cpp_sources))
+diff --git a/test/ui_screens/main.cpp b/test/ui_screens/main.cpp
+--- a/test/ui_screens/main.cpp
++++ b/test/ui_screens/main.cpp
+@@ -531,6 +531,18 @@
+         findings.clear();
+         clipped = 0;
+         const auto fresh = [&] { view.build(theme); view.battery({4, true, false, false, false}); };
++        // F1-F4 over each screen, as the controller decides them (ApplicationController::refreshSoftKeys): rows
++        // go Back, the decoder and the Bode analyzer have their own, and nothing in front leaves the screen's.
++        const auto rowKeys = [&] { const auto keys = ui::SoftKeys::list(false); view.softKeys(&keys); };
++        const auto screenKeys = [&] { view.softKeys(nullptr); };
++        const auto bodeKeys = [&](TextId next) {
++            ui::SoftKeys keys;
++            keys.keys[0] = {TextId::MsgRun, TextId::MsgSweep, true};
++            keys.keys[1] = {TextId::MsgSetup, "", true};
++            keys.keys[2] = {next, TextId::MsgView, true}; // F3 names the view it goes to.
++            keys.keys[3] = {TextId::MsgExit, TextId::MsgBode, true};
++            view.softKeys(&keys);
++        };
+         ApplicationState state;
+         // The settings ask for the frame's own time base, so the time base card shows a settled value and
+         // not the application default (1 ms) as a pending "Next 1ms".
+@@ -546,7 +558,9 @@
+         ui::TriggerEditor trigger;
+         trigger.calibration(metadata);
+         view.properties(trigger, 0);
++        rowKeys();
+         shot(display);
++        screenKeys();
+         fresh();
+         view.measurement(state);
+         auto options = view.waveform().options();
+@@ -636,10 +650,19 @@
+         ui::DecodeTable::Content table;
+         table.set = sets->published(); table.sets = sets.get(); table.revision = sets->revision(); table.selected = 3;
+         view.decoderResults(table, "DONE 8 ev", nullptr);
++        // Over the decoder: Protocol, View, Jump (in HOLD only; this record is running) and back to the Scope.
++        ui::SoftKeys decoderKeys;
++        decoderKeys.keys[0] = {TextId::MsgProtocol, ui::DecoderProperties::protocolName(decoding::Protocol::Uart), true};
++        decoderKeys.keys[1] = {TextId::MsgView, TextId::DecodeViewSplit, true};
++        decoderKeys.keys[2] = {TextId::MsgJump, TextId::MsgHoldOnly, false};
++        decoderKeys.keys[3] = {TextId::WakeScope, "", true};
++        view.softKeys(&decoderKeys);
+         shot(display);
+         begin("decoder-panel");
+         view.properties(ui::DecoderProperties(), 0);
++        rowKeys();
+         shot(display);
++        screenKeys();
+         view.decoder(false, decoding::View::Split);
+         // The DMM: digital, then the analog dial.
+         fresh();
+@@ -676,6 +699,18 @@
+         warningContext.display = 3;
+         view.multimeter(mains, false, DataStatus::Ok, warningContext);
+         shot(display);
++        // The same sign on a low voltage, for a manual that never asks its reader to measure mains: the DC
++        // threshold at its lowest and the -12.345 V of the screens above. The comparison is by magnitude.
++        dmm::VoltageWarning lowest;
++        lowest.dcVolts = dmm::VoltageWarning::MinVolts;
++        ui::MeterContext lowContext;
++        lowContext.statistics = &statistics;
++        lowContext.voltageWarning = lowest.warns(result, false);
++        lowContext.warningColor = MeterPreferences::DefaultWarningColor; // The default: the sign only.
++        begin("dmm-voltage-warning-reading");
++        view.multimeter(result, false, DataStatus::Ok, lowContext);
++        view.multimeterStatus(result, false, DataStatus::Ok);
++        shot(display);
+         begin("dmm-trend");
+         dmm::History trend;
+         const auto interval = trend.spanUs() / dmm::History::Columns;
+@@ -704,6 +739,7 @@
+         meter.temperature(junction);
+         begin("dmm-voltage-warning-row");
+         view.properties(meter, ui::MeterProperties::VoltageWarning);
++        rowKeys();
+         shot(display);
+         begin("dmm-voltage-warning");
+         view.properties(ui::MeterVoltageWarningProperties(), ui::MeterVoltageWarningProperties::Color);
+@@ -726,6 +762,7 @@
+         view.notify(Tooltip::Usage, warning, lv_tick_get());
+         shot(display);
+         view.service(lv_tick_get() + 10000);
++        screenKeys();
+         // The generator and its Wave panel.
+         fresh();
+         begin("generator");
+@@ -739,6 +776,7 @@
+         ui::GeneratorEditor wave;
+         wave.begin(output.requested, true);
+         view.properties(wave, 0);
++        view.softKeys(&view.generatorKeys({ui::GeneratorKeys::Panel::Wave, false, nullptr}));
+         shot(display);
+         // The same panel with the generator set to Arbitrary and no file loaded.
+         begin("generator-wave-arbitrary");
+@@ -746,7 +784,9 @@
+         view.generator(output);
+         wave.begin(output.requested, true);
+         view.properties(wave, 0);
++        view.softKeys(&view.generatorKeys({ui::GeneratorKeys::Panel::Wave, false, nullptr}));
+         shot(display);
++        screenKeys();
+         // Bode: the plot, its results, its table.
+         fresh();
+         state.mode = MeasurementMode::Oscilloscope;
+@@ -757,14 +797,48 @@
+         bode.status = "--"; bode.startHz = 10; bode.stopHz = 100000;
+         begin("bode");
+         view.bodePlot(bode);
++        bodeKeys(TextId::BodeGain);
+         shot(display);
+         begin("bode-results");
+         bode.results = true; view.bodePlot(bode);
++        bodeKeys(TextId::BodePlot);
+         shot(display);
+         begin("bode-table");
+         bode.results = false; bode.cursor.table = true; view.bodePlot(bode);
+         shot(display);
++        // A finished sweep to compare one's own with: an ideal RC low-pass (1 kOhm and 100 nF, -3 dB at
++        // 1.59 kHz) from 100 Hz to 100 kHz at ten points a decade. Calculated, not measured; the markers and
++        // the results are the firmware's own (BodeMarkers::of, BodeResults::of).
++        static scope::BodePoint lowpass[31];
++        const double pi = 3.14159265358979323846, corner = 1 / (2 * pi * 1e3 * 100e-9);
++        for (unsigned i = 0; i < 31; ++i) {
++            const double hz = 100 * std::pow(10, i / 10.0), ratio = hz / corner;
++            lowpass[i].frequencyHz = float(hz); lowpass[i].gainDb = float(-10 * std::log10(1 + ratio * ratio));
++            lowpass[i].phaseDeg = float(-std::atan(ratio) * 180 / pi);
++            lowpass[i].ch1Vpp = 3; lowpass[i].range[0] = lowpass[i].range[1] = 5; lowpass[i].flags = 0; // Measured.
++        }
++        const auto analysis = scope::BodeResults::of(lowpass, 31);
++        char ended[48];
++        i18n::format<TextId::BodeEndedAll>(ended, sizeof ended, tr(TextId::BodeDone), i18n::Integer(31), i18n::Integer(31));
++        ui::BodeViewData finished;
++        finished.points = lowpass; finished.count = finished.measured = 31;
++        finished.cursor.point = 12; // 1.58 kHz: the point nearest the corner.
++        finished.markers = scope::BodeMarkers::of(lowpass, 31);
++        finished.analysis = &analysis;
++        const scope::BodeSettings ran;  // As a new instrument has them: 100 Hz to 100 kHz, ten points a decade.
++        const generator::Settings drive;
++        finished.run = &ran; finished.excitation = &drive;
++        finished.status = ended; finished.startHz = 100; finished.stopHz = 100000;
++        begin("bode-lowpass");
++        view.bodePlot(finished);
++        bodeKeys(TextId::BodeGain);
++        shot(display);
++        begin("bode-lowpass-results");
++        finished.results = true; view.bodePlot(finished);
++        bodeKeys(TextId::BodePlot);
++        shot(display);
+         view.bode().hide();
++        screenKeys();
+         // A notice of several lines over the Scope.
+         fresh();
+         begin("notice");

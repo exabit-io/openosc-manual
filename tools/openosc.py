@@ -17,6 +17,7 @@ checkout is skipped, so the file can stay until the pinned release contains it.
 """
 import argparse
 from functools import cache
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -35,12 +36,30 @@ def git(path, *arguments, check=True):
 
 
 def apply_patches(path):
-    for patch in sorted((REPO / "patches").glob("*.patch")):
+    """patches/ is one stack, applied in order to the release as it was cloned. A patch may change lines that an
+    earlier one added, so the patches cannot be recognised one by one once they are all in: the checkout
+    remembers which stack it carries (the patch files and the difference they made), and anything else is put
+    back to the release and patched again."""
+    patches = sorted((REPO / "patches").glob("*.patch"))
+    stamp = (path / git(path, "rev-parse", "--git-dir").stdout.strip() / "openosc-manual-patches").resolve()
+
+    def state():
+        digest = hashlib.sha256()
+        for patch in patches:
+            digest.update(patch.name.encode() + b"\0" + patch.read_bytes())
+        digest.update(git(path, "diff").stdout.encode())
+        return digest.hexdigest()
+
+    if stamp.exists() and stamp.read_text().strip() == state():
+        return
+    git(path, "checkout", "--quiet", ".")
+    for patch in patches:
         if git(path, "apply", "--reverse", "--check", str(patch), check=False).returncode == 0:
-            continue  # Already there: merged upstream, or applied by an earlier run.
+            continue  # The release already has it: merged upstream.
         if git(path, "apply", "--check", str(patch), check=False).returncode != 0:
             raise SystemExit(f"openosc: {patch.relative_to(REPO)} does not apply to {path}: update or remove it")
         git(path, "apply", str(patch))
+    stamp.write_text(state() + "\n")
 
 
 def lock():

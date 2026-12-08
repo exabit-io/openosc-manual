@@ -171,7 +171,9 @@ class Delta:
         self.items, self.information = [], []
         self.same = self.lock["commit"] == self.accepted["commit"] and self.lock.get("wiki") == self.accepted.get("wiki")
         if self.same:
+            self.drift = self.drifted()
             return
+        self.drift = []
         self.firmware = openosc.root()
         head = git(self.firmware, "rev-parse", "HEAD").strip()
         if head != self.lock["commit"]:
@@ -200,6 +202,27 @@ class Delta:
         self.files()
         for board in boards():
             self.board(board)
+
+    def drifted(self):
+        """The release is the accepted one, but a patch of patches/ or a tool can still change what the build
+        draws: the pictures whose pixels are not the accepted ones, and the screens of the screen test the
+        accepted file does not know. Someone looks at each (its alt text, its caption, the text around it);
+        `--accept` then records them. Nothing here is closed by a record line: the record is the release's."""
+        found = []
+        for board in boards():
+            out = REPO / "build" / board
+            if not (out / "shots/shots.json").exists():
+                continue  # not built here: nothing to compare
+            accepted = self.accepted.get("pictures", {}).get(board, {})
+            for name, entry in sorted(json.loads((out / "shots/shots.json").read_text()).items()):
+                if name not in accepted:
+                    found.append((board, name, "a new picture"))
+                elif accepted[name] != entry.get("pixels"):
+                    found.append((board, name, "the picture changed"))
+            known = self.accepted.get("screens", {}).get(board)
+            for name in sorted(screens(board) - set(known or screens(board))):
+                found.append((board, f"screens/{name}", "a new screen of the screen test"))
+        return found
 
     def add(self, kind, key, what, *, evidence=None, where=(), detail="", answer=None):
         """An item is closed by evidence or, for the kinds of RECORD, by a line of the record
@@ -403,6 +426,9 @@ class Delta:
         return [item for item in self.items if item["open"]]
 
     def summary(self):
+        if self.same and self.drift:
+            return (f"release: the manual is accepted for {self.lock['ref']}, but {len(self.drift)} picture(s) or screen(s) "
+                    "are not the accepted ones (a patch or a tool changed them): look at each, then --accept")
         if self.same:
             return f"release: the manual is accepted for {self.lock['ref']}"
         return (f"release: {self.accepted['ref']} to {self.lock['ref']}: {len(self.items)} item(s), "
@@ -502,7 +528,13 @@ def main():
     delta = Delta()
     if delta.same:
         print(delta.summary())
-        return 0
+        for board, name, what in delta.drift:
+            print(f"  {board}: {name}: {what}")
+        if arguments.accept and delta.drift:
+            delta.accept()
+            print("release: the pictures and screens as built are now the accepted ones (openosc.accepted.json)")
+            return 0
+        return 1 if arguments.strict and delta.drift else 0
     if arguments.record:
         print(f"release: {delta.write_record()} line(s) added to {record_path(delta.lock['ref']).relative_to(REPO)}")
         delta = Delta()

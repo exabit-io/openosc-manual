@@ -80,8 +80,9 @@ observed:
     generator_ground_terminal: "no continuity"
   # Settings > Device > Performance and Scope calibration > Interleave offset as a real ZT-706S shows them
   # (the owner's photographs, 2026-12-08; the firmware version of that instrument was not recorded).
-  # At 500 µs/div with Interleave CH1 on "Auto: factory rules": nobody has yet seen "Auto, active" or a
-  # finished Start measurement on a ZT-706S.
+  # First at 500 µs/div with Interleave CH1 on "Auto: factory rules": the row waited and Start measurement
+  # refused. Then at 10 ns/div with channel 1 alone and grounded: the measurement ran and saved a value.
+  # Nobody photographed the Interleave CH1 row at 10 ns/div ("Auto, active" is the firmware's text for it).
   performance_page:
     run_mode: "280 MHz"                          # the list: "CPU 200 MHz  ADC 100", "CPU 280 MHz  ADC 140", "CPU 360 MHz  ADC 90"
     interleave_ch1: "Auto, waits: 10/25 ns"      # the list: "Off", "On: CH1 alone", "Auto: factory rules"
@@ -91,6 +92,14 @@ observed:
     in_force: "-1.0 codes"
     saved: "Factory"
     start_measurement_refused: "Needs CH1 alone at 10/25 ns, no Roll/GEN"   # the time base was 500 µs/div
+  # The same instrument a little later (the owner's photographs, 2026-12-08), oscilloscope at 200 mV/div and
+  # 10 ns/div, CH1 DC x10, trigger Auto: the question "GROUND CH1?" with the choices "Cancel" and
+  # "Measure interleave offset" (F4 reads "Cancel"), and afterwards the page with the measured value.
+  interleave_offset_measured:
+    before: "-1.0 codes"                         # Offset and In force, with Saved reading "Factory"
+    offset: "4.2 codes"
+    in_force: "4.2 codes"
+    saved: "4.2 codes"
 probe:                                           # leaflet "P2000 1X&10X Oscilloscope Probe" in the box
   model: P2060
   attenuation: "1X and 10X"
@@ -100,6 +109,14 @@ probe:                                           # leaflet "P2000 1X&10X Oscillo
   input_capacitance: "10X: 14 pF to 70 pF"
   max_input: "1X: 150V RMS CAT II & 10X: 300V RMS CAT II"   # falls with frequency above about 50 kHz (rating curve)
   compensation_range: "10 pF to 35 pF"
+  # The leaflet's graph "Voltage vs Frequency Rating Curve(RMS)", read off the owner's photograph of it. Both
+  # ratings are level from the graph's left edge (10 kHz) to the knee and fall together above it. These are
+  # readings of a small printed graph: the text says "about", and sends the reader to the leaflet's own curve.
+  derating:
+    title: "Voltage vs Frequency Rating Curve (RMS)"
+    level_up_to: "about 50 kHz"                  # the knee of the curve, a little past the middle of the 10 kHz to 100 kHz decade
+    at_1_mhz: "about 50 V"                       # the curve where it crosses the 1 MHz line
+    lowest: "about 25 V"                         # from the 100 MHz mark to the right edge of the graph
   safety: IEC61010-031
   cat_ii: >-                                     # the leaflet's own words
     IEC measurement category II is for measurements performed on circuits directly connected to low

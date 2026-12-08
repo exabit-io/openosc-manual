@@ -7,6 +7,7 @@
 #   derive   a chapter whose sections are generated from the firmware's feature inventory instead of being
 #            listed here: one section per menu page and one subsection per row, each in its own file
 #   brief    what the section must teach, for whoever writes it (see manual/AUTHORING.md)
+#   page     `own`: the section starts on a new page in print (a sheet meant to be printed by itself)
 #   sources  where the facts are: wiki:<Page>, src:<path>, zoyi:<page of the manufacturer's manual>
 title: "{{ board.label }} User Manual"
 tagline: Your first oscilloscope, multimeter and signal generator, explained from the first key press.
@@ -373,7 +374,7 @@ parts:
         title: Reference
         sections:
           - {id: specifications, title: Specifications, brief: "This model's specifications in tables, with the source of each figure.", sources: [zoyi:specifications, wiki:Supported-Devices, wiki:Oscilloscope, wiki:Performance-Profiles, wiki:Signal-Generator, wiki:Multimeter, wiki:FAQ, "src:src/measurement/dmm/ranges.cpp"], open: ["Accuracy notation ±(x%+n) is explained as it is conventionally written; the manufacturer's manual does not define it.", "No source states the bandwidth of the oscilloscope under OpenOSC; the 50 MHz figure is the manufacturer's, for the factory firmware.", "ZT703S: the manufacturer gives no frequency or voltage figures for the generator output (PDF p39).", "The manufacturers' figures are for the factory firmware; none were checked against an instrument running OpenOSC."]}
-          - {id: key-sheet, title: Key cheat sheet, brief: "One page: every key on every instrument.", sources: [wiki:Controls]}
+          - {id: key-sheet, title: Key cheat sheet, page: own, brief: "One page: every key on every instrument.", sources: [wiki:Controls]}
           - {id: menu-map, title: Menu map, brief: "Every panel and menu as a tree.", sources: [wiki:Menu-Map], open: ["Oscilloscope, multimeter and generator rows come from wiki:Menu-Map and are checked only as names against locales/en.json, not against src/ (choices and ranges unchecked). Left out until checked: Analyze Capture rendering rows, the Set level to 50% and Short window f/T rows, CHn visible, and the Decoder protocol rows.", "Recovery rows are not listed: their screen texts are not in locales/en.json."]}
           - {id: glossary, title: Glossary, brief: "Every term from the In plain words boxes, alphabetically.", sources: []}
           - {id: licence, title: Licence and credits, brief: "OpenOSC GPL-3.0, the fonts' OFL, the manual's licence, how to contribute.", sources: [LICENSE, CONTRIBUTING.md]}
