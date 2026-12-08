@@ -56,8 +56,10 @@ python3 tools/release.py --accept        # nothing open: the pinned release beco
 | --- | --- | --- |
 | release | the tags between the two; their notes are fetched from GitHub | a record line: what the manual did about that release |
 | section | the work list: a Settings row is new, or changed since its section was written | the section, with the row's fingerprint |
-| text | a key of `locales/en.json` that the accepted release did not have | a section that quotes the text with `says()` or `menu()`, or a record line saying why none does |
+| text | a key of `locales/en.json` that the accepted release did not have | a section that quotes the text with `says()` or `menu()` (a text of two words or more; a single short word always needs a line), or a record line saying why none does |
 | quote | a text the manual quotes that the firmware had and no longer has | the manual not quoting it any more |
+| row | a row of a panel that is new, gone, or offers something else (choices, default, the variants it appears in) | a section that quotes the row's label and its panel's title, or a record line |
+| panel | a panel class of the firmware that the inventory does not open | opening it in `panels_dump.cpp`, or naming it in `NOT_PANELS` with the reason |
 | picture | a screenshot whose pixels differ from the accepted ones | a record line from someone who compared the two and checked `alt` and the text around it |
 | screen | a screen the firmware's screen test gained | a picture in `shots.yml` that shows it, or a record line |
 | source | a firmware file some section cites, when its content changed | a record line: what the diff means for the sections that cite it |
@@ -83,6 +85,7 @@ the release was read.
 | Page check: every page of every PDF is searched for text or pictures beyond the page (`tools/pdf.py`); the build fails and names page and section | works |
 | Screenshots from the emulator (`keys:`) and from the firmware's screen test (`tool: screens`), declared in `shots.yml` | works: meter and scope screens by keys; 27 fixture screens per board at v0.23.19 (trigger panel, FFT, decoder, generator, Bode, thermocouple, voltage warning, notice) |
 | Inventory of the Settings menu, per board | works (85 features on the ZT706S at v0.23.19) |
+| Inventory of every panel: rows, kinds, choices, defaults (`panels_dump.cpp`); `choices()`, `default()`, `panel()`, `settings_tree()` for templates; the menu map is printed from it | works (67 panels, 251 rows on the ZT706S) |
 | Inventory of every firmware text (`locales/en.json`) and of the languages; `languages` and `release_files` for templates | works |
 | Derived Settings chapter, work list, stale detection | works |
 | Release tracking: `tools/release.py`, `openosc.accepted.json`, `reviews/<tag>.yml` | works; first used for v0.23.3 to v0.23.19 (142 items) |
@@ -93,13 +96,12 @@ the release was read.
 
 ## What is next, in order
 
-1. **More dumpers.** The instrument panels (Channel, Acquisition, Measurements, DMM, Bode) through the
-   tables behind the SCPI menu commands (`src/scpi/menu.cpp`), the settings paths (`SettingPaths`), and
-   the function lists: meter functions, trigger types, decoders, generator shapes, measurements. Until
-   then a new row on one of those panels is found by its text (a `text` item of `tools/release.py`),
-   not by its place: the tool names the source files that use the text, and a person finds the panel.
-   The choices of a Settings row are not in the inventory either: a row that keeps its name and gains a
-   choice shows only as a `source` item.
+1. **More dumpers.** Done for the panels: `tools/inventory/panels_dump.cpp` opens every panel class of
+   the firmware (`ui::PropertyList`) and prints its rows, kinds, choices and, for a setting, the default.
+   A panel class the firmware adds is reported (`unwalked`, a `panel` item of `tools/release.py`) until
+   it is opened in that file. Not read yet: the Bode analyzer's setup rows, the Layout pages, the range
+   of a number row, and the SCPI command tree. The derived Settings chapter could print each row's
+   choices and default under its heading by itself; today a section calls `choices()` and `default()`.
 2. **Screenshots per feature.** Drive the firmware's views to each inventory item and capture it, so a
    derived section's picture needs no hand-written key sequence. Not reachable yet: the Settings pages,
    the other instrument panels (Channel, Acquisition, Measurements, Display), cursors, zoom, and

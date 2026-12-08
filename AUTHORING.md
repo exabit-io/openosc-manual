@@ -58,6 +58,27 @@ again. So cite the file a fact really comes from, and only files you read.
 order (`language.english`, `language.name`, `language.code`; `languages | length` for the number), and
 `release_files` the names of the files attached to the pinned release.
 
+**What a row offers is not typed either.** `tools/inventory.py` reads every panel of the firmware: the
+Settings pages, the multimeter's menu and its pages, the oscilloscope's panels, the generator's two
+panels. `build/<board>/inventory.json` has them under `panels` (as the firmware builds them) and `rows`
+(one entry per row, with an id). In a section:
+
+| Write | To print |
+| --- | --- |
+| `{{ choices("settings/display/adjustment-popups") }}` | the row's choices as the screen names them: Off, DMM, Scope, Both |
+| `{{ default("settings/device/power/generator-reference") }}` | what a Settings row is set to on an instrument nobody has changed |
+| `{{ panel("scope/trigger") }}` | the whole panel as a tree (the menu map is made of these) |
+| `{{ settings_tree() }}` | the whole Settings menu as a tree |
+
+When a release adds a choice to a row, the text that prints its choices follows by itself, and
+`tools/release.py` lists the row so that someone reads the prose around it. Before you write where a row
+is or what it offers, look it up there, not in another section.
+
+**What a section could not establish** is an open note. For a section listed in `manual.yml`, it goes in
+the section's `open:` list. For a generated section (a Settings row), write it in the file, one line per
+note under the fingerprint line: `{#! open: nobody has seen this row on a ZT-706S !#}`. The build collects
+all of them in `build/<board>/worklist.json` under `open`.
+
 **What is printed on the instrument** (`board.markings`), the leaflet of the probe in the box
 (`board.probe`) and the table on the box (`board.box`) are in the board file. Print a limit from there
 with `{{ board.markings.ma_jack }}`, never by typing it: a limit typed in two places will one day differ.

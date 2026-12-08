@@ -22,12 +22,22 @@ the languages it speaks (locales/languages.json), in the firmware's order. A new
 somewhere, whatever menu or panel it is on: tools/release.py compares the texts of two releases and wants
 each new one quoted in the manual or accounted for.
 
-Rows with their place: the Settings menu. The instrument panels (Channel, Acquisition, Measurements, DMM,
-Bode) are not walked yet; their labels are in the texts.
+Every panel of the instrument is read as well (tools/inventory/panels_dump.cpp, through the firmware's own
+ui::PropertyList): the multimeter's MEASUREMENT menu and its pages, the oscilloscope's ANALYZE, Channel,
+Acquisition, Trigger, Measurements, Display, Colors and Decoder panels, the generator's two panels and
+the Settings pages, each row with its kind, its choices and, for a setting, its default.
+
+  panels   the panels as the firmware builds them, a panel with variants once per variant (the trigger
+           types, the decoder's protocols, the generator's shapes)
+  rows     one entry per row: id, label, panel, kind, choices, the variants it appears in, and a
+           fingerprint that changes when any of those does
+  unwalked panel classes of the firmware that panels_dump.cpp does not open yet
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -107,6 +117,81 @@ def dump_settings(model, out):
     return json.loads(subprocess.run([str(binary)], check=True, capture_output=True, text=True).stdout)
 
 
+# Panel classes of the firmware that panels_dump.cpp leaves out on purpose, and why.
+NOT_PANELS = {
+    "ScopeEditor": "the common base of the Channel and Acquisition panels",
+    "ZeroProgress": "the progress page of a zero calibration: nothing to set",
+    "GainProgress": "the progress page of a gain calibration: nothing to set",
+    "GainMatchProgress": "the progress page of the channel match: nothing to set",
+    "Confirmation": "the question an action asks before it runs",
+    "ArrangementProperties": "Layout: one row per place on the screen, each a choice among the same blocks",
+}
+
+
+def dump_panels(model, out, dumper=None):
+    """Compile panels_dump.cpp for a board and run it. The panels need most of the firmware's user interface,
+    so it is linked with the objects of the firmware's own screen test (scripts/test_ui_screens.py), built
+    with that script's flags and its cache: after tools/shots.py has run, only the dumper is compiled."""
+    root = openosc.root()
+    sys.path.insert(0, str(root / "scripts"))
+    import cmsis_dsp  # noqa: E402  (the firmware's own build lists)
+    import test_ui_screens as screens  # noqa: E402
+    import ui_sources  # noqa: E402
+    build = screens.BUILD if model == "703" else screens.BUILD.with_name(f"{screens.BUILD.name}-{model}")
+    cc, cxx = ["gcc", "-std=c99", *screens.flags(model)], ["g++", "-std=c++17", *screens.flags(model)]
+    c_sources = ui_sources.lvgl(root) + list(cmsis_dsp.SOURCES)
+    cpp_sources = ui_sources.ui(root) + ui_sources.COMMON + ui_sources.RESULTS + screens.BOARDS[model]
+    with ThreadPoolExecutor(int(os.environ.get("EMULATOR_JOBS", "0")) or None) as pool:
+        objects = list(pool.map(lambda source: screens.compile_one(build, cc, source), c_sources))
+        objects += list(pool.map(lambda source: screens.compile_one(build, cxx, source), cpp_sources))
+    binary = out / "panels_dump"
+    out.mkdir(parents=True, exist_ok=True)
+    subprocess.run([*cxx, str(dumper or REPO / "tools/inventory/panels_dump.cpp"), *map(str, objects), "-lm", "-o", str(binary)],
+                   cwd=root, check=True)
+    listing = subprocess.run([str(binary)], check=True, capture_output=True, text=True,
+                             env={**os.environ, "ASAN_OPTIONS": "detect_leaks=0"}).stdout
+    return json.loads(listing)["panels"]
+
+
+def unwalked():
+    """Panel classes of the firmware that panels_dump.cpp does not name: a panel a release added."""
+    dumper = (REPO / "tools/inventory/panels_dump.cpp").read_text()
+    found = set()
+    for header in (openosc.root() / "include/openosc/ui").rglob("*.hpp"):
+        found |= set(re.findall(r"class\s+(\w+)\s+(?:final\s+)?:\s*public\s+(?:PropertyList|ScopeEditor)\b", header.read_text()))
+    return sorted(name for name in found if name not in NOT_PANELS and not re.search(rf"\b{name}\b", dumper))
+
+
+def panel_rows(panels, features):
+    """One entry per row of every panel. A Settings row takes the id of its feature; any other row is
+    <panel id>/<its text id, or its label>."""
+    text_ids = enumerators("include/openosc/i18n/text_id.hpp", "TextId")
+    by_path = {tuple(feature["path"]): feature["id"] for feature in features}
+    rows = {}
+    for panel in panels:
+        for row in panel["rows"]:
+            if panel["id"] == "settings":
+                ident = by_path.get((*panel["variant"].split(" / "), row["name"]))
+                if ident is None:
+                    continue  # Back and Close
+            else:
+                name = slug(text_ids[row["name_id"]]) if row["name_id"] < len(text_ids) else \
+                    re.sub(r"[^a-z0-9]+", "-", row["name"].lower()).strip("-")
+                ident = f"panel/{panel['id']}/{name}"
+            entry = rows.setdefault(ident, {"id": ident, "label": row["name"], "panel": panel["id"], "title": panel["title"],
+                                            "kind": row["kind"], "options": [], "variants": []})
+            entry["options"] += [option for option in row.get("options", []) if option not in entry["options"]]
+            if panel["id"] == "settings":
+                entry["default"] = row["value"]
+            elif panel["variant"]:
+                entry["variants"].append(panel["variant"])
+    for entry in rows.values():
+        parts = [entry["panel"], entry["label"], entry["kind"], *entry["options"], "|", *entry["variants"], "|",
+                 entry.get("default", "")]
+        entry["fingerprint"] = hashlib.sha256("\0".join(parts).encode()).hexdigest()[:16]
+    return rows
+
+
 def settings_features(tree):
     text_ids = enumerators("include/openosc/i18n/text_id.hpp", "TextId")
     actions = enumerators("include/openosc/ui/settings/menu.hpp", "SettingsAction")
@@ -143,8 +228,10 @@ def build(board):
     facts = yaml.safe_load((MANUAL / "boards" / f"{board}.yml").read_text())
     out = REPO / "build" / board
     features = settings_features(dump_settings(str(facts["openosc_board"]), out / "inventory"))
+    panels = dump_panels(str(facts["openosc_board"]), out / "inventory")
     inventory = {"board": board, "version": openosc.version(), "features": features, "languages": languages(),
-                 "texts": {key: entry["text"] for key, entry in texts().items()}}
+                 "texts": {key: entry["text"] for key, entry in texts().items()},
+                 "panels": panels, "rows": panel_rows(panels, features), "unwalked": unwalked()}
     (out / "inventory.json").write_text(json.dumps(inventory, indent=1) + "\n")
     return inventory
 
@@ -168,7 +255,11 @@ def main():
     inventory = build(args.board)
     kinds = {kind: sum(1 for f in inventory["features"] if f["kind"] == kind) for kind in ("page", "information", "row")}
     print(f"inventory: {args.board}: {len(inventory['features'])} features "
-          f"({kinds['page']} pages, {kinds['information']} information pages, {kinds['row']} rows)")
+          f"({kinds['page']} pages, {kinds['information']} information pages, {kinds['row']} rows) in Settings; "
+          f"{len(inventory['panels'])} panels with {len(inventory['rows'])} rows in all; "
+          f"{len(inventory['texts'])} texts; {len(inventory['languages'])} languages")
+    if inventory["unwalked"]:
+        print(f"inventory: panel classes that tools/inventory/panels_dump.cpp does not open: {', '.join(inventory['unwalked'])}")
     if args.print:
         for feature in inventory["features"]:
             indent = "  " * (len(feature["path"]) - 2)

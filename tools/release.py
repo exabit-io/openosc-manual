@@ -11,6 +11,10 @@ at the two, and lists every difference a reader could meet:
 
   release   each release in between: its notes are the maintainer's own account of what changed
   section   a Settings row the firmware gained or changed (the build's work list)
+  row       a row of a panel that is new, gone, or offers something else than it did (its choices,
+            its default, the variants of the panel it appears in): the Settings pages and every
+            instrument panel, read from the firmware by tools/inventory.py
+  panel     a panel class of the firmware that the inventory does not open yet
   text      a text the firmware gained (locales/en.json): a new label is a new feature somewhere
   quote     a text the manual quotes with says() or menu() that the firmware no longer has
   picture   a screenshot that no longer shows what it did
@@ -48,8 +52,9 @@ import openosc  # noqa: E402
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "build" / "release"
 # The kinds a person closes with a line in the record, and the record's heading for each.
-RECORD = {"release": "releases", "text": "texts", "picture": "pictures", "screen": "screens", "source": "sources",
-          "wiki": "wiki", "language": "languages", "file": "files"}
+RECORD = {"release": "releases", "row": "rows", "text": "texts", "picture": "pictures", "screen": "screens",
+          "source": "sources", "wiki": "wiki", "language": "languages", "file": "files"}
+ROW_FACTS = ("label", "title", "kind", "options", "variants", "default")  # what openosc.accepted.json keeps of a row
 SOURCES = re.compile(r"\{#!\s*sources:(.*?)!#\}", re.S)
 CALL = r'%s\(\s*((?:"[^"]*"\s*,?\s*)+)\)'
 STRINGS = re.compile(r'"([^"]*)"')
@@ -175,6 +180,10 @@ class Delta:
         self.old, self.new = self.accepted["commit"], self.lock["commit"]
         self.record = load_record(self.lock["ref"])
         self.said, self.shown = quotes()
+        self.said_in = {}  # section -> every text it quotes, in lower case
+        for text, where in self.said.items():
+            for section in where:
+                self.said_in.setdefault(section, set()).add(text.lower())
         self.cited, self.cited_pages = {}, {}
         for path in sections():
             paths, pages = citations((REPO / path).read_text())
@@ -221,7 +230,10 @@ class Delta:
                 _, path, name = line.split(":", 2)
                 used.setdefault(names[name.split("::")[1]], set()).add(path)
         for key in added:
-            quoted = sorted({section for variant in new[key]["variants"] for section in self.said.get(variant, [])})
+            # A short single word ("Good", "Both") is quoted somewhere for another reason: only a longer
+            # text counts as dealt with because the manual quotes it.
+            distinct = [variant for variant in new[key]["variants"] if " " in variant.strip() or len(variant) >= 10]
+            quoted = sorted({section for variant in distinct for section in self.said.get(variant, [])})
             note = f" ({new[key]['note']})" if new[key]["note"] else ""
             self.add("text", key, f"new text “{new[key]['text']}”{note}", where=used.get(key, ()),
                      evidence=f"quoted in {', '.join(quoted)}" if quoted else None)
@@ -300,11 +312,14 @@ class Delta:
             pictures = json.loads((out / "shots/shots.json").read_text())
         except FileNotFoundError:
             worklist = {"version": None}
-        if worklist["version"] != version or not all("pixels" in entry for entry in pictures.values()):
+        inventory_file = out / "inventory.json"
+        fresh = inventory_file.exists() and "rows" in json.loads(inventory_file.read_text())
+        if worklist["version"] != version or not fresh or not all("pixels" in entry for entry in pictures.values()):
             self.items.append({"kind": "build", "key": board, "what": f"{board} is not built for {version}", "where": [],
                                "detail": f"python3 tools/build.py --board {board}", "evidence": None, "verdict": None,
                                "open": True})
             return
+        self.rows(board, json.loads((out / "inventory.json").read_text()))
         for entry in worklist["missing"]:
             if entry.get("feature"):
                 self.add("section", f"{board}: {entry['file']}", f"no section for {' › '.join(entry['feature']['path'])}")
@@ -328,6 +343,52 @@ class Delta:
                          detail=f"build/{board}/shots/{name}.png",
                          answer=own if verdict(self.record, "picture", own) else name)
 
+    def rows(self, board, found):
+        """Rows of the panels against the accepted release's. One record line under the row's id answers
+        for every board. A new Settings row is not listed here: it is a `section` item already."""
+        for name in found.get("unwalked", []):
+            if not any(item["kind"] == "panel" and item["key"] == name for item in self.items):
+                self.add("panel", name, "a panel class of the firmware that tools/inventory/panels_dump.cpp does not "
+                         "open: add it there, or to NOT_PANELS in tools/inventory.py with the reason")
+        before = self.accepted.get("rows", {}).get(board)
+        if before is None:
+            return
+        after = found["rows"]
+        place = lambda row: f"{row['title']} › {row['label']}"  # noqa: E731
+        for ident, row in after.items():
+            where = self.said.get(row["label"], ())
+            # Dealt with when one section quotes the row's label and the title of its panel: "Enabled"
+            # alone is on many panels.
+            both = sorted(section for section in set(where) if row["title"].lower() in self.said_in.get(section, ()))
+            quoted = f"{', '.join(both)} quotes “{row['label']}” and “{row['title']}”" if both else None
+            if ident not in before:
+                if not ident.startswith("settings/"):
+                    listed = row["options"][:8] + ([f"and {len(row['options']) - 8} more"] if len(row["options"]) > 8 else [])
+                    offers = f": {' | '.join(listed)}" if listed else ""
+                    only = f" (with {', '.join(row['variants'])})" if row["variants"] else ""
+                    self.add("row", f"{board}: {ident}", f"new row {place(row)}, a {row['kind']}{offers}{only}",
+                             evidence=quoted, where=where, answer=ident)
+                continue
+            was, changes = before[ident], []
+            for fact in ROW_FACTS:
+                old, new = was.get(fact) or "", row.get(fact) or ""
+                if old == new:
+                    continue
+                if isinstance(new, list) or isinstance(old, list):
+                    gained = [item for item in new if item not in old]
+                    lost = [item for item in old if item not in new]
+                    changes += [f"{fact} gained {', '.join(gained)}"] if gained else []
+                    changes += [f"{fact} lost {', '.join(lost)}"] if lost else []
+                    changes += [f"{fact} in another order"] if not gained and not lost else []
+                else:
+                    changes.append(f"{fact} was “{old}”, is “{new}”")
+            if changes:
+                self.add("row", f"{board}: {ident}", f"{place(row)}: {'; '.join(changes)}", where=where, answer=ident)
+        for ident, row in before.items():
+            if ident not in after:
+                self.add("row", f"{board}: {ident}", f"row removed: {place(row)}", answer=ident,
+                         where=self.said.get(row["label"], ()))
+
     # ---- output ---------------------------------------------------------------------------------
     def open_items(self):
         return [item for item in self.items if item["open"]]
@@ -343,8 +404,10 @@ class Delta:
         (OUT / "delta.json").write_text(json.dumps(
             {"from": self.accepted["ref"], "to": self.lock["ref"], "items": self.items, "information": self.information},
             indent=1, ensure_ascii=False) + "\n")
-        kinds = ["build", "release", "section", "text", "quote", "picture", "screen", "source", "wiki", "language", "file"]
+        kinds = ["build", "release", "section", "row", "panel", "text", "quote", "picture", "screen", "source", "wiki",
+                 "language", "file"]
         titles = {"build": "Boards to build first", "release": "Releases in between", "section": "Settings rows",
+                  "row": "Rows of the panels", "panel": "Panels the inventory does not open",
                   "text": "Texts the firmware gained", "quote": "Texts the manual quotes that are gone",
                   "picture": "Pictures that changed", "screen": "New screens of the firmware's screen test",
                   "source": "Cited firmware files that changed",
@@ -409,13 +472,15 @@ class Delta:
         return added
 
     def accept(self):
-        pictures = {}
+        pictures, rows = {}, {}
         for board in boards():
             shots = json.loads((REPO / "build" / board / "shots/shots.json").read_text())
             pictures[board] = {name: entry["pixels"] for name, entry in sorted(shots.items())}
+            found = json.loads((REPO / "build" / board / "inventory.json").read_text())["rows"]
+            rows[board] = {ident: {fact: row[fact] for fact in ROW_FACTS if row.get(fact)} for ident, row in found.items()}
         entry = {"ref": self.lock["ref"], "commit": self.lock["commit"], "wiki": self.lock.get("wiki"),
                  "files": self.lock.get("files"), "pictures": pictures,
-                 "screens": {board: sorted(screens(board)) for board in boards()}}
+                 "screens": {board: sorted(screens(board)) for board in boards()}, "rows": rows}
         openosc.ACCEPTED.write_text(json.dumps(entry, indent=1) + "\n")
 
 
