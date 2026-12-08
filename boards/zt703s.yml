@@ -10,6 +10,15 @@ status: >-                   # wiki: Supported-Devices
 # Printed on the notice page after the cover (templates/notice.html): keep it true.
 manual_tested: >-
   None of its steps was tried on a real ZT-703S by the people who wrote it.
+# Where the manufacturer offers its own firmware and manual. The owner, 2026-12-08: "the official factory
+# website"; the page's title is "Product Downloads - zotektools" (fetched the same day). The manufacturer's
+# manual names no website. That day the list had a row ZT-703S marked "2 files"; nobody opened it, so what
+# the two files are is not known here (the ZT-706S row held a user manual and a .ZTK firmware file).
+factory:
+  downloads: "https://zotektools.com/?support/"
+  downloads_title: "Product Downloads"
+  row: "ZT-703S"
+  firmware_listed: false                         # the row was seen, its files were not
 dmm:
   counts: 25000              # include/openosc/board/zt703s.hpp (DmmCounts::Counts25000)
   counts_text: "25,000"

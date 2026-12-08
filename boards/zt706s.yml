@@ -10,6 +10,16 @@ status: >-                   # wiki: Supported-Devices
 # Printed on the notice page after the cover (templates/notice.html): keep it true.
 manual_tested: >-
   Only a few of its steps were tried on a real ZT-706S. Where the text gives something that was seen on an instrument, it says so.
+# Where the manufacturer offers its own firmware and manual. The owner, 2026-12-08: "the official factory
+# website"; the page's title is "Product Downloads - zotektools" (fetched the same day). The manufacturer's
+# manual names no website. That day the list had a row ZT-706S with two files: a user manual, and a firmware
+# file whose name ends in .ZTK (ZOYI-706S-FW-V1631.ZTK, dated 2026-09-23). The file's name carries its
+# version and will change: the text names the page and the row, never the file.
+factory:
+  downloads: "https://zotektools.com/?support/"
+  downloads_title: "Product Downloads"
+  row: "ZT-706S"
+  firmware_listed: true                          # a .ZTK file was seen in this model's row
 dmm:
   counts: 66000              # include/openosc/board/zt706s.hpp (DmmCounts::Counts66000)
   counts_text: "66,000"
