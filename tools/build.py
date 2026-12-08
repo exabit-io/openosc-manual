@@ -43,12 +43,14 @@ import inventory  # noqa: E402
 import openosc  # noqa: E402
 import release as releases  # noqa: E402
 import shots  # noqa: E402
+import sketches as sketch_check  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 MANUAL = REPO
 WEASYPRINT = "70.0"
 PAGES = {"a4": ("A4", "A4"), "letter": ("Letter", "letter")}
 SKETCH_ARCHIVE = "OpenOSC-Manual-Sketches.zip"  # the practice part's sketches, as files
+SKETCHES_CHECKED = False
 LONG_SCREEN_TEXT = 20  # characters
 PANDOC_FROM = "markdown+smart+bracketed_spans+fenced_divs+implicit_figures+inline_notes+pipe_tables+definition_lists"
 
@@ -443,6 +445,10 @@ class Book:
         """Write the sketches as an archive beside the manual, one folder per sketch as the Arduino program
         wants them, so that nobody has to copy code out of a PDF across page breaks. The same bytes every
         time: sorted names and a fixed date."""
+        global SKETCHES_CHECKED
+        if not SKETCHES_CHECKED:  # once for all boards: the sketches are the same in every edition
+            sketch_check.run()   # each compiles on this computer and passes its trials, or the build stops
+            SKETCHES_CHECKED = True
         target = self.out / SKETCH_ARCHIVE
         with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
             for path in sorted((MANUAL / "circuits/sketches").glob("*/*.ino")):

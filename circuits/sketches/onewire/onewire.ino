@@ -36,16 +36,25 @@ void loop() {
   bus.write(CONVERT_COMMAND);
   delay(1000);       // the sensor needs up to 0.75 s
 
-  bus.reset();
+  if (!bus.reset()) {  // the sensor has to answer again before it is read
+    Serial.println("No sensor found. Check the wiring.");
+    delay(1000);
+    return;
+  }
   bus.skip();        // CC again
   bus.write(READ_COMMAND);
   byte data[9];
+  bool allZero = true;
   for (byte i = 0; i < 9; i++) {
     data[i] = bus.read();
+    if (data[i] != 0) {
+      allZero = false;
+    }
   }
 
-  // The ninth byte is a check on the other eight.
-  if (OneWire::crc8(data, 8) != data[8]) {
+  // The ninth byte is a check on the other eight. Nine zeros would pass that check, and a
+  // DS18B20 never sends them: they mean the data wire is held low.
+  if (allZero || OneWire::crc8(data, 8) != data[8]) {
     Serial.println("Read error");
     return;
   }
