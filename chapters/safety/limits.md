@@ -71,8 +71,8 @@ negative, the lowest point of the wave is the one that counts.
 far the volts per division reach on the screen is not a rating either.
 
 ::: {.callout .jargon}
-**AC peak** is the highest value an alternating voltage reaches in each cycle. It is more than the
-number a multimeter normally shows for the same AC voltage. That number is called **RMS**.
+**AC peak** is the highest value an alternating voltage reaches in each cycle, counted from its middle. For
+a sine wave it is more than the number a multimeter shows for the same AC voltage. That number is called **RMS**.
 :::
 
 {% if board.probe is defined %}

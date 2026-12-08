@@ -8,7 +8,7 @@ AC coupling
 :   The coupling mode that blocks the steady part of a signal, so only the part that changes is drawn. {{ ref("scope-controls/vertical", "Volts per division") }}
 
 AC peak
-:   The highest value an alternating voltage reaches in each cycle. It is more than the number a multimeter normally shows for the same AC voltage. {{ ref("safety/limits", "What the inputs can take") }}
+:   The highest value an alternating voltage reaches in each cycle, counted from its middle. For a sine wave it is more than the number a multimeter shows for the same AC voltage, its RMS. {{ ref("safety/limits", "What the inputs can take") }}
 
 Accuracy
 :   A figure written ±(0.5%+3) means the true value is within 0.5 % of the number you see, plus 3 steps of its last digit. {{ ref("reference/specifications", "Specifications") }}
@@ -25,13 +25,13 @@ Amplitude
 {% endif %}
 
 Anode
-:   The positive lead of a diode. The diode lets current flow from the anode to the cathode. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
+:   The lead of a diode at the end without the stripe. The name stays with the lead whichever way the diode is connected. Current flows through the diode from the anode to the cathode, when the anode is the more positive. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
 
 Auto Setup
 :   The oscilloscope's one-press setting that fits the picture to the signal. {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}
 
 Baud
-:   The speed of a serial line in bits per second. The usual values include 9600 and 115200. {{ ref("scope-decode/uart", "Serial (UART)") }}
+:   The speed of a serial line: how many signal steps it sends per second. On a UART line each step is one bit. Each character also has a start bit and a stop bit, so a character takes more steps than its data bits. The usual values include 9600 and 115200. {{ ref("scope-decode/uart", "Serial (UART)") }}
 
 BMP
 :   An older picture format that the viewer can still open. {{ ref("files/screenshots", "Screenshots") }}
@@ -43,7 +43,7 @@ Bus
 :   The wire, or set of wires, that carries the data. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
 
 Cathode
-:   The lead of a diode that current flows to, from the anode. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
+:   The lead of a diode at the end with the stripe. The name stays with the lead whichever way the diode is connected. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
 
 Cold junction
 :   The place where the probe's wires meet the instrument's own terminals. That point is also a junction of two metals, and it has a temperature too. {{ ref("dmm-functions/temperature", "Temperature") }}
@@ -111,7 +111,7 @@ Gain (calibration)
 :   How the instrument turns the converter's numbers into volts. A gain correction makes one range read a known voltage correctly. {{ ref("settings/device/scope-calibration/gain/channel", "Channel") }}
 
 Ground
-:   The point that voltages in a circuit are measured from. On this instrument it is the metal clip on each probe lead. {{ ref("safety/mains", "Mains electricity") }}
+:   The point that voltages in a circuit are measured from. On this instrument it is the ground clip of each probe; the two clips are joined inside. It is not the same as earth, the protective wire of a building's mains wiring. {{ ref("safety/mains", "Mains electricity") }}
 
 Gzip
 :   The compression used for .GZ files. Most computers can unpack one with a standard tool. {{ ref("files/captures", "Saving waveforms") }}
@@ -158,7 +158,7 @@ Period
 :   The time one complete wave takes. {{ ref("scope-first/what-it-shows", "What the grid means") }}
 
 Phase
-:   How far the output lags behind the input, in time. The plot measures it in degrees. {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}
+:   How far the output is shifted from the input in time, given in degrees of one cycle. The output can lag, coming later, or lead, coming earlier. {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}
 
 PNG
 :   A picture format that keeps every pixel exactly, so a screenshot is never blurred by saving. {{ ref("files/screenshots", "Screenshots") }}
@@ -188,7 +188,7 @@ Repetition frequency
 :   The sample rate of the generator divided by the number of points: the shape repeats that many times a second. {{ ref("generator/awg", "Your own waveforms") }}
 
 RMS
-:   Root mean square. For a steady DC voltage it is the same as the voltage itself. For an AC voltage it is the DC voltage that delivers the same heating power. {{ ref("dmm-functions/ac-voltage", "AC voltage") }}
+:   Root mean square. For a steady DC voltage it is the size of the voltage, without its sign. For an AC voltage it is the steady voltage that heats the same resistor just as much. {{ ref("dmm-functions/ac-voltage", "AC voltage") }}
 
 Sample
 :   One point of the shape. {{ ref("generator/awg", "Your own waveforms") }}
@@ -220,7 +220,7 @@ Trend
 :   Direction over time. A trend chart is a picture of how a value has moved, so a slow drop or a sudden step shows at a glance. {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}
 
 Trigger
-:   The rule that tells the instrument where each picture starts. {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}
+:   The rule that picks the moment each picture is lined up on. Where that moment sits in the picture is set by the pretrigger. {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}
 
 Trigger level
 :   The voltage in the trigger rule. A small triangle at the right edge of the grid shows it. {{ ref("scope-trigger", "Making the picture stand still") }}

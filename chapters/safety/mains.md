@@ -15,8 +15,9 @@ The reasons:
 
 ::: {.callout .jargon}
 **Ground** is the point that voltages in a circuit are measured from. On this instrument it is the
-metal clip on each probe lead. A **live** point is one that has a voltage on it, measured from
-ground.
+ground clip of each probe; the two clips are joined inside. It is not the same as **earth**, the
+protective wire of a building's mains wiring. A **live** point is one that has a voltage on it,
+measured from ground.
 :::
 
 ### The ground clip and a live point
