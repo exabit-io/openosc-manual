@@ -9,6 +9,11 @@
 #   brief    what the section must teach, for whoever writes it (see manual/AUTHORING.md)
 #   page     `own`: the section starts on a new page in print (a sheet meant to be printed by itself)
 #   sources  where the facts are: wiki:<Page>, src:<path>, zoyi:<page of the manufacturer's manual>
+# publication: where the editions are published (tools/edition.py, the workflow "Publish an edition"). While
+#   `public` is false the manual prints no address ({{ downloads }} is empty): a reader could not open it.
+publication:
+  repository: exabit-io/openosc-manual
+  public: false
 title: "{{ board.label }} User Manual"
 tagline: Your first oscilloscope, multimeter and signal generator, explained from the first key press.
 cover_shot: scope-first-look

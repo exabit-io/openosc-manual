@@ -17,7 +17,8 @@ What it does, in order:
  4. pandoc     Markdown to one HTML page; the print variant runs assets/footnotes.lua
  5. weasyprint the print variant to PDF, once per page size
 
-Output: build/<board>/OpenOSC-Manual-<NAME>-v<version>.html, -A4.pdf and -Letter.pdf.
+Output: build/<board>/OpenOSC-Manual-<NAME>-v<edition>.html, -A4.pdf and -Letter.pdf, where the edition is the
+OpenOSC release and the manual's revision of it (editions.yml): 0.23.19-1.
 """
 import argparse
 import datetime
@@ -35,6 +36,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import circuits  # noqa: E402
+import edition as editions  # noqa: E402
 import front  # noqa: E402
 import fonts  # noqa: E402
 import inventory  # noqa: E402
@@ -161,6 +163,7 @@ class Book:
         self.release = release
         self.manifest = yaml.safe_load((MANUAL / "manual.yml").read_text())
         self.version = openosc.version()
+        self.edition = editions.current()  # 0.23.19-1: the OpenOSC release and the manual's own revision of it
         self.epoch = source_date()
         self.out = REPO / "build" / board
         self.catalog = shots.load_catalog(board)
@@ -184,6 +187,12 @@ class Book:
             "date": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).strftime("%B %Y"),
             # For the notice page and for any section that has to say it: the release as its author published it.
             "prerelease": bool(openosc.lock().get("prerelease")),
+            # The edition as the cover prints it and the files carry it (editions.yml), and where a reader can
+            # get the newest one, the sketches and the list of changes: empty while the repository is private
+            # (`publication` in manual.yml), because the address would not open for a reader.
+            "edition": self.edition["version"], "revision": self.edition["revision"],
+            "downloads": (f"https://github.com/{self.manifest['publication']['repository']}/releases"
+                          if self.manifest["publication"]["public"] else ""),
             "year": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).year,
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
             "place": self.place, "front": self.front,
@@ -619,8 +628,9 @@ class Book:
         (self.out / "notice.html").write_text(templates.get_template("notice.html").render(
             self.context, licence_title=self.titles.get("reference/licence", "Licence and credits")))
         (self.out / "meta.yaml").write_text(yaml.safe_dump({
-            "pagetitle": f"{title} · OpenOSC {self.version}", "lang": "en", "toc-title": "Contents"}))
-        self.name = f"OpenOSC-Manual-{self.board['name']}-v{self.version}"
+            "pagetitle": f"{title} · OpenOSC {self.version}, revision {self.edition['revision']}", "lang": "en",
+            "toc-title": "Contents"}))
+        self.name = f"OpenOSC-Manual-{self.board['name']}-v{self.edition['version']}"
 
     def pandoc(self, paths, output, print_variant):
         command = ["pandoc", *[str(path) for path in paths], "--from", PANDOC_FROM, "--to", "html5", "--standalone",

@@ -1,0 +1,75 @@
+name: Publish an edition
+
+# A tag v<OpenOSC release>-<revision> (v0.23.19-1) publishes that edition: every board's PDFs, the sketches
+# and their checksums become the files of a release on GitHub. The tag has to be the edition that the tagged
+# tree builds (editions.yml), the tree has to be on main or on a branch edition/<release> (an older release
+# that is corrected later), and everything the ordinary build checks has to pass with nothing left open.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+-[0-9]+"]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libx11-dev pandoc fonts-dejavu-core fonts-droid-fallback
+          python -m pip install jinja2==3.1.6 pyyaml==6.0.2 weasyprint==70.0 schemdraw==0.19
+
+      - name: Check the tag
+        run: |
+          python tools/edition.py --check-tag "$GITHUB_REF_NAME"
+          found=""
+          for branch in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/main 'refs/remotes/origin/edition/*'); do
+            if git merge-base --is-ancestor "$GITHUB_SHA" "$branch"; then found="$branch"; fi
+          done
+          if [ -z "$found" ]; then
+            echo "::error::$GITHUB_REF_NAME is not on main or on an edition/ branch: merge first, then tag"
+            exit 1
+          fi
+          echo "The tag is on $found"
+
+      - name: Check the text of every section
+        run: |
+          python tools/check.py --board zt703s --errors
+          python tools/check.py --board zt706s --errors
+
+      - name: Build the manual for every board, nothing missing
+        run: python tools/build.py --all --release
+
+      - name: Nothing open against the pinned release, every picture accepted
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/release.py --strict
+
+      - name: Collect the files
+        run: python tools/edition.py --collect dist
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv dist/NOTES.md notes.md
+          flags=""
+          if python tools/edition.py --prerelease; then flags="--prerelease"; fi
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$(python tools/edition.py --title)" --notes-file notes.md $flags
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "$(python tools/edition.py --title)" --notes-file notes.md $flags
+          fi
