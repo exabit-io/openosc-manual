@@ -8,7 +8,7 @@ Use it to see the difference between two points of a circuit, or the sum of two 
 
 ::: {.callout .safety}
 To look at the difference between two points of a circuit, put **both ground clips on the circuit's
-ground** and the two probe **tips** on the two points. **Never** put a ground clip on either of the
+ground**, and the two probe **tips** on the two points. If you do not know which point is the circuit's ground, stop. **Never** put a ground clip on either of the
 two points: the two clips are joined inside the instrument, so that can short the circuit. See
 {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 :::
@@ -22,8 +22,9 @@ A third trace appears. It reads
 {{ says("MATH N/A") }} if one channel is off. To change its size, press {{ key("F1") }} until the
 MATH trace is selected, then {{ key("↑") }} or {{ key("↓") }}. {{ says("MATH coupling") }} in the
 same panel removes its steady offset with {{ says("Remove DC") }}. The difference is made from two inputs that share one
-ground. Each input must stay within its own limits, as in {{ ref("safety/limits", "What the inputs can take") }}, even when the
-difference on the screen is small.
+ground. Count the farthest each input gets from zero, either way, spikes included, as in
+{{ ref("safety/limits", "What the inputs can take") }}, and keep it within that input's limit, even when the difference on the
+screen is small.
 
 ### What a spectrum is
 
@@ -68,7 +69,8 @@ The FFT settings are:
 | {{ says("FFT averages") }} | {{ says("Off") }}, 4, 16 or 64 pictures averaged |
 | {{ says("THD") }} | {{ says("Off") }} or on. On shows the total harmonic distortion of the peak; see below |
 
-The spectrum uses up to 2048 points of the capture.
+The spectrum uses N points of the capture. N is 2048 for a long record, and the top line shows it. A shorter record uses
+half as many, and so on, until N fits.
 
 To see waveform and spectrum at once, press {{ key("F4") }}, choose {{ says("Display") }}, then
 {{ says("View") }}, and set {{ says("View") }} to {{ says("Y-T+FFT") }}.
@@ -97,10 +99,12 @@ harmonics.
   as the first (3 dB lower on dBFS), and the fourth is missing. Set the duty of the square wave as in
   {{ ref("generator/waveforms", "Set the duty of a square wave") }}.
 - **A line in the wrong place.** Frequencies above half the sample rate cannot be shown. They fold back into the
-  spectrum at a lower frequency, and the band close to the top is not shown, because aliases cannot be told apart there.
+  spectrum at a lower frequency, and the band close to the top is not shown, because aliases cannot be told apart there. With {{ says("FFT full rate") }} off the record is decimated, and the top quarter
+  of the band, up to half the reduced sample rate, is not shown.
   The sample rate is on the Acquisition panel: see {{ ref("scope-controls/horizontal", "Change the time per division") }}.
-- **More detail after zooming.** Zooming a stopped trace adds no samples. A longer record gives finer steps: with {{ says("FFT full rate") }} off, a record of
-  10 ms has steps of 100 Hz, because the step is one over the record's length. With it on, the step is the sample rate
-  divided by 2048.
+- **More detail after zooming.** Zooming a stopped trace adds no samples. The step between lines is the sample rate divided
+  by d × N (N: the points on the top line; d: the decimation). With {{ says("FFT full rate") }} on, d is 1, so the step is the
+  sample rate divided by N (2048 on a long record). With it off, d is the record's samples divided by N, and the step is one
+  over the record length: 10 ms gives 100 Hz.
 - **Nothing at the frequency you expect.** The screen covers a limited range; change the time per division
   and look again.

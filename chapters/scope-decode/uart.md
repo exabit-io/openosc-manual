@@ -12,8 +12,7 @@ between bytes are counted.
 
 ### Wiring
 
-1. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. If the board may have a
-   different ground from your computer, unplug the instrument's USB cable and run on battery.
+1. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. Unplugging the USB cable, running on battery or using a USB isolator only takes the computer out of that path: the ground clips of both probes and the generator's ground stay joined to each other. None of them shows that a circuit is separated from mains. If you do not know which point is the circuit's common, or do not know that it is separated from mains, do not connect.
 2. Clip the probe's ground clip to the board's ground.
 3. Touch the probe tip to the sending pin (TX) of the board.
 4. Switch on. Get a steady, readable picture, with a time per division that shows a few characters. See

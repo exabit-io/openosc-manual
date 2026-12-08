@@ -8,7 +8,8 @@ left and right, channel 2 up and down. Two sine waves of the same frequency draw
 an ellipse, depending on how far apart in time they are. Used to compare two signals or to plot a
 component's behaviour.
 
-Both probes' ground clips go on the circuit's ground, never on two different points: see
+Both probes' ground clips go on the circuit's ground, one identified common point, never on two different points. If
+you do not know which point is the common, stop: see
 {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 
 1. Switch on both channels.

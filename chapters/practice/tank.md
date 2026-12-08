@@ -19,10 +19,12 @@ You also need both probes. How the generator joins the circuit is in {{ ref("pra
 ### Build it
 
 How a breadboard joins its holes is in {{ ref("practice/building", "How to build a circuit") }}. The coil
-has two wire leads, one at each end.
+has two wire leads, one at each end. Before you fit a part, follow {{ ref("practice/building#safe", "Stay safe while you build") }}:
+no supply connected and the generator's signal lead unclipped.
 
-1. Measure the coil's resistance with the multimeter on its resistance range, as in
-   {{ ref("dmm-functions/resistance", "Resistance") }}. Note the reading. A small kit coil is about
+1. Measure the coil's resistance with the multimeter, as in {{ ref("dmm-functions/resistance", "Resistance") }}. Select
+   {{ says("Resistance") }}, and check the three things: the top left names resistance, the unit beside the number is Ω, and
+   the hint at the top reads {{ says("COM+V") }}. The black lead is in COM and the red lead in the VΩHz jack. Note the reading. A small kit coil is about
    {{ c.coil_resistance }}, and the figures below are for one. Small coils vary, so yours is the one that counts.
    A coil with less resistance rings longer and peaks higher.
 2. Push **R1** into the breadboard with its two legs in two different rows. Call the row of its left leg
@@ -63,13 +65,15 @@ has two wire leads, one at each end.
 Three points show a peak. A Bode plot measures many frequencies in turn and draws the whole curve.
 
 1. Leave the circuit as it is and run the analyzer, as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The peak is
-   narrow, so set {{ says("Points/decade") }} to its largest choice, and Start and Stop close around the peak: with few
-   points the two 3 dB points are found less exactly.
+   narrow, so set {{ says("Points/decade") }} to its largest choice, and Start and Stop close around the peak, for example
+   10 kHz and 20 kHz. Use 50 kHz as the stop if the two 3 dB points are not both inside. With few points the two 3 dB
+   points are found less exactly.
 2. Read the curve from left to right. It rises to a peak and falls on both sides.
 3. The peak is at {{ c.resonance }}, for these parts. For an ideal coil, with no wire resistance, Q is about
    {{ c.q_ideal }}, and the peak is about {{ c.bandwidth_ideal }} wide between the two points where it has
    fallen by 3 dB. With the {{ c.coil_resistance }} coil, Q is about {{ c.q_real }} and the width about
-   {{ c.bandwidth_real }}. Your coil may differ: measure the peak, and use your own figures.
+   {{ c.bandwidth_real }}. Quote a width only when both 3 dB points are inside the sweep. Your coil may differ: measure the peak, and use your own
+   figures.
 
 ### See the ringing
 
@@ -90,12 +94,13 @@ Three points show a peak. A Bode plot measures many frequencies in turn and draw
 - **Channel 2 is the same height as channel 1 at every frequency.** Neither L1 nor C1 is connected to the
   middle row. Check that both of their leads are in the middle row and in the ground row.
 - **Channel 2 is flat.** The middle row is joined to the ground row, or R1 is not connected to the
-  generator.
+  generator. Check the output first: with it off, the 1 kHz reference can reach channel 2 through R1, and that is not the tank.
 - **The peak is not at {{ c.resonance }}.** The coil and the capacitor are not exact, so the peak can sit
   well away from the figure. Find the peak and use it. The figure is a guide.
-- **Channel 1 is a square wave, not your sine.** The generator's output is off. With the output off, the
-  oscilloscope puts out its own reference square wave, which looks like a signal. Switch the output on, and
-  check the top bar again, as in step 1 of the measurements.
+- **Channel 1 is a square wave, not your sine.** The generator's output is off. While the oscilloscope is in use and the
+  output is off, the instrument puts a 1 kHz square on the generator's signal terminal, unless
+  {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. That square is the reference,
+  not your signal. Switch the output on, and check the top bar again, as in step 1 of the measurements.
 
 ::: {.callout .try}
 Swap R1 for a bigger resistor from the same pack. The signal gets much smaller, and the peak only a little

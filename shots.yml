@@ -36,7 +36,7 @@ shots:
   trig-panel:
     tool: screens
     screen: scope-trigger
-    alt: The TRIGGER panel, page 1 of 2, with the rows Type set to Edge, Source CH1, Edge Rising, Level 0V and Mode Auto, and More at the bottom. The Trigger card under the third key is lit and reads CH1 AUTO.
+    alt: The TRIGGER panel, page 1 of 2, with the rows Type set to Edge, Source CH1, Edge Rising, Level 0V and Mode Auto, and More at the bottom. Its only soft key shown is Back.
   meas-fft:
     tool: screens
     screen: scope-fft-gen
@@ -186,7 +186,7 @@ shots:
   decode-table:
     tool: screens
     screen: decoder
-    alt: The oscilloscope screen split in two. The waveforms are at the top. Below is a table headed t0,us with the words DONE 8 ev, and rows each giving a time, a pair of dashes, a number and ok. One row is highlighted and marked with an arrow.
+    alt: The oscilloscope screen split in two. The waveforms are at the top. Below is a table headed t0,us with the words DONE 8 ev, and rows each giving a time, a pair of dashes, a number and ok. One row is highlighted and marked with an arrow. The four soft keys at the bottom read Protocol, View, Jump HOLD only and Scope.
   bode-plot:
     tool: screens
     screen: bode

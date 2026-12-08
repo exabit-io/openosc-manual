@@ -6,8 +6,9 @@ says what the bus is and which settings matter.
 ::: {.callout .safety}
 Measuring a circuit with another ground potential, such as mains-powered equipment, a car or anything
 not floating, can short that potential through the instrument and the computer: it can damage both and
-is dangerous. For such measurements, unplug the USB cable and run on battery, or use a USB isolator. Never measure mains
-voltages with the USB cable connected. See
+is dangerous. Use these decoders only on a circuit whose common you have identified and which you know is separated
+from mains. Unplugging the USB cable, running on battery or using a USB isolator only takes the computer out of that path: the ground clips of both probes and the generator's ground stay joined to each other. None of them shows that a circuit is separated from mains. If you do not know which point is the circuit's common, or do not know that it is separated from mains, do not connect. Never measure mains
+voltages. See
 {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 :::
 
@@ -24,20 +25,25 @@ channels is negative while the line is idle, set {{ says("Polarity") }} to
 **Connecting to an RS-485 pair.** The probe ground clips set the reference for both channels, and they
 are connected to each other inside the instrument.
 
-1. Measure low-voltage circuits only. If there is no safe common reference, or the equipment is mains
-   powered and its common may float, use an **isolated RS-485 receiver**. Measure its logic output with
+1. **Stop unless this bus is one circuit whose common you have identified and whose separation from mains you know.**
+   If the equipment is mains powered, or its common may float, do not connect. An isolated RS-485 receiver is a separate
+   piece of equipment with its own rating, which this manual does not give. If you use one, measure its logic output with
    {{ says("Receiver RO on CH1/CH2") }} as the source, on one channel.
-2. Find **one verified common signal reference** of the bus. This is the signal common of the transceiver
-   you measure at, or the DMX512 data link common. **Verify it with a meter** before any probe goes on.
-3. With the meter, measure Data+ and Data− against that reference. Each must stay within the instrument's
-   rated input range for the probe and V/div in use ({{ ref("safety/limits", "What the inputs can take") }}).
-   EIA-485 allows −7 V to +12 V of common mode.
+2. Identify **one common signal reference** of the bus: the signal common of the transceiver you measure at, or the DMX512
+   data link common, as the equipment's documents name it. If you cannot name it, stop.
+3. Before any probe goes on, select DC volts and check the three things: the top left reads **DC**, the unit beside the
+   number is **V**, and the hint at the top reads **COM+V**. If one differs, check that the red lead is in the V jack, then
+   press {{ key("F1") }} until all three are right. Measure Data+ and Data− against that common, one line at a time: the
+   COM lead stays on the common, and the V lead goes to one line. Count the farthest the signal gets from zero, either way, spikes included, as in
+   {{ ref("safety/limits", "What the inputs can take") }}, and keep it within the rating for the probe and V/div in use. Check
+   the bus's common-mode range in the equipment's documents.
 4. Connect **both ground clips** to that reference. Never clip a ground lead to Data+ or Data−. The clip
    would short that line to the instrument's ground.
 5. Connect the **CH1 tip to Data+** and the **CH2 tip to Data−**.
 
-A USB connection ties the instrument's ground to the computer's ground. Check the reference with the
-intended USB connection in place before attaching the probes.
+Removing the USB cable does not separate the instrument from its ground: the probe ground clips and the generator's ground
+are connected inside it. Treat every input as one instrument, and never connect the meter leads and a probe to two points
+at different potentials.
 :::
 
 **DMX512** controls stage lighting. It is wired like RS-485 and has its settings fixed at 250 kbaud,

@@ -8,15 +8,14 @@ which voltage (**level**).
 
 ### Set up an edge trigger
 
-You need a repeating signal on channel 1. The instrument's own test signal is ideal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Then set a 1 kHz square wave on your generator, as in
+You need a repeating signal on channel 1. The instrument's own test signal is ideal. While the oscilloscope is in use and the generator output is off, the instrument
+puts a 1 kHz square on the generator's signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Then set a 1 kHz square wave on your generator, as in
 {{ ref("generator/what-for", "What a signal generator is for") }}.
 
 1. Press {{ key("F3") }} once. The {{ says("Trigger") }} card at the bottom of the screen lights up
    and shows the source and mode, for example {{ says("CH1 AUTO") }}. If it was already lit, do not
    press {{ key("F3") }}: on a lit card each press changes the mode.
-2. Press {{ key("MENU") }}. The {{ says("TRIGGER") }} panel opens.
-
-   {{ shot("trig-panel", "The trigger panel. More at the bottom means there is a second page.") }}
+2. Press {{ key("MENU") }}. The {{ says("TRIGGER") }} panel opens: it is pictured after step 7.
 
 3. Check that {{ says("Type") }} says {{ says("Edge") }}. If it does not, choose the row with
    {{ key("↑") }} or {{ key("↓") }}, press {{ key("MENU") }}, pick {{ says("Edge") }} and press
@@ -27,6 +26,8 @@ You need a repeating signal on channel 1. The instrument's own test signal is id
 6. Press {{ key("F4") }} to close the panel.
 7. Press {{ key("↑") }} or {{ key("↓") }} to move the level. Watch the small triangle at the right
    edge move, and stop where it is about halfway up your wave. Holding the key moves it faster.
+
+{{ shot("trig-panel", "The trigger panel. More at the bottom means there is a second page.") }}
 
 The badge at the top left reads {{ says("TRIG'D") }} and the picture stands still.
 

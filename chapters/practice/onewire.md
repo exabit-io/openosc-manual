@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (onewire); src:include/openosc/decode/protocols/onewire.hpp (its reset and presence limits); tools/circuits.py (onewire facts, read from circuits/sketches/onewire/onewire.ino); book: The Art of Electronics, third edition, section 15.8.1, page 1079 (read for the citation; nothing is copied); this manual: scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-controls/vertical, scope-controls/zoom-pan, files/captures, safety/usb-not-isolated !#}
+{#! sources: circuits/circuits.yml (onewire); web:Paul Stoffregen, OneWire library, https://github.com/PaulStoffregen/OneWire (the times of the conversion and the read are computed from its code, not measured); src:include/openosc/decode/protocols/onewire.hpp (its reset and presence limits); tools/circuits.py (onewire facts, read from circuits/sketches/onewire/onewire.ino); book: The Art of Electronics, third edition, section 15.8.1, page 1079 (read for the citation; nothing is copied); this manual: scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-controls/vertical, scope-controls/zoom-pan, files/captures, safety/usb-not-isolated !#}
 {% set c = circuits["onewire"].facts %}
 A DS18B20 is a temperature sensor that talks on one wire. The board pulls that wire low to start each
 exchange, and the sensor answers on the same wire. The board sends commands and reads back the sensor's
@@ -25,7 +25,7 @@ first, and run the instrument on its battery, with its USB cable out, for every 
 
 1. Install the OneWire library, by Paul Stoffregen, from Arduino's Library Manager. Load the sketch onewire from
    a computer, as in {{ ref("practice/sketches", "The sketches") }}.
-2. Unplug the board from the computer before you push the sensor in. Hold the sensor with its flat face towards
+2. Before you push a part in, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: the board unplugged from the computer and from the power bank. Unplug the board from the computer before you push the sensor in. Hold the sensor with its flat face towards
    you and its legs down. Push it into the breadboard: its left leg goes to GND, its middle leg (the data leg)
    to pin D2, and its right leg to 5V. If it gets hot, unplug the board at once: the sensor is the wrong way round.
 3. Put **R1** between the row of the data leg and the 5V row.
@@ -50,9 +50,11 @@ first, and run the instrument on its battery, with its USB cable out, for every 
    that the reset is still on the screen to the left of the trigger point.
 4. Open the decoder with protocol 1-Wire and the data line on channel 1, as in
    {{ ref("scope-decode/others", "1-Wire") }}. Each row is one exchange, starting at a reset.
-5. Read one capture at a time. Each capture shows one of two exchanges. One starts with {{ c.skip }} and
-   {{ c.convert }}, which asks the sensor to start a reading. The other starts with {{ c.skip }} and {{ c.read }},
-   and nine bytes come back. The board waits between them, so one capture shows one or the other.
+5. Read one capture at a time. The sketch sends a conversion ({{ c.skip }} and {{ c.convert }}, which asks the sensor to start
+   a reading, about {{ c.convert_time }} on the wire), waits {{ c.wait }}, then reads the sensor's memory ({{ c.skip }} and
+   {{ c.read }}, and nine bytes come back, about {{ c.read_time }}). It starts the next conversion at once, with no wait on the wire.
+   These times are computed from the library's code, not measured. A capture can therefore show a read followed straight by a
+   conversion. Look at one exchange at a time, starting at a reset.
 6. Zoom in on one reset and the sensor's answer, as in {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}.
 7. Save one exchange as a waveform, as in {{ ref("files/captures", "Saving a waveform") }}, to look at later on
    a computer.

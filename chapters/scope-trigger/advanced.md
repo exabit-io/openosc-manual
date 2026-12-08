@@ -30,7 +30,9 @@ the whole of a 100 µs pulse fits before it. Set {{ says("Polarity") }} to {{ sa
 arms again after each capture, so you need not press a key to catch the next one.
 
 With {{ says("More than") }} (the trigger guide calls it Greater), a pulse that began before the saved picture can still trigger the oscilloscope, at its
-trailing edge, when the part of it that was saved is longer than the lower limit. A bus that idles high is the example. Set {{ says("Polarity") }} to {{ says("Positive") }}, {{ says("Time") }} to
+trailing edge, when the part of it that was saved is longer than the lower limit.
+
+{{ place("idle-high-bus") }}A bus that idles high is the example. Set {{ says("Polarity") }} to {{ says("Positive") }}, {{ says("Time") }} to
 {{ says("More than") }}, and the lower limit longer than every gap inside an exchange but shorter than the pause between
 exchanges. In {{ says("Normal") }} mode the trigger then fires on the first falling edge of the next exchange. The pretrigger must
 be long enough to show that the limit is passed.

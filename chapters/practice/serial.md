@@ -44,13 +44,15 @@ TX1 or TXD. Clip its ground clip to the GND pin.
 
 1. Set up the decoder as in {{ ref("scope-decode/uart", "The serial line") }}: protocol
    {{ says("UART (TTL)") }}, line on channel 1, and baud {{ u.uart_baud }}, the speed the sketch sets.
-2. Set the trigger to channel 1 on a falling edge, which is the start of each byte, as in
-   {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Normal") }}, as in
-   {{ ref("scope-trigger/modes", "The trigger modes") }}. A burst comes once in a long while, so Normal waits
-   for it.
+2. Set the trigger to channel 1, the pulse-width type, as in {{ ref("scope-trigger/advanced#idle-high-bus", "Pulse width") }}: polarity
+   {{ says("Positive") }}, because the line idles high, and time {{ says("More than") }} with the lower limit at {{ u.uart_idle_limit }}. No high
+   part inside a burst lasts that long (the longest is {{ u.uart_high }}), but the pause between bursts does, so the trigger fires on the first falling edge
+   after the long idle: the start of the first byte. Use the {{ says("Normal") }} mode, as in
+   {{ ref("scope-trigger/modes", "The trigger modes") }}.
 3. Set the volts per division so that the whole swing fills the screen, with the trigger level in the
-   middle. Set the time per division to 100 µs. Set the pretrigger low, as in
-   {{ ref("scope-trigger/pretrigger", "Move the trigger point") }}, so that all seven bytes lie right of the trigger. Do not rely on {{ ref("scope-first/auto-setup", "Auto Setup") }} for a burst this rare.
+   middle. Set the time per division to 100 µs. Set the pretrigger to 25 %, as in
+   {{ ref("scope-trigger/pretrigger", "Move the trigger point") }}: a quarter of the picture is idle line before the trigger,
+   longer than the limit, and the seven bytes, {{ u.uart_burst }} in all, fit in the rest. Do not rely on {{ ref("scope-first/auto-setup", "Auto Setup") }} for a burst this rare.
 4. Read the table. The word {{ u.uart_text }} comes out as {{ u.uart_bytes }} in hex, and each line repeats
    once every {{ u.uart_line }}. For the wave view, set {{ says("View") }} to
    {{ says("Wave + annotations") }}: {{ ref("scope-decode/uart", "See each byte on the wave") }}.
@@ -78,6 +80,7 @@ addresses, and no device is fitted at either. Its clock runs at {{ i.i2c_clock }
 
 **Build it.** Place the board as in {{ ref("practice/building", "How to build a circuit") }}, and join its data pin (A4) and clock pin (A5) to rows of their own.
 
+Before you fit a part, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: the board unplugged from the computer and from the power bank.
 1. Put **R1** between the row of the 5V pin and the row of the data pin, A4.
 2. Put **R2** between the row of the 5V pin and the row of the clock pin, A5.
 3. Clip the channel 1 probe to the data row, and the channel 2 probe to the clock row.

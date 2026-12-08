@@ -25,7 +25,7 @@ first, and run the instrument on its battery, with its USB cable out, for every 
 1. Load the sketch glitch from a computer, as in {{ ref("practice/sketches", "The sketches") }}. Unplug the board
    from the computer before any probe goes on, and run it from a USB power bank, as in
    {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
-2. Push **R1** and **R2** into the breadboard, each with one leg in one joining row.
+2. Before you push a part in, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: the board unplugged from the computer and from the power bank. Push **R1** and **R2** into the breadboard, each with one leg in one joining row.
 3. Connect the free leg of **R1** to pin D2, and the free leg of **R2** to pin D3, with jumper wires.
 4. Clip the channel 1 probe to the joining row, and its ground clip to the GND pin.
 

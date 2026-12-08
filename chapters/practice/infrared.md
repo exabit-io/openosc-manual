@@ -19,6 +19,9 @@ You also need a remote control that sends the NEC format, both probes and the gr
 
 ### Build it
 
+Before you fit a part, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: the board unplugged from
+the computer and from the power bank.
+
 1. Find the receiver's three legs. Read the type printed on your receiver, and look up its data sheet for the leg order.
    The drawing uses the order of the TSOP38238 and the VS1838B: out, ground, supply. Other receivers may differ, so do
    not push it in until you know which leg is which.
@@ -26,7 +29,8 @@ You also need a remote control that sends the NEC format, both probes and the gr
    and one for the supply.
 3. Put the board in place, as {{ ref("practice/building", "How to build a circuit") }} describes. Join its 5V pin to the
    supply row and its GND pin to the ground row.
-4. Put **C1** between the supply row and the ground row, close to the receiver.
+4. Select {{ says("DC voltage") }} and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Check that
+   the supply row and the ground row read close to 0 V. Then put **C1** between the supply row and the ground row, close to the receiver.
 5. If the board is plugged into a computer, unplug it now. No probe goes on while a computer is connected.
 6. Clip the channel 1 probe to the output row. Clip the ground clip to the ground row.
 7. Connect the USB power bank to the board with its cable. The board's program does not matter for this circuit: it only
@@ -38,16 +42,17 @@ You also need a remote control that sends the NEC format, both probes and the gr
    pointed at the receiver, the line is flat, and Auto Setup has nothing to fit. Set the volts per division by hand so
    that the {{ c.supply }} level is on the screen, because Auto Setup needs a moving picture to fit. The output stays high,
    near the supply.
-2. Set the time per division to 20 ms, so that the ten divisions hold more than one frame, as in
-   {{ ref("scope-controls/horizontal", "Time per division") }}. A frame takes about {{ c.frame }}, and a held key sends
-   the next frame a fixed time after the first one starts, so one record must hold both. Set the mode to {{ says("Single") }}, as in
+2. Set the time per division to 50 ms, as in {{ ref("scope-controls/horizontal", "Time per division") }}, and the pretrigger
+   to 25 %, so that the leader is a quarter of the way across the screen and the repeats follow it on the right. A frame takes about {{ c.frame }}. A held key sends the next frame
+   {{ c.period_early }} to {{ c.period_late }} after the first one starts, so one record must hold both: a repeat is over
+   {{ c.two_frames }} after the leader begins. Set the mode to {{ says("Single") }}, as in
    {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. Set the trigger to channel 1 on the falling edge, at the
-   middle of the swing, halfway between the high and low levels. Set the pretrigger so that the leader stays on the
-   screen: {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. To catch the leader alone, a pulse-width
+   middle of the swing, halfway between the high and low levels. The pretrigger is set in step 2: {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. To catch the leader alone, a pulse-width
    trigger does the job: polarity negative, time more than {{ c.leader_limit }}, as in
    {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}.
 3. Point the remote at the receiver, press one key and hold it for about half a second. The scope catches the first
-   frame, and the first repeat is in the same record. Each whole frame starts with a leader: a low burst
+   frame, and the first repeat is in the same record. Zoom in on the captured record to read each frame, as in
+   {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}. Each whole frame starts with a leader: a low burst
    of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. A repeat has a shorter space. Each bit starts with a burst of about
    {{ c.bit_low }}. Use two cursors on the leader, as in {{ ref("scope-measure/cursors", "Cursors") }}, to read it.
 4. Decode the frame. Open the decoder, set the protocol to {{ says("IR remote") }}, and set the channel to channel 1: see
@@ -64,8 +69,8 @@ You also need a remote control that sends the NEC format, both probes and the gr
 - **The decoder shows nothing, although the bursts are on the screen.** Check that the protocol is the infrared one and that
   its channel is channel 1. The decoder reads only the NEC format. A remote in another format shows only a fragment row,
   with no address or command.
-- **Only one frame shows, although the key is held.** The record is too short for the next frame, which starts a fixed time
-  after the first. Set the time per division to 20 ms, as in step 2.
+- **Only one frame shows, although the key is held.** The record is too short for the next frame, which starts {{ c.period_early }} to {{ c.period_late }}
+  after the first. Set the time per division to 50 ms, as in step 2.
 - **Decoded rows show a check failure, or the frames do not line up.** The light is too strong or too weak, or the remote's
   batteries are low. Point the remote straight at the receiver, and move the receiver away from lamps and sunlight.
 - **The output is noisy even with no remote.** C1 is missing. Put it across the supply, as close to the receiver as you can.
