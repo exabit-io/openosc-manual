@@ -133,7 +133,7 @@ probe (page 28).
    connect.
 5. Plug the leads into the right jacks for what you measure, and select the right function and
    range. On the multimeter, check the function, the unit and the hint at the top, as in
-   {{ ref("dmm-first/battery", "Measure a battery") }}.
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}.
 6. Keep your fingers behind the protective collar of the probe.
 7. Do not touch the unused jacks while the instrument is connected to a circuit.
 8. Before you change the function or range, take the probes off the circuit.

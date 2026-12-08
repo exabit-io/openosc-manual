@@ -101,7 +101,7 @@ wire, or test a circuit that has been powered with continuity, resistance, diode
    from the power bank or the computer, and unclip the generator's signal lead from the circuit. Switching the
    generator's output off is not enough. While the output is off, the instrument puts a 1 kHz square on the signal
    terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
-2. Select DC volts, as in {{ ref("dmm-first/battery", "Measure a battery") }}. Hold the probes across each capacitor in
+2. Select DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Hold the probes across each capacitor in
    the circuit, the red one on the leg marked + if it has one, and then across the supply rails. Each reading must
    be close to 0 V.
 3. If a reading is not close to 0 V, wait a minute and measure again. Where a circuit's own steps tell you to hold a
@@ -134,7 +134,7 @@ steps say otherwise:
 6. Connect the supply last, and only the one the drawing shows. A battery: its red wire to the rail for +9 V, its black
    wire to the ground row. The small computer board: its USB cable to the power bank. The generator: its signal lead to
    the point marked GEN.
-7. With a battery, measure the +9 V rail: select DC volts as in {{ ref("dmm-first/battery", "Measure a battery") }},
+7. With a battery, measure the +9 V rail: select DC volts as in {{ ref("dmm-first/battery#check", "Measure a battery") }},
    black probe on the ground row, red probe on the rail. A battery is rarely exactly 9 V, so the reading is close to
    nine volts, not equal to it.
 
