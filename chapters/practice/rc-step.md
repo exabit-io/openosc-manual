@@ -41,8 +41,10 @@ the ground of the oscilloscope probe (manufacturer's manual, page 28).
 The generator's level is not established on either board, so look at it first.
 
 1. Set the generator to a square wave, and its frequency to {{ c.square }}, as in
-   {{ ref("generator/waveforms", "Waveform and frequency") }}. Keep the frequency at or below {{ c.square_max }}, so
-   that each half of the wave lasts at least {{ c.five_tau }}, which is five time constants.
+   {{ ref("generator/waveforms", "Waveform and frequency") }}. Check that {{ says("Duty") }} is 50 %, as in
+   {{ ref("generator/waveforms", "Set the duty of a square wave") }}: the instrument keeps a duty you set for another
+   circuit. Keep the frequency at or below {{ c.square_max }}, so that each half of the wave lasts at least
+   {{ c.five_tau }}, which is five time constants.
 2. Switch the generator's output on, as in {{ ref("generator/background", "Keeping the output on") }}.
 3. Let Auto Setup find the picture: {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. If channel 1 shows
    nothing, see {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.

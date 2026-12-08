@@ -72,7 +72,8 @@ guide, and check them against your own parts.
 
 ### When it goes wrong
 
-- **Channel 2 is zero.** The middle row is joined to the ground row, or C1 is not in the ground row.
+- **Channel 2 is zero.** The middle row is joined to the ground row, or R1 is not joined to the point marked GEN.
+- **Channel 2 shows the same pulses as channel 1.** C1 is not in the ground row, so nothing smooths the pulses.
 - **The meter's reading keeps creeping.** It has not settled. Wait about {{ c.five_tau }} after the change.
 - **Nothing changes when you change the duty.** The output is off. The oscilloscope puts out its own
   reference square wave, which looks like yours. Check ON, as in step 1.

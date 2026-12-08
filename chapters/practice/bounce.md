@@ -56,8 +56,9 @@ capacitor is added in the second part, after the first part is built and measure
 1. Press the button. The node still drops at once, because the button empties C1 directly, with no resistor between.
    Let it go. The node now rises in one slow curve, from {{ c.low_level }} to {{ c.high_level }} in about {{ c.rise }}. The
    bounces are smoothed into that one curve.
-2. If the node's upper level read less than {{ c.high_level }} in the first part, a used battery is the cause. Set the
-   high level a little below what it read.
+2. The levels in the next step are a tenth and nine tenths of a new battery's voltage. If the node's upper level read
+   lower in the first part, a used battery is the cause: set the low level to a tenth and the high level to nine
+   tenths of what it read.
 3. Set the trigger to the rise-time type, as in {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}:
    Type {{ says("Rise/fall time") }}, Source set to channel 1, {{ says("Slope") }} {{ says("Rise") }}, {{ says("Low level") }}
    {{ c.low_level }}, {{ says("High level") }} {{ c.high_level }}, and {{ says("Time") }} {{ says("More than") }} with a
@@ -78,8 +79,9 @@ capacitor is added in the second part, after the first part is built and measure
 - **The rise is faster or slower than {{ c.rise }} says.** C1 may not be the value in the parts list: check its mark. A
   ceramic capacitor can be a fifth away from its mark. A used battery peaks below its supply, so use the level in the
   second part's measure step 2.
-- **The rise-time trigger never fires.** Check the levels and the limit: the low level is {{ c.low_level }}, the high level
-  is {{ c.high_level }}, and the lower limit is {{ c.rise_limit }}.
+- **The rise-time trigger never fires.** Check the levels and the limit: the low level is {{ c.low_level }} and the high
+  level {{ c.high_level }}, or a tenth and nine tenths of the upper level your battery gives (second part, measure
+  step 2), and the lower limit is {{ c.rise_limit }}.
 
 ::: {.callout .try}
 Press the button slowly, then quickly, with the same time per division. Compare the bounces of the two presses. Does a
