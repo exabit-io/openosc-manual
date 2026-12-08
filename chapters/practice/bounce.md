@@ -38,14 +38,16 @@ capacitor is added in the second part, after the first part is built and measure
    button is pressed, {{ c.pressed_current }} flows through R1 and the button.
 2. Halfway between the node's two levels is {{ c.half }}. That is the trigger level to use.
 3. Trigger on channel 1, on the falling edge, at that level, as in {{ ref("scope-trigger/edge", "The edge trigger") }}.
-   Set the mode to {{ says("Single") }}, as in {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. Press the button
-   once: the picture catches the press. Make the time per division faster, as in
+   Set the mode to {{ says("Single") }}, as in {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. Read the top line
+   before you press the button. If it reads {{ says("SGL WAIT") }}, the scope is armed: press the button once, and the picture
+   catches the press. If it reads {{ says("SINGLE") }} or {{ says("STOP") }}, press {{ key("HOLD") }} to arm it, and press the
+   button only when the top line reads {{ says("SGL WAIT") }}. Make the time per division faster, as in
    {{ ref("scope-controls/horizontal", "Time per division") }}, until the bounces separate, and zoom in on the edge, as in
-   {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. Press {{ key("HOLD") }} to arm the scope again for the next press,
-   as in {{ ref("scope-first/run-stop", "Freeze and look") }}.
+   {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. The time per division does not arm the scope, so before the next press
+   read the top line again, and arm it as above, as in {{ ref("scope-first/run-stop", "Freeze and look") }}.
 4. Measure the time from the first bounce to the last with two cursors, as in {{ ref("scope-measure/cursors", "Cursors") }}.
 5. Use persistence to see many presses at once. Set the mode to {{ says("Normal") }}, because {{ says("Single") }} needs
-   {{ key("HOLD") }} for each press. Then set persistence to {{ says("Infinite") }}, as described in
+   the top line read, and {{ key("HOLD") }} to arm it, before each press. Then set persistence to {{ says("Infinite") }}, as described in
    {{ ref("scope-measure/xy-reference", "XY mode, reference traces and persistence") }}, and press several times. Each press
    bounces a little differently, and the overlaid picture shows where the bounces fall.
 
@@ -79,8 +81,8 @@ capacitor is added in the second part, after the first part is built and measure
 - **The node never changes, or is always high or always low.** The button's pins are a joined pair, or the node is not on
   the same row as one pin. Use two diagonal pins. Check R1 between the +9 V rail and the node, and the button between the
   node and the ground row.
-- **No bounce shows.** Some buttons bounce very little. Press several times, or use a different button, and make the
-  time per division faster.
+- **No bounce shows.** Some buttons bounce very little. Press several times, reading the top line and arming the scope before each press, as in step 3, or use a
+  different button, and make the time per division faster.
 - **The rise is still sharp when you let go.** C1 is not across the button. It must join the node to the ground row.
 - **The rise is faster or slower than {{ c.rise }} says.** C1 may not be the value in the parts list: check its mark. A
   ceramic capacitor can be a fifth away from its mark. A used battery peaks below its supply, so use the level in the

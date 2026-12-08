@@ -62,9 +62,9 @@ number of readings for each channel.
 
 ### When it goes wrong
 
-- **A slow sweep takes a long time to draw.** A long capture takes longer to complete. With {{ says("Rolling") }} set to
-  {{ says("Auto") }} and the trigger set to Auto, 200 milliseconds per division and slower switch to a scrolling picture, as explained
-  in {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}.
+- **A slow sweep takes a long time to draw.** A long capture takes longer to complete. The picture scrolls, as explained
+  in {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}, only while the top line does not read {{ says("STOP") }}, {{ says("Rolling") }} is set to {{ says("Auto") }}, the trigger is in {{ says("Auto") }} mode on the {{ says("Edge") }} type,
+  and the scope is at {{ constant("roll.from_ms_per_div") }} milliseconds per division or slower.
 - **The wave is cut short on the right.** Pan it with {{ key("F2") }} and the arrows. Or choose a slower time per
   division, so the whole wave fits the record.
 {% if board.id == "zt703s" %}

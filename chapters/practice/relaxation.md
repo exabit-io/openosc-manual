@@ -65,7 +65,10 @@ Pins 1, 2 and 3 are the first op-amp's output, minus input and plus input. Pins 
 - **The frequency is far from {{ c.frequency }}.** The capacitor is the wrong one. Read the mark on C1 against the parts
   list, and check the resistors too. A capacitor ten times larger makes the wave about ten times slower.
 - **The trace changes when you touch the probe.** The channel 2 probe is on X1. Use X10, as in step 1.
-- **The chip gets warm.** Disconnect the battery at once. Check pins 8 and 4 first, then the chip's direction.
+- **The chip gets warm.** At once, take the battery's clip off. Do not touch the chip until it has cooled. Then check for 0 V
+  as in {{ ref("practice/building#safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction
+  against the drawing (the notch), and the battery's wires. Only then connect the battery again, and check pins 8 and 4
+  against ground. If the chip warms again, take the battery's clip off at once, and stop.
 
 ::: {.callout .try}
 Read the frequency twice: with the counter, and with two cursors across one full cycle of channel 1. Say which reading

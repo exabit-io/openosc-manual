@@ -54,11 +54,13 @@ guide, and check them against your own parts.
    channel 2, a rising edge at a level below the steady value, as in
    {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Single") }}. Set the time per
    division so that the climb, which takes about {{ c.five_tau }}, fits across the screen. Then empty C1. Follow the
-   steps in {{ ref("practice/building", "Stay safe while you build") }}: unclip the generator's signal lead, hold a
+   steps in {{ ref("practice/building#safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold a
    resistor of {{ c.drain_r }} across C1 for {{ c.drain }}, and check with DC volts that C1 reads close to 0 V. Select DC
-   volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Take the resistor away,
-   and clip the generator's signal lead back on, with the trigger armed. The capacitor climbs, and the armed trigger
-   catches the climb.
+   volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Take the resistor away.
+   Then press {{ key("MODE") }} to go back to the scope: the meter captures nothing, so the event is made on the scope. Read
+   the top line. If it reads {{ says("SGL WAIT") }}, the scope is armed. If it reads {{ says("SINGLE") }} or {{ says("STOP") }},
+   press {{ key("HOLD") }} to arm it, and read the top line again. Only when it reads {{ says("SGL WAIT") }}, clip the
+   generator's signal lead back on. The capacitor climbs, and the armed trigger catches the climb.
 5. Read the steady level with the multimeter on DC volts, as in
    {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. Check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }} before the probes touch anything: the top left reads {{ says("DC") }}, the unit
@@ -67,8 +69,11 @@ guide, and check them against your own parts.
    {{ ref("dmm-tools/statistics", "Statistics") }}, and read the average once it settles. The steady level is the low
    level plus the duty times the difference between high and low, give or take the ripple. Write the duty as a
    fraction: 50 % is 0.50.
-6. Go back to the oscilloscope with {{ key("MODE") }}, and check that the top line does not read {{ says("STOP") }}:
-   press {{ key("HOLD") }} if it does. Then the steady level has a small wobble. To see it, set channel 2 to AC coupling and turn down its volts per
+6. Go back to the oscilloscope with {{ key("MODE") }}. The climb is captured, and the top line reads {{ says("SINGLE") }}.
+   The wobble repeats, so set the trigger for a repeating signal: in the trigger panel, set the type to {{ says("Edge") }}
+   and the mode to {{ says("Auto") }}. The top line reads {{ says("TRIG'D") }} when the scope runs and triggers, or
+   {{ says("AUTO") }} when it runs without a trigger. If it reads {{ says("STOP") }}, press {{ key("HOLD") }}. Then the steady
+   level has a small wobble. To see it, set channel 2 to AC coupling and turn down its volts per
    division, as in {{ ref("scope-controls/vertical", "Vertical") }}: fewer volts per division makes the wobble
    look bigger. The wobble comes once every {{ c.period_pwm }}. At half duty it is about {{ c.ripple }} of the
    difference between the high and low levels. Measure it with the cursors, as in
@@ -88,11 +93,11 @@ guide, and check them against your own parts.
   calibration runs, or the multimeter's serial output is on.
 - **The steady level is not 9 V times the duty.** This circuit is not run from the battery. The level comes
   from the pulses, which step 2 measures.
-- **C1 is warm, or smells.** Disconnect the generator at once. It is probably the wrong way round. Before you replace
-  it, follow the steps in {{ ref("practice/building", "Stay safe while you build") }}: unclip the generator's signal lead,
-  hold a resistor of {{ c.drain_r }} across C1 for {{ c.drain }}. Select DC volts and check the three things in
-  {{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that it reads close to 0 V. Then replace it, and check its
-  stripe before you start again.
+- **C1 is warm, or smells.** At once, unclip the generator's signal lead from the circuit: switching the output off is not
+  enough. Do not touch C1 until it has cooled. Then follow the steps in
+  {{ ref("practice/building#safe", "Stay safe while you build") }}. Where they say to hold a resistor across a capacitor, hold one of
+  {{ c.drain_r }} across C1 for {{ c.drain }}, and check with DC volts that it reads close to 0 V. It is probably the wrong way
+  round, so check its stripe before you start again.
 
 ::: {.callout .try}
 Set the duty near one end of its range, then near the other. Once the reading has settled, the steady

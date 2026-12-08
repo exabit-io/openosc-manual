@@ -16,9 +16,8 @@ A **trigger** is the rule that picks the moment each picture is lined up on. The
 for one.
 :::
 
-Roll works when four things are set together: the {{ says("Rolling") }} row in the ANALYZE panel is on {{ says("Auto") }}, the
-trigger mode is {{ says("Auto") }}, the trigger type is {{ says("Edge") }}, and the time per division is 200 milliseconds or
-slower. A pulse-width, runt, rise/fall time or video trigger does not roll.
+Roll works when the scope runs (the top line does not read {{ says("STOP") }}), and four things are set together: the {{ says("Rolling") }} row in the ANALYZE panel is on {{ says("Auto") }}, the
+trigger mode is {{ says("Auto") }}, the trigger type is {{ says("Edge") }}, and the scope is at {{ constant("roll.from_ms_per_div") }} milliseconds per division or slower. A pulse-width, runt, rise/fall time or video trigger does not roll.
 
 ### Switch Roll on
 
@@ -27,13 +26,12 @@ slower. A pulse-width, runt, rise/fall time or video trigger does not roll.
 3. Look at the {{ says("Rolling") }} row. It is a switch. It reads {{ says("Auto") }} by default. If it reads {{ says("Off") }},
    press {{ key("MENU") }} once to switch it to Auto.
 4. Press {{ key("F4") }} until you are back on the picture. One press returns you to the ANALYZE panel, not to the picture.
-5. If the F1 card is not lit, press {{ key("F1") }} once to select the scale. Then press {{ key("→") }} until the time
-   per division is 200 milliseconds or longer. Each press moves to the next time value.
+5. If the F1 card is not lit, press {{ key("F1") }} once to select the scale. Then press {{ key("→") }} until the scope is at {{ constant("roll.from_ms_per_div") }} milliseconds per division or slower. Each press moves to the next time value.
 6. Press {{ key("F3") }} to select the Trigger card, even if it already reads {{ says("CH1 AUTO") }}. If it does not read
    AUTO, keep pressing {{ key("F3") }} until it does.
 7. With the Trigger card selected, press {{ key("MENU") }} to open the trigger panel. If the {{ says("Type") }} row reads
    {{ says("Edge") }}, leave it. If it reads anything else, choose {{ says("Edge") }}. Press {{ key("F4") }} to close the panel.
-8. Check that the top line reads {{ says("RUN") }}. If it reads {{ says("STOP") }}, press {{ key("HOLD") }}.
+8. Check that the top line does not read {{ says("STOP") }}. If it does, press {{ key("HOLD") }}.
 
 Now the picture scrolls. The newest part of the wave appears at the right edge of the grid, and the older part
 moves to the left and leaves the screen. The word at the top left reads {{ says("ROLL") }} while the picture is
@@ -53,15 +51,14 @@ Roll has its own controls, so some of the usual ones are not there. The instrume
 
 ### When it goes wrong
 
-- **The picture does not scroll.** Check the four settings: the {{ says("Rolling") }} row must read Auto, the trigger
-  mode must read Auto, the trigger type must read {{ says("Edge") }}, and the time per division must be 200 milliseconds
-  or slower.
-- **The picture jumps back to a normal, still picture.** A time per division faster than 200 milliseconds leaves Roll. Set it
-  back to 200 milliseconds or slower.
+- **The picture does not scroll.** Check that the top line does not read {{ says("STOP") }}, and check the four settings: the {{ says("Rolling") }} row must read Auto, the trigger
+  mode must read Auto, the trigger type must read {{ says("Edge") }}, and the scope must be at {{ constant("roll.from_ms_per_div") }} milliseconds per division or slower.
+- **The picture jumps back to a normal, still picture.** A time per division faster than {{ constant("roll.from_ms_per_div") }} milliseconds per division leaves Roll. Set it
+  back to {{ constant("roll.from_ms_per_div") }} milliseconds per division or slower.
 - **A repeating wave is hard to read in Roll.** Roll is for slow changes. A repeating wave is easier to read with
   a trigger, as explained in {{ ref("scope-trigger", "Trigger") }}.
 
 ::: {.callout .try}
-Before you turn Roll on, check the four settings above: Rolling reads Auto, the trigger mode and type are Auto and Edge, and the top line reads RUN. Then, if the F1 card is not lit, press {{ key("F1") }} once. Then press {{ key("←") }} to make the time per
+Before you turn Roll on, check the conditions above: the top line does not read STOP, Rolling reads Auto, the trigger mode and type are Auto and Edge, and the scope is at {{ constant("roll.from_ms_per_div") }} milliseconds per division or slower. Then, if the F1 card is not lit, press {{ key("F1") }} once. Then press {{ key("←") }} to make the time per
 division faster, one step at a time. Watch the picture until it stops scrolling. Then press {{ key("→") }} to make it slow again.
 :::

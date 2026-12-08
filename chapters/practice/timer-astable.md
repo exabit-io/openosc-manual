@@ -84,13 +84,15 @@ channel 2 lines up with an edge of channel 1.
 
 ### When it goes wrong
 
-- **Nothing on channel 1.** Check pin 8 and pin 4 at +9 V and pin 1 at ground. Select DC volts and check the three things in
+- **Nothing on channel 1.** Check that the battery's clip is on. Then check pin 8 and pin 4 at +9 V and pin 1 at ground. Select DC volts and check the three things in
   {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Then check that the chip is the right way round.
 - **The output stays high or stays low.** Pin 6 and pin 2 are not joined, or C1 is not connected.
 - **The frequency is far off.** A resistor is the wrong value. Measure R1 and R2 out of the circuit, with the battery disconnected.
 - **The picture will not stand still.** The trigger is on channel 2 or its level is outside the signal.
-- **The chip gets warm.** Disconnect the battery at once. The chip is in backwards or the battery's
-  wires are swapped.
+- **The chip gets warm.** At once, take the battery's clip off. Do not touch the chip until it has cooled. Then check for 0 V
+  as in {{ ref("practice/building#safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction
+  against the drawing (the notch), and the battery's wires. Only then connect the battery again, and check pins 8 and 4
+  against ground. If the chip warms again, take the battery's clip off at once, and stop.
 
 ::: {.callout .try}
 Disconnect the battery. Select DC volts and check the three things in
