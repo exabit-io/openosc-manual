@@ -22,10 +22,10 @@ the current cannot be larger than what is printed beside that jack: {{ board.mar
 meter, work out the largest current the circuit could draw, from its voltage and its resistance. If that could reach the
 marking, do not measure it.
 
-The limit of the **mA** jack is what is printed beside it: {{ board.markings.ma_jack }}.{% if board.id == "zt706s" %}
-The manufacturer's manual gives other figures for this jack. {{ ref("safety/limits", "What the inputs can take") }} says
-where they come from: obey the marking on the case.{% endif %} No source gives the rating of the fuse behind the jack, so
-keep mA measurements well below the marking.
+The limit of the **mA** jack is what is printed beside it: {{ board.markings.ma_jack }}.{% if board.id == "zt706s" %} The
+manufacturer's manual gives other figures for this jack. {{ ref("safety/limits", "What the inputs can take") }} says where
+they come from: obey the marking on the case.{% endif %} No source gives the rating of the fuse behind the jack, so keep
+mA measurements well below the marking.
 
 The screen tells you which jacks the selected function uses: {{ says("COM+10A") }} for the large
 jack, {{ says("COM+mA") }} for the small one, and {{ says("COM+V") }} for everything else.
