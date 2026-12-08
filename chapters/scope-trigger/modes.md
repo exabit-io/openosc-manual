@@ -38,7 +38,8 @@ called Roll, which has no trigger. See {{ ref("scope-controls/roll", "Slow signa
 
 Suppose you want to see what a signal does at the moment you connect it.
 
-1. Connect the probe to the instrument's own test signal first, and set up the
+1. Connect the probe to the instrument's own test signal first, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off (then use a 1 kHz square
+   wave from your generator, as in {{ ref("generator/what-for", "What a signal generator is for") }}), and set up the
    {{ ref("scope-trigger/edge", "edge trigger") }} so that the picture stands still. This puts the
    level in the right place.
 2. Take the probe tip off the signal.

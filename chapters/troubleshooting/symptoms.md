@@ -14,7 +14,7 @@ from the converters to memory without the processor doing each copy.
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | The reading shows {{ says("NO VALUE") }}. | The meter has no number yet: its display shows blanks or dashes. {{ says("NO VALUE") }} during a range change is normal. | Wait for the range change to finish. Auto and manual range are explained in {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
-| The reading shows OL and the {{ says("OVERLOAD") }} badge. | The input is above the range you are on. | In AUTO the meter moves up by itself. In MANUAL, step up to a larger range. See {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
+| The reading shows OL and the {{ says("OVERLOAD") }} badge. | The input is above the range you are on. | In AUTO the meter moves up by itself. In MANUAL, step up to a larger range. Continuity and diode have no range to step up: there OL means an open path or a reverse-biased diode, so see {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}. See {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
 | The reading shows {{ says("INVALID") }}. | A reading that cannot be interpreted. | Report it with the steps at the end of this page. |
 
 ### Oscilloscope
@@ -39,7 +39,7 @@ from the converters to memory without the processor doing each copy.
 
 | Symptom | Cause | What to do |
 | --- | --- | --- |
-| You measure a square wave of about 1 kHz, not your wave. | The generator output is off. This is the 1 kHz reference, which the instrument puts out while the oscilloscope is in use. | Switch the output on. See {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}. |
+| You measure a square wave of about 1 kHz, not your wave, or a square wave is on the generator output while the output reads {{ says("Off") }}. | This is the 1 kHz reference: while the oscilloscope is in use and the generator output is off, the instrument puts its probe-check square on the output. | To use your own wave, switch the output on. Before you change the wiring or connect another circuit, take the signal lead off. To stop the square, switch the reference off: {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}. |
 {% if board.id == "zt706s" %}| The amplitude is smaller than you set, with the note {{ says("Amplitude clamped to shape limit") }}. | The frequency is too high for that amplitude. | Lower the frequency or the amplitude. See {{ ref("generator/level-module", "Output level") }}. |
 {% endif %}| The output level is not the value you set. | The generator is not calibrated. A wrong probe ratio also changes what you read. | {% if board.id == "zt703s" %}On this model the level is set in DAC codes and profiles. See {{ ref("generator/level-dac", "Output level") }}.{% else %}On this model the amplitude is nominal. See {{ ref("generator/level-module", "Output level") }}.{% endif %} Calibration in this manual covers the oscilloscope only. |
 

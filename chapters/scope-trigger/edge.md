@@ -8,8 +8,8 @@ which voltage (**level**).
 
 ### Set up an edge trigger
 
-You need a repeating signal on channel 1. The instrument's own test signal is ideal: see
-{{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
+You need a repeating signal on channel 1. The instrument's own test signal is ideal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Then set a 1 kHz square wave on your generator, as in
+{{ ref("generator/what-for", "What a signal generator is for") }}.
 
 1. Press {{ key("F3") }} once. The {{ says("Trigger") }} card at the bottom of the screen lights up
    and shows the source and mode, for example {{ says("CH1 AUTO") }}. If it was already lit, do not

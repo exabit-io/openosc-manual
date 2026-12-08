@@ -65,9 +65,11 @@ instrument before you rely on it.
 ![The signal generator's two terminals{% if board.generator_terminals_checked %} on the {{ board.label }}{% else %}, as they are on the ZT-706S{% endif %}, with the cover open.](assets/generator-terminals-zt706s.svg){alt="A long opening in the side of the case with three things in a row. A round terminal with a hole, named Ground. A flat terminal with an opening, named Signal. The USB socket."}
 
 To look at the signal, hook the oscilloscope probe onto the signal terminal. The same terminal gives the
-1 kHz square wave for checking a probe: see {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
+1 kHz square wave for checking a probe, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off: see
+{{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
 To feed the signal into a circuit, put a lead with a small hook clip on each terminal, one for the signal
-and one for the ground.
+and one for the ground. With the output OFF, the 1 kHz reference can still be on the signal terminal. Disconnect the
+signal lead before you change the wiring or connect another circuit: switching the output off is not enough.
 
 ::: {.callout .safety}
 Do not apply any external voltage to the signal generator output port.

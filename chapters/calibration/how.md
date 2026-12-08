@@ -12,7 +12,8 @@ Each procedure starts from a row in {{ ref("settings/device/scope-calibration", 
 - In a zero run, {{ key("F4") }}, {{ key("MENU") }} or {{ key("MODE") }} cancels at any time. In a gain or match
   run, {{ key("MENU") }} takes the highlighted row, and {{ key("F4") }} or {{ key("MODE") }} cancels. A result is
   saved only when the whole procedure succeeds.
-- A zero or gain run switches the generator off, and it stays off afterwards.
+- A zero or gain run switches the generator off. Afterwards the output stays off, but with the oscilloscope in use the 1 kHz
+  reference can come back on the generator output, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
 
 ::: {.callout .jargon}
 A **code** is one step of the number the instrument's converter makes from a voltage.

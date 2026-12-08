@@ -24,4 +24,8 @@ output comes back on at the next start only when the remembered state is ON.
 See {{ ref("generator/background", "Keeping the output on") }} for what the generator does while you
 use the other instruments.
 
+**The probe check square.** Off does not stop the 1 kHz reference. While the oscilloscope is in use and the output is
+off, the square can still be on the generator output. Disconnect any lead from the output before you change the wiring or
+connect another circuit. Switching the output off is not enough. See {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}.
+
 To go back, choose Off.
