@@ -80,8 +80,8 @@ The manufacturer's manual for the ZT-706S gives this caution. It also says that 
 signal generator output port share a common ground, so pay attention to polarity when you use both at once. The
 caution is in {{ ref("safety/limits", "What the inputs can take") }}.
 {% else %}
-The ZT-703S manual does not give this caution for the generator output. Its note on the serial output (manufacturer's manual, page 28)
-says that the ground of that port is the same as the ground of the oscilloscope probe, and that
+The ZT-703S manual does not give this caution for the generator output. Its note on the serial output (manufacturer's manual, page 28), which is the signal generator
+output port, says that the ground of that port is the same as the ground of the oscilloscope probe, and that
 the probe must not be used to measure circuit waveforms while a computer is connected. Readings sent to a computer
 are covered in {{ ref("dmm-tools/logging", "Logging to a file") }}.
 {% endif %}
