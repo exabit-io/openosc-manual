@@ -12,7 +12,8 @@ roughly how big it is and how fast it repeats, without setting up any menus.
 
 {{ shot("scope-first-look", "The oscilloscope screen. The yellow trace is channel 1 and the blue trace is channel 2. The grid is behind them.") }}
 
-The grid has ten divisions across and eight up and down. Each division is one square of the grid.
+The grid has ten divisions across and eight up and down. Each division is one box of the grid. With {{ says("Square grid") }}
+on, the grid has ten across and five up and down, so each division is square.
 The menus say {{ says("Scale / div") }} for the volts and {{ says("Time / div") }} for the time: one division up is so many
 volts, and one division across is so many seconds.
 
