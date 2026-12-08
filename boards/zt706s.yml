@@ -48,6 +48,10 @@ manual:                                          # what the manufacturer's manua
   ma_drawing: "250mA MAX"                        # drawing of the jacks, PDF p28
   ma_table: "660 mA"                             # jack table, PDF p28: "(≤660mA)"
   a_table: "9.999 A"                             # jack table, PDF p28: "(≤9.999A)"
+  # Safety instructions, PDF p5-6: "When the DC voltage under test is higher than 36V, or the AC voltage is
+  # higher than 25V, it may cause serious harm to the human body." The manufacturer's caution, not a rating.
+  caution_dc: "36 V"
+  caution_ac: "25 V"
   scope_x1: "<150V (DC+AC peak)"                 # oscilloscope specifications, PDF p39; probe note PDF p13
   scope_x10: "<300V (DC+AC peak)"
   generator_caution: true                        # PDF p25: no external voltage on the generator output; common ground
@@ -176,4 +180,7 @@ keys: [F1, F2, F3, F4, MENU, MODE, HOLD, AUTO, REL, POWER, "←", "→", "↑", 
 # Texts the screen shows that are not in the firmware's English catalogue (locales/en.json), each seen
 # on a screenshot. tools/check.py warns about any other says("...").
 screen_words: ["COM+V", "COM+10A", "DC", "AC", "OL", "TRIG'D", "STOP", "8K", "CH1 AUTO", "CH1 DC x1", "500mV 200us",
+               # Composed by the firmware from a format, seen on the owner's photographs of 2026-12-08:
+               "CPU 200 MHz  ADC 100", "CPU 280 MHz  ADC 140", "CPU 360 MHz  ADC 90", "280 MHz",
+               "Auto, waits: 10/25 ns", "64K total points",
                "f", "Vpp", "--"]

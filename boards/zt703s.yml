@@ -46,6 +46,10 @@ markings_seen: manual                            # "instrument": read off a real
 manual:
   ma_table: "250 mA"                             # jack table, PDF p28: "(≤250mA)"
   a_table: "9.999 A"                             # jack table, PDF p28: "(≤9.999A)"
+  # Safety instructions, PDF p5-6: "When the DC voltage under test is higher than 36V, or the AC voltage is
+  # higher than 25V, it may cause serious harm to the human body." The manufacturer's caution, not a rating.
+  caution_dc: "36 V"
+  caution_ac: "25 V"
   scope_x1: "<150V (DC+AC peak)"                 # oscilloscope specifications, PDF p39; probe note PDF p13
   scope_x10: "<300V (DC+AC peak)"
   generator_caution: false                       # this manual has no caution about a voltage on the generator output
