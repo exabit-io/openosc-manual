@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; src:src/measurement/dmm/function.cpp; src:src/ui/components/function_symbols.cpp; src:include/openosc/ui/format/meter.hpp; zoyi:continuity; zoyi:diode; screenshots dmm-continuity, dmm-continuity-open, dmm-diode !#}
+{#! sources: wiki:Multimeter; src:src/measurement/dmm/function.cpp; src:src/ui/components/function_symbols.cpp; src:include/openosc/ui/format/meter.hpp; zoyi:continuity; zoyi:diode; screenshots dmm-continuity, dmm-continuity-open, dmm-diode; src:include/openosc/measurement/dmm/diode_tones.hpp; src:include/openosc/board/capabilities.hpp; src:src/application/instruments/meter_diode_tones.cpp; release:v0.23.19 !#}
 **Continuity** and the **diode test** share one key, {{ key("F2") }}, and both are for small, low-voltage checks of
 parts. Continuity is the quick test of a connection, with a beeper. The diode test tells you which way a diode
 conducts and how much voltage it needs to do so. Both are used with the power off.
@@ -7,7 +7,7 @@ conducts and how much voltage it needs to do so. Both are used with the power of
 diode or an LED.
 
 ::: {.callout .safety}
-Before you use continuity or the diode test, disconnect the power source of the circuit and discharge all
+Before you use continuity or the diode test, disconnect the power source of the circuit, including the generator: unclip its signal lead first, because switching the output off is not enough. Discharge all
 high-voltage capacitors. It is strictly prohibited to apply voltage in the continuity and diode modes.
 :::
 
@@ -36,7 +36,9 @@ measures the voltage across the diode when it lets current through. That voltage
    of the screen reads 0 V to 3.3 V. From continuity, one more press of {{ key("F2") }} goes to diode.
 3. Touch the **red** probe to the diode's positive lead (the anode) and the **black** probe to its negative lead
    (the cathode).
-4. Read the number. It is the forward voltage, in volts.
+4. Read the number. It is the forward voltage, in volts, at the small test current the meter uses. The forward voltage depends
+   on the diode and on that current, so do not treat one reading as the value of the diode: compare it with a known part of the
+   same kind.
 
 {{ shot("dmm-diode", "Diode test: a reading of 0.6121 V, with the bar scaled from 0 to 3.3 V. The diode symbol is at the top left.") }}
 
@@ -44,8 +46,9 @@ Then turn the diode around, so the red probe goes on the negative lead and the b
 
 The screen should show a number with the red probe on the positive lead. With the probes reversed, the manufacturer's
 manual says the display shows {{ says("OL") }}, and the same happens when the diode is faulty. A number both ways round is
-not the pattern of a working diode. Check the probes first, then treat the part with suspicion. Write down what you see
-both ways for each part.
+not the pattern of a working diode. Write down what you see both ways for each part. An OL both ways round does not prove the LED is bad: the meter's test voltage
+may be too low to light it, or a contact may be poor. Check the contacts first: the probe tips, the jacks and the LED's leads.
+Only then treat the part with suspicion.
 
 ::: {.callout .jargon}
 **Anode** and **cathode** are the two leads of a diode. The anode is the positive one; the diode lets current flow from
@@ -58,10 +61,23 @@ Some diode readings carry a beeper mark. The screen then shows the diode symbol 
 name reads **Diode + Beep**. The beeper is controlled by the meter's own chip, and the manufacturer does not say when it sounds.
 Do not rely on the beep alone for a diode: read the number too.
 
+{% if board.id == "zt703s" %}
+### Diode tones
+
+The Measurement panel has one more diode option on this model: {{ menu("Measurement", "Diode tones") }}. When it is on, a connected Wireless Module plays a sound for each diode reading through its buzzer. The module has to be wired to the buzzer first. This manual does not describe that wiring: the wiki page for the module has the steps and their warnings, in its section on the buzzer, at [Mod-ESP32-C3-Wireless-Module](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module).
+
+With a diode reading, the sounds are these. The bands are approximate.
+
+- A continuous tone while the probes are shorted, for a reading up to 100 mV.
+- Two beeps for a reading above 100 mV and below 450 mV, which suggests a Schottky diode.
+- One beep for a reading from 450 mV to 900 mV, which suggests a silicon junction.
+- An overload (OL) gets the next sound ready. A reading above 900 mV plays nothing.
+{% endif %}
+
 ### What can go wrong
 
-- **{{ says("OL") }} with the probes the right way round.** The diode may be faulty, or open. Try the other part, or check
-  the probes are firmly in their jacks.
+- **{{ says("OL") }} with the probes the right way round.** The diode may be faulty, or open. A poor contact also gives OL, and the
+  meter's test voltage may be too low to light an LED. Check the probe tips, the jacks and the leads before you call the part broken.
 - **A number both ways round.** The pattern does not match a working diode. A good diode gives a number one way only.
 - **A reading that jumps.** The probes are on a poor contact, or the part is still connected to a circuit. Disconnect the
   part first.
@@ -69,7 +85,8 @@ Do not rely on the beep alone for a diode: read the number too.
 
 ::: {.callout .try}
 Test an LED both ways round. Note which way gives a forward voltage, and which way gives {{ says("OL") }}. That tells you
-which lead is the anode, even when the LED has no visible marking.
+which lead is the anode, even when the LED has no visible marking. If it shows OL both ways, check the contacts before you
+call it broken.
 :::
 
 For the other functions, including capacitance, which is the next press of {{ key("F2") }} after diode, see
