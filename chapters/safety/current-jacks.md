@@ -18,11 +18,15 @@ There are two current jacks: **mA** for small currents and **10A** for larger on
 always stays in **COM**. What each is rated for is in
 {{ ref("safety/limits", "What the inputs can take") }}. If you do not know how big the current is, the manufacturer
 says to try the **10A** jack first, then choose the jack and range from what you read. That protects the meter only if
-the current cannot be larger than what is printed beside that jack: {{ board.markings.a_jack }}. Before you connect the
-meter, work out the largest current the circuit could draw, from its voltage and its resistance. If that could reach the
-marking, do not measure it.
+the current cannot be larger than what is printed beside that jack{% if board.markings_seen == "instrument" %} (on the
+{{ board.label }} photographed for this manual: {{ board.markings.a_jack }}){% else %}: {{ board.markings.a_jack }}{% endif %}.
+Before you connect the meter, work out the largest current the circuit could draw, from its voltage and its resistance.
+A motor, a lamp, or a circuit with large capacitors draws more for a moment when it is switched on than while it runs:
+count that moment too. If the current could reach the marking, do not measure it.
 
-The limit of the **mA** jack is what is printed beside it: {{ board.markings.ma_jack }}.{% if board.id == "zt706s" %} The
+The limit of the **mA** jack is what is printed beside it on your instrument.{% if board.markings_seen == "instrument" %} On
+the {{ board.label }} photographed for this manual it reads {{ board.markings.ma_jack }}.{% else %} The manufacturer's
+drawing shows {{ board.markings.ma_jack }}.{% endif %}{% if board.id == "zt706s" %} The
 manufacturer's manual gives other figures for this jack. {{ ref("safety/limits", "What the inputs can take") }} says where
 they come from: obey the marking on the case.{% endif %} No source gives the rating of the fuse behind the jack, so keep
 mA measurements well below the marking.
@@ -73,7 +77,8 @@ The back of the case says: "{{ board.markings.back }}".
 {% endif %}
 The manufacturer's manual does not state the ratings of the fuses, so read the markings on the old
 one and replace it with the same model. If you cannot read them, ask the seller or the manufacturer which fuse it is.
-Do not choose a fuse by its size. Apart from the battery and the fuses, the manufacturer says not to
+A fuse is rated for a current, a voltage, how large a fault it can safely break, and how fast it blows. Its size shows
+none of these, so do not choose a fuse by its size. Apart from the battery and the fuses, the manufacturer says not to
 repair or change the instrument unless you are qualified to do it and have the calibration, testing
 and maintenance instructions.
 

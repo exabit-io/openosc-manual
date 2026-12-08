@@ -1,4 +1,4 @@
-{#! sources: zoyi:battery charging, storage and replacement, fuse replacement (ZT-703S manual, PDF p33-34; ZT-706S manual, PDF p33-34), safety instructions (both manuals, PDF p6), specifications (both manuals, PDF p35); wiki:Settings-Menu (Battery display); wiki:FAQ (CHG); src:include/openosc/power/battery.hpp; src:src/application/power_policy.cpp; src:src/ui/components/battery_indicator.cpp !#}
+{#! sources: zoyi:battery charging, storage and replacement, fuse replacement (ZT-703S manual, PDF p33-34; ZT-706S manual, PDF p33-34), safety instructions (both manuals, PDF p6), specifications (both manuals, PDF p35); wiki:Settings-Menu (Battery display); wiki:FAQ (CHG); src:include/openosc/power/battery.hpp; src:src/application/power_policy.cpp; src:src/ui/components/battery_indicator.cpp; web:US EPA, "Used Lithium-Ion Batteries", https://www.epa.gov/recycle/used-lithium-ion-batteries !#}
 The instrument runs on a rechargeable lithium battery. Charge it before your first session, look at
 the indicator now and then, and read this page before you put the instrument away for months.
 
@@ -57,7 +57,15 @@ If you will not use it for a long time, such as more than six months:
    manual, pages 30 and 31).
 
 ::: {.callout .safety}
-If the lithium battery shows rust, leaks or swells, remove it at once and dispose of it.
+If the lithium battery shows rust, leaks, swells or gets hot:
+
+1. Stop using the instrument, and stop charging it: unplug the USB cable.
+2. Do not handle a cell that is hot or leaking, and do not force a swollen cell out of the case.
+3. Ask the manufacturer, or a local service that accepts damaged lithium batteries, what to do.
+4. The battery goes to a battery collection point, never into household waste.
+
+The manufacturer's manual says that such a battery should be removed at once and disposed of (page 30). Do that only
+in the way the manufacturer or the battery service tells you.
 :::
 
 ### Replacing the battery

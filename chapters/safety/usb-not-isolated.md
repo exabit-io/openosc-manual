@@ -1,4 +1,4 @@
-{#! sources: wiki:USB-and-Remote-Mode; wiki:Multimeter; zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p6), multimeter extended functions (ZT-703S manual, PDF p32), signal generator notes: the generator output shares the oscilloscope's ground (ZT-706S manual, PDF p25) !#}
+{#! sources: wiki:USB-and-Remote-Mode; wiki:Multimeter; zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p6), multimeter extended functions (ZT-703S manual, PDF p32), signal generator notes: the generator output shares the oscilloscope's ground (ZT-706S manual, PDF p25); board:observed.com_to_scope_ground (the owner's continuity test on one ZT-706S, 2026-12-08) !#}
 The USB port is **not isolated** from the measurement inputs. While the cable is plugged into a
 computer, the ground clips of both probes are joined to the computer's USB ground, and each probe tip measures from
 that ground. This is easy to
@@ -23,8 +23,11 @@ The multimeter's serial output is a second way to a computer, and it also shares
 ::: {.callout .safety}
 Measuring a circuit with a different ground potential, such as mains-powered equipment, a car or
 anything not floating, can short that potential through the instrument and the computer. That can
-damage both and is dangerous. For such measurements, unplug the USB cable and run on battery, or use a
-USB isolator. **Never measure mains voltages with the USB cable connected.**
+damage both and is dangerous. Unplugging the USB cable, running on battery or using a USB isolator only takes the
+computer out of that path: the ground clips of both probes and the generator's ground stay joined to each other. None
+of them shows that a circuit is separated from mains, and none makes such a measurement safe. If you do not know which
+point is the circuit's common, or do not know that the circuit is separated from mains, do not connect.
+**Never measure mains voltages with the USB cable connected**, and see {{ ref("safety/mains", "Mains electricity") }}.
 :::
 
 The manufacturer also warns about charging: while the USB cable is connected for charging, the
@@ -44,13 +47,29 @@ The same applies to the two probes: their ground clips are joined inside, and to
 Two clips on two different points of one circuit connect those points to each other, whether or not USB is plugged
 in.
 
+{% if board.observed is defined and board.observed.com_to_scope_ground is defined %}
+The multimeter's **COM** jack is another matter: no source says whether it is joined to the probes' ground. On one
+{{ board.label }}, a continuity test between **COM** and a probe's ground clip found
+{{ board.observed.com_to_scope_ground.probe_ground_clip }}, and between **COM** and the generator's ground terminal,
+{{ board.observed.com_to_scope_ground.generator_ground_terminal }}. Which function was selected, and whether the
+instrument was on, was not recorded, and relays inside switch when the function changes. A continuity test says
+nothing about what happens at a higher voltage or in another function.
+{% else %}
+The multimeter's **COM** jack is another matter: no source says whether it is joined to the probes' ground.
+{% endif %}
+Treat every input as part of one instrument. Never connect the meter's leads and a probe to two circuits that are at
+different potentials.
+
 ### What to do
 
 1. Before you connect a probe or a test lead, look whether the USB cable is plugged in.
-2. If the circuit may have a different ground from your computer, unplug the cable and run on
-   battery, or use a USB isolator. An isolator does not part the two ground clips: they stay joined to each other.
-3. Clip the ground clip only to a point that you know is the circuit's ground.
-4. Clip both probes' ground clips to the same point.
+2. Find the point that is the circuit's common, its ground. Check that you know the circuit is separated from mains,
+   as a battery circuit or a practice circuit of this manual is. If you do not know which point is the common, or do
+   not know that the circuit is separated from mains, stop here: do not connect. A label, running on battery or a USB
+   isolator does not tell you.
+3. If the circuit's ground may not be the computer's ground, unplug the USB cable before you connect anything. An
+   isolator does not part the two ground clips: they stay joined to each other and to the generator's ground.
+4. Clip both probes' ground clips, and the generator's ground if you use it, to that one point.
 5. Never measure mains voltages with the USB cable connected. See
    {{ ref("safety/mains", "Mains electricity") }}.
 

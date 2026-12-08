@@ -49,13 +49,17 @@ These give you real signals and real readings, with no mains wiring in reach:
    {{ ref("dmm-first/battery", "Measure a battery") }}.
 2. **USB power from a power bank**, through a small breakout board that brings its wires out.
 3. **The output of a plug-in adapter**, the low-voltage cable, never its plug or the socket. Read
-   the label first: use it only if it is a DC output below 36 V, or an AC output below 25 V.
+   the label first: use it only if it is a DC output below 36 V, or an AC output below 25 V, and only if its case
+   and cable are undamaged. The label says what the output is meant to give. It does not show that the output is
+   separated from mains: if you do not know that it is, use a battery instead.
 4. **The instrument's own generator**, into its own oscilloscope. See
    {{ ref("generator/what-for", "What a signal generator is for") }}.
 
 ::: {.callout .safety}
 Before you probe the output of an adapter or any other powered circuit, unplug the instrument's USB
-cable and run on battery.
+cable and run on battery. Put every ground clip on one point: the output's negative wire, as the drawing on the label
+shows. If the label does not show which wire is which, do not connect. Running on battery takes the computer out of
+the path, nothing more: it does not make the circuit safe.
 :::
 
 ### Cautions for any voltage above 25 V AC or 36 V DC
@@ -66,5 +70,6 @@ touch its bare metal.
 
 ::: {.callout .try}
 Collect the plug-in adapters you own and read their labels. For each, find the line that gives the
-output. Which would you be willing to use as a practice supply?
+output, and the drawing that shows which wire is negative. Then note what the label does not tell you: whether the
+output is separated from mains.
 :::

@@ -58,9 +58,11 @@ The case is marked **{{ board.markings.scope_inputs }}** between the two inputs,
 it.
 {% endif %}
 The manufacturer's manual gives the highest voltage by the position of the switch on the probe, and
-warns that more than this may damage the instrument. The voltage counted is the DC voltage plus the
-peak of any alternating voltage on top of it. Count it the same way below zero: when the DC voltage is
-negative, the lowest point of the wave is the one that counts.
+warns that more than this may damage the instrument. The figures are peak figures: DC plus AC peak, which is the
+voltage at its farthest from zero, at any instant. Take the highest and the lowest voltage the signal can reach,
+spikes and switching jumps included, leave off any minus sign, and compare the larger of the two with the figure in
+the table. An average, a multimeter's reading and the peak-to-peak height are not that number. If you do not know how
+far the signal can go, do not connect: the readouts tell you only after the voltage is already on the input.
 
 | Probe switch | Maximum input voltage |
 |:------|:-----------|
@@ -71,20 +73,22 @@ negative, the lowest point of the wave is the one that counts.
 far the volts per division reach on the screen is not a rating either.
 
 ::: {.callout .jargon}
-**AC peak** is the highest value an alternating voltage reaches in each cycle, counted from its middle. For
-a sine wave it is more than the number a multimeter shows for the same AC voltage. That number is called **RMS**.
+**RMS** is the kind of number a multimeter shows for an AC voltage. It is not a peak: a sine wave's peak is larger
+than its RMS value.
 :::
 
 {% if board.probe is defined %}
 The probe has a leaflet of its own. The probe in the box of the instrument photographed for this
-manual is a {{ board.probe.model }}, and its leaflet gives the maximum input voltage as
-"{{ board.probe.max_input }}". The leaflet's curve shows that this holds for slow signals only: from
-some tens of kilohertz upward, the voltage the probe may take falls as the frequency rises.
+manual is a {{ board.probe.model }}, and its leaflet gives its limit in another measure:
+"{{ board.probe.max_input }}". That is an RMS figure, not a peak. Compare the signal's RMS value with it, and the
+signal's peak with the manual's figure above. Both apply, and neither raises the other. The leaflet's curve shows
+that its figure holds for slow signals only: from some tens of kilohertz upward, the voltage the probe may take falls
+as the frequency rises. If your probe is a different one, read the leaflet that came with it.
 
-Obey both. For slow signals, a voltage inside the manual's limit is also inside the leaflet's. For
-fast signals, the leaflet allows less than the manual: read its curve. If your probe is a different
-one, read the leaflet that came with it.
+The leaflet also says: "{{ board.probe.combination }}"
 {% endif %}
+The same holds for the whole chain from the circuit to the instrument: the input, the probe, and any lead, clip or
+adapter between them. The lowest rating among them is the one that applies.
 
 ### Never put a voltage on these
 
@@ -113,13 +117,18 @@ probe (page 28).
 1. Look at the case and the insulation near the input jacks for cracks or damage. Do not use a
    damaged instrument.
 2. Check that the front and rear covers are closed.
-3. Find out the highest voltage the circuit can have, for example from the label of its power
-   supply. If you cannot find out, do not connect.
-4. Plug the leads into the right jacks for what you measure, and select the right function and
-   range.
-5. Keep your fingers behind the protective collar of the probe.
-6. Do not touch the unused jacks while the instrument is connected to a circuit.
-7. Before you change the function or range, take the probes off the circuit.
+3. Find out how far from zero the circuit's voltage can get, either way, spikes included. The label of its power
+   supply says what the supply is meant to give, not that the circuit is separated from mains. If you cannot find
+   out, do not connect.
+4. Find the point that is the circuit's common, and put every ground clip on it, as in
+   {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. If you do not know which point it is, do not
+   connect.
+5. Plug the leads into the right jacks for what you measure, and select the right function and
+   range. On the multimeter, check the function, the unit and the hint at the top, as in
+   {{ ref("dmm-first/battery", "Measure a battery") }}.
+6. Keep your fingers behind the protective collar of the probe.
+7. Do not touch the unused jacks while the instrument is connected to a circuit.
+8. Before you change the function or range, take the probes off the circuit.
 
 Do not use the instrument near explosive gases or vapours, or in damp surroundings. A low battery
 can make results less accurate: recharge it promptly.
