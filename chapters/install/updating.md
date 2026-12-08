@@ -17,7 +17,9 @@ A new version of OpenOSC is installed through Recovery. You do not need to insta
    {{ key("MENU") }}.
 4. Carry on with steps 2 to 9 of {{ ref("install/firmware", "Step 2: install the firmware") }}: connect
    the cable, copy the file into `/openosc/UPDATE/`, copy off the drive anything you cannot replace, eject it,
-   and only then choose {{ says("UPDATE FIRMWARE") }}.
+   and only then choose {{ says("UPDATE FIRMWARE") }}. Copy first as in
+   {{ ref("install/empty-drive#save", "Save your files first") }}: if a file you cannot replace will not copy, stop
+   there and update nothing.
 
 Your settings, themes and calibration files are on the storage, and an update keeps them. A new
 option starts at its default. A file the new version cannot read is renamed to `.bad` and replaced

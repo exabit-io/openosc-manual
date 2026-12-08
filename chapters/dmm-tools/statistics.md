@@ -79,7 +79,7 @@ An intermittent fault is one that comes and goes: a loose connector, a cable tha
 sometimes fails to make contact. A single reading may miss it. Statistics and the trend catch it:
 
 1. Reset the statistics, and set the trend window to a few minutes. For a cable, connector or switch, select resistance, as in
-   {{ ref("dmm-functions/resistance", "How to measure") }}, and check the three things before the leads touch the part: the top left
+   {{ ref("dmm-functions/resistance", "How to measure") }}, and check four things before the leads touch the part: the top left
    shows the resistor symbol, the unit beside the number is Ω, kΩ or MΩ, the black lead is in COM, and the hint at the top reads
    {{ says("COM+V") }}. For a fault that shows as a voltage, select DC volts and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}.
