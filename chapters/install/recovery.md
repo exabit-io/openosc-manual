@@ -1,4 +1,8 @@
 {#! sources: README.md (Step 1); wiki:Installation; wiki:Recovery; issue:298; zoyi:panel keys (ZT-703S and ZT-706S manuals, PDF p11), formatting (ZT-703S manual, PDF p20) !#}
+{% set files = namespace() %}
+{% for name in release_files %}
+{% if board.name in name and name.endswith(".ZTK") %}{% set files.recovery = name %}{% endif %}
+{% endfor %}
 **Recovery** is a small program of OpenOSC's own. It installs the firmware from a USB drive, gives you
 your files and can repair the storage. It is separate from the firmware, so it keeps working even
 when the firmware is missing or damaged.
@@ -25,7 +29,7 @@ Recovery goes on through the factory update mode, the same way an official updat
 {% if board.id == "zt703s" %}
    It is named `FLASH`.
 {% endif %}
-5. Copy `OpenOSC-Recovery-{{ board.name }}-v{{ version }}.ZTK` into the `firmware` folder on that
+5. Copy `{{ files.recovery }}` into the `firmware` folder on that
    drive. You may rename the file, but keep `.ZTK` in capitals.
 6. Wait. The instrument installs the file and then deletes it from the drive.
 7. The instrument restarts into **OpenOSC Recovery** and shows its menu. If it does not restart by
@@ -45,8 +49,9 @@ install only files with this kind of name. Newer boot versions accept it too.
 
 - **The drive does not show up.** Check that your cable carries data, and plug it straight into the
   computer.
-- **The drive is empty or odd, or Recovery complains about the storage.** New units can ship with an
-  unfinished file system. See {{ ref("install/empty-drive", "If the drive looks empty") }}.
+- **Recovery is installed, but the drive is empty or odd, or Recovery complains about the storage.** New units
+  can ship with an unfinished file system. See {{ ref("install/empty-drive", "If the drive looks empty") }}.
+  While the factory firmware still starts, you do not have Recovery's repair yet.
 - **The file does not fit** (*not enough free space*). Free up the drive, or format it from the
   factory firmware: on its oscilloscope screen press {{ key("MENU") }}, choose Apps, then Image
   Viewer, press {{ key("F1") }}, then Format with {{ key("F3") }}. Formatting erases the files on it.

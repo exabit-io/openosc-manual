@@ -1,4 +1,8 @@
 {#! sources: wiki:Updating; wiki:Releases-and-Versioning; wiki:FAQ; README.md (Step 2); src:src/recovery/screens.cpp !#}
+{% set files = namespace() %}
+{% for name in release_files %}
+{% if "Localized" in name %}{% set files.localized = name %}{% endif %}
+{% endfor %}
 A new version of OpenOSC is installed through Recovery. You do not need to install every release. Update when one fixes something you use or adds something you want.
 
 ### Update the firmware
@@ -17,7 +21,8 @@ A new version of OpenOSC is installed through Recovery. You do not need to insta
 
 Your settings, themes and calibration files are on the storage, and an update keeps them. A new
 option starts at its default. A file the new version cannot read is renamed to `.bad` and replaced
-with defaults.
+with defaults. An update does not change the drive's layout either: see
+{{ ref("settings/device/storage", "Storage") }}.
 
 The prompts described are those of the Recovery of OpenOSC {{ version }}. An older Recovery shows some
 of them differently.
@@ -32,10 +37,11 @@ through the factory update mode, exactly as in
 ### Other languages
 
 For a language other than English, take the matching `.OSC` for your model and language from
-`OpenOSC-Localized-Firmware-v{{ version }}.zip`. Each of these holds English and one other language,
+`{{ files.localized }}`. Each of these holds English and one other language,
 with the font pack that language needs, and Recovery installs the fonts with the firmware.
+{{ ref("settings/language", "Language") }} names the languages.
 
-- Install a Recovery of the **same release** first, if yours is older. An older one rejects the file,
+- Install a Recovery of the **same release** first, if yours is older. Some older ones reject the file,
   with {{ says("INVALID OPENOSC IMAGE HEADER") }} or {{ says("FONT PACK IS INVALID") }}, and leaves the
   installed firmware as it is.
 - The fonts need about 220 KiB of free space. If Recovery says

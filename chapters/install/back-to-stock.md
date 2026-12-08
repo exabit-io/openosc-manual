@@ -30,12 +30,13 @@ You do not need this to go back. It is a safety copy for the unlikely case that 
 ever damaged, for example by a hardware fault. OpenOSC cannot write to it.
 
 1. Start Recovery (hold {{ key("F2") }} while the instrument starts) and connect the USB cable.
-2. Choose {{ says("BACKUP FACTORY BOOT") }} and press {{ key("MENU") }}. If it asks
+2. Eject the drive on the computer. The cable may stay plugged in.
+3. Choose {{ says("BACKUP FACTORY BOOT") }} and press {{ key("MENU") }}. If it asks
    {{ says("DISCONNECT USB DISK?") }}, press {{ key("F3") }}.
-3. At {{ says("CREATE FACTORY BACKUP?") }}, press {{ key("F3") }}.
-4. Wait for {{ says("BACKUP COMPLETE") }}, then press {{ key("MENU") }}. The drive appears on the
+4. At {{ says("CREATE FACTORY BACKUP?") }}, press {{ key("F3") }}.
+5. Wait for {{ says("BACKUP COMPLETE") }}, then press {{ key("MENU") }}. The drive appears on the
    computer again.
-5. Copy both files from `openosc/BACKUP/` to your computer:
+6. Copy both files from `openosc/BACKUP/` to your computer:
    `FACTORY_BOOT_08000000.bin` and `FACTORY_BOOT_08000000.txt`.
 
 ::: {.callout .safety}
