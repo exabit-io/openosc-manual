@@ -56,7 +56,7 @@ can damage the instrument and endanger you.
 The manufacturer's warranty does not cover blown fuses. To replace one (manufacturer's manual,
 page 30):
 
-1. Remove the test leads and switch the instrument off.
+1. Remove the test leads, the probes, the generator leads and the USB cable, and switch the instrument off.
 2. Unscrew the four screws on the back cover and take the cover off.
 3. Take out the old fuse and fit a new one of the same model.
 4. Refit the back cover and tighten the screws.
@@ -65,7 +65,8 @@ page 30):
 The back of the case says: "{{ board.markings.back }}".
 {% endif %}
 The manufacturer's manual does not state the ratings of the fuses, so read the markings on the old
-one and replace it with the same. Apart from the battery and the fuses, the manufacturer says not to
+one and replace it with the same model. If you cannot read them, ask the seller or the manufacturer which fuse it is.
+Do not choose a fuse by its size. Apart from the battery and the fuses, the manufacturer says not to
 repair or change the instrument unless you are qualified to do it and have the calibration, testing
 and maintenance instructions.
 
