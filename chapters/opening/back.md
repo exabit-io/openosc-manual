@@ -1,13 +1,14 @@
-{#! sources: board:inside (case.back_screws, case.back_screws_stay, case.clips, case.clip_tool, case.screw_head); the owner's account of 2026-12-09, word for word (the screws, the clips, the closing); photographs 4015, 4016 and 4017 (read by the project lead, not in this manual) !#}
+{#! sources: board:inside (case.back_screws, case.back_screws_stay, case.clips, case.clip_tool, case.screw_head, case.driver_case, case.stand_comes_off); the owner's account of 2026-12-09, word for word (the screws, the clips, the closing); photographs 4015, 4016 and 4017 (read by the project lead, not in this manual) !#}
 This section opens the back and closes it again. Start with the rule in {{ ref("opening/before", "Before you open it") }}:
 switch off, take out the USB cable, take off the test leads, the probes and the generator's leads. Only then open the back.
 On {{ board.inside.seen }}, board marked {{ board.inside.board.revision }}, the back had {{ board.inside.case.back_screws }}
-screws and {{ board.inside.case.clips }} clips.
+screws and {{ board.inside.case.clips }} clips.{% if board.inside.case.stand_comes_off %} The tilt stand on the back comes
+off, as the owner's photographs show it. No step below needs it off.{% endif +%}
 
 **Open the back.**
 
 1. Lay the instrument face down on a clean, flat surface, on a soft cloth.
-2. Loosen the back screws until each one turns freely. On the owner's instrument the screws stayed in the back half, because the plastic holds on to them. The owner's
+2. Loosen the back screws with the {{ board.inside.case.driver_case }} screwdriver, until each one turns freely. On the owner's instrument the screws stayed in the back half, because the plastic holds on to them. The owner's
    words: they are not true captive screws. If one comes out, put it in the tray, and do not let it drop into the instrument.
 3. Release the {{ board.inside.case.clips }} clips, at about the middle of the case's length. Use the plastic opening pick.
    The clips are tight: the owner could not release them by hand and used the pick. Work the pick into the seam beside one

@@ -254,3 +254,4 @@ inside-parts-laid-out:
     - {n: 8, at: [70.0, 91.0]}     # the socket frame
     - {n: 9, at: [79.0, 68.0]}     # the four terminal screws and their washers
     - {n: 10, at: [70.0, 65.0]}    # the flat slotted part
+    - {n: 11, at: [82.0, 77.5]}    # the four back screws, longer, below the washers
