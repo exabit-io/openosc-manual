@@ -86,30 +86,32 @@ def curve(ex, charging):
 
 
 def ohm_line(ex):
-    """The current through 1 kΩ and through 10 kΩ against the voltage across them, I = V / R, from 0 V to the
-    battery's voltage (examples ohm-loop and ohm-loop-10k)."""
+    """The voltage across 1 kΩ and across 10 kΩ against the current through them, V = I × R, from zero to the
+    battery's voltage (examples ohm-loop and ohm-loop-10k). The larger resistance is the steeper line."""
     a, b = ex["ohm-loop"], ex["ohm-loop-10k"]
-    vmax, imax = float(a["volts"].split()[0]), a["current_value"]
+    vmax, imax = a["volts_value"], a["current_value"]
     w, h, left, top, pw, ph = 560, 300, 80, 20, 430, 220
     body = [line(left, top + ph, left + pw, top + ph), line(left, top, left, top + ph)]
     for k in range(0, 4):
         x = left + pw * k / 3
         body.append(line(x, top + ph, x, top + ph + 5))
-        body.append(text(x, top + ph + 18, eng(vmax * k / 3, "V"), size=10))
+        body.append(text(x, top + ph + 18, eng(imax * k / 3, "A"), size=10))
     for k in range(0, 4):
         y = top + ph * (1 - k / 3)
         body.append(line(left - 5, y, left, y))
-        body.append(text(left - 8, y + 4, eng(imax * k / 3, "A"), size=10, anchor="end"))
-    for entry, colour in ((a, BLUE), (b, RED)):
-        end = entry["current_value"] / imax
-        body.append(path([(left, top + ph), (left + pw, top + ph * (1 - end))], colour, 2.2))
-        lx = left + pw * 0.62
-        body.append(text(lx - 6, top + ph * (1 - end * 0.62) - 8, entry["ohms"], size=11, anchor="end", fill=colour))
+        body.append(text(left - 8, y + 4, eng(vmax * k / 3, "V"), size=10, anchor="end"))
+    for entry, colour, side in ((a, BLUE, "below"), (b, RED, "right")):
+        end = entry["current_value"] / imax  # where the line reaches the battery's voltage, as a share of the axis
+        body.append(path([(left, top + ph), (left + pw * end, top)], colour, 2.2))
+        if side == "below":
+            body.append(text(left + pw * 0.62 + 12, top + ph * 0.50, entry["ohms"], size=11, anchor="start", fill=colour))
+        else:
+            body.append(text(left + pw * end + 8, top + 14, entry["ohms"], size=11, anchor="start", fill=colour))
     body.append(f'<circle cx="{left + pw:.1f}" cy="{top:.1f}" r="4" fill="{BLUE}"/>')
-    body.append(text(left + pw - 10, top + ph * 0.45, f"{a['volts']} across {a['ohms']}: {a['current']}", size=10,
+    body.append(text(left + pw - 8, top + ph * 0.30, f"{a['current']} through {a['ohms']}: {a['volts']}", size=10,
                      anchor="end", fill=MUTED))
-    body.append(text(left + pw / 2, h - 8, "voltage across the resistor", size=10.5))
-    body.append(vertical(18, top + ph / 2, "current"))
+    body.append(text(left + pw / 2, h - 8, "current through the resistor", size=10.5))
+    body.append(vertical(18, top + ph / 2, "voltage across it"))
     return frame(w, h, body)
 
 

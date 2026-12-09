@@ -23,7 +23,7 @@ def ohm(v, entry):
     """A source and a resistor: Ohm's law and the power in the resistor."""
     current = v["V"] / v["R"]
     return {"volts": eng(v["V"], "V"), "ohms": eng(v["R"], "Ω"), "current": eng(current, "A"),
-            "power": eng(v["V"] * current, "W"), "current_value": current}
+            "power": eng(v["V"] * current, "W"), "current_value": current, "volts_value": v["V"]}
 
 
 def rc(v, entry):
@@ -52,8 +52,8 @@ def load(parts):
     for ident, entry in data.items():
         if entry["kind"] not in KINDS:
             raise SystemExit(f"course: {ident}: no kind {entry['kind']!r} in tools/course.py")
-        values = {}
-        for letter, name in entry["parts"].items():
+        values = dict(entry.get("given", {}))  # a value that is not a part of the kit, said so in examples.yml
+        for letter, name in entry.get("parts", {}).items():
             if name not in parts:
                 raise SystemExit(f"course: {ident}: {letter} is {name!r}, which is not in circuits/parts.yml")
             values[letter] = parts[name]["value"]

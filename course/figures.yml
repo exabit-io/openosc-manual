@@ -7,7 +7,7 @@ figures:
   voltage-two-points: {alt: "A 9 V battery with the meter's red lead on its plus end and its black lead on its minus end."}
   voltage-from-common: {alt: "Two resistors in a chain across a 9 V battery. The meter's black lead stays on the battery's minus end; its red lead is shown on the top of the chain, on the point between the resistors, and on the minus end."}
   ohm-loop: {alt: "A 9 V battery, a 1 kΩ resistor and the meter in one loop, drawn first as the parts on a breadboard and then as a circuit drawing."}
-  ohm-line: {alt: "A graph of current against voltage with two straight lines from zero: a steep one for 1 kΩ, reaching 9 mA at 9 V, and a shallow one for 10 kΩ, reaching 900 µA at 9 V. Worked out from Ohm's law."}
+  ohm-line: {alt: "A graph of the voltage across a resistor against the current through it, with two straight lines from zero: for 10 kΩ a steep one, reaching 9 V at 900 µA, and for 1 kΩ a shallower one, reaching 9 V at 9 mA. Worked out from Ohm's law."}
   drawing-from-parts: {alt: "The parts of a loop of a battery, a resistor and the meter laid out on a breadboard, and beside it the same loop as a circuit drawing, each part with its symbol and its name."}
   short-open: {alt: "A 9 V battery, a 1 kΩ resistor and a push button in one loop, with the meter's leads across the push button."}
   wire-kinds: {alt: "Four kinds of wire, drawn: a solid wire, a stranded wire, a jumper wire with its pins, and a flat cable of several wires side by side."}
