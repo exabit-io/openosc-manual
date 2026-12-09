@@ -247,6 +247,9 @@ DAC code
 :   A step number for the digital-to-analog converter that makes the output. Code 0 is the lowest step and code 4095 the highest. {{ ref("generator/level-dac", "Output level") }}
 {% endif %}
 
+Data sheet
+:   The maker's document for a part. It gives the ratings and figures, each with the conditions it holds under and its page. {{ ref("chips/datasheet", "How a data sheet is read") }}
+
 dBFS
 :   A scale of strength measured downwards from the largest signal the instrument can record, which is 0. {{ ref("scope-measure/math-fft", "MATH and FFT") }}
 
@@ -1044,6 +1047,9 @@ Trimmer
 
 Turns ratio
 :   The number of turns on the secondary winding divided by the number on the primary. For an ideal transformer it sets the ratio of the two voltages. {{ ref("parts/transformer", "The transformer") }}
+
+Typical
+:   On a data sheet, what a part usually does in the maker's test: a guide, not a limit. The minimum and the maximum are the limits the maker states. {{ ref("chips/datasheet", "How a data sheet is read") }}
 
 {% if board.inside is defined %}
 
