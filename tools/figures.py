@@ -289,14 +289,14 @@ def _loop(button=False):
     parts = _parts_values()
 
     def build(d, elm, c):
-        t = {"BT1": parts["bt-9v"]["text"], "R1": parts["r-1k"]["text"], "S1": parts["sw-push"]["text"]}
+        t = {"BT1": parts["bt-9v"]["text"], "R1": parts["r-1k"]["text"], "SW1": parts["sw-push"]["text"]}
         source = c.cell(d, elm, t, "up", 4, plus="end")
         d += elm.Line().right().length(1)
         d += elm.Resistor().right().label(c.label(t, "R1"))
         d += elm.Line().right().length(1)
         if button:
             d += (a := elm.Dot())
-            d += elm.Button().down().length(4).label(c.label(t, "S1"), "left")
+            d += elm.Button().down().length(4).label(c.label(t, "SW1"), "left")
             d += (b := elm.Dot())
             d += elm.Line().left().tox(source.start)
             d += elm.Line().at(a.center).right().length(1.5)
