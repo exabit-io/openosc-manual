@@ -387,9 +387,10 @@ parts:
               - "ZT-706S, Interleave offset: the wiki says the page that sets it by hand has not been tested on a ZT-706S. Start measurement was run once on one ZT-706S by the owner (boards/zt706s.yml, observed); no other report of it on this model is known."
               - "Gain: that the probe's ground clip stays on the source's return while only the tip moves is ordinary practice built on the ground clip's role, not a step the wiki spells out."
 
-  # Our teardown of one ZT-706S (board V2.7), December 2026: board.inside in boards/zt706s.yml. Rules R24 to R31 in
-  # .team/DECISIONS.md (R30: the reader does the work, and we say how). The ZT-703S has no board.inside: its edition
-  # prints none of this part.
+  # Our teardown of one ZT-706S (board V2.7), December 2026: board.inside in boards/zt706s.yml. The editors' rules for
+  # this part, in short: the cell comes out first, a part is what is printed on it, a drawing says how far it was
+  # traced, and the reader does the work while we say how. The ZT-703S has no board.inside: its edition prints none of
+  # this part.
   - title: Inside the instrument
     boards: [zt706s]
     chapters:
@@ -424,6 +425,10 @@ parts:
             title: Choose a fuse
             brief: "What a new fuse has to match (R30c): the current, the voltage, quick acting (the back of the case), the size, a ceramic body with a high breaking capacity, and how a catalogue writes that. What to do while the right fuse is not at hand."
             sources: [board:inside, board:markings, "zoyi:fuse replacement (ZT-706S manual, PDF p34)"]
+          - id: live
+            title: Measure on the open board while it runs
+            brief: "The one method for every reading taken on the running board with the back off, used by the Wireless Module sections and by Finding a fault: nothing in the jacks or the sockets, no USB cable, one sleeved probe tip, where the black lead goes (board.inside.measured, or that we have not established it), the cell in last and out first. Each hazard with its reason (R24 revised, R30)."
+            sources: [board:inside, src:include/openosc/power/battery.hpp]
           - id: board
             title: Take the board out
             brief: "For a reader who needs the display side: the six black screws in three pairs, the four terminal screws, the loose parts, the window frame's locating holes toward the jacks. Putting it back, in order, and what to check before the back goes on: every key moves, the window and both frames sit flat, the rubber cover is in, no screw is left over."
@@ -433,16 +438,56 @@ parts:
         sections:
           - id: parts
             title: What is on the board
-            brief: "A table of the parts that carry a marking, printed from board.inside: the marking as printed, where it sits, and what it is with the source of that (R25). The unmarked parts, with their leads and place. The two shields nobody looked under. The pads and their labels. Nothing sends the reader under a shield, to a soldering iron or to a pad with a probe."
+            brief: "The parts list as a bill of materials, printed from board.inside.parts: every part on both sides that a photograph shows, its marking as printed, its package by its form, how many, where, what it is with the source of that (R25, R25a), what it does in the circuit where the firmware or a trace says so, and in a column of its own what the marking usually stands for, with the maker's document, not confirmed on our board (R25c). The unmarked parts, the two shields nobody looked under, the pads and their labels (R32: as detailed as we can make it)."
             sources: [board:inside, src:include/openosc/board/capabilities.hpp, src:include/openosc/settings/run_mode.hpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices]
           - id: blocks
             title: How the parts work together
-            brief: "A block diagram of our own, built by a tool from the firmware's source and the wiki, each line with its source (R28). Then what can be traced on the photographs: the meter's current path and the cell and charger. One sentence: a full schematic needs measurements and is not in this edition."
+            brief: "A block diagram of our own, built by tools/blocks.py, as detailed as the firmware and the traces allow (R32): for each block the processor's peripheral and leads (the display, the converter's bus and clocks, the meter chip's link, the generator's link, the backlight, the cell's voltage, the charger's two status lines, the keys, the control word and its relays), each line saying whether the firmware states it, a photograph traces it, or a meter measured it (R28). The table under it with every lead and its source."
             sources: [board:inside, src:include/openosc/board/zt706s.hpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices]
           - id: traced
             title: What can be followed on the photographs
             brief: "The joints followed by eye on photographs of one board (board.inside.traced): the meter's current path at the jack end, with the two pictures, which fuse is which as far as the photographs show, and what was not followed. Traced, not measured (R28)."
             sources: [board:inside]
+          - id: lead1
+            title: Find lead 1 of the processor
+            brief: "The three marks at one corner (board.inside.parts, lead1_marks), the mark that is not it (lead1_not), the count (lead1_count), the crystal's can as a place that agrees and not as proof (lead1_agrees), and that no lead was confirmed with a meter (lead1_measured). Our drawing of the package, made by tools/package.py."
+            sources: [board:inside, openosc/boards/zt706s.json, "web:STMicroelectronics, STM32H7B0xB data sheet DS13196 Rev 7, Table 7"]
+          - id: leads
+            title: The processor's leads
+            brief: "The table printed from board.inside.pins, in lead order: what each lead does on the board (which block, which part, which signal), the firmware's name for it, and the firmware's file and line as the row's source in a narrow last column. Then the supply, ground, reset and boot leads. The caption's three statements: the names are the firmware's, the numbers are ST's for the 100-lead package (DS13196 Rev 7, Table 7), and no lead was tied to anything by a meter."
+            sources: [board:inside, openosc/boards/zt706s.json, platformio.ini, "web:STMicroelectronics, STM32H7B0xB data sheet DS13196 Rev 7, Table 7"]
+      - id: mods
+        title: Modifying the hardware
+        brief: "Chapter text. What a modification is, and the four the OpenOSC project documents (wiki:Hardware-Mods): what each gives, the project's word on its state and the date of that page, and that we have done none of them. The rule every section keeps: the cell out before the iron is on (R24, R30)."
+        sections:
+          - id: wireless
+            title: "The Wireless Module: what it takes"
+            brief: "First paragraph: we have not fitted one, and which steps rest on the wiki alone. One firmware for two boards (ESP32-S3 and ESP32-C3 SuperMini). The four connections. What you need. What it gives (settings/wireless-module) and what it costs (no wired SWD programmer on those pads while it is fitted)."
+            sources: [board:inside, wiki:Mod-ESP32-C3-Wireless-Module, wiki:Hardware-Mods, wiki:Supported-Devices, src:src/esp32/README.md, src:include/openosc/board/zt706s.hpp, release:v0.23.19]
+          - id: wireless-load
+            title: Load the module before it is wired
+            brief: "The module is loaded alone, by its own USB socket, before any wire is soldered: the release file for its chip, BOOT and RESET, the command; the README and the wiki disagree on the esptool version, and both are given. The default password. Never the module's own USB socket while it is wired to the instrument."
+            sources: [wiki:Mod-ESP32-C3-Wireless-Module, src:src/esp32/README.md, src:src/esp32/partitions.csv]
+          - id: wireless-holes
+            title: The four holes for the module
+            brief: "Where the holes are on our board (a picture of 4167 with marks), the print in two boxes that are not paired, which hole is which (board.inside.measured.ground_hole, else the printed order as print and not checked), what VIN carries (holes_v_on and holes_v_off, else the sources' figures side by side as disagreeing), and how the reader measures their own (opening/live)."
+            sources: [board:inside, wiki:Mod-ESP32-C3-Wireless-Module, src:src/esp32/README.md, src:include/openosc/power/battery.hpp]
+          - id: wireless-fit
+            title: Solder the module in, and check it
+            brief: "The cell out before the iron is switched on, and why. Try the module in place with the back on before any solder. The four joints for the ESP32-S3 and for the ESP32-C3. A bridge between VIN and GND, checked on ohms before the cell goes in. Insulation. The first switch-on, Power, and what each status means."
+            sources: [board:inside, wiki:Mod-ESP32-C3-Wireless-Module, wiki:Hardware-Mods, src:src/esp32/README.md, src:src/application/companion/menu.cpp, locales/en.json]
+          - id: wireless-pins
+            title: What the module does with the two leads
+            brief: "The two pins as a link (every module) and as a programmer (readout protection level 0 only). The panel's second row as the test (board.inside.measured.wireless_swd_row). The programmer can rewrite the unit's own calibration block, and why that matters. How to get the pads back."
+            sources: [board:inside, src:src/esp32/README.md, src:src/application/companion/uart.cpp, src:src/application/companion/menu.cpp, src:src/application/companion/link.cpp, wiki:Installation, wiki:Memory-and-Flash-Layout, locales/en.json]
+          - id: charger
+            title: A charger that stops at 4.2 V
+            brief: "From wiki:Mod-Battery-Charger, in our words and complete enough to work from (R33): why (a cell specified for 4.20 V needs a charger that stops there), the two versions of the charger and how they differ, where the part marked 4086B sits on our board (by photograph), how the reader finds out which kind their board charges to (opening/cell-choice), the change as the source gives it and the work the source leaves open, and the check afterwards. The project calls it work in progress; we have not done it."
+            sources: [board:inside, wiki:Mod-Battery-Charger, wiki:Hardware-Mods, src:include/openosc/power/battery.hpp]
+          - id: flash
+            title: A larger storage chip
+            brief: "From wiki:Mod-Larger-NOR-Flash, in our words and complete enough to work from (R33): what the chip holds and what stays in the processor, which chips the firmware accepts (the makers by JEDEC ID, 4 KiB sector erase, SFDP, 4-byte addressing above 16 MiB), where the storage chip sits on our board (by photograph), what to copy off first, and Recovery's FORMAT EXTERNAL DISK afterwards. The project is testing a 64 MB chip; we have not done it."
+            sources: [board:inside, board:observed, wiki:Mod-Larger-NOR-Flash, wiki:Hardware-Mods, wiki:Recovery, wiki:Files-on-the-Device]
 
   - title: When something goes wrong
     chapters:
@@ -451,6 +496,39 @@ parts:
         sections:
           - {id: symptoms, title: Symptoms and fixes, brief: "A table from symptom to cause to fix, grouped by instrument, each fix linking to the section that explains it.", sources: [wiki:Troubleshooting, wiki:FAQ], open: ["No cause is given for the power-off when the button is released, and the OpenOSC documentation gives only the fix. The Factory calibration unavailable row goes no further than the wiki. The INVALID reading row uses the firmware comment in meter.hpp, not a screen.", "The ZT-703S file-name row comes from wiki:Troubleshooting only: the ZT-703S manual does not mention boot version 1.0.15."]}
           - {id: recovery-screens, title: Recovery, brief: "Each Recovery menu item and message.", sources: [wiki:Recovery], open: ["Recovery cannot be pictured in the emulator. Every item, message and key comes from the literals in src/recovery and src/update, not from a screen; the wiki screenshots were not used.", "wiki:Recovery gives FAT VOLUME OR DIRECTORIES NOT READY for a backup failure; that text is not in the firmware and is left out. Its NOT ENOUGH SPACE figure is about 130 KiB; the firmware needs 128 KiB plus 8 KiB.", "REPAIR ON PC REQUIRED: the sources do not say how the repair is done on a computer.", "The FORMAT INTERRUPTED line and the journal are from src/storage/block_journal.cpp and README.md; neither was tried on an instrument.", "The failed-copy paragraph (0.23.20) is read from vendor/usb/Class/MSC/Src/usbd_msc_bot.c and the release note; no write was interrupted on an instrument."]}
+
+      - id: faults
+        title: Finding a fault with a second instrument
+        boards: [zt706s]
+        sections:
+          - id: order
+            title: Two instruments, and the order of work
+            brief: "Which instrument is the tool and which the unit. What the good one gives: its cell, the 1 kHz reference, the generator's sine, its meter. The order: outside first with the case closed, power, is the processor running, one function at a time, only then the board. No step rests on a link."
+            sources: [board:observed, src:include/openosc/power/battery.hpp, src:include/openosc/generator/waveform.hpp]
+          - id: power
+            title: Power, start and charging
+            brief: "Dead, goes off, a gauge that differs from the cell, charging: each symptom with its check, the good instrument's function and a known-good value stated by the firmware, the board file, or a comparison with the good instrument."
+            sources: [board:inside, src:include/openosc/power/battery.hpp, src:src/ui/components/battery_indicator.cpp, src:src/application/power_policy.cpp, wiki:Mod-Battery-Charger]
+          - id: alive
+            title: Is the processor running?
+            brief: "Recovery as the test that does not depend on the performance profile; the display, the keys, the storage page and the computer, each with its check."
+            sources: [board:observed, src:src/recovery/controller.cpp, src:src/platform/power.cpp, src:src/platform/input.cpp, wiki:Troubleshooting]
+          - id: meter
+            title: The multimeter
+            brief: "The same source into both meters; a meter chip that does not answer and the firmware's own watchdog; the current jacks and the fuses, with our two readings as seen once."
+            sources: [board:inside, src:src/acquisition/frontend.cpp, src:include/openosc/measurement/dmm/link_watchdog.hpp]
+          - id: scope
+            title: The oscilloscope
+            brief: "The good instrument's 1 kHz reference into each channel in turn; two oscilloscopes on one source."
+            sources: [board:observed, src:src/acquisition/frontend.cpp, src:include/openosc/generator/waveform.hpp]
+          - id: generator
+            title: The generator
+            brief: "The unit's terminals on the good instrument's oscilloscope; what SENDING, NO ACK and OUTPUT ERROR mean."
+            sources: [board:observed, src:src/ui/screens/generator_screen.cpp, src:src/generator/module_link.cpp, docs/AWG.md]
+          - id: board
+            title: On the open board
+            brief: "What can be checked with the back off: the fuses and the current path by ohms with the cell out, from board.inside.measured as each reading comes; what is not yet measured is named as such. The method is opening/live."
+            sources: [board:inside]
 
   - title: Reference
     chapters:
