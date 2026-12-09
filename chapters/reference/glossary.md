@@ -135,6 +135,9 @@ control word
 core clock
 :   The clock of the processor's main core. The other clocks are divided from it. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+Continuity
+:   A path of low resistance between two points. The meter beeps when the resistance between its tips is below a threshold, so a beep means a path, and silence means a break or a resistance too high to beep. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
+
 CRC32
 :   A checksum: a short number computed from a file, so that a copy which differs from the original shows up. Recovery uses it to see that the file is complete. {{ ref("install/firmware", "Step 2: install the firmware") }}
 
@@ -291,6 +294,9 @@ HSE
 hysteresis
 :   A margin built into a comparison: the level must move past a second, different level before the output changes, so a value near the edge does not flicker. {{ ref("faults/power", "Power, start and charging") }}
 {% endif %}
+Inner resistance
+:   The resistance inside a source, which the current passes through whatever you connect to it. It is why a battery's voltage sags when it delivers a large current. {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
+
 Isolated
 :   Two things are isolated when no current can pass directly between them. This instrument's measurement side and its USB side are not. {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}
 
@@ -363,8 +369,11 @@ Offset
 Ohm
 :   The unit of resistance, written Ω (the Greek letter omega). {{ ref("dmm-first/resistor", "Measure a resistor") }}
 
+Ohm's law
+:   For a resistor, the voltage across it is the current through it times its resistance: V = I × R, which also reads I = V ÷ R and R = V ÷ I. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
+
 Open
-:   A break: no path for the current to follow. {{ ref("dmm-first/continuity", "Find a broken wire") }}
+:   A break: no path for the current to follow. An open circuit is a circuit with a break in it. {{ ref("dmm-first/continuity", "Find a broken wire") }} {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
 
 {% if board.inside is defined %}
 
@@ -476,6 +485,9 @@ reset
 RGB565
 :   A way of storing one pixel's colour in 16 bits: five for red, six for green and five for blue. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+Resistance
+:   How hard a path makes it for current to flow, measured in ohms. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
+
 RMS
 :   Root mean square. For a steady DC voltage it is the size of the voltage, without its sign. For an AC voltage it is the steady voltage that heats the same resistor just as much. {{ ref("dmm-functions/ac-voltage", "AC voltage") }}
 
@@ -528,7 +540,7 @@ shift clock
 :   The clock line of a serial bus. It sets the moment at which each bit is moved. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
 Short
-:   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }}
+:   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }} {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
 
 {% if board.inside is defined %}
 
