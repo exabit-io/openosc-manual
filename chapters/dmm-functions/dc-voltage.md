@@ -97,4 +97,4 @@ connect. Write down both readings. Then lift both probes, swap their connections
   {{ ref("dmm-first/battery#check", "Measure a battery") }}.
 
 For the same measurement with AC supplies, see {{ ref("dmm-functions/ac-voltage", "AC voltage") }}. For small voltages,
-below the top of the millivolt range, see {{ ref("dmm-functions/millivolts", "Millivolts") }}.
+below the top of the millivolt range, see {{ ref("dmm-functions/millivolts", "Millivolts") }}. To see what one part of a running circuit takes, read the voltage across just that part: {{ ref("dmm-functions/across", "The voltage across one part") }}.

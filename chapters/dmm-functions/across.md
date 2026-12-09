@@ -13,7 +13,7 @@ A resistor passes a current in proportion to the voltage across it. Divide the v
 
 **You need:** the {{ board.label }} with its two leads, and a running circuit with a resistor of known value. The example is {{ ref("practice/led", "An LED and its resistor") }}: a {{ c.battery }} battery, a {{ c.resistor }} resistor, R1, and a red LED.
 
-1. Build the circuit as in {{ ref("practice/led", "Build it") }}, with one change: put a jumper wire between rows B and C, where the book leaves a gap, and connect the battery last. The LED lights.
+1. Build the circuit as in {{ ref("practice/led", "Build it") }}, with one change: put a jumper wire between rows B and C, where those steps leave a gap for the meter, and connect the battery last. The LED lights.
 2. With both leads lifted, select DC volts and check its three signs, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, steps 2 and 3.
 3. Touch the black lead to row B, the end of R1 that leads to the LED, and then the red lead to row A, its end toward the battery's red wire.
 4. Read the number. Lift both leads.
@@ -26,7 +26,7 @@ A minus sign means the red lead is on the lower end: swap the leads ({{ ref("dmm
 
 The parts in one loop share the source's voltage between them, and the same current passes through all of them. A fault shows as a drop in the wrong place.
 
-- **A part that should conduct and does not.** It is open. No current flows round the loop, so the other parts read 0 V, and the whole voltage stands across the open part. In the LED circuit a broken R1 reads {{ c.battery }} across itself while the LED stays dark and reads 0 V.
+- **A part that should conduct and does not.** It is open. No current flows round the loop, so the other parts read 0 V, and the whole voltage stands across the open part. In the LED circuit a broken R1 reads most of the battery's {{ c.battery }} across itself, while the LED stays dark and reads 0 V. Not quite all of it: the meter itself passes a tiny current through the LED, and the LED takes a little voltage even then.
 - **A shorted part.** None of the voltage stands across it, and the rest take more. A shorted LED reads 0 V, and R1 takes the whole {{ c.battery }}.
 - **0 V across a part is not always a short.** It also means that no current passes at all, because the source is dead or the loop is broken somewhere else. Read the source first.
 
