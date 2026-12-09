@@ -63,3 +63,36 @@ datasheets:
       thres_5v:  {text: "3.3 V typical (2.4 V to 4.2 V)", page: 5, condition: "a 5 V supply, 25 °C"}
       trig_5v:   {text: "1.67 V typical (1.1 V to 2.2 V)", page: 5, condition: "a 5 V supply, 25 °C"}
       disch_on:  {text: "0.15 V typical, 0.4 V at most", page: 5, condition: "a 5 V supply, 8 mA"}
+      vi_max:    {text: "the supply voltage", page: 4, condition: "absolute maximum, the input pins CONT, RESET, THRES and TRIG"}
+  # From course writer 2, 2026-12-09, each fetched from the maker's own site.
+  tlhg540:
+    document: "Vishay Semiconductors, TLHR540., TLHY540., TLHG540., High Efficiency LED, 5 mm Tinted Diffused Package, document 83012, Rev. 2.6, 09-Sep-2022"
+    url: https://www.vishay.com/docs/83012/tlhg540.pdf
+    figures:
+      vf_red:    {text: "2 V typical, 3 V at most", page: 2, condition: "20 mA, red (TLHR5400)"}
+      vf_yellow: {text: "2.4 V typical, 3 V at most", page: 2, condition: "20 mA, yellow (TLHY5400)"}
+      vf_green:  {text: "2.4 V typical, 3 V at most", page: 3, condition: "20 mA, green (TLHG5400)"}
+      if_max:    {text: "30 mA", page: 2, condition: "absolute maximum forward current, ambient up to 65 °C"}
+      vr_max:    {text: "6 V", page: 2, condition: "absolute maximum reverse voltage"}
+  bpw34:
+    document: "Vishay Semiconductors, BPW34, BPW34S, Silicon PIN Photodiode, document 81521, Rev. 2.1, 23-Aug-11"
+    url: https://www.vishay.com/docs/81521/bpw34.pdf
+    figures:
+      vr_max:    {text: "60 V", page: 1, condition: "absolute maximum reverse voltage"}
+      spectral_range: {text: "430 nm to 1100 nm", page: 2, condition: "range of spectral bandwidth"}
+  bpw77n:
+    document: "Vishay Semiconductors, BPW77NA, BPW77NB, Silicon NPN Phototransistor, document 81527, Rev. 1.5, 08-Sep-08"
+    url: https://www.vishay.com/docs/81527/bpw77n.pdf
+    figures:
+      vceo_max:  {text: "70 V", page: 1, condition: "absolute maximum collector to emitter"}
+      ica_a:     {text: "7.5 mA at least", page: 2, condition: "BPW77NA; 1 mW/cm² at 950 nm, 5 V collector to emitter"}
+      ica_b:     {text: "10 mA at least", page: 2, condition: "BPW77NB; the same condition"}
+      angle:     {text: "±10°", page: 1, condition: "angle of half sensitivity"}
+  tsop382:
+    document: "Vishay Semiconductors, TSOP382.., TSOP384.., IR Receiver Modules for Remote Control Systems, document 82491, Rev. 2.1, 27-May-2025"
+    url: https://www.vishay.com/docs/82491/tsop382.pdf
+    figures:
+      pins:      {text: "1 OUT, 2 GND, 3 VS", page: 2, condition: "TSOP382 and TSOP384"}
+      vs_rec:    {text: "2.0 V to 5.5 V", page: 1, condition: "supply voltage, as the features give it"}
+      vs_max:    {text: "−0.3 V to +6 V", page: 2, condition: "absolute maximum supply voltage"}
+

@@ -86,3 +86,7 @@ examples:
   ds-atmega328p:   {kind: datasheet, datasheet: atmega328p}
   ds-lm358:        {kind: datasheet, datasheet: lm358}
   ds-ne555:        {kind: datasheet, datasheet: ne555}
+  ds-tlhg540:      {kind: datasheet, datasheet: tlhg540}
+  ds-bpw34:        {kind: datasheet, datasheet: bpw34}
+  ds-bpw77n:       {kind: datasheet, datasheet: bpw77n}
+  ds-tsop382:      {kind: datasheet, datasheet: tsop382}
