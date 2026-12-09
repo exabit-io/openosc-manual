@@ -58,7 +58,7 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
    {{ ref("scope-trigger/edge", "Set up an edge trigger") }}.
 3. Look at channel 1 first. It is the reduced signal, the wave going into pin 3. Read its peak-to-peak height, as in
    {{ ref("scope-measure/readouts", "Choose the readouts") }}, and adjust the generator while you read it, until it is
-   about {{ c.ch1_target }} peak to peak; a little over is harmless.
+   about {{ c.ch1_target }} peak to peak; it need not be exact.
    {% if board.id == "zt703s" %}The ZT-703S has no amplitude knob: change the profile or set Custom codes. If you
    cannot get close, use the figure channel 1 reads. If a wave runs off the grid, give its channel more volts per
    division.
