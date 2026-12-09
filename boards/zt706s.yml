@@ -129,6 +129,7 @@ observed:
   # The owner, 2026-12-09, one ZT-706S that its About page gives as OpenOSC 0.23.19: screenshots that the
   # instrument saved itself (hold HOLD), read off its drive. Seen once each.
   on_firmware: "0.23.19"                         # Settings > Device > About, first line: "OpenOSC 0.23.19"
+  about_board_line: "ZT706S / STM32H7B0"         # the same page, second line
   generator_screen:
     card_lit_when_opened: "Frequency"            # the card above F2, after switching on and holding MODE; nothing else pressed
     preview_line: "Amplitude 3.0 V, module nominal"
@@ -181,6 +182,93 @@ probe:                                           # leaflet "P2000 1X&10X Oscillo
   combination: >-                                # the leaflet's own words
     The measurement category of a combination of a PROBE ASSEMBLY and an accessory (an auxiliary to the
     measurement) is the lower of the measurement categories of the PROBE ASSEMBLY and of the accessory.
+# What is inside the case: read off the owner's photographs of one ZT-706S that the owner took apart
+# (2026-12-08, 92 photographs) and the owner's account of taking it apart (2026-12-09). ONE instrument, main
+# board marked V2.7: another unit, or another board revision, may differ, and the text says so. A marking
+# is written as it is printed on the part. What a part IS, beyond its marking, is in `known_from`. Nothing
+# here was measured, and nothing inside was powered or probed. The originals stay with the owner (they
+# carry the place they were taken); the manual prints only pictures made from them by tools/photos.py.
+inside:
+  seen: "one ZT-706S that its owner took apart in December 2026"
+  board:
+    revision: "V2.7"                             # printed beside the pads marked TMS TCK VIN GND
+    date_code: "2625"                            # printed under the board maker's mark, with "94V0"
+  case:
+    back_screws: 4                               # they hold the back half; loosened, they stay in it
+    back_screws_stay: true                       # the owner: the plastic holds on to them, they are not true captive screws
+    clips: 2                                     # the owner: two plastic clips at mid-length hold the halves together
+    clip_tool: "a plastic opening pick"          # the owner used a triangular plastic pick (in the photographs)
+    board_screws: 6                              # black, in three pairs: top, middle and bottom of the board
+    terminal_screws: 4                           # one through the metal tab of each meter jack
+    loose_parts:                                 # what comes free when the board is lifted out of the front half
+      - "the rubber cover of the USB socket and the generator terminals"
+      - "the frame around the two oscilloscope sockets"
+      - "the rubber keypad, in one piece"
+      - "the clear window in front of the display"
+      - "two black frames that the display sits in"
+    # The owner: the frame that holds the clear window has locating holes, and they point to the bottom of
+    # the instrument (toward the jacks). Some of the photographs show it the other way round.
+    window_frame_holes_toward: "the meter jacks"
+  cell:
+    count: 1
+    size: "18650"
+    marking: "ICR18650-3400mAh 3.7V 12.58Wh"     # printed on the cell's blue sleeve
+    maker_marking: "YANNAI YN26F01"
+    negative_end: "the spring, at the end nearest the meter jacks"   # the minus sign on the sleeve is at the spring
+    positive_mark: "a + printed on the board at the other end of the holder"
+    length_mm: null                              # not measured yet: asked of the owner (a protected cell is longer)
+  # The two fuses, each in a pair of clips on the battery side of the board, beside the meter jacks.
+  # Where each one sits was traced on the photographs from the copper between the jacks and the clips.
+  fuses:
+    a_jack:
+      marking: "10A 250V"
+      maker_marking: "BFC"
+      approval_mark: "the UL recognized-component mark for Canada and the US"
+      body: "white ceramic"
+      place: "lying along the bottom edge of the board, below the mA jack"
+    ma_jack:
+      marking: "600mA 250V"
+      body: "white ceramic"
+      place: "standing along the right edge of the board, above the 10A jack"
+    place_checked: false                         # traced on photographs; the owner has not confirmed which is which
+    size_mm: null                                # length and diameter not measured yet: asked of the owner
+    speed_marking: null                          # no letter for the speed was read on either cap; the back says QUICK ACTING
+    breaking_capacity: null                      # not marked where the photographs show the caps: unknown
+  # Parts whose marking was read on a photograph. `marking` is what is printed; `known_from` says what
+  # else is known and where from. No data sheet was copied.
+  parts:
+    meter_chip:      {marking: "DTM0660L", side: battery, beside: "a 4.000 MHz crystal"}
+    meter_memory:    {marking: "HE24C02", side: battery}
+    relay:           {marking: "OMRON G6KU-2F-Y 2.4 VDC", side: battery}
+    charger:
+      marking: "4086B"                           # an 8-lead part with its maker's mark and "2503"
+      side: battery
+      # wiki: Mod-Battery-Charger (marked work in progress there): "ME4086BSPG (ME4086B) | ESOP-8 | 4.35 V" and
+      # "A Li-ion cell specified for 4.20 V requires a charger with a matching regulation voltage."
+      known_from: "the OpenOSC wiki's page about the charger"
+      wiki_charge_voltage: "4.35 V"
+      wiki_other_variant: "4.20 V"
+    generator_chip:  {marking: "AG32VF303KCU6", side: display, beside: "an 8.000 MHz crystal and pads marked NRST, BOOT, TX and RX"}
+    display_cable:   {marking: "XX035009SBI0 V2", side: display}
+    processor:
+      marking: null                              # 100 leads, the top of the package ground or etched blank
+      side: display
+      beside: "a 25.000 MHz crystal"
+      # openosc/boards/zt706s.json: "mcu": "stm32h7b0vbt6"; platformio.ini: -DSTM32H7B0xx, -DHSE_VALUE=25000000U.
+      # The owner's instrument, Settings > Device > About (its own screenshot, 2026-12-09): "ZT706S / STM32H7B0".
+      known_from: "the firmware is built for an STM32H7B0 with a 25 MHz crystal, and the About page of the owner's instrument reads ZT706S / STM32H7B0"
+    unmarked_battery_side:
+      - {leads: 8,  beside: "the board revision V2.7"}
+      - {leads: 16, beside: "the pads marked TMS TCK VIN GND"}
+      - {leads: 16, beside: "the other 16-lead part"}
+  unmarked_chips: 4                              # the owner's count; the four above
+  shields: 2                                     # soldered metal covers, one on each side; nobody has looked under them
+  # wiki: Mod-FPGA-and-Fast-ADC: "one dual-channel 8-bit ADC, the MXT2088"; wiki: Supported-Devices and
+  # Mod-Larger-NOR-Flash: "16 MiB external Flash", a SPI NOR chip. Neither was seen by its marking.
+  named_by_wiki_not_seen: ["MXT2088", "a 16 MiB SPI NOR flash chip"]
+  pads:
+    battery_side: ["TMS", "TCK", "VIN", "GND"]
+    display_side: ["NRST", "BOOT", "TX", "RX", "3V", "GND", "TMS", "TCK"]
 box:                                             # specification table on the box, column "DUAL CHANNEL 50MHz WITH VFC"
   counts: 66000
   bandwidth: 50M
