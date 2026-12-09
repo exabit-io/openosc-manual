@@ -344,9 +344,9 @@ parts:
         sources: [.team/METHOD.md]
         sections:
           - {id: numbers, title: "Numbers, units and how exact a reading is", brief: "The units the instrument shows; the prefixes from pico to mega as powers of ten; a letter for the decimal point; tolerance; how exact a reading is (counts, the accuracy figure). Brief: job9/BRIEFS-A.md.", sources: [physics: SI units and prefixes], read: []}
+          - {id: drawings, title: "How a circuit drawing is read", brief: "A drawing shows connections, not places: lines, joints, symbols, names, the supply and the ground; following a drawing on the breadboard. Grown from the subsection moved out of practice/building. Brief: job9/BRIEFS-A.md.", sources: [circuits/circuits.yml (symbols), tools/circuits.py (draw_symbols)], read: []}
           - {id: voltage, title: "Voltage: a difference between two points", brief: "Voltage exists between two points; polarity; the common point that every reading starts from, and why one lead stays there. Brief: job9/BRIEFS-A.md.", sources: [physics: potential difference], read: []}
           - {id: resistance, title: "Resistance and Ohm's law", brief: "Resistance, continuity and an open path as ideas; Ohm's law worked; why resistance is measured with the power off. Brief: job9/BRIEFS-A.md.", sources: [physics: Ohm's law], read: []}
-          - {id: drawings, title: "How a circuit drawing is read", brief: "A drawing shows connections, not places: lines, joints, symbols, names, the supply and the ground; following a drawing on the breadboard. Grown from the subsection moved out of practice/building. Brief: job9/BRIEFS-A.md.", sources: [circuits/circuits.yml (symbols), tools/circuits.py (draw_symbols)], read: []}
           - {id: short-open, title: "A short circuit and an open circuit", brief: "A short and an open, what each does to current and voltage, why a lithium cell makes a short dangerous, how the meter shows each. Brief: job9/BRIEFS-A.md.", sources: [physics: Ohm's law], read: []}
       - id: parts
         title: Parts one kind at a time
