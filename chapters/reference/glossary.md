@@ -282,6 +282,9 @@ exposed-pad package
 EXTI
 :   External interrupt: a lead set so that a change on it makes the processor stop what it is doing and run a short routine at once. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+Doping
+:   Adding a trace of another element to silicon, so that it carries current by electrons (n-type) or by holes (p-type). {{ ref("semiconductors/what", "What a semiconductor is") }}
+
 Duty
 :   The width of a pulse as a share of its period: width ÷ period. {{ ref("signals/pulses", "A pulse and its four numbers") }}
 
@@ -383,6 +386,9 @@ HSE
 hysteresis
 :   A margin built into a comparison: the level must move past a second, different level before the output changes, so a value near the edge does not flicker. {{ ref("faults/power", "Power, start and charging") }}
 {% endif %}
+Hole
+:   A gap in silicon where an electron is missing. A neighbouring electron can step into it, so the hole moves the other way, as if it were a positive charge. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
 Impedance
 :   The opposition a part gives to a signal that changes, measured in ohms. A speaker's impedance is written in ohms. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
 
@@ -501,6 +507,9 @@ NOR flash
 
 NRST
 :   The processor's reset lead. A low level on it restarts the processor. {{ ref("mods/wireless-programmer", "The module's other wires") }}
+n-type
+:   Silicon doped to carry current by spare electrons. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
 Nano
 :   The prefix n, 10⁻⁹, a thousandth of a micro: 1000 nF is 1 µF. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
@@ -547,6 +556,12 @@ Oscillator
 
 Output
 :   A pin the chip sets and drives, high or low. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
+p-n junction
+:   The place where p-type silicon meets n-type in one crystal. It passes current from p to n once its forward voltage is reached, and almost none the other way. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
+p-type
+:   Silicon doped to carry current by holes. {{ ref("semiconductors/what", "What a semiconductor is") }}
 
 {% if board.inside is defined %}
 
@@ -761,6 +776,9 @@ serial link
 Serial port
 :   The name a computer gives to a USB link that sends data one bit after another. On Linux a name such as /dev/ttyACM0, on Windows COM3. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
 {% endif %}
+Semiconductor
+:   A material that carries less current than a conductor and more than an insulator, and whose current can be controlled. Silicon is the one in diodes, transistors and chips. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
 Series
 :   Measuring in series means the meter sits in the path of the current, like a link added to a chain. {{ ref("safety/current-jacks", "The current jacks") }}
 
