@@ -600,6 +600,10 @@ parts:
             title: On the open board
             brief: "What can be checked with the back off: the fuses and the current path by ohms with the cell out, from board.inside.measured as each reading comes; what is not yet measured is named as such. The method is opening/live."
             sources: [board:inside]
+          - id: board-path
+            title: The current path at the jack end
+            brief: "The joints from each current jack to its fuse and from the fuses to COM: traced on photographs, then read with a second meter with the cell out (board.inside.measured), with the picture board-points and a table to read against the good instrument."
+            sources: [board:inside]
           - id: board-parts
             title: "The fuses and a diode, on the open board"
             brief: "The fuses by ohms with the cell out, with our two readings as seen once and what matters; the diode test across the part printed SS34 as a known-good value."

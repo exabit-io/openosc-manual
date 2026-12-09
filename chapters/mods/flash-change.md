@@ -25,7 +25,7 @@ A reader can find the chip by continuity, with the cell out and the instrument s
 ohms, and check the continuity from each of those four leads to each lead of an eight-lead part on the board. A part
 whose leads join those four processor leads is the chip, or the candidate for it. That is the method. We have not done
 it, and we have not measured any of these connections. Check the meter and its leads first on a pair you know is joined: the two clips of an intact fuse, as
-{{ ref("faults/board", "On the open board") }} describes. A reading of next to nothing there shows that the meter, its
+{{ ref("faults/board-parts", "The fuses and a diode, on the open board") }} describes. A reading of next to nothing there shows that the meter, its
 leads and your way of holding them work; no reading there means the fault is in the meter or the leads, not the board.
 {% else %}
 We have not opened a ZT-703S, so we do not say where its storage chip sits, nor how to find it on the board. The steps
