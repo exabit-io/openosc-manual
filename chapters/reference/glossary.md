@@ -138,6 +138,9 @@ core clock
 Continuity
 :   A path of low resistance between two points. The meter beeps when the resistance between its tips is below a threshold, so a beep means a path, and silence means a break or a resistance too high to beep. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
 
+Common point
+:   The point in a circuit that voltages are counted from, and the one the black lead stays on. It is also called ground or 0 V. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+
 CRC32
 :   A checksum: a short number computed from a file, so that a copy which differs from the original shows up. Recovery uses it to see that the file is complete. {{ ref("install/firmware", "Step 2: install the firmware") }}
 
@@ -413,6 +416,9 @@ Pin
 Plated hole
 :   A hole in a board whose wall is coated with metal, so that copper on one side connects to copper on the other. {{ ref("mods/wireless-holes", "Where they are") }}
 {% endif %}
+Polarity
+:   The direction of a difference: which of two points is the higher. Reverse the leads of a voltage reading and the size stays the same while the sign changes. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+
 PNG
 :   A picture format that keeps every pixel exactly, so a screenshot is never blurred by saving. {{ ref("files/screenshots", "Screenshots") }}
 
@@ -637,6 +643,8 @@ Volt
 
 Wi-Fi
 :   A radio standard for wireless computer networks. The module uses it to make a network of its own, or to join yours. {{ ref("mods/wireless", "What it is and what it gives") }}
+Voltage
+:   The push that drives a current between two points. It exists only between two points, and it is measured as their difference, in volts. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
 
 X1 and X10
 :   The two positions of the probe's switch. In X1 the probe passes the signal as it is. In X10 it makes the signal one tenth as large before it reaches the input. {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}
