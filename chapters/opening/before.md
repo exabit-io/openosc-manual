@@ -9,7 +9,7 @@ in {{ ref("safety/battery", "Battery and charging") }}, which says what to do wi
 
 {{ photo("inside-parts-laid-out", "Parts of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", laid out on white paper, without the front half and the keypad.") }}
 
-The marks, from left to right:
+The marks:
 
 - Mark 1 is the circuit board, battery side, with the cell holder empty.
 - Mark 2 is the back half of the case, inside up.
@@ -17,7 +17,7 @@ The marks, from left to right:
 - Mark 4 is the clear window.
 - Mark 5 is the tilt stand, which comes off the back.
 - Mark 6 is the rubber cover of the USB socket and the generator's terminals. Its printed symbols are upside down in the picture.
-- Mark 7 is the {{ board.inside.case.board_screws }} black board screws, {{ board.inside.case.driver_inside }}, in three pairs.
+- Mark 7 is the {{ board.inside.case.board_screws }} black board screws, {{ board.inside.case.driver_inside }}, in {{ board.inside.case.board_screw_pairs | length }} pairs.
 - Mark 8 is the frame around the two oscilloscope sockets.
 - Mark 9 is the {{ board.inside.case.terminal_screws }} terminal screws with their washers. By the owner's account they hold the meter's terminal leads to the board.
 - Mark 10 is the flat slotted part. What it does is not yet known.
@@ -25,7 +25,7 @@ The marks, from left to right:
 
 **What you need.**
 
-- Screwdrivers: a {{ board.inside.case.driver_case }} for the four case screws, and a {{ board.inside.case.driver_inside }} for
+- Screwdrivers: a {{ board.inside.case.driver_case }} for the {{ board.inside.case.back_screws }} case screws, and a {{ board.inside.case.driver_inside }} for
   the screws inside the case. Check that the bit fits the screw head before you turn it, and stop if it slips.
 - {{ board.inside.case.clip_tool | capitalize }}. The owner used a triangular one.
 - A tray, a dish or a cloth for the screws, so that none is lost. The back has {{ board.inside.case.back_screws }} screws, the
@@ -34,8 +34,8 @@ The marks, from left to right:
 
 {{ photo("inside-tools-and-halves", "The tools the owner used on one ZT-706S, board marked " ~ board.inside.board.revision ~ ": the plastic pick and two small screwdrivers, with the two halves of the case beside them.") }}
 
-Mark 1 is the plastic pick, the one in the list above. Mark 2 is the two small screwdrivers. The owner used a PH1 for the
-screws inside and a PH2 for the case screws; which of the two is which is not recorded. All the screws are
+Mark 1 is the plastic pick, the one in the list above. Mark 2 is the two small screwdrivers. The owner used a {{ board.inside.case.driver_inside }} for the
+screws inside and a {{ board.inside.case.driver_case }} for the case screws; which of the two is which is not recorded. All the screws are
 {{ board.inside.case.screw_head }}, by the owner's word.
 
 **The rule every procedure starts with.** Each procedure in this part begins the same way:
