@@ -40,6 +40,9 @@ The generator keeps its output running while you look at the other screens. This
 
 {% if board.id == "zt706s" %}
 {{ shot("generator-screen-706", "The generator screen with the output off, made on a computer with Wave selected. The sine preview line reads Amplitude 3.0 V, module nominal.") }}
+
+{{ photo("instrument-generator-opened", "The generator screen as one ZT-706S running OpenOSC 0.23.19 showed it after it was opened, with nothing else pressed: the Frequency card is lit. The picture above was made on a computer with Wave selected.") }}
+
 {% endif %}{% if board.id == "zt703s" %}
 {{ shot("generator-screen-703", "The generator screen with the output off, made on a computer with Wave selected. The sine preview line reads DAC 600-3600, factory label 2.5V.") }}
 {% endif %}

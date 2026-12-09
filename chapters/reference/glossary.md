@@ -1,5 +1,10 @@
-{#! sources: jargon boxes of every chapter !#}
+{#! sources: jargon boxes of every chapter; board:inside !#}
 Every term this manual explains in a box, in alphabetical order. Each term links to the section where it is explained.
+
+{% if board.inside is defined %}
+18650
+:   A size code printed on a cylindrical cell. {{ ref("opening/cell", "Replace the cell") }}
+{% endif %}
 
 AC
 :   Short for alternating current: a current that changes direction many times a second, like the mains. An AC voltage changes its polarity in the same way. {{ ref("dmm-first/battery", "Measure a battery") }}
@@ -39,17 +44,42 @@ BMP
 Bootloader
 :   A small program that runs first when you switch something on, and decides what runs next. {{ ref("install/recovery", "Step 1: install Recovery") }}
 
+{% if board.inside is defined %}
+Breaking capacity
+:   The largest current a fuse can interrupt at its rated voltage. {{ ref("opening/fuse", "Replace a fuse") }}
+{% endif %}
+
 Bus
 :   The wire, or set of wires, that carries the data. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
 
 Cathode
 :   The lead of a diode at the end with the stripe. The name stays with the lead whichever way the diode is connected. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
 
+{% if board.inside is defined %}
+Cell
+:   One electrochemical unit that stores charge. A battery is one cell or several cells in a case. {{ ref("opening/cell", "Replace the cell") }}
+{% endif %}
+
+{% if board.inside is defined %}
+Charge voltage
+:   The voltage a charger holds a lithium cell at when the cell is full. Each cell has its own figure, given in its data sheet, and the charger has to match it. {{ ref("opening/cell", "Replace the cell") }}
+{% endif %}
+
 Cold junction
 :   The place where the probe's wires meet the instrument's own terminals. That point is also a junction of two metals, and it has a temperature too. {{ ref("dmm-functions/temperature", "Temperature") }}
 
 CRC32
 :   A checksum: a short number computed from a file, so that a copy which differs from the original shows up. Recovery uses it to see that the file is complete. {{ ref("install/firmware", "Step 2: install the firmware") }}
+
+{% if board.inside is defined %}
+Cross-head
+:   A screw head with a cross-shaped recess, also called Phillips. In this manual the screws of the instrument are called {{ board.inside.case.screw_head }}. {{ ref("opening/before", "Before you open it") }}
+{% endif %}
+
+{% if board.inside is defined %}
+Crystal
+:   A quartz part that vibrates at the frequency printed on it, and is used as a clock reference. Its marking gives the frequency. {{ ref("inside/parts", "What is on the board") }}
+{% endif %}
 
 Cutoff
 :   On a low-pass filter, the point where the gain has fallen by 3 dB, also called the −3 dB point. Below it the filter passes most of the signal. {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}
@@ -131,6 +161,11 @@ Isolated
 Live
 :   A point that has a voltage on it, measured from ground. {{ ref("safety/mains", "Mains electricity") }}
 
+{% if board.inside is defined %}
+Marking
+:   The text printed on a part. This manual writes a marking as it is printed, in quotes, and says what the part is beyond its marking only with its source. {{ ref("inside/parts", "What is on the board") }}
+{% endif %}
+
 Milli
 :   One thousandth: 1 V is 1000 mV, and 0.1234 V is 123.4 mV. {{ ref("dmm-functions/millivolts", "Millivolts") }}
 
@@ -150,6 +185,11 @@ Ohm
 
 Open
 :   A break: no path for the current to follow. {{ ref("dmm-first/continuity", "Find a broken wire") }}
+
+{% if board.inside is defined %}
+Pad
+:   A bare metal contact on a board, for a connection or a test. Some pads carry a printed label. {{ ref("inside/parts", "What is on the board") }}
+{% endif %}
 
 Panel
 :   The menu that opens with a short press of {{ key("MENU") }} on a screen. Settings is the menu for the whole instrument, and you open it by holding {{ key("MENU") }} on the oscilloscope, the multimeter or the generator screen. {{ ref("tour/panels", "How every menu works") }}
@@ -184,6 +224,11 @@ Protocol
 PWM
 :   Pulse-width modulation: a signal whose pulses are wider or narrower to set a level. {{ ref("settings/device/scope-calibration/hardware-zero-pwm", "Hardware zero (PWM)") }}
 
+{% if board.inside is defined %}
+Quick acting
+:   A fuse that opens soon after its rated current is passed. The speed is part of a fuse's rating. {{ ref("opening/fuse", "Replace a fuse") }}
+{% endif %}
+
 Record
 :   One capture: the block of samples the instrument took in one go. The picture on the screen is a record drawn as a wave. {{ ref("scope-first/run-stop", "Freeze and look") }}
 
@@ -214,6 +259,11 @@ Series
 SHA-256
 :   A checksum like CRC32: a short number computed from a file, so that a copy which differs from the original shows up. {{ ref("troubleshooting/recovery-screens", "Recovery") }}
 
+{% if board.inside is defined %}
+Shield
+:   A metal cover soldered over part of a board, to screen the parts under it. {{ ref("inside/parts", "What is on the board") }}
+{% endif %}
+
 Short
 :   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }}
 
@@ -230,6 +280,11 @@ Trigger
 
 Trigger level
 :   The voltage in the trigger rule. A small triangle at the right edge of the grid shows it. {{ ref("scope-trigger", "Making the picture stand still") }}
+
+{% if board.inside is defined %}
+Unmarked
+:   A part with no marking that could be read. A manual describes it by its leads and where it sits, and names it only with a source. {{ ref("inside/parts", "What is on the board") }}
+{% endif %}
 
 Volt
 :   The unit of voltage. {{ ref("dmm-functions/millivolts", "Millivolts") }}

@@ -48,6 +48,8 @@ On one ZT-706S running OpenOSC {{ board.observed.on_firmware }}, with the Run mo
 {{ says(board.observed.interleave_auto.run_mode) }} and channel 1 alone at 10 ns per division, the row read
 {{ says(board.observed.interleave_auto.row) }}.
 {% endif %}
+
+{{ photo("instrument-performance-auto-active", "The Performance page, page 1 of 2, as one ZT-706S running OpenOSC 0.23.19 showed it: a screenshot the instrument saved itself. Interleave CH1 reads Auto, active, with Run mode 280 MHz.") }}
 {% else %}
 interleave runs with a measured offset for the running profile. It reads `On, active uncal.` when interleave runs
 and that offset has not been measured yet. When a condition is missing, it reads `On, waits:` and names it, for
