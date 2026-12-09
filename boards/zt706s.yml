@@ -129,6 +129,13 @@ observed:
   # The owner, 2026-12-09, one ZT-706S that its About page gives as OpenOSC 0.23.19: screenshots that the
   # instrument saved itself (hold HOLD), read off its drive. Seen once each.
   on_firmware: "0.23.19"                         # Settings > Device > About, first line: "OpenOSC 0.23.19"
+  # The owner's photograph 4106 (2026-12-09) of the page Settings > Device > Storage on one ZT-706S. Which of
+  # the owner's two instruments it was, and its firmware at that moment, are not recorded. The JEDEC line is
+  # what the storage chip answers on its bus: it names no package on the board.
+  storage_page:
+    external_nor: "16 MiB"
+    jedec: "852018"
+    fat: "Mounted"
   about_board_line: "ZT706S / STM32H7B0"         # the same page, second line: a text of the build, not read from the chip
   generator_screen:
     card_lit_when_opened: "Frequency"            # the card above F2, after switching on and holding MODE; nothing else pressed
@@ -211,6 +218,11 @@ inside:
     top_pair_hidden_straight_on: true            # in 4015 the shield's corners hide the top pair
     terminal_screws: 4                           # one through the metal tab of each meter jack
     screw_head: "Phillips (cross-head)"          # the owner, 2026-12-09: "The screws are all Philips"
+    # The owner, 2026-12-09: "The Phillips size was PH1 for the internal screws and PH2 for the external case screws."
+    driver_case: "PH2"                           # the four screws of the back
+    driver_inside: "PH1"                         # the black board screws and the terminal screws
+    terminal_washers: 4                          # each terminal screw has a washer (the owner's photographs 4127, 4128)
+    stand_comes_off: true                        # the tilt stand, seen taken off the back (4113 to 4115)
     loose_parts:                                 # what comes free when the board is lifted out of the front half
       - "the rubber cover of the USB socket and the generator terminals"
       - "the frame around the two oscilloscope sockets"
@@ -227,6 +239,10 @@ inside:
     maker_marking: "YANNAI YN26F01"
     nominal_marking: "3.7V"                      # the voltage in that print; no charge voltage shows on the sleeve
     negative_end: "the spring, at the end nearest the meter jacks"   # the minus sign on the sleeve is at the spring
+    # The owner, 2026-12-09: "the plus (+) side faces up and the negative (-) side faces down. There is a cap
+    # with vent holes on the plus (+) side terminal." Up is the end with the oscilloscope sockets.
+    plus_end: "the end nearest the oscilloscope sockets"
+    plus_cap: "a cap with vent holes"
     positive_mark: "two + marks printed on the board at the other end of the holder"   # read on 4075 and 4020
     length_mm: null                              # not measured yet: asked of the owner (a protected cell is longer)
   # The two fuses, each in a pair of clips on the battery side of the board, beside the meter jacks.
@@ -242,7 +258,9 @@ inside:
       marking: "600mA 250V"
       body: "white ceramic"
       place: "standing along the right edge of the board, above the 10A jack"
-    place_checked: false                         # traced on photographs; the owner has not confirmed which is which
+    place_checked: true                          # the owner, 2026-12-09: "The bottom edge fuse is 10 A."
+    # The owner, the same day: "No other markings on the fuses other than what is already in the photographs."
+    owner_saw_no_other_marking: true
     size_mm: null                                # length and diameter not measured yet: asked of the owner
     speed_marking: null                          # no letter for the speed was read on either cap; the back says QUICK ACTING
     breaking_capacity: null                      # not marked where the photographs show the caps: unknown
