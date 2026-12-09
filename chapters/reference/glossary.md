@@ -235,7 +235,7 @@ Pretrigger
 
 {% if board.inside is defined %}
 Protected cell
-:   A cell with a small circuit under its sleeve that cuts the cell off when it is shorted, overcharged or run flat. It is a few millimetres longer than a bare cell. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
+:   A cell with a small circuit under its sleeve that cuts the cell off when it is shorted, overcharged or run flat. It is usually a little longer than a bare cell of the same size code. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
 {% endif %}
 
 Protocol
