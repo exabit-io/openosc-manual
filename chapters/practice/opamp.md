@@ -15,7 +15,7 @@ voltage and how a capacitor passes a wave and blocks the steady level.
 
 You also need both probes and the multimeter.
 
-The LM358 holds two op-amps; this circuit uses one. Leave the other safe, as step 6 of the build shows.
+The LM358 holds two op-amps; this circuit uses one. Tie off the other, as step 6 of the build shows.
 
 ### Build it
 
@@ -31,7 +31,7 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
    input row.
 5. Push **R2** from pin 1 to pin 2. Push **R1** from pin 2 to a free row, and **C2** from that row to the ground
    row, with its plus leg in R1's row.
-6. Leave the second op-amp safe: join pin 7 to pin 6, and join pin 5 to the bias row. Its output then follows
+6. Tie off the second op-amp: join pin 7 to pin 6, and join pin 5 to the bias row. Its output then follows
    its own input, which is held at the middle, so it sits still.
 7. Clip the channel 1 probe to the input row, where R5, R6 and C1 meet. Clip the channel 2 probe to pin 1.
    Clip **both** ground clips to the ground row, and connect the generator's ground there too.
