@@ -65,8 +65,8 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 5. Press {{ key("MODE") }} to get the multimeter, set it to DC volts as in
    {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}. Touch the red lead to pin 3, then to pin 1. The black lead
-   stays in the ground row. Both should read about {{ c.bias }}. Press {{ key("MODE") }} to go back to the
-   oscilloscope.
+   stays in the ground row. Both should read about {{ c.bias }}. Lift the leads and press {{ key("MODE") }} to go back
+   to the scope.
 6. Run a Bode plot as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The low end of the response is about
    {{ c.low_cutoff }}, so set Start below it. The top depends on which LM358 you have. Texas Instruments gives a
    typical gain-bandwidth of {{ c.gbw }} for its LM358 and {{ c.gbw_b }} for its LM358B: at this gain, a top of
@@ -85,7 +85,7 @@ that C2 reads close to 0 V.
 
 ### When it goes wrong
 
-For the DC volts readings below, set up the meter as in step 5 of Measure it, with the supplies on.
+For the DC volts readings below, set up the meter as in step 5 of Measure it, with the supplies on. Each time you have used the meter, lift its leads and press {{ key("MODE") }} to go back to the scope.
 
 - **The chip gets warm.** Take the battery off at once, and unclip the generator's signal lead. Do not touch the chip
   until it has cooled. Then follow "Before you change anything" above, and check that its notch is at the top and that
@@ -106,9 +106,9 @@ For the DC volts readings below, set up the meter as in step 5 of Measure it, wi
 
 ::: {.callout .try}
 Take the battery off and unclip the generator's signal lead, and empty C2 as under "Before you change anything"
-above. Replace R2 with a plain wire, check the circuit, then connect both again. The op-amp now copies its input at
-the same size, which is how a follower works.
-Look at channel 2 against channel 1.
+above. Replace R2 with a plain wire and check the circuit. Press {{ key("MODE") }} to go back to the scope, then connect
+the battery and, last, the generator's lead. The op-amp now copies its input at the same size, which is how a follower
+works. Look at channel 2 against channel 1. To put R2 back, go through the same steps.
 :::
 
 **Read more.** {{ book("opamp") }}.

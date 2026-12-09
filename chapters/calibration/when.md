@@ -41,7 +41,7 @@ off.{% endif %} The table in {{ ref("calibration/how#effect", "When a result tak
   Scope runs on built-in defaults. The readings are then approximate, and no calibration can be run until the
   record is back.
 
-{{ shot("troubleshooting-notice", "The notice that the factory calibration is unavailable. It appears with a scope screen that has no data.") }}
+{{ shot("troubleshooting-notice", "The notice that the factory calibration is unavailable, as the firmware's screen test draws it, here over a screen with no data.") }}
 
 In this picture, a second message, about the settings file, shares the same box. It has its own cause.
 See {{ ref("settings/files-and-usb/reload-settings-json", "Reload settings JSON") }}.

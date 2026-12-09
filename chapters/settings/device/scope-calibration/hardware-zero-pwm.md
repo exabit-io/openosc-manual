@@ -26,7 +26,7 @@ to its own ground clip before you start.
 3. The screen asks {{ says("GROUND BOTH SCOPE INPUTS?") }} and says
    {{ says("Any DC on an input is taken as offset") }}. The first choice is {{ says("Cancel") }}. Press
    {{ key("↓") }} to select {{ says("Stop GEN / set offset PWM") }}, then press {{ key("MENU") }}.
-4. Keep both inputs grounded while the progress panel runs. The run usually takes about 15 seconds. The generator
+4. Keep both inputs grounded while the progress panel runs. The project's wiki puts a run at about 15 seconds. The generator
    output is switched off and stays off. Once the run is over, while the oscilloscope is in use, the instrument can put its 1 kHz square back on the generator's signal terminal, unless
    {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
 5. Wait for the result. Running it again gives the same result. Corrections do not add up.

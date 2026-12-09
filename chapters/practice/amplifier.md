@@ -61,8 +61,8 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
    {{ ref("dmm-first/battery#check", "Measure a battery") }}. Touch the red lead to the base row, then to the emitter
    row, then to the collector row. The black lead stays in the ground row. The base is about {{ c.base }}, the
    emitter about {{ c.emitter }}, and the collector about {{ c.collector }}. The emitter's current is about
-   {{ c.current }}. Your readings will differ a little from these. Press {{ key("MODE") }} to go back to the
-   oscilloscope.
+   {{ c.current }}. Your readings will differ a little from these. Lift the leads and press {{ key("MODE") }} to go back to
+   the scope.
 6. Run the sweep as in {{ ref("scope-bode/run", "Run a Bode plot") }}, with the level set small first. The sweep
    {% if board.id == "zt703s" %}has its own Drive row on the ZT-703S{% else %}uses the generator's amplitude on the ZT-706S{% endif %}.
 7. Show the spectrum of channel 2 as in {{ ref("scope-measure/math-fft", "MATH and FFT") }}. With a small input, the
@@ -72,7 +72,7 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 
 Before you move a part or a wire for any of these, disconnect every source and check for 0 V, as in
 {{ ref("practice/building#safe", "Stay safe while you build") }}. For the DC volts readings below, set up the meter as in
-step 5 above, with the supplies on.
+step 5 above, with the supplies on. Each time you have used the meter, lift its leads and press {{ key("MODE") }} to go back to the scope.
 
 - **Channel 1 shows a 1 kHz square where you expect your sine.** The generator's output is off, and that square is
   the {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}, not a fault. Switch the output on,

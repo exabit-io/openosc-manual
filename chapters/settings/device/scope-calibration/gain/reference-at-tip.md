@@ -23,5 +23,5 @@ the sign, see
 
 **What can go wrong.** A wrong reference gives a wrong gain. The gain is only as accurate as the voltage
 you enter, so measure that voltage first. With this instrument's own meter, select DC volts and check the three
-things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, then take the meter's leads off before the probe
-goes on.
+things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, then take the meter's leads off and press
+{{ key("MODE") }} to go back to the scope before the probe goes on.

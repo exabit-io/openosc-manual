@@ -22,11 +22,11 @@ serial port that carries the same SCPI commands as text. The serial port needs n
 Each command line ends with a line feed, or with a carriage return and a line feed. If a command gets no answer in a
 terminal program, set the program to send one of these when you press Enter.
 
-Two things matter for a stable connection. Plug the cable straight into the computer, because USB hubs are a known cause of
-disconnects. And the instrument's active screen sets the identity it reports, unless parallel mode is on (below): the
-oscilloscope profile while the oscilloscope is in use, and the multimeter profile while the multimeter is in use.
-Switching between the two reconnects the USB link, which takes about 0.3 seconds, so reopen the connection and check the
-answer to `*IDN?`.
+Two things matter for a stable connection. Plug the cable straight into the computer, because USB hubs are a known
+cause of disconnects. And the instrument's active screen sets the identity it reports, unless parallel mode is on
+(below): the oscilloscope profile while the oscilloscope is in use, and the multimeter profile while the multimeter is
+in use. Switching between the two reconnects the USB link, which the project's wiki puts at about 0.3 seconds: reopen
+the connection and check the answer to `*IDN?`.
 
 The profile name is not the model of your instrument. It is `DS1052` for the oscilloscope profile and `XDM1041` for the
 multimeter profile, names that existing programs recognise. To read the model and the firmware version, send
@@ -95,8 +95,8 @@ file manager: see {{ ref("settings/wireless-module", "Wireless Module") }}.
 ::: {.callout .try}
 Connect the instrument to a computer in the multimeter screen. First send `SYST:PAR?` from a terminal or a program. If
 the answer is `1`, a program has left parallel mode on: send `SYST:PAR OFF`, and reopen the connection if it drops.
-Now send `*IDN?`. The profile in the answer is `XDM1041`. Switch the instrument to the oscilloscope screen, reconnect,
-and send `*IDN?` again: it now says `DS1052`.
+Now send `*IDN?`. The profile in the answer should be `XDM1041`. Switch the instrument to the oscilloscope screen, reconnect,
+and send `*IDN?` again: it should now say `DS1052`.
 :::
 
 For the saved files that a program can download, see {{ ref("files", "Screenshots and saved data") }}.

@@ -51,9 +51,13 @@ radio signal received, in dBm, with a word: {{ says("Good") }}, {{ says("Fair") 
 numbers are negative, and one closer to zero is stronger. When the module runs its own network, the Wi-Fi row
 reads {{ says("Min. client RSSI") }} instead: the weakest of the devices joined to it.
 
+**What the project reports for the {{ board.label }}**, chip by chip:
+
 {% if board.id == "zt706s" %}
-The project's wiki says that the module works on the ZT-706S. Its list of supported devices marks the ESP32-C3
-module on this model as build checked, not hardware tested.
+- **ESP32-C3:** its list of supported devices says build checked, not hardware tested. The module's wiki page says
+  that it works.
+- **ESP32-S3:** the release note for v0.23.19 and the wiki page say that it works. Neither names a hardware test.
 {% else %}
-The project's list of supported devices marks the ESP32-C3 module on the ZT-703S as hardware tested.
+- **ESP32-C3:** its list of supported devices says hardware tested, and the release note for v0.23.19 reports a test.
+- **ESP32-S3:** the release note for v0.23.19 and the wiki page say that it works. Neither names a hardware test.
 {% endif %}

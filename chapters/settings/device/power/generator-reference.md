@@ -41,7 +41,7 @@ lead first.
 
 **What it looks like.** The square is 1 kHz with a 50 % duty.
 {% if board.id == "zt703s" %}
-On the ZT-703S it is a logic-level signal from the generator output, the same jack your own signal uses. The
+On the ZT-703S it is a logic-level signal from the generator output, where your own signal comes out too. The
 sources give no voltage for it, so measure it on channel 1 to know its size.
 {% else %}
 On the ZT-706S the square comes out of the signal terminal, {{ board.generator_terminals.signal }}, under the

@@ -25,6 +25,7 @@ beeps for a path and cannot tell you which way round an LED is. The diode test s
 current can pass, and {{ says("OL") }} when it cannot. Put the red lead on the LED's anode, which is usually its longer leg, and the black lead on the other leg: a
 forward voltage shows.
 Reverse the leads: {{ says("OL") }} shows. See {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
+Then lift the leads and press {{ key("MODE") }} to go back to the scope.
 
 ### Build it
 
@@ -104,7 +105,7 @@ base itself, move the channel 1 tip to the base row. The wave there is much smal
 ### When it goes wrong
 
 Before you move a part or a wire for any of these, disconnect every source and check for 0 V, as in
-{{ ref("practice/building#safe", "Stay safe while you build") }}.
+{{ ref("practice/building#safe", "Stay safe while you build") }}. Each time you have used the meter, lift its leads and press {{ key("MODE") }} to go back to the scope.
 
 - **Channel 1 shows a 1 kHz square whatever you set.** The generator's output is off, and that square is the
   {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}, not a fault. Switch the output on.
@@ -124,7 +125,9 @@ Before you move a part or a wire for any of these, disconnect every source and c
 
 ::: {.callout .try}
 Measure the delay with the cursors at {{ c.scope_rate }}, then at a faster rate, and say what changes. Do not change R2
-or R1 without working out the LED current or the base current first, and disconnect every source before you do.
+or R1 without working out the LED current or the base current first. To change one, take the battery off, unclip the
+generator's signal lead and check for 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Do the
+same to put the old one back.
 :::
 
 **Read more.** {{ book("transistor-switch") }}.
