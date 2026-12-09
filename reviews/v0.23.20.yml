@@ -1,0 +1,68 @@
+# The review record of moving the manual from OpenOSC v0.23.19 to v0.23.20.
+# One line per item from someone who looked: what the manual did about it, or why nothing was
+# needed. An empty line is an open item. tools/release.py lists the items (build/release/delta.md);
+# a picture may be answered once for every board (its id alone) or per board (board/id).
+from: v0.23.19
+to: v0.23.20
+releases:
+  v0.23.20: ''
+rows:
+  panel/scope/decoder/msg-protocol: ''
+  panel/scope/decoder/msg-view: ''
+  panel/scope/decoder/decoder-update: ''
+  panel/scope/decoder/decoder-hysteresis: ''
+  panel/scope/decoder/decoder-min-pulse: ''
+  panel/scope/decoder/count: ''
+  panel/scope/decoder/decoder-baud: ''
+  panel/scope/decoder/decoder-idle-level: ''
+  panel/scope/decoder/bode-save-csv: ''
+  panel/scope/decoder/mode: ''
+texts:
+  settings_memory: ''
+  page_memory: ''
+  memory_static: ''
+  memory_used: ''
+  memory_free: ''
+  memory_size: ''
+  memory_gui_heap: ''
+  memory_heap_detail: ''
+  memory_note: ''
+  msg_detect_baud_cannot_measure: ''
+  msg_detect_baud_few_edges: ''
+  msg_detect_baud_bits_too_short: ''
+  msg_detect_baud_no_clean_rate: ''
+  msg_detect_baud_two_rates: ''
+  companion_time_zone: ''
+  companion_local_time: ''
+  companion_space: ''
+  decoder_dshot_bidirectional: ''
+  decoder_dshot_normal: ''
+pictures: {}
+screens: {}
+sources:
+  README.md: ''
+  docs/SCPI_DESKTOP.md: ''
+  include/openosc/companion/signal_levels.hpp: ''
+  include/openosc/companion/wireless_glyph.hpp: ''
+  include/openosc/decode/protocols/ir.hpp: ''
+  include/openosc/decode/protocols/uart.hpp: ''
+  include/openosc/decode/settings.hpp: ''
+  include/openosc/settings/preferences.hpp: ''
+  src/application/companion/menu.cpp: ''
+  src/application/controller.cpp: ''
+  src/application/data_display.cpp: ''
+  src/application/instruments/decoder_keys.cpp: ''
+  src/application/settings_actions.cpp: ''
+  src/decode/job.cpp: ''
+  src/decode/protocols/ir.cpp: ''
+  src/decode/protocols/uart.cpp: ''
+  src/decode/table_text.cpp: ''
+  src/esp32/README.md: ''
+  src/generator/module_output.cpp: ''
+  src/i18n/catalog.cpp: ''
+  src/settings/preferences_json.cpp: ''
+  src/ui/editors/decoder_properties.cpp: ''
+  src/ui/settings/catalog.cpp: ''
+wiki: {}
+languages: {}
+files: {}
