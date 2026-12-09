@@ -37,7 +37,7 @@ the page. Do not report it to the OpenOSC project: its author did not write this
 **How to contribute.** Bug reports, test results from hardware, corrections to the project's own documentation and code
 are all welcome. The project's contribution guide, on its GitHub page, explains where to ask a question, how to
 report a bug and how to open a pull request.{% if corrections %} This manual has its own guide, for reports on the manual and
-changes to it: {{ corrections | replace("/issues", "/blob/main/CONTRIBUTING.md") }}.{% endif %}
+changes to it: {{ corrections | replace("/issues", "/blob/main/CONTRIBUTING.md") }}.{% endif +%}
 {% if board.id == "zt706s" %}
 If you own a ZT-706S, your test reports are especially useful: the maintainer does not own one, and many features
 are untested on that model.
