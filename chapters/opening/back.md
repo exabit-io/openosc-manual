@@ -7,10 +7,9 @@ screws and {{ board.inside.case.clips }} clips.
 **Open the back.**
 
 1. Lay the instrument face down on a clean, flat surface, on a soft cloth.
-2. Loosen the back screws with the screwdriver for the screws, {{ board.inside.case.screw_head }}, until each one turns
-   freely. On the owner's instrument the screws stayed in the back half, because the plastic holds on to them. The owner's
+2. Loosen the back screws until each one turns freely. On the owner's instrument the screws stayed in the back half, because the plastic holds on to them. The owner's
    words: they are not true captive screws. If one comes out, put it in the tray, and do not let it drop into the instrument.
-3. Release the two clips, at about the middle of the case's length. Use the plastic pick, {{ board.inside.case.clip_tool }}.
+3. Release the {{ board.inside.case.clips }} clips, at about the middle of the case's length. Use the plastic opening pick.
    The clips are tight: the owner could not release them by hand and used the pick. Work the pick into the seam beside one
    clip, and lever it gently until the clip lets go. Then do the other clip. If a clip does not give, stop and look at the
    seam again. Do not use a metal tool, and do not force a clip.
@@ -18,7 +17,7 @@ screws and {{ board.inside.case.clips }} clips.
    the board, and the two fuses are in their clips beside the meter jacks. Take the cell out before you touch anything else,
    as in {{ ref("opening/cell", "Replace the cell") }}. The fuses are described in {{ ref("opening/fuse", "Replace a fuse") }}.
 
-{{ photo("inside-opened", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", opened by its owner, with the front half and the back half side by side. Marks 1 to 4 show the four back screws, one in each corner of the back half. Mark 5 shows the cell, which comes out first.") }}
+{{ photo("inside-opened", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", opened by its owner, with the front half and the back half side by side. Marks 1 to " ~ board.inside.case.back_screws ~ " show the back screws, one in each corner of the back half. Mark 5 shows the cell, which comes out first.") }}
 
 **Close it again.**
 
