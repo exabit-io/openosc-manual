@@ -31,7 +31,8 @@ end caps: {{ board.inside.fuses.a_jack.marking }} and {{ board.inside.fuses.ma_j
 first is the fuse along the bottom edge and the second the fuse at the right edge. The owner has not confirmed which fuse sits where, and
 {{ ref("opening/fuse", "Replace a fuse") }} does not depend on it.
 
-What was not followed, and so is in neither the drawing nor the list above:
+What was not followed, and so is neither in the list above nor in the drawing in
+{{ ref("inside/blocks", "How the parts work together") }}:
 
 {% for item in board.inside.traced.not_followed +%}
 - {{ item }}
