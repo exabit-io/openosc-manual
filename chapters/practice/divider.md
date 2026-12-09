@@ -26,7 +26,7 @@ battery must not be connected, and no current may flow through the resistor.
 2. Touch the two test leads to the two legs of **R1**, and read the value, as in
    {{ ref("dmm-first/resistor", "Measure a resistor") }}. A resistor from these packs is within a hundredth of its
    printed value, so the reading should agree closely with the parts list.
-3. Do the same for **R2**.
+3. Do the same for **R2**, then lift both leads.
 4. If you want the leads' own resistance taken out of the reading, press {{ key("REL") }} with the two leads touching,
    as in {{ ref("dmm-tools/relative", "Relative measurement") }}.
 
@@ -61,16 +61,16 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 The same two resistors give a much smaller voltage when the top resistor is much larger. Use the resistor in the
 row "for the variations" of the parts list in place of **R1**.
 
-1. Disconnect the battery: its red wire from the free leg of **R1**, and its black wire from the free leg of **R2**. Then
+1. Lift both leads from rows B and C. Disconnect the battery: its red wire from the free leg of **R1**, and its black wire from the free leg of **R2**. Then
    select DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }} (the top left reads {{ says("DC") }},
    the unit {{ says("V") }}, the hint {{ says("COM+V") }}), and check that the points you will touch read close to 0 V. See
    {{ ref("practice/building#safe", "Stay safe while you build") }}.
 2. Remove **R1**. Select resistance as in step 1 under **Measure the resistors first**, above: the resistor symbol, the unit
-   and the hint must read as there. Measure the variations resistor on its own, then push it in where **R1** was.
+   and the hint must read as there. Measure the variations resistor on its own, lift both leads, then push it in where **R1** was.
 3. Connect the battery last, as in {{ ref("practice/building#supply", "How to build a circuit") }}: its red wire to the free leg of **R1**,
    and its black wire to the free leg of **R2**.
-4. Select the millivolt function, as in {{ ref("dmm-functions/millivolts", "Millivolts") }}: the top left reads {{ says("DC") }}, the
-   unit is {{ says("mV") }}, and the hint reads {{ says("COM+V") }}. Put the test leads back: the red on row B and the black on row C.
+4. With both leads lifted, select the millivolt function, as in {{ ref("dmm-functions/millivolts", "Millivolts") }}: the top left reads {{ says("DC") }}, the
+   unit is {{ says("mV") }}, and the hint reads {{ says("COM+V") }}. Then put the test leads back: the red on row B and the black on row C.
 5. The reading should be {{ c.mv_out }}.
 
 The reading may be lower than that. The meter is connected across the lower resistor, and its own input resistance
@@ -93,11 +93,12 @@ is loading the divider. The lower resistor is the one it loads.
   explains when that matters.
 
 ::: {.callout .try}
-Predict before you measure. Disconnect the battery, and check with DC volts that the points you will touch read close to 0 V.
+Predict before you measure. Disconnect the battery and lift both leads. Then select DC volts and check that the points you
+will touch read close to 0 V.
 Put **R1** back on top, and the resistor from the variations row in
 place of **R2**, so that the top resistor is the small one. Will the reading on row B rise or fall? Work out the answer
-from the two resistors. Then reconnect the battery last, set the meter back to DC volts (the top left reads {{ says("DC") }}, the unit
-is {{ says("V") }}, and the hint reads {{ says("COM+V") }}), as in {{ ref("dmm-first/battery#check", "Measure a battery") }}, and measure: the answer is far above what the millivolt function
+from the two resistors. Then reconnect the battery last. With both leads lifted, set DC volts (the top left reads {{ says("DC") }}, the unit
+is {{ says("V") }}, and the hint reads {{ says("COM+V") }}), as in {{ ref("dmm-first/battery#check", "Measure a battery") }}, put the leads on rows B and C, and measure: the answer is far above what the millivolt function
 can show.
 :::
 

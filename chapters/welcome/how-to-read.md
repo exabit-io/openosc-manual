@@ -1,7 +1,7 @@
 {#! sources: wiki:Controls; this repository (tools/shots.py) !#}
 A few conventions are used on every page.
 
-**Keys** look like the keys on the case. {{ key("MENU") }} means the key marked MENU. "Hold
+**Keys** look like the keys on the case. {{ key("MENU") }} means the key marked MENU, pressed and let go at once: a short press. "Hold
 {{ key("MENU") }}" means keep it down for about a second. {{ key("F1") }} to {{ key("F4") }} are the
 four keys under the screen. What they do changes from screen to screen, and the label above each one
 always says what it does right now.

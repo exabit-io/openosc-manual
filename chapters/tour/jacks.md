@@ -70,7 +70,7 @@ To look at the signal, hook the oscilloscope probe onto the signal terminal. The
 To feed the signal into a circuit, put a lead with a small hook clip on each terminal, one for the signal
 and one for the ground. Put the ground clip on the circuit's one identified common point. If you do not know which point that
 is, or do not know that the circuit is separated from mains, do not connect; see
-{{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. With the output OFF, the 1 kHz reference can still be on the signal terminal. Disconnect the
+{{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. With the output OFF, the 1 kHz reference can still be on the signal terminal. Connect the signal lead last, after the wiring is checked against the drawing. Disconnect the
 signal lead before you change the wiring or connect another circuit: switching the output off is not enough.
 
 ::: {.callout .safety}

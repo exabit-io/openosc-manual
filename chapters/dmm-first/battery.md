@@ -23,7 +23,8 @@ A fresh alkaline AA or AAA battery reads a little over 1.5 V. A reading with not
 connected does not show how much charge is left under load. A 9 V block reads a little over 9 V when new.
 
 ::: {.callout .try}
-Swap the probes: red on **−**, black on **+**. The number stays the same but gains a minus sign.
+Lift both probes, put the red one on **−** and the black one on **+**, and connect them again. The number stays the same
+but gains a minus sign.
 The meter is telling you that the red probe is on the lower voltage. You will
 use this later to find out which wire is which.
 :::
