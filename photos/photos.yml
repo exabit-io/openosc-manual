@@ -410,3 +410,44 @@ part-vpt:
     its left an eight-lead part whose print is upside down, and a small six-lead part above that.
   source: "our photograph 4043, crop 0.36,0.05,0.95,0.34"
   cleared: "project lead, 2026-12-09: the board and its parts only"
+# Two marked views of the battery side for the fault chapter and for working on the open board (job 8; crops and
+# marks measured by the lead editor on 4167, looked at by the project lead). The rule and the tape are outside.
+board-points:
+  file: inside/board-points.jpg
+  board: zt706s
+  kind: photograph
+  width: 85
+  alt: >-
+    The jack end of the circuit board, battery side, on white paper. In the middle the lower end of the black cell
+    holder with its coil spring. Below it the metal tabs of the four meter jacks, each a fork around a round
+    opening. A bare wire runs up between the second and the third tab and ends just below the cell holder. One
+    white fuse lies in two clips along the bottom edge, and a second stands in two clips at the right edge. A
+    cream-coloured part and the print of the VΩHz jack are at the left.
+  source: "our photograph 4167, crop 0.20,0.62,0.76,0.92"
+  cleared: "project lead, 2026-12-09: the board on white paper only; the rule and the tape are outside"
+  marks:
+    - {n: 1, at: [51.8, 26.7]}     # the cell holder's coil spring
+    - {n: 2, at: [39.3, 58.3]}     # the COM jack's tab
+    - {n: 3, at: [63.4, 60.0]}     # the mAuA jack's tab
+    - {n: 4, at: [84.8, 65.0]}     # the 10A jack's tab
+    - {n: 5, at: [72.3, 81.7]}     # the right-hand clip of the lying fuse
+    - {n: 6, at: [51.4, 49.0]}     # the bare wire's upper end
+    - {n: 7, at: [90.2, 33.3]}     # the lower clip of the standing fuse
+    - {n: 8, at: [90.2, 11.7]}     # the upper clip of the standing fuse
+board-ground:
+  file: inside/board-ground.jpg
+  board: zt706s
+  kind: photograph
+  width: 45
+  alt: >-
+    The whole circuit board, battery side, on white paper, with the two oscilloscope sockets at the top and the
+    meter jacks at the bottom. A large metal shield covers the upper third. At the upper left edge the USB socket,
+    and below it two metal terminals. The black cell holder runs down the middle, empty, with its coil spring at
+    the lower end. Both fuses are in their clips at the lower right and along the bottom edge.
+  source: "our photograph 4167, crop 0.20,0.00,0.755,0.90"
+  cleared: "project lead, 2026-12-09: the board on white paper only; the rule and the tape are outside"
+  marks:
+    - {n: 1, at: [52.3, 77.8]}     # the cell holder's coil spring
+    - {n: 2, at: [54.1, 24.4]}     # the soldered metal shield
+    - {n: 3, at: [43.2, 5.6]}      # an oscilloscope socket
+    - {n: 4, at: [13.5, 15.6]}     # the USB socket's metal shell
