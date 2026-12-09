@@ -24,6 +24,6 @@ While the instrument charges from a power supply, the Volts and Percent modes bo
 CHG instead of the number, until the charger reports the battery full. Then the number comes back.
 
 The estimate is only an estimate. To match it to a reference voltage, use
-{{ menu("Device", "Power", "Battery gain") }} and {{ menu("Device", "Power", "Battery offset") }}.
+{{ menu("Device", "Power", "Battery gain") }} and {{ menu("Device", "Power", "Battery offset") }}, near the end of the Power list.
 
 To go back, choose Icon.

@@ -9,7 +9,7 @@ you have edited that file on a computer, so the instrument uses your colours wit
 file is on the instrument's storage when you choose this row.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Appearance", "Reload theme JSON") }} and press {{ key("MENU") }}.
+2. Choose {{ menu("Display", "Appearance", "Reload theme JSON") }} (Appearance is near the end of the Display list) and press {{ key("MENU") }}.
 3. Read the message on the screen.
 
 When the theme loads, the screen says {{ says("Theme loaded") }}. If unsaved changes to the plot were dropped to

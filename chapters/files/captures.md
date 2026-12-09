@@ -62,7 +62,8 @@ try again.
 
 ### Managing saved waveforms
 
-{{ place("manage") }}Open {{ menu("Settings", "Files & USB", "Waveforms") }} to list the saved waveforms with their names and sizes. Select a file with
+{{ place("manage") }}Open {{ menu("Settings", "Files & USB", "Waveforms") }}, on the second page of the Files & USB list, to list the saved
+waveforms with their names and sizes. Select a file with
 the arrow keys, press {{ key("F3") }} to ask to delete it, then press {{ key("↓") }} to choose the delete answer, and
 {{ key("MENU") }} to confirm. {{ key("F4") }} goes back to {{ menu("Settings", "Files & USB") }}.
 
@@ -82,6 +83,7 @@ program on the computer, which lists the folder and downloads a file by its name
 {{ ref("computer/remote", "Remote control") }} says more about that.
 
 ::: {.callout .try}
-Save one CSV.gz file of a slow signal, such as a battery with a switch in its circuit. Copy the file to the computer,
+Save one CSV.gz file of a slow signal: the capacitor charging in
+{{ ref("practice/slow-rc", "A capacitor slow enough to watch") }}, built and powered as that section says. Copy the file to the computer,
 decompress it, and open it in a spreadsheet. Find the column of voltages and note the highest and lowest values.
 :::

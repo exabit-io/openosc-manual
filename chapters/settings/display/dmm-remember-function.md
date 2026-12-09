@@ -8,11 +8,11 @@ off.
 **The choices.** {{ says("Off") }} (the default) and {{ says("On") }}.
 
 **When to change it.** Turn it on when you switch between groups and want each group to return to where you left
-it. For example, press F2 for the Diode group, then F1 for voltage; pressing F2 again then returns to Diode, not to
+it. For example, with both leads lifted, press F2 for the Diode group, then F1 for voltage; pressing F2 again then returns to Diode, not to
 that group's first function.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "DMM: remember function") }} and press {{ key("MENU") }}. The row flips to the
+2. Choose {{ menu("Display", "DMM: remember function") }}, near the end of the Display list ({{ key("↓") }}), and press {{ key("MENU") }}. The row flips to the
    other choice at once.
 
 To go back, press {{ key("MENU") }} on the row again.
