@@ -138,3 +138,6 @@ examples:
   feedback:        {kind: feedback, parts: {A: r-10k, B: r-100k}, gbw: 7.0e+5, gbw_b: 1.2e+6, aol_min: 25000, sr: 3.0e+5, ch1_pp: 0.05, f_high: 3.0e+5, tol: 0.01}
   # switching/attenuator: a 1 MΩ over 100 kΩ divider across the battery.
   attenuator-divider: {kind: divider_out, parts: {V: bt-9v, T: r-1m, B: r-100k}}
+  # switching/attenuator: probe_x10 is the probe's input resistance at X10 (its leaflet: board.probe.input_resistance,
+  # "1 MΩ / 10 MΩ"); scope_in the oscilloscope's input resistance (the maker's manual: board.manual.scope_impedance).
+  probe-split:     {kind: probe_split, probe_x10: 1.0e+7, scope_in: 1.0e+6}

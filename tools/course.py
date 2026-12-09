@@ -375,12 +375,20 @@ def divider_out(v, entry):
             "out_volts": eng(v["V"] * v["B"] / s, "V"), "ratio": f"{s / v['B']:g}", "current": eng(v["V"] / s, "A")}
 
 
+def probe_split(v, entry):
+    """switching/attenuator: the X10 probe as a divider, worked from two sources that each print one end of it: the
+    probe's input resistance at X10 (its leaflet) and the oscilloscope's input resistance (the maker's manual)."""
+    inside = entry["probe_x10"] - entry["scope_in"]
+    return {"probe_x10": eng(entry["probe_x10"], "Ω"), "scope_in": eng(entry["scope_in"], "Ω"), "inside": eng(inside, "Ω"),
+            "ratio": f"{entry['probe_x10'] / entry['scope_in']:g}"}
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
          "sketch_time": sketch_time, "datasheet": datasheet,
-         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step, "feedback": feedback, "divider_out": divider_out}
+         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step, "feedback": feedback, "divider_out": divider_out, "probe_split": probe_split}
 
 
 def load(parts):
