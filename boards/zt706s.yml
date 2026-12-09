@@ -457,6 +457,9 @@ inside:
     # The cell out. From the spring of the cell holder, which is the cell's minus:
     # Our readings of 2026-12-09, the cell out, a second meter on continuity (its beeper). A beep is true. No beep
     # is false: it says that the resistance is above that meter's threshold, NOT that the two points are isolated.
+    # Our note of the same day: "I checked that the meter was working by shorting the test leads together to get it to
+    # beep and I tested each three separate times."
+    continuity_how: "each tried three times, after the beeper had been proved by touching the meter's own leads together"
     spring_to_usb_shell: false                   # to the metal shell of the USB socket
     spring_to_shield: true                       # to the soldered metal shield on the battery side
     spring_to_com_tab: false                     # to the COM jack's own tab
@@ -481,7 +484,7 @@ inside:
     ss34_diode_test: "0.236 V"
     ss34_diode_test_leads: "the red lead on the end nearer the oscilloscope sockets, the black lead on the end with the printed lines"
     ss34_diode_test_reversed: "no reading"
-    ground_hole: null                            # which of the four holes below the box TMS TCK VIN GND: 1 to 4 from the top
+    ground_hole: 4                               # the fourth hole from the top beeps to the spring (2026-12-09): the print's last name, GND
     a_tab_to_fuse_clip: null                     # the 10A jack's tab to the right-hand clip of the lying fuse
     wire_end_to_com_tab: null                    # the bare wire's upper end (between COM and mAuA) to the COM jack's tab
     ma_tab_to_fuse_clip: null                    # the mAuA jack's tab to the lower clip of the standing fuse
