@@ -50,7 +50,7 @@ no marking, so the count here rests on the three marks above. Our photographs sh
 **How the count can be checked.** A reader with a second meter can test it, with the cell out (no power anywhere on the
 board, so a probe that slips between two leads does no harm). Set the meter to continuity, which beeps when its two
 probes are joined. The data sheet gives five leads as the processor's ground: {% for r in pins if r.name == "VSS" %}{{ r.lead | join(", ") }}{% endfor %}. Hold one
-probe on a point of the board's ground and touch the other, with a fine tip, to each of those leads in turn. Each of
+probe on a point of the board's ground{% if board.inside.measured.spring_to_shield is sameas true %} (on ours, the soldered metal shield beeped to the cell's minus){% endif %} and touch the other, with a fine tip, to each of those leads in turn. Each of
 them beeps if the count is right, and if the point you hold is the board's ground. A lead next to one of them (lead
 {% for r in pins if r.name == "VSS" %}{{ r.lead[0] + 1 }}{% endfor %}, say) should not beep, unless the board joins it to ground for some other reason.
 {% if board.inside.measured.ground_hole is not none %}Hole {{ board.inside.measured.ground_hole }} of the four beside the box TMS TCK VIN GND is ground on our board ({{ ref("mods/wireless-holes", "The four holes for the module") }}).{% else %}Which point of our board is ground is one of the readings we have not made yet; the hole printed GND beside
