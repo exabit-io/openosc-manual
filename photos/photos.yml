@@ -186,3 +186,48 @@ inside-ma-strip:
     - {n: 2, at: [60.0, 24.0]}     # the strip of bare copper
     - {n: 3, at: [87.0, 33.0]}     # the lower clip of the standing fuse
     - {n: 4, at: [63.0, 72.0]}     # the lug between the 10A jack and the lying fuse's right-hand clip
+
+# ---- from the owner's second set (2026-12-09, white paper, the same instrument) ----
+inside-terminal-screws:
+  file: inside/terminal-screws.jpg
+  board: zt706s
+  kind: photograph
+  width: 30
+  alt: >-
+    Four terminal screws and four plain flat washers, laid out on white paper; each screw has a flange
+    under its head.
+  source: "the owner's photograph 4127, crop 0.38,0.24,0.62,0.63"
+  cleared: "project lead, 2026-12-09: screws, washers and white paper only; the tape and the ruler are outside"
+  marks:
+    - {n: 1, at: [71.0, 91.0]}     # one of the four terminal screws
+    - {n: 2, at: [24.0, 88.0]}     # one of the four washers
+inside-small-case-parts:
+  file: inside/small-case-parts.jpg
+  board: zt706s
+  kind: photograph
+  width: 80
+  alt: >-
+    Three small black parts on white paper: at left the rubber cover of the USB socket and the generator
+    terminals, lying on its side; in the middle a flat black part with slots; at right the frame around the
+    two oscilloscope sockets, printed CH1 and CH2 with a ground symbol, a caution triangle and CAT II.
+  source: "the owner's photograph 4143, crop 0.12,0.33,0.772,0.68"
+  cleared: "project lead, 2026-12-09: the three parts and white paper only; the tape and the ruler are outside"
+  marks:
+    - {n: 1, at: [7.0, 52.0]}      # the rubber cover
+    - {n: 2, at: [35.0, 50.0]}     # the flat part with slots
+    - {n: 3, at: [72.0, 67.0]}     # the frame around the two sockets
+inside-cell-holder-empty:
+  file: inside/cell-holder-empty.jpg
+  board: zt706s
+  kind: photograph
+  width: 50
+  alt: >-
+    The empty cell holder on the circuit board, seen from the back with the meter jacks at the bottom: a
+    black open trough with a coil spring at its bottom end, a round metal contact at its top end and a flat
+    metal strip along its floor.
+  source: "the owner's photograph 4169, crop 0.12,0.10,0.80,0.98"
+  cleared: "project lead, 2026-12-09: board and white paper only, no hand, no label"
+  marks:
+    - {n: 1, at: [60.7, 78.5]}     # the coil spring at the jack end
+    - {n: 2, at: [65.3, 5.8]}      # the round contact at the other end
+    - {n: 3, at: [63.2, 45.5]}     # the flat metal strip on the holder's floor
