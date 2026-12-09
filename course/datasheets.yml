@@ -77,6 +77,7 @@ datasheets:
       sec_app:   {text: "the typical applications", page: 14, condition: "section 7.2"}
       sec_package: {text: "the mechanical information", page: 20, condition: "section 10"}
       thres_15v: {text: "10 V typical (8.8 V to 11.2 V)", page: 5, condition: "a 15 V supply, 25 °C"}
+      thres_share: {text: "about two thirds of the supply", page: 1, condition: "the threshold level, as the sheet's description gives it (the senior's reading)"}
   # From course writer 2, 2026-12-09, each fetched from the maker's own site.
   tlhg540:
     document: "Vishay Semiconductors, TLHR540., TLHY540., TLHG540., High Efficiency LED, 5 mm Tinted Diffused Package, document 83012, Rev. 2.6, 09-Sep-2022"
