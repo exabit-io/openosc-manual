@@ -25,6 +25,7 @@ parts:
   d-schottky: {kind: diode, forward: 0.2, text: "1N5817", name: "Schottky diode 1N5817 (1N5818 or 1N5819 will do)", buy: diodes}
   led-red: {kind: led, forward: 1.9, forward_low: 1.5, text: "red", name: "LED, red, 5 mm", buy: leds}
   q-npn:   {kind: transistor, saturation: 0.1, text: "2N3904", name: "NPN transistor 2N3904", buy: transistors}
+  q-nfet:  {kind: transistor, text: "2N7000", name: "N-channel MOSFET 2N7000, TO-92", buy: mosfets}
   u-timer: {kind: ic, text: "NE555", name: "Timer NE555, 8-pin DIP (the CMOS kinds TLC555, LMC555 and ICM7555 fit too)", buy: timers}
   # gbw, gbw_b: gain bandwidth product, typical. Texas Instruments data sheet SLOS068AB (Oct 2024): 0.7 MHz for the
   # LM358 and LM358A, 1.2 MHz for the LM358B and LM358BA. Other makers' parts differ.
@@ -35,6 +36,7 @@ parts:
   sw-push: {kind: switch, text: "push button", name: "Push button (tactile switch), 6 mm, with pins", buy: buttons}
   bt-9v:   {kind: battery, value: 9.0, text: "9 V", name: "9 V battery with a snap-on clip that has wire leads", buy: battery}
   a-nano:  {kind: board, text: "Arduino Uno or Nano", name: "Arduino Uno R3 or Nano, or a compatible board with the same processor (ATmega328P), with its USB cable", buy: board}
+  clip-leads: {kind: lead, text: "clip leads", name: "Two short leads with a crocodile clip at each end", buy: clipleads}
   hook-leads: {kind: lead, text: "hook leads", name: "Two hook-clip leads, one for each of the generator's two terminals, with an end that goes into a breadboard", buy: hooks}
   breadboard: {kind: tool, text: "breadboard", name: "Solderless breadboard, 830 tie points", buy: breadboard}
   wires:   {kind: tool, text: "jumper wires", name: "Jumper wires for a breadboard", buy: breadboard}
@@ -58,4 +60,7 @@ kits:
   hooks: {name: "Hook-clip leads", search: "test hook clip jumper leads", note: "Small test hooks with a wire, the kind sold for logic analysers, also called mini grabber leads. Only a hook is known to fit the generator's signal terminal (checked on a ZT-706S)."}
   pots: {name: "Potentiometers", search: "10k B103 linear potentiometer breadboard", note: "One is enough. B in the marking means linear; some packs of three-leg trimmers fit a breadboard too."}
   sensors: {name: "DS18B20 temperature sensor", search: "DS18B20 TO-92 temperature sensor", note: "The bare three-leg part, not the probe on a cable."}
+  # `always`: a pack the part on electronics needs for itself, listed even when no practice circuit uses it.
+  clipleads: {name: "Crocodile clip leads", search: "short crocodile clip test leads", note: "Two are enough. They hold the meter's tips on a wire so that both hands are free.", always: true}
+  mosfets: {name: "2N7000 MOSFETs", search: "2N7000 TO-92 N-channel MOSFET", note: "A few. Used in the section on the field-effect transistor.", always: true}
   irreceivers: {name: "Infrared receivers", search: "38kHz IR receiver TSOP38238 VS1838B", note: "Check the data sheet for the order of the legs: some types differ."}

@@ -35,6 +35,9 @@ ADC
 ADC code
 :   One step of the converter's number scale. The converter turns the voltage into a number, and the number is counted in codes. {{ ref("settings/device/scope-calibration/gain/expected-span", "Expected span") }}
 
+Ampere
+:   The unit of current, written A. One ampere is one coulomb of charge passing a point each second. {{ ref("electricity/current", "Charge and current") }}
+
 {% if board.id == "zt706s" %}
 
 {% if board.inside is defined %}
@@ -116,6 +119,9 @@ Cell
 :   One electrochemical unit that stores charge. A battery is one cell or several cells in a case. {{ ref("opening/cell", "Replace the cell") }}
 {% endif %}
 
+Charge
+:   A property of matter. Electrons carry negative charge, and atoms that lack electrons carry positive charge. Charges of one sign repel each other. {{ ref("electricity/current", "Charge and current") }}
+
 {% if board.inside is defined %}
 Charge voltage
 :   The voltage a charger holds a lithium cell at when the cell is full. Each cell has its own figure, given in its data sheet, and the charger has to match it. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
@@ -182,6 +188,9 @@ Contact bounce
 Continuity
 :   A path of low resistance between two points. The meter beeps when the resistance between its tips is below a threshold, so a beep means a path, and silence means a break or a resistance too high to beep. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
 
+Coulomb
+:   The unit of charge, written C. One coulomb is the charge that one ampere carries past a point in one second. {{ ref("electricity/current", "Charge and current") }}
+
 CRC32
 :   A checksum: a short number computed from a file, so that a copy which differs from the original shows up. Recovery uses it to see that the file is complete. {{ ref("install/firmware", "Step 2: install the firmware") }}
 
@@ -194,6 +203,9 @@ Cross-head
 Crystal
 :   A quartz part that vibrates at the frequency printed on it, and is used as a clock reference. Its marking gives the frequency. {{ ref("inside/parts", "What is on the board") }}
 {% endif %}
+
+Current
+:   Charge that moves. The current through a point is the charge that passes that point each second, written I. {{ ref("electricity/current", "Charge and current") }}
 
 Current divider
 :   Two resistors in parallel share a current in inverse proportion to their resistances: the smaller resistor takes the larger share. {{ ref("analysis/dividers", "The divider for voltage and for current") }}
@@ -270,6 +282,9 @@ exposed-pad package
 EXTI
 :   External interrupt: a lead set so that a change on it makes the processor stop what it is doing and run a short routine at once. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+Duty
+:   The width of a pulse as a share of its period: width ÷ period. {{ ref("signals/pulses", "A pulse and its four numbers") }}
+
 E series
 :   The standard series of values in which resistors are made: E12 has twelve values in each power of ten, E24 has twenty-four, E96 ninety-six. {{ ref("parts/resistor-codes", "Reading a resistor's value") }}
 
@@ -279,11 +294,17 @@ Earth
 Electrolytic
 :   A capacitor in a small can, with a stripe on its minus side and a longer plus leg, made for a large capacitance. It must be fitted the right way round. {{ ref("parts/capacitor", "The capacitor") }}
 
+Electron
+:   A particle that carries negative charge. In a metal wire the electrons carry the charge, and they move from minus to plus. {{ ref("electricity/current", "Charge and current") }}
+
 Factory block
 :   The first 128 KiB of the processor's own memory. It holds the factory bootloader and this unit's calibration and settings. {{ ref("install/back-to-stock", "Going back to the factory firmware") }}
 
 Factory firmware
 :   The firmware the instrument came with. {{ ref("install/before", "Before you start") }}
+
+Fall time
+:   The time an edge takes to fall from nine tenths of the height back to a tenth of it. {{ ref("signals/pulses", "A pulse and its four numbers") }}
 
 FAT
 :   The kind of file system this instrument uses. {{ ref("install/empty-drive", "If the drive looks empty") }}
@@ -399,6 +420,9 @@ lead
 Joint
 :   A dot in a circuit drawing where lines meet: the lines are joined there. Lines that cross with no dot are not joined. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
 
+Joule
+:   The unit of energy, written J. One joule is the energy of one watt used for one second. {{ ref("electricity/power", "Power in a resistor") }}
+
 Kirchhoff's first law
 :   The currents flowing into a joint add up to the currents flowing out of it. {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}
 
@@ -479,6 +503,9 @@ Network
 
 Node
 :   A point of a circuit, with everything joined to it by wire. It carries one voltage. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
+Noise
+:   The part of a signal that nobody put there: the small, random wobble that every measurement carries. {{ ref("signals/noise", "Where noise comes from") }}
 
 Nominal voltage
 :   The voltage a maker names a cell by, such as 1.5 V for an alkaline cell. The real voltage moves with charge and load. {{ ref("parts/cell", "Cells and batteries") }}
@@ -573,6 +600,9 @@ Pole
 Potentiometer
 :   A resistor with a third terminal, the wiper, that slides along the resistor as the knob turns. {{ ref("parts/potentiometer", "The potentiometer") }}
 
+Power
+:   How fast energy is used, or turned into another form, written P. Its unit is the watt. {{ ref("electricity/power", "Power in a resistor") }}
+
 Power of ten
 :   A ten multiplied by itself a number of times: 10³ is a thousand. A negative power divides instead: 10⁻³ is one over 10³, a thousandth. Each prefix names one power of ten. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
@@ -608,6 +638,15 @@ pull-up
 push-pull
 :   An output that drives its pin both high and low, rather than only pulling it low. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
+Pulse
+:   A voltage that steps up, stays up for a time, and steps down again. {{ ref("signals/pulses", "A pulse and its four numbers") }}
+
+Pulse train
+:   A run of pulses at a steady rate. {{ ref("signals/pulses", "A pulse and its four numbers") }}
+
+Pulse width
+:   The time a pulse stays high. {{ ref("signals/pulses", "A pulse and its four numbers") }}
+
 Push button
 :   A switch that is closed while it is pressed and opens when released: a momentary switch. {{ ref("parts/switch", "Switches and push buttons") }}
 
@@ -662,6 +701,9 @@ Resistance
 
 Resistor
 :   A part that makes it harder for current to pass, with a resistance in ohms. {{ ref("parts/resistor", "The resistor") }}
+
+Rise time
+:   The time an edge takes to climb from a tenth of the height to nine tenths. {{ ref("signals/pulses", "A pulse and its four numbers") }}
 
 RMS
 :   Root mean square. For a steady DC voltage it is the size of the voltage, without its sign. For an AC voltage it is the steady voltage that heats the same resistor just as much. {{ ref("dmm-functions/ac-voltage", "AC voltage") }}
@@ -865,6 +907,9 @@ Voltage divider
 
 Voltage drop
 :   The voltage across a part that a current passes through, counted in the direction of the current. {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}
+
+Watt
+:   The unit of power, written W. One watt is one joule of energy each second. {{ ref("electricity/power", "Power in a resistor") }}
 
 Winding
 :   The coil of insulated wire of a transformer or an inductor, wound on a core. {{ ref("parts/transformer", "The transformer") }}

@@ -752,7 +752,7 @@ class Book:
                 used.setdefault(self.parts[part]["buy"], set()).add(name)
         rows = ["| Pack | Search for | Note |", "|----|-----|------|"]
         for kit, entry in self.kits.items():
-            if kit in used:
+            if kit in used or entry.get("always"):  # always: a pack the course itself needs, not only a circuit
                 rows.append(f"| **{entry['name']}** | {entry['search']} | {entry['note']} |")
         return "\n\n" + "\n".join(rows) + "\n\n"
 
