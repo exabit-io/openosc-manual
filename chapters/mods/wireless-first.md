@@ -3,6 +3,20 @@ This is the module's first start, with nothing else connected to it. You have wr
 alone, with no wire to the instrument, so the instrument cannot wake it yet. Check the load with what the computer
 tells you, as below.
 
+### Why the module stays alone while it is loaded
+
+The sources give a rule for the module's USB socket and not the reason for it:
+
+> Never plug a USB cable into the SuperMini while it is connected to the instrument.
+> (`wiki:Mod-ESP32-C3-Wireless-Module`, Wiring)
+
+Our reading of the wiring is this. The module's power pin (3V3 on the C3, B+ on the S3) and its GND pin are wired to
+the instrument's own supply and ground, and the instrument's USB port is not isolated from its measurement inputs
+(`wiki:USB-and-Remote-Mode`; {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}). So a computer plugged
+into the module's socket would tie its own supply and ground to the instrument through the module's wires. We have not
+measured that. The socket is used only before the wiring, and then the instrument is switched off and disconnected. The
+README also says to disconnect the module from the instrument before its USB cable goes in (`src/esp32/README.md`, line 61).
+
 ### How you know the load worked
 
 The check that needs nothing but the computer is esptool's own output. It names the chip it found, and it checks what it

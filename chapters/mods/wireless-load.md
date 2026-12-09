@@ -6,7 +6,7 @@ ZT-706S for a given chip (`src/esp32/README.md`, line 3). The chip decides which
 
 **The one rule that matters most: load the module alone.** Load it by its own USB socket, before any wire from it goes
 to the instrument. Nothing is soldered yet, and the instrument is not connected to anything. Once a wire joins the
-module to the instrument, the module's USB socket must stay unplugged. The reason is below.
+module to the instrument, the module's USB socket must stay unplugged. The reason is in {{ ref("mods/wireless-first", "The module's first start, on its own") }}.
 
 ### What you need
 
@@ -24,20 +24,6 @@ module to the instrument, the module's USB socket must stay unplugged. The reaso
   updates, and you do not use them now (lines 56 and 57).
 
 A module accepts only the application and Recovery files built for its own chip (`src/esp32/README.md`, line 10).
-
-### Keep the module alone while you load it
-
-The sources give a rule for the module's USB socket and not the reason for it:
-
-> Never plug a USB cable into the SuperMini while it is connected to the instrument.
-> (`wiki:Mod-ESP32-C3-Wireless-Module`, Wiring)
-
-Our reading of the wiring is this. The module's power pin (3V3 on the C3, B+ on the S3) and its GND pin are wired to
-the instrument's own supply and ground, and the instrument's USB port is not isolated from its measurement inputs
-(`wiki:USB-and-Remote-Mode`; {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}). So a computer plugged
-into the module's socket would tie its own supply and ground to the instrument through the module's wires. We have not
-measured that. The socket is used only before the wiring, and then the instrument is switched off and disconnected. The
-README also says to disconnect the module from the instrument before its USB cable goes in (`src/esp32/README.md`, line 61).
 
 ### Enter the bootloader and write the file
 

@@ -32,16 +32,4 @@ Join in this order: ground, the two signal wires, and the supply last. The order
 
 Take the same four readings again, the same way. A pair that has fallen to nearly zero ohms, or beeps where it did not, has a bridge or a wire in the wrong hole: find it and heat it again. A small change is expected, because the module has parts of its own across its supply. A fall to nothing is not.
 
-### First switch-on
-
-Put the cell in last and leave the back off. Keep to the conditions of {{ ref("opening/live", "Measure on the open board while it runs") }}: nothing in the jacks or the sockets, no USB cable. Switch the instrument on, choose {{ menu("Settings", "Wireless Module") }}, then {{ says("Power") }}. We read the firmware to see what follows. The notice {{ says("Waking the companion") }} shows and the row reads {{ says("Starting") }}. When the module answers its first message the row reads {{ says("On") }} and the notice clears. Then choose {{ says("Wi-Fi mode") }}, then {{ says("Access point") }}: the {{ says("Network") }} and {{ says("IPv4 address") }} rows fill, and the module's own network, named OpenOSC- and six characters, appears on a phone or a computer. That is a second way to know it is running, and the place to change its password at once ({{ ref("mods/wireless-first", "The module's first start, on its own") }}).
-
-- {{ says("No reply") }} with the notice {{ says("Companion link timed out") }}: nothing answered the first message. Switch off, take the cell out and check in this order: ground, the two signal joints, then the supply, with volts at the module's supply pad while the instrument is on.
-- {{ says("Companion pins or clock unavailable") }}: the instrument could not take its two leads. In its source this happens when something already owns the link, when a debugger has switched on the processor's debug, or when the clock line is held high, which a wired programmer still attached may do.
-- The foot notice {{ says("Disconnect SWD debugger before enabling") }} shows whenever the link is not On. It does not mean a debugger is attached.
-
-If the module, the board or the cell smells hot or feels hot, hold the red key until the instrument is off and take the cell out. A cell that is hot now has to cool before you touch it: {{ ref("opening/cell-damaged", "A damaged cell") }}.
-
-### Check that it still measures as before
-
-Close the back ({{ ref("opening/back", "Open the back, and close it again") }}). Read the test signal again with the same probe and settings: first with the module's {{ says("Power") }} off, then with Wi-Fi joined and the module idle. Both should agree with your reading from before the fit, to within the spread you see between two reads of the same signal. A change only with Wi-Fi joined says the module is disturbing the measurement. We have done this on no instrument.
+The first switch-on and the check that the instrument still measures as before are in {{ ref("mods/wireless-switch-on", "Switch on with the module fitted") }}.

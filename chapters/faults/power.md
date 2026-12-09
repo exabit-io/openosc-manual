@@ -31,11 +31,4 @@ The firmware shows the cell as a figure that moves in steps of 20 mV, in digits 
 
 The bars follow the same figure: two bars from 3520 mV, three from 3660, four from 3810, five from 3960, with a hysteresis of 40 mV, and 100 % from {{ constant("battery.top_mv") }} mV. A cell reads lower under load, so compare in the same state.
 
-### Charging does not show, or never ends
-
-With the USB cable in, the figure reads {{ says("CHG") }}, or the icon shows an empty bar and a plus, while the external-power line is high and the charge-status line is not. When the status line goes high with the cable in, the firmware takes the charge as full. Full is the charger's own line. It is never a voltage, and the percentage is held at 99 % while charging, so the screen cannot tell you when to stop.
-
-1. With both cases closed and neither cell full, plug the good instrument and then the unit into the same charger with the same cable. Each should soon show {{ says("CHG") }}. If one does and the other does not, the difference is in that instrument.
-2. Charge until the figure stops reading {{ says("CHG") }}. Take the cable out, take the cell out and measure it with the good instrument's DC volts. We take a figure above {{ board.inside.cell.charger_kind_threshold }} to mean a charger that stops at 4.35 V, and one at or below it a charger that stops at 4.20 V: that line between the two is our own, not a source's ({{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}).
-
-A reading of {{ says("CHG") }} with no cable is reported: the source records that the external-power line, which it says is "not proven VBUS", can stay high after the cable is pulled. We have not charged a cell to its end on our board with this method.
+Charging has its own checks: {{ ref("faults/charging", "Charging, with two instruments") }}.

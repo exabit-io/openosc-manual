@@ -442,6 +442,10 @@ parts:
             title: Measure on the open board while it runs
             brief: "The one method for every reading taken on the running board with the back off, used by the Wireless Module sections and by Finding a fault: nothing in the jacks or the sockets, no USB cable, one sleeved probe tip, where the black lead goes (board.inside.measured, or that we have not established it), the cell in last and out first. Each hazard with its reason (R24 revised, R30)."
             sources: [board:inside, src:include/openosc/power/battery.hpp]
+          - id: live-ground
+            title: "Where the black lead goes"
+            brief: "The reference point for every reading on the open board: the metals joined to the cell's minus on ours, from board.inside.measured, and how to find them on yours with the cell out."
+            sources: [board:inside]
           - id: live-check
             title: Check that a reading is right
             brief: "The checks that need only the instrument and what is at hand (M11), for every reading on the open board and after every modification: the second instrument's own leads, the probe on its 1 kHz reference and what a wrong setup looks like, the clip, the same cell read two ways, the same point read two ways. Our readings as seen once, or that we have not tried it."
@@ -517,6 +521,11 @@ parts:
             title: Solder the module in, and check it
             brief: "The cell out before the iron is switched on, and why. Try the module in place with the back on before any solder. The four joints for the ESP32-S3 and for the ESP32-C3. A bridge between VIN and GND, checked on ohms before the cell goes in. Insulation. The first switch-on, Power, and what each status means."
             sources: [board:inside, wiki:Mod-ESP32-C3-Wireless-Module, wiki:Hardware-Mods, src:src/esp32/README.md, src:src/application/companion/menu.cpp, locales/en.json]
+          - id: wireless-switch-on
+            boards: [zt706s]
+            title: "Switch on with the module fitted"
+            brief: "The first switch-on with the module fitted, what each status of the panel means, what to do when it is hot, and the check that the instrument still measures as before."
+            sources: [board:inside, src:src/application/companion/link.cpp, src:src/application/companion/uart.cpp, src:src/application/companion/menu.cpp, locales/en.json]
           - id: wireless-pins
             title: What the module does with the two leads
             brief: "The two pins as a link (every module) and as a programmer (readout protection level 0 only). The panel's second row as the test (board.inside.measured.wireless_swd_row). The programmer can rewrite the unit's own calibration block, and why that matters. How to get the pads back."
@@ -529,6 +538,10 @@ parts:
             title: A charger that stops at 4.2 V
             brief: "From wiki:Mod-Battery-Charger, in our words and complete enough to work from (R33): why (a cell specified for 4.20 V needs a charger that stops there), the two versions of the charger and how they differ, where the part marked 4086B sits on our board (by photograph), how the reader finds out which kind their board charges to (opening/cell-choice), the change as the source gives it and the work the source leaves open, and the check afterwards. The project calls it work in progress; we have not done it."
             sources: [board:inside, wiki:Mod-Battery-Charger, wiki:Hardware-Mods, src:include/openosc/power/battery.hpp]
+          - id: charger-work
+            title: "Change the charger part, and check it"
+            brief: "The hazards of the work with their reasons, the exposed pad, disposal, and the check afterwards with a second meter. Prints for both boards."
+            sources: [board:inside, wiki:Mod-Battery-Charger]
           - id: flash
             title: A larger storage chip
             brief: "From wiki:Mod-Larger-NOR-Flash, in our words and complete enough to work from (R33): what the chip holds and what stays in the processor, which chips the firmware accepts (the makers by JEDEC ID, 4 KiB sector erase, SFDP, 4-byte addressing above 16 MiB), where the storage chip sits on our board (by photograph), what to copy off first, and Recovery's FORMAT EXTERNAL DISK afterwards. The project is testing a 64 MB chip; we have not done it."
@@ -558,6 +571,10 @@ parts:
             title: Power, start and charging
             brief: "Dead, goes off, a gauge that differs from the cell, charging: each symptom with its check, the good instrument's function and a known-good value stated by the firmware, the board file, or a comparison with the good instrument."
             sources: [board:inside, src:include/openosc/power/battery.hpp, src:src/ui/components/battery_indicator.cpp, src:src/application/power_policy.cpp, wiki:Mod-Battery-Charger]
+          - id: charging
+            title: "Charging, with two instruments"
+            brief: "Charging does not show, or never ends: the CHG word, full as the charger's own line, the two instruments on one charger, and the end of a charge read with the cell out."
+            sources: [board:inside, src:include/openosc/power/battery.hpp, src:src/ui/components/battery_indicator.cpp]
           - id: alive
             title: Is the processor running?
             brief: "Recovery as the test that does not depend on the performance profile; the display, the keys, the storage page and the computer, each with its check."
@@ -577,6 +594,10 @@ parts:
           - id: board
             title: On the open board
             brief: "What can be checked with the back off: the fuses and the current path by ohms with the cell out, from board.inside.measured as each reading comes; what is not yet measured is named as such. The method is opening/live."
+            sources: [board:inside]
+          - id: board-parts
+            title: "The fuses and a diode, on the open board"
+            brief: "The fuses by ohms with the cell out, with our two readings as seen once and what matters; the diode test across the part printed SS34 as a known-good value."
             sources: [board:inside]
 
   - title: Reference
