@@ -40,7 +40,8 @@ complete, so an unfinished picture never looks like a finished one.
 
 ### Viewing them on the instrument
 
-Open {{ menu("Settings", "Files & USB", "Screenshots") }}. The list shows the files; the keys then work like this:
+Open {{ menu("Settings", "Files & USB", "Screenshots") }}, on the second page of the Files & USB list. The list shows
+the files; the keys then work like this:
 
 | Key | In the list | Showing a picture |
 | --- | --- | --- |
@@ -88,7 +89,9 @@ picture format that the viewer can still open.
   finished (a file still named `.TMP` is not).
 
 ::: {.callout .try}
-Select DC volts and measure a battery, as in {{ ref("dmm-first/battery", "Measure a battery") }}. Take two
-screenshots: the live reading, and the same screen after you have held a reading with {{ key("HOLD") }}. Open the viewer and move between the two files with the arrow keys. Note which file is which by
+With both leads lifted: if the oscilloscope is showing, press {{ key("MODE") }} for the meter. Select DC volts and
+measure a battery, as in {{ ref("dmm-first/battery", "Measure a battery") }}. Take two screenshots: the live reading, and
+the same screen after you have held a reading with {{ key("HOLD") }}. Lift both leads off the battery. Open the viewer and
+move between the two files with the arrow keys. Note which file is which by
 its number.
 :::

@@ -8,7 +8,7 @@ Right choose a smaller V/div and time per division, so the trace gets bigger. Do
 **When to change it.** Turn it on when Up has always meant "smaller" to you on other instruments.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Scope shortcuts", "Invert scale keys") }} and press {{ key("MENU") }}. The row flips
+2. Choose {{ menu("Display", "Scope shortcuts", "Invert scale keys") }} (Scope shortcuts is past the middle of the Display list) and press {{ key("MENU") }}. The row flips
    to the other choice at once.
 
 With Off, the default, Up and Right choose a larger V/div and time per division. To go back, press

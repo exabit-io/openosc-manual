@@ -14,15 +14,15 @@ from the converters to memory without the processor doing each copy.
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | The reading shows {{ says("NO VALUE") }}. | The meter has no number yet: its display shows blanks or dashes. {{ says("NO VALUE") }} during a range change is normal. | Wait for the range change to finish. Auto and manual range are explained in {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
-| The reading shows OL and the {{ says("OVERLOAD") }} badge. | The input is above the range you are on. | In AUTO the meter moves up by itself. In MANUAL, lift the probes off the circuit, step up one range, then connect them again. If OL stays on the top range, leave the probes off and check {{ ref("safety/limits", "What the inputs can take") }}. See {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
-| Continuity or diode test shows OL. | These have no range to step up. OL means an open path or a reverse-biased diode. | If the part is in a circuit, disconnect every supply first: {{ ref("practice/building#safe", "Stay safe while you build") }}. Then see {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}. |
+| The reading shows OL and the {{ says("OVERLOAD") }} badge. | The input is above the range you are on. | In AUTO the meter moves up by itself. In MANUAL, lift both probes, step up one range, check the unit on the screen, then connect black first and red second. If OL stays on the top range, leave the probes off and check {{ ref("safety/limits", "What the inputs can take") }}. See {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
+| Continuity or diode test shows OL. | These have no range to step up. OL is what to expect with no path between the probes, or with a diode the wrong way round. | If the part is in a circuit, disconnect every supply first: {{ ref("practice/building#safe", "Stay safe while you build") }}. Then see {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}. |
 | The reading shows {{ says("INVALID") }}. | A reading that cannot be interpreted. | Report it: {{ ref("troubleshooting/symptoms#report", "Reporting a problem") }}. |
 
 ### Oscilloscope
 
 | Symptom | Cause | What to do |
 |---------------|-------------|-------------|
-| A tap of AUTO starts Auto Setup, not a reset of the pan. | The default AUTO key is Quick: a tap starts Auto Setup. | Choose Classic under {{ menu("Settings", "Display", "Scope shortcuts", "AUTO key") }}. See {{ ref("settings/display/scope-shortcuts/auto-key", "AUTO key") }} and {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. |
+| A tap of AUTO starts Auto Setup, not a reset of the pan. | The default AUTO key is Quick: a tap starts Auto Setup. | Choose Classic under {{ menu("Settings", "Display", "Scope shortcuts", "AUTO key") }} (Scope shortcuts is past the middle of the Display list). See {{ ref("settings/display/scope-shortcuts/auto-key", "AUTO key") }} and {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. |
 | The arrows on the Trigger card change how much is captured before the trigger. | From version 0.21.7 the left and right arrows on the Trigger card set the pretrigger. | To pan an existing record, use the Position card, selected with {{ key("F2") }}. See {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }} and {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. |
 | After Back from the F4 hold cursor shortcut, the arrows do not act as you expect. | The arrows move the selected cursor. {{ key("F4") }} selects the next enabled line. | See {{ ref("scope-measure/cursors", "Cursors") }}. |
 | The top line shows `<512K`. | The picture used fewer points than the memory budget. Fast acquisitions can keep some memory for DMA. | Not a fault. For the exact length per channel, see {{ ref("scope-controls/horizontal", "Time per division") }}. |
@@ -40,7 +40,7 @@ from the converters to memory without the processor doing each copy.
 
 | Symptom | Cause | What to do |
 | --- | --- | --- |
-| You measure a square wave of about 1 kHz, not your wave, or a square wave is on the generator output while the output reads {{ says("Off") }}. | This is the 1 kHz reference: while the oscilloscope is in use and the generator output is off, the instrument puts its probe-check square on the output. It is not a fault. | To use your own wave, switch the output on. To stop the square, switch the reference off: {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}. Before you change the wiring or connect another circuit, take the signal lead off and disconnect every other supply: {{ ref("practice/building#safe", "Stay safe while you build") }}. |
+| You measure a square wave of about 1 kHz, not your wave, or a square wave is on the generator output while the output reads {{ says("Off") }}. | This is the 1 kHz reference: while the oscilloscope is in use and the generator output is off, the instrument puts its probe-check square on the output. It is not a fault. | To use your own wave, switch the output on. To stop the square, switch the reference off: {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}. Before you change the wiring or connect another circuit, take the signal lead off and disconnect every other supply: {{ ref("practice/building#safe", "Stay safe while you build") }}. Finish the wiring and check it before you connect a supply again, and clip the signal lead on last. |
 | There is no signal on the generator output while it reads {{ says("Off") }}. | That is normal when {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off, when the oscilloscope is not in use, while a zero calibration runs, or while the multimeter's serial output is on. | For your own wave, switch the output on. For the 1 kHz square, switch to the oscilloscope and check that the reference is on. |
 {% if board.id == "zt706s" %}| The amplitude is smaller than you set, with the note {{ says("Amplitude clamped to shape limit") }}. | The frequency is too high for that amplitude. | Lower the frequency or the amplitude. See {{ ref("generator/level-module", "Output level") }}. |
 {% endif %}| The output level is not the value you set. | The generator is not calibrated. A wrong probe ratio also changes what you read. | {% if board.id == "zt703s" %}On this model the level is set in DAC codes and profiles. See {{ ref("generator/level-dac", "Output level") }}.{% else %}On this model the amplitude is nominal. See {{ ref("generator/level-module", "Output level") }}.{% endif %} Calibration in this manual covers the oscilloscope only. |
@@ -80,3 +80,8 @@ from the converters to memory without the processor doing each copy.
 
 Do not attach your factory block backup. It contains your unit's calibration, and the report does not need it.
 Questions go in the project's [Discussions](https://github.com/bve/OpenOSC/discussions).
+{% if corrections %}
+
+A mistake in this manual does not go to the project, whose author did not write it: report it at
+<{{ corrections }}>, with the edition ({{ edition }}) and the page.
+{% endif %}

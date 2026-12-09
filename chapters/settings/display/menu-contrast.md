@@ -12,7 +12,7 @@ theme colours make the selected row hard to see.
 The choices are {{ says("Theme") }} (the default) and {{ says("High contrast") }}.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Menu contrast") }} and press {{ key("MENU") }}. The choices open as a list.
+2. Choose {{ menu("Display", "Menu contrast") }}, past the middle of the Display list ({{ key("↓") }}), and press {{ key("MENU") }}. The choices open as a list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the choice you want.
 4. Press {{ key("MENU") }} to choose it. It takes effect at once: the menu is drawn again in the new style.
 

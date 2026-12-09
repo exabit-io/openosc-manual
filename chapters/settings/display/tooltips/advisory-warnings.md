@@ -10,7 +10,7 @@ mean.
 The choices are {{ says("Off") }} and {{ says("On") }} (the default).
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Tooltips", "Advisory warnings") }} and press {{ key("MENU") }}. The choices open as a
+2. Choose {{ menu("Display", "Tooltips", "Advisory warnings") }} (Tooltips is past the middle of the Display list) and press {{ key("MENU") }}. The choices open as a
    list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the choice you want.
 4. Press {{ key("MENU") }} to choose it.
