@@ -83,7 +83,7 @@ Connect nothing else to the generator's output, ever.
 ### The small computer board
 
 {{ place("board") }}Some circuits here use a small computer board, an Arduino Uno or Nano. Both have the same pins. A Nano sits in the
-breadboard, across the centre gap, with its pins in the rows. A Uno does not fit a breadboard, so it stands beside it,
+breadboard, across the centre gap, with its pins in the rows. An Uno does not fit a breadboard, so it stands beside it,
 and you reach its pins with jumper wires from its sockets. Either way, run it from a USB power bank while you measure,
 not from a computer. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} before you connect a
 computer to anything here. The sketches in {{ ref("practice/sketches", "The sketches") }} have not yet been run on
@@ -112,7 +112,8 @@ wire, or test a circuit that has been powered with continuity, resistance, diode
    to 0 V, change nothing: check that every supply is really off, and stop if you cannot find why.
 4. Only now change the part or the wire, or select continuity, resistance, diode or capacitance.
 5. When you have finished, check the circuit against the drawing, connect the supply last as in step 6 of "Build it"
-   below, and repeat the measurement that sent you here.
+   below, and repeat the measurement that sent you here. If it was on the oscilloscope, lift the meter leads and press
+   {{ key("MODE") }} to go back to the scope first.
 
 ### Before each circuit
 

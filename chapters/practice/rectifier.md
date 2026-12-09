@@ -121,7 +121,7 @@ with its stripe on the output row, and clip the lead on last.
   off and the {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Otherwise the peaks do not reach
   the diode's drop, about {{ c.diode_drop }}. Raise the level, as in step 1.
 - **The DC reading is close to zero.** Check the three things: the top left reads {{ says("DC") }}, the unit beside the number
-  is V, and the hint reads {{ says("COM+V") }}. Use DC volts to read the mean of the output. If it stays close to zero, check the
+  is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. Use DC volts to read the mean of the output. If it stays close to zero, check the
   wiring and the way round of D1, as in the rows above.
 - **The output falls a long way between its peaks at {{ c.f_slow }}.** That is the wobble at a low frequency,
   not a fault. See step 9.
