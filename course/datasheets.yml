@@ -159,4 +159,30 @@ datasheets:
       soic8:     {text: "1.27 mm", page: 1, condition: "SOIC-8, onsemi drawing 98AON34918E"}
       sot23:     {text: "0.95 mm", page: 1, condition: "SOT-23, onsemi drawing 98ASB42226B, its footprint"}
       tqfp32:    {text: "0.80 mm", page: 2, condition: "32-lead TQFP, Microchip drawing C04-074 Rev C"}
+  # The 78L05, read by the course senior, 2026-12-09, from onsemi's and TI's sheets (the 5 V rows, MC78L05AC/AB).
+  mc78l05a:
+    document: "onsemi, Positive Voltage Regulators 100 mA, MC78L00A Series, MC78L00A/D, Rev. 21, July 2025"
+    url: https://www.onsemi.com/pdf/datasheet/mc78l00a-d.pdf
+    figures:
+      pins:      {text: "1 output, 2 ground, 3 input", page: 1, condition: "TO-92, the legs numbered from the left with the flat face towards the reader"}
+      vi_max:    {text: "30 V", page: 2, condition: "absolute maximum input voltage, the 5 V part"}
+      tj_max:    {text: "150 °C", page: 2, condition: "absolute maximum junction temperature"}
+      rthja:     {text: "200 °C/W", page: 2, condition: "TO-92, junction to ambient"}
+      vo:        {text: "4.8 V to 5.2 V (5.0 V typical)", page: 3, condition: "25 °C, 10 V in, 40 mA out, 0.33 µF in, 0.1 µF out"}
+      vo_all:    {text: "4.75 V to 5.25 V", page: 3, condition: "7 V to 20 V in, 1 mA to 40 mA out, the whole temperature range"}
+      vi_range:  {text: "7 V to 20 V", page: 3, condition: "the input range of the output-voltage row"}
+      dropout:   {text: "1.7 V typical", page: 3, condition: "25 °C"}
+      dropout_rule: {text: "typically 2.0 V above the output, even at the low point of the input ripple", page: 2, condition: "the sheet's note under its standard application"}
+      iib:       {text: "3.8 mA typical, 6.0 mA at most", page: 3, condition: "25 °C, the input bias current (the part's own current to ground)"}
+      load_reg:  {text: "5.0 mV typical, 30 mV at most", page: 3, condition: "25 °C, 1 mA to 40 mA"}
+      io:        {text: "100 mA", page: 1, condition: "the regulated supply the series is made for"}
+      protection: {text: "internal short-circuit current limiting and thermal overload protection", page: 1, condition: "the sheet's features"}
+      cin:       {text: "0.33 µF", page: 2, condition: "the sheet's standard application: needed if the regulator is an appreciable distance from the supply filter"}
+      co:        {text: "0.1 µF", page: 2, condition: "the sheet's standard application: not needed for stability, improves transient response"}
+  ua78l:
+    document: "Texas Instruments, UA78L Series Positive-Voltage Linear Regulators, SLVS010X, revised June 2023"
+    url: https://www.ti.com/lit/ds/symlink/ua78l.pdf
+    figures:
+      cin:       {text: "0.33 µF recommended", page: 4, condition: "to counteract the effect of source resistance and inductance; the regulator needs no external capacitor for stability"}
+      cout:      {text: "0.1 µF recommended", page: 4, condition: "to improve the load and line transient performance"}
 

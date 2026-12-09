@@ -271,12 +271,28 @@ def fet_switch(v, entry):
             "vds_off": eng(v["V"] - v["D_forward_low"], "V"), "gate_min": eng(entry["igss_volts"] / entry["igss"], "Ω")}
 
 
+def regulator_loop(v, entry):
+    """The 78L05 from the 9 V battery, with a light and a heavy load resistor on its output. vo is the sheet's typical
+    output and rthja its junction-to-ambient figure (ds-mc78l05a); the rise is above the room's temperature."""
+    vo, i_l, i_h = entry["vo"], entry["vo"] / v["L"], entry["vo"] / v["H"]
+    heat = (v["V"] - vo) * i_h
+    return {"volts": eng(v["V"], "V"), "vo": eng(vo, "V"), "light_ohms": eng(v["L"], "Ω"), "heavy_ohms": eng(v["H"], "Ω"),
+            "light_current": eng(i_l, "A"), "heavy_current": eng(i_h, "A"), "heavy_power": eng(vo * i_h, "W"),
+            "reg_heat": eng(heat, "W"), "reg_rise": f"{entry['rthja'] * heat:.0f} °C"}
+
+
+def led_loop(v, entry):
+    """An LED and its resistor across a given supply: the current and the resistor's heat (parts.yml's typical drop)."""
+    i = (entry["volts"] - v["D_forward"]) / v["R"]
+    return {"volts": eng(entry["volts"], "V"), "ohms": eng(v["R"], "Ω"), "current": eng(i, "A"), "power": eng(i * i * v["R"], "W")}
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
          "sketch_time": sketch_time, "datasheet": datasheet,
-         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch}
+         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop}
 
 
 def load(parts):

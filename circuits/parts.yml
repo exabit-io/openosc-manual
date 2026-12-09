@@ -9,6 +9,7 @@
 # 10 to 30 Ω). `polar: true` marks a capacitor with a plus side.
 parts:
   r-100:   {kind: resistor, value: 1.0e+2, text: "100 Ω", name: "Resistor 100 Ω, 1/4 W", buy: resistors}
+  r-220:   {kind: resistor, value: 2.2e+2, text: "220 Ω", name: "Resistor 220 Ω, 1/4 W", buy: resistors}
   r-1k:    {kind: resistor, value: 1.0e+3, text: "1 kΩ", name: "Resistor 1 kΩ, 1/4 W", buy: resistors}
   r-4k7:   {kind: resistor, value: 4.7e+3, text: "4.7 kΩ", name: "Resistor 4.7 kΩ, 1/4 W", buy: resistors}
   r-10k:   {kind: resistor, value: 1.0e+4, text: "10 kΩ", name: "Resistor 10 kΩ, 1/4 W", buy: resistors}
@@ -17,6 +18,7 @@ parts:
   r-1m:    {kind: resistor, value: 1.0e+6, text: "1 MΩ", name: "Resistor 1 MΩ, 1/4 W", buy: resistors}
   c-10n:   {kind: capacitor, value: 1.0e-8, text: "10 nF", name: "Ceramic capacitor 10 nF (marked 103)", buy: ceramics}
   c-100n:  {kind: capacitor, value: 1.0e-7, text: "100 nF", name: "Ceramic capacitor 100 nF (marked 104)", buy: ceramics}
+  c-330n:  {kind: capacitor, value: 3.3e-7, text: "330 nF", name: "Ceramic capacitor 330 nF (marked 334)", buy: ceramics}
   c-1u:    {kind: capacitor, polar: true, value: 1.0e-6, text: "1 µF", name: "Electrolytic capacitor 1 µF, 16 V or more", buy: electrolytics}
   c-10u:   {kind: capacitor, polar: true, value: 1.0e-5, text: "10 µF", name: "Electrolytic capacitor 10 µF, 16 V or more", buy: electrolytics}
   c-100u:  {kind: capacitor, polar: true, value: 1.0e-4, text: "100 µF", name: "Electrolytic capacitor 100 µF, 16 V or more", buy: electrolytics}
@@ -46,8 +48,8 @@ parts:
 # product number and no price: they change faster than a manual can.
 kits:
   breadboard: {name: "Breadboard with jumper wires", search: "830 point solderless breadboard jumper wire kit", note: "One board is enough for every circuit here."}
-  resistors: {name: "Resistor assortment", search: "resistor kit 1/4W 1% metal film 10 ohm to 1M 30 values", note: "Metal film, 1 %, a quarter watt. The usual pack has 30 values, 20 of each."}
-  ceramics: {name: "Ceramic capacitor assortment", search: "ceramic capacitor assortment kit 10pF to 100nF", note: "It must contain 10 nF (marked 103) and 100 nF (marked 104)."}
+  resistors: {name: "Resistor assortment", search: "resistor kit 1/4W 1% metal film 10 ohm to 1M 30 values", note: "Metal film, 1 %, a quarter watt. The usual pack has 30 values, 20 of each; it must contain 220 Ω."}
+  ceramics: {name: "Ceramic capacitor assortment", search: "ceramic capacitor assortment kit 10pF to 1uF", note: "It must contain 10 nF (marked 103), 100 nF (marked 104) and 330 nF (marked 334)."}
   electrolytics: {name: "Electrolytic capacitor assortment", search: "electrolytic capacitor assortment kit 1uF to 470uF", note: "Rated 16 V or more. It must contain 1 µF, 10 µF and 100 µF."}
   inductors: {name: "Inductor assortment", search: "inductor assortment kit axial 1mH", note: "Only the 1 mH is used. A single 1 mH inductor with leads will do."}
   diodes: {name: "Diode assortment", search: "diode assortment kit 1N5817 1N4148 1N4007", note: "It must contain the 1N4148 and a Schottky diode of the 1N5817 family."}

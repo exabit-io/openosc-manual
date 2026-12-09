@@ -1094,12 +1094,15 @@ def light_sensing_pair(ex):
                   (lambda d, elm, c: d.add(elm.BjtNpn(circle=True).label("light", "left")), "phototransistor")], width=700)
 
 
-def _to92(x, y, legs):
+def _to92(x, y, legs, stagger=False):
+    """A TO-92 from the front, flat face towards the reader, its legs named; stagger drops every other name a line,
+    for names longer than a letter."""
     out = [f'<path d="M{x + 10},{y + 70} v-40 a30,30 0 0 1 60,0 v40 z" fill="#1b1b1b" stroke="{INK}"/>',
            text(x + 40, y + 55, "flat face", size=8.5, fill="#ffffff")]
     for k, name in enumerate(legs):
         lx = x + 20 + k * 20
-        out += [line(lx, y + 70, lx, y + 110, MUTED, 2.5), text(lx, y + 124, name, size=10)]
+        foot = y + (100 if stagger else 110)
+        out += [line(lx, y + 70, lx, foot, MUTED, 2.5), text(lx, foot + 14 + (12 if stagger and k % 2 else 0), name, size=10)]
     return out
 
 
@@ -1173,6 +1176,37 @@ def bjt_switch(ex):
         d += elm.Dot(open=True).label("red lead: B", "bottom")
         d += elm.Resistor().right().length(2.5).label(c.label(t, "R2"), "top")
         d += elm.Dot(open=True).label("drive: to + (on)\nor to − (off)", "right")
+    return _schematic(build)[0]
+
+
+def regulator_pair(ex):
+    """The 78L05 in its TO-92, flat face towards the reader, legs named from the sheet's order, beside its symbol."""
+    return _pair([(lambda x, y: _to92(x + 30, y, ["OUT", "GND", "IN"], stagger=True), 140, "78L05, flat face to you")],
+                 [(lambda d, elm, c: d.add(elm.VoltageRegulator().label("78L05", "top")), "voltage regulator")])
+
+
+def regulator_loop(ex):
+    """power/regulator: the sheet's standard application from the 9 V battery, C1 at the input, C2 at the output,
+    the load resistor, and the points where the meter's leads go."""
+    parts = _parts_values()
+
+    def build(d, elm, c):
+        t = {"BT1": parts["bt-9v"]["text"], "C1": parts["c-330n"]["text"], "C2": parts["c-100n"]["text"],
+             "R1": parts["r-4k7"]["text"] + " or " + parts["r-220"]["text"]}
+        source = c.cell(d, elm, t, "up", 5, plus="end")
+        d += elm.Line().right().length(2)
+        d += (a := elm.Dot(open=True).label("red lead: in", "top"))
+        d += elm.Capacitor().at(a.center).down().toy(source.start).label(c.label(t, "C1"), "left")
+        d += elm.Line().at(a.center).right().length(1.5)
+        d += (u := elm.VoltageRegulator().anchor("in").label("U1  78L05", "top"))
+        d += elm.Line().at(u.gnd).toy(source.start)
+        d += (g := elm.Dot(open=True).label("black lead: ground", "bottom"))
+        d += elm.Line().at(u.out).right().length(1.5)
+        d += (b := elm.Dot(open=True).label("red lead: out", "top"))
+        d += elm.Capacitor().at(b.center).down().toy(source.start).label(c.label(t, "C2"), "left")
+        d += elm.Line().at(b.center).right().length(2.5)
+        d += (r := elm.Resistor().down().toy(source.start).label(c.label(t, "R1"), "bottom"))
+        d += elm.Line().at(r.end).tox(source.start)
     return _schematic(build)[0]
 
 
@@ -1314,7 +1348,7 @@ DRAWINGS.update({
     "pn-junction": pn_junction, "diode-pair": diode_pair, "diode-curve": diode_curve, "diode-kinds": diode_kinds,
     "led-pair": led_pair, "light-sensing-pair": light_sensing_pair, "bjt-pair": bjt_pair, "bjt-junctions": bjt_junctions,
     "fet-pair": fet_pair, "fet-switch": fet_switch, "chip-cutaway": chip_cutaway, "package-kinds": package_kinds,
-    "pin-count": pin_count, "bjt-switch": bjt_switch, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
+    "pin-count": pin_count, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
 })
 
 

@@ -106,3 +106,9 @@ examples:
   # semiconductors/fet: the senior's switch. rds_on is the 2N7000's maximum with 10 V on the gate, and igss its gate
   # leakage at most at 15 V (ds-2n7000 rds_on, igss).
   fet-switch:      {kind: fet_switch, parts: {V: bt-9v, A: r-1k, G: r-100k, D: led-red}, rds_on: 5.0, igss: 1.0e-7, igss_volts: 15}
+  # power/regulator: the 78L05 from the battery; vo is the sheet's typical output, rthja its TO-92 figure (ds-mc78l05a).
+  regulator-loop:  {kind: regulator_loop, parts: {V: bt-9v, L: r-4k7, H: r-220}, vo: 5.0, rthja: 200}
+  # power/rails and power/regulator: an LED loop on a 5 V supply (the Arduino board's 5V pin, nominal).
+  led-5v:          {kind: led_loop, parts: {D: led-red, R: r-220}, volts: 5.0}
+  ds-mc78l05a:     {kind: datasheet, datasheet: mc78l05a}
+  ds-ua78l:        {kind: datasheet, datasheet: ua78l}
