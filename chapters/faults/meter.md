@@ -15,7 +15,7 @@ Press {{ key("MODE") }} to the meter screen. Read the status word at the top of 
 
 For STALE and NO DATA, the firmware watches the chip. If no complete message comes for five seconds, it switches the chip's supply off for one second, then on again. If the chip answers after that, the reading comes back. If it does not, the firmware waits longer before the next cut: 10 seconds, then 20, 40 and 80 seconds. A reading that comes back after each cut, and then goes stale again, points to the supply to the chip or to the chip itself. Checking those needs the back off, as in {{ ref("faults/board", "On the open board") }}.
 
-On the scope screen the supply to the meter chip is off by design. A blank meter reading there is the normal state.
+On the scope screen the supply to the meter chip is off by design, unless a program on a computer has switched parallel mode on with the command SYST:PAR ON. Without parallel mode, a blank meter reading on the scope screen is the normal state.
 
 The known-good values are the firmware's: the status words, five seconds of silence, one second off, and waits of 10, 20, 40 and 80 seconds between further cuts. 
 
