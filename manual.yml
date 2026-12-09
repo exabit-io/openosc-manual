@@ -371,6 +371,10 @@ parts:
       - id: calibration
         title: Calibration
         sections:
+          - id: check
+            title: Check the instrument against what you know
+            brief: "The first hurdle (M0, M11): before the instrument is trusted or calibrated, it is checked against sources whose value a reader knows, with nothing but what is at hand. The meter on a fresh cell and on a resistor of known value, within their tolerance; the oscilloscope's time per division, cursors and counter on the 1 kHz reference's period and frequency (its height is nominal only); one channel against the other on one point; the meter against the oscilloscope on one battery. Our readings as seen once, from the board file; for the ZT-703S, that we have read none. Every measuring section can end on it."
+            sources: [board:observed, src:include/openosc/generator/waveform.hpp, wiki:Calibration]
           - id: when
             title: When to calibrate
             brief: "What user calibration fixes, what it cannot, and that factory calibration is never touched."
