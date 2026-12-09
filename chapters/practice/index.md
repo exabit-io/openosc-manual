@@ -12,7 +12,7 @@ build on what the earlier ones taught.
 Every circuit here runs from a 9 V battery, from the instrument's own generator, or, for the small computer
 board, from a USB power bank. None of them is connected to mains, and none may be. Read {{ ref("safety/limits", "What the inputs can take") }} and
 {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} first. Before you change a part or a wire in any of
-them, follow the steps in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+them, follow the steps in {{ ref("bench/safe", "Stay safe while you build") }}.
 :::
 
 Each circuit ends with a note on where *{{ the_book.title }}*, {{ the_book.edition }}, by

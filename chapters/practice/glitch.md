@@ -24,7 +24,7 @@ first, and run the instrument on its battery, with its USB cable out, for every 
 
 1. Load the sketch glitch from a computer, as in {{ ref("practice/sketches", "The sketches") }}. Then unplug the board
    from the computer, as in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
-2. Before you push a part in, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: the board unplugged from the computer and from the power bank. Push **R1** and **R2** into the breadboard, each with one leg in one joining row.
+2. Before you push a part in, follow {{ ref("bench/safe", "Stay safe while you build") }}: the board unplugged from the computer and from the power bank. Push **R1** and **R2** into the breadboard, each with one leg in one joining row.
 3. Connect the free leg of **R1** to pin D2, and the free leg of **R2** to pin D3, with jumper wires.
 4. Clip the channel 1 probe to the joining row, and its ground clip to the GND pin.
 5. Connect the USB power bank to the board with its cable. The sketch runs from the bank.
@@ -58,7 +58,7 @@ first, and run the instrument on its battery, with its USB cable out, for every 
 - **No runt is caught.** The low level is above the runt's height, or the high level is below the runt's height.
 - **Nothing on channel 1.** The sketch is not loaded, or the power bank is off or not connected. Before you check the wiring,
   unplug the board's USB cable from the power bank and from the computer, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}.
+  {{ ref("bench/safe", "Stay safe while you build") }}.
 
 ::: {.callout .try}
 Raise the low level until it is above the runt's height. The runts are no longer caught, and the trigger

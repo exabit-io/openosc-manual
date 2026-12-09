@@ -25,7 +25,7 @@ first, and run the instrument on its battery, with its USB cable out, for every 
 
 1. Install the OneWire library, by Paul Stoffregen, from Arduino's Library Manager. Load the sketch onewire from
    a computer, as in {{ ref("practice/sketches", "The sketches") }}.
-2. Before you push a part in, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: the board unplugged from the computer and from the power bank. Unplug the board from the computer before you push the sensor in. Hold the sensor with its flat face towards
+2. Before you push a part in, follow {{ ref("bench/safe", "Stay safe while you build") }}: the board unplugged from the computer and from the power bank. Unplug the board from the computer before you push the sensor in. Hold the sensor with its flat face towards
    you and its legs down. Push it into the breadboard: its left leg goes to GND, its middle leg (the data leg)
    to pin D2, and its right leg to 5V. If it gets hot, at once disconnect every supply the drawing shows: unplug the board's USB cable, and do not touch the sensor
    until it has cooled. The sensor is the wrong way round.
@@ -65,7 +65,7 @@ first, and run the instrument on its battery, with its USB cable out, for every 
 - **"No sensor found. Check the wiring." in the Serial Monitor.** The library's reset found no answer on the data wire. A wire
   held low, a leg against the ground row, or a sensor that stops answering before the read all give this message. Before you
   touch a leg or R1, disconnect every supply the drawing shows, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then check the legs against the drawing and R1.
+  {{ ref("bench/safe", "Stay safe while you build") }}. Then check the legs against the drawing and R1.
 - **"Read error" in the Serial Monitor.** The check byte failed, which points to a loose leg or a missing R1. Nine zero bytes
   after the sensor has answered give this message too. A data wire held low gives "No sensor found" instead. Disconnect the
   supplies as above, then check the legs and R1.

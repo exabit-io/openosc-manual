@@ -18,8 +18,8 @@ You also need both probes. How the generator joins the circuit is in {{ ref("pra
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}. The coil
-has two wire leads, one at each end. Before you fit a part, follow {{ ref("practice/building#safe", "Stay safe while you build") }}:
+How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}. The coil
+has two wire leads, one at each end. Before you fit a part, follow {{ ref("bench/safe", "Stay safe while you build") }}:
 no supply connected and the generator's signal lead unclipped.
 
 1. Measure the coil's resistance with the multimeter, as in {{ ref("dmm-functions/resistance", "Resistance") }}. Lift both meter
@@ -93,7 +93,7 @@ Three points show a peak. A Bode plot measures many frequencies in turn and draw
 
 ### When it goes wrong
 
-Before you check any lead or part, disconnect every supply the drawing shows, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+Before you check any lead or part, disconnect every supply the drawing shows, as in {{ ref("bench/safe", "Stay safe while you build") }}.
 
 - **Channel 2 is the same height as channel 1 at every frequency.** Neither L1 nor C1 is connected to the
   middle row. Check that both of their leads are in the middle row and in the ground row.
@@ -107,7 +107,7 @@ Before you check any lead or part, disconnect every supply the drawing shows, as
   not your signal. Switch the output on, and check the top bar again, as in step 1 of the measurements.
 
 ::: {.callout .try}
-Before each swap, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect every supply the drawing
+Before each swap, follow {{ ref("bench/safe", "Stay safe while you build") }}: disconnect every supply the drawing
 shows, and check with DC volts that the points you touch read close to 0 V. Swap R1 for a bigger resistor from the same pack.
 The signal gets much smaller, and the peak only a little sharper. Then do the same before you swap in a smaller one, and
 compare the heights again. When you put R1 back, do the same, then check the wiring against the drawing and connect

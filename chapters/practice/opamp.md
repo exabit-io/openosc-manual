@@ -19,7 +19,7 @@ The LM358 holds two op-amps; this circuit uses one. Tie off the other, as step 6
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}.
 
 1. Push the LM358 across the gap in the breadboard, with its notch at the top. Pin 1 is at the top left and
    pin 4 at the bottom left. Pin 8 is at the top right.
@@ -84,7 +84,7 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 ### Before you change anything
 
 C2 can stay charged after the battery is off. So before you move a part or a wire, follow
-{{ ref("practice/building#safe", "Stay safe while you build") }}, and for C2 push a spare {{ c.drain_r }} resistor from
+{{ ref("bench/safe", "Stay safe while you build") }}, and for C2 push a spare {{ c.drain_r }} resistor from
 the row where R1 and C2 meet to the ground row. Leave it there for at least {{ c.drain_wait }}, and take it out. If the
 oscilloscope is showing, press {{ key("MODE") }} for the multimeter, and check on DC volts that C2 reads close to 0 V.
 Lift the meter leads before you make the change. When you have made it, check the circuit against the drawing, connect the battery and, last, the generator's

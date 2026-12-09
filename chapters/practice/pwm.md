@@ -17,7 +17,7 @@ You also need both probes. How the generator joins the circuit is in {{ ref("pra
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}.
 
 1. Push **R1** into the breadboard with its two legs in two different rows. Call the row of its left leg
    the input row, and the row of its right leg the middle row.
@@ -55,7 +55,7 @@ guide, and check them against your own parts.
    channel 2, a rising edge at a level below the steady value, as in
    {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Single") }}. Set the time per
    division so that the climb, which takes about {{ c.five_tau }}, fits across the screen. Then empty C1. Follow the
-   steps in {{ ref("practice/building#safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold a
+   steps in {{ ref("bench/safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold a
    resistor of {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}. Then press {{ key("MODE") }} for the meter. Select DC
    volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Connect the black lead
    to the ground row, then the red lead to C1's plus leg, and check that C1 reads close to 0 V. Take the resistor away, lift
@@ -98,7 +98,7 @@ guide, and check them against your own parts.
   from the pulses, which step 2 measures.
 - **C1 is warm, or smells.** At once, unclip the generator's signal lead from the circuit: switching the output off is not
   enough. Do not touch C1 until it has cooled. Then follow the steps in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}. Where they say to hold a resistor across a capacitor, hold one of
+  {{ ref("bench/safe", "Stay safe while you build") }}. Where they say to hold a resistor across a capacitor, hold one of
   {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and, with both leads lifted, select DC volts, check the three things in
   {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the ground row and then the red lead to
   C1, and check that it reads close to 0 V. It is probably the wrong way

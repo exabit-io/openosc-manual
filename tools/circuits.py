@@ -37,7 +37,7 @@ class Texts(dict):
 
 
 def load():
-    """(circuits, parts, kits, book) with every part of every circuit resolved against the catalogue."""
+    """(circuits, parts, kits, books) with every part of every circuit resolved against the catalogue."""
     data = yaml.safe_load((REPO / "circuits/circuits.yml").read_text())
     catalogue = yaml.safe_load((REPO / "circuits/parts.yml").read_text())
     parts, kits = catalogue["parts"], catalogue["kits"]
@@ -54,7 +54,12 @@ def load():
         circuit["facts"] = FACTS.get(ident, lambda v: {})(values(circuit, parts))
         # The description for readers who cannot see the drawing names the parts by their values: {R1}.
         circuit["alt"] = circuit["alt"].format(**texts(circuit, parts))
-    return data["circuits"], parts, kits, data["book"]
+    books = data["books"]
+    for ident, circuit in data["circuits"].items():
+        for item in circuit["book"]:
+            if item.get("book", "aoe") not in books:
+                raise SystemExit(f"circuits: {ident}: cites the book {item['book']!r}, which is not in books:")
+    return data["circuits"], parts, kits, books
 
 
 def values(circuit, parts):

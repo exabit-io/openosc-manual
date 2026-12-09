@@ -85,14 +85,14 @@ capacitor is added in the second part, after the first part is built and measure
 
 - **The node never changes, or is always high or always low.** The button's pins are a joined pair, or the node is not on
   the same row as one pin. Use two diagonal pins. With the battery disconnected, and C1 at close to 0 V as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}, check R1 between the +9 V rail and the node, and the button
+  {{ ref("bench/safe", "Stay safe while you build") }}, check R1 between the +9 V rail and the node, and the button
   between the node and the ground row.
 - **No bounce shows.** Some buttons bounce very little. Press several times, reading the top line and arming the scope before each press, as in step 3, or change the
   button: disconnect the battery first, check with DC volts that C1 reads close to 0 V, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}, change it, check the wiring against the drawing, and
+  {{ ref("bench/safe", "Stay safe while you build") }}, change it, check the wiring against the drawing, and
   connect the battery last. Then make the time per division faster.
 - **The rise is still sharp when you let go.** C1 is not across the button. Disconnect the battery first, and check with DC
-  volts that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Then move it so that
+  volts that C1 reads close to 0 V, as in {{ ref("bench/safe", "Stay safe while you build") }}. Then move it so that
   it joins the node to the ground row, and connect the battery last.
 - **The rise is faster or slower than {{ c.rise }} says.** C1 may not be the value in the parts list: check its mark. A
   ceramic capacitor can be a fifth away from its mark. A used battery peaks below its supply, so use the level in the

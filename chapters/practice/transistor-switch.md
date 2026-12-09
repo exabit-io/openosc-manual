@@ -103,7 +103,7 @@ two edges are well apart: see {{ ref("scope-controls/horizontal", "Time per divi
 
 Channel 1 is on the generator's side of R1, so this is the delay from the drive to the collector. To time from the
 base itself, first take the battery off, unclip the generator's signal lead and check for 0 V, as in
-{{ ref("practice/building#safe", "Stay safe while you build") }}: press {{ key("MODE") }} for the multimeter if the
+{{ ref("bench/safe", "Stay safe while you build") }}: press {{ key("MODE") }} for the multimeter if the
 oscilloscope is showing. Lift the meter leads, move the channel 1 tip to the base row, check it against
 the drawing, connect the battery and, last, the generator's lead, and press {{ key("MODE") }} to go back to the scope.
 The wave at the base is much smaller.
@@ -111,7 +111,7 @@ The wave at the base is much smaller.
 ### When it goes wrong
 
 Before you move a part or a wire for any of these, disconnect every source, and check for 0 V on DC volts as in
-{{ ref("practice/building#safe", "Stay safe while you build") }}: if the oscilloscope is showing, press {{ key("MODE") }}
+{{ ref("bench/safe", "Stay safe while you build") }}: if the oscilloscope is showing, press {{ key("MODE") }}
 for the multimeter. When you have made the change, check the circuit against the drawing, connect the battery and, last, the generator's
 signal lead. Each time you have used the meter, lift its leads and press {{ key("MODE") }} to go back to the scope.
 
@@ -134,7 +134,7 @@ signal lead. Each time you have used the meter, lift its leads and press {{ key(
 ::: {.callout .try}
 Measure the delay with the cursors at {{ c.scope_rate }}, then at a faster rate, and say what changes. Do not change R2
 or R1 without working out the LED current or the base current first. To change one, take the battery off, unclip the
-generator's signal lead and check for 0 V on DC volts, as in {{ ref("practice/building#safe", "Stay safe while you build") }}:
+generator's signal lead and check for 0 V on DC volts, as in {{ ref("bench/safe", "Stay safe while you build") }}:
 press {{ key("MODE") }} for the multimeter if the oscilloscope is showing. Lift the meter leads, change the part, check the circuit, connect the battery and, last, the generator's lead, and press
 {{ key("MODE") }} to go back to the scope. Do the same to put the old one back.
 :::

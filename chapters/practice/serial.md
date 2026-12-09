@@ -83,7 +83,7 @@ addresses, and no device is fitted at either. Its clock runs at {{ i.i2c_clock }
 
 **Build it.** Place the board as in {{ ref("practice/building#board", "How to build a circuit") }}, and join its data pin (A4) and clock pin (A5) to rows of their own.
 
-Before you fit a part, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: the board unplugged from
+Before you fit a part, follow {{ ref("bench/safe", "Stay safe while you build") }}: the board unplugged from
 the computer and from the power bank.
 
 1. Put **R1** between the row of the 5V pin and the row of the data pin, A4.

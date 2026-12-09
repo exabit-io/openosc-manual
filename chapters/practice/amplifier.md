@@ -20,7 +20,7 @@ and the collector, from left to right. Other transistors have other pins: check 
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}.
 
 1. Push **Q1** into the breadboard with its three legs in three different rows: the emitter, the base and the
    collector.
@@ -78,7 +78,7 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 ### When it goes wrong
 
 Before you move a part or a wire for any of these, disconnect every source, and check for 0 V on DC volts as in
-{{ ref("practice/building#safe", "Stay safe while you build") }}: if the oscilloscope is showing, press {{ key("MODE") }}
+{{ ref("bench/safe", "Stay safe while you build") }}: if the oscilloscope is showing, press {{ key("MODE") }}
 for the multimeter. When you have made the change, check the circuit against the drawing, connect the battery and, last, the generator's
 signal lead. For the DC volts readings below, set up the meter as in
 step 5 above, with the supplies on. Each time you have used the meter, lift its leads and press {{ key("MODE") }} to go back to the scope.

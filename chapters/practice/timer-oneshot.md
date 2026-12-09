@@ -70,7 +70,7 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
 5. Watch the timing capacitor. First disconnect the battery. If the oscilloscope is showing, press
    {{ key("MODE") }} for the multimeter. With both leads lifted, select DC volts, check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that C1 reads close to 0 V, as in
-   {{ ref("practice/building#safe", "Stay safe while you build") }}. Lift both leads. Then move the channel 2 probe from
+   {{ ref("bench/safe", "Stay safe while you build") }}. Lift both leads. Then move the channel 2 probe from
    pin 2 to the junction of R2, C1 and pins 6 and 7, check it against the drawing, and connect the battery last. Press
    {{ key("MODE") }} to go back to the scope: unless a program has turned on
    {{ ref("computer/remote#parallel", "parallel mode") }}, the oscilloscope captures nothing while the meter is on the
@@ -103,25 +103,25 @@ For a check with the meter below, press {{ key("MODE") }} for the multimeter if 
 you have used it, lift its leads and press {{ key("MODE") }} to go back to the scope.
 
 - **The LED is lit all the time.** The button's two pins are a joined pair, which is always closed. Disconnect the battery
-  first, and check with DC volts that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+  first, and check with DC volts that C1 reads close to 0 V, as in {{ ref("bench/safe", "Stay safe while you build") }}.
   Lift both leads, turn the button and use two diagonal pins, check the circuit against the drawing, and connect the
   battery last.
 - **The LED never lights.** Pin 2 is not reached, or the button is not making contact. With the battery disconnected, and C1 at close to 0 V as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}, lift both leads and select resistance. Check its
+  {{ ref("bench/safe", "Stay safe while you build") }}, lift both leads and select resistance. Check its
   symbol, unit and hint, and touch the tips together first to see a reading near zero. Then check R1 and the button's
   pins. Lift both leads, check that the LED's longer leg is towards R3 and the wiring against the drawing, and connect
   the battery last.
 - **The output stays high while you hold the button.** That is the chip, not a fault. The output goes low only after you let go.
 - **The pulse is far from {{ c.pulse }}.** The capacitor is the wrong one, or the wrong way round. C1 is electrolytic:
   its plus leg goes to the junction. A capacitor can be a fifth away from its mark, so a reading near that is normal. To change C1, disconnect the battery
-  first, and check with DC volts that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+  first, and check with DC volts that C1 reads close to 0 V, as in {{ ref("bench/safe", "Stay safe while you build") }}.
   Lift both leads, change C1, check the circuit against the drawing, connect the battery last, and capture the pulse
   again.
 - **The trigger does not fire on the pulse.** Check that the trigger is on channel 2 with the falling edge, or on channel
   1 with the rising edge, with the level at about {{ c.level }}. With the pulse-width trigger, its limit must be shorter
   than {{ c.pulse }}.
 - **The chip gets warm.** At once, take the battery's clip off. Do not touch the chip until it has cooled. Then check for 0 V
-  as in {{ ref("practice/building#safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction against the drawing, and the battery's
+  as in {{ ref("bench/safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction against the drawing, and the battery's
   wires. Only then connect the battery again. With the multimeter on DC volts and the black lead on the ground row,
   check that pin 8 reads the battery's voltage and pin 1 close to 0 V, and lift both leads. If the chip warms again,
   take the battery's clip off at once, and stop.

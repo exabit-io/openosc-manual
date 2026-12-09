@@ -12,7 +12,7 @@ through the resistor, and its voltage rises along a curve.
 {{ bom("rc-step") }}
 
 You also need both probes. How the generator and the probes join
-the breadboard is in {{ ref("practice/building#holes", "How to build a circuit") }}.
+the breadboard is in {{ ref("practice/building", "How to build a circuit") }}.
 
 ::: {.callout .safety}
 Do not apply any external voltage to the signal generator output port. Unplug the USB cable before you start, as
@@ -123,7 +123,7 @@ much.
 ::: {.callout .try}
 Replace **R1** with a larger resistor from the resistor pack. If the oscilloscope is showing, press {{ key("MODE") }} for the meter
 first. Then follow the steps in
-{{ ref("practice/building#safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold another resistor of
+{{ ref("bench/safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold another resistor of
 {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and, with both leads lifted, select DC volts and check the three things in
 {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the ground row and then the red lead to C1,
 and check that C1 reads close to 0 V. Lift the meter leads and press {{ key("MODE") }} to go back to the scope.

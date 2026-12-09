@@ -327,14 +327,53 @@ parts:
               - "The file list (AWG FILES) and the AWG file row once a file is loaded are not pictured. Their words come from locales/en.json."
               - "The sample-rate editor for Arbitrary is not pictured."
 
-  - title: Circuits to build and measure
+  - title: Electronics from the beginning
     chapters:
+      - id: bench
+        title: Your bench
+        brief: "The part's own introduction: what it is for (the ground every reader needs to troubleshoot and modify the instrument, measured with the instrument at each step), how it is read, what the reader needs. Then the chapter: the parts, the breadboard, the supply and the rules for working on a circuit, before the first circuit."
+        sources: [.team/METHOD.md, circuits/circuits.yml]
+        sections:
+          - {id: kit, title: "What to buy", brief: "The shopping list, printed from the data with shopping(): a breadboard, wires, a few assortment packs, a 9 V battery. Explain that the parts are standard and that any shop's pack of the kind named will do. No shop, no price.", sources: [circuits/circuits.yml, circuits/parts.yml, tools/circuits.py, "book: The Art of Electronics, third edition (cited by section and page, never copied)"]}
+          - {id: breadboard, title: "The breadboard", brief: "Which holes of a breadboard are joined, and how to find out with the continuity test. Moved from practice/building.", sources: [circuits/parts.yml, this manual: dmm-first/continuity], read: []}
+          - {id: supply, title: "Power for a circuit", brief: "The 9 V battery on the breadboard's rail and its check with DC volts; the USB power bank for the small computer board. Moved from practice/building.", sources: [circuits/parts.yml, this manual: dmm-first/battery, safety/battery], read: []}
+          - {id: safe, title: "Stay safe while you build", brief: "The supplies off before a part or a wire is changed, capacitors checked for 0 V, the supplies back in order (R8, R20, R22). Every circuit of the manual refers here. Moved from practice/building.", sources: [DECISIONS.md R8 R9 R20 R22, this manual: dmm-first/battery, settings/device/power/generator-reference], read: []}
+      - id: electricity
+        title: Electricity
+        brief: "Chapter text: what this chapter covers and why it comes first. Edition A carries five of its sections."
+        sources: [.team/METHOD.md]
+        sections:
+          - {id: numbers, title: "Numbers, units and how exact a reading is", brief: "The units the instrument shows; the prefixes from pico to mega as powers of ten; a letter for the decimal point; tolerance; how exact a reading is (counts, the accuracy figure). Brief: job9/BRIEFS-A.md.", sources: [physics: SI units and prefixes], read: []}
+          - {id: voltage, title: "Voltage: a difference between two points", brief: "Voltage exists between two points; polarity; the common point that every reading starts from, and why one lead stays there. Brief: job9/BRIEFS-A.md.", sources: [physics: potential difference], read: []}
+          - {id: resistance, title: "Resistance and Ohm's law", brief: "Resistance, continuity and an open path as ideas; Ohm's law worked; why resistance is measured with the power off. Brief: job9/BRIEFS-A.md.", sources: [physics: Ohm's law], read: []}
+          - {id: drawings, title: "How a circuit drawing is read", brief: "A drawing shows connections, not places: lines, joints, symbols, names, the supply and the ground; following a drawing on the breadboard. Grown from the subsection moved out of practice/building. Brief: job9/BRIEFS-A.md.", sources: [circuits/circuits.yml (symbols), tools/circuits.py (draw_symbols)], read: []}
+          - {id: short-open, title: "A short circuit and an open circuit", brief: "A short and an open, what each does to current and voltage, why a lithium cell makes a short dangerous, how the meter shows each. Brief: job9/BRIEFS-A.md.", sources: [physics: Ohm's law], read: []}
+      - id: parts
+        title: Parts one kind at a time
+        brief: "Chapter text: each kind of part in the same six steps (M3), and where it sits in the instrument. Then one section per kind."
+        sources: [.team/METHOD.md]
+        sections:
+          - {id: wire, title: "Wire, cable and connectors", brief: "Solid and stranded wire, cable, connectors and flat cables; how wire fails and how the meter finds it; the test leads' own resistance. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: fuse, title: "The fuse", brief: "What a fuse does and how it is rated: current, voltage, speed, breaking capacity, size; how one fails and is tested; the instrument's two fuses. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: switch, title: "Switches and push buttons", brief: "Poles and throws, momentary contacts, bounce; the kit's four-pin push button; how contacts fail. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: relay, title: "The relay", brief: "A switch worked by an electromagnet: coil, armature, contacts; the relay printed on our board; relays heard as the meter's function changes. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: resistor, title: "The resistor", brief: "Leaded and chip resistors and networks; value, tolerance and power; how one fails; the networks on our board. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: resistor-codes, title: "Reading a resistor's value", brief: "The colour code, the standard series of values, the printed codes of chip parts. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: potentiometer, title: "The potentiometer", brief: "Track and wiper, linear and logarithmic, the trimmer; a second-way check with ohms. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: capacitor, title: "The capacitor", brief: "Kinds, polarity, ratings, how one fails; what a charged capacitor does to an ohms reading; how one is emptied. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: capacitor-codes, title: "Reading a capacitor's value", brief: "The three-digit code, tolerance letters, an electrolytic's marks; chip capacitors with no print. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: capacitor-time, title: "A capacitor and time", brief: "Charging and emptying through a resistor; the time constant, R times C. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: coil, title: "The coil", brief: "Inductance, kinds, markings, saturation and wire resistance; the coils printed 4R7 and 220 on our board. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: transformer, title: "The transformer", brief: "Two windings on one core, the turns ratio, isolation; none identified on our board. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: crystal, title: "The crystal", brief: "A quartz part that sets a chip's clock; frequency and ppm; the three crystals on our board. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: cell, title: "Cells and batteries", brief: "Chemistries, nominal voltage, capacity, inner resistance, charging; the instrument's cell. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: sound, title: "Buzzers, speakers and microphones", brief: "The three kinds of part that turn electricity into sound or back; the buzzer on our board. Brief: job9/BRIEFS-A.md.", sources: [physics], read: []}
+          - {id: try, title: "Things to try and to work out", brief: "Questions on the chapter, worked from data; the answers are in the chapter Answers.", sources: [course/examples.yml], read: []}
       - id: practice
         title: Practice circuits
         brief: "Why build circuits to learn an instrument, what this chapter needs, and the order to take the circuits in. Every circuit runs from a 9 V battery or from the instrument's own generator."
         sources: [circuits/circuits.yml]
         sections:
-          - {id: parts, title: "What to buy", brief: "The shopping list, printed from the data with shopping(): a breadboard, wires, a few assortment packs, a 9 V battery. Explain that the parts are standard and that any shop's pack of the kind named will do. No shop, no price.", sources: [circuits/circuits.yml, circuits/parts.yml, tools/circuits.py, "book: The Art of Electronics, third edition (cited by section and page, never copied)"]}
           - {id: building, title: "How to build a circuit", brief: "The breadboard and which holes are joined (find out with the continuity test). Reading a circuit drawing: the symbols legend, a dot is a joint, an open circle is where a probe goes, +9 V is the battery's red wire and the ground symbol its black wire. Where the ground clips go. The generator's lead. Safety: 9 V only, USB caution by reference.", sources: [circuits/circuits.yml, circuits/parts.yml, tools/circuits.py, "book: The Art of Electronics, third edition (cited by section and page, never copied)"], open: ["The generator terminals are not checked on a ZT-703S. The text says so and tells the reader to compare the drawing with the instrument."]}
           - {id: divider, title: "A voltage divider", brief: "One circuit to build and measure: what it is and what it teaches, the drawing, the parts list, building it on the breadboard, then numbered measurements that exercise the sections listed for it in circuits.yml (link them, do not repeat them), what the reader should see with the numbers printed from the circuit's facts, what goes wrong, and where the book teaches it.", sources: [circuits/circuits.yml, circuits/parts.yml, tools/circuits.py, "book: The Art of Electronics, third edition (cited by section and page, never copied)"]}
           - {id: pot, title: "A knob that sets a voltage", brief: "One circuit to build and measure: what it is and what it teaches, the drawing, the parts list, building it on the breadboard, then numbered measurements that exercise the sections listed for it in circuits.yml (link them, do not repeat them), what the reader should see with the numbers printed from the circuit's facts, what goes wrong, and where the book teaches it.", sources: [circuits/circuits.yml, circuits/parts.yml, tools/circuits.py, "book: The Art of Electronics, third edition (cited by section and page, never copied)"]}
@@ -359,6 +398,13 @@ parts:
           - {id: infrared, title: "Signals from a remote control", brief: "One circuit to build and measure: what it is and what it teaches, the drawing, the parts list, building it on the breadboard, then numbered measurements that exercise the sections listed for it in circuits.yml (link them, do not repeat them), what the reader should see with the numbers printed from the circuit's facts, what goes wrong, and where the book teaches it.", sources: [circuits/circuits.yml, circuits/parts.yml, tools/circuits.py, "book: The Art of Electronics, third edition (cited by section and page, never copied)"], open: ["RC-5 and RC-6 are read from the firmware header and the RC-6 page it cites; no remote in those formats has been captured on this circuit, and no picture shows them.", "No handset is named: the text asks for a remote that sends the NEC format. A named model would need a source. The held-key repeat is described from the decoder header; no picture shows it.", "The leg order of the receivers is the drawing's, for the TSOP38238 and VS1838B. The viewing side the leg order is read from (the face towards the reader) is not sourced: the text sends the reader to the data sheet of the type printed on the receiver."]}
           - {id: sketches, title: "The sketches", brief: "How to load a sketch onto the small computer board (install the Arduino IDE, choose the board and the port, paste, upload), which library onewire needs and how to add it, then each sketch under its own heading with one sentence on what it makes and its code, printed with sketch(). What was done with them on a board is printed from sketch_test. Unplug the board from the computer before the probes go on; run it from a USB power bank.", sources: [circuits/sketches, safety/usb-not-isolated], open: ["The sketches were compiled for the Uno and the Nano and loaded onto an Uno R3 (circuits/sketches/tested.yml). Their signals have not been looked at with an oscilloscope, and the 1-Wire sketch has not been tried with a sensor.", "The Arduino IDE steps (install, board, port, upload, library, old bootloader) are general knowledge of that program and were not tried"]}
           - {id: coverage, title: "Which circuit exercises which feature", brief: "The table printed with coverage(): every section of the manual that a circuit exercises, with the circuits. One short paragraph on how to use it.", sources: [circuits/circuits.yml, circuits/parts.yml, tools/circuits.py, "book: The Art of Electronics, third edition (cited by section and page, never copied)"]}
+
+      - id: answers
+        title: Answers
+        brief: "Chapter text: how to use the answers. One section per chapter of the part that has questions."
+        sources: [course/examples.yml]
+        sections:
+          - {id: parts, title: "Answers: Parts one kind at a time", brief: "The answers to parts/try, worked from data.", sources: [course/examples.yml], read: []}
 
   - title: Files, computers and settings
     chapters:

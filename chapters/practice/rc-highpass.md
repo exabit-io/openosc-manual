@@ -16,8 +16,8 @@ You also need both probes.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}. Take the supply away before you push a part in or move a wire: see
-{{ ref("practice/building#safe", "Stay safe while you build") }}.
+How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}. Take the supply away before you push a part in or move a wire: see
+{{ ref("bench/safe", "Stay safe while you build") }}.
 
 1. Push **C1** into the breadboard with its two legs in two different rows.
 2. Push **R1** in with one leg in the row where one leg of C1 is, and its other leg in a free row. That
@@ -108,14 +108,14 @@ Before you move a wire or a part below, unclip the generator's signal lead, then
 resistor across it for at least {{ c.drain_wait }}. If the oscilloscope is showing, press {{ key("MODE") }} for the
 multimeter, and check with DC volts that C1 reads close to 0 V. Lift the meter leads and take the drain resistor off,
 and only then make the change. When you have made it, check the circuit against the drawing, connect the signal lead
-last, and press {{ key("MODE") }} to go back to the scope. The steps are in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+last, and press {{ key("MODE") }} to go back to the scope. The steps are in {{ ref("bench/safe", "Stay safe while you build") }}.
 
 
 - **Channel 2 looks like channel 1 at every frequency.** R1 is not on the ground row, or both legs of C1 are in
   one row, which shorts C1.
 - **Channel 2 is a flat line.** If channel 1 is flat too, nothing reaches the circuit: the signal lead is off, or the output is
   off and the {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Otherwise, before you move a leg, unclip the generator's signal lead, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}. Both legs of R1 may be in one row, which shorts R1, or the channel 2 probe is not on
+  {{ ref("bench/safe", "Stay safe while you build") }}. Both legs of R1 may be in one row, which shorts R1, or the channel 2 probe is not on
   the row where C1 and R1 meet, or the lead is not on C1.
 - **The readings are ten times off.** The probe's switch and the scope's setting do not match. See
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.

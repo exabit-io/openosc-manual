@@ -15,8 +15,8 @@ You also need both probes and the multimeter.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}. Take the supply away
-before you push a part in or move a wire: see {{ ref("practice/building#safe", "Stay safe while you build") }}.
+How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}. Take the supply away
+before you push a part in or move a wire: see {{ ref("bench/safe", "Stay safe while you build") }}.
 
 1. Push **C2** into the breadboard with its two legs in two different rows. Its plus leg is the one toward the
    generator. Its other leg goes into the input row.
@@ -115,7 +115,7 @@ with its stripe on the output row, and clip the lead on last.
 - **With the 1N4148, channel 2 is far lower, or below zero.** D1 is the wrong way round. Before you touch D1, repeat steps 4 and
   5: unclip the generator's signal lead, since switching the output off is not enough and an output marked Off can still leave
   the 1 kHz reference on the terminal, and discharge both capacitors, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then turn D1 so its stripe is on the output row, check the wiring,
+  {{ ref("bench/safe", "Stay safe while you build") }}. Then turn D1 so its stripe is on the output row, check the wiring,
   and clip the lead back on last.
 - **Channel 1 shows a square wave where you expect your sine.** The generator's output is off, and the instrument is sending
   its 1 kHz reference square to the signal terminal. With the output off, that square is the reference, not a fault: it is

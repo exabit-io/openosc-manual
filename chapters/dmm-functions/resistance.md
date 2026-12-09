@@ -7,7 +7,7 @@ multimeter measures it with its own small signal, so the part must not be connec
 a kit.
 
 ::: {.callout .safety}
-Before you measure resistance, do the steps in {{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect every power
+Before you measure resistance, do the steps in {{ ref("bench/safe", "Stay safe while you build") }}: disconnect every power
 source from the part, including the generator, and unclip its signal lead first, because switching the output off is not enough.
 Check with DC volts that the points you will touch read close to 0 V, and discharge every capacitor first. It is strictly
 prohibited to apply voltage in this range.

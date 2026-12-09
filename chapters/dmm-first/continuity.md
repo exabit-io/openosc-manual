@@ -11,7 +11,7 @@ to check.
 Only test continuity on a part that is **not powered**. Before you select continuity, disconnect the supply first:
 every source the circuit uses, the battery, the USB cable of a computer board, and the generator's signal lead, unclipped
 (switching the output off is not enough). Then select DC volts and check that the points you will touch read close to
-0 V, and only then select continuity. See {{ ref("practice/building#safe", "Stay safe while you build") }}. It is strictly
+0 V, and only then select continuity. See {{ ref("bench/safe", "Stay safe while you build") }}. It is strictly
 prohibited to apply voltage in the continuity and diode modes.
 :::
 

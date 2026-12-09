@@ -20,7 +20,7 @@ You also need a remote control that sends the NEC format, both probes and the gr
 
 ### Build it
 
-Before you fit a part, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: the board unplugged from
+Before you fit a part, follow {{ ref("bench/safe", "Stay safe while you build") }}: the board unplugged from
 the computer and from the power bank.
 
 1. Find the receiver's three legs. Read the type printed on your receiver, and look up its data sheet for the leg order.
@@ -73,7 +73,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
 
 - **The output never drops low.** The receiver is not powered: check that the supply row is at {{ c.supply }} and the ground
   row at zero. Or the legs are in the wrong order. Before you touch a leg, disconnect every supply the drawing shows, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}, and check the leg order against the receiver's data sheet.
+  {{ ref("bench/safe", "Stay safe while you build") }}, and check the leg order against the receiver's data sheet.
 - **The decoder shows nothing, although the bursts are on the screen.** Check that the protocol is the infrared one and that
   its channel is channel 1. The decoder reads NEC, RC-5 (and extended RC-5), and RC-6 of mode 0. A remote in another format
   shows only fragment rows, with no address or command, and an RC-6 frame of another mode shows its data as bytes. This
@@ -83,7 +83,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
 - **Decoded rows show a check failure, or the frames do not line up.** The light is too strong or too weak, or the remote's
   batteries are low. Point the remote straight at the receiver, and move the receiver away from lamps and sunlight.
 - **The output is noisy even with no remote.** C1 is missing. Before you fit it, disconnect every supply the drawing shows, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then put it across the supply, as close to the receiver as you can.
+  {{ ref("bench/safe", "Stay safe while you build") }}. Then put it across the supply, as close to the receiver as you can.
 
 ::: {.callout .try}
 Hold a key and count the rows in the record. Does your remote send a short repeat, or the whole code again? Why might

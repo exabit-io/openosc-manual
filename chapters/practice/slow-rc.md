@@ -23,7 +23,7 @@ round.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}.
 
 1. Push **R1** in with one leg in row A and the other in row B. Row A is where the battery's red wire goes.
 2. Push **C1** in with its plus leg, the one not beside the stripe, in row B, and its minus leg in row C, the ground
@@ -80,7 +80,7 @@ may end a little lower than the table, and it may arrive a little sooner.
 
 - **The reading does not climb, and stays near {{ c.pressed_voltage }}.** The button is turned a quarter turn, and so
   it is always closed. Disconnect the battery first, and check with DC volts that C1 reads close to 0 V, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then turn the button back a quarter turn, check the wiring against the
+  {{ ref("bench/safe", "Stay safe while you build") }}. Then turn the button back a quarter turn, check the wiring against the
   drawing, the battery's wires included, and connect the battery last.
 - **The reading starts near the battery's voltage.** C1 was not emptied. Press and hold the button for about a second,
   then release it to start the count.
@@ -91,7 +91,7 @@ may end a little lower than the table, and it may arrive a little sooner.
   battery, and hold the button for at least {{ c.drain_wait }} to empty C1. If the oscilloscope is showing, press
   {{ key("MODE") }} for the meter. With both leads lifted, select DC volts, check the
   three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to row C and then the red
-  lead to row B, and check that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+  lead to row B, and check that C1 reads close to 0 V, as in {{ ref("bench/safe", "Stay safe while you build") }}.
   Lift the leads, and take R1 out of the circuit. Check it against the parts list with resistance: with both leads lifted,
   select it, check its symbol, unit and hint, connect the leads and touch the tips together to see a reading near zero, then
   connect them across R1 and read it, and lift the leads again. Then put R1 back with the battery still disconnected, check the wiring against the drawing,
@@ -100,7 +100,7 @@ may end a little lower than the table, and it may arrive a little sooner.
 ::: {.callout .try}
 Replace **R1** with a smaller resistor from the resistor pack in the shopping list. If the oscilloscope is showing, press
 {{ key("MODE") }} for the meter first. Then follow the steps in
-{{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect the battery, hold the button for at least {{ c.drain_wait }}, which
+{{ ref("bench/safe", "Stay safe while you build") }}: disconnect the battery, hold the button for at least {{ c.drain_wait }}, which
 puts R2 across C1 and empties it. Then, with both leads lifted, select DC volts and check the three things in
 {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to row C and then the red lead to row B, and
 check that the reading is close to 0 V. Then lift the leads, change R1, check the wiring against the drawing, and connect the

@@ -16,7 +16,7 @@ You also need the multimeter and its two test leads. The oscilloscope's probes a
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}.
 
 1. Push **RV1** into the breadboard, with each of its three legs in a different row. The middle leg is the wiper: the
    arrow in the drawing points to it. Either outer leg can be the top, the one that **R1** joins. The other outer leg
@@ -69,19 +69,19 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 
 ### When it goes wrong
 
-- **The reading never changes.** The red lead is on an outer leg. Disconnect the battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then move the
+- **The reading never changes.** The red lead is on an outer leg. Disconnect the battery first, as in {{ ref("bench/safe", "Stay safe while you build") }}, then move the
   red lead to the middle leg: only the middle leg moves with the knob.
 - **The reading is negative.** The battery's wires or the meter's leads are the wrong way round. Disconnect the battery
-  first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then swap them.
+  first, as in {{ ref("bench/safe", "Stay safe while you build") }}, then swap them.
 - **The reading jumps as you turn the knob.** The legs of the potentiometer are loose in the breadboard. Disconnect the
-  battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then press each leg firmly into its row.
+  battery first, as in {{ ref("bench/safe", "Stay safe while you build") }}, then press each leg firmly into its row.
 - **The top reading is less than the battery's voltage.** That is expected. R1 is in series with the potentiometer, so
   the figure above is the most the reading can reach.
 
 ::: {.callout .try}
 Disconnect the battery. With both leads lifted, select DC volts (the top left reads {{ says("DC") }}, the unit {{ says("V") }}, the
 hint {{ says("COM+V") }}) and check that the points you will touch read close to 0 V, as in
-{{ ref("practice/building#safe", "Stay safe while you build") }}. Then replace **R1** with a larger resistor from the resistor pack in
+{{ ref("bench/safe", "Stay safe while you build") }}. Then replace **R1** with a larger resistor from the resistor pack in
 the shopping list, and connect the battery last. Predict the top reading before you measure it. It falls, because R1 takes more of the battery's voltage.
 :::
 

@@ -8,7 +8,7 @@ microfarads (µF).
 film capacitor from a kit is the easiest first part.
 
 ::: {.callout .safety}
-Before you test a capacitor, do the steps in {{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect the circuit's
+Before you test a capacitor, do the steps in {{ ref("bench/safe", "Stay safe while you build") }}: disconnect the circuit's
 power, including the generator, and unclip its signal lead first, because switching the output off is not enough. Check with DC
 volts that the points you will touch read close to 0 V. The manufacturer's manual asks for the capacitor to be discharged. Do not
 touch the terminals of a capacitor that may still hold charge.

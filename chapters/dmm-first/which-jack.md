@@ -78,7 +78,7 @@ After any current measurement, move the red lead back to the V jack before you d
   kind of measurement (a large AC or DC, a zigzag for resistance, a speaker for continuity), and the bottom
   row shows which group is active.
 - **The hint shows a jack you do not have the lead in.** Take the probes off the circuit first. If the function would be continuity, resistance, diode or
-  capacitance, disconnect the supply first and check with DC volts, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+  capacitance, disconnect the supply first and check with DC volts, as in {{ ref("bench/safe", "Stay safe while you build") }}.
   Then move the lead to the jack the hint names, or change the function to match the lead.
 - **{{ says("OL") }} on the screen.** On a range you chose by hand, OL means the input is more than that range can show;
   the function may still measure it on a higher range. Lift the leads before you change the range: see

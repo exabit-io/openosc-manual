@@ -32,7 +32,7 @@ battery must not be connected, and no current may flow through the resistor.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}.
 
 1. Push **R1** into the breadboard, with one leg in one row and the other leg in a second row. Call the
    second row B.
@@ -64,7 +64,7 @@ row "for the variations" of the parts list in place of **R1**.
 1. Lift both leads from rows B and C. Disconnect the battery: its red wire from the free leg of **R1**, and its black wire from the free leg of **R2**. Then
    select DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }} (the top left reads {{ says("DC") }},
    the unit {{ says("V") }}, the hint {{ says("COM+V") }}), and check that the points you will touch read close to 0 V. See
-   {{ ref("practice/building#safe", "Stay safe while you build") }}.
+   {{ ref("bench/safe", "Stay safe while you build") }}.
 2. Remove **R1**. Select resistance as in step 1 under **Measure the resistors first**, above: the resistor symbol, the unit
    and the hint must read as there. Measure the variations resistor on its own, lift both leads, then push it in where **R1** was.
 3. Connect the battery last, as in {{ ref("practice/building#supply", "How to build a circuit") }}: its red wire to the free leg of **R1**,
@@ -81,14 +81,14 @@ is loading the divider. The lower resistor is the one it loads.
 ### When it goes wrong
 
 - **The reading is the battery's whole voltage, or it has a minus sign.** The red test lead is on the battery's end,
-  not on row B, or the leads are the wrong way round. Disconnect the battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then move the lead:
+  not on row B, or the leads are the wrong way round. Disconnect the battery first, as in {{ ref("bench/safe", "Stay safe while you build") }}, then move the lead:
   the red lead belongs on the middle point.
-- **There is no reading, or the reading is wrong.** Disconnect the battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Then check that the red lead
+- **There is no reading, or the reading is wrong.** Disconnect the battery first, as in {{ ref("bench/safe", "Stay safe while you build") }}. Then check that the red lead
   is in VΩHz and not in a current jack. A red lead left in a current jack is a low-resistance path across the divider,
   not only a wrong reading. Check the lead, then the fuse: see {{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}.
 - **A resistor reads differently with the battery on.** The battery is still connected. Disconnect it, check with DC
   volts that the points read close to 0 V, take the resistor out, and measure again. See
-  {{ ref("practice/building#safe", "Stay safe while you build") }}.
+  {{ ref("bench/safe", "Stay safe while you build") }}.
 - **The meter's range keeps changing.** The meter chooses its range by itself. {{ ref("dmm-tools/ranges", "Auto and manual range") }}
   explains when that matters.
 

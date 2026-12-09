@@ -7,7 +7,7 @@ conducts and how much voltage it needs to do so. Both are used with the power of
 diode or an LED.
 
 ::: {.callout .safety}
-Before you use continuity or the diode test, do the steps in {{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect
+Before you use continuity or the diode test, do the steps in {{ ref("bench/safe", "Stay safe while you build") }}: disconnect
 the power source of the circuit, including the generator, and unclip its signal lead first, because switching the output off is
 not enough. Check with DC volts that the points you will touch read close to 0 V, and discharge any capacitor first. It is
 strictly prohibited to apply voltage in the continuity and diode modes.

@@ -74,7 +74,7 @@ channel 2 lines up with an edge of channel 1.
 1. Disconnect the battery. With both leads lifted, select DC volts and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the ground row first, then the red lead
    to C1, and check that C1 reads close to 0 V, as in
-   {{ ref("practice/building#safe", "Stay safe while you build") }}: the chip drains it, so no resistor is needed. Lift the meter leads and press {{ key("MODE") }} to go back to the scope before any part comes out.
+   {{ ref("bench/safe", "Stay safe while you build") }}: the chip drains it, so no resistor is needed. Lift the meter leads and press {{ key("MODE") }} to go back to the scope before any part comes out.
 2. Swap C1 for the larger electrolytic capacitor from the variations in the parts list. This kind has a plus
    side and a minus side: the leg beside the stripe is minus and goes to ground.
 3. Put the resistor from the variations and the LED in a chain from pin 3 to ground. The LED's shorter leg goes to
@@ -92,14 +92,14 @@ channel 2 lines up with an edge of channel 1.
   {{ key("MODE") }} for the meter. With both leads lifted, select DC
   volts, check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the
   ground row and then the red lead to C1, and check that C1 reads close to 0 V, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}. Lift the leads, and take R1 and R2 out of the circuit. Measure
+  {{ ref("bench/safe", "Stay safe while you build") }}. Lift the leads, and take R1 and R2 out of the circuit. Measure
   each with resistance: with both leads lifted, select resistance, check its symbol, unit and hint, connect the leads and touch
   the tips together to see a reading near zero, then connect them across the resistor and read it, and lift the leads again.
   Then reinstall both resistors with the battery still disconnected, check the wiring against the drawing, connect the battery
   last, press {{ key("MODE") }} to go back to the scope, and measure the frequency again.
 - **The picture will not stand still.** The trigger is on channel 2 or its level is outside the signal.
 - **The chip gets warm.** At once, take the battery's clip off. Do not touch the chip until it has cooled. Then check for 0 V
-  as in {{ ref("practice/building#safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction
+  as in {{ ref("bench/safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction
   against the drawing (the notch), and the battery's wires. Only then connect the battery again, and check pins 8 and 4
   against ground. If the chip warms again, take the battery's clip off at once, and stop.
 
@@ -107,7 +107,7 @@ channel 2 lines up with an edge of channel 1.
 Disconnect the battery. With both leads lifted, select DC volts and check the three things in
 {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the ground row first, then the red lead to
 C1, and check that C1 reads close to 0 V, as in
-{{ ref("practice/building#safe", "Stay safe while you build") }}. Lift the meter leads and press {{ key("MODE") }} to go back to the scope. Then swap R2
+{{ ref("bench/safe", "Stay safe while you build") }}. Lift the meter leads and press {{ key("MODE") }} to go back to the scope. Then swap R2
 for a resistor ten times its value, from the same pack, check the wiring against the drawing, and connect the battery last. Before you measure, say whether the high
 time gets longer or shorter, and why. Then measure it and compare it with the high time above. To put the original R2 back, disconnect the battery, check
 that C1 reads close to 0 V as before, swap the resistor back, check the wiring against the drawing, and connect the battery last.

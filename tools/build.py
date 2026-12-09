@@ -38,7 +38,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blocks  # noqa: E402
 import package  # noqa: E402
 import circuits  # noqa: E402
+import course  # noqa: E402
 import edition as editions  # noqa: E402
+import figures  # noqa: E402
 import front  # noqa: E402
 import photos  # noqa: E402
 import fonts  # noqa: E402
@@ -251,7 +253,10 @@ class Book:
         self.open_notes = []  # what a section could not establish: `open:` in manual.yml, {#! open: ... !#} in a file
         self.outside = []  # per page size: what tools/pdf.py found beyond the page
         self.glued = []  # source lines whose block lost the blank line before it in rendering
-        self.circuits, self.parts, self.kits, self.book = circuits.load()
+        self.circuits, self.parts, self.kits, self.books = circuits.load()
+        self.book = self.books["aoe"]  # the book the practice chapter's introduction names
+        self.examples = course.load(self.parts)  # worked examples of the electronics part (course/examples.yml)
+        self.figures, self.unfinished_figures, self.current_node = figures.catalogue(), set(), None
         self.titles = {}  # chapter and section ids -> titles, filled by plan()
         self.found = None  # the board's inventory, built when a chapter or a helper first needs it
         # Places inside sections: place("name") marks one, ref("chapter/section#name") links to it.
@@ -292,6 +297,8 @@ class Book:
             "place": self.place, "front": self.front, "photo": self.photo,
             "blocks": self.blocks, "blocks_table": self.blocks_table, "package": self.package,
             "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite, "the_book": self.book,
+            # The electronics part (job 9): a part of the board by its id, a worked example, one of our drawings.
+            "onboard": self.onboard, "ex": self.ex, "figure": self.figure,
             # How many circuits there are to build: one per section (the serial section has three drawings).
             "circuit_count": len({entry.get("section", name) for name, entry in self.circuits.items()
                                   if not entry.get("legend")}),
@@ -459,19 +466,63 @@ class Book:
         rows.append(f"| | {self.parts['breadboard']['name']}, {self.parts['wires']['name'].lower()} | {self.kits['breadboard']['name']} |")
         return "\n\n" + "\n".join(rows) + "\n\n"
 
-    def cite(self, name):
-        """Where the book teaches a circuit: section, its title and the printed pages. Cited, never copied."""
-        entry = self._circuit(name)
+    def cite(self, name=None):
+        """Where a book teaches something: section, its title and the printed pages. Cited, never copied.
+        book("rc-step") prints a practice circuit's citations (circuits.yml); book() with no name prints the
+        citations of the section it stands in, its `read:` list in manual.yml (the electronics part). A citation
+        names its book with `book:` (a key of `books:` in circuits.yml), the default being aoe."""
+        items = self._circuit(name)["book"] if name else (self.current_node or {}).get("read", [])
+        if not items:
+            return "No book is cited here yet." if not self.release else fail(
+                f"{self.current_file}: book() with no citation in its `read:` list")
 
         def place(item):
             pages = str(item["page"]).replace("-", "\u2013")
             word = "pages" if "\u2013" in pages else "page"
-            return f"section {item['section']}, \u201c{item['title']}\u201d, {word} {pages}"
+            where = f"section {item['section']}, \u201c{item['title']}\u201d, " if item.get("section") else (
+                f"\u201c{item['title']}\u201d, " if item.get("title") else "")
+            return f"{where}{word} {pages}"
 
-        main = "; ".join(place(item) for item in entry["book"] if not item.get("also"))
-        more = "; ".join(place(item) for item in entry["book"] if item.get("also"))
-        text = f"*{self.book['title']}*, {self.book['edition']}: {main}"
-        return f"{text}. See also {more}" if more else text
+        texts = []
+        for key in dict.fromkeys(item.get("book", "aoe") for item in items):
+            if key not in self.books:
+                fail(f"{self.current_file}: cites the book {key!r}, which is not in books: of circuits/circuits.yml")
+            book = self.books[key]
+            mine = [item for item in items if item.get("book", "aoe") == key]
+            main = "; ".join(place(item) for item in mine if not item.get("also"))
+            more = "; ".join(place(item) for item in mine if item.get("also"))
+            text = f"*{book['title']}*, {book['edition']}: {main}" if main else f"*{book['title']}*, {book['edition']}"
+            texts.append(f"{text}. See also {more}" if more else text)
+        return ". ".join(texts)
+
+    def onboard(self, ident):
+        """A part of the board's inside by its id (board.inside.parts), for a section of the electronics part:
+        {% set p = onboard("relay") %} ... {{ p.marking }}. Only inside {% if board.inside is defined %}."""
+        if "inside" not in self.board:
+            fail(f"{self.current_file}: onboard({ident!r}) on {self.board['id']}, which has no inside: "
+                 "put it inside {% if board.inside is defined %}")
+        for part in self.board["inside"]["parts"]:
+            if part.get("id") == ident:
+                return part
+        fail(f"{self.current_file}: onboard({ident!r}): no part of board.inside.parts has that id")
+
+    def ex(self, ident):
+        """A worked example of course/examples.yml, its numbers worked out by tools/course.py: {{ ex("ohm-loop").current }}."""
+        if ident not in self.examples:
+            fail(f"{self.current_file}: ex({ident!r}) is not in course/examples.yml")
+        return self.examples[ident]
+
+    def figure(self, ident, caption):
+        """One of our drawings for the electronics part (tools/figures.py, course/figures.yml) as a numbered figure.
+        A drawing still to be made prints a marked placeholder, and --release refuses it."""
+        if ident not in self.figures:
+            fail(f"{self.current_file}: figure({ident!r}) is not in course/figures.yml")
+        drawing, done = figures.svg(ident, self.examples)
+        if not done:
+            self.unfinished_figures.add(ident)
+        drawing = described(drawing, self.figures[ident]["alt"])
+        return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
+                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
 
     def sketch(self, name):
         """A sketch for the small computer board, printed from its file circuits/sketches/<name>/<name>.ino,
@@ -826,6 +877,7 @@ class Book:
             heading = self.env.from_string(heading).render(self.context)
             anchor = re.search(r"\{#([^}\s]+)", heading)
             self.current_id, self.current_file = anchor.group(1) if anchor else None, f"chapters/{template}"
+            self.current_node = node if isinstance(node, dict) else None
             body = ""
             notes = [str(note) for note in node.get("open", [])] if isinstance(node, dict) else []
             if template and (MANUAL / "chapters" / template).exists():
@@ -866,6 +918,11 @@ class Book:
         (self.out / "worklist.json").write_text(json.dumps(
             {"board": self.board["id"], "version": self.version, "missing": self.stubs, "stale": self.stale,
              "open": self.open_notes}, indent=1, ensure_ascii=False) + "\n")
+        if self.unfinished_figures:
+            print(f"manual: {self.board['id']}: {len(self.unfinished_figures)} drawing(s) still to be made: "
+                  + ", ".join(sorted(self.unfinished_figures)))
+            if self.release:
+                fail("--release: a drawing of course/figures.yml is still a placeholder (tools/figures.py --list)")
         if (self.stubs or self.stale) and self.release:
             first = (self.stubs or self.stale)[0]["file"]
             fail(f"--release: {len(self.stubs)} section(s) not written and {len(self.stale)} stale, first: {first}")

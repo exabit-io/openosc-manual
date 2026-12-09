@@ -1,0 +1,14 @@
+# Worked examples of the part "Electronics from the beginning", and the given values of its exercises. Every number a
+# section prints from here is worked out by tools/course.py from these values: a question and its answer cannot
+# drift apart (job 9, PLAN.md 2.5). `parts` names parts of circuits/parts.yml by a letter the kind's function reads;
+# `kind` names that function. A section prints {% set x = ex("ohm-loop") %} ... {{ x.current }}.
+#
+# Tolerances: the kit's resistors are metal film of 1 % (circuits/parts.yml, kit `resistors`); a ceramic capacitor
+# can be a fifth away from its marking (AUTHORING.md, "Say how exact the number is"; practice/parts).
+examples:
+  ohm-loop:     {kind: ohm, parts: {V: bt-9v, R: r-1k}}
+  ohm-loop-10k: {kind: ohm, parts: {V: bt-9v, R: r-10k}}
+  drain-100u:   {kind: rc, parts: {R: r-1k, C: c-100u}}
+  tau-rc:       {kind: rc, parts: {R: r-10k, C: c-100u}}
+  tol-10k:      {kind: tolerance, parts: {X: r-10k}, tolerance: 0.01, unit: Ω}
+  tol-104:      {kind: tolerance, parts: {X: c-100n}, tolerance: 0.2, unit: F}

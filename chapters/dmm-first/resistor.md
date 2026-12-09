@@ -11,7 +11,7 @@ read.
 {{ place("supply") }}Before you select resistance, disconnect the supply first: every source the circuit uses, the battery, the USB cable of a
 computer board, and the generator's signal lead, unclipped (switching the output off is not enough). Then select DC volts
 and check that the points you will touch read close to 0 V, and only then select resistance. See
-{{ ref("practice/building#safe", "Stay safe while you build") }}. It is strictly prohibited to apply voltage in this range.
+{{ ref("bench/safe", "Stay safe while you build") }}. It is strictly prohibited to apply voltage in this range.
 :::
 
 1. Switch the instrument on. If the screen shows a grid with waveforms, press {{ key("MODE") }} once to

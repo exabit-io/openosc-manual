@@ -1,19 +1,21 @@
 # The practice circuits. For each: the drawing function in tools/circuits.py, the parts by reference
 # designator (ids of circuits/parts.yml), parts of a variation the text describes (`also`), where
 # The Art of Electronics teaches it (`book`: section, its title, the printed pages from the one its heading
-# is on: each checked against the book; `also: true` marks a "see also"), and the sections of this manual
+# is on: each checked against the book; `also: true` marks a "see also"; `book: <key>` names another book of `books:`,
+# the default is aoe), and the sections of this manual
 # whose features the circuit exercises (`exercises`; one that only one model has is skipped on the other).
 # `alt` describes the drawing for a reader who cannot see it; {R1} prints the value of R1.
 # `section` names the section of the chapter that shows the circuit, when it is not the circuit's own id.
 # `generator: true` marks a circuit the signal generator feeds: its parts list names the generator's leads.
 # Rules: every circuit runs from a 9 V battery or less. The drawings are our own. The book is cited, never
 # copied: no figure and no sentence of it is in this repository.
-book:
-  title: The Art of Electronics
-  edition: third edition
-  authors: Paul Horowitz and Winfield Hill
-  publisher: Cambridge University Press
-  year: 2015
+books:
+  aoe:
+    title: The Art of Electronics
+    edition: third edition
+    authors: Paul Horowitz and Winfield Hill
+    publisher: Cambridge University Press
+    year: 2015
 
 circuits:
   symbols:

@@ -1,0 +1,35 @@
+# The drawings of the part "Electronics from the beginning" (tools/figures.py). `alt` is what a reader who cannot see
+# the drawing is told; it says what the drawing shows, not what it means. A section shows one with
+# {{ figure("id", "Caption.") }}. An id with no drawing function yet prints a marked placeholder, which --release refuses.
+figures:
+  prefix-scale: {alt: "A line of seven marks. Above them the prefixes p, n, µ, m, none, k and M; below, their names pico, nano, micro, milli, none, kilo and mega, and the powers of ten from ten to the minus twelve up to ten to the six. Each step is a thousand times the one before."}
+  tolerance-band: {alt: "A number line with a shaded band from the lowest to the highest value a 10 kΩ resistor of 1 % may have, its marked value in the middle, and a mark labelled a reading inside the band."}
+  voltage-two-points: {alt: "A 9 V battery with the meter's red lead on its plus end and its black lead on its minus end."}
+  voltage-from-common: {alt: "Two resistors in a chain across a 9 V battery. The meter's black lead stays on the battery's minus end; its red lead is shown on the top of the chain, on the point between the resistors, and on the minus end."}
+  ohm-loop: {alt: "A 9 V battery, a 1 kΩ resistor and the meter in one loop, drawn first as the parts on a breadboard and then as a circuit drawing."}
+  ohm-line: {alt: "A graph of current against voltage with two straight lines from zero: a steep one for 1 kΩ, reaching 9 mA at 9 V, and a shallow one for 10 kΩ, reaching 900 µA at 9 V. Worked out from Ohm's law."}
+  drawing-from-parts: {alt: "The parts of a loop of a battery, a resistor and the meter laid out on a breadboard, and beside it the same loop as a circuit drawing, each part with its symbol and its name."}
+  short-open: {alt: "A 9 V battery, a 1 kΩ resistor and a push button in one loop, with the meter's leads across the push button."}
+  wire-kinds: {alt: "Four kinds of wire, drawn: a solid wire, a stranded wire, a jumper wire with its pins, and a flat cable of several wires side by side."}
+  fuse-pair: {alt: "A cylindrical fuse of 5 by 20 millimetres with metal caps at both ends and its marking on the body, beside the symbol of a fuse."}
+  switch-pair: {alt: "A slide switch and a push button, drawn, beside the symbols of a one-way switch, a two-way switch and a push button."}
+  button-pins: {alt: "A four-pin push button seen from above. Lines show the two pairs of pins that are joined inside; the button joins the two pairs while it is pressed."}
+  relay-pair: {alt: "A relay drawn with its case open: a coil on an iron core, a moving armature and a set of contacts. Beside it, the symbol of a relay with its coil and its contacts."}
+  resistor-pair: {alt: "A resistor with two wire leads and coloured bands, and a small rectangular chip resistor, beside the symbol of a resistor."}
+  bands-1k: {alt: "A resistor with five colour bands, brown, black, black, brown and brown, labelled first digit, second, third, multiplier and tolerance: 1 kΩ, 1 %."}
+  bands-10k: {alt: "A resistor with five colour bands, brown, black, black, red and brown, labelled first digit, second, third, multiplier and tolerance: 10 kΩ, 1 %."}
+  bands-100k: {alt: "A resistor with five colour bands, brown, black, black, orange and brown, labelled first digit, second, third, multiplier and tolerance: 100 kΩ, 1 %."}
+  chip-codes: {alt: "Three chip resistors drawn from above, printed 102, 4R7 and 0, each with what its code stands for."}
+  pot-pair: {alt: "A potentiometer with a knob and three legs, beside its symbol: a resistor with an arrow, the wiper, touching it from the side."}
+  capacitor-pair: {alt: "A ceramic disc capacitor and an electrolytic capacitor with its stripe, drawn, beside the symbol of a capacitor and the symbol of a capacitor with a plus side."}
+  ceramic-code: {alt: "A ceramic disc capacitor printed 104, with the code taken apart: the digits 1 and 0, then four zeros, in picofarads, which is 100 nF."}
+  electrolytic-marks: {alt: "An electrolytic capacitor with its value and voltage printed on its side, a stripe of minus signs down the side of the minus lead, and the plus lead longer than the minus lead."}
+  charge-curve: {alt: "A curve of a capacitor's voltage rising from zero toward the full voltage over five time constants, with a dashed mark at one time constant, where it has reached 63 %. Computed."}
+  discharge-curve: {alt: "A curve of a capacitor's voltage falling from the full voltage toward zero over five time constants, with a dashed mark at one time constant, where 37 % is left. Computed."}
+  coil-pair: {alt: "A coil of wire with two leads and a small chip coil printed 4R7, beside the symbol of a coil."}
+  transformer-pair: {alt: "Two windings of wire on one iron core, drawn, beside the symbol of a transformer: two coils with lines between them."}
+  crystal-pair: {alt: "A small metal can with two leads, printed with a frequency, beside the symbol of a crystal: a thin rectangle between two plates."}
+  cell-pair: {alt: "An AA cell, a 9 V battery, a cylindrical lithium cell and a coin cell, drawn, beside the symbol of a cell, a long and a short line, and the symbol of a battery, several cells in a row."}
+  sound-pair: {alt: "A round buzzer, a speaker with its cone and a small microphone capsule, drawn, beside the symbols of each."}
+  battery-clip: {alt: "A 9 V battery with its snap-on clip. The clip's red wire goes into the long rail of a breadboard used as +9 V, and its black wire into the rail used as ground."}
+  breadboard-holes: {alt: "A breadboard seen from above. Coloured lines join the holes that are joined inside it: short runs of five holes on each side of the centre gap, and the long rails along both edges, one of them split in the middle as on some boards."}
