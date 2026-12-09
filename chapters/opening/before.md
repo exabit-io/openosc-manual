@@ -25,7 +25,7 @@ The marks:
 - Mark 7 is the {{ board.inside.case.board_screws }} black board screws, {{ board.inside.case.driver_inside }}, in {{ board.inside.case.board_screw_pairs | length }} pairs.
 - Mark 8 is the frame around the two oscilloscope sockets.
 - Mark 9 is the {{ board.inside.case.terminal_screws }} terminal screws with their washers. They hold the metal tabs of the meter jacks to the board.
-- Mark 10 is the flat slotted part, the insert of the opening for the USB socket and the generator terminals. In our photographs it is loose, not seated in its opening, so it can come out when the case is opened: set it aside with the other loose parts.
+- Mark 10 is the flat slotted part, the insert of the opening for the USB socket and the generator terminals. In every photograph we took of the opened case it lies loose, out of its opening, so it can fall out when the case comes apart: set it aside with the other loose parts.
 - Mark 11 is the {{ board.inside.case.back_screws }} back screws, {{ board.inside.case.driver_case }}: the longer screws below the washers.
 
 **What you need.**
