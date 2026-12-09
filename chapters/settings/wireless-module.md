@@ -56,7 +56,7 @@ yourself, the instrument asks the module for the last Wi-Fi mode you set from it
 radio can therefore start together with the module.
 
 **The icon in the status bar.** Once a module has answered the instrument, a small wireless icon appears near the
-battery, on the oscilloscope and the multimeter screens, while the module is switched on. There is no icon while it
+battery, on the oscilloscope, the multimeter and the generator screens, while the module is switched on. There is no icon while it
 is switched off. The icon shows what the module's Wi-Fi is doing:
 
 - **dim:** not connected, for example because Wi-Fi is off, or the module is starting, stopping or not answering;

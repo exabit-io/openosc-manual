@@ -41,9 +41,9 @@ through the factory update mode, exactly as in
 {{ ref("install/recovery", "Step 1: install Recovery") }}. Copying the `.ZTK` writes to the drive too, so copy off
 what you want to keep before you put the file on it. Then install the `.OSC` as above.
 
-Version 0.23.20 changed Recovery itself. When the storage reports an error partway through a copy to the drive,
-Recovery now ends the write cleanly and tells the computer that it failed. Updating the firmware alone leaves your
-Recovery as it was: you get this fix only by installing the `.ZTK`.
+The Recovery of OpenOSC {{ version }} ends a copy to the drive cleanly when the storage reports an error partway
+through it, and tells the computer that the copy failed. Updating the firmware alone leaves your Recovery as it was:
+you get this Recovery only by installing the matching `.ZTK`.
 
 ### Other languages
 

@@ -113,5 +113,5 @@ You **eject** on the computer; the instrument **disconnects**.
 
 **The computer says that a copy to the drive failed.** Do not install or use the file you were copying. First
 {{ ref("install/empty-drive#save", "Save your files first") }}, then run {{ says("CHECK / REPAIR FAT") }}, whose check
-only reads. Since version 0.23.20, Recovery ends a write cleanly and reports the failure when the storage returns an
-error partway; an older Recovery gets that only from a new `.ZTK`: {{ ref("install/updating", "Updating later") }}.
+only reads. The Recovery of OpenOSC {{ version }} ends such a write cleanly and reports the failure when the storage
+returns an error partway; an older Recovery does not, until you install the matching `.ZTK`: {{ ref("install/updating", "Updating later") }}.
