@@ -105,4 +105,4 @@ examples:
   bjt-switch:      {kind: bjt_switch, parts: {V: bt-9v, Q: q-npn, A: r-10k, B: r-1k, D: led-red}, vbe: 0.65}
   # semiconductors/fet: the senior's switch. rds_on is the 2N7000's maximum with 10 V on the gate, and igss its gate
   # leakage at most at 15 V (ds-2n7000 rds_on, igss).
-  fet-switch:      {kind: fet_switch, parts: {V: bt-9v, A: r-1k, D: led-red}, rds_on: 5.0, igss: 1.0e-7, igss_volts: 15}
+  fet-switch:      {kind: fet_switch, parts: {V: bt-9v, A: r-1k, G: r-100k, D: led-red}, rds_on: 5.0, igss: 1.0e-7, igss_volts: 15}

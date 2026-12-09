@@ -266,7 +266,7 @@ def fet_switch(v, entry):
     to minus. rds_on, igss and igss_volts are given, from the sheet (ds-2n7000); the LED's drops are parts.yml's
     typical figures. The LED current leaves out the transistor's own small drop."""
     i = (v["V"] - v["D_forward"]) / v["A"]
-    return {"volts": eng(v["V"], "V"), "drain_ohms": eng(v["A"], "Ω"), "led_current": eng(i, "A"),
+    return {"volts": eng(v["V"], "V"), "drain_ohms": eng(v["A"], "Ω"), "gate_ohms": eng(v["G"], "Ω"), "led_current": eng(i, "A"),
             "rds_on": eng(entry["rds_on"], "Ω"), "vds_on": eng(entry["rds_on"] * i, "V"),
             "vds_off": eng(v["V"] - v["D_forward_low"], "V"), "gate_min": eng(entry["igss_volts"] / entry["igss"], "Ω")}
 
