@@ -68,10 +68,10 @@ inside-opened:
   source: "the owner's photograph 4015, crop 0.12,0.27,0.96,0.85"
   cleared: "project lead, 2026-12-09: instrument and plain surface only, no label, no serial number"
   marks:
-    - {n: 1, at: [62.5, 9.0]}      # 1 to 4: beside each of the four screws of the back half
-    - {n: 2, at: [91.0, 9.0]}
-    - {n: 3, at: [64.0, 80.0]}
-    - {n: 4, at: [90.5, 80.0]}
+    - {n: 1, at: [59.5, 1.0]}      # 1 to 4: beside each of the four screws of the back half (1 and 2: beside the top posts)
+    - {n: 2, at: [91.0, 1.0]}
+    - {n: 3, at: [61.5, 84.0]}
+    - {n: 4, at: [91.5, 84.0]}
     - {n: 5, at: [24.5, 55.0]}     # on the cell
 inside-tools-and-halves:
   file: inside/tools-and-halves.jpg
