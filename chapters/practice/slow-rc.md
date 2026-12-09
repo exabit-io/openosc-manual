@@ -56,7 +56,7 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 
 ### Watch it on the oscilloscope
 
-1. Press {{ key("MODE") }} to leave the multimeter for the oscilloscope. Clip the channel 1 probe to row B, and its
+1. Lift the meter leads and press {{ key("MODE") }} to go back to the scope. Clip the channel 1 probe to row B, and its
    ground clip to row C. Set the probe to X10, and channel 1 to match, as in
    {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Set channel 1 to DC coupling, as in
    {{ ref("scope-controls/vertical", "Open the channel panel") }}: on AC the steady level of the trace is lost. Set the
@@ -79,21 +79,28 @@ may end a little lower than the table, and it may arrive a little sooner.
 ### When it goes wrong
 
 - **The reading does not climb, and stays near {{ c.pressed_voltage }}.** The button is turned a quarter turn, and so
-  it is always closed. Turn it back a quarter turn. Check the battery's wires too.
+  it is always closed. Disconnect the battery first, and check with DC volts that C1 reads close to 0 V, as in
+  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then turn the button back a quarter turn, and connect the
+  battery last. Check the battery's wires too.
 - **The reading starts near the battery's voltage.** C1 was not emptied. Press and hold the button for about a second,
   then release it to start the count.
 - **The reading settles low and arrives early on the oscilloscope.** The probe is on X1 and loads the junction. Set the
   probe to X10 and the channel to match.
 - **The reading is negative.** The leads are the wrong way round.
-- **The reading takes much longer than the table.** R1, between rows A and B, may be the wrong resistor. Check it
-  against the parts list.
+- **The reading takes much longer than the table.** R1, between rows A and B, may be the wrong resistor. Disconnect the battery, take R1 out of the circuit, and check it
+  against the parts list with resistance: select it, check its symbol, unit and hint, and touch the tips together first to
+  see a reading near zero. Then lift the leads, select DC volts again, and check the three things in
+  {{ ref("dmm-first/battery#check", "Measure a battery") }} before you put R1 back and connect the battery last.
 
 ::: {.callout .try}
 Replace **R1** with a smaller resistor from the resistor pack in the shopping list. First follow the steps in
 {{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect the battery, hold the button for at least {{ c.drain_wait }}, which
 puts R2 across C1 and empties it. Then select DC volts and check the three things in
-{{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that the reading is close to 0 V. Then change R1, and connect the
-battery last. Predict whether the reading reaches half the battery's voltage sooner or later, and then measure it.
+{{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that the reading is close to 0 V. Then lift the leads, change R1, and
+connect the battery last. Predict whether the reading reaches half the battery's voltage sooner or later, then clip the
+leads back to rows B and C and measure it. To put R1 back, do the same steps first: disconnect the battery, hold the button
+for at least {{ c.drain_wait }}, check with DC volts that the reading is close to 0 V, lift the leads, change R1 back, and
+connect the battery last.
 :::
 
 **Read more.** {{ book("slow-rc") }}.

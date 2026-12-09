@@ -42,7 +42,9 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
    {{ ref("scope-controls/vertical", "Open the channel panel") }}: on AC the steady voltages and the thresholds are lost.
    Then select DC volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }} before the probes
    touch the chip: pins 4 and 8 at the +9 V rail, pin 1 at the ground row.
-2. Auto Setup has nothing to fit while both channels are flat, so set the scales by hand. Set the volts per division
+2. Lift the meter leads and press {{ key("MODE") }} to go back to the scope: unless a program has turned on
+   {{ ref("computer/remote#parallel", "parallel mode") }}, the oscilloscope captures nothing while the meter is on the screen.
+   Auto Setup has nothing to fit while both channels are flat, so set the scales by hand. Set the volts per division
    so that the 9 V supply fits the grid: {{ ref("scope-controls/vertical", "Volts per division") }}. Set the time per
    division so that the whole pulse fits on the grid with room after its end: {{ ref("scope-controls/horizontal", "Time per division") }}.
 3. Set the trigger to channel 2 on the falling edge, and set the mode to Single, as in
@@ -59,8 +61,9 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
 5. Watch the timing capacitor. First disconnect the battery. Select DC volts and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that C1 reads close to 0 V, as in
    {{ ref("practice/building#safe", "Stay safe while you build") }}. Then move the channel 2 probe from pin 2 to the junction of
-   R2, C1 and pins 6 and 7, and connect the battery last. Press {{ key("MODE") }} to go back to the scope: the meter
-   captures nothing. Set the trigger to channel 1 on the rising edge, as in {{ ref("scope-trigger/edge", "The edge trigger") }},
+   R2, C1 and pins 6 and 7, and connect the battery last. Press {{ key("MODE") }} to go back to the scope: unless a program
+   has turned on {{ ref("computer/remote#parallel", "parallel mode") }}, the oscilloscope captures nothing while the meter is
+   on the screen. Set the trigger to channel 1 on the rising edge, as in {{ ref("scope-trigger/edge", "The edge trigger") }},
    because channel 2 no longer shows the button's edge. Then read the top line. If it reads {{ says("SGL WAIT") }}, press the
    button. If it reads {{ says("SINGLE") }} or {{ says("STOP") }}, press {{ key("HOLD") }}, and press the button only when the top
    line reads {{ says("SGL WAIT") }}. The voltage climbs during the pulse and reaches {{ c.two_thirds }}, and then the output goes low. Zoom in on the rising edge of the captured picture
@@ -82,13 +85,18 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
 
 ### When it goes wrong
 
-- **The LED is lit all the time.** The button's two pins are a joined pair, which is always closed. Turn the button and
-  use two diagonal pins.
-- **The LED never lights.** Pin 2 is not reached, or the button is not making contact. Check R1 and the button's pins,
-  then check that the LED's longer leg is towards R3.
+- **The LED is lit all the time.** The button's two pins are a joined pair, which is always closed. Disconnect the battery
+  first, and check with DC volts that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+  Then turn the button and use two diagonal pins, and connect the battery last.
+- **The LED never lights.** Pin 2 is not reached, or the button is not making contact. With the battery disconnected, and C1 at close to 0 V as in
+  {{ ref("practice/building#safe", "Stay safe while you build") }}, check R1 and the button's pins with resistance: select it,
+  check its symbol, unit and hint, and touch the tips together first to see a reading near zero. Then lift the leads, and
+  check that the LED's longer leg is towards R3 before you connect the battery last.
 - **The output stays high while you hold the button.** That is the chip, not a fault. The output goes low only after you let go.
 - **The pulse is far from {{ c.pulse }}.** The capacitor is the wrong one, or the wrong way round. C1 is electrolytic:
-  its plus leg goes to the junction. A capacitor can be a fifth away from its mark, so a reading near that is normal.
+  its plus leg goes to the junction. A capacitor can be a fifth away from its mark, so a reading near that is normal. To change C1, disconnect the battery
+  first, check with DC volts that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }},
+  and connect the battery last.
 - **The trigger does not fire on the pulse.** Check that the trigger is on channel 2 with the falling edge, or on channel
   1 with the rising edge, and that the pulse-width limit is shorter than {{ c.pulse }}.
 - **The chip gets warm.** At once, take the battery's clip off. Do not touch the chip until it has cooled. Then check for 0 V

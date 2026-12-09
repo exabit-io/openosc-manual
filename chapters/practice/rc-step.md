@@ -29,7 +29,7 @@ the ground of the oscilloscope probe (manufacturer's manual, page 28).
 
 1. Check **C1** on its own first, out of the circuit, with nothing connected to it. Select capacitance, as in
    {{ ref("dmm-functions/capacitance", "Capacitance") }}: the top left shows the capacitor symbol, the hint reads
-   {{ says("COM+V") }}, and the unit at the top right is F.
+   {{ says("COM+V") }}, and the unit at the top right is F. Then lift the leads before you build: the next meter check selects its function again.
 2. Push **R1** into the breadboard, with one leg in row A and the other in row B.
 3. Push **C1** in with one leg in row B and the other in row C, the ground row.
 4. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the
@@ -48,7 +48,7 @@ The generator's level is not established on either board, so look at it first.
    circuit. Keep the frequency at or below {{ c.square_max }}, so that each half of the wave lasts at least
    {{ c.five_tau }}, which is five time constants.
 2. Switch the generator's output on, as in {{ ref("generator/background", "Keeping the output on") }}.
-3. Turn both channels on, and let Auto Setup find the picture: {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. If channel 1 shows
+3. Press {{ key("MODE") }} to go back to the scope. Turn both channels on, and let Auto Setup find the picture: {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. If channel 1 shows
    nothing, see {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. With the output off, a flat channel 1
    can be normal when the 1 kHz reference setting is off, the oscilloscope is not in use, a zero calibration runs, or the
    multimeter's serial output is on.
@@ -124,9 +124,11 @@ much.
 Replace **R1** with a larger resistor from the resistor pack. First follow the steps in
 {{ ref("practice/building#safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold another resistor of
 {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and select DC volts and check the three things in
-{{ ref("dmm-first/battery#check", "Measure a battery") }} before you check that C1 reads close to 0 V. Then change R1, connect
-the generator last, and work out the new time constant first, before you measure the time to reach
-{{ c.one_tau_share }} again.
+{{ ref("dmm-first/battery#check", "Measure a battery") }} before you check that C1 reads close to 0 V. Lift the meter leads and press {{ key("MODE") }} to go back to the scope.
+Then change R1, connect the generator last, and work out the new time constant first, before you measure the time to reach
+{{ c.one_tau_share }} again. To put R1 back, do the same steps first: unclip the generator's signal lead, hold a resistor of
+{{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, check with DC volts that C1 reads close to 0 V, lift the leads, then
+change R1 back, connect the generator last, and press {{ key("MODE") }} to go back to the scope.
 :::
 
 **Read more.** {{ book("rc-step") }}.

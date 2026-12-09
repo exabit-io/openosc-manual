@@ -57,8 +57,9 @@ guide, and check them against your own parts.
    steps in {{ ref("practice/building#safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold a
    resistor of {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and check with DC volts that C1 reads close to 0 V. Select DC
    volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Take the resistor away.
-   Then press {{ key("MODE") }} to go back to the scope: the meter captures nothing, so the event is made on the scope. Read
-   the top line. If it reads {{ says("SGL WAIT") }}, the scope is armed. If it reads {{ says("SINGLE") }} or {{ says("STOP") }},
+   Then press {{ key("MODE") }} to go back to the scope: unless a program has turned on
+   {{ ref("computer/remote#parallel", "parallel mode") }}, the oscilloscope captures nothing while the meter is on the screen.
+   Read the top line. If it reads {{ says("SGL WAIT") }}, the scope is armed. If it reads {{ says("SINGLE") }} or {{ says("STOP") }},
    press {{ key("HOLD") }} to arm it, and read the top line again. Only when it reads {{ says("SGL WAIT") }}, clip the
    generator's signal lead back on. The capacitor climbs, and the armed trigger catches the climb.
 5. Read the steady level with the multimeter on DC volts, as in

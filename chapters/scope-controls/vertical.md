@@ -39,7 +39,7 @@ The number at the left edge marks where that channel's zero is. A flat trace at 
 ### Open the channel panel
 
 The other settings for a channel are in its panel. Select the scale or the position, then press
-{{ key("MENU") }}. The panel lists these rows, as the screen names them: {{ says("Channel") }}, {{ says("Enabled") }}, {{ says("Coupling") }},
+{{ key("MENU") }}. The panel's rows are named as the instrument names them: {{ says("Channel") }}, {{ says("Enabled") }}, {{ says("Coupling") }},
 {{ says("Probe") }}, {{ says("Scale / div") }}, {{ says("Analog zero") }}, {{ says("Invert") }}, {{ says("Trace brightness") }} and {{ says("Density") }}.
 
 1. Press {{ key("MENU") }} to open the panel for the selected channel.

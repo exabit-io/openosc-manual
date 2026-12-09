@@ -65,7 +65,7 @@ oscilloscope. You will know exactly what the wave should look like, so you can s
 2. Set a sine wave at 1 kHz. The waveform and frequency steps are in
    {{ ref("generator/waveforms", "Waveform and frequency") }}.
 3. Connect the generator output to CH1 with the probe. Unclip this lead again before you change the wiring.
-{% if board.generator_terminals is defined %}
+{% if board.id == "zt706s" %}
    On the ZT-706S, hook the probe's tip onto the signal terminal, {{ board.generator_terminals.signal }}.
 {% endif %}
 4. Press {{ key("F4") }} to turn the output on. The word at the top left changes from {{ says("Off") }} to

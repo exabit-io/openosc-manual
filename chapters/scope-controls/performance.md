@@ -74,8 +74,9 @@ turn, so the rate doubles. It works only when channel 1 is the only channel on. 
 The fastest rates with interleave are 200 MS/s in 200/100, 280 MS/s in 280/140, and 180 MS/s in 360/90.
 
 {% if board.id == "zt706s" %}
-On this model the automatic choice is {{ says("Auto: factory rules") }}, and it is the default. It uses interleave on
-channel 1 alone at 10 or 25 nanoseconds per division, in the 280 MHz profile.
+On this model the automatic choice is {{ says("Auto: factory rules") }}, and it is the default. The firmware's rule is to
+use interleave on channel 1 alone at 10 or 25 nanoseconds per division, in the 280 MHz profile. The maintainer has not
+measured that rule on a ZT-706S.
 {% endif %}
 
 {% if board.id == "zt703s" %}

@@ -37,7 +37,9 @@ capacitor is added in the second part, after the first part is built and measure
    released, the node reads close to the battery's voltage. With the button pressed, it reads close to zero. When the
    button is pressed, {{ c.pressed_current }} flows through R1 and the button.
 2. Halfway between the node's two levels is {{ c.half }}. That is the trigger level to use.
-3. Trigger on channel 1, on the falling edge, at that level, as in {{ ref("scope-trigger/edge", "The edge trigger") }}.
+3. Lift the meter leads and press {{ key("MODE") }} to go back to the scope: unless a program has turned on
+   {{ ref("computer/remote#parallel", "parallel mode") }}, the oscilloscope captures nothing while the meter is on the screen.
+   Trigger on channel 1, on the falling edge, at that level, as in {{ ref("scope-trigger/edge", "The edge trigger") }}.
    Set the mode to {{ says("Single") }}, as in {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. Read the top line
    before you press the button. If it reads {{ says("SGL WAIT") }}, the scope is armed: press the button once, and the picture
    catches the press. If it reads {{ says("SINGLE") }} or {{ says("STOP") }}, press {{ key("HOLD") }} to arm it, and press the
@@ -57,7 +59,8 @@ capacitor is added in the second part, after the first part is built and measure
    things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, then check that the node reads close to 0 V. Then put **C1** across the button: between
    the node and the ground row. It is a ceramic capacitor, so either leg can go to either row. Check its mark against the parts list. A ceramic capacitor can be a fifth away
    from its mark, so the rise in the second part can be a fifth slower or faster than the figure.
-2. Connect the battery again, and clip the probe to the node as before.
+2. Lift the meter leads from the node and the ground row, and press {{ key("MODE") }} to go back to the scope. Then connect
+   the battery again, and clip the probe to the node as before.
 
 ### Measure it: the second part
 
@@ -79,11 +82,14 @@ capacitor is added in the second part, after the first part is built and measure
 ### When it goes wrong
 
 - **The node never changes, or is always high or always low.** The button's pins are a joined pair, or the node is not on
-  the same row as one pin. Use two diagonal pins. Check R1 between the +9 V rail and the node, and the button between the
-  node and the ground row.
+  the same row as one pin. Use two diagonal pins. With the battery disconnected, and C1 at close to 0 V as in
+  {{ ref("practice/building#safe", "Stay safe while you build") }}, check R1 between the +9 V rail and the node, and the button
+  between the node and the ground row.
 - **No bounce shows.** Some buttons bounce very little. Press several times, reading the top line and arming the scope before each press, as in step 3, or use a
   different button, and make the time per division faster.
-- **The rise is still sharp when you let go.** C1 is not across the button. It must join the node to the ground row.
+- **The rise is still sharp when you let go.** C1 is not across the button. Disconnect the battery first, and check with DC
+  volts that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Then move it so that
+  it joins the node to the ground row, and connect the battery last.
 - **The rise is faster or slower than {{ c.rise }} says.** C1 may not be the value in the parts list: check its mark. A
   ceramic capacitor can be a fifth away from its mark. A used battery peaks below its supply, so use the level in the
   second part's measure step 2.
