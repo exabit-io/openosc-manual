@@ -11,10 +11,10 @@ and when you would reach for it before it says which keys to press.
 It assumes nothing because we cannot know who will read it, what that reader already knows, or what other help
 they will have. The one thing it takes for granted is that you read English. It is written for a student, for a
 self-taught reader and for an engineer at the same time: a term is explained where it first appears or in the
-{{ ref("reference/glossary", "Glossary") }}, and nothing is left out because it is hard.{% if board.inside %} The parts about the
+{{ ref("reference/glossary", "Glossary") }}, and nothing is left out because it is hard.{% if board.inside is defined %} The parts about the
 inside of the instrument, {{ ref("opening", "Opening the case") }} and {{ ref("inside", "What is inside") }}, go as
 deep as we can take them. They are for the reader who repairs or modifies an instrument, and for the reader who
-wants to contribute to OpenOSC: knowing the hardware that it runs on is the first step.{% endif %}
+wants to contribute to OpenOSC: knowing the hardware that it runs on is the first step.{% endif +%}
 
 You do not need to read it in order. If you only want to check a battery, go to
 {{ ref("dmm-first/battery", "Measure a battery") }}. If you want the square wave the instrument puts out to check a probe, go to
