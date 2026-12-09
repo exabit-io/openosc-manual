@@ -284,6 +284,8 @@ EXTI
 {% endif %}
 Doping
 :   Adding a trace of another element to silicon, so that it carries current by electrons (n-type) or by holes (p-type). {{ ref("semiconductors/what", "What a semiconductor is") }}
+Diode
+:   A part that passes current in one direction only. Current goes in at its anode and out at its cathode. {{ ref("semiconductors/diode", "The diode") }}
 
 DIP
 :   Dual in-line package: a chip with two rows of leads, one along each long side, that fits a breadboard. {{ ref("chips/pins", "How the leads of a chip are counted") }}
@@ -342,6 +344,9 @@ Flux
 :   A substance that cleans metal and helps solder flow onto it. {{ ref("mods/wireless-wires", "What you need") }}
 Floating
 :   Said of an input that nothing drives or holds. It is neither high nor low, and its level can change from one moment to the next. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
+Forward voltage
+:   The voltage a diode needs across it in order to conduct, with the current passing the way the diode allows. {{ ref("semiconductors/diode", "The diode") }}
 
 FPS
 :   Frames per second: how many times the screen is redrawn each second. {{ ref("settings/display/top-bar-counter", "Top bar counter") }}
@@ -743,6 +748,9 @@ Resistance
 
 Resistor
 :   A part that makes it harder for current to pass, with a resistance in ohms. {{ ref("parts/resistor", "The resistor") }}
+
+Reverse voltage
+:   The voltage across a diode the other way round, when it should pass no current. Each diode has a highest reverse voltage on its maker's sheet. {{ ref("semiconductors/diode", "The diode") }}
 
 Rise time
 :   The time an edge takes to climb from a tenth of the height to nine tenths. {{ ref("signals/pulses", "A pulse and its four numbers") }}

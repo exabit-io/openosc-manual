@@ -398,6 +398,12 @@ parts:
           - {id: cell, title: "Cells and batteries", brief: "Chemistries, nominal voltage, capacity, inner resistance, charging; the instrument's cell. Brief: job9/BRIEFS-A.md.", sources: [physics], read: [{"section": "9.12.1", "title": "Battery characteristics", "page": "687"}, {"section": "9.12.2", "title": "Choosing a battery", "page": "688", "also": true}, {"book": "mims", "title": "Direct current electricity", "page": "16"}]}
           - {id: sound, title: "Buzzers, speakers and microphones", brief: "The three kinds of part that turn electricity into sound or back; the buzzer on our board. Brief: job9/BRIEFS-A.md.", sources: [physics], read: [{"book": "mims", "title": "Microphones and speakers", "page": "27"}]}
           - {id: try, title: "Things to try and to work out", brief: "Questions on the chapter, worked from data; the answers are in the chapter Answers.", sources: [course/examples.yml], read: []}
+      - id: semiconductors
+        title: Semiconductors
+        brief: "Chapter text: what a semiconductor is; the diode and its kinds; the transistors."
+        sources: [.team/METHOD.md]
+        sections:
+          - {id: diode, title: "The diode", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "1.6.1", "title": "Diodes", "page": "31"}, {"book": "mims", "title": "The diode", "page": "44"}]}
       - id: chips
         title: Chips as parts
         brief: "Chapter text: chips as parts: inside, packages, leads, inputs and outputs, data sheets."
