@@ -435,6 +435,7 @@ parts:
         brief: "Chapter text: switching a coil, gain, feedback, the comparator, the attenuator."
         sources: [.team/METHOD.md]
         sections:
+          - {id: opamp, title: "Feedback", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "4.1.1", "title": "Feedback and op-amps", "page": "223"}, {"section": "4.2.2", "title": "Noninverting amplifier", "page": "226"}, {"section": "4.4.1", "title": "Departure from ideal op-amp performance", "page": "243"}, {"book": "mims", "title": "Operational amplifiers", "page": "93"}]}
           - {id: attenuator, title: "Bringing a large voltage down", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "1.2.3", "title": "Voltage dividers", "page": "7"}, {"section": "Appendix O", "title": "The Oscilloscope", "page": "1158"}, {"book": "mims", "title": "Resistors", "page": "31"}]}
       - id: practice
         title: Practice circuits
