@@ -31,7 +31,8 @@ the right edge. The markings cannot be read on these two pictures: the board fil
 photographs of the fuses' end caps. The owner has not confirmed which fuse sits where, and
 {{ ref("opening/fuse", "Replace a fuse") }} does not depend on it.
 
-What was not followed, and so is in neither the drawing nor the list above:
+What was not followed, and so is neither in the list above nor in the drawing in
+{{ ref("inside/blocks", "How the parts work together") }}:
 
 {% for item in board.inside.traced.not_followed +%}
 - {{ item }}
