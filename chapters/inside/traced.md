@@ -4,7 +4,7 @@ follow a few joints at the jack end of the board by eye. They are the meter's cu
 and nothing more. What the firmware's source says about the connections is in
 {{ ref("inside/blocks", "How the parts work together") }}. {% if (board.inside.measured.a_tab_to_fuse_clip is sameas true and board.inside.measured.ma_tab_to_fuse_clip is sameas true) %}We have since measured the path with a second meter, with the cell out: the readings are at the
 end of this section.{% else %}The measurements that would confirm the path, from each jack to its fuse, are in work for a
-later edition.{% endif %}
+later edition.{% endif +%}
 
 These joints were {{ board.inside.traced.how }}. A copper area that looks joined may not be joined, and a joint that looks
 sound may not carry current: a photograph alone cannot tell.{% if not (board.inside.measured.a_tab_to_fuse_clip is sameas true and board.inside.measured.ma_tab_to_fuse_clip is sameas true) %} We did not check any of them with a meter.{% endif %} Left and right are as seen from the back, with the
