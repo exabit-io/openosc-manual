@@ -275,7 +275,7 @@ inside:
       # The ground is that this firmware runs on the board at all. The json names the 100-lead variant.
       known_from: "the firmware that runs on this board is built for an STM32H7B0 with a 25 MHz crystal; the instrument does not read out what the chip is"
       photo: 4086
-    - {id: crystal-25, marking: "25.000 MHZ", side: display, where: "a small metal can beside the unmarked 100-lead part", what: "a crystal for 25 MHz", known_from: "its shape and its marking", photo: 4086}
+    - {id: crystal-25, marking: "25.000 MHZ", side: display, where: "a small metal can beside the large square part with no marking", what: "a crystal for 25 MHz", known_from: "its shape and its marking", photo: 4086}
     - id: meter-chip
       marking: "DTM0660L"
       also: "a maker's logo, V271 and RP52W.B"
