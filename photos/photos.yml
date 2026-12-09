@@ -255,3 +255,35 @@ inside-parts-laid-out:
     - {n: 9, at: [79.0, 68.0]}     # the four terminal screws and their washers
     - {n: 10, at: [70.0, 65.0]}    # the flat slotted part
     - {n: 11, at: [82.0, 77.5]}    # the four back screws, longer, below the washers
+# Where the four holes for the Wireless Module are, battery side, right edge (job 8). The scale rule that lies
+# beside the board in 4167 carries its maker's name and is outside both crops.
+wireless-holes-place:
+  file: inside/wireless-holes-place.jpg
+  board: zt706s
+  kind: photograph
+  width: 55
+  alt: >-
+    The upper right part of the circuit board, battery side. At left the large metal shield and, below it,
+    the top end of the black cell holder. At the right edge of the board the print V2.7, below it a white
+    box with four lines of print, TMS, TCK, VIN, GND, and below that a second white box with four round
+    plated holes in one column. Two parts with sixteen leads each are beside the box of names.
+  source: "our photograph 4167, crop 0.52,0.14,0.753,0.44"
+  cleared: "project lead, 2026-12-09: the board only; no rule, no tape, no hand, no label"
+  marks:
+    - {n: 1, at: [76.0, 58.0]}     # left of the column of four holes, level with its middle
+wireless-holes:
+  file: inside/wireless-holes.jpg
+  board: zt706s
+  kind: photograph
+  width: 50
+  alt: >-
+    Close view of the right edge of the circuit board, battery side. A white box holds four lines of print
+    from top to bottom: TMS, TCK, VIN, GND. Below it a second white box holds four round plated holes in
+    one column. Small parts sit to the left of the holes, and two parts with sixteen leads are above them.
+  source: "our photograph 4167, crop 0.60,0.225,0.753,0.365"
+  cleared: "project lead, 2026-12-09: the board only; no rule, no tape, no hand, no label"
+  marks:                           # each mark is level with its hole, just right of the box of holes
+    - {n: 1, at: [95.2, 50.4]}
+    - {n: 2, at: [95.2, 58.9]}
+    - {n: 3, at: [95.2, 67.8]}
+    - {n: 4, at: [95.2, 76.5]}
