@@ -167,6 +167,12 @@ Colour code
 Common point
 :   The point in a circuit that voltages are counted from, and the one the black lead stays on. It is also called ground or 0 V. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
 
+Conductor
+:   A material, usually metal, that lets current pass through it with little resistance. {{ ref("parts/wire", "Wire, cable and connectors") }}
+
+Connector
+:   A part that joins wires to a circuit or to another wire, and parts them again. {{ ref("parts/wire", "Wire, cable and connectors") }}
+
 Contact bounce
 :   The open and close of a switch's contacts several times when they are pressed or released, before they settle. {{ ref("parts/switch", "Switches and push buttons") }}
 
@@ -282,6 +288,9 @@ File system
 Firmware
 :   The program stored inside an instrument that makes it work. {{ ref("install/before", "Before you start") }}
 
+Flat cable
+:   Several wires side by side in one flat sheath. {{ ref("parts/wire", "Wire, cable and connectors") }}
+
 {% if board.inside is defined %}
 
 Flash
@@ -352,6 +361,9 @@ Inductor
 
 Inner resistance
 :   The resistance inside a source, which the current passes through whatever you connect to it. It is why a battery's voltage sags when it delivers a large current. {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
+
+Insulator
+:   A material that does not let current pass. It keeps the current on its way in a wire. {{ ref("parts/wire", "Wire, cable and connectors") }}
 
 Isolated
 :   Two things are isolated when no current can pass directly between them. This instrument's measurement side and its USB side are not. {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}
@@ -443,6 +455,9 @@ NRST
 :   The processor's reset lead. A low level on it restarts the processor. {{ ref("mods/wireless-programmer", "The module's other wires") }}
 Nano
 :   The prefix n, 10⁻⁹, a thousandth of a micro: 1000 nF is 1 µF. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
+
+Network
+:   Several resistors in one body, with four terminals on each long side on our board. {{ ref("parts/resistor", "The resistor") }}
 
 Node
 :   A point of a circuit, with everything joined to it by wire. It carries one voltage. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
@@ -540,6 +555,9 @@ Potentiometer
 Power of ten
 :   A ten multiplied by itself a number of times: 10³ is a thousand. A negative power divides instead: 10⁻³ is one over 10³, a thousandth. Each prefix names one power of ten. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
+Power rating
+:   The most heat, in watts, that a resistor can take without harm. The kit's resistors are rated for a quarter watt. {{ ref("parts/resistor", "The resistor") }}
+
 ppm
 :   Parts per million: 1 ppm of 1 MHz is 1 Hz. {{ ref("scope-measure/counter", "The frequency counter") }}
 
@@ -620,6 +638,9 @@ RGB565
 {% endif %}
 Resistance
 :   How hard a path makes it for current to flow, measured in ohms. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
+
+Resistor
+:   A part that makes it harder for current to pass, with a resistance in ohms. {{ ref("parts/resistor", "The resistor") }}
 
 RMS
 :   Root mean square. For a steady DC voltage it is the size of the voltage, without its sign. For an AC voltage it is the steady voltage that heats the same resistor just as much. {{ ref("dmm-functions/ac-voltage", "AC voltage") }}
@@ -728,6 +749,9 @@ timer
 Track
 :   A thin strip of copper on a board, which carries a signal or a current from one point to another. {{ ref("mods/wireless-holes", "Where they are") }}
 {% endif %}
+Stranded
+:   Said of a wire made of many fine strands twisted together, which bends more easily than a solid one. {{ ref("parts/wire", "Wire, cable and connectors") }}
+
 Switch
 :   A part that opens and closes a path for current by hand. {{ ref("parts/switch", "Switches and push buttons") }}
 
@@ -749,6 +773,9 @@ Tolerance
 Tolerance letter
 :   A letter printed after a capacitor's value to give its tolerance: J is ±5 %, K is ±10 % and M is ±20 %. {{ ref("parts/capacitor-codes", "Reading a capacitor's value") }}
 
+Transformer
+:   Two windings on one core, which pass an alternating voltage from one to the other in the ratio of their turns, and pass no steady voltage. {{ ref("parts/transformer", "The transformer") }}
+
 Trend
 :   Direction over time. A trend chart is a picture of how a value has moved, so a slow drop or a sudden step shows at a glance. {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}
 
@@ -760,6 +787,9 @@ Trigger level
 
 Trimmer
 :   A small preset potentiometer, set once with a screwdriver and not turned in use. {{ ref("parts/potentiometer", "The potentiometer") }}
+
+Turns ratio
+:   The number of turns on the secondary winding divided by the number on the primary. For an ideal transformer it sets the ratio of the two voltages. {{ ref("parts/transformer", "The transformer") }}
 
 {% if board.inside is defined %}
 
@@ -805,6 +835,9 @@ Wi-Fi
 :   A radio standard for wireless computer networks. The module uses it to make a network of its own, or to join yours. {{ ref("mods/wireless", "What it is and what it gives") }}
 Voltage
 :   The push that drives a current between two points. It exists only between two points, and it is measured as their difference, in volts. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+
+Winding
+:   The coil of insulated wire of a transformer or an inductor, wound on a core. {{ ref("parts/transformer", "The transformer") }}
 
 Wiper
 :   The third terminal of a potentiometer: the contact that slides along the track and divides its resistance. {{ ref("parts/potentiometer", "The potentiometer") }}

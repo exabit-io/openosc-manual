@@ -10,7 +10,7 @@ A buzzer makes its tone in one of two ways. An active buzzer has its own oscilla
 A piezo buzzer is usually a flat disc with two leads. A magnetic buzzer is a round can with leads, and its coil is inside. A speaker is a paper or plastic cone on a coil, in the field of a magnet. A microphone is a small capsule with two leads.
 
 {% if board.inside is defined %}
-On our instrument the buzzer is {{ onboard("buzzer").where }}. It carries {{ onboard("buzzer").also }}, so we do not know its kind. We identify it as {{ onboard("buzzer").what }}, from {{ onboard("buzzer").known_from }}. {{ photo("part-buzzer", "The buzzer of one ZT-706S, board V2.7: " ~ onboard("buzzer").where ~ ".") }}
+On our instrument the buzzer is {{ onboard("buzzer").where }}. It carries {{ onboard("buzzer").also }}, so we do not know its kind. We identify it as {{ onboard("buzzer").what }}, from {{ onboard("buzzer").known_from }}. {{ photo("part-buzzer", "The buzzer of one ZT-706S, board " ~ board.inside.board.revision ~ ": " ~ onboard("buzzer").where ~ ".") }}
 {% else %}
 We have not examined the sound parts of the ZT-703S.
 {% endif %}

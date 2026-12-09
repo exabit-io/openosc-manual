@@ -10,11 +10,11 @@ Quartz is piezoelectric: a voltage bends it, and a bent slice makes a voltage. T
 {% if board.inside is defined %}
 Three crystals are on our board. Each is a metal can with its frequency printed on it. The one printed {{ onboard("crystal-25").marking }}: {{ onboard("crystal-25").where }}. The one printed {{ onboard("crystal-8").marking }}: {{ onboard("crystal-8").where }}. The one printed {{ onboard("crystal-4").marking }}: {{ onboard("crystal-4").where }}.
 
-{{ photo("part-processor", "The blank square part with a white dot and a dent at one corner, and the can printed " ~ onboard("crystal-25").marking ~ " beside it, on one ZT-706S, board V2.7.") }}
+{{ photo("part-processor", "The blank square part with a white dot and a dent at one corner, and the can printed " ~ onboard("crystal-25").marking ~ " beside it, on one ZT-706S, board " ~ board.inside.board.revision ~ ".") }}
 
-{{ photo("part-crystal-chip", "The part printed " ~ onboard("chip-by-tx-rx").marking ~ " and the can printed " ~ onboard("crystal-8").marking ~ " beside it, on one ZT-706S, board V2.7.") }}
+{{ photo("part-crystal-chip", "The part printed " ~ onboard("chip-by-tx-rx").marking ~ " and the can printed " ~ onboard("crystal-8").marking ~ " beside it, on one ZT-706S, board " ~ board.inside.board.revision ~ ".") }}
 
-{{ photo("part-meter-chip", "The part printed " ~ onboard("meter-chip").marking ~ ", the can printed " ~ onboard("crystal-4").marking ~ " above it, and the part printed " ~ onboard("rs3112a").marking ~ ", on one ZT-706S, board V2.7.") }}
+{{ photo("part-meter-chip", "The part printed " ~ onboard("meter-chip").marking ~ ", the can printed " ~ onboard("crystal-4").marking ~ " above it, and the part printed " ~ onboard("rs3112a").marking ~ ", on one ZT-706S, board " ~ board.inside.board.revision ~ ".") }}
 {% else %}
 We have not examined the board of the ZT-703S. A crystal is a small metal can with a frequency printed on it: look for one by that shape and print.
 {% endif %}
@@ -44,7 +44,7 @@ We have not tried a failed crystal on an instrument. The instrument's own check 
 ### Where it sits in the instrument
 
 {% if board.inside is defined %}
-The firmware for the ZT-706S is built for a 25 MHz crystal: its header `include/stm32h7xx_hal_conf.h`, line 16, sets the processor's outside clock to 25 MHz. So the can printed {{ onboard("crystal-25").marking }} is the most likely clock of the processor. We have not tied its leads to the chip with a meter, so this is the firmware's statement and a place that agrees, not a track we followed.
+The firmware for the ZT-706S is built for a 25 MHz outside clock. So the can printed {{ onboard("crystal-25").marking }} is the most likely clock of the processor. We have not tied its leads to the chip with a meter, so this is the firmware's statement and a place that agrees, not a track we followed.
 
 The crystal printed {{ onboard("crystal-8").marking }} is {{ onboard("crystal-8").where }}; we have not established what it clocks. The crystal printed {{ onboard("crystal-4").marking }} is {{ onboard("crystal-4").where }}. The firmware names the meter's controller as DTM0660, and the part beside it is marked {{ onboard("meter-chip").marking }}; what this crystal clocks is not established.
 {% else %}

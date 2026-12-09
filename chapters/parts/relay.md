@@ -10,7 +10,7 @@ A spring returns the armature when the coil current stops, unless the relay is l
 {% if board.inside is defined %}
 On our instrument one relay sits on the battery side of the board, between the VΩHz jack and the cell holder. Its print reads {{ onboard("relay").marking }}: the maker, the type and the coil voltage, as printed.
 
-{{ photo("part-relay", "The part printed " ~ onboard("relay").marking ~ ", on one ZT-706S, board V2.7. A part is named by what is printed on it.") }}
+{{ photo("part-relay", "The part printed " ~ onboard("relay").marking ~ ", on one ZT-706S, board " ~ board.inside.board.revision ~ ". A part is named by what is printed on it.") }}
 
 The catalogue for this type lists its coils at other voltages, and none at the voltage printed on our part (p3). So the catalogue does not tell us how the coil of our relay is rated, and we give no coil figure for it.
 {% else %}
@@ -69,7 +69,7 @@ A relay can be checked with the instrument alone, by listening.
 2. Change the function with {{ key("F1") }}, from DC volts to AC volts, and listen at each change.
 3. Hold {{ key("POWER") }} to switch the instrument off, as in {{ ref("tour/power", "Switching off") }}, and listen for the click.
 
-Listen for the click. A change with no click shows nothing by itself; we have not established which changes click.
+Listen for the click. A change with no click shows nothing by itself; we have not established which changes click. A reader with a second instrument can measure more than listening allows, and the part on finding a fault in the instrument says how.
 {% endif %}
 
 **Read more.** {{ book() }}
