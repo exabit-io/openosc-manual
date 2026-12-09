@@ -26,6 +26,7 @@ parts:
   led-red: {kind: led, forward: 1.9, forward_low: 1.5, text: "red", name: "LED, red, 5 mm", buy: leds}
   q-npn:   {kind: transistor, saturation: 0.1, text: "2N3904", name: "NPN transistor 2N3904", buy: transistors}
   q-nfet:  {kind: transistor, text: "2N7000", name: "N-channel MOSFET 2N7000, TO-92", buy: mosfets}
+  u-reg:   {kind: ic, text: "78L05", name: "Voltage regulator 78L05, 5 V, TO-92", buy: regulators}
   u-timer: {kind: ic, text: "NE555", name: "Timer NE555, 8-pin DIP (the CMOS kinds TLC555, LMC555 and ICM7555 fit too)", buy: timers}
   # gbw, gbw_b: gain bandwidth product, typical. Texas Instruments data sheet SLOS068AB (Oct 2024): 0.7 MHz for the
   # LM358 and LM358A, 1.2 MHz for the LM358B and LM358BA. Other makers' parts differ.
@@ -63,4 +64,5 @@ kits:
   # `always`: a pack the part on electronics needs for itself, listed even when no practice circuit uses it.
   clipleads: {name: "Crocodile clip leads", search: "short crocodile clip test leads", note: "Two are enough. They hold the meter's tips on a wire so that both hands are free.", always: true}
   mosfets: {name: "2N7000 MOSFETs", search: "2N7000 TO-92 N-channel MOSFET", note: "A few. Used in the section on the field-effect transistor.", always: true}
+  regulators: {name: "78L05 voltage regulators", search: "78L05 TO-92 5V voltage regulator", note: "A few. Used in the section on the linear regulator.", always: true}
   irreceivers: {name: "Infrared receivers", search: "38kHz IR receiver TSOP38238 VS1838B", note: "Check the data sheet for the order of the legs: some types differ."}
