@@ -481,11 +481,19 @@ class Book:
         """Where a row stands in its list: the one value of `what` ("index": how many rows are above it; "after":
         the name of the row just above) that holds in every variant of its panel. The build stops when there is
         more than one, as for a decoder row whose neighbours depend on the protocol."""
-        rows = self.inventory()["rows"]
-        if ident not in rows:
+        rows, features = self.inventory()["rows"], self.inventory()["features"]
+        if any(feature["id"] == ident for feature in features):
+            # A row of Settings: its place is its place among the rows of its page in the Settings tree, which
+            # is read as the instrument builds it. (The panels are read from a build for this computer, which
+            # lacks a row that only the instrument has: Wireless Module, before Language.)
+            page = [feature for feature in features if feature["id"].rsplit("/", 1)[0] == ident.rsplit("/", 1)[0]]
+            index = [feature["id"] for feature in page].index(ident)
+            values = {index if what == "index" else (page[index - 1]["label"] if index else None)}
+        elif ident in rows:
+            values = {place[what] for place in rows[ident].get("places", [])}
+        else:
             fail(f"{asked}({ident!r}): the inventory has no such row. Row ids: tools/inventory.py --board "
                  f"{self.board['id']} --print")
-        values = {place[what] for place in rows[ident].get("places", [])}
         if len(values) != 1:
             fail(f"{self.current_file}: {asked}({ident!r}): the row has {len(values)} different answers, by the choice made "
                  f"in another row ({', '.join(sorted(map(str, values)))}). Say where it is in words that hold for the case "
@@ -511,8 +519,7 @@ class Book:
         """Which page of a Settings list a row is on, as a word. Only for rows of Settings: a page there always
         shows the same number of rows (read from the firmware). A panel shows three, four or five rows by what
         stands above them, so for a panel's row use row_number() and row_after()."""
-        row = self.inventory()["rows"].get(ident)
-        if row is not None and row["panel"] != "settings":
+        if not any(feature["id"] == ident for feature in self.inventory()["features"]):
             fail(f"{self.current_file}: row_page({ident!r}): a panel's page has no fixed number of rows; use "
                  "row_number() and row_after()")
         index = self._row_places(ident, "row_page", "index")
