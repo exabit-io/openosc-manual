@@ -82,9 +82,9 @@ After any current measurement, move the red lead back to the V jack before you d
   Then move the lead to the jack the hint names, or change the function to match the lead.
 - **{{ says("OL") }} on the screen.** On a range you chose by hand, OL means the input is more than that range can show;
   the function may still measure it on a higher range. Lift the leads before you change the range: see
-  {{ ref("dmm-tools/ranges", "When the range is overloaded") }}. For continuity, an open path shows OL, as the picture in
-  {{ ref("dmm-first/continuity", "What open looks like on screen") }} does; above the beeper's threshold the meter stays silent,
-  and that has not been checked on an instrument yet. For a diode, OL is that function's open path, not a range: see
+  {{ ref("dmm-tools/ranges", "When the range is overloaded") }}. For continuity, above the beeper's threshold the meter stays silent.
+  An open path shows OL, as the picture in {{ ref("dmm-first/continuity", "What open looks like on screen") }} does; that
+  has not been checked on an instrument yet. For a diode, OL is that function's open path, not a range: see
   {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
 
 ::: {.callout .try}
