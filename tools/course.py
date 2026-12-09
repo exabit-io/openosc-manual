@@ -95,8 +95,15 @@ def part(v, entry):
     return found
 
 
+def code4(v, entry):
+    """A four-digit code: three digits and a number of zeros (the code of 1 % chip resistors), in ohms."""
+    code, unit = str(entry["code"]), entry["unit"]
+    value = int(code[:3]) * 10 ** int(code[3])
+    return {"code": code, "digits": code[:3], "zeros": code[3], "value": eng(value, unit), "raw": f"{value} Ω"}
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
-         "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part}
+         "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4}
 
 
 def load(parts):

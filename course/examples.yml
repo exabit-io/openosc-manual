@@ -18,6 +18,21 @@ examples:
   tol-1u:       {kind: tolerance, parts: {X: c-1u}, tolerance: 0.2, unit: F}
 
   coil-kit:     {kind: part, parts: {X: l-1m}, unit: H}
+  # parts/resistor-codes and parts/capacitor-codes: the kit's three resistors by their bands, and printed codes.
+  bands-1k:     {kind: colour_code, parts: {R: r-1k}}
+  bands-10k:    {kind: colour_code, parts: {R: r-10k}}
+  bands-100k:   {kind: colour_code, parts: {R: r-100k}}
+  code-472:     {kind: code3, code: 472, unit: Ω}
+  code-4702:    {kind: code4, code: 4702, unit: Ω}
+  code-104:     {kind: code3, code: 104, unit: F}
+  code-103:     {kind: code3, code: 103, unit: F}
+  tol-103:      {kind: tolerance, parts: {X: c-10n}, tolerance: 0.2, unit: F}
+  # parts/cell: a short across an alkaline AA cell, the current set by the cell's own inner resistance alone, at the
+  # two ends of the nominal range of a fresh cell in Energizer's data sheet for the E91 (Form No. E91NA0323, March
+  # 2023, p1: 150 to 300 milliohms). Illustrations, never a thing to measure. block-9v: six cells of a nominal 1.5 V.
+  aa-short-150m: {kind: ohm, given: {V: 1.5, R: 0.15}}
+  aa-short-300m: {kind: ohm, given: {V: 1.5, R: 0.3}}
+  block-9v:     {kind: cells, count: 6, each: 1.5}
   # The questions of parts/try; the answers are printed from the same entries in answers/parts.
   q-bands-47k:  {kind: colour_code, parts: {R: r-47k}}
   q-code-103:   {kind: code3, code: 103, unit: F}
