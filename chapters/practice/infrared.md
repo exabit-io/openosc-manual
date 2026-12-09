@@ -1,11 +1,12 @@
-{#! sources: circuits/circuits.yml (infrared); circuits/parts.yml (a-nano, u-irrx, c-100n); tools/circuits.py (infrared_facts, draw_infrared); openosc/src/decode/protocols/ir.cpp and openosc/include/openosc/decode/protocols/ir.hpp (only the NEC format is decoded; other formats give fragment rows; the frame periods of 108 and 110 ms are given there); safety/usb-not-isolated; this manual: practice/building, scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-first/probe, scope-first/auto-setup, scope-measure/cursors, files/screenshots !#}
+{#! sources: circuits/circuits.yml (infrared); circuits/parts.yml (a-nano, u-irrx, c-100n); tools/circuits.py (infrared_facts, draw_infrared); openosc/src/decode/protocols/ir.cpp and openosc/include/openosc/decode/protocols/ir.hpp (NEC, RC-5 and RC-6 of mode 0 are decoded; other formats give fragment rows; docs/SCPI_DESKTOP.md (RC-6 at 20 kS/s); the frame periods of 108 and 110 ms are given there); safety/usb-not-isolated; this manual: practice/building, scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-first/probe, scope-first/auto-setup, scope-measure/cursors, files/screenshots !#}
 {% set c = circuits["infrared"].facts %}
 A remote control sends each key as short bursts of infrared light, switched on and off at about {{ c.carrier }}. A
 receiver on the breadboard turns those bursts into a signal you can see. The receiver's output stays high when there is
 no light and drops low during each burst. Each key sends its own pattern of bursts, and the pattern can be decoded.
 
 **What it teaches.** What a remote control's code looks like as a signal, how a receiver module is wired, and how the
-instrument decodes one format of infrared code into an address and a command.
+instrument decodes infrared codes into an address and a command. This exercise uses NEC, the format its timing comes from;
+the decoder also reads RC-5 and RC-6.
 
 {{ circuit("infrared", "An infrared receiver for remote controls, powered from the supply and ground pins of an Arduino Uno or Nano board. The board runs from a USB power bank. A capacitor sits across the receiver's supply. Channel 1 looks at the receiver's output, and the ground clip goes to the ground wire.") }}
 
@@ -58,9 +59,10 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    at the receiver, press one key and hold it for about half a second. The scope catches the first
    frame, and the first repeat is in the same record. Zoom in on the captured record to read each frame, as in
    {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}. Each whole frame starts with a leader: a low burst
-   of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. A short repeat has a shorter space. A remote that sends the whole frame again keeps the ordinary leader. Each bit starts with a burst of about
+   of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. These leader and repeat times are NEC's. A short repeat has a shorter space. A remote that sends the whole frame again keeps the ordinary leader. Each bit starts with a burst of about
    {{ c.bit_low }}. Use two cursors on the leader, as in {{ ref("scope-measure/cursors", "Cursors") }}, to read it.
-4. Decode the frame. Open the decoder, set the protocol to {{ says("IR remote") }}, and set the channel to channel 1: see
+4. Decode the frame. Open the decoder, set the protocol to {{ says("IR remote") }}, and set the channel to channel 1. The same
+   setting also reads RC-5 and RC-6 frames, and an RC-5 or mode-0 RC-6 row shows its own address and command: see
    {{ ref("scope-decode/what-decoding", "Open the decoder") }} and {{ ref("scope-decode/others", "The other decoders") }}.
    Each whole frame row shows the address and the command, in hexadecimal. A short repeat shows as a row marked
    repeat, with no bytes. A remote that sends the whole code again shows another whole frame, with the same address
@@ -73,8 +75,9 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
   row at zero. Or the legs are in the wrong order. Before you touch a leg, disconnect every supply the drawing shows, as in
   {{ ref("practice/building#safe", "Stay safe while you build") }}, and check the leg order against the receiver's data sheet.
 - **The decoder shows nothing, although the bursts are on the screen.** Check that the protocol is the infrared one and that
-  its channel is channel 1. The decoder reads only the NEC format. A remote in another format shows only a fragment row,
-  with no address or command.
+  its channel is channel 1. The decoder reads NEC, RC-5 (and extended RC-5), and RC-6 of mode 0. A remote in another format
+  shows only fragment rows, with no address or command, and an RC-6 frame of another mode shows its data as bytes. This
+  exercise and its timing are NEC's, so use a NEC remote for it. RC-6 is read more reliably at 20 kS/s or more.
 - **Only one frame shows, although the key is held.** The record is too short for the next frame, which starts {{ c.period_early }} to {{ c.period_late }}
   after the first. Set the time per division to 50 ms, as in step 2.
 - **Decoded rows show a check failure, or the frames do not line up.** The light is too strong or too weak, or the remote's

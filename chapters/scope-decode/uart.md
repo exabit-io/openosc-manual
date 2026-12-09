@@ -1,4 +1,4 @@
-{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; release:v0.23.6; src:src/decode/result.cpp; src:src/ui/components/decode_strip.cpp; src:include/openosc/decode/protocols/uart.hpp; src:src/decode/protocols/uart.cpp; src:src/decode/job.cpp; src:src/application/instruments/editor_keys.cpp; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/application/instruments/decoder_keys.cpp; src:src/decode/table_text.cpp; locales/en.json !#}
+{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; release:v0.23.6; release:v0.23.20; src:src/application/instruments/decoder_keys.cpp; src:include/openosc/decode/protocols/uart.hpp; src:src/decode/protocols/uart.cpp; locales/en.json (msg_detect_baud_*); src:src/decode/result.cpp; src:src/ui/components/decode_strip.cpp; src:include/openosc/decode/protocols/uart.hpp; src:src/decode/protocols/uart.cpp; src:src/decode/job.cpp; src:src/application/instruments/editor_keys.cpp; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/application/instruments/decoder_keys.cpp; src:src/decode/table_text.cpp; locales/en.json !#}
 **Serial**, or **UART**, sends data down one wire, one bit after another, with no clock wire. Both
 ends must agree on the speed. It is what an Arduino's serial monitor uses. Decode it to see whether your
 board is sending anything, and what.
@@ -27,7 +27,8 @@ between bytes are counted.
    significant bit first and idle level high. Change the ones that differ for your device.
 
    ::: {.callout .tip}
-   Select {{ says("Baud") }} and press {{ key("MENU") }}: {{ key("↑") }} and {{ key("↓") }} step
+   {{ says("Baud") }} is on the second page of the decoder panel: press {{ key("↓") }} at the foot of the first page, then
+   {{ key("↓") }} until it is highlighted. Press {{ key("MENU") }}: {{ key("↑") }} and {{ key("↓") }} step
    through the standard rates, {{ key("←") }} and {{ key("→") }} make fine changes.
    :::
 
@@ -38,13 +39,27 @@ between bytes are counted.
 
 1. Press {{ key("HOLD") }} to stop on a picture that contains some data.
 2. On the table or split view, press {{ key("F1") }} to open the decoder panel. Do not press
-   {{ key("F4") }} here: on this screen it switches the decoder off. Choose {{ says("Detect baud") }}
-   and press {{ key("MENU") }}.
+   {{ key("F4") }} here: on this screen it switches the decoder off. {{ says("Detect baud") }} is on the second page, below
+   {{ says("Baud") }}: press {{ key("↓") }} at the foot of the first page, then {{ key("↓") }} until it is highlighted. Press
+   {{ key("MENU") }}. It is offered for UART, RS-232 and RS-485 only.
 3. It says {{ says("measuring") }} with a percentage, then offers a rate with a question mark and
    {{ says("MENU") }}.
 4. Press {{ key("MENU") }} again to accept it. Nothing is changed until you do. If it cannot be sure,
    it says {{ says("no sure rate") }}.
 5. Press {{ key("F4") }} once to return to the table.
+
+If Detect baud cannot give a rate, or cannot start, the screen says why. The first line of the message names the problem:
+
+| The screen says | What to do |
+|---|---|
+| {{ says("Detect baud: decoder busy") }} | Wait until the decoder finishes, then press {{ key("MENU") }} again. |
+| {{ says("Detect baud needs a held record") }} | Capture a few characters, press {{ key("HOLD") }}, then {{ key("MENU") }}. |
+| {{ says("Detect baud cannot measure") }}, then one reason: {{ says("A source channel is off or not recorded") }}; {{ says("Source AC coupled: set DC on CH1 and CH2") }}; {{ says("Source not calibrated: no threshold") }}; or {{ says("Threshold outside the source's range") }} | Fix that reason, then try again. |
+| {{ says("Detect baud: check the source and scale") }} | Check the source channel and its scale, then try again. |
+| {{ says("No baud rate: too few clean edges") }} | Capture more characters, or check the threshold. |
+| {{ says("No baud rate: bits too short to sample") }} | Raise the sample rate, then press {{ key("HOLD") }} and {{ key("MENU") }}. |
+| {{ says("No baud rate decodes cleanly") }} | Check the data bits, the parity and the stop bits, or capture more characters. |
+| {{ says("Two baud rates fit this record") }} | Capture other characters, or set Baud by hand. |
 
 ### Read what was sent
 

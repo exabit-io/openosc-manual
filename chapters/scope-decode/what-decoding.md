@@ -1,4 +1,4 @@
-{#! sources: wiki:Protocol-Decoders; release:v0.23.6; src:src/ui/components/decode_strip.cpp; src:src/application/data_display.cpp; src:include/openosc/decode/protocols/uart.hpp; src:src/application/instruments/scope_keys.cpp; src:src/ui/editors/decoder_properties.cpp; src:src/application/instruments/decoder_keys.cpp; src:src/decode/table_text.cpp; src:include/openosc/decode/settings.hpp; locales/en.json; screenshots decode-panel, decode-table !#}
+{#! sources: wiki:Protocol-Decoders; release:v0.23.6; release:v0.23.20; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/ui/components/decode_strip.cpp; src:src/application/data_display.cpp; src:include/openosc/decode/protocols/uart.hpp; src:src/application/instruments/scope_keys.cpp; src:src/ui/editors/decoder_properties.cpp; src:src/application/instruments/decoder_keys.cpp; src:src/decode/table_text.cpp; src:include/openosc/decode/settings.hpp; locales/en.json; screenshots decode-panel, decode-table !#}
 Chips talk to each other by switching a wire between high and low very fast. On the screen that is
 a row of square wiggles. A **decoder** reads the wiggles and shows you the numbers being sent. Use
 it when a gadget you are building does not respond and you want to see what is really on the wire.
@@ -21,6 +21,10 @@ characters, from 00 to FF; 41 in hex stands for the letter A in the common ASCII
 | An Arduino's serial port (TX, RX) | {{ says("UART (TTL)") }} | One |
 | Many sensors and small displays, marked SDA and SCL | {{ says("I2C") }} | Two |
 | Many displays, memory cards, marked SCLK and MOSI | {{ says("SPI") }} | Two |
+| A radio-control receiver's SBUS output to a flight controller (Futaba S.BUS: 100 kBd, 8E2, the line idles low) | {{ says("SBUS") }} | One |
+| The serial link from a Crossfire or ExpressLRS receiver to a flight controller (CRSF: 420 kBd, 8N1) | {{ says("CRSF") }} | One |
+| The telemetry port of a drone's flight controller, or its telemetry radio (MAVLink v1 and v2, 8N1) | {{ says("MAVLink") }} | One |
+| The throttle signal from a flight controller to a motor controller (DShot; the decoder finds the bit rate) | {{ says("DShot") }} | One |
 | Something else | {{ ref("scope-decode/others", "The other decoders") }} | |
 
 ### Open the decoder
