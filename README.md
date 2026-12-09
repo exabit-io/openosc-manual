@@ -3,6 +3,14 @@
 Beginner's manuals for the ZOYI ZT-703S and ZT-706S running [OpenOSC](https://github.com/bve/OpenOSC),
 the open-source firmware by bve. One manual per instrument, as a web page and as A4 and Letter PDF.
 
+**To read a manual, you do not need anything in this repository.** Download the PDF for your instrument from
+the newest edition on the [releases page](https://github.com/exabit-io/openosc-manual/releases): A4 or
+US Letter, with the practice sketches attached inside the PDF. Found a mistake? Open an
+[issue](https://github.com/exabit-io/openosc-manual/issues) and name the edition and the page.
+
+The manuals are independent of ZOYI and of the OpenOSC project, and come without warranty: read the second
+page of the PDF first.
+
 The manuals are built, not maintained by hand:
 
 - the **screenshots** are taken from the firmware's own screen code by its desktop emulator;
@@ -24,7 +32,7 @@ python3 tools/build.py --all --release                  # every board; a missing
 ```
 
 Output: `build/<board>/OpenOSC-Manual-<NAME>-v<edition>.html`, `-A4.pdf`, `-Letter.pdf` (the edition is the OpenOSC
-release and the manual's revision of it, `0.23.19-1`: `editions.yml`, and DESIGN.md "Publishing an edition") and
+release and the manual's revision of it, `0.23.19-3`: `editions.yml`, and DESIGN.md "Publishing an edition") and
 `worklist.json`.
 
 The firmware is fetched for you: `tools/openosc.py` clones the OpenOSC release pinned in `openosc.lock`
