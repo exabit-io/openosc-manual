@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (slow-rc); tools/circuits.py (slow_rc_facts); book: The Art of Electronics, third edition, section 1.4.2 (read for the citation; nothing is copied); this manual: dmm-functions/dc-voltage, dmm-tools/analog, dmm-tools/statistics, dmm-tools/logging, scope-controls/vertical, scope-controls/roll, scope-first/probe, safety/limits, practice/building !#}
+{#! sources: circuits/circuits.yml (slow-rc); tools/circuits.py (slow_rc_facts); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); physics, as the project lead ruled 2026-12-09 (an electrolytic connected the wrong way round passes current and is damaged, and with a strong source it can burst); this manual: dmm-functions/dc-voltage, dmm-tools/analog, dmm-tools/statistics, dmm-tools/logging, scope-controls/vertical, scope-controls/roll, scope-first/probe, safety/limits, practice/building !#}
 {% set c = circuits["slow-rc"].facts %}
 This is the RC circuit of {{ ref("practice/rc-step", "A capacitor charging through a resistor") }}, made slow enough for
 the multimeter to follow. A large resistor and a large capacitor charge over tens of seconds. A push button across the
@@ -13,12 +13,11 @@ capacitor is a curve, and how quickly the same capacitor empties through a small
 
 {{ bom("slow-rc") }}
 
-You also need the multimeter and its two test leads. The oscilloscope is used for the last measurement.
+You also need the multimeter and its two test leads, and two clip leads from {{ ref("bench/kit", "What to buy") }}. {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held. The oscilloscope is used for the last measurement.
 
 ::: {.callout .safety}
 C1 is an electrolytic capacitor, and it has a plus side and a minus side. Check its polarity before you connect the
-battery: a reversed electrolytic capacitor can be damaged, and it must not see the battery's voltage the wrong way
-round.
+battery. An electrolytic connected the wrong way round passes current and is damaged, and with a strong source it can burst. Here the 9 V battery is the source, so the plus leg, the one not beside the stripe, goes to row B, as step 2 shows.
 :::
 
 ### Build it
@@ -30,8 +29,7 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
    row.
 3. Push **R2** in with one leg in row B and its other leg in row D.
 4. Push **SW1** across the centre gap. Its four pins are joined in pairs. Use two diagonally opposite pins: one in
-   row D, on the upper side of the gap, and the other on the lower side, in row C. Do not turn the button a quarter
-   turn: turned that way, it is always closed.
+   row D, on the upper side of the gap, and the other on the lower side, in row C. A button turned a quarter turn is always closed, so C1 would never charge: keep it as set in this step.
 5. Join the two sides of row C with a jumper wire, so that C1's minus leg, the battery's black wire, the black lead
    and the button all share one ground.
 6. Check every wire against the drawing. Then connect the battery last. Its red wire goes to row A, and its black wire to row C.
@@ -42,8 +40,7 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
    {{ ref("dmm-first/battery#check", "Measure a battery") }} before the leads touch anything: the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. Plug the black lead into COM
    and the red lead into VΩHz. Then connect the black lead to row C first, and the red lead to row B.
 2. Start the log, as in {{ ref("dmm-tools/logging", "Logging to a file") }}, and switch to the analog view, as in
-   {{ ref("dmm-tools/analog", "The analog dial") }}, before you press the button. Push the two lead tips into rows B and
-   C so that they stay there, and your hand is free for the button.
+   {{ ref("dmm-tools/analog", "The analog dial") }}, before you press the button. Clip the black lead on row C, and the red lead on row B, so that your hands are free for the button.
 3. Press the button and hold it for about a second, to empty C1. The reading drops to about {{ c.pressed_voltage }}.
    Release it. The release starts the count, and the needle climbs from it.
 4. One time constant after the release, {{ c.tau }} later, the reading should be close to {{ c.one_tau_voltage }}.
@@ -84,7 +81,7 @@ may end a little lower than the table, and it may arrive a little sooner.
   drawing, the battery's wires included, and connect the battery last.
 - **The reading starts near the battery's voltage.** C1 was not emptied. Press and hold the button for about a second,
   then release it to start the count.
-- **The reading settles low and arrives early on the oscilloscope.** The probe is on X1 and loads the junction. Set the
+- **The reading on the oscilloscope may differ from the table.** The probe is on X1. Set the
   probe to X10 and the channel to match.
 - **The reading is negative.** The leads are the wrong way round.
 - **The reading takes much longer than the table.** R1, between rows A and B, may be the wrong resistor. Disconnect the
@@ -93,8 +90,7 @@ may end a little lower than the table, and it may arrive a little sooner.
   three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to row C and then the red
   lead to row B, and check that C1 reads close to 0 V, as in {{ ref("bench/safe", "Stay safe while you build") }}.
   Lift the leads, and take R1 out of the circuit. Check it against the parts list with resistance: with both leads lifted,
-  select it, check its symbol, unit and hint, connect the leads and touch the tips together to see a reading near zero, then
-  connect them across R1 and read it, and lift the leads again. Then put R1 back with the battery still disconnected, check the wiring against the drawing,
+  select it, check its symbol, unit and hint, clip the two clip leads' tips together to see a reading near zero, then push R1 into two empty rows, clip the black lead on one of those rows and the red lead on the other, and read it, and lift the leads again. Then put R1 back with the battery still disconnected, check the wiring against the drawing,
   connect the battery last, and time the charge again.
 
 ::: {.callout .try}
@@ -104,8 +100,7 @@ Replace **R1** with a smaller resistor from the resistor pack in the shopping li
 puts R2 across C1 and empties it. Then, with both leads lifted, select DC volts and check the three things in
 {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to row C and then the red lead to row B, and
 check that the reading is close to 0 V. Then lift the leads, change R1, check the wiring against the drawing, and connect the
-battery last. Predict whether the reading reaches half the battery's voltage sooner or later, then clip the
-leads back to rows B and C and measure it. To put R1 back, do the same steps first: disconnect the battery, hold the button
+battery last. Predict whether the reading reaches half the battery's voltage sooner or later, then clip the black lead on row C, then the red lead on row B, and measure it. To put R1 back, do the same steps first: disconnect the battery, hold the button
 for at least {{ c.drain_wait }}, check with DC volts that the reading is close to 0 V, lift the leads, change R1 back, check the
 wiring against the drawing, and connect the battery last.
 :::

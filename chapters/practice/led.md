@@ -1,5 +1,7 @@
-{#! sources: circuits/circuits.yml (led); tools/circuits.py (led_facts); book: The Art of Electronics, third edition, section 12.5.1 (read for the citation; nothing is copied); this manual: safety/limits, safety/current-jacks, dmm-first/which-jack, dmm-first/battery, dmm-functions/current, dmm-functions/dc-voltage, dmm-functions/continuity-diode, dmm-tools/hold !#}
+{#! sources: circuits/circuits.yml (led); tools/circuits.py (led_facts); datasheet:Vishay Semiconductors, TLHG540 series, High Efficiency LED, document 83012, Rev. 2.6, 09-Sep-2022 (p2: absolute maximum reverse voltage; ds-tlhg540 vr_max; the kit's LED names no maker); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: safety/limits, safety/current-jacks, dmm-first/which-jack, dmm-first/battery, dmm-functions/current, dmm-functions/dc-voltage, dmm-functions/continuity-diode, dmm-tools/hold !#}
 {% set c = circuits["led"].facts %}
+{% set d = ex("ds-tlhg540") %}
+{% set oh = ex("ohm-loop") %}
 A light-emitting diode lights when current passes through it in one direction only, and it needs a resistor in
 series to limit that current. This circuit measures the current itself. The multimeter goes into the loop, where
 it is part of the wire, so the current passes through it.
@@ -13,7 +15,7 @@ resistor in series; and how the current in a loop follows from the battery's vol
 
 {{ bom("led") }}
 
-You also need the multimeter and its two test leads. The LED has a flat side on its rim. The flat side is the
+You also need the multimeter and its two test leads, and two clip leads from {{ ref("bench/kit", "What to buy") }}. {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held. The LED has a flat side on its rim. The flat side is the
 cathode, which goes toward the battery's negative side. A shorter leg on that side marks it too.
 
 ### Build it
@@ -30,8 +32,7 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
    cathode of **D1**.
 
 ::: {.callout .safety}
-Check the LED's direction before you connect the battery. A reversed LED does not light, and at this supply it can
-be damaged.
+A reversed LED can be damaged: the battery's {{ oh.volts }} is above the reverse limit of {{ d.vr_max }}, {{ d.vr_max_condition }} ({{ d.document }}, page {{ d.vr_max_page }}). Check the LED's direction before you connect the battery; a reversed LED does not light.
 :::
 
 ### Measure the current
@@ -44,9 +45,8 @@ The current is measured in series, so the circuit has to be opened where the met
 2. Plug the black lead into COM and the red lead into the mA jack, as in
    {{ ref("dmm-first/which-jack", "Which jack, which function") }}. Press {{ key("F3") }} for current, then
    {{ key("F4") }} for the mA jack, as in {{ ref("dmm-functions/current", "Current") }}. The top left shows
-   {{ says("DC") }}, the unit is {{ says("mA") }}, and the hint reads {{ says("COM+mA") }}. The current here is far below what the mA jack is built
-   for. What each jack takes is in {{ ref("safety/limits", "What the inputs can take") }}.
-3. Touch the black test lead to row C, then the red test lead to row B. Together they close the gap, and the current
+   {{ says("DC") }}, the unit is {{ says("mA") }}, and the hint reads {{ says("COM+mA") }}. Before you choose the jack, work out the largest current the loop could carry: {{ c.current }}, and the mA jack's marking is {{ board.markings.ma_jack }}, so the mA jack is the right one. What each jack takes is in {{ ref("safety/limits", "What the inputs can take") }}.
+3. Clip the black lead on row C, then the red lead on row B. Together they close the gap, and the current
    now runs through the meter.
 4. Reconnect the battery's red wire to row A. The LED lights, and the reading shows the current.
 5. The current should be {{ c.current }}. If the reading keeps changing, press {{ key("HOLD") }} to freeze it, as in
@@ -70,8 +70,7 @@ To measure the drop, first close the gap with a jumper wire between rows B and C
 Then reconnect the battery's red wire to row A, with the red lead in VΩHz. The LED lights. With both leads lifted, set DC volts as in
 {{ ref("dmm-first/battery#check", "Measure a battery") }} (the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, the hint reads
 {{ says("COM+V") }}), and touch the black test lead to row D, the cathode, then the red test lead to row C, the anode. The reading is the LED's
-forward drop. Lift both leads, then disconnect the battery and take the jumper wire out. Do not use the diode test on the circuit
-while the battery is connected. Use it on the LED alone, with the battery disconnected and checked as in
+forward drop. Lift both leads, then disconnect the battery and take the jumper wire out. The diode test is used with the power off ({{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}), so take the battery off before you test anything with it. Use it on the LED alone, with the battery disconnected and checked as in
 {{ ref("bench/safe", "Stay safe while you build") }}. For the test, see
 {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
 

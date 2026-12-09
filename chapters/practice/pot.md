@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (pot); tools/circuits.py (pot_facts); book: The Art of Electronics, third edition, section 1.2.3 (read for the citation; nothing is copied); this manual: dmm-functions/dc-voltage, dmm-tools/ranges, dmm-tools/hold, dmm-tools/relative, dmm-tools/statistics, dmm-tools/analog, scope-controls/roll, practice/building !#}
+{#! sources: circuits/circuits.yml (pot); tools/circuits.py (pot_facts); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: dmm-functions/dc-voltage, dmm-tools/ranges, dmm-tools/hold, dmm-tools/relative, dmm-tools/statistics, dmm-tools/analog, scope-controls/roll, practice/building !#}
 {% set c = circuits["pot"].facts %}
 A potentiometer is a resistor with a knob. Turning the knob moves a contact along the resistor, so the voltage at
 the middle leg changes smoothly between the two ends. It is a voltage divider that you can turn.
@@ -12,7 +12,7 @@ here never quite reaches the battery's voltage.
 
 {{ bom("pot") }}
 
-You also need the multimeter and its two test leads. The oscilloscope's probes are used for the last measurement.
+You also need the multimeter and its two test leads, and two clip leads from {{ ref("bench/kit", "What to buy") }}. {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held. The oscilloscope's probes are used for the last measurement.
 
 ### Build it
 
@@ -26,12 +26,12 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 
 ### Measure it
 
-1. Set the multimeter to DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }} and
+1. With both leads lifted, set the multimeter to DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }} and
    {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. Plug the black lead into
    COM and the red lead into VΩHz. The top left reads {{ says("DC") }}, the unit is {{ says("V") }}, and the hint reads
    {{ says("COM+V") }}; if not, move the red lead to the V jack and press {{ key("F1") }} until all three are right. The meter chooses its range by itself, as in
    {{ ref("dmm-tools/ranges", "Auto and manual range") }}.
-2. Touch the red lead to the middle leg and the black lead to the bottom row. Turn the knob fully one way. The reading
+2. Clip the black lead on the bottom row, then the red lead on the middle leg's row. The clip leads stay on the jumper wires for the rest of this section, so both hands are free for the knob and the buttons. Turn the knob fully one way. The reading
    is near zero at one end of the travel and near {{ c.top }} at the other. Which end is which depends on the outer
    leg you chose as the top.
 3. Turn the knob fully to the other end. R1 takes its share of the battery's voltage, and {{ c.current }} flows

@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (divider); tools/circuits.py (divider_facts); book: The Art of Electronics, third edition, sections 1.2.3 and 1.2.5 (read for the citation; nothing is copied); this manual: dmm-first/battery, dmm-first/resistor, dmm-first/which-jack, dmm-functions/dc-voltage, dmm-functions/resistance, dmm-functions/millivolts, dmm-tools/ranges, dmm-tools/relative, safety/current-jacks; zoyi:resistance (ZT-703S manual, PDF p30) !#}
+{#! sources: circuits/circuits.yml (divider); tools/circuits.py (divider_facts); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: dmm-first/battery, dmm-first/resistor, dmm-first/which-jack, dmm-functions/dc-voltage, dmm-functions/resistance, dmm-functions/millivolts, dmm-tools/ranges, dmm-tools/relative, safety/current-jacks; zoyi:resistance (ZT-703S manual, PDF p30) !#}
 {% set c = circuits["divider"].facts %}
 Two resistors in a row across a battery share its voltage between them. The point where they meet sits at a
 fraction of the battery's voltage, and that fraction depends only on the two resistors. Many circuits that need
@@ -13,7 +13,7 @@ is connected to the middle point, and how to measure a voltage in the millivolt 
 
 {{ bom("divider") }}
 
-You also need the multimeter and its two test leads.
+You also need the multimeter and its two test leads, and two clip leads from {{ ref("bench/kit", "What to buy") }}. {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held.
 
 ### Measure the resistors first
 
@@ -23,7 +23,7 @@ battery must not be connected, and no current may flow through the resistor.
 1. Plug the black lead into COM and the red lead into VΩHz, as in {{ ref("dmm-first/which-jack", "Which jack, which function") }}.
    Then select resistance as in {{ ref("dmm-functions/resistance", "Resistance") }}: the top left shows the resistor symbol,
    the unit is Ω, kΩ or MΩ, and the hint reads {{ says("COM+V") }}.
-2. Touch the two test leads to the two legs of **R1**, and read the value, as in
+2. Push **R1** into the breadboard, with one leg in row A and the other in row B. Clip the black lead on row A and the red lead on row B, so that both hands are free, and read the value, as in
    {{ ref("dmm-first/resistor", "Measure a resistor") }}. A resistor from these packs is within a hundredth of its
    printed value, so the reading should agree closely with the parts list.
 3. Do the same for **R2**, then lift both leads.
@@ -45,16 +45,15 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 
 1. Check the battery first, as in {{ ref("dmm-first/battery", "Measure a battery") }}. A battery is rarely exactly its
    rated voltage, and the output below moves in proportion to it, so use the reading you take here.
-2. Set the multimeter to DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }} and
+2. With both leads lifted, set the multimeter to DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }} and
    {{ ref("dmm-functions/dc-voltage", "DC voltage") }}: the top left reads {{ says("DC") }}, the
    unit is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. If not, move the red lead to the V jack and press {{ key("F1") }}
    until all three are right. The meter chooses its range
-   by itself, as in {{ ref("dmm-tools/ranges", "Auto and manual range") }}. Touch the red test lead to row B, the middle
-   point, and the black test lead to row C. With the battery at exactly its rated voltage, the
+   by itself, as in {{ ref("dmm-tools/ranges", "Auto and manual range") }}. Clip the black lead on row C, then the red lead on row B, the middle
+   point. With the battery at exactly its rated voltage, the
    reading is {{ c.out }}. Yours will be close to that figure, not the same.
 3. Worked out from the parts, the current through the two resistors is {{ c.current }}. From the middle point, the
-   rest of the circuit looks like one resistor of {{ c.thevenin }}. Do not measure this current: it needs the meter in
-   the wire, and the circuit does not need it.
+   rest of the circuit looks like one resistor of {{ c.thevenin }}. We work this current out rather than measure it: measuring it means opening the divider to put the meter in the wire, and the circuit does not need the reading.
 
 ### Measure a millivolt
 
@@ -66,11 +65,11 @@ row "for the variations" of the parts list in place of **R1**.
    the unit {{ says("V") }}, the hint {{ says("COM+V") }}), and check that the points you will touch read close to 0 V. See
    {{ ref("bench/safe", "Stay safe while you build") }}.
 2. Remove **R1**. Select resistance as in step 1 under **Measure the resistors first**, above: the resistor symbol, the unit
-   and the hint must read as there. Measure the variations resistor on its own, lift both leads, then push it in where **R1** was.
+   and the hint must read as there. Push the variations resistor into two empty rows, one leg in each, clip the black lead on one of those rows and the red lead on the other, and read it. Lift both leads, then push it in where **R1** was.
 3. Connect the battery last, as in {{ ref("practice/building#supply", "How to build a circuit") }}: its red wire to the free leg of **R1**,
    and its black wire to the free leg of **R2**.
 4. With both leads lifted, select the millivolt function, as in {{ ref("dmm-functions/millivolts", "Millivolts") }}: the top left reads {{ says("DC") }}, the
-   unit is {{ says("mV") }}, and the hint reads {{ says("COM+V") }}. Then put the test leads back: the red on row B and the black on row C.
+   unit is {{ says("mV") }}, and the hint reads {{ says("COM+V") }}. Then clip the black lead on row C, and the red lead on row B.
 5. The reading should be {{ c.mv_out }}.
 
 The reading may be lower than that. The meter is connected across the lower resistor, and its own input resistance
@@ -98,7 +97,7 @@ will touch read close to 0 V.
 Put **R1** back on top, and the resistor from the variations row in
 place of **R2**, so that the top resistor is the small one. Will the reading on row B rise or fall? Work out the answer
 from the two resistors. Then reconnect the battery last. With both leads lifted, set DC volts (the top left reads {{ says("DC") }}, the unit
-is {{ says("V") }}, and the hint reads {{ says("COM+V") }}), as in {{ ref("dmm-first/battery#check", "Measure a battery") }}, put the leads on rows B and C, and measure: the answer is far above what the millivolt function
+is {{ says("V") }}, and the hint reads {{ says("COM+V") }}), as in {{ ref("dmm-first/battery#check", "Measure a battery") }}, clip the black lead on row C, then the red lead on row B, and measure: the answer is far above what the millivolt function
 can show.
 :::
 

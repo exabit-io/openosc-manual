@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (rc-lowpass); tools/circuits.py (rc_facts); book: The Art of Electronics, third edition, section 1.7.9, page 50 (read for the citation; nothing is copied); this manual: scope-bode/run, scope-bode/what-for, scope-measure/cursors, scope-measure/readouts, scope-measure/xy-reference, scope-measure/math-fft, generator/waveforms, scope-first/auto-setup, scope-controls/vertical !#}
+{#! sources: circuits/circuits.yml (rc-lowpass); tools/circuits.py (rc_facts); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: scope-bode/run, scope-bode/what-for, scope-measure/cursors, scope-measure/readouts, scope-measure/xy-reference, scope-measure/math-fft, generator/waveforms, scope-first/auto-setup, scope-controls/vertical !#}
 {% set c = circuits["rc-lowpass"].facts %}
 A filter lets some frequencies through and holds others back. This one is the simplest there is: one
 resistor and one capacitor. Slow signals pass almost unchanged. Fast signals come out smaller, and
@@ -13,7 +13,7 @@ that one signal lags behind another.
 
 {{ bom("rc-lowpass") }}
 
-You also need both probes.
+You also need both probes, and two clip leads from {{ ref("bench/kit", "What to buy") }}. {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held.
 
 ### Build it
 
@@ -90,7 +90,7 @@ draws the whole curve.
 
 ### When it goes wrong
 
-Before you move a wire or a part below, unclip the generator's signal lead, then drain C1: hold a {{ c.drain_r }} resistor across it for at least {{ c.drain_wait }}, and check with DC volts that it reads close to 0 V. Take the drain resistor off before you connect the lead
+Before you move a wire or a part below, unclip the generator's signal lead, then drain C1: push a {{ c.drain_r }} resistor into the two rows that C1's legs are in, and leave it there for at least {{ c.drain_wait }}. Then check with DC volts, with the leads held as above, that it reads close to 0 V. Take the drain resistor off before you connect the lead
 again. The steps are in {{ ref("bench/safe", "Stay safe while you build") }}.
 
 
@@ -105,7 +105,7 @@ again. The steps are in {{ ref("bench/safe", "Stay safe while you build") }}.
 
 ::: {.callout .try}
 Before you swap R1, unclip the generator's signal lead and drain C1 as under "When it goes wrong". If the oscilloscope is showing,
-press {{ key("MODE") }} for the multimeter, select DC volts and check the three things in
+press {{ key("MODE") }} for the multimeter. With both leads lifted, select DC volts and check the three things in
 {{ ref("dmm-first/battery#check", "Measure a battery") }}. Connect the black lead to the ground row first, then the red lead to the output
 row, and check that C1 reads close to 0 V. Lift both leads, and press {{ key("MODE") }} for the oscilloscope. Swap R1 for a resistor
 ten times as large, from the same pack, check the wiring against the drawing, clip the signal lead back on last, and run the Bode

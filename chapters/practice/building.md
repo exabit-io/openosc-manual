@@ -59,11 +59,11 @@ amplitude you set, {{ board.observed.generator_sine.setting }}. One instrument r
 Look at channel 1 first.
 {% endif %}
 
-Connect nothing else to the generator's output, ever.
+Anything else connected to the generator's output may bring a voltage onto it, which the caution forbids ({{ ref("safety/limits", "What the inputs can take") }} shows its wording), and a second connection changes the wave you see. Connect only what the drawing shows.
 
 ### The small computer board
 
-{{ place("board") }}Some circuits here use a small computer board, an Arduino Uno or Nano. Both have the same pins. A Nano sits in the
+{{ place("board") }}Some circuits here use a small computer board, an Arduino Uno or Nano. A Nano sits in the
 breadboard, across the centre gap, with its pins in the rows. An Uno does not fit a breadboard, so it stands beside it,
 and you reach its pins with jumper wires from its sockets. Either way, run it from a USB power bank while you measure,
 not from a computer. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} before you connect a
@@ -100,7 +100,7 @@ steps say otherwise:
 6. {{ place("supply") }}Now connect the supplies, and only the ones the drawing shows. A battery: its red wire to the rail for +9 V, its
    black wire to the ground row. The small computer board: its USB cable to the power bank.
 7. With a battery, measure the +9 V rail. If the oscilloscope is showing, press {{ key("MODE") }} for the meter. With
-   both meter leads in the air, select DC volts and check it as in
+   both meter leads in the air, select DC volts with the black lead in COM and the red lead in VΩHz: the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, and the hint reads {{ says("COM+V") }}, as in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}. Then put the black lead on the ground row and the red lead
    on the rail. A battery is rarely exactly 9 V, so the reading is close to nine volts, not equal to it. If the reading
    has a minus sign, disconnect the battery at once: its wires are the wrong way round. Lift both leads when you have
@@ -118,7 +118,7 @@ steps say otherwise:
   of "Stay safe while you build", move the clip to the ground row, and check it against the drawing. Then connect the
   supplies again as in steps 6 to 8 of "Build it", and look again.
 - **A part is warm, or smells.** At once, disconnect every supply the drawing shows: take the battery's clip off,
-  unplug the small computer board's USB cable, and unclip the generator's signal lead. Do not touch the warm part
+  unplug the small computer board's USB cable, and unclip the generator's signal lead. The warm part can burn you: leave it
   until it has cooled. Then check for 0 V as in {{ ref("bench/safe", "Stay safe while you build") }}, and check that the battery is the
   right way round and that every polarised part is turned as the drawing shows. Put right what you find with the
   supplies still off, then connect them again as in steps 5 to 8 of "Build it".
