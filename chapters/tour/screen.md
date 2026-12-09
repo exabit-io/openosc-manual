@@ -54,7 +54,7 @@ Their items differ, so each has its own part below.
   {{ ref("settings/wireless-module", "Wireless Module") }} has been fitted and has answered, on the oscilloscope, the multimeter
   and the generator screens. It is hidden while the module's power is off. It is muted while the module's Wi-Fi is not up: while
   the link is starting, stopping or unavailable, when Wi-Fi is off and only Bluetooth runs, or when Station mode has no network
-  to join. It has faint arcs while it joins or scans for a network. It is in the accent colour when it is connected, or when
+  to join or a join has failed. It has faint arcs while it joins or scans for a network. It is in the accent colour when it is connected, or when
   the module runs its own network.
 - **The battery** is at the top right, as on the multimeter. While the battery charges, the icon shows a
   plus sign, and the text modes show {{ says("CHG") }}.
