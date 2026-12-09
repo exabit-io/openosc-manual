@@ -1246,6 +1246,290 @@ def clip_lead_tip(ex):
     return frame(w, h, body)
 
 
+def _timing():
+    """The 555 of practice/timer-astable: its high and low times from its own timing parts (r-10k, r-47k, c-10n)."""
+    parts = _parts_values()
+    a, b, c = parts["r-10k"]["value"], parts["r-47k"]["value"], parts["c-10n"]["value"]
+    return 0.693 * (a + b) * c, 0.693 * b * c
+
+
+def _plot_axes(left, top, pw, ph, xmax, ymin, ymax, xstep, ystep, xunit, yunit, scale_x=1.0):
+    body = [line(left, top + ph, left + pw, top + ph), line(left, top, left, top + ph)]
+    k = 0
+    while k * xstep <= xmax + 1e-12:
+        x = left + pw * k * xstep / xmax
+        body += [line(x, top + ph, x, top + ph + 5), text(x, top + ph + 18, eng(k * xstep * scale_x, xunit), size=9.5)]
+        k += 1
+    v = ymin
+    while v <= ymax + 1e-9:
+        y = top + ph * (1 - (v - ymin) / (ymax - ymin))
+        body += [line(left - 5, y, left, y), text(left - 8, y + 4, eng(v, yunit), size=9.5, anchor="end")]
+        v += ystep
+    return body
+
+
+def coil_switch(ex):
+    """switching/transistor-switch: the 2N7000, driven by the 555's output, switching the battery through R1 and the
+    coil; the 1N5817 across the coil, its band towards the supply; the probe on the drain, its ground clip on the common."""
+    parts = _parts_values()
+
+    def build(d, elm, c):
+        t = {"BT1": parts["bt-9v"]["text"], "R1": parts["r-1k"]["text"], "L1": parts["l-1m"]["text"], "D1": parts["d-schottky"]["text"]}
+        source = c.cell(d, elm, t, "up", 8, plus="end")
+        d += elm.Line().right().length(4)
+        d += elm.Resistor().down().length(2.6).label(c.label(t, "R1"), "bottom")
+        d += (x := elm.Dot())
+        d += elm.Inductor2().down().length(2.4).label(c.label(t, "L1"), "bottom")
+        d += (drain := elm.Dot())
+        d += elm.Line().at(drain.center).left().length(1.6)
+        d += elm.Diode().up().toy(x.center).label(c.label(t, "D1"), "left")
+        d += elm.Line().tox(x.center)
+        d += (q := elm.NFet(anchor="drain").theta(0).at(drain.center).label("Q1\n2N7000", "left", ofst=(0, -0.6)))
+        d += elm.Line().at(q.gate).right().length(1.5)
+        d += elm.Dot(open=True).label("from the 555's output", "right")
+        d += elm.Line().at(drain.center).right().length(0.01)
+        d += elm.Line().at(q.source).toy(source.start)
+        d += (g := elm.Dot())
+        d += elm.Line().at(g.center).tox(source.start)
+        d += elm.Line().at(g.center).right().length(1.5)
+        d += elm.Dot(open=True).label("ground clip", "right")
+        d += elm.Line().at(drain.center).right().length(2.6)
+        d += elm.Dot(open=True).label("probe, X10", "right")
+    return _schematic(build)[0]
+
+
+def coil_switch_trace(ex):
+    """The drain's voltage over two periods of the 555, expected, drawn from the numbers of coil-switch: near 0 V
+    while the 2N7000 is on; at turn-off the supply plus the diode's drop, falling to the supply as the coil's current
+    dies away through the diode (its time constant is the coil's own, L over its wire); the supply until the next
+    turn-on. The diode's drop is drawn falling with the current: a shape, not a promise."""
+    parts = _parts_values()
+    vs, l, rc = parts["bt-9v"]["value"], parts["l-1m"]["value"], parts["l-1m"]["resistance"]
+    on, off = _timing()
+    tau, vf = l / rc, 0.32
+    w, h, left, top, pw, ph = 600, 290, 70, 30, 500, 200
+    total = 2 * (on + off)
+    body = _plot_axes(left, top, pw, ph, total, 0, 10, 250e-6, 2, "s", "V")
+    pts = []
+    for i in range(0, 801):
+        tt = total * i / 800
+        ph_ = tt % (on + off)
+        v = 0.044 if ph_ < on else vs + vf * math.exp(-(ph_ - on) / tau)
+        pts.append((left + pw * tt / total, top + ph * (1 - v / 10)))
+    body.append(path(pts, BLUE, 2))
+    xo = left + pw * on / total
+    body += [text(left + pw * on / total / 2, top + ph - 8, "on", size=10), text(xo + pw * off / total / 2, top + ph * (1 - vs / 10) + 18, "off", size=10)]
+    body.append(text(xo + 6, top + ph * (1 - (vs + vf) / 10) - 14, f"about {eng(vs + vf, 'V')}, falling to {eng(vs, 'V')}", size=9.5, anchor="start", fill=BLUE))
+    body.append(text(left + pw / 2, h - 6, "time", size=10.5))
+    body.append(vertical(18, top + ph / 2, "drain to common"))
+    body.append(text(w / 2, 16, "expected, drawn from the numbers, not measured", size=10, fill=MUTED))
+    return frame(w, h, body)
+
+
+def cc_cv(ex):
+    """power/charging: a lithium cell's charge, the shape only: constant current while the voltage climbs, then constant
+    voltage while the current falls, until the current is small and the charge ends. No values."""
+    w, h, left, top, pw, ph = 600, 280, 70, 30, 500, 190
+    body = [line(left, top + ph, left + pw, top + ph), line(left, top, left, top + ph)]
+    t1 = 0.55
+    v_pts, i_pts = [], []
+    for k in range(0, 401):
+        s = k / 400
+        if s < t1:
+            vv = 0.45 + 0.45 * (1 - math.exp(-3 * s / t1)) / (1 - math.exp(-3)); ii = 0.8
+        else:
+            vv = 0.9; ii = 0.8 * math.exp(-4 * (s - t1) / (0.92 - t1)) if s < 0.92 else None
+        v_pts.append((left + pw * s, top + ph * (1 - vv)))
+        if ii is not None:
+            i_pts.append((left + pw * s, top + ph * (1 - ii)))
+    body += [path(v_pts, RED, 2.2), path(i_pts, BLUE, 2.2)]
+    xs = left + pw * t1
+    body += [line(xs, top, xs, top + ph, RULE, 1, "4 3"), line(left + pw * 0.92, top, left + pw * 0.92, top + ph, RULE, 1, "4 3")]
+    body += [text(left + pw * t1 / 2, top + ph + 18, "constant current", size=10), text((xs + left + pw * 0.92) / 2, top + ph + 18, "constant voltage", size=10),
+             text(left + pw * 0.96, top + ph + 18, "stop", size=10)]
+    body += [text(left + 8, top + ph * (1 - 0.8) - 8, "current", size=10, anchor="start", fill=BLUE),
+             text(left + 8, top + ph * (1 - 0.45) + 16, "voltage", size=10, anchor="start", fill=RED)]
+    body.append(text(left + pw / 2, h - 8, "time", size=10.5))
+    body.append(text(w / 2, 16, "the shape only: no values", size=10, fill=MUTED))
+    return frame(w, h, body)
+
+
+def gain_waves(ex):
+    """switching/amplifier: the input and the output on one time axis, the output the gain times larger and upside
+    down (the common-emitter amplifier inverts). The gain from ex amp-gain."""
+    g = float(ex["amp-gain"]["gain"])
+    w, h, left, top, pw, ph = 600, 280, 50, 30, 520, 200
+    mid = top + ph / 2
+    body = [line(left, mid, left + pw, mid, RULE, 1), line(left, top, left, top + ph)]
+    amp = ph / 2 * 0.9 / g * g
+    inp, out = [], []
+    for k in range(0, 401):
+        s = k / 400
+        inp.append((left + pw * s, mid - (ph / 2 * 0.9 / g) * math.sin(4 * math.pi * s)))
+        out.append((left + pw * s, mid + (ph / 2 * 0.9) * math.sin(4 * math.pi * s)))
+    body += [path(out, RED, 2.2), path(inp, BLUE, 2.2)]
+    body += [text(left + pw * 0.125 + 8, mid - ph / 2 * 0.9 / g - 8, "input", size=10, anchor="start", fill=BLUE),
+             text(left + pw * 0.375 + 8, mid - ph / 2 * 0.9 - 4, f"output: {ex['amp-gain']['gain']} times as tall, and upside down", size=10, anchor="start", fill=RED)]
+    body.append(text(left + pw / 2, h - 8, "time", size=10.5))
+    body.append(text(w / 2, 16, "drawn from the gain the two resistors set, not measured", size=10, fill=MUTED))
+    return frame(w, h, body)
+
+
+def coil_step(ex):
+    """power/switching: the 555's output switching the coil and R1 in series to the common, the 1N5817 a catch diode
+    from the common to the output, its band at the output; channel 1 on the output, channel 2 on the row between the
+    coil and the resistor; both ground clips on the common."""
+    parts = _parts_values()
+
+    def build(d, elm, c):
+        t = {"R1": parts["r-1k"]["text"], "L1": parts["l-1m"]["text"], "D1": parts["d-schottky"]["text"]}
+        d += elm.Dot(open=True).label("555 output\n(pin 3)", "left")
+        d += elm.Line().right().length(1.5)
+        d += (a := elm.Dot())
+        d += elm.Line().at(a.center).up().length(1)
+        c.tap(d, elm, "CH1", "top")
+        d += elm.Inductor2().at(a.center).right().length(3).label(c.label(t, "L1"))
+        d += (b := elm.Dot())
+        d += elm.Line().at(b.center).up().length(1)
+        c.tap(d, elm, "CH2", "top")
+        d += (r := elm.Resistor().at(b.center).down().length(3).label(c.label(t, "R1"), "bottom"))
+        d += elm.Line().at(r.end).tox(a.center)
+        d += (g := elm.Dot())
+        d += elm.Diode().at(g.center).up().toy(a.center).label(c.label(t, "D1"), "top")
+        c.clips(d, elm, g.center, generator=False, where="left")
+    return _schematic(build)[0]
+
+
+def coil_step_trace(ex):
+    """The two channels of coil-step at the switching edges, expected, drawn from its numbers: channel 2 (the
+    resistor's voltage, the coil's current times R1) rising with the time constant after the output goes high, and
+    falling through the diode after it goes low. The end level is drawn at the upper end of the range coil-step gives;
+    the dashed line is the lower end."""
+    parts = _parts_values()
+    vs, l, rc, r = parts["bt-9v"]["value"], parts["l-1m"]["value"], parts["l-1m"]["resistance"], parts["r-1k"]["value"]
+    tau = l / (r + rc)
+    hi, lo = vs * r / (r + rc), (vs - 1.7) * r / (r + rc)
+    w, h, left, top, pw, ph = 620, 290, 70, 34, 520, 200
+    span = 12 * tau
+    body = _plot_axes(left, top, pw, ph, span, 0, 10, 2e-6, 2, "s", "V")
+    pts = []
+    for i in range(0, 601):
+        tt = span * i / 600
+        v = hi * (1 - math.exp(-tt / tau)) if tt < 6 * tau else hi * (1 - math.exp(-6)) * math.exp(-(tt - 6 * tau) / tau)
+        pts.append((left + pw * tt / span, top + ph * (1 - v / 10)))
+    body.append(path(pts, RED, 2.2))
+    yl = top + ph * (1 - lo / 10)
+    body.append(line(left, yl, left + pw * 0.5, yl, RED, 1, "5 4"))
+    x6 = left + pw * 0.5
+    body += [line(x6, top, x6, top + ph, RULE, 1, "4 3"), text(left + pw * 0.25, top - 8, "output high: the current rises", size=10),
+             text(left + pw * 0.75, top - 8, "output low: it falls through the diode", size=10)]
+    xt = left + pw * tau / span
+    body += [line(xt, top + ph * (1 - 0.632 * hi / 10), xt, top + ph, MUTED, 1, "2 3"), text(xt + 4, top + ph - 6, "one time constant", size=9, anchor="start", fill=MUTED)]
+    body.append(text(left + pw / 2, h - 6, "time", size=10.5))
+    body.append(vertical(18, top + ph / 2, "channel 2: across R1"))
+    body.append(text(w / 2, h - 22 - 0, "", size=1))
+    return frame(w, h, body)
+
+
+def converter_buck(ex):
+    """power/switching: the step-down arrangement, no values: a switch from the input to a node, the diode from the
+    common to that node, the coil to the output, the capacitor and the load on the output."""
+    def build(d, elm, c):
+        d += elm.Dot(open=True).label("in", "left")
+        d += elm.Switch().right().label("switch")
+        d += (n := elm.Dot())
+        d += elm.Inductor2().right().label("coil")
+        d += (o := elm.Dot())
+        d += elm.Line().right().length(1.5)
+        d += (o2 := elm.Dot())
+        d += elm.Line().right().length(1.5)
+        d += elm.Dot(open=True).label("out", "right")
+        d += (cap := elm.Capacitor().at(o.center).down().label("capacitor", "left"))
+        d += elm.Resistor().at(o2.center).down().toy(cap.end).label("load", "right")
+        d += (dd := elm.Diode().at((n.center[0], cap.end[1])).up().toy(n.center).label("diode", "left"))
+        d += elm.Line().at((n.center[0], cap.end[1])).to((o2.center[0], cap.end[1]))
+        d += elm.Ground().at((n.center[0], cap.end[1]))
+    return _schematic(build)[0]
+
+
+def converter_boost(ex):
+    """power/switching: the step-up arrangement, no values: the coil from the input to a node, the switch from that
+    node to the common, the diode on to the output, the capacitor and the load on the output."""
+    def build(d, elm, c):
+        d += elm.Dot(open=True).label("in", "left")
+        d += elm.Inductor2().right().label("coil")
+        d += (n := elm.Dot())
+        d += elm.Diode().right().label("diode")
+        d += (o := elm.Dot())
+        d += elm.Line().right().length(1.5)
+        d += (o2 := elm.Dot())
+        d += elm.Line().right().length(1.5)
+        d += elm.Dot(open=True).label("out", "right")
+        d += (sw := elm.Switch().at(n.center).down().label("switch", "left"))
+        d += elm.Capacitor().at(o.center).down().toy(sw.end).label("capacitor", "left")
+        d += elm.Resistor().at(o2.center).down().toy(sw.end).label("load", "right")
+        d += elm.Line().at(sw.end).tox(o2.center)
+        d += elm.Ground().at(sw.end)
+    return _schematic(build)[0]
+
+
+def rail_load(ex):
+    """power/rails: a source with its own resistance, the rail it feeds, and a load on the rail; the rail's voltage
+    is the source's less the drop across its own resistance."""
+    def build(d, elm, c):
+        d += (b := elm.Battery().up().length(3).label("source", "left"))
+        d += elm.Resistor().right().length(2.5).label("its own\nresistance")
+        d += (n := elm.Dot(open=True).label("the rail", "top"))
+        d += elm.Line().right().length(2)
+        d += (r := elm.Resistor().down().toy(b.start).label("load", "right"))
+        d += elm.Line().tox(b.start)
+    return _schematic(build)[0]
+
+
+def reverse_diode(ex):
+    """power/protection: the 9 V battery, the 1N5817 in series and a kit resistor as the load; the meter's points on
+    the diode and on the resistor. Reversing the battery's connection on the breadboard is the second half."""
+    parts = _parts_values()
+
+    def build(d, elm, c):
+        t = {"BT1": parts["bt-9v"]["text"], "D1": parts["d-schottky"]["text"], "R1": parts["r-1k"]["text"]}
+        source = c.cell(d, elm, t, "up", 5, plus="end")
+        d += elm.Line().right().length(1)
+        d += (a := elm.Dot(open=True))
+        d += elm.Diode().right().length(2.5).label(c.label(t, "D1"))
+        d += (b := elm.Dot(open=True))
+        d += elm.Line().right().length(1)
+        d += (r := elm.Resistor().down().toy(source.start).label(c.label(t, "R1"), "right"))
+        d += elm.Line().tox(source.start)
+        d += elm.Label().at((a.center[0] + 1.25, a.center[1] + 1.0)).label("meter across D1, then across R1", fontsize=10)
+    return _schematic(build)[0]
+
+
+def comparator_levels(ex):
+    """switching/comparator: the output against the input, with the two switching levels of comparator-levels: the
+    output high until the input rises past the upper level, low until it falls past the lower one."""
+    parts = _parts_values()
+    vs = 5.0
+    ten, hun = parts["r-10k"]["value"], parts["r-100k"]["value"]
+    bottom = ten / 2
+    ref, rth = vs * bottom / (ten + bottom), ten * bottom / (ten + bottom)
+    lvl = lambda vo: (ref * hun + vo * rth) / (rth + hun)
+    vh, vl, vhigh = lvl(vs), lvl(0.0), vs - 0.75
+    w, h, left, top, pw, ph = 580, 300, 70, 30, 470, 210
+    xmax = 2.5
+    X = lambda v: left + pw * v / xmax
+    Y = lambda v: top + ph * (1 - v / vs)
+    body = _plot_axes(left, top, pw, ph, xmax, 0, vs, 0.5, 1, "V", "V")
+    body += [path([(X(0), Y(vhigh)), (X(vh), Y(vhigh)), (X(vh), Y(0.02)), (X(xmax), Y(0.02))], RED, 2.2),
+             path([(X(xmax), Y(0.02) - 6), (X(vl), Y(0.02) - 6), (X(vl), Y(vhigh) + 6), (X(0), Y(vhigh) + 6)], BLUE, 1.8)]
+    body += [text(X(vh) + 6, Y(vhigh / 2), f"rising: about {vh:.2f} V".replace(".", "."), size=9.5, anchor="start", fill=RED),
+             text(X(vl) - 6, Y(vhigh / 2) + 16, f"falling: about {vl:.2f} V", size=9.5, anchor="end", fill=BLUE),
+             line(X(ref), top, X(ref), top + ph, MUTED, 1, "3 3"), text(X(ref), top - 6, "reference", size=9.5, fill=MUTED)]
+    body.append(text(left + pw / 2, h - 6, "the input from the potentiometer", size=10.5))
+    body.append(vertical(18, top + ph / 2, "output"))
+    return frame(w, h, body)
+
+
 def chip_cutaway(ex):
     w, h = 600, 230
     body = [f'<rect x="150" y="50" width="300" height="130" rx="8" fill="#2b2b2b" stroke="{INK}" stroke-width="1.2"/>',
@@ -1384,7 +1668,10 @@ DRAWINGS.update({
     "pn-junction": pn_junction, "diode-pair": diode_pair, "diode-curve": diode_curve, "diode-kinds": diode_kinds,
     "led-pair": led_pair, "light-sensing-pair": light_sensing_pair, "bjt-pair": bjt_pair, "bjt-junctions": bjt_junctions,
     "fet-pair": fet_pair, "fet-switch": fet_switch, "chip-cutaway": chip_cutaway, "package-kinds": package_kinds,
-    "pin-count": pin_count, "clip-lead-tip": clip_lead_tip, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
+    "pin-count": pin_count, "clip-lead-tip": clip_lead_tip, "coil-switch": coil_switch, "coil-switch-trace": coil_switch_trace,
+    "cc-cv": cc_cv, "gain-waves": gain_waves, "coil-step": coil_step, "coil-step-trace": coil_step_trace,
+    "converter-buck": converter_buck, "converter-boost": converter_boost, "rail-load": rail_load, "reverse-diode": reverse_diode,
+    "comparator-levels": comparator_levels, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
 })
 
 

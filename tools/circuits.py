@@ -261,6 +261,10 @@ def rectifier_facts(v):
             "gen_bound_per_volt": eng(1.0 / v["R3"], "A"),
             "seen_pp": volts(seen, 2), "seen_input_peak": volts(into - shift), "seen_output_peak": volts(output),
             "seen_shift": volts(shift), "diode_drop": volts(v["D1_forward"]), "schottky_drop": volts(v["d-schottky_forward"]),
+            # Which way C2 goes: the input row sits below zero by the shift (the diode's current comes back through R2),
+            # so C2's R3 side is the more positive one until the generator's average is below minus the shift. On one
+            # ZT-706S that is turn_avg; on any board, the shift is shift_ratio (R2 / R1) times the output.
+            "turn_avg": volts(-shift), "shift_ratio": f"{v['R2'] / v['R1']:g}",
             # The variation: a Schottky diode needs less voltage, so the peaks come that much higher.
             "schottky_rise": volts(v["D1_forward"] - v["d-schottky_forward"]),
             "tau": eng(tau, "s"), "decay_tau": percent(math.exp(-1)),
