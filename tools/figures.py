@@ -1210,6 +1210,42 @@ def regulator_loop(ex):
     return _schematic(build)[0]
 
 
+def clip_lead_tip(ex):
+    """bench/breadboard: a clip lead holding a test lead's tip on a row, and the wound-wire way without one."""
+    w, h = 640, 250
+    body = []
+    def strip(x):  # a piece of breadboard, seen from the side, with a few holes
+        out = [f'<rect x="{x}" y="190" width="200" height="30" rx="3" fill="#f2efe6" stroke="{RULE}"/>']
+        out += [f'<rect x="{x + 18 + k * 24}" y="196" width="6" height="6" fill="#555"/>' for k in range(8)]
+        return out
+    def tip(x, y):  # a test lead's probe, pointing down to (x, y)
+        return [f'<path d="M{x},{y} l-5,-18 h10 z" fill="#c0c0c0" stroke="{INK}"/>',
+                f'<rect x="{x - 8}" y="{y - 78}" width="16" height="60" rx="4" fill="#202020"/>',
+                line(x, y - 78, x, y - 100, "#202020", 4)]
+    def clip(x, y):  # a crocodile clip's jaws, seen from the side
+        return [f'<path d="M{x - 12},{y - 6} L{x + 12},{y - 2} L{x + 12},{y + 2} L{x - 12},{y + 6} z" fill="{RED}" stroke="{INK}"/>']
+    # with a clip lead
+    body += strip(20)
+    jx = 20 + 18 + 3 * 24 + 3
+    body += [line(jx, 199, jx, 150, BLUE, 3), text(jx - 8, 175, "jumper wire", size=9.5, anchor="end")]
+    body += clip(jx, 146)
+    body += tip(160, 120)
+    body += clip(160, 124)
+    body += [f'<path d="M{jx + 12},146 C{jx + 60},175 {110},100 148,124" fill="none" stroke="{RED}" stroke-width="2.5"/>',
+             text(122, 96, "clip lead", size=9.5, fill=RED)]
+    body += [text(185, 70, "test lead", size=9.5, anchor="start"), text(120, 240, "with a clip lead", size=10.5)]
+    # without: a jumper wire wound round the tip
+    body += strip(400)
+    jx2 = 400 + 18 + 4 * 24 + 3
+    body += tip(jx2, 120)
+    body += [path([(jx2, 199), (jx2 + 14, 160), (jx2 + 6, 120)], BLUE, 3)]
+    body += [f'<ellipse cx="{jx2}" cy="{110 - k * 6}" rx="9" ry="2.5" fill="none" stroke="{BLUE}" stroke-width="2"/>' for k in range(3)]
+    body += [text(jx2 - 18, 112, "bare end wound", size=9.5, anchor="end"), text(jx2 - 18, 125, "round the tip", size=9.5, anchor="end"),
+             text(500, 240, "without clip leads", size=10.5)]
+    body.append(text(w / 2, 18, "the meter's tip held on a breadboard row (drawn, not to scale)", size=10, fill=MUTED))
+    return frame(w, h, body)
+
+
 def chip_cutaway(ex):
     w, h = 600, 230
     body = [f'<rect x="150" y="50" width="300" height="130" rx="8" fill="#2b2b2b" stroke="{INK}" stroke-width="1.2"/>',
@@ -1348,7 +1384,7 @@ DRAWINGS.update({
     "pn-junction": pn_junction, "diode-pair": diode_pair, "diode-curve": diode_curve, "diode-kinds": diode_kinds,
     "led-pair": led_pair, "light-sensing-pair": light_sensing_pair, "bjt-pair": bjt_pair, "bjt-junctions": bjt_junctions,
     "fet-pair": fet_pair, "fet-switch": fet_switch, "chip-cutaway": chip_cutaway, "package-kinds": package_kinds,
-    "pin-count": pin_count, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
+    "pin-count": pin_count, "clip-lead-tip": clip_lead_tip, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
 })
 
 
