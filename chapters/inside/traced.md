@@ -6,8 +6,8 @@ and nothing more. What the firmware's source says about the connections is in
 it tells you where to put a probe.
 
 These joints were {{ board.inside.traced.how }}. A copper area that looks joined may not be joined, and a joint that looks
-sound may not carry current: no one checked any of them with a meter. Left and right are as seen with the battery side up
-and the jacks at the bottom. Three joints could be followed:
+sound may not carry current: no one checked any of them with a meter. Left and right are as seen from the back, with the
+oscilloscope sockets at the top and the meter jacks at the bottom. Three joints could be followed:
 
 - The 10A jack: {{ board.inside.traced.a_jack_to_fuse }}.
 - The fuse along the bottom edge: {{ board.inside.traced.fuse_to_bare_wire }}.
@@ -25,9 +25,10 @@ In this picture, mark 1 is the hooked tab of the jack marked mAuA. Mark 2 is the
 Mark 3 is the lower clip of the fuse that stands at the right edge. Mark 4 is the metal lug that runs from the screw of
 the 10A jack to the copper under the right-hand clip of the fuse that lies along the bottom edge.
 
-Read from these photographs, the fuse that lies along the bottom edge is the one marked
-{{ board.inside.fuses.a_jack.marking }}, and the one that stands at the right edge is marked
-{{ board.inside.fuses.ma_jack.marking }}. The owner has not confirmed which fuse is which, and
+So the copper joins the 10A jack to the fuse that lies along the bottom edge, and the mAuA jack to the fuse that stands at
+the right edge. The markings cannot be read on these two pictures: the board file gives the first as
+{{ board.inside.fuses.a_jack.marking }} and the second as {{ board.inside.fuses.ma_jack.marking }}, read on the fuses in the
+owner's hand. The owner has not confirmed which fuse sits where, and
 {{ ref("opening/fuse", "Replace a fuse") }} does not depend on it.
 
 What was not followed, and so is in neither the drawing nor the list above:

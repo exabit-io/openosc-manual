@@ -40,7 +40,7 @@ A fuse is rated for a current, a voltage, how large a fault it can break and how
 these, so do not choose a fuse by its size.{% if not (board.inside.fuses.speed_marking or board.inside.fuses.breaking_capacity) %} Of those four, only the current and the voltage are printed on these fuses.{% endif +%}
 
 - **The back of the case** is printed: "{{ board.markings.back }}". The manufacturer's manual gives no rating for either
-  fuse, so it does not hold the ratings that the case refers to. What the case does say is quick acting.
+  fuse, so the ratings that the case refers to are not there. What the case does say is quick acting.
 - **The speed:** {% if board.inside.fuses.speed_marking %}{{ board.inside.fuses.speed_marking }}{% else %}no letter for it was read on either end cap{% endif %}.
 - **The breaking capacity:** {% if board.inside.fuses.breaking_capacity %}{{ board.inside.fuses.breaking_capacity }}{% else %}it is not printed where the photographs show the end caps{% endif %}.
 - **The size:** {% if board.inside.fuses.size_mm %}{{ board.inside.fuses.size_mm }}{% else %}the length and the diameter were not measured{% endif %}.
@@ -56,7 +56,7 @@ Do one fuse at a time. Finish the first before you touch the second, so that the
    ({{ ref("tour/power", "What is saved when you switch off") }}).
 2. Take the USB cable out of the instrument.
 3. Take off the test leads, the probes and the generator's leads.
-4. Open the back: {{ ref("opening/back", "Open the back, and close it again") }}.
+4. Open the back as in {{ ref("opening/back", "Open the back, and close it again") }}.
 5. Take the cell out, from the step "Look at the cell" on, in {{ ref("opening/cell", "Take the cell out") }}. The cell
    comes out before anything else is touched. If it is swollen, hot or leaking, or shows rust, stop.
 6. Take one fuse out of its two clips with your fingers. Use no metal tool. If it does not come out under gentle
@@ -71,15 +71,16 @@ Do one fuse at a time. Finish the first before you touch the second, so that the
 11. Look at both fuses: each lies in its own clips, and nothing loose is left in the case.
 12. Put the cell back, last, the same way round as it lay, with its minus end against the spring:
     {{ ref("opening/cell", "Fit the cell") }}.
-13. Close the back: {{ ref("opening/back", "Open the back, and close it again") }}.
+13. Close the back as in {{ ref("opening/back", "Open the back, and close it again") }}.
 
 While the back is off, do not switch the instrument on, do not connect a cable or a lead, and do not touch a pad with a
 probe.
 
 ### Afterwards
 
-With the back closed and the screws in, check the jack you worked on. Make the loop of
-{{ ref("dmm-functions/current", "Current") }} with the red lead in that jack, and read the current. If there is no
+With the back closed and the screws in, check the jack you worked on with the walk-through in
+{{ ref("dmm-functions/current", "Current") }}: a small circuit of a 9 V battery, a resistor and an LED. Build it and follow
+its steps from the first, with the red lead in the jack you worked on, and read the current. If there is no
 reading, look at the list "What can go wrong" on that page. If you cannot make the jack read, do not use it.
 
 To learn whether the fuse you took out had blown, test it as in {{ ref("dmm-first/continuity", "Testing a fuse") }}.

@@ -41,6 +41,6 @@ The external storage chip, on the processor's SPI4 bus, has a JEDEC ID, shown on
 
 There are {{ board.inside.shields }} shields, one on each side of the board. Nobody has looked under them, and this manual does not send you under a shield. The pads on the battery side are {{ board.inside.pads.battery_side | join(", ") }}. The pads on the display side are {{ board.inside.pads.display_side | join(", ") }}. This manual does not use a probe on any pad.
 
-The wiki names two parts that this board may carry. Neither was seen by its marking: {{ board.inside.named_by_wiki_not_seen | join(", ") }}. Their presence on this board is not established.
+The wiki names two parts that this board may carry. Neither was seen by its marking: {{ board.inside.named_by_wiki_not_seen | join(", ") }}. The firmware works with an ADC and reads a storage chip's ID, so an ADC and a storage chip are there; whether they are the parts the wiki names, and which package on the board each one is, is not known.
 
 Many small resistors and capacitors carry only a value code, and these photographs do not allow a full list of them.

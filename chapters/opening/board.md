@@ -55,7 +55,7 @@ In this picture, mark 1 is the black screw at the corner of the metal shield, an
 - **The frame around the two oscilloscope sockets** sits at the top end of the case, around the two sockets. The photographs do not settle whether it goes on before or after the board.
 - **The rubber cover** of the USB socket and the generator terminals has the marks USB, GEN and a ground symbol. Put it back where it came from.
 
-On the instrument photographed for this manual, the clear window and its frame fell out of the case when the front half was turned over with the board out. Do not turn the front half over while the window and its frame are loose. The frame has orientation holes that point towards {{ case.window_frame_holes_toward }}. Once the frame has come out it can end up reversed, so check the direction before you fit it.
+On the instrument photographed for this manual, the clear window and its frame fell out of the case when the front half was turned over with the board out. Do not turn the front half over while the window and its frame are loose. The frame has orientation holes that point towards {{ case.window_frame_holes_toward }}. Once the frame has come out it can end up reversed, and some of the owner's photographs show it so: check the direction before you fit it.
 
 ### Put it back
 

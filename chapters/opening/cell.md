@@ -36,7 +36,7 @@ marks on your instrument or on your cell do not agree with this, or you cannot t
 ### The charger
 
 {% set charger = board.inside.parts | selectattr("id", "equalto", "charger") | first %}
-The cell is charged from the USB port ({{ ref("safety/battery", "Battery and charging") }}). The board of the instrument
+The cell is charged from the USB port, as {{ ref("safety/battery", "Battery and charging") }} says. The board of the instrument
 photographed has a part marked **{{ charger.marking }}**. That marking is all that was read.
 
 The wiki's page about the battery charger ("Mod Battery Charger", which calls itself work in progress) lists two charger
@@ -63,7 +63,7 @@ manual gives no steps for it.
    ({{ ref("tour/power", "What is saved when you switch off") }}).
 2. Take the USB cable out of the instrument.
 3. Take off the test leads, the probes and the generator's leads.
-4. Open the back: {{ ref("opening/back", "Open the back, and close it again") }}.
+4. Open the back as in {{ ref("opening/back", "Open the back, and close it again") }}.
 5. Look at the cell before you touch it. If it is swollen, hot or leaking, or shows rust, stop: the rule at the top of
    this section applies.
 6. Read the print on the sleeve, and see which end lies against the spring.
@@ -81,7 +81,7 @@ The cell goes in last, just before the back goes on. Nothing else inside is touc
 1. Hold the new cell next to the old one: the same length, the same diameter.
 2. Turn the new cell the same way round as the old one lay: minus end against the spring.
 3. Lay it into the holder with your fingers. Use no metal tool.
-4. Close the back: {{ ref("opening/back", "Open the back, and close it again") }}.
+4. Close the back as in {{ ref("opening/back", "Open the back, and close it again") }}.
 
 ### Afterwards
 

@@ -1,4 +1,4 @@
-{#! sources: board:inside; src:include/openosc/board/zt706s.hpp; src:include/openosc/board/capabilities.hpp; src:include/openosc/settings/run_mode.hpp; src:boards/zt706s.json; src:platformio.ini; src:src/platform/control_latch.cpp; src:src/platform/power.cpp; src:src/acquisition/frontend.cpp; src:include/openosc/acquisition/frontend.hpp; src:src/acquisition/capture.cpp; src:src/acquisition/adc_clock.cpp; src:src/acquisition/trigger_gate.cpp; src:src/measurement/dmm/uart_dma.cpp; src:include/openosc/measurement/dmm/meter_commands.hpp; src:src/generator/module_output.cpp; src:include/openosc/generator/control_bits.hpp; src:docs/AWG.md; src:src/display/panel.cpp; src:src/platform/input.cpp; src:src/storage/spi_bus.cpp; src:src/storage/nor_probe.cpp; src:src/ui/settings/information.cpp; src:src/recovery/screens.cpp; src:src/platform/battery_monitor.cpp; src:src/usb/pcd_init.cpp; wiki:Mod-FPGA-and-Fast-ADC; wiki:Mod-Larger-NOR-Flash; wiki:Supported-Devices !#}
+{#! sources: board:inside; src:include/openosc/board/zt706s.hpp; src:include/openosc/board/capabilities.hpp; src:include/openosc/settings/run_mode.hpp; src:boards/zt706s.json; src:platformio.ini; src:src/platform/control_latch.cpp; src:src/platform/power.cpp; src:src/acquisition/frontend.cpp; src:include/openosc/acquisition/frontend.hpp; src:src/acquisition/capture.cpp; src:src/acquisition/adc_clock.cpp; src:src/acquisition/trigger_gate.cpp; src:src/measurement/dmm/uart_dma.cpp; src:include/openosc/measurement/dmm/packet.hpp; src:include/openosc/measurement/dmm/meter_commands.hpp; src:src/generator/module_output.cpp; src:include/openosc/generator/control_bits.hpp; src:docs/AWG.md; src:src/display/panel.cpp; src:src/platform/input.cpp; src:src/storage/spi_bus.cpp; src:src/storage/nor_probe.cpp; src:src/ui/settings/information.cpp; src:src/recovery/screens.cpp; src:src/platform/battery_monitor.cpp; src:src/usb/pcd_init.cpp; wiki:Mod-FPGA-and-Fast-ADC; wiki:Mod-Larger-NOR-Flash; wiki:Supported-Devices !#}
 This section is about how the parts are joined. It has two kinds of answer, and it keeps them apart. One is what the
 firmware's source says the processor is connected to: this section. The other is a few joints that could be followed by
 eye on photographs of the board: {{ ref("inside/traced", "What can be followed on the photographs") }}. Neither is a
@@ -56,12 +56,12 @@ says the bit's electrical role is not established. That is why its line is dashe
 
 The control word. It is a 16-bit register outside the processor, loaded on three pins, and the source calls its clock "the
 external shift clock". Its bits set the range and the channels in the front end, switch the meter's supply, carry the
-generator bit and hold the power on. The source does not say which bits it means by "both power-enable bits", so the power
-hold has a line and no bit number.
+generator bit and hold the power on. At start the firmware sets bit 12 to hold the power on; at power-off it clears "both
+power-enable bits" without saying which the second is, so the power hold's box carries no bit number.
 
 The external flash. The firmware reads the chip's identity when it starts, and you can read it:
 {{ menu("Settings", "Device", "Storage") }}, on the {{ row_page("settings/device/storage") }} page of the Device list, shows it
-as JEDEC followed by six hexadecimal digits, and the first screen of {{ ref("troubleshooting/recovery-screens", "Recovery") }}
+as JEDEC followed by six hexadecimal digits, and the main menu of {{ ref("troubleshooting/recovery-screens", "Recovery") }}
 shows it after NOR:. It names the chip on that bus. It does not say which package on the board that is.
 
 Charging and the cell. The firmware reads three lines: the cell's voltage, the charge status and the external-power status.
@@ -74,8 +74,8 @@ ZT-706S: "Runs on users' units; many features untested on this model." The instr
 {{ board.observed.on_firmware }}. So the table is what a firmware that starts on this board sets up. It does not say
 that each line was tried.
 
-Only one marking on the board is named by a source:
-{% for part in board.inside.parts if part.id == "meter-chip" %}{{ part.marking }}{% endfor %}, which the firmware calls
-DTM0660. The ADC's name, MXT2088, comes from the firmware and the wiki, and nobody has seen it on the board. For every
+Only one marking on the board comes close to a name in a source: the part marked
+{% for part in board.inside.parts if part.id == "meter-chip" %}{{ part.marking }}{% endfor %}, where the firmware names the
+meter's controller DTM0660. The source does not mention the last letter. The ADC's name, MXT2088, comes from the firmware and the wiki, and nobody has seen it on the board. For every
 other marking, {{ ref("inside/parts", "What is on the board") }} says "not established" unless a source says what the part
 is.

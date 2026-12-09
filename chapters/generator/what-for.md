@@ -30,8 +30,8 @@ The generator has its own screen. The oscilloscope and the multimeter are the ot
 1. Hold {{ key("MODE") }} for about one second, while the oscilloscope or the multimeter is showing. The generator
    screen opens.{% if board.observed is defined and board.observed.generator_screen is defined %} On one ZT-706S running OpenOSC {{ board.observed.on_firmware }}, after
    switching on and holding {{ key("MODE") }}, it opened with the {{ says(board.observed.generator_screen.card_lit_when_opened) }} card
-   lit, the one above {{ key("F2") }}, not the {{ says("Wave") }} card. The pictures below show Wave lit, because they were made on a
-   computer with Wave selected.{% endif %}
+   lit, the one above {{ key("F2") }}, not the {{ says("Wave") }} card. The first picture below shows Wave lit, because it was made on a
+   computer with Wave selected; the second is a screenshot from that instrument.{% endif +%}
 2. Tap {{ key("MODE") }} to go back to the oscilloscope.
 3. Hold {{ key("MODE") }} in the oscilloscope or the multimeter to return to the generator.
 
@@ -41,7 +41,7 @@ The generator keeps its output running while you look at the other screens. This
 {% if board.id == "zt706s" %}
 {{ shot("generator-screen-706", "The generator screen with the output off, made on a computer with Wave selected. The sine preview line reads Amplitude 3.0 V, module nominal.") }}
 
-{{ photo("instrument-generator-opened", "The generator screen as one ZT-706S running OpenOSC " ~ board.observed.on_firmware ~ " showed it after it was opened, with nothing else pressed, a screenshot the instrument saved itself: the " ~ board.observed.generator_screen.card_lit_when_opened ~ " card is lit. The picture above was made on a computer with Wave selected.") }}
+{{ photo("instrument-generator-opened", "The generator screen as one ZT-706S running OpenOSC " ~ board.observed.on_firmware ~ " showed it after it was opened, with nothing else pressed: a screenshot the instrument saved itself. The " ~ board.observed.generator_screen.card_lit_when_opened ~ " card is lit. The picture above was made on a computer with Wave selected.") }}
 
 {% endif %}{% if board.id == "zt703s" %}
 {{ shot("generator-screen-703", "The generator screen with the output off, made on a computer with Wave selected. The sine preview line reads DAC 600-3600, factory label 2.5V.") }}
