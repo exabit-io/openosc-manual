@@ -31,7 +31,7 @@ We have not measured whether the supply hole is live with the instrument off.
 {% else %}
 Our reading with the instrument off and the cell in is in {{ ref("mods/wireless-holes", "The four holes for the module") }}.
 {% endif %}
-If the supply hole is live with the instrument off, the module is powered from the moment the cell goes in, before you switch on and before the check for heat in {{ ref("mods/wireless-switch-on", "Switch on with the module fitted") }}, and it draws from the cell while the instrument is off. The red key does not take its supply away. Then leave the back off for a minute after the cell goes in and check for heat before you switch on, and take the cell out when the instrument is not in use.
+If the supply hole is live with the instrument off, the module is powered from the moment the cell goes in, before you switch on and before the check for heat in {{ ref("mods/wireless-switch-on", "Switch on with the module fitted") }}, and it draws from the cell while the instrument is off. The red key does not take its supply away. In that case, leave the back off for a minute after the cell goes in and check for heat before you switch on, and take the cell out when the instrument is not in use.
 
 ### Check the reading a second way
 
