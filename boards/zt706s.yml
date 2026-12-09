@@ -477,9 +477,10 @@ inside:
   # the firmware is the only ground, in its own words); source: file:line at 545d809, relative to the firmware
   # checkout; group: firmware (a lead the ZT-706S build configures), wireless (the two leads the Wireless Module
   # link uses, only with a module fitted) or supply (supply, reset and boot leads: no firmware sets them, the
-  # source is the data sheet). Four leads have no row because no source of the firmware sets them: 8 and 9 (PC14,
-  # PC15), 12 and 13 (PH0, PH1, which the firmware's clock set-up uses for the 25 MHz crystal without naming them).
-  # No lead was tied to anything on our board by a meter.
+  # source is the data sheet) or unused (no source of the firmware sets the lead: 8 and 9). Leads 12 and 13 are the
+  # crystal's: the firmware turns on the oscillator for an outside crystal without naming its leads, and ST's table
+  # puts that oscillator on 12 and 13 (rows added by the lead editor). No lead was tied to anything on our board by a
+  # meter.
   pins:
   - {name: PE2, lead: 1, mode: "alternate function 5 (SPI4), push-pull, very high speed", used_for: "one of the three signal leads of SPI4, the bus to the external flash memory; the firmware does not say which is which", source: "src/storage/spi_bus.cpp:21-25", group: firmware}
   - {name: PE3, lead: 2, mode: "output, push-pull, low speed", used_for: "the control word: pulsed high once after its 16th bit has been shifted out; the firmware gives the lead no name", source: "src/platform/control_latch.cpp:31, 35-37, 47-50; src/acquisition/frontend.cpp:36", group: firmware}
@@ -487,6 +488,10 @@ inside:
   - {name: PE5, lead: 4, mode: "alternate function 5 (SPI4), push-pull, very high speed", used_for: "one of the three signal leads of SPI4, the bus to the external flash memory; the firmware does not say which is which", source: "src/storage/spi_bus.cpp:21-25", group: firmware}
   - {name: PE6, lead: 5, mode: "alternate function 5 (SPI4), push-pull, very high speed", used_for: "one of the three signal leads of SPI4, the bus to the external flash memory; the firmware does not say which is which", source: "src/storage/spi_bus.cpp:21-25", group: firmware}
   - {name: PC13, lead: 7, mode: "output, push-pull", used_for: "driven low for 50 ms and then high while the display starts up; the firmware gives the lead no name", source: "src/display/panel.cpp:36-41", group: firmware}
+  - {name: PC14, lead: 8, mode: "not set by the firmware", used_for: "not used: the firmware does not turn on the slow oscillator that ST's table puts on this lead and the next, and gives the lead nothing else to do", source: "src/platform/clocks.cpp:24-25 (the oscillators turned on: no slow one)", group: unused}
+  - {name: PC15, lead: 9, mode: "not set by the firmware", used_for: "not used, as lead 8", source: "src/platform/clocks.cpp:24-25", group: unused}
+  - {name: PH0, lead: 12, mode: "the processor's oscillator for an outside crystal (turned on, not bypassed)", used_for: "one of the two leads of the 25 MHz crystal, the can marked 25.000 MHZ beside this row: the firmware turns that oscillator on and counts on 25 MHz; that the oscillator uses leads 12 and 13 is ST's table", source: "src/platform/clocks.cpp:24, 28; platformio.ini:21", group: firmware}
+  - {name: PH1, lead: 13, mode: "as lead 12", used_for: "the other lead of the 25 MHz crystal, as lead 12", source: "src/platform/clocks.cpp:24, 28; platformio.ini:21", group: firmware}
   - {name: PC0, lead: 15, mode: "alternate function 11 (LTDC), push-pull, very high speed", used_for: "one of the leads the firmware gives to the display controller, LTDC, which sends the picture to the display; the firmware does not say which signal", source: "src/display/panel.cpp:14-18, 32", group: firmware}
   - {name: PC1, lead: 16, mode: "input, pull-up", used_for: "the left arrow key; the firmware takes the lead as low when the key is pressed", source: "src/platform/input.cpp:15-17, 36", group: firmware}
   - {name: PC2_C, lead: 17, mode: "input, pull-up", used_for: "the F1 key; the firmware takes the lead as low when the key is pressed; the firmware reads it as PC2, ST names this lead PC2_C, and PC2 reaches it through a switch inside the processor that no source of the firmware sets", source: "src/platform/input.cpp:15-17, 31", group: firmware}
