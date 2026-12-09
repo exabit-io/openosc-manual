@@ -1,15 +1,15 @@
 {
- "ref": "v0.23.19",
- "commit": "f0b9c4fe09ccfd8ea2b88beb1a5ed1658ade3db1",
+ "ref": "v0.23.20",
+ "commit": "545d8093eb2fbdc355fc5f643b5749fae374ac68",
  "wiki": "0eb24a864f86bfbc70c0a3b10cb88b6b218db3cc",
  "files": [
-  "OpenOSC-ESP32-C3-v0.23.19.zip",
-  "OpenOSC-ESP32-S3-v0.23.19.zip",
-  "OpenOSC-Firmware-ZT703S-v0.23.19.OSC",
-  "OpenOSC-Firmware-ZT706S-v0.23.19.OSC",
-  "OpenOSC-Localized-Firmware-v0.23.19.zip",
-  "OpenOSC-Recovery-ZT703S-v0.23.19.ZTK",
-  "OpenOSC-Recovery-ZT706S-v0.23.19.ZTK"
+  "OpenOSC-ESP32-C3-v0.23.20.zip",
+  "OpenOSC-ESP32-S3-v0.23.20.zip",
+  "OpenOSC-Firmware-ZT703S-v0.23.20.OSC",
+  "OpenOSC-Firmware-ZT706S-v0.23.20.OSC",
+  "OpenOSC-Localized-Firmware-v0.23.20.zip",
+  "OpenOSC-Recovery-ZT703S-v0.23.20.ZTK",
+  "OpenOSC-Recovery-ZT706S-v0.23.20.ZTK"
  ],
  "pictures": {
   "zt703s": {
@@ -507,6 +507,11 @@
    },
    "settings/device/storage": {
     "label": "Storage",
+    "title": "DEVICE",
+    "kind": "page"
+   },
+   "settings/device/memory": {
+    "label": "Memory",
     "title": "DEVICE",
     "kind": "page"
    },
@@ -2173,7 +2178,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ],
     "variants": [
      "Off",
@@ -2189,7 +2198,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ]
    },
    "panel/scope/decoder/msg-view": {
@@ -2215,7 +2228,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ]
    },
    "panel/scope/decoder/decoder-update": {
@@ -2240,7 +2257,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ]
    },
    "panel/scope/decoder/decoder-hysteresis": {
@@ -2266,7 +2287,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ]
    },
    "panel/scope/decoder/decoder-min-pulse": {
@@ -2287,7 +2312,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ]
    },
    "panel/scope/decoder/count": {
@@ -2331,7 +2360,15 @@
      "IR remote",
      "MDIO",
      "MDIO",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "MAVLink",
+     "SBUS",
+     "SBUS",
+     "CRSF",
+     "CRSF",
+     "DShot",
+     "DShot"
     ]
    },
    "panel/scope/decoder/decoder-baud": {
@@ -2343,7 +2380,8 @@
      "LIN",
      "RS-232",
      "RS-485",
-     "Modbus RTU"
+     "Modbus RTU",
+     "MAVLink"
     ]
    },
    "panel/scope/decoder/decoder-detect-baud": {
@@ -2428,10 +2466,15 @@
     "kind": "choice",
     "options": [
      "High",
-     "Low (inverted)"
+     "Low (inverted)",
+     "Inverted (idle low)",
+     "Normal (idle high)"
     ],
     "variants": [
-     "UART (TTL)"
+     "UART (TTL)",
+     "MAVLink",
+     "SBUS",
+     "CRSF"
     ]
    },
    "panel/scope/decoder/bode-save-csv": {
@@ -2451,7 +2494,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ]
    },
    "panel/scope/decoder/decoder-sda-scl": {
@@ -2617,6 +2664,18 @@
      "RS-485",
      "DMX512",
      "Modbus RTU"
+    ]
+   },
+   "panel/scope/decoder/mode": {
+    "label": "Mode",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Unidirectional",
+     "Bidirectional"
+    ],
+    "variants": [
+     "DShot"
     ]
    },
    "panel/generator/wave/wave": {
@@ -3171,6 +3230,11 @@
    },
    "settings/device/storage": {
     "label": "Storage",
+    "title": "DEVICE",
+    "kind": "page"
+   },
+   "settings/device/memory": {
+    "label": "Memory",
     "title": "DEVICE",
     "kind": "page"
    },
@@ -4859,7 +4923,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ],
     "variants": [
      "Off",
@@ -4875,7 +4943,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ]
    },
    "panel/scope/decoder/msg-view": {
@@ -4901,7 +4973,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ]
    },
    "panel/scope/decoder/decoder-update": {
@@ -4926,7 +5002,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ]
    },
    "panel/scope/decoder/decoder-hysteresis": {
@@ -4952,7 +5032,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ]
    },
    "panel/scope/decoder/decoder-min-pulse": {
@@ -4973,7 +5057,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ]
    },
    "panel/scope/decoder/count": {
@@ -5017,7 +5105,15 @@
      "IR remote",
      "MDIO",
      "MDIO",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "MAVLink",
+     "SBUS",
+     "SBUS",
+     "CRSF",
+     "CRSF",
+     "DShot",
+     "DShot"
     ]
    },
    "panel/scope/decoder/decoder-baud": {
@@ -5029,7 +5125,8 @@
      "LIN",
      "RS-232",
      "RS-485",
-     "Modbus RTU"
+     "Modbus RTU",
+     "MAVLink"
     ]
    },
    "panel/scope/decoder/decoder-detect-baud": {
@@ -5114,10 +5211,15 @@
     "kind": "choice",
     "options": [
      "High",
-     "Low (inverted)"
+     "Low (inverted)",
+     "Inverted (idle low)",
+     "Normal (idle high)"
     ],
     "variants": [
-     "UART (TTL)"
+     "UART (TTL)",
+     "MAVLink",
+     "SBUS",
+     "CRSF"
     ]
    },
    "panel/scope/decoder/bode-save-csv": {
@@ -5137,7 +5239,11 @@
      "Modbus RTU",
      "WS2812",
      "IR remote",
-     "MDIO"
+     "MDIO",
+     "MAVLink",
+     "SBUS",
+     "CRSF",
+     "DShot"
     ]
    },
    "panel/scope/decoder/decoder-sda-scl": {
@@ -5303,6 +5409,18 @@
      "RS-485",
      "DMX512",
      "Modbus RTU"
+    ]
+   },
+   "panel/scope/decoder/mode": {
+    "label": "Mode",
+    "title": "DECODER",
+    "kind": "choice",
+    "options": [
+     "Unidirectional",
+     "Bidirectional"
+    ],
+    "variants": [
+     "DShot"
     ]
    },
    "panel/generator/wave/wave": {
