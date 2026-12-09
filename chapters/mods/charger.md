@@ -12,8 +12,8 @@ section gives what the page says, and no step on the board of a {{ board.label }
 ### Why the change is made
 
 A lithium cell has a highest voltage it is specified for. The cell in the instrument is a lithium cell of the 18650 size, the
-size code printed on it. A cell specified for 4.20 V must not be charged past 4.20 V. The project's page says that the charger
-on some boards is set to 4.35 V, and that a cell specified for 4.20 V needs a charger whose regulation voltage matches it. The
+size code printed on it. A cell specified for 4.20 V must not be charged past 4.20 V. The project's page says that the change
+applies to boards with a charger set to 4.35 V, and that a cell specified for 4.20 V needs a charger whose regulation voltage matches it. The
 regulation voltage is the voltage at which the charger stops pushing charge into the cell.
 
 The instrument's own battery display agrees with 4.20 V. The firmware counts 4.20 V as full (`battery.hpp:30`, FullMv 4200),
@@ -30,10 +30,7 @@ names the maker's data sheet for the pins. The 4.20 V part is the one the page p
 {% if board.inside is defined %}
 {{ photo("part-charger", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", battery side, near the cell: the part printed 4086B and 2503, with eight leads, four on each long side. Beside it are a coil printed 4R7 and parts printed SS34, A5SHB, A2SHB and S4.") }}
 
-On our board the charger is the part marked 4086B. It sits to the left of the cell, above the part marked 4R7. We read only the
-marking. The marking does not tell us which of the two versions it is, or whether it is either of them. The page says that the
-fitted part is to be confirmed on the board, and that is still the case. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }} says how a reader finds out what their board
-charges to.
+On our board a part marked 4086B sits to the left of the cell, above the part marked 4R7. We read only that marking. The project's page names a part, ME4086B, that charges to 4.35 V, and the maker's own list of its charger parts has no ME4086B. So the marking does not tell us which of the two versions our part is, and we have not confirmed that it is either one. The page says that the fitted part is to be confirmed on the board, and that is still the case. How a reader finds out what their board charges to is in {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}.
 {% else %}
 The page says that the fitted part is to be confirmed on the board. This chapter does not give the charger's place on a ZT-703S,
 because we have not opened one.

@@ -8,8 +8,8 @@ A lead is one metal leg of the package. Each lead has a name in the firmware, su
 sixteen leads, and the number is the lead's place in that port.
 
 - **Mode, in words.** The mode is what the firmware sets the lead to. **Input** means the processor reads the lead. **Output**
-  means the processor drives it. **Push-pull** means an output that drives the lead both high and low itself. **Pull-down** is the same to ground, which holds an input low. **Pull-up** is a weak connection inside the chip to its supply, which holds an input high when
-  nothing else drives it. **No pull** means no such connection is set. **Very high**, **high** or **low speed** is the drive strength
+  means the processor drives it. **Push-pull** means an output that drives the lead both high and low itself. **Pull-up** is a weak connection inside the chip to its supply, which holds an input high when
+  nothing else drives it. **Pull-down** is a weak connection inside the chip to ground, which holds an input low when nothing else drives it. **No pull** means no such connection is set. **Very high**, **high** or **low speed** is the drive strength
   the firmware asks for: a faster edge takes more current and more care with the wiring.
 - **Alternate function n (AF n).** A lead can be wired to one of the processor's built-in blocks instead of being a plain
   input or output. The number is the setting that selects that block. **Analog** means the lead is connected to an analog

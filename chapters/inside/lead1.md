@@ -2,7 +2,7 @@
 {% set cpu = board.inside.parts | selectattr("id", "equalto", "processor") | first %}
 {% set pins = board.inside.pins %}
 The processor is the chip that runs the firmware. On our board it is the large square part on the display side, beside the
-display's connector. Its package has 100 leads. A lead is one of the metal legs that come out of a package, and it is the
+display's connector. Its package has 100 leads, the package the firmware's build names (STM32H7B0VBT6); on our photographs we counted 25 leads on each of two sides. A lead is one of the metal legs that come out of a package, and it is the
 only place where a wire can touch the chip inside. The leads are numbered from 1 to 100 round the package. Lead 1 is the
 one the numbering starts from, and it is called pin 1 in most data sheets. A data sheet is the maker's own document for a
 part: for the processor it is ST's data sheet DS13196, and its Table 7 gives the number of each lead for each package.
@@ -48,11 +48,10 @@ that follows, are the data sheet's numbers for the 100-lead package; they are no
 no marking, so the count here rests on the three marks above. Our photographs show leads on all four sides; we counted 25 on each side they show whole, and the other two sides are under the flat cable or outside our photographs.
 
 **How the count can be checked.** A reader with a second meter can test it, with the cell out (no power anywhere on the
-board, so a probe that slips between two leads does no harm). Set the meter to continuity, which beeps when its two
+board, so a probe that slips between two leads joins no supply). Set the meter to continuity, which beeps when its two
 probes are joined. The data sheet gives five leads as the processor's ground: {% for r in pins if r.name == "VSS" %}{{ r.lead | join(", ") }}{% endfor %}. Hold one
-probe on a point of the board's ground{% if board.inside.measured.spring_to_shield is sameas true %} (on ours, the soldered metal shield beeped to the cell's minus){% endif %} and touch the other, with a fine tip, to each of those leads in turn. Each of
-them beeps if the count is right, and if the point you hold is the board's ground. A lead next to one of them (lead
-{% for r in pins if r.name == "VSS" %}{{ r.lead[0] + 1 }}{% endfor %}, say) should not beep, unless the board joins it to ground for some other reason.
+probe on a point of the board's ground{% if board.inside.measured.spring_to_shield is sameas true %} (on ours, the shield on the battery side beeped to the cell's minus){% endif %} and touch the other, with a fine tip, to each of those leads in turn. Each of
+them beeps if the count is right, and if the point you hold is the board's ground. {% set vss = pins | selectattr("name", "equalto", "VSS") | first %}{% set nb = vss.lead[0] - 1 %}A lead next to the first of them, lead {{ nb }}, should not beep. {% for p in pins if p.lead == nb %}{{ p.name }}{% endfor %} is not a supply lead, and the firmware does not use it. Unless the board joins it to ground for some other reason, it should not beep.
 {% if board.inside.measured.ground_hole is not none %}Hole {{ board.inside.measured.ground_hole }} of the four beside the box TMS TCK VIN GND is ground on our board ({{ ref("mods/wireless-holes", "The four holes for the module") }}).{% else %}Which point of our board is ground is one of the readings we have not made yet; the hole printed GND beside
 the box TMS TCK VIN GND is the board's own print for it.{% endif %} We have not made this check, and the leads are
 close together: about half a millimetre apart, by the data sheet's drawing of the package, so look at the tip under a

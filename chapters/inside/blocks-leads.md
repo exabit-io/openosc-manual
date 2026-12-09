@@ -32,13 +32,13 @@ What we know of the charging part on our board is in {{ ref("opening/cell-choice
 
 ### How far the firmware's statement goes
 
-The file that holds the pin assignments, zt706s.hpp, says of itself: "Not yet run on hardware." The wiki says of the
-ZT-706S: "Runs on users' units; many features untested on this model." The ZT-706S we took apart ran OpenOSC
+The file that names the two pins of this board, the power key and the charge status (zt706s.hpp), says of itself: "Not yet run on hardware." The wiki says of the
+ZT-706S: "Runs on users' units; many features untested on this model." One ZT-706S of ours ran OpenOSC
 {{ board.observed.on_firmware }}. So the drawing is what a firmware that starts on this board sets up. It does not say
 that each line was tried.
 
-Only one marking on the board comes close to a name in a source: the part marked
+Two markings on the board come close to a name in a source. The part marked
 {% for part in board.inside.parts if part.id == "meter-chip" %}{{ part.marking }}{% endfor %}, where the firmware names the
-meter's controller DTM0660. The source does not mention the last letter. The ADC's name, MXT2088, comes from the firmware
+meter's controller DTM0660. The source does not mention the last letter. The part marked 4086B is where the project's page names ME4086B, and we have not confirmed it. The ADC's name, MXT2088, comes from the firmware
 and the wiki, and we have not seen it on the board. For every other marking,
 {{ ref("inside/parts", "What is on the board") }} says "not established" unless a source says what the part is.
