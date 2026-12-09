@@ -9,11 +9,24 @@ A resistor's value is printed on it in one of two ways. A leaded resistor carrie
 
 ### The colour code
 
-Each colour means a digit, a multiplier or a tolerance. As digits: black is 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8 and white 9. As multipliers, the same colours are powers of ten: black is 10⁰, brown 10¹, red 10², orange 10³, yellow 10⁴, green 10⁵, blue 10⁶, violet 10⁷, grey 10⁸ and white 10⁹. Gold is 10⁻¹ and silver 10⁻², a tenth and a hundredth.
+Each band is a colour, and each colour stands for one entry of this table. The colour code of IEC 60062 is set out in the table below.
 
-As tolerances: brown is ±1 %, red ±2 %, green ±0.5 %, blue ±0.25 %, violet ±0.1 %, grey ±0.05 %, gold ±5 % and silver ±10 %. A resistor with no tolerance band is ±20 %. The kit's resistors are 1 %, so their tolerance band is brown.
+| Colour | Digit | Multiplier | Tolerance |
+| --- | --- | --- | --- |
+| Black | 0 | 10⁰ | |
+| Brown | 1 | 10¹ | ±1 % |
+| Red | 2 | 10² | ±2 % |
+| Orange | 3 | 10³ | |
+| Yellow | 4 | 10⁴ | |
+| Green | 5 | 10⁵ | ±0.5 % |
+| Blue | 6 | 10⁶ | ±0.25 % |
+| Violet | 7 | 10⁷ | ±0.1 % |
+| Grey | 8 | 10⁸ | ±0.05 % |
+| White | 9 | 10⁹ | |
+| Gold | | 10⁻¹ | ±5 % |
+| Silver | | 10⁻² | ±10 % |
 
-A four-band resistor has two digits, a multiplier band and a tolerance band. A five-band resistor has three digits, a multiplier and a tolerance, which is the usual form of a 1 % resistor such as the kit's. The first band is the one nearest one end of the resistor, and the tolerance band is the last one. A gold or silver band at the end is the tolerance; in the multiplier place it is a tenth or a hundredth. Without one, the tolerance band stands a little apart from the others, or is wider, and that end is the last. When in doubt, measure the resistor and see which reading fits the bands.
+The rules that the table does not show are these. No tolerance band means ±20 %. A four-band resistor has two digits, a multiplier and a tolerance; a five-band resistor, such as the kit's 1 % resistors, has three digits, a multiplier and a tolerance, so the kit's tolerance band is brown. A gold or silver band at the end is the tolerance; in the multiplier place it is a tenth or a hundredth. Read from the end where the bands stand close together: the tolerance band stands apart from the others, or is wider. When in doubt, measure the resistor and see which reading fits the bands.
 
 The three figures show the bands of three kit resistors. The first three bands are the digits: for the {{ b1.ohms }} resistor they are {{ b1.first }}, {{ b1.second }} and {{ b1.third }}, and for the {{ b100.ohms }} resistor they are {{ b100.first }}, {{ b100.second }} and {{ b100.third }}. Only the multiplier band changes, as the value does. The bands of the {{ b1.ohms }} resistor are {{ b1.bands }}, those of the {{ b10.ohms }} resistor are {{ b10.bands }}, and those of the {{ b100.ohms }} resistor are {{ b100.bands }}. The tolerance band is {{ b1.tolerance_band }} in each, the kit's 1 %.
 
@@ -51,7 +64,7 @@ On our board the networks are read by the rule above, as the board file has it: 
 
 You need one resistor from the kit that has bands, and the meter.
 
-1. Read the bands from the end where they stand close together. Write down the colour of each band, the digits, the multiplier and the tolerance, and work out the value.
+1. Read from the end where the bands stand close together: the tolerance band stands apart from the others, or is wider. Write down the colour of each band, the digits, the multiplier and the tolerance, and work out the value.
 2. Lift both leads. Plug the black lead into COM and the red lead into VΩHz. Select resistance, and check the three things: the resistor symbol at the top left, the unit beside the number, and the hint, which reads {{ says("COM+V") }}, as in {{ ref("dmm-functions/resistance", "Resistance") }}.
 3. Touch the black lead to one end of the resistor and the red lead to the other. Read the number. Lift both leads.
 4. Check the value you read against the one from the bands. They must agree inside the band of the tolerance. Use the {{ t.value }} resistor for this check, whose band runs from {{ t.low }} to {{ t.high }}, as {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }} shows. If the reading lies outside that band, read the bands again before you suspect the part.
