@@ -13,7 +13,7 @@
 #   `public` is false the manual prints no address ({{ downloads }} is empty): a reader could not open it.
 publication:
   repository: exabit-io/openosc-manual
-  public: false
+  public: true
 # panels_elsewhere: panels whose rows the build cannot read out of the firmware, so the trees of the menu map
 #   do not show them. The map names them ({{ panels_elsewhere() }}) with the sections that describe them.
 #   `class` and `source` say where the firmware defines the panel: the build stops when one is gone, and when

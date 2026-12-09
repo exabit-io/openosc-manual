@@ -10,11 +10,13 @@
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
 - version: 0.23.19-3
-  date:
+  date: 2026-12-09
   changes:
     - The first published edition, for the ZT-706S and the ZT-703S, each as an A4 and a Letter PDF.
     - Describes OpenOSC 0.23.19, which its author published as a pre-release of the firmware.
     - Each PDF is tagged for screen readers and carries the five sketches of the practice part inside it as attached files.
+    - The sketches were compiled with the Arduino tools and loaded onto an Arduino Uno R3. Their signals have not been checked with an oscilloscope yet.
+    - Only a few steps of the manual were tried on a real instrument. Report a mistake at https://github.com/exabit-io/openosc-manual/issues, with the edition and the page.
 # 0.23.19-1 and 0.23.19-2 were handed out for review on 8 and 9 December 2026 and never published: they have
 # no tag and no release. Seven circuit drawings of 0.23.19-1 showed the battery with its short plate at plus.
 # Do not publish either.
