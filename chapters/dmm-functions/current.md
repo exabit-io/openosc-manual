@@ -41,9 +41,10 @@ push; current tells you the flow, and the flow is what drains a battery.
 6. For the milliamp jack, press {{ key("F4") }} while the current group is shown. Check the three things again: the top left reads
    {{ says("DC") }}, the unit is mA, and the hint reads COM+mA. Press {{ key("F4") }} again for AC milliamps. To go back to amps, press {{ key("F3") }}: that gives DC
    amps, and a further press gives AC amps.
-7. Touch the probe tips across the gap in the loop, so that the current has to pass through the meter.
+7. With the battery still off, connect the black probe to one side of the gap first, then touch the red probe to the other, so that
+   the current has to pass through the meter.
 8. Reconnect the battery. Read the number. The unit at the top right is the one the meter is using.
-9. Disconnect the battery again before you move the probes or change the jack.
+9. Disconnect the battery again, then lift both probes before you move them or change the jack.
 
 {{ shot("safety-current-a", "DC amps: the hint reads COM+10A, and the reading is 1.2342 A on this picture. The function is in the current group at the bottom.") }}
 
@@ -71,7 +72,7 @@ overload, an invalid reading, or a gap of more than two seconds in the readings,
 
 ### Return the red lead to V
 
-When you finish, move the red lead back to the **V** jack. The reason is in {{ ref("safety/current-jacks", "The current jacks") }}.
+When you finish, with both leads lifted, move the red lead back to the **V** jack. The reason is in {{ ref("safety/current-jacks", "The current jacks") }}.
 
 ### What can go wrong
 

@@ -17,7 +17,7 @@ Use the dial when you are adjusting something and want to see which way it moves
 
 ### How to show the dial
 
-Press {{ key("→") }} until the dial appears, or choose **Analog** in {{ menu("Measurement", "Display") }}. The Display
+Press {{ key("→") }} until the dial appears, or choose **Analog** in {{ menu("Measurement", "Display") }}, the second row of the Measurement list. The Display
 row lists the views in the order Primary, Statistics (only when its setting is off), Trend and Analog.
 
 {{ shot("dmm-analog", "The analog dial: a red needle on the scale of the range it is on. MIN, MAX and AVG sit between the dial and the large reading.") }}
@@ -42,8 +42,8 @@ For diode readings, the dial uses a scale from 0 to 3.3 V on both models, the sa
 
 ### Layout and colours
 
-The analog view has its own layout. Its rows and blocks can be arranged in {{ menu("Measurement", "Layout") }}, which is
-separate from the digital layout. The colours of the dial come from {{ menu("Measurement", "Appearance") }}.
+The analog view has its own layout. Its rows and blocks can be arranged in {{ menu("Measurement", "Layout") }}, on the second page of the Measurement list, which is
+separate from the digital layout. The colours of the dial come from {{ menu("Measurement", "Appearance") }}, also on the second page.
 
 The **Base colors** row of the same panel offers {{ says("Dark") }}, {{ says("Amber") }} and {{ says("Paper") }}. Amber and
 Paper colour the top status bar and the F1–F4 cards as well as the reading area. Dark follows the instrument's theme.
@@ -73,9 +73,9 @@ Use a 10 kΩ trimmer (a small adjustable resistor with three pins). A trimmer of
 hot, so use one of this value. Before you connect the battery, select DC volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}:
 the black lead in COM, the red lead in the V jack, the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, and the hint reads
 {{ says("COM+V") }}. With the battery off, connect the trimmer's two outer pins to the battery's two ends, so the battery never
-touches the middle pin directly, and then connect the battery last. Measure between the middle pin and one outer pin on the dial. Turn the
-trimmer slowly one way, then back, and find the point where the needle reaches its highest position. Write down the digits
-at that point, and disconnect the battery when you are done.
+touches the middle pin directly, and then connect the battery last. Connect the black probe to one outer pin first, then the red probe to the
+middle pin, and watch the dial. Turn the trimmer slowly one way, then back, and find the point where the needle reaches its highest
+position. Write down the digits at that point, then lift both probes, and disconnect the battery when you are done.
 :::
 
 For the digital views, see {{ ref("dmm-tools/ranges", "Auto and manual range") }} for how the range sets the scale.

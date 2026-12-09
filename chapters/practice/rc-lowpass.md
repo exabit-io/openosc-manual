@@ -23,10 +23,11 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 1. Push **R1** into the breadboard with its two legs in two different rows.
 2. Put one leg of **C1** into the row where one leg of R1 is. Put its other leg into a free row. That
    free row is the ground of this circuit.
-3. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of R1, the one not in C1's row.
-4. Clip the channel 1 probe to the leg of R1 where the generator is. Clip the channel 2 probe to the
+3. Clip the channel 1 probe to the leg of R1 where the generator is. Clip the channel 2 probe to the
    row where R1 and C1 meet.
-5. Clip **both** ground clips to the ground row.
+4. Clip **both** ground clips to the ground row.
+5. Last, connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to
+   the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of R1, the one not in C1.
 
 ### Measure it at three frequencies
 
@@ -103,9 +104,12 @@ again. The steps are in {{ ref("practice/building#safe", "Stay safe while you bu
 - **The traces jump or look noisy.** A ground clip is not on the ground row.
 
 ::: {.callout .try}
-Before you swap R1, unclip the generator's signal lead and drain C1 as under "When it goes wrong", and check with DC volts
-that C1 reads close to 0 V. Swap R1 for a resistor ten times as large, from the same pack, check the wiring against the drawing,
-clip the signal lead back on last, and run the Bode plot again. Ten times the resistance gives a tenth of
+Before you swap R1, unclip the generator's signal lead and drain C1 as under "When it goes wrong". If the oscilloscope is showing,
+press {{ key("MODE") }} for the multimeter, select DC volts and check the three things in
+{{ ref("dmm-first/battery#check", "Measure a battery") }}. Connect the black lead to the ground row first, then the red lead to the output
+row, and check that C1 reads close to 0 V. Lift both leads, and press {{ key("MODE") }} for the oscilloscope. Swap R1 for a resistor
+ten times as large, from the same pack, check the wiring against the drawing, clip the signal lead back on last, and run the Bode
+plot again. Ten times the resistance gives a tenth of
 the cutoff frequency: about {{ c.bigger_r_cutoff }}. The whole curve moves to the left.
 :::
 

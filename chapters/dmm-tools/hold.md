@@ -15,10 +15,10 @@ live readings.
 
 While the digits are held, the bar graph, the analog needle and the range freeze with them.
 
-1. Select DC volts, and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Then put the probes on the thing
-   you want to measure, and read the number.
+1. Select DC volts, and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Then connect the black probe to the thing
+   you want to measure first, touch the red probe to it, and read the number.
 2. Press {{ key("HOLD") }}. The badge turns red and reads {{ says("HOLD") }}.
-3. Take the probes away. The number stays on the screen.
+3. Lift both probes away. The number stays on the screen.
 4. Press {{ key("HOLD") }} again. The badge turns green and the readings are live.
 
 {{ shot("dmm-hold", "HOLD on the multimeter: the red HOLD badge at the top left, and the reading frozen at 12.345 V.") }}
@@ -32,7 +32,8 @@ In Manual, {{ key("HOLD") }} is the quickest way to write a value down. Press it
 
 ### The other three modes
 
-Choose the mode in the meter's menu: {{ menu("Measurement", "Hold", "Mode") }}. The modes are named **Manual**,
+Choose the mode in the meter's menu: press {{ key("MENU") }} briefly, go down to Hold, which is on the third page (More ↓ at the
+foot of a page means more rows below), and then choose {{ menu("Measurement", "Hold", "Mode") }}. The modes are named **Manual**,
 **Delayed**, **Stable** and **Auto**. The other rows of the Hold page set how each mode behaves.
 
 **Delayed** starts a countdown when you press {{ key("HOLD") }}. The badge shows {{ says("DELAY") }} with the seconds left,

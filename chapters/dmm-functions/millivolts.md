@@ -33,8 +33,8 @@ temperature function sits on the same key, as described in {{ ref("dmm-functions
    {{ key("F4") }} once. On a voltage function, {{ key("F4") }} goes to DC millivolts, and a second press goes to AC. Check the three things before the
    probes touch the signal: the top left reads {{ says("DC") }}, the unit beside the number is mV, and the hint at the top reads
    {{ says("COM+V") }}. DC alone is not enough: the current functions show it too.
-4. Touch the red probe to the positive point of the signal and the black probe to its negative or ground point.
-5. Read the large number. Its unit is at the top right: mV.
+4. Connect the black probe to the negative or ground point of the signal first, then touch the red probe to the positive point.
+5. Read the large number. Its unit is at the top right: mV. Then lift both probes off the signal.
 
 {{ shot("dmm-millivolts", "DC millivolts: the reading is 123.42 mV. The mV function is highlighted at the bottom right, and the label beside AUTO shows the top of the range in use.") }}
 
@@ -81,10 +81,10 @@ panel, which starts at 25.0 °C for a manual junction. The temperature section e
   function instead, as in {{ ref("dmm-functions/dc-voltage", "DC voltage") }}.
 
 ::: {.callout .try}
-Measure the battery first, on DC volts, with the three checks in
-{{ ref("dmm-first/battery#check", "Measure a battery") }}. Then disconnect the battery, put a 10 kΩ resistor and a 100 Ω resistor in series
-across its terminals, and connect the battery again last. Measure across the 100 Ω resistor only, in millivolts, with the three
-checks of step 3. That is a small share of the battery's voltage. The second reading is a small fraction of the first, and the
+If the meter is showing another function, select DC volts. Measure the battery first, with the three checks in
+{{ ref("dmm-first/battery#check", "Measure a battery") }}. Then lift both probes, disconnect the battery, put a 10 kΩ resistor and a 100 Ω resistor in series
+across its terminals, and connect the battery again last. Lift both probes again, select millivolts with the three checks of step
+3, connect the black lead first and then the red across the 100 Ω resistor only, and read it. That is a small share of the battery's voltage. The second reading is a small fraction of the first, and the
 millivolt range shows its digits. Write down which function you used for each reading.
 :::
 

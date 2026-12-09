@@ -27,8 +27,8 @@ use continuity instead: {{ ref("dmm-functions/continuity-diode", "Continuity and
 3. Press {{ key("F2") }} once, and check the three things before the probes touch the part: the top left shows the zigzag resistor
    symbol, the unit beside the number is Ω, kΩ or MΩ, and the hint at the top reads {{ says("COM+V") }}. The resistance group at the
    bottom is highlighted.
-4. Touch one probe to each end of the part. The order does not matter.
-5. Read the number. Its unit is at the top right.
+4. Connect the black probe to one end of the part first, then touch the red probe to the other end. The order does not matter.
+5. Read the number. Its unit is at the top right. Then lift both probes off the part.
 
 {{ shot("dmm-ohms", "Resistance in kilohms: 10.602 kΩ on this picture.") }}
 

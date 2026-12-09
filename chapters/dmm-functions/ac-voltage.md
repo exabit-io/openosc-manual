@@ -1,4 +1,4 @@
-{#! sources: board:manual.caution_ac; wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/function.cpp; src:include/openosc/measurement/dmm/function.hpp; src:src/ui/components/meter_summary.cpp; release:v0.23.11; src:src/ui/screens/meter_screen.cpp; src:src/measurement/dmm/decoder.cpp; zoyi:specifications (ZT-706S manual, PDF pp35-36; ZT-703S manual, PDF pp35-36); zoyi:voltage; zoyi:measurement; screenshots dmm-ac-volts !#}
+{#! sources: board:observed.ac_volts_leads_open; board:manual.caution_ac; wiki:Multimeter; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/function.cpp; src:include/openosc/measurement/dmm/function.hpp; src:src/ui/components/meter_summary.cpp; release:v0.23.11; src:src/ui/screens/meter_screen.cpp; src:src/measurement/dmm/decoder.cpp; zoyi:specifications (ZT-706S manual, PDF pp35-36; ZT-703S manual, PDF pp35-36); zoyi:voltage; zoyi:measurement; screenshots dmm-ac-volts !#}
 **AC voltage** measures a voltage that keeps changing direction, many times every second. The mains supply in a
 house is AC, and so is the output of many transformers and adapters. "AC" is short for alternating current. The
 reading is still in volts.
@@ -54,9 +54,9 @@ AC voltage it is the steady voltage that heats the same resistor just as much.
 3. Press {{ key("F1") }} until the top left of the screen shows {{ says("AC") }}, the unit beside the number is V, and the hint at the
    top reads {{ says("COM+V") }}. AC alone is not enough: the current functions show it too. Each press moves to the next voltage
    function, so keep pressing if the screen shows DC or a different function.
-4. Touch the probes to the two points of the source. An AC source has no polarity, so either way round gives the
-   same size of reading.
-5. Read the large number. Its unit is at the top right.
+4. Connect the black probe to one point of the source first, then touch the red probe to the other. An AC source has no
+   polarity, so either way round gives the same size of reading.
+5. Read the large number. Its unit is at the top right. Then lift both probes off the source.
 
 {{ shot("dmm-ac-volts", "AC volts: the top left reads AC, and the reading is about 20 V on this picture, with its level in dBm under the digits. Your reading is what your source gives.") }}
 
@@ -67,8 +67,9 @@ this AC reading.
 
 When the meter reports a true RMS reading, it also reports the frequency of the AC signal, and shows it as a small
 line of its own. In the digital view the line sits under the digits. In the analog view the frequency sits under the
-jacks at the top right, with the RMS word before them. The frequency is in hertz (Hz), and a kilohertz value is shown
-in kHz.
+jacks at the top right, with the RMS word before them. The frequency is in hertz (Hz), and a kilohertz value is shown in kHz.
+
+{% if board.observed is defined and board.observed.ac_volts_leads_open is defined %}On one {{ board.label }} running OpenOSC {{ board.observed.on_firmware }}, with both leads in their jacks and their tips touching nothing, the meter showed {{ says(board.observed.ac_volts_leads_open.word_after_ac) }} after AC, {{ says(board.observed.ac_volts_leads_open.frequency_line) }} under the digits, {{ says(board.observed.ac_volts_leads_open.dbm_line) }} at the right, and {{ board.observed.ac_volts_leads_open.reading }} on the {{ says(board.observed.ac_volts_leads_open.range) }} range. That was seen once, and it is not a limit. It does not show whether an AC reading includes a DC part: that is not established yet.{% endif +%}
 
 ### The level in dBm
 
@@ -116,10 +117,11 @@ and AC only (page 23).
   {{ ref("safety/limits", "What the inputs can take") }} before you measure again.
 
 ::: {.callout .try}
-Read the caution above before you start. Unplug the instrument's USB cable first. Select AC volts, as in {{ ref("dmm-functions/ac-voltage", "How to measure") }}, and
+Read the caution above before you start. Unplug the instrument's USB cable first. If the oscilloscope is showing, press
+{{ key("MODE") }} for the multimeter. Select AC volts, as in {{ ref("dmm-functions/ac-voltage", "How to measure") }}, and
 check the three things in it. With a known isolated source whose output is below {{ board.manual.caution_ac }}, the caution level in
-{{ ref("safety/mains", "Mains electricity") }}, and whose frequency is inside the band given in the RMS section above, put the two leads
-on its two terminals, either way round, and read the voltage. Compare the reading with the label, and write the two numbers
+{{ ref("safety/mains", "Mains electricity") }}, and whose frequency is inside the band given in the RMS section above, connect the black lead to one
+terminal first, then the red lead to the other, either way round, and read the voltage. Then lift both leads. Compare the reading with the label, and write the two numbers
 down next to each other. Never use the mains side. If you have no such source, skip this exercise.
 :::
 

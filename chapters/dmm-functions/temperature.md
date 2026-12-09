@@ -25,16 +25,18 @@ or the supplier's data.
 1. Switch the instrument on, and press {{ key("MODE") }} once if the screen shows a waveform grid.
 2. Plug the thermocouple into **COM** and the **V** jack. The probe's own label shows which wire is positive: that wire goes to
    the V side, and the other wire to COM.
-3. Open {{ menu("Measurement", "Thermocouple type") }} with {{ key("MENU") }}, and choose the type that matches your probe.
+3. Press {{ key("MENU") }} briefly to open the Measurement panel. Go down to {{ menu("Measurement", "Thermocouple type") }}, which is on the
+   fourth page (More ↓ at the foot of a page means more rows below); a long press of MENU opens Settings instead. Choose the type
+   that matches your probe.
    The types are B, E, J, K, N, R, S and T. The default is K.
-4. Choose {{ menu("Measurement", "Junction source") }}. The default is **Manual**, with a manual junction of 25.0 °C.
+4. Go down to {{ menu("Measurement", "Junction source") }}, which is on the fifth page, and choose it. The default is **Manual**, with a manual junction of 25.0 °C.
    Set it to the temperature where the probe's wires meet the instrument's leads, between −50.0 °C and 100.0 °C. The
    other two choices, **MCU at startup** and **MCU live**, use the temperature inside the instrument's processor instead.
 5. Press {{ key("F4") }} to close the panel. Then press {{ key("F1") }} to return to the voltage group: the top left reads {{ says("DC") }}
    and the hint reads {{ says("COM+V") }}. Press {{ key("F4") }} until the thermometer symbol appears: the thermocouple is the third
-   press of {{ key("F4") }} in that group, as in {{ ref("dmm-functions/millivolts#third", "The third press") }}. The unit is set in {{ menu("Measurement", "Temp units") }}:
+   press of {{ key("F4") }} in that group, as in {{ ref("dmm-functions/millivolts#third", "The third press") }}. The unit is set in {{ menu("Measurement", "Temp units") }}, on the same fifth page:
    °C or °F.
-6. Touch the tip of the probe to the place you want to measure, and read the number.
+6. Touch the tip of the probe to the place you want to measure, and read the number. Then lift the tip away from it.
 
 These are the thermocouple rows of the Measurement panel. The first picture is page four, and the others are page five.
 
