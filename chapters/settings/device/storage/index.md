@@ -1,3 +1,4 @@
+{#! fingerprint: 827f1e0b1019dc92 !#}
 {#! sources: src:src/ui/settings/information.cpp; src:locales/en.json; src:src/recovery/controller.cpp; README.md (Recovery); src:include/openosc/storage/block_journal.hpp; src:src/storage/block_journal.cpp; release:v0.23.16 !#}
 Storage shows the instrument's own memory for files: the external flash chip, its size in MiB, and its JEDEC
 code, which identifies the chip. Below these is the state of the file system. It reads {{ says("FAT: Mounted") }} when the
