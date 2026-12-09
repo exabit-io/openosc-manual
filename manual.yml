@@ -405,6 +405,8 @@ parts:
         sections:
           - {id: diode, title: "The diode", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "1.6.1", "title": "Diodes", "page": "31"}, {"book": "mims", "title": "The diode", "page": "44"}]}
           - {id: bipolar, title: "The bipolar transistor", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "2.1.1", "title": "First transistor model: current amplifier", "page": "72"}, {"section": "2.2.1", "title": "Transistor switch", "page": "73"}, {"book": "mims", "title": "Bipolar transistors", "page": "48"}]}
+          - {id: led, title: "The light-emitting diode", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "12.5.1", "title": "Indicators and LEDs", "page": "829"}, {"book": "mims", "title": "Light emitting diodes", "page": "66"}]}
+          - {id: light-sensing, title: "Diodes that answer to light", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "12.6.1", "title": "Photodiodes and phototransistors", "page": "841"}, {"book": "mims", "title": "PN junction light detectors", "page": "72"}]}
       - id: chips
         title: Chips as parts
         brief: "Chapter text: chips as parts: inside, packages, leads, inputs and outputs, data sheets."

@@ -129,6 +129,9 @@ Capacitor
 Capacity
 :   How much charge a cell delivers before its voltage falls to a stated end voltage, measured in milliamp-hours (mAh) or amp-hours. It depends on the load. {{ ref("parts/cell", "Cells and batteries") }}
 
+Carrier (infrared)
+:   The frequency at which a remote control switches its infrared light on and off. A receiver listens for one carrier and ignores the rest. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
+
 Cathode
 :   The lead of a diode at the end with the stripe. The name stays with the lead whichever way the diode is connected. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
 
@@ -262,6 +265,9 @@ DC offset (DC component)
 Decompress
 :   Unpacking a compressed file so its original contents come back. {{ ref("files/captures", "Saving waveforms") }}
 
+Demodulator
+:   The part of an infrared receiver that takes the burst out of the carrier, so that the output follows the remote control's bursts. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
+
 Die
 :   The small square of silicon inside a chip's package, on which its parts are made. {{ ref("chips/inside", "What is inside a chip") }}
 
@@ -372,6 +378,9 @@ Flux
 Floating
 :   Said of an input that nothing drives or holds. It is neither high nor low, and its level can change from one moment to the next. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
 
+Forward current
+:   The current through a diode or an LED in the direction it lets pass. {{ ref("semiconductors/led", "The light-emitting diode") }}
+
 Forward voltage
 :   The voltage a diode needs across it in order to conduct, with the current passing the way the diode allows. {{ ref("semiconductors/diode", "The diode") }}
 
@@ -439,6 +448,9 @@ Inductance
 Inductor
 :   Another name for a coil. {{ ref("parts/coil", "The coil") }}
 
+Infrared receiver
+:   A module with a photodiode, an amplifier and a demodulator in one case. Its output is low while a burst of a remote control's carrier arrives, and high between bursts. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
+
 Inner resistance
 :   The resistance inside a source, which the current passes through whatever you connect to it. It is why a battery's voltage sags when it delivers a large current. {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
 
@@ -490,6 +502,9 @@ Lead 1
 
 Lead frame
 :   The metal strip inside a package that carries a chip's die and joins its bond wires to the leads. {{ ref("chips/inside", "What is inside a chip") }}
+
+LED
+:   A light-emitting diode: a diode that gives light when current passes through it in its forward direction. {{ ref("semiconductors/led", "The light-emitting diode") }}
 
 Linear
 :   A taper in which the wiper's resistance changes in step with the turn of the knob. The kit's potentiometer is linear. {{ ref("parts/potentiometer", "The potentiometer") }}
@@ -656,6 +671,12 @@ Plated hole
 {% endif %}
 Polarity
 :   The direction of a difference: which of two points is the higher. Reverse the leads of a voltage reading and the size stays the same while the sign changes. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+Photodiode
+:   A diode whose junction is open to light, so that the light gives it a current which rises with the light. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
+
+Phototransistor
+:   A transistor with a light-sensitive junction, which gives a collector current set by the light. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
+
 Pico
 :   The prefix p, 10⁻¹², a millionth of a millionth: 1 pF is a millionth of a millionth of a farad. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
