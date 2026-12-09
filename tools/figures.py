@@ -696,6 +696,267 @@ DRAWINGS.update({"wire-kinds": wire_kinds, "chip-codes": chip_codes, "ceramic-co
                  "electrolytic-marks": electrolytic_marks, "battery-clip": battery_clip, "breadboard-holes": breadboard_holes})
 
 
+# ---- edition B --------------------------------------------------------------------------------------------
+
+def _kit_texts(**refs):
+    parts = _parts_values()
+    return {name: parts[part]["text"] for name, part in refs.items()}
+
+
+def series_pair(ex):
+    def build(d, elm, c):
+        t = _kit_texts(BT1="bt-9v", R1="r-1k", R2="r-10k")
+        source = c.cell(d, elm, t, "up", 6, plus="end")
+        d += elm.Line().right().length(3)
+        d += elm.Resistor().down().label(c.label(t, "R1"))
+        d += elm.Dot()
+        d += elm.Resistor().down().label(c.label(t, "R2"))
+        d += elm.Line().left().tox(source.start)
+    return _schematic(build)[0]
+
+
+def parallel_pair(ex):
+    def build(d, elm, c):
+        t = _kit_texts(BT1="bt-9v", R1="r-1k", R2="r-10k")
+        source = c.cell(d, elm, t, "up", 4, plus="end")
+        d += elm.Line().right().length(3)
+        d += (a := elm.Dot())
+        d += elm.Resistor().down().length(4).label(c.label(t, "R1"))
+        d += (b := elm.Dot())
+        d += elm.Line().left().tox(source.start)
+        d += elm.Line().at(a.center).right().length(3)
+        d += elm.Resistor().down().length(4).label(c.label(t, "R2"))
+        d += elm.Line().left().tox(b.center)
+    return _schematic(build)[0]
+
+
+def kvl_loop(ex):
+    """The series pair with the meter's leads across each resistor in turn."""
+    def build(d, elm, c):
+        t = _kit_texts(BT1="bt-9v", R1="r-1k", R2="r-10k")
+        source = c.cell(d, elm, t, "up", 6, plus="end")
+        d += elm.Line().right().length(3)
+        d += (top := elm.Dot())
+        d += elm.Resistor().down().label(c.label(t, "R1"))
+        d += (mid := elm.Dot())
+        d += elm.Resistor().down().label(c.label(t, "R2"))
+        d += (bottom := elm.Dot())
+        d += elm.Line().left().tox(source.start)
+        for at, name, colour in ((top.center, "a", c.RED), (mid.center, "b", c.INK), (bottom.center, "c", c.INK)):
+            d += elm.Line().at(at).right().length(2)
+            c.tap(d, elm, f"point {name}", "right", colour)
+    return _schematic(build)[0]
+
+
+def kcl_joint(ex):
+    def build(d, elm, c):
+        t = _kit_texts(BT1="bt-9v", R1="r-1k", R2="r-10k", R3="r-10k")
+        source = c.cell(d, elm, t, "up", 4, plus="end")
+        d += elm.Line().right().length(1)
+        d += elm.Resistor().right().label(c.label(t, "R1"))
+        d += (j := elm.Dot().label("joint", "top"))
+        d += elm.Resistor().down().length(4).label(c.label(t, "R2"))
+        d += (b := elm.Dot())
+        d += elm.Line().left().tox(source.start)
+        d += elm.Line().at(j.center).right().length(3)
+        d += elm.Resistor().down().length(4).label(c.label(t, "R3"))
+        d += elm.Line().left().tox(b.center)
+    return _schematic(build)[0]
+
+
+def ladder_two_node(ex):
+    def build(d, elm, c):
+        t = _kit_texts(BT1="bt-9v", R1="r-1k", R2="r-10k", R3="r-10k", R4="r-10k")
+        source = c.cell(d, elm, t, "up", 4, plus="end")
+        d += elm.Line().right().length(1)
+        d += elm.Resistor().right().label(c.label(t, "R1"))
+        d += (a := elm.Dot().label("A", "top"))
+        d += elm.Resistor().down().length(4).label(c.label(t, "R2"))
+        d += (g := elm.Dot())
+        d += elm.Line().left().tox(source.start)
+        d += elm.Resistor().at(a.center).right().label(c.label(t, "R3"))
+        d += (b := elm.Dot().label("B", "top"))
+        d += elm.Resistor().down().length(4).label(c.label(t, "R4"))
+        d += elm.Line().left().tox(g.center)
+        d += elm.Ground().at(g.center)
+    return _schematic(build)[0]
+
+
+def loaded_divider_fig(ex):
+    def build(d, elm, c):
+        t = _kit_texts(BT1="bt-9v", R1="r-10k", R2="r-10k")
+        source = c.cell(d, elm, t, "up", 6, plus="end")
+        d += elm.Line().right().length(3)
+        d += elm.Resistor().down().label(c.label(t, "R1"))
+        d += (mid := elm.Dot())
+        d += elm.Resistor().down().label(c.label(t, "R2"))
+        d += (bottom := elm.Dot())
+        d += elm.Line().left().tox(source.start)
+        d += elm.Line().at(mid.center).right().length(3)
+        d += elm.Resistor().down().label("RL\nthe load", "bottom")
+        d += elm.Line().left().tox(bottom.center)
+    return _schematic(build)[0]
+
+
+def thevenin_equivalent(ex):
+    def build(d, elm, c):
+        x = ex["loaded-divider"]
+        source = c.cell(d, elm, {"BT1": x["thevenin_v"]}, "up", 4, plus="end", text=f"source\n{x['thevenin_v']}")
+        d += elm.Line().right().length(1)
+        d += elm.Resistor().right().label(f"its resistance\n{x['thevenin_r']}")
+        d += elm.Line().right().length(1)
+        d += (out := elm.Dot(open=True).label("output", "right"))
+        d += elm.Gap().down().length(4)
+        d += elm.Dot(open=True).label("ground", "right")
+        d += elm.Line().left().tox(source.start)
+    return _schematic(build)[0]
+
+
+def source_load_fig(ex):
+    def build(d, elm, c):
+        t = _kit_texts(BT1="bt-9v", R1="r-1k")
+        source = c.cell(d, elm, t, "up", 4, plus="end")
+        d += elm.Line().right().length(1)
+        d += elm.Resistor().right().label(c.label(t, "R1") + "\nstands for the\nsource's own")
+        d += (a := elm.Dot())
+        d += elm.Resistor().down().length(4).label("RL\nthe load", "bottom")
+        d += (b := elm.Dot())
+        d += elm.Line().left().tox(source.start)
+        d += elm.Line().at(a.center).right().length(2)
+        c.tap(d, elm, "red lead", "right", c.RED)
+        d += elm.Line().at(b.center).right().length(2)
+        c.tap(d, elm, "black lead", "right")
+    return _schematic(build)[0]
+
+
+def current_flow(ex):
+    """Charge in a wire: electrons drifting one way, the conventional current drawn the other way."""
+    w, h = 600, 200
+    body = [f'<rect x="40" y="70" width="520" height="50" rx="25" fill="#e8c9a0" stroke="{INK}" stroke-width="1.2"/>',
+            text(300, 60, "a wire", size=11, fill=MUTED)]
+    for i in range(12):
+        x = 70 + i * 40
+        body.append(f'<circle cx="{x}" cy="{95 + (6 if i % 2 else -6)}" r="6" fill="{BLUE}"/>')
+        body.append(text(x, 99 + (6 if i % 2 else -6), "−", size=10, fill="#ffffff"))
+    body.append(path([(520, 150), (80, 150)], BLUE, 2))
+    body.append(f'<path d="M80,150 l12,-6 v12 z" fill="{BLUE}"/>')
+    body.append(text(300, 168, "the electrons drift this way, from minus to plus", size=10.5, fill=BLUE))
+    body.append(path([(80, 34), (520, 34)], RED, 2))
+    body.append(f'<path d="M520,34 l-12,-6 v12 z" fill="{RED}"/>')
+    body.append(text(300, 26, "current is drawn this way, from plus to minus: the convention", size=10.5, fill=RED))
+    body.append(text(30, 99, "+", size=16, weight=700))
+    body.append(text(572, 99, "−", size=16, weight=700))
+    return frame(w, h, body)
+
+
+def power_curve(ex):
+    """Heat in one resistor against the current through it, P = I² × R, for 1 kΩ, up to the battery's current."""
+    a = ex["ohm-loop"]
+    r = a["volts_value"] / a["current_value"]
+    imax = a["current_value"]
+    pmax = imax * imax * r
+    w, h, left, top, pw, ph = 560, 300, 80, 20, 430, 220
+    body = [line(left, top + ph, left + pw, top + ph), line(left, top, left, top + ph)]
+    for k in range(0, 4):
+        x = left + pw * k / 3
+        body.append(line(x, top + ph, x, top + ph + 5))
+        body.append(text(x, top + ph + 18, eng(imax * k / 3, "A"), size=10))
+        y = top + ph * (1 - k / 3)
+        body.append(line(left - 5, y, left, y))
+        body.append(text(left - 8, y + 4, eng(pmax * k / 3, "W"), size=10, anchor="end"))
+    pts = [(left + pw * s, top + ph * (1 - s * s)) for s in [i / 100 for i in range(101)]]
+    body.append(path(pts, RED, 2.2))
+    body.append(text(left + pw * 0.45, top + ph * 0.45, f"{a['ohms']}: twice the current, four times the heat", size=10,
+                     anchor="end", fill=MUTED))
+    body.append(text(left + pw / 2, h - 8, "current through the resistor", size=10.5))
+    body.append(vertical(18, top + ph / 2, "heat in it"))
+    return frame(w, h, body)
+
+
+def dc_ac(ex):
+    """A steady voltage beside an alternating one, and a wave standing on a steady part: computed shapes."""
+    w, h = 660, 220
+    body = []
+    panels = [("direct: one direction", lambda s: 0.6), ("alternating: both directions", lambda s: 0.8 * math.sin(2 * math.pi * 2 * s)),
+              ("a wave on a steady part", lambda s: 0.45 + 0.35 * math.sin(2 * math.pi * 2 * s))]
+    for k, (name, fn) in enumerate(panels):
+        x0, y0, pw, ph = 20 + k * 215, 30, 190, 150
+        zero = y0 + ph / 2
+        body.append(line(x0, zero, x0 + pw, zero, RULE, 1))
+        body.append(text(x0 - 4, zero + 4, "0", size=9, anchor="end", fill=MUTED))
+        pts = [(x0 + pw * s, zero - (ph / 2) * fn(s)) for s in [i / 200 for i in range(201)]]
+        body.append(path(pts, BLUE, 2))
+        body.append(text(x0 + pw / 2, y0 + ph + 26, name, size=10.5))
+    body.append(text(w / 2, 16, "voltage against time; drawn from formulas, not measured", size=10, fill=MUTED))
+    return frame(w, h, body)
+
+
+def wave_numbers(ex):
+    """A sine with its period, peak, peak to peak and RMS marked, from wave-sine."""
+    x = ex["wave-sine"]
+    w, h, left, top, pw, ph = 600, 300, 70, 30, 470, 220
+    zero = top + ph / 2
+    amp = ph * 0.4
+    body = [line(left, zero, left + pw, zero, RULE, 1), line(left, top, left, top + ph, INK, 1.2)]
+    pts = [(left + pw * s, zero - amp * math.sin(2 * math.pi * 1.5 * s)) for s in [i / 300 for i in range(301)]]
+    body.append(path(pts, BLUE, 2.2))
+    peak_y, low_y, rms_y = zero - amp, zero + amp, zero - amp / math.sqrt(2)
+    body.append(line(left, peak_y, left + pw, peak_y, MUTED, 1, "4 3"))
+    body.append(line(left, low_y, left + pw, low_y, MUTED, 1, "4 3"))
+    body.append(line(left, rms_y, left + pw * 0.95, rms_y, RED, 1, "2 3"))
+    body.append(text(left + pw + 4, peak_y + 4, f"peak {x['peak']}", size=10, anchor="start"))
+    body.append(text(left + pw * 0.95 + 4, rms_y + 4, f"RMS {x['rms']}", size=10, anchor="start", fill=RED))
+    xp = left + pw * (0.75 / 1.5) / 1.0
+    body.append(line(left + pw * 0.08, peak_y, left + pw * 0.08, low_y, INK, 1))
+    body.append(text(left + pw * 0.08 + 4, zero + 18, f"peak to peak {x['peak_to_peak']}", size=10, anchor="start"))
+    p0, p1 = left + pw * (1 / 6), left + pw * (1 / 6 + 2 / 3)
+    body.append(line(p0, top + 8, p1, top + 8, INK, 1))
+    body.append(text((p0 + p1) / 2, top + 2, f"one period, {x['period']}: {x['frequency']}", size=10))
+    body.append(text(left - 6, zero + 4, "0", size=10, anchor="end"))
+    body.append(text(w / 2, h - 6, "a sine of 1 V peak at 1 kHz: an illustration, drawn from its formula", size=10, fill=MUTED))
+    return frame(w, h, body)
+
+
+def pulse_numbers(ex):
+    """A pulse train with its width, period and duty, and one edge between a tenth and nine tenths, from wave-square."""
+    x = ex["wave-square"]
+    w, h, left, top, pw, ph = 660, 300, 110, 40, 520, 180
+    low, high = top + ph, top
+    period = pw / 2.2
+    width = period * 0.25
+    edge = width * 0.18
+    pts = [(left, low)]
+    for k in range(3):
+        s = left + k * period + 20
+        if s + width > left + pw:
+            break
+        pts += [(s, low), (s + edge, high), (s + width, high), (s + width + edge, low)]
+    pts.append((left + pw, low))
+    body = [path(pts, BLUE, 2.2), line(left, low, left + pw, low, RULE, 1)]
+    s = left + 20
+    t10, t90 = low - 0.1 * ph, low - 0.9 * ph
+    body.append(line(s - 30, t10, s + edge + 6, t10, RED, 1, "3 3"))
+    body.append(line(s - 30, t90, s + edge + 6, t90, RED, 1, "3 3"))
+    body.append(text(s - 34, t10 + 4, "a tenth", size=9.5, anchor="end", fill=RED))
+    body.append(text(s - 34, t90 + 4, "nine tenths", size=9.5, anchor="end", fill=RED))
+    body.append(text(s + edge / 2, top + ph + 30, "rise time", size=10, fill=RED))
+    body.append(line(s, top - 12, s + width, top - 12, INK, 1))
+    body.append(text(s + width / 2, top - 18, "width", size=10))
+    body.append(line(s, top + ph + 48, s + period, top + ph + 48, INK, 1))
+    body.append(text(s + period / 2, top + ph + 64, f"one period, {x['period']}", size=10))
+    body.append(text(w - 10, 18, f"duty = width ÷ period: {x['duty']} here; the average is {x['average']} for a high of {x['high']}",
+                     size=10.5, anchor="end"))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({
+    "series-pair": series_pair, "parallel-pair": parallel_pair, "kvl-loop": kvl_loop, "kcl-joint": kcl_joint,
+    "ladder-two-node": ladder_two_node, "loaded-divider": loaded_divider_fig, "thevenin-equivalent": thevenin_equivalent,
+    "source-load": source_load_fig, "current-flow": current_flow, "power-curve": power_curve, "dc-ac": dc_ac,
+    "wave-numbers": wave_numbers, "pulse-numbers": pulse_numbers,
+})
+
+
 def placeholder(ident):
     w, h = 560, 120
     body = [f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="{WASH}" stroke="{RED}" stroke-width="1.5" '

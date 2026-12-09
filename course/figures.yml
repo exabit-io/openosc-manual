@@ -33,3 +33,16 @@ figures:
   sound-pair: {alt: "A round buzzer, a speaker with its cone and a small microphone capsule, drawn, beside the symbols of each."}
   battery-clip: {alt: "A 9 V battery with its snap-on clip. The clip's red wire goes into the long rail of a breadboard used as +9 V, and its black wire into the rail used as ground."}
   breadboard-holes: {alt: "A breadboard seen from above. Coloured lines join the holes that are joined inside it: short runs of five holes on each side of the centre gap, and the long rails along both edges, one of them split in the middle as on some boards."}
+  series-pair: {alt: "A 9 V battery with a 1 kΩ and a 10 kΩ resistor one after the other in a single loop."}
+  parallel-pair: {alt: "A 9 V battery with a 1 kΩ and a 10 kΩ resistor side by side, each joined across the battery."}
+  kvl-loop: {alt: "A 9 V battery with a 1 kΩ and a 10 kΩ resistor in series, and three points named a, b and c: the top of the chain, the point between the resistors, and the bottom."}
+  kcl-joint: {alt: "A 9 V battery feeding a 1 kΩ resistor into a joint, from which two 10 kΩ resistors go down to the battery's minus side."}
+  ladder-two-node: {alt: "A 9 V battery, a 1 kΩ resistor to node A, a 10 kΩ resistor from A to ground, a 10 kΩ resistor from A to node B, and a 10 kΩ resistor from B to ground."}
+  loaded-divider: {alt: "Two 10 kΩ resistors in a chain across a 9 V battery, with a load resistor joined from the point between them to the battery's minus side."}
+  thevenin-equivalent: {alt: "One source of 4.5 V in series with one resistance of 5 kΩ, ending at two open circles named output and ground: what the loaded divider behaves as."}
+  source-load: {alt: "A 9 V battery with a 1 kΩ resistor in series, standing for the source's own resistance, and a load resistor across the output, with the meter's leads across the load."}
+  current-flow: {alt: "A wire with electrons drawn along it. An arrow below shows the electrons drifting from minus to plus; an arrow above shows current drawn from plus to minus, the convention."}
+  power-curve: {alt: "A curve of the heat in a 1 kΩ resistor against the current through it, rising ever more steeply: twice the current makes four times the heat. Computed."}
+  dc-ac: {alt: "Three small graphs of voltage against time: a flat line above zero for direct current, a sine crossing zero for alternating current, and a sine standing on a steady part above zero. Drawn from formulas."}
+  wave-numbers: {alt: "A sine wave with dashed lines at its highest and lowest points, its peak and its peak to peak marked, a dotted line at its RMS level, and one period marked along the top. Drawn from its formula."}
+  pulse-numbers: {alt: "A train of rectangular pulses with sloped edges. One pulse has its width marked, one period is marked below, and its rising edge has dashed lines at a tenth and nine tenths of its height for the rise time."}
