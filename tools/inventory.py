@@ -174,6 +174,18 @@ def private_panels():
     return found
 
 
+def settings_rows_per_page():
+    """How many rows one page of a Settings list shows: the last number of the page that the firmware's Settings
+    view builds (`const PropertyRows page{firstY, 24, 22, 4};`). A property panel has no such fixed number: it
+    shows three, four or five rows, by the notice above them."""
+    source = (openosc.root() / "src/ui/settings/view.cpp").read_text()
+    found = re.search(r"PropertyRows\s+page\{[^{}]*,\s*(\d+)\s*\}", source)
+    if not found:
+        raise SystemExit("inventory: src/ui/settings/view.cpp no longer builds its page as PropertyRows page{..., rows}: "
+                         "read it and correct settings_rows_per_page()")
+    return int(found.group(1))
+
+
 def panel_rows(panels, features):
     """One entry per row of every panel. A Settings row takes the id of its feature; any other row is
     <panel id>/<its text id, or its label>."""
@@ -181,7 +193,7 @@ def panel_rows(panels, features):
     by_path = {tuple(feature["path"]): feature["id"] for feature in features}
     rows = {}
     for panel in panels:
-        for row in panel["rows"]:
+        for index, row in enumerate(panel["rows"]):
             if panel["id"] == "settings":
                 ident = by_path.get((*panel["variant"].split(" / "), row["name"]))
                 if ident is None:
@@ -193,6 +205,10 @@ def panel_rows(panels, features):
             entry = rows.setdefault(ident, {"id": ident, "label": row["name"], "panel": panel["id"], "title": panel["title"],
                                             "kind": row["kind"], "options": [], "variants": []})
             entry["options"] += [option for option in row.get("options", []) if option not in entry["options"]]
+            # Where the row stands in its list, once per variant of the panel: how many rows are above it, and
+            # the name of the one just above (row_number() and row_after() in the templates).
+            entry.setdefault("places", []).append(
+                {"variant": panel["variant"], "index": index, "after": panel["rows"][index - 1]["name"] if index else None})
             if panel["id"] == "settings" or panel.get("defaults"):
                 entry["default"] = row["value"]  # as a new instrument shows it
             elif panel["variant"]:
@@ -246,7 +262,7 @@ def build(board):
                  "panels": panels, "rows": panel_rows(panels, features), "unwalked": unwalked(),
                  "private_panels": private_panels(),
                  # Limits of the firmware that no row shows (panels_dump.cpp): constant("voltage_warning.min_volts").
-                 "constants": constants}
+                 "constants": {**constants, "settings.rows_per_page": settings_rows_per_page()}}
     (out / "inventory.json").write_text(json.dumps(inventory, indent=1) + "\n")
     return inventory
 

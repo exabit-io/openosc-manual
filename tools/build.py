@@ -286,6 +286,8 @@ class Book:
             # Rows of the firmware's panels, read by tools/inventory.py: what a row offers is printed, not typed.
             "choices": self.choices, "default": self.default, "panel": self.panel, "settings_tree": self.settings_tree,
             "constant": self.constant, "panels_elsewhere": self.panels_elsewhere,
+            # Where a row stands in its list, counted in the firmware's own list.
+            "row_number": self.row_number, "row_after": self.row_after, "row_page": self.row_page,
         }
 
     # ---- what a section can call ----------------------------------------------------------------
@@ -469,6 +471,52 @@ class Book:
             fail(f"constant({name!r}): the inventory has " + (", ".join(sorted(constants)) or "none")
                  + "; add it to tools/inventory/panels_dump.cpp, read from the firmware's header")
         return constants[name]
+
+    ORDINALS = ("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth "
+                "fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth twenty-first twenty-second "
+                "twenty-third twenty-fourth twenty-fifth twenty-sixth twenty-seventh twenty-eighth twenty-ninth "
+                "thirtieth").split()
+
+    def _row_places(self, ident, asked, what):
+        """Where a row stands in its list: the one value of `what` ("index": how many rows are above it; "after":
+        the name of the row just above) that holds in every variant of its panel. The build stops when there is
+        more than one, as for a decoder row whose neighbours depend on the protocol."""
+        rows = self.inventory()["rows"]
+        if ident not in rows:
+            fail(f"{asked}({ident!r}): the inventory has no such row. Row ids: tools/inventory.py --board "
+                 f"{self.board['id']} --print")
+        values = {place[what] for place in rows[ident].get("places", [])}
+        if len(values) != 1:
+            fail(f"{self.current_file}: {asked}({ident!r}): the row has {len(values)} different answers, by the choice made "
+                 f"in another row ({', '.join(sorted(map(str, values)))}). Say where it is in words that hold for the case "
+                 "you describe")
+        return next(iter(values))
+
+    def row_number(self, ident):
+        """Which row of its list a row is, as a word: {{ row_number("panel/meter/measurement/meter-session-log") }}
+        prints "fifteenth". Counted in the firmware's own list, so a release that moves the row moves the word."""
+        index = self._row_places(ident, "row_number", "index")
+        if index >= len(self.ORDINALS):
+            fail(f"row_number({ident!r}): row {index + 1} is further down than the build has words for")
+        return self.ORDINALS[index]
+
+    def row_after(self, ident):
+        """The name of the row just above a row, as the screen shows it: "go down past {{ says(row_after(...)) }}"."""
+        after = self._row_places(ident, "row_after", "after")
+        if after is None:
+            fail(f"{self.current_file}: row_after({ident!r}): it is the first row of its list")
+        return after
+
+    def row_page(self, ident):
+        """Which page of a Settings list a row is on, as a word. Only for rows of Settings: a page there always
+        shows the same number of rows (read from the firmware). A panel shows three, four or five rows by what
+        stands above them, so for a panel's row use row_number() and row_after()."""
+        row = self.inventory()["rows"].get(ident)
+        if row is not None and row["panel"] != "settings":
+            fail(f"{self.current_file}: row_page({ident!r}): a panel's page has no fixed number of rows; use "
+                 "row_number() and row_after()")
+        index = self._row_places(ident, "row_page", "index")
+        return self.ORDINALS[index // self.constant("settings.rows_per_page")]
 
     def panels_elsewhere(self):
         """The panels that the menu map's trees do not show, each with the sections that describe it, as a

@@ -91,6 +91,9 @@ class Checker:
                 yield str(node)
 
         self.screen = set(leaves(catalogue)) | set(map(str, self.board.get("screen_words", [])))
+        # A message of several lines ("No baud rate: too few clean edges\nCapture more characters ...") is
+        # quoted a line at a time: each of its lines is a text of the screen.
+        self.screen |= {line for text in list(self.screen) if "\n" in text for line in text.split("\n") if line.strip()}
         # Texts the firmware prints that are not in the catalogue (Recovery, status words, measurement tags)
         # are string literals in its source: a says() that matches one exactly is at least a text the
         # firmware has. Where and when it appears is still the reviewer's to check.
