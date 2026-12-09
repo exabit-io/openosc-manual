@@ -1,5 +1,6 @@
-{#! sources: circuits/circuits.yml (rc-highpass); tools/circuits.py (rc-highpass facts); book: The Art of Electronics, third edition, cited through book() and read for the citation, nothing copied; this manual: scope-bode/run, scope-controls/vertical, scope-trigger/edge, generator/waveforms, generator/background, scope-controls/horizontal, scope-measure/cursors, scope-measure/readouts, scope-first/auto-setup, scope-first/probe, dmm-functions/dc-voltage, generator/level-dac, generator/level-module !#}
+{#! sources: circuits/circuits.yml (rc-highpass); tools/circuits.py (rc-highpass facts); course/examples.yml (gen-r1: the generator's level over R1); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: scope-bode/run, scope-controls/vertical, scope-trigger/edge, generator/waveforms, generator/background, scope-controls/horizontal, scope-measure/cursors, scope-measure/readouts, scope-first/auto-setup, scope-first/probe, dmm-functions/dc-voltage, generator/level-dac, generator/level-module !#}
 {% set c = circuits["rc-highpass"].facts %}
+{% set g = ex("gen-r1") %}
 A high-pass filter is the low-pass filter turned round. It lets quick changes through and holds back slow ones,
 so a steady level does not come through at all.
 
@@ -12,7 +13,7 @@ looks like after a filter has passed it.
 
 {{ bom("rc-highpass") }}
 
-You also need both probes.
+You also need both probes, and two clip leads from {{ ref("bench/kit", "What to buy") }}. {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held.
 
 ### Build it
 
@@ -28,6 +29,8 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 5. Check every wire against the drawing.
 6. Last, connect the generator's signal lead to the point marked GEN, as in
    {{ ref("practice/building#generator", "How to build a circuit") }}.
+
+The generator's level over R1 is {{ g.current }} for each volt of it.
 
 ### Measure it at three frequencies
 
@@ -85,8 +88,7 @@ A sharp edge makes the filter's output spike and then die away.
 1. Set the generator to a sine wave of {{ c.tenth }}, as in
    {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on.
 2. Set both channels to DC coupling, as in {{ ref("scope-controls/vertical", "Open the channel panel") }}.
-3. Compare them. {% if board.id == "zt703s" %}On the ZT-703S, channel 1 should sit above zero, because the wave has
-   a steady part, while channel 2 should be centred on zero.
+3. Compare them. {% if board.id == "zt703s" %}On the ZT-703S we have not measured the steady part of the wave, so compare the two channels as they appear on the screen.
    {% else %}Channel 1 should stand on the zero line and not go below it, and channel 2 should be centred on zero:
    the capacitor does not pass the steady part.
 
@@ -104,9 +106,9 @@ A sharp edge makes the filter's output spike and then die away.
 
 ### When it goes wrong
 
-Before you move a wire or a part below, unclip the generator's signal lead, then drain C1: hold a {{ c.drain_r }}
-resistor across it for at least {{ c.drain_wait }}. If the oscilloscope is showing, press {{ key("MODE") }} for the
-multimeter, and check with DC volts that C1 reads close to 0 V. Lift the meter leads and take the drain resistor off,
+Before you move a wire or a part below, unclip the generator's signal lead, then drain C1: push a {{ c.drain_r }}
+resistor into the two rows that C1's legs are in, and leave it there for at least {{ c.drain_wait }}. If the oscilloscope is showing, press {{ key("MODE") }} for the
+multimeter, and check with DC volts, with the leads held as above, that C1 reads close to 0 V. Lift the meter leads and take the drain resistor off,
 and only then make the change. When you have made it, check the circuit against the drawing, connect the signal lead
 last, and press {{ key("MODE") }} to go back to the scope. The steps are in {{ ref("bench/safe", "Stay safe while you build") }}.
 

@@ -304,7 +304,8 @@ def coil_switch(v, entry):
     return {"r_series": eng(r, "Ω"), "coil_l": eng(l, "H"), "coil_r": eng(rc, "Ω"), "on_current": eng(on, "A"),
             "duty": f"{100 * duty:.1f} %", "heat": eng(on * on * r * duty, "W"), "heat_rating": eng(entry["rating"], "W"),
             "drain_on": eng(on * entry["rds_on"], "V"), "tau_on": eng(l / (r + rc), "s"), "tau_off": eng(tau_off, "s"),
-            "five_tau_off": eng(5 * tau_off, "s"), "off_time": eng(off_time, "s"), "margin": f"{off_time / (5 * tau_off):.1f}",
+            "five_tau_off": eng(5 * tau_off, "s"), "off_time": eng(off_time, "s"), "on_time": eng(0.693 * (v["A"] + v["B"]) * v["C"], "s"),
+            "margin": f"{off_time / (5 * tau_off):.1f}",
             "min_coil_r": eng(5 * l / off_time, "Ω"), "no_resistor_current": eng(vs / rc, "A"),
             "clamp": eng(vs + entry["vf"], "V"), "reversed_current": eng(vs / r, "A"),
             "average_low": eng((1 - duty) * vs, "V"), "average_high": eng((1 - duty) * (vs + entry["vf"]), "V")}
@@ -325,12 +326,38 @@ def comparator_levels(v, entry):
             "gap": f"{vh_lo - vl_hi:.2f} V to {vh_hi - vl_lo:.2f} V"}
 
 
+def gain_ratio(v, entry):
+    """A gain set by two resistors, as a ratio and in decibels, with the band their tolerance allows."""
+    g, tol = v["A"] / v["B"], entry["tolerance"]
+    low, high = g * (1 - tol) / (1 + tol), g * (1 + tol) / (1 - tol)
+    return {"gain": f"{g:.1f}", "gain_db": f"{20 * math.log10(g):.1f} dB", "gain_low": f"{low:.2f}", "gain_high": f"{high:.2f}",
+            "tolerance": f"{100 * tol:g} %"}
+
+
+def coil_step(v, entry):
+    """power/switching: the 555's own output switching the coil and R in series to the common, the 1N5817 a catch
+    diode from the common to the output. The output's high level sits below the supply by a drop the NE555 sheet gives
+    only at 100 mA (voh_5v and voh_15v: 1.7 V typical at both); a 555's output is not a resistance, so at the loop's few
+    milliamperes the drop is somewhere between none and that: every level is a range. The coil's resistance is
+    parts.yml's typical; the duty is the astable's own."""
+    r = v["R"] + v["L_resistance"]
+    hi, lo = v["V"] / r, (v["V"] - entry["drop"]) / r
+    duty = (v["A"] + v["B"]) / (v["A"] + 2 * v["B"])
+    rng = lambda a, b, unit: f"{eng(a, unit)} to {eng(b, unit)}"
+    return {"volts": eng(v["V"], "V"), "coil_l": eng(v["L"], "H"), "coil_ohms": eng(v["L_resistance"], "Ω"),
+            "series_ohms": eng(v["R"], "Ω"), "drop": eng(entry["drop"], "V"), "tau": eng(v["L"] / r, "s"),
+            "end_current": rng(lo, hi, "A"), "end_voltage": rng(lo * v["R"], hi * v["R"], "V"),
+            "level_63": rng(0.632 * lo * v["R"], 0.632 * hi * v["R"], "V"),
+            "duty": f"{100 * duty:.1f} %", "r_heat_avg": eng(hi * hi * v["R"] * duty, "W"), "r_rating": eng(entry["rating"], "W"),
+            "average": rng(duty * lo * v["R"], duty * hi * v["R"], "V")}
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
          "sketch_time": sketch_time, "datasheet": datasheet,
-         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels}
+         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step}
 
 
 def load(parts):

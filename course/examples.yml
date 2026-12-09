@@ -125,3 +125,11 @@ examples:
   # switching/comparator on the 78L05's 5 V (ds-mc78l05a vo typical): the output's swing from ds-lm358 vout_high_max
   # (1.5 V below V+) and vout_low_max (20 mV); the input range from vcm_rec (V+ less 2 V).
   comparator-levels: {kind: comparator_levels, parts: {S: r-10k, P: rv-10k, T: r-10k, U: r-10k, W: r-10k, F: r-100k}, supply: 5.0, drop_max: 1.5, vol_max: 0.02, vcm_drop: 2.0}
+  # power/charging: a kit resistor on a 5 V supply (a USB power bank's printed output, nominal).
+  load-220:        {kind: ohm, parts: {R: r-220}, given: {V: 5.0}}
+  # switching/amplifier: the gain the two resistors set, with the band of their 1 % tolerance (parts.yml's pack note).
+  amp-gain:        {kind: gain_ratio, parts: {A: r-4k7, B: r-1k}, tolerance: 0.01}
+  # power/switching: the 555's output as the switch, the coil and R to the common, the 1N5817 as the catch diode.
+  # drop: the output's high level below the supply, 1.7 V typical at 100 mA (ds-ne555 voh_5v, voh_15v), the most it
+  # can be at the loop's smaller current; the 555's timing parts of practice/timer-astable for the duty.
+  coil-step:       {kind: coil_step, parts: {V: bt-9v, L: l-1m, R: r-1k, A: r-10k, B: r-47k, C: c-10n}, drop: 1.7, rating: 0.25}
