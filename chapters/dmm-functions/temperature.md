@@ -26,7 +26,7 @@ or the supplier's data.
 2. Plug the thermocouple into **COM** and the **V** jack. The probe's own label shows which wire is positive: that wire goes to
    the V side, and the other wire to COM.
 3. Press {{ key("MENU") }} briefly to open the Measurement panel. Go down to {{ menu("Measurement", "Thermocouple type") }}, which is on the
-   fourth page (More ↓ at the foot of a page means more rows below); a long press of MENU opens Settings instead. Choose the type
+   fourth page (More ↓ at the foot of a page means more rows below); a long press of {{ key("MENU") }} opens Settings instead. Choose the type
    that matches your probe.
    The types are B, E, J, K, N, R, S and T. The default is K.
 4. Go down to {{ menu("Measurement", "Junction source") }}, which is on the fifth page, and choose it. The default is **Manual**, with a manual junction of 25.0 °C.

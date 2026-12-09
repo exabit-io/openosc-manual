@@ -56,7 +56,7 @@ measurement inputs.
 
 The session log is the **Session log** row of the Measurement list. To reach it, press {{ key("MENU") }} briefly to open the list,
 and go down past **CSV logging**: Session log is the row after it, on the fourth page (More ↓ at the foot of a page means more
-rows below). A long press of MENU opens Settings instead. It records in the background
+rows below). A long press of {{ key("MENU") }} opens Settings instead. It records in the background
 while the multimeter screen shows, and writes one **SES** file to the same folder. Its settings are:
 
 - **Start session** starts the run on the current reading; **Stop session** ends it. The reading must be a known function,

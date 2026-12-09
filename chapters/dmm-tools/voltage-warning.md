@@ -12,7 +12,7 @@ something you did not expect to be high.
 
 1. Press {{ key("MENU") }} briefly to open the Measurement panel. Go down to {{ menu("Measurement", "Voltage warning") }}, which is on the
    third page (More ↓ at the foot of a page means more rows below), and press {{ key("MENU") }} briefly. The panel
-   {{ says("VOLTAGE WARNING") }} opens. A long press of MENU opens Settings instead.
+   {{ says("VOLTAGE WARNING") }} opens. A long press of {{ key("MENU") }} opens Settings instead.
 2. Choose a row, and set it:
    - {{ says("Enabled") }}: {{ says("On") }} or {{ says("Off") }}.
    - {{ says("DC threshold") }}: the level for V DC readings.
