@@ -8,6 +8,12 @@ works up to the things people usually learn by trial and error: why a waveform w
 what a probe's X10 switch is for, how to read a serial bus. Every chapter says what a feature is for
 and when you would reach for it before it says which keys to press.
 
+It assumes nothing because we cannot know who will read it, or what other help that reader will have. It is not
+a manual for beginners only, and it does not stop where the first steps end.{% if board.inside %} The parts about the
+inside of the instrument, {{ ref("opening", "Opening the case") }} and {{ ref("inside", "What is inside") }}, go as
+deep as we can take them. They are for the reader who repairs an instrument, and for the reader who wants to work on
+OpenOSC itself and needs to know the hardware first.{% endif %}
+
 You do not need to read it in order. If you only want to check a battery, go to
 {{ ref("dmm-first/battery", "Measure a battery") }}. If you want the square wave the instrument puts out to check a probe, go to
 {{ ref("generator/background", "Keeping the output on") }}, and {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} to switch it off.

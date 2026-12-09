@@ -55,8 +55,10 @@ PAGE = """<!doctype html>
 <main>
 <h1>OpenOSC user manuals</h1>
 <p class="edition">Edition {edition}, for OpenOSC {upstream}{dated}. This is the newest edition.</p>
-<p>Beginner's manuals for the ZOYI ZT-703S and ZT-706S running
-<a href="https://github.com/bve/OpenOSC">OpenOSC</a>, the open-source firmware by bve. Choose your instrument:</p>
+<p>User manuals for the ZOYI ZT-703S and ZT-706S running
+<a href="https://github.com/bve/OpenOSC">OpenOSC</a>, the open-source firmware by bve. They assume no earlier
+knowledge and start at the first key press. The ZT-706S manual goes on to the inside of the instrument, for people
+who repair one or want to work on OpenOSC. Choose your instrument:</p>
 <ul class="manuals">
 {manuals}
 </ul>

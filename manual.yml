@@ -36,7 +36,7 @@ panels_elsewhere:
     source: src/application/interleave_match.cpp
     in_tree: The Interleave offset page. The Settings tree has its rows, read from the firmware's catalog.
 title: "{{ board.label }} User Manual"
-tagline: Your first oscilloscope, multimeter and signal generator, explained from the first key press.
+tagline: Multimeter, oscilloscope and signal generator, from the first key press. No earlier knowledge is assumed.
 cover_shot: scope-first-look
 
 parts:
