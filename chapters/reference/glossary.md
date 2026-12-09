@@ -917,6 +917,12 @@ shift clock
 Short
 :   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }} {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
 
+SOIC
+:   A surface-mounted package with two rows of leads. SOIC-8 has eight leads. {{ ref("chips/packages", "Packages") }}
+
+SOT-23
+:   A small surface-mounted package with three leads. {{ ref("chips/packages", "Packages") }}
+
 Source (transistor)
 :   The leg of an N-channel field-effect transistor that the current leaves; the gate voltage is measured from it. {{ ref("semiconductors/fet", "The field-effect transistor") }}
 
@@ -1006,11 +1012,17 @@ Time constant
 Time delay
 :   A fuse that tolerates a short surge, such as a motor starting, before it opens. Catalogues mark its speed T. {{ ref("parts/fuse", "The fuse") }}
 
+TO-92
+:   A three-leg package for small transistors and sensors. {{ ref("chips/packages", "Packages") }}
+
 Tolerance
 :   The allowed distance of a part from its marked value, written as a percentage. A reading inside the band that the tolerance gives is within tolerance. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
 Tolerance letter
 :   A letter printed after a capacitor's value to give its tolerance: J is ±5 %, K is ±10 % and M is ±20 %. {{ ref("parts/capacitor-codes", "Reading a capacitor's value") }}
+
+TQFP
+:   A thin square package, surface-mounted, with leads on all four sides. {{ ref("chips/packages", "Packages") }}
 
 Transformer
 :   Two windings on one core, which pass an alternating voltage from one to the other in the ratio of their turns, and pass no steady voltage. {{ ref("parts/transformer", "The transformer") }}
