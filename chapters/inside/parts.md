@@ -1,13 +1,30 @@
-{#! sources: board:inside, src:include/openosc/board/capabilities.hpp, src:src/ui/settings/information.cpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices !#}
+{#! sources: board:inside, src:include/openosc/board/capabilities.hpp, src:src/ui/settings/information.cpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices; board:inside (connectors; parts: leads as the form, does and does_from; editor-3's bill-of-materials rows of job 8) !#}
 These are the parts whose markings we read on our photographs of {{ board.inside.seen }}. That is one instrument: other units may differ. The board carries {{ board.inside.board.printed }} and is marked {{ board.inside.board.revision }}.
 
 Left, right, above and below are as you see the battery side with the back cover off, the oscilloscope sockets at the top and the meter jacks at the bottom; for the display side, as you see it from the front with the sockets at the top.
 
 Each row gives the marking as it is printed. What a part is, is given only where the firmware's source, the wiki, or the part's shape together with its marking says so; otherwise the table reads "not established".
 
-| Marking as printed | Leads | Side | Where | Count | What it is |
+| Marking as printed | Form and leads | Side | Where | Count | What it is |
 | --- | --- | --- | --- | --- | --- |
 {% for p in board.inside.parts %}| {% if p.marking %}{{ p.marking }}{% if p.also is defined %} (also {{ p.also }}){% endif %}{% elif p.also is defined %}{{ p.also }}{% else %}not printed{% endif %} | {{ p.leads | default("") }} | {{ p.side }} | {{ p.where }} | {{ p.count | default(1) }}{% if p.more is defined %} and more (see the notes){% endif %} | {% if p.what is defined %}{{ p.what }}{% if p.known_from is defined %} ({{ p.known_from }}){% endif %}{% else %}not established{% endif %} |
+{% endfor +%}
+
+**What a part does.** For six of the parts, the firmware's source says what the processor does with them, or a
+photograph shows a cable or a joint. The table gives that and how far it goes: a line in the source is not a track
+that anyone followed.
+
+| Part | What it does | Ground for it |
+| --- | --- | --- |
+{% for p in board.inside.parts if p.does is defined %}| {% if p.marking %}marked {{ p.marking }}{% else %}{{ p.what | default(p.id) }}, no marking{% endif %} | {{ p.does }} | {{ p.does_from }} |
+{% endfor +%}
+
+**The connectors and the cell holder.** These are named as what they are. The board's own print beside a connector
+is given as print.
+
+| Side | What it looks like | Where | Print beside it |
+| --- | --- | --- | --- |
+{% for c in board.inside.connectors %}| {{ c.side }} | {{ c.look }}{% if c.what_known is defined and not c.what_known %}; what it serves is not established{% endif %} | {{ c.where }} | {{ c.print | default("none") }} |
 {% endfor +%}
 
 Notes on the counts. {% for p in board.inside.parts if p.more is defined %}For {{ p.marking }}: {{ p.more }}. {% endfor +%}
