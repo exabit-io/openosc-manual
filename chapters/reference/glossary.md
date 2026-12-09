@@ -332,6 +332,9 @@ Doping
 Drain
 :   The leg of an N-channel field-effect transistor that the current enters, through the channel to the source. {{ ref("semiconductors/fet", "The field-effect transistor") }}
 
+Drop-out
+:   The least that a linear regulator's input must stay above its output for the output to be held. {{ ref("power/regulator", "The linear regulator") }}
+
 Duty
 :   The width of a pulse as a share of its period: width ÷ period. {{ ref("signals/pulses", "A pulse and its four numbers") }}
 
@@ -526,6 +529,9 @@ LED
 
 Linear
 :   A taper in which the wiper's resistance changes in step with the turn of the knob. The kit's potentiometer is linear. {{ ref("parts/potentiometer", "The potentiometer") }}
+
+Linear regulator
+:   A part that holds its output at one voltage by dropping the difference between its input and its output across itself, as heat. {{ ref("power/regulator", "The linear regulator") }}
 
 Lithium-ion
 :   The chemistry of the rechargeable cell in the instrument and of most rechargeable cells in portable equipment, with a nominal voltage of 3.6 V or 3.7 V. It must be charged to the voltage its maker states. {{ ref("parts/cell", "Cells and batteries") }}
@@ -826,6 +832,9 @@ regulator
 {% endif %}
 Rectifier
 :   A diode made to pass current one way, for turning alternating current into direct current. {{ ref("semiconductors/diode-kinds", "Kinds of diode") }}
+
+Reference voltage
+:   A voltage inside a regulator that does not move, which the output is compared with. {{ ref("power/regulator", "The linear regulator") }}
 
 REL
 :   Short for relative: the reading on the screen becomes the zero point, and the meter then shows how each new reading differs from it. Press {{ key("REL") }} again to clear it. {{ ref("tour/keys", "The keys") }}

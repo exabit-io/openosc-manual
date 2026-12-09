@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (tank); tools/circuits.py (tank_facts); book: The Art of Electronics, third edition, section 1.7.14, page 53 (read for the citation; nothing is copied); this manual: generator/background, generator/waveforms, generator/level-dac, generator/level-module, scope-first/auto-setup, scope-controls/horizontal, scope-bode/run, scope-measure/cursors, scope-measure/readouts, scope-measure/math-fft, scope-trigger/edge, dmm-functions/resistance; release:v0.23.12 !#}
+{#! sources: circuits/circuits.yml (tank); tools/circuits.py (tank_facts); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: generator/background, generator/waveforms, generator/level-dac, generator/level-module, scope-first/auto-setup, scope-controls/horizontal, scope-bode/run, scope-measure/cursors, scope-measure/readouts, scope-measure/math-fft, scope-trigger/edge, dmm-functions/resistance; release:v0.23.12 !#}
 {% set c = circuits["tank"].facts %}
 A coil and a capacitor together prefer one frequency. A signal at that frequency passes through best;
 a signal at any other frequency is held back. The pair also rings. A sudden change sets it swinging at
@@ -14,7 +14,7 @@ coil has wire resistance, which lowers and widens the peak.
 
 {{ bom("tank") }}
 
-You also need both probes. How the generator joins the circuit is in {{ ref("practice/building#generator", "How to build a circuit") }}.
+You also need both probes and the two clip leads from the kit, which hold the meter's tips on the coil (see {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }}). How the generator joins the circuit is in {{ ref("practice/building#generator", "How to build a circuit") }}.
 
 ### Build it
 
@@ -22,9 +22,10 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 has two wire leads, one at each end. Before you fit a part, follow {{ ref("bench/safe", "Stay safe while you build") }}:
 no supply connected and the generator's signal lead unclipped.
 
-1. Measure the coil's resistance with the multimeter, as in {{ ref("dmm-functions/resistance", "Resistance") }}. Lift both meter
+1. Measure the coil's resistance with the multimeter, as in {{ ref("dmm-functions/resistance", "Resistance") }}. Push the coil's two
+   leads into two free rows. Lift both meter
    leads, then select {{ says("Resistance") }}, and check the three things: the top left names resistance, the unit beside the number is Ω, and
-   the hint at the top reads {{ says("COM+V") }}. Connect black to COM first, then red to the VΩHz jack. Note the reading, then lift both leads again. A small kit coil is about
+   the hint at the top reads {{ says("COM+V") }}. Connect black to COM first, then red to the VΩHz jack. Clip the black lead on the row of one coil lead and the red lead on the row of the other, as {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} says. Note the reading, then lift both clips, and take the coil out. A small kit coil is about
    {{ c.coil_resistance }}, and the figures below are for one. Small coils vary, so yours is the one that counts.
    A coil with less resistance rings longer and peaks higher.
 2. Push **R1** into the breadboard with its two legs in two different rows. Call the row of its left leg
@@ -35,6 +36,8 @@ no supply connected and the generator's signal lead unclipped.
 5. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
 6. Clip **both** ground clips to the ground row. Check all the wiring against the drawing.
 7. Last, connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The generator's signal lead goes on last, after everything else is in place.
+
+The generator is this circuit's only source, so R1 is the only limit on what flows through its output. The coil joins the middle row to the ground row by its wire resistance, {{ c.coil_resistance }} for a small kit coil. The generator's steady level, its average, therefore drives {{ c.dc_current_per_volt }} through R1 and the coil for each volt of that average, and the most the output can ever give is {{ c.gen_bound_per_volt }} for each volt of its highest level, over R1. 
 
 ### Measure it
 
@@ -108,9 +111,9 @@ Before you check any lead or part, disconnect every supply the drawing shows, as
 
 ::: {.callout .try}
 Before each swap, follow {{ ref("bench/safe", "Stay safe while you build") }}: disconnect every supply the drawing
-shows, and check with DC volts that the points you touch read close to 0 V. Swap R1 for a bigger resistor from the same pack.
-The signal gets much smaller, and the peak only a little sharper. Then do the same before you swap in a smaller one, and
-compare the heights again. When you put R1 back, do the same, then check the wiring against the drawing and connect
+shows, and check with DC volts that the points you touch read close to 0 V. Swap R1 for a bigger resistor from the same pack,
+and compare the heights and the sharpness of the peak. Then do the same before you swap in a smaller one, and
+compare again. When you put R1 back, do the same, then check the wiring against the drawing and connect
 the generator last, as in step 7.
 :::
 

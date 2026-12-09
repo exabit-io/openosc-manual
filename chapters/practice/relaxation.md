@@ -1,5 +1,6 @@
-{#! sources: circuits/circuits.yml (relaxation); tools/circuits.py (relaxation_facts, draw_relaxation); book: The Art of Electronics, third edition, section 7.1.2, page 425, and section 4.3.2, part B, page 237 (read for the citation; nothing is copied); this manual: practice/building, practice/timer-oneshot, scope-first/probe, scope-first/auto-setup, scope-trigger/edge, scope-measure/counter, scope-measure/cursors, scope-measure/xy-reference !#}
+{#! sources: circuits/circuits.yml (relaxation); tools/circuits.py (relaxation_facts, draw_relaxation); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: practice/building, practice/timer-oneshot, scope-first/probe, scope-first/auto-setup, scope-trigger/edge, scope-measure/counter, scope-measure/cursors, scope-measure/xy-reference !#}
 {% set c = circuits["relaxation"].facts %}
+{% set l = ex("ds-lm358") %}
 An op-amp with three resistors and one capacitor makes a wave on its own. The output charges the capacitor through a
 resistor. When the capacitor's voltage reaches one switching level, the output changes direction, and the capacitor
 starts to charge the other way. The result is a wave that goes on as long as the circuit has power.
@@ -44,7 +45,7 @@ Pins 1, 2 and 3 are the first op-amp's output, minus input and plus input. Pins 
    {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 2. Trigger on channel 1's rising edge, as in {{ ref("scope-trigger/edge", "The edge trigger") }}. Channel 1, the output,
    rises to about {{ c.top }} and falls to close to the ground row. The output is a square-like wave, and its edges slope
-   a little, because the LM358 is a slow op-amp. The slope is not a fault.
+   a little: the LM358's slew rate is {{ l.sr }} ({{ l.sr_condition }}, page {{ l.sr_page }}). The slope is not a fault.
 3. Channel 2, the capacitor, ramps between about {{ c.lower }} and about {{ c.upper }}. Put two cursors on the peaks of
    that ramp, as in {{ ref("scope-measure/cursors", "Cursors") }}, and read the two levels.
 4. Read the frequency with the counter: {{ ref("scope-measure/counter", "The frequency counter") }}. The reading should be
@@ -66,10 +67,10 @@ Pins 1, 2 and 3 are the first op-amp's output, minus input and plus input. Pins 
 - **The wave is not square, and it looks noisy.** The unused op-amp floats. Disconnect the battery and check that C1 reads close to 0 V, as in
   {{ ref("bench/safe", "Stay safe while you build") }}. Then make the connections of build step 6, check the wiring against the drawing, and connect the battery last.
 - **The frequency is far from {{ c.frequency }}.** The capacitor is the wrong one. Read the mark on C1 against the parts
-  list, and check the resistors too: with the battery disconnected, take each out of the circuit, select resistance with both leads lifted, check its symbol, unit and hint, touch the tips together first, then read it, and lift the leads again. A capacitor ten times larger makes the wave about ten times slower. To change C1, disconnect the battery and check that C1
+  list, and check the resistors too: with the battery disconnected, take each out of the circuit and push it into two free rows. Select resistance with both leads lifted, check its symbol, unit and hint, touch the tips together first, then clip the black lead on the row of one leg and the red lead on the row of the other, as {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} says, read it, and lift both clips. A capacitor ten times larger makes the wave about ten times slower. To change C1, disconnect the battery and check that C1
   reads close to 0 V first, as in {{ ref("bench/safe", "Stay safe while you build") }}, check the wiring against the drawing, then connect the battery last.
 - **The trace changes when you touch the probe.** The channel 2 probe is on X1. Use X10, as in step 1.
-- **The chip gets warm.** At once, take the battery's clip off. Do not touch the chip until it has cooled. Then check for 0 V
+- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. At once, take the battery's clip off, and touch the chip only after it has cooled. Then check for 0 V
   as in {{ ref("bench/safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction
   against the drawing (the notch), and the battery's wires. Only then connect the battery again, and check pins 8 and 4
   against ground. If the chip warms again, take the battery's clip off at once, and stop.

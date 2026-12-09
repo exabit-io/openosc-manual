@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (timer-astable); tools/circuits.py (astable_facts); book: The Art of Electronics, third edition, section 7.1.3, page 428 (read for the citation; nothing is copied); this manual: scope-trigger/edge, scope-measure/readouts, scope-measure/counter, scope-measure/xy-reference, scope-controls/roll, scope-first/probe !#}
+{#! sources: circuits/circuits.yml (timer-astable); tools/circuits.py (astable_facts); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: scope-trigger/edge, scope-measure/readouts, scope-measure/counter, scope-measure/xy-reference, scope-controls/roll, scope-first/probe !#}
 {% set c = circuits["timer-astable"].facts %}
 The 555 is a small chip that makes pulses. Wired like this, it needs no input: it switches its output
 on and off by itself for as long as it has power. Two resistors and one capacitor set how fast.
@@ -65,8 +65,7 @@ channel 2 lines up with an edge of channel 1.
 1. Switch on persistence, as in
    {{ ref("scope-measure/xy-reference", "XY mode, reference traces and persistence") }}. Each new trace is then drawn
    over the old ones instead of replacing them.
-2. Look at the edges of channel 1 that are far from the trigger point. They grow a little thicker: the timer does
-   not take exactly the same time for every cycle.
+2. Look at the edges of channel 1 that are far from the trigger point. They grow a little thicker.
 3. Switch persistence off again, so that old traces no longer stay on the screen.
 
 ### Slow it down until you can see it
@@ -74,7 +73,7 @@ channel 2 lines up with an edge of channel 1.
 1. Disconnect the battery. With both leads lifted, select DC volts and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the ground row first, then the red lead
    to C1, and check that C1 reads close to 0 V, as in
-   {{ ref("bench/safe", "Stay safe while you build") }}: the chip drains it, so no resistor is needed. Lift the meter leads and press {{ key("MODE") }} to go back to the scope before any part comes out.
+   {{ ref("bench/safe", "Stay safe while you build") }}. Lift the meter leads and press {{ key("MODE") }} to go back to the scope before any part comes out.
 2. Swap C1 for the larger electrolytic capacitor from the variations in the parts list. This kind has a plus
    side and a minus side: the leg beside the stripe is minus and goes to ground.
 3. Put the resistor from the variations and the LED in a chain from pin 3 to ground. The LED's shorter leg goes to
@@ -92,13 +91,13 @@ channel 2 lines up with an edge of channel 1.
   {{ key("MODE") }} for the meter. With both leads lifted, select DC
   volts, check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the
   ground row and then the red lead to C1, and check that C1 reads close to 0 V, as in
-  {{ ref("bench/safe", "Stay safe while you build") }}. Lift the leads, and take R1 and R2 out of the circuit. Measure
-  each with resistance: with both leads lifted, select resistance, check its symbol, unit and hint, connect the leads and touch
-  the tips together to see a reading near zero, then connect them across the resistor and read it, and lift the leads again.
+  {{ ref("bench/safe", "Stay safe while you build") }}. Lift the leads, and take R1 and R2 out of the circuit. Push
+  each into two free rows and measure it with resistance: with both leads lifted, select resistance, check its symbol, unit and hint, touch
+  the tips together to see a reading near zero, then clip the black lead on the row of one leg and the red lead on the row of the other, as {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} says, and read it. Lift both clips.
   Then reinstall both resistors with the battery still disconnected, check the wiring against the drawing, connect the battery
   last, press {{ key("MODE") }} to go back to the scope, and measure the frequency again.
 - **The picture will not stand still.** The trigger is on channel 2 or its level is outside the signal.
-- **The chip gets warm.** At once, take the battery's clip off. Do not touch the chip until it has cooled. Then check for 0 V
+- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. At once, take the battery's clip off, and touch the chip only after it has cooled. Then check for 0 V
   as in {{ ref("bench/safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction
   against the drawing (the notch), and the battery's wires. Only then connect the battery again, and check pins 8 and 4
   against ground. If the chip warms again, take the battery's clip off at once, and stop.

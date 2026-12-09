@@ -1,6 +1,7 @@
-{#! sources: circuits/circuits.yml (amplifier); tools/circuits.py (amplifier_facts: a design estimate that assumes a fixed base-emitter drop and ignores base current); book: The Art of Electronics, third edition, cited through book() and read for the citation, nothing copied; this manual: generator/waveforms, generator/background, generator/level-dac, generator/level-module, dmm-functions/dc-voltage, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, scope-bode/run, scope-first/probe !#}
+{#! sources: circuits/circuits.yml (amplifier); tools/circuits.py (amplifier_facts: a design estimate that assumes a fixed base-emitter drop and ignores base current); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: generator/waveforms, generator/background, generator/level-dac, generator/level-module, dmm-functions/dc-voltage, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, scope-bode/run, scope-first/probe !#}
 {% set c = circuits["amplifier"].facts %}
-A transistor can make a small wave bigger. This is the simplest amplifier that works: one transistor, a few
+{% set x = ex("ohm-loop-10k") %}
+A transistor can make a small wave bigger. The circuit has one transistor, a few
 resistors and one capacitor. The small wave goes into the base, and a bigger copy comes out of the collector,
 turned upside down.
 
@@ -38,6 +39,10 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 10. Last, connect the generator's signal lead to the point marked GEN, the free leg of R5, as in
     {{ ref("practice/building#generator", "How to build a circuit") }}.
 
+The generator's lead meets R5, and C1 follows it, so no steady voltage of the circuit has a path to the generator's output.
+The most that could flow through the output, with C1 shorted, is the supply's {{ x.volts }} over R5's {{ x.ohms }}:
+{{ x.current }}.
+
 ### Measure it
 
 1. Set both probes to X1, and the channels to match, as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
@@ -63,7 +68,7 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
    {% endif %}
 4. Look at channel 2. It is a bigger copy of channel 1, turned upside down. Read its peak-to-peak height. It should be
    about {{ c.gain }} times what channel 1 reads: for {{ c.ch1_target }} in, about {{ c.out_expected }} out. Your answer
-   will differ a little: the gain of a transistor varies from one part to the next.
+   will differ a little.
 5. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter. With both leads lifted, select DC volts
    as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}. Put the black lead on the ground row. Then touch the red
@@ -93,8 +98,8 @@ step 5 above, with the supplies on. Each time you have used the meter, lift its 
 - **Channel 1 shows the wave, channel 2 does not, and the collector reads about {{ c.collector }} on DC volts.** C1
   is not in, so the base gets no signal.
 - **The output is not inverted.** Check the transistor's legs against the description above.
-- **The transistor gets hot.** Take the battery off at once, and unclip the generator's signal lead. Do not touch the
-  transistor until it has cooled. Then check which way round the battery is: its red wire goes to the supply row.
+- **The transistor gets hot.** A transistor taking far more current than it should can get hot enough to burn. Take the battery off at once, and unclip the
+  generator's signal lead, and touch the transistor only after it has cooled. Then check which way round the battery is: its red wire goes to the supply row.
 - **Channel 2 looks rounded off at the fast end of a sweep.** The probe's own capacitance can do that at a
   high collector resistance. Try the X10 setting on channel 2, as in
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.

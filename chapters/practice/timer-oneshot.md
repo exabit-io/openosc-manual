@@ -1,5 +1,6 @@
-{#! sources: circuits/circuits.yml (timer-oneshot); tools/circuits.py (oneshot_facts); book: The Art of Electronics, third edition, section 7.2.1, part E, page 460, and section 10.4.1, page 729 (read for the citation; nothing is copied); docs/SCOPE_TRIGGERS.md (pulse width fires on the trailing crossing); this manual: practice/building, practice/timer-astable, scope-first/probe, scope-first/auto-setup, scope-first/run-stop, scope-controls/vertical, scope-controls/horizontal, scope-controls/zoom-pan, scope-controls/roll, scope-measure/cursors, scope-trigger/edge, scope-trigger/modes, scope-trigger/pretrigger, scope-trigger/advanced !#}
+{#! sources: circuits/circuits.yml (timer-oneshot); tools/circuits.py (oneshot_facts); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; docs/SCOPE_TRIGGERS.md (pulse width fires on the trailing crossing); this manual: practice/building, practice/timer-astable, scope-first/probe, scope-first/auto-setup, scope-first/run-stop, scope-controls/vertical, scope-controls/horizontal, scope-controls/zoom-pan, scope-controls/roll, scope-measure/cursors, scope-trigger/edge, scope-trigger/modes, scope-trigger/pretrigger, scope-trigger/advanced !#}
 {% set c = circuits["timer-oneshot"].facts %}
+{% set n = ex("ds-ne555") %}
 The same 555 timer can also make a single pulse. A push button starts it, and one resistor and one capacitor set how
 long the pulse lasts. Tap the button and let go: the output goes high and lights the LED, and it goes low again by
 itself when that time has passed. If you hold the button longer than the pulse, the output stays high until you let go.
@@ -111,7 +112,7 @@ you have used it, lift its leads and press {{ key("MODE") }} to go back to the s
   symbol, unit and hint, and touch the tips together first to see a reading near zero. Then check R1 and the button's
   pins. Lift both leads, check that the LED's longer leg is towards R3 and the wiring against the drawing, and connect
   the battery last.
-- **The output stays high while you hold the button.** That is the chip, not a fault. The output goes low only after you let go.
+- **The output stays high while you hold the button.** That is the chip, not a fault: {{ n.monostable }} ({{ n.monostable_condition }}, page {{ n.monostable_page }}). The output goes low only after you let go.
 - **The pulse is far from {{ c.pulse }}.** The capacitor is the wrong one, or the wrong way round. C1 is electrolytic:
   its plus leg goes to the junction. A capacitor can be a fifth away from its mark, so a reading near that is normal. To change C1, disconnect the battery
   first, and check with DC volts that C1 reads close to 0 V, as in {{ ref("bench/safe", "Stay safe while you build") }}.
@@ -120,7 +121,7 @@ you have used it, lift its leads and press {{ key("MODE") }} to go back to the s
 - **The trigger does not fire on the pulse.** Check that the trigger is on channel 2 with the falling edge, or on channel
   1 with the rising edge, with the level at about {{ c.level }}. With the pulse-width trigger, its limit must be shorter
   than {{ c.pulse }}.
-- **The chip gets warm.** At once, take the battery's clip off. Do not touch the chip until it has cooled. Then check for 0 V
+- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. At once, take the battery's clip off, and touch the chip only after it has cooled. Then check for 0 V
   as in {{ ref("bench/safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction against the drawing, and the battery's
   wires. Only then connect the battery again. With the multimeter on DC volts and the black lead on the ground row,
   check that pin 8 reads the battery's voltage and pin 1 close to 0 V, and lift both leads. If the chip warms again,

@@ -1,11 +1,11 @@
-{#! sources: circuits/circuits.yml (rectifier); tools/circuits.py (rectifier_facts: the ripple from one exact form; the seen_* figures are calculated from the generator height seen on one ZT-706S instrument); book: The Art of Electronics, third edition, cited through book() and read for the citation, nothing copied; this manual: generator/waveforms, generator/level-dac, generator/level-module, generator/background, scope-controls/vertical, scope-controls/horizontal, scope-measure/readouts, scope-measure/math-fft, scope-first/probe, dmm-functions/dc-voltage, dmm-functions/ac-voltage, practice/building, dmm-first/battery, settings/device/power/generator-reference !#}
+{#! sources: circuits/circuits.yml (rectifier); tools/circuits.py (rectifier_facts: the ripple from one exact form; the seen_* figures are calculated from the generator height seen on one ZT-706S instrument); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: generator/waveforms, generator/level-dac, generator/level-module, generator/background, scope-controls/vertical, scope-controls/horizontal, scope-measure/readouts, scope-measure/math-fft, scope-first/probe, dmm-functions/dc-voltage, dmm-functions/ac-voltage, practice/building, dmm-first/battery, settings/device/power/generator-reference !#}
 {% set c = circuits["rectifier"].facts %}
 A diode lets through only one half of each cycle, and a capacitor holds the voltage between the peaks. A series
 capacitor, C2, first removes the generator's steady part. The small wobble left is called ripple.
 
 **What it teaches.** Half-wave rectification, centring a wave, and ripple.
 
-{{ circuit("rectifier", "A rectifier with a series capacitor. The generator's wave goes through C2 and the diode. Channel 1 shows the wave at the diode's input, and channel 2 shows the output across R1 and C1.") }}
+{{ circuit("rectifier", "A rectifier with a series capacitor. The generator's wave goes through R3, C2 and the diode. C2 is drawn the way it goes for a positive average of the generator's wave: step 4 of Build it can turn it round. Channel 1 shows the wave at the diode's input, and channel 2 shows the output across R1 and C1.") }}
 
 ### What you need
 
@@ -18,19 +18,50 @@ You also need both probes and the multimeter.
 How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}. Take the supply away
 before you push a part in or move a wire: see {{ ref("bench/safe", "Stay safe while you build") }}.
 
-1. Push **C2** into the breadboard with its two legs in two different rows. Its plus leg is the one toward the
-   generator. Its other leg goes into the input row.
-2. Push **R2** from the input row to the ground row.
-3. Push **D1** in with its anode in the input row, and its stripe end, the cathode, in the output row, another
-   free row.
-4. Push **R1** from the output row to the ground row, and **C1** from the output row to the ground row. C1 is
-   ceramic: it has no plus side.
-5. Clip the channel 1 probe to the input row, and the channel 2 probe to the output row. Clip **both** ground clips
-   to the ground row.
-6. Last, connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its
-   signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of C2, the plus one.
+::: {.callout .safety}
+An electrolytic capacitor connected the wrong way round passes current and is damaged, and with a strong source it can
+burst. C2 is one, and it has a plus leg. Here the generator limits the current, to a figure we do not have, and R3 bounds
+it at {{ c.gen_bound_per_volt }} for each volt of the generator's highest level. Steps 1 to 5 find which way round C2 goes before it is fitted.
+:::
 
-Check before you go on: C2's plus leg faces the generator.
+1. Push **R3**, {{ c.series_ohms }}, into the breadboard with its two legs in two different rows. The generator's lead will
+   join one leg of it: that leg is the point marked GEN. R3 is the resistor in series with the generator.
+2. Clip the channel 1 probe to the GEN leg of R3. Clip **both** ground clips to the ground row, and connect the generator's
+   ground there too.
+3. Last, connect the generator's signal lead to GEN, as in {{ ref("practice/building#generator", "How to build a circuit") }}.
+   Set a sine wave of {{ c.f_fast }}, as in {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on.
+   {% if board.id == "zt703s" %}On the ZT-703S, choose the {{ says("High") }} profile, as in
+   {{ ref("generator/level-dac", "Output level") }}.
+   {% else %}On the ZT-706S, set the amplitude {% if board.observed is defined and board.observed.generator_sine is defined %}to {{ board.observed.generator_sine.setting }}{% else %}high{% endif %}, as in
+   {{ ref("generator/level-module", "Output level") }}.
+   {% endif %}Set channel 1 to DC coupling, as in {{ ref("scope-controls/vertical", "Open the channel panel") }}, and read its
+   {{ says("Avg") }} readout, as in {{ ref("scope-measure/readouts", "Choose the readouts") }}.
+4. C2's plus leg goes to the more positive side. The input row, after C2, sits a little below zero, because the diode takes
+   current only from the upper half of the wave: by {{ c.shift_ratio }} times the output.
+   {% if board.id == "zt703s" %}If the reading is more negative than {{ c.shift_ratio }} times the output's height, the plus leg goes to the input row.
+   Otherwise it goes to R3. On the ZT-703S nobody on this project has measured where the wave sits. The firmware drives that output from a
+   converter's pin and a timer's pin, which cannot go below zero, but what the board does after the pin we do not know.
+   {% else %}If the reading is above {{ c.turn_avg }}, the plus leg goes to R3. Below it, the plus leg goes to the input row.
+   {% if board.observed is defined and board.observed.generator_sine is defined %}On the ZT-706S our one reading, on one instrument, is that the wave stands on the
+   zero line, at {{ board.observed.generator_sine.lowest }} at its lowest, so the reading should be positive.{% endif %}
+   {% endif +%}
+5. Unclip the generator's signal lead from GEN. Switching the output off is not enough: while the oscilloscope
+   is in use, the instrument can still put a 1 kHz square on the signal terminal, unless
+   {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
+6. Push **C2** in with one leg in the row of R3's other leg and the other leg in the input row, its plus leg where step 4
+   said.
+7. Push **R2** from the input row to the ground row.
+8. Push **D1** in with its anode in the input row, and its stripe end, the cathode, in the output row, another
+   free row.
+9. Push **R1** from the output row to the ground row, and **C1** from the output row to the ground row. C1 is
+   ceramic: it has no plus side.
+10. Clip the channel 2 probe to the output row. Check every wire against the drawing.
+11. Last, connect the generator's signal lead to GEN again, as in step 3.
+
+R3 is in series with the generator's output, and it bounds every current through it: for each volt of the generator's
+highest level, {{ c.gen_bound_per_volt }}. C2's charge, once, flows through R3 and R2.
+
+Check before you go on: C2's plus leg is where step 4 said.
 
 ### Measure it
 
@@ -44,8 +75,8 @@ Check before you go on: C2's plus leg faces the generator.
 2. Look at channel 1 first. Set both channels to DC coupling, as in
    {{ ref("scope-controls/vertical", "Open the channel panel") }}. Set channel 2's probe to X10 and the channel's probe ratio to {{ says("10:1") }}, as in
    {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}: an X1 probe would load R1; X10 loads it far less.
-3. Put the channel 1 probe on the free leg of C2: the generator's wave before C2.
-   {% if board.id == "zt703s" %}On the ZT-703S nobody on this project has measured where it sits: note where it is before you move the probe.
+3. Channel 1 is on GEN: the generator's wave before R3 and C2.
+   {% if board.id == "zt703s" %}On the ZT-703S, the level of the wave was read in step 3 of Build it.
    {% else %}On the ZT-706S it should stand on the zero line and not go below it.
    {% endif %}
    Move the probe to the input row, after C2: the wave is now centred on the zero line, or a little below it,
@@ -57,11 +88,11 @@ Check before you go on: C2's plus leg faces the generator.
    is in use, the instrument can still put a 1 kHz square on the signal terminal, unless
    {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
 5. Discharge both capacitors. C1 empties through R1 by itself. C2 does not, once its lead is off: its free side leads nowhere.
-   Hold a {{ c.drain_r }} resistor across C2 for at least {{ c.drain_wait }}, then take it off. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter.
+   Push a {{ c.drain_r }} resistor across C2, one leg in each of its rows, leave it for at least {{ c.drain_wait }}, then take it out. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter.
    Select DC volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}. Connect the black lead to the ground row first, then the red lead to
    the output row, and read across C1: it should read close to 0 V. Lift both leads. Connect the black lead to the input row first,
-   then the red lead to the point marked GEN, and read across C2: it should read close to 0 V. Lift both leads, and press
+   then the red lead to GEN, and read across R3 and C2: it should read close to 0 V. Lift both leads, and press
    {{ key("MODE") }} to get the oscilloscope back.
 6. Take C1 out. Check the wiring against the drawing, and clip the generator's signal lead back on to GEN. Set the time per
    division so that a few cycles fill the screen, as in {{ ref("scope-controls/horizontal", "Change the time per division") }}.
@@ -92,8 +123,8 @@ Check before you go on: C2's plus leg faces the generator.
    {{ ref("dmm-functions/ac-voltage", "How to measure") }}, and check that the top left reads {{ says("AC") }}, the unit beside the number is
    {{ says("V") }}, and the hint reads {{ says("COM+V") }}. Connect the black lead to the ground row first, then the red lead to the
    input row: that is the input's RMS, well below its peak. Lift both leads again after the reading.
-   The meter and the probes are on one circuit here, with one common. Never connect the meter's leads and a probe to
-   two circuits at different potentials: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
+   The meter and the probes are on one circuit here, with one common. The two ground clips and the meter's black lead share one common inside the instrument, and joined to two circuits at
+   different potentials they short those circuits together through it. Here everything is on one circuit: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 
 ### What the wobble is
 
@@ -102,11 +133,11 @@ While the diode is off, the load drains C1: in one time constant the output fall
 ::: {.callout .try}
 If the multimeter is showing, lift both leads and press {{ key("MODE") }} for the oscilloscope. See why not every diode will do.
 Before D1 comes out, repeat steps 4 and 5: unclip the generator's signal lead, since an output
-marked Off can still leave the 1 kHz reference on the terminal, discharge both capacitors (for C2, hold the 10 kΩ resistor across
+marked Off can still leave the 1 kHz reference on the terminal, discharge both capacitors (for C2, push the {{ c.drain_r }} resistor across
 it for at least {{ c.drain_wait }}), and check with DC volts that they read close to 0 V. Then fit a 1N5817 Schottky from the diodes pack in
 place of D1, stripe to the output row, check its stripe against the drawing, and clip the generator's signal lead back on last.
-Its peaks rise about {{ c.schottky_rise }}, but it leaks backwards, so the wobble grows, and at the slow frequency channel 2 dips
-below zero. How much depends on the diode and its temperature. To put the 1N4148 back, repeat steps 4 and 5 first, then fit it
+Its peaks rise about {{ c.schottky_rise }}. Compare the wobble and the lowest level of channel 2 with the 1N4148's at both
+frequencies, and write down what changes. To put the 1N4148 back, repeat steps 4 and 5 first, then fit it
 with its stripe on the output row, and clip the lead on last.
 :::
 

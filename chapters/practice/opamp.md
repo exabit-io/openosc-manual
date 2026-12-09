@@ -1,5 +1,6 @@
-{#! sources: circuits/circuits.yml (opamp); tools/circuits.py (opamp_facts: gain and bias from the parts; the top from the data sheet's gain bandwidth; the low corner from the two capacitors and the bias resistors); circuits/parts.yml (u-opamp: Texas Instruments data sheet SLOS068AB); book: The Art of Electronics, third edition, cited through book() and read for the citation, nothing copied; this manual: generator/waveforms, generator/background, generator/level-dac, generator/level-module, dmm-functions/dc-voltage, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, scope-bode/run, scope-first/probe !#}
+{#! sources: circuits/circuits.yml (opamp); tools/circuits.py (opamp_facts: gain and bias from the parts; the top from the data sheet's gain bandwidth; the low corner from the two capacitors and the bias resistors); circuits/parts.yml (u-opamp: Texas Instruments data sheet SLOS068AB); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: generator/waveforms, generator/background, generator/level-dac, generator/level-module, dmm-functions/dc-voltage, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, scope-bode/run, scope-first/probe !#}
 {% set c = circuits["opamp"].facts %}
+{% set x = ex("ohm-loop-10k") %}
 An op-amp is a chip with two inputs and one output. Two resistors around it decide how much bigger its output
 is than its input, and here the wave comes out about {{ c.gain }} times bigger, the same way up. The chip runs
 from one battery, so the wave rides on a middle level, half the supply.
@@ -39,6 +40,10 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 9. Connect the battery: its red wire to the supply row, and its black wire to the ground row.
 10. Last, connect the generator's signal lead to the point marked GEN, the free leg of R5, as in
     {{ ref("practice/building#generator", "How to build a circuit") }}.
+
+The generator's lead meets R5, and C1 follows it, so no steady voltage of the circuit has a path to the generator's output.
+The most that could flow through the output, with C1 shorted, is the supply's {{ x.volts }} over R5's {{ x.ohms }}:
+{{ x.current }}.
 
 ### Measure it
 
@@ -94,8 +99,8 @@ signal lead.
 
 For the DC volts readings below, set up the meter as in step 5 of Measure it, with the supplies on. Each time you have used the meter, lift its leads and press {{ key("MODE") }} to go back to the scope.
 
-- **The chip gets warm.** Take the battery off at once, and unclip the generator's signal lead. Do not touch the chip
-  until it has cooled. Then follow "Before you change anything" above, and check that its notch is at the top and that
+- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. Take the battery off at once, and unclip the generator's signal lead, and touch the chip only
+  after it has cooled. Then follow "Before you change anything" above, and check that its notch is at the top and that
   pins 8 and 4 are on their rails.
 - **Channel 1 is flat.** The output is off with
   {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} switched off, or the signal lead is not on
@@ -109,7 +114,7 @@ For the DC volts readings below, set up the meter as in step 5 of Measure it, wi
   the input gets no signal.
 - **The tops of channel 2 are flat.** The divider should keep the input small, so check R5 and R6 against the
   drawing.
-- **The output drifts for a second after power-on,** while C2 charges.
+- **The output drifts after power-on,** while C2 charges.
 
 ::: {.callout .try}
 Take the battery off and unclip the generator's signal lead, and empty C2 as under "Before you change anything"

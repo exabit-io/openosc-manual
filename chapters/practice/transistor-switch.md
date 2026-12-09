@@ -1,6 +1,7 @@
-{#! sources: circuits/circuits.yml (transistor-switch, led); circuits/parts.yml (q-npn, led-red, r-10k, r-1k); tools/circuits.py (switch facts, draw_switch); book: The Art of Electronics, third edition, section 2.2.1, page 73 (read for the citation; nothing is copied); this manual: practice/building, generator/waveforms, generator/level-dac, generator/level-module, scope-first/auto-setup, scope-first/probe, scope-trigger/edge, scope-controls/vertical, scope-controls/horizontal, scope-measure/readouts, scope-measure/cursors, dmm-functions/continuity-diode !#}
+{#! sources: circuits/circuits.yml (transistor-switch, led); circuits/parts.yml (q-npn, led-red, r-10k, r-1k); tools/circuits.py (switch facts, draw_switch); course/examples.yml (ohm-loop-10k: the battery over R1); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: practice/building, generator/waveforms, generator/level-dac, generator/level-module, scope-first/auto-setup, scope-first/probe, scope-trigger/edge, scope-controls/vertical, scope-controls/horizontal, scope-measure/readouts, scope-measure/cursors, dmm-functions/continuity-diode !#}
 {% set c = circuits["transistor-switch"].facts %}
 {% set led = circuits["led"].facts %}
+{% set x = ex("ohm-loop-10k") %}
 A transistor can work as a switch. A small current into its base lets a much larger current flow from its collector
 to its emitter, and when the base current is large enough the transistor is fully on. Here the generator's square
 wave drives the base current through R1. While the wave is high, the transistor conducts and the LED lights. While it is low, the
@@ -19,22 +20,26 @@ You also need both probes.
 
 ### Test the LED first
 
-Do this before anything is built or powered. If the oscilloscope is showing, press {{ key("MODE") }} for the
-multimeter. With the leads touching nothing, put the black lead in the COM jack and the red lead in the V jack, and
-turn the multimeter to the diode test, not to continuity: the hint at the top reads {{ says("COM+V") }}. Continuity
-beeps for a path and cannot tell you which way round an LED is. The diode test shows the LED's forward voltage when
-current can pass, and {{ says("OL") }} when it cannot. Put the red lead on the LED's anode, which is usually its longer leg, and the black lead on the other leg: a
-forward voltage shows.
-Reverse the leads: {{ says("OL") }} shows. See {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
-Then lift the leads and press {{ key("MODE") }} to go back to the scope.
+Do this before anything else is built or powered. You need the two clip leads from the kit and two jumper wires
+({{ ref("bench/kit", "What to buy") }}): see {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }}. Push the LED into two rows that the circuit will not use, its longer leg, usually the
+anode, in one row and its shorter leg in the other.
+
+If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter. With both leads lifted, plug the black lead
+into COM and the red lead into VΩHz, and turn the multimeter to the diode test, not to continuity: the hint at the top
+reads {{ says("COM+V") }}. Continuity beeps for a path and cannot tell you which way round an LED is. The diode test shows
+the LED's forward voltage when current can pass, and {{ says("OL") }} when it cannot.
+
+1. Clip the black lead on the row of the LED's shorter leg first. Then clip the red lead on the row of its longer leg.
+   Check that neither clip touches the other. A forward voltage shows.
+2. Lift both clips, and clip them on the other way round, the black one first: {{ says("OL") }} shows. See
+   {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
+3. Lift both clips, take the LED and the jumpers out, and press {{ key("MODE") }} to go back to the scope.
 
 ### Build it
 
 Check the transistor's pins before anything is connected to the generator. The 2N3904 has a flat face. With the flat
 face towards you and its legs pointing down, the legs are the emitter, the base and the collector, from left to right.
-Other transistors have a different order, so read the marking on yours before you use this order. If the base and
-the collector are swapped, the supply reaches the generator's output through the LED and the two resistors, so the
-generator goes on last.
+Other transistors have a different order, so read the marking on yours before you use this order.
 
 1. Push **Q1** into the breadboard with its three legs in three different rows. Join the emitter's row to the ground
    row with a wire.
@@ -44,7 +49,10 @@ generator goes on last.
 4. Put **R2** between the +9 V rail and the longer leg of D1.
 5. Clip the channel 2 probe to the collector row. Clip the channel 1 probe to the free row where the signal enters R1.
    Clip both ground clips to the ground row, and connect the generator's ground there too.
-6. Check every wire against the drawing.
+6. Check every wire against the drawing, and check Q1's legs once more: the emitter, the base and the collector, from
+   left to right with the flat face towards you. If the base and the collector are swapped, the supply reaches the
+   generator's output through the LED, R2 and R1. R1 alone bounds that current: at most {{ x.current }}, the battery's
+   {{ x.volts }} over R1's {{ x.ohms }}. That is why the check comes before the battery.
 7. Connect the battery: its red wire to the +9 V rail and its black wire to the ground row.
 8. Last of all, connect the generator's signal lead to the point marked GEN, as in
    {{ ref("practice/building#generator", "How to build a circuit") }}.
@@ -122,9 +130,10 @@ signal lead. Each time you have used the meter, lift its leads and press {{ key(
 - **The LED stays dark, and channel 1 shows your square.** The high level is too low for the base to turn the
   transistor on. Check the high level on channel 1 again: it should be about {{ c.drive }}. Check that R1 is in the
   base row and that the LED's longer leg is towards R2.
-- **The transistor is warm, or at the slow rate the LED never goes out.** Take the battery off and unclip the
-  generator's signal lead at once. Do not touch a warm transistor until it has cooled. Check the transistor's pins
-  against its marking. The base and the collector are the two legs that must not be swapped.
+- **The transistor is warm, or at the slow rate the LED never goes out.** A transistor taking far more current than it should can get hot enough to burn. Take the
+  battery off and unclip the generator's signal lead at once, and touch the transistor only after it has cooled. Then
+  check its pins against its marking: with the base and the collector swapped, the supply reaches the generator's output
+  through R1, at most {{ x.current }}.
 - **Channel 2 has the same shape as channel 1.** The probe is on the wrong row. It must be on the collector row, where
   the LED's shorter leg meets the transistor.
 - **The off edge of channel 2 is slow and curved, and the LED glows faintly.** An X1 probe loads the collector. Set
@@ -132,8 +141,8 @@ signal lead. Each time you have used the meter, lift its leads and press {{ key(
 - **The collector stays high when it should be low.** The transistor is not on. Look at the base leg and R1 first.
 
 ::: {.callout .try}
-Measure the delay with the cursors at {{ c.scope_rate }}, then at a faster rate, and say what changes. Do not change R2
-or R1 without working out the LED current or the base current first. To change one, take the battery off, unclip the
+Measure the delay with the cursors at {{ c.scope_rate }}, then at a faster rate, and say what changes. Work out the LED current or the
+base current before you change R2 or R1. To change one, take the battery off, unclip the
 generator's signal lead and check for 0 V on DC volts, as in {{ ref("bench/safe", "Stay safe while you build") }}:
 press {{ key("MODE") }} for the multimeter if the oscilloscope is showing. Lift the meter leads, change the part, check the circuit, connect the battery and, last, the generator's lead, and press
 {{ key("MODE") }} to go back to the scope. Do the same to put the old one back.
