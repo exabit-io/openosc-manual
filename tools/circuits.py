@@ -218,7 +218,9 @@ def divider_facts(v):
 
 
 def led_facts(v):
-    return {"forward": volts(v["D1_forward"]), "current": eng((v["BT1"] - v["D1_forward"]) / v["R1"], "A", 2)}
+    drop = v["BT1"] - v["D1_forward"]  # what R1 takes: the battery less the LED's forward drop
+    return {"forward": volts(v["D1_forward"]), "current": eng(drop / v["R1"], "A", 2),
+            "battery": volts(v["BT1"], 0), "resistor": eng(v["R1"], "Ω"), "resistor_drop": volts(drop)}
 
 
 FAST_HZ, SLOW_HZ = 1000.0, 100.0  # the two sine waves the rectifier section compares
@@ -245,7 +247,7 @@ def rectifier_facts(v):
     shift = output * v["R2"] / v["R1"]
     # Half-wave: the capacitor is filled once a cycle and empties through R1 for the rest of it.
     return {"seen_pp": volts(seen, 2), "seen_input_peak": volts(seen / 2 - shift), "seen_output_peak": volts(output),
-            "seen_shift": volts(shift), "diode_drop": volts(v["D1_forward"]),
+            "seen_shift": volts(shift), "diode_drop": volts(v["D1_forward"]), "schottky_drop": volts(v["d-schottky_forward"]),
             # The variation: a Schottky diode needs less voltage, so the peaks come that much higher.
             "schottky_rise": volts(v["D1_forward"] - v["d-schottky_forward"]),
             "tau": eng(tau, "s"), "decay_tau": percent(math.exp(-1)),
@@ -281,12 +283,14 @@ def oneshot_facts(v):
             "pretrigger": percent(ONESHOT_PRETRIGGER), "pretrigger_end": percent(1 - ONESHOT_PRETRIGGER)}
 
 
+BASE_EMITTER = 0.65  # volts: a silicon transistor's base-emitter voltage when it conducts, typical
 DRIVE = 3.0  # volts: the high level the transistor-switch section tells the reader to set, and to check on channel 1
 BLINK_HZ, SWITCH_SCOPE_HZ = 2.0, 1000.0  # its square wave: slow enough to see the LED blink, then for the scope
 
 
 def switch_facts(v):
-    return {"drive": volts(DRIVE), "base_current": eng((DRIVE - 0.65) / v["R1"], "A", 2),
+    return {"drive": volts(DRIVE), "base_current": eng((DRIVE - BASE_EMITTER) / v["R1"], "A", 2),
+            "base_emitter": volts(BASE_EMITTER, 2),
             "blink": eng(BLINK_HZ, "Hz", 2), "scope_rate": eng(SWITCH_SCOPE_HZ, "Hz", 2),
             "led_current": eng((v["BT1"] - v["D1_forward"] - v["Q1_saturation"]) / v["R2"], "A", 2),
             "collector_on": volts(v["Q1_saturation"]),
@@ -324,7 +328,7 @@ def sine_test(ch1_target, gain, out_limit, reduction):
 
 def amplifier_facts(v):
     base = v["BT1"] * v["R2"] / (v["R1"] + v["R2"])
-    emitter = base - 0.65
+    emitter = base - BASE_EMITTER
     current = emitter / v["R4"]
     collector = v["BT1"] - current * v["R3"]
     gain = v["R3"] / v["R4"]
