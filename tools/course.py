@@ -95,6 +95,8 @@ def part(v, entry):
         found["resistance"] = eng(v["X_resistance"], "Ω")
     if "X_forward" in v:  # a diode's or an LED's stated forward voltage (circuits/parts.yml: `forward`)
         found["forward"] = eng(v["X_forward"], "V")
+    if "X_forward_current" in v:  # the current a diode's typical forward voltage is given at
+        found["forward_current"] = eng(v["X_forward_current"], "A")
     if "X_forward_low" in v:
         found["forward_low"] = eng(v["X_forward_low"], "V")
     return found
@@ -257,12 +259,22 @@ def bjt_switch(v, entry):
             "ratio": f"{ic / ib:.1f}", "vce_on": eng(v["Q_saturation"], "V"), "vce_off": eng(v["V"] - v["D_forward_low"], "V")}
 
 
+def fet_switch(v, entry):
+    """The 2N7000 switching the LED loop: the battery through the drain resistor and the LED to the drain, the source
+    to minus. rds_on, igss and igss_volts are given, from the sheet (ds-2n7000); the LED's drops are parts.yml's
+    typical figures. The LED current leaves out the transistor's own small drop."""
+    i = (v["V"] - v["D_forward"]) / v["A"]
+    return {"volts": eng(v["V"], "V"), "drain_ohms": eng(v["A"], "Ω"), "led_current": eng(i, "A"),
+            "rds_on": eng(entry["rds_on"], "Ω"), "vds_on": eng(entry["rds_on"] * i, "V"),
+            "vds_off": eng(v["V"] - v["D_forward_low"], "V"), "gate_min": eng(entry["igss_volts"] / entry["igss"], "Ω")}
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
          "sketch_time": sketch_time, "datasheet": datasheet,
-         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch}
+         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch}
 
 
 def load(parts):
@@ -278,7 +290,7 @@ def load(parts):
                 raise SystemExit(f"course: {ident}: {letter} is {name!r}, which is not in circuits/parts.yml")
             if "value" in parts[name]:
                 values[letter] = parts[name]["value"]
-            for extra in ("resistance", "forward", "forward_low", "saturation"):
+            for extra in ("resistance", "forward", "forward_low", "saturation", "forward_current"):
                 if extra in parts[name]:
                     values[f"{letter}_{extra}"] = parts[name][extra]
         found[ident] = KINDS[entry["kind"]](values, entry)

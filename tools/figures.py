@@ -1017,12 +1017,12 @@ def diode_pair(ex):
 
 def diode_curve(ex):
     """The shape of the diode equation, I = Is × (e^(V / (n × Vt)) − 1), for the kit's 1N4148, drawn through the
-    typical figure circuits/parts.yml gives (`forward` at about a tenth of a milliampere) with n taken as 2, an
+    typical figure circuits/parts.yml gives (`forward` at `forward_current`) with n taken as 2, an
     assumption: the curve shows the shape. Marked beside it, the maker's own stated maximum from course/
     datasheets.yml (ds-1n4148: 1 V at most at 10 mA): a good part's curve passes to the left of that point."""
     parts = _parts_values()
     vf = parts["d-signal"]["forward"]
-    i_point, n, vt = 1.0e-4, 2.0, 0.02585
+    i_point, n, vt = parts["d-signal"]["forward_current"], 2.0, 0.02585
     i_s = i_point / (math.exp(vf / (n * vt)) - 1)
     sheet = ex["ds-1n4148"]
     vmax, imax = 1.2, 12e-3
