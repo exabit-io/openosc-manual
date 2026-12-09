@@ -285,6 +285,12 @@ EXTI
 Doping
 :   Adding a trace of another element to silicon, so that it carries current by electrons (n-type) or by holes (p-type). {{ ref("semiconductors/what", "What a semiconductor is") }}
 
+DIP
+:   Dual in-line package: a chip with two rows of leads, one along each long side, that fits a breadboard. {{ ref("chips/pins", "How the leads of a chip are counted") }}
+
+Discharge
+:   Letting the charge a capacitor holds leave it, so it is no longer charged. {{ ref("dmm-functions/capacitance", "Capacitance") }}
+
 Duty
 :   The width of a pulse as a share of its period: width ÷ period. {{ ref("signals/pulses", "A pulse and its four numbers") }}
 
@@ -444,6 +450,9 @@ Kirchhoff's second law
 Latching
 :   Said of a relay that stays in its last position after its coil current stops. A set signal sets it and a reset signal resets it. {{ ref("parts/relay", "The relay") }}
 
+Lead 1
+:   The first lead of a chip, found from its mark. The other leads are numbered from it, anticlockwise seen from above. {{ ref("chips/pins", "How the leads of a chip are counted") }}
+
 Linear
 :   A taper in which the wiper's resistance changes in step with the turn of the knob. The kit's potentiometer is linear. {{ ref("parts/potentiometer", "The potentiometer") }}
 
@@ -531,6 +540,9 @@ Normally closed
 Normally open
 :   Said of contacts that are open when the coil of a relay is off. {{ ref("parts/relay", "The relay") }}
 
+Notch
+:   A cut in one end of a chip's package, which marks the end where lead 1 is. {{ ref("chips/pins", "How the leads of a chip are counted") }}
+
 Null
 :   The point where a value is zero. {{ ref("dmm-tools/analog", "The analog dial") }}
 
@@ -556,12 +568,6 @@ Oscillator
 
 Output
 :   A pin the chip sets and drives, high or low. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
-
-p-n junction
-:   The place where p-type silicon meets n-type in one crystal. It passes current from p to n once its forward voltage is reached, and almost none the other way. {{ ref("semiconductors/what", "What a semiconductor is") }}
-
-p-type
-:   Silicon doped to carry current by holes. {{ ref("semiconductors/what", "What a semiconductor is") }}
 
 {% if board.inside is defined %}
 

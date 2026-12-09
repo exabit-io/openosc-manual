@@ -28,6 +28,7 @@ datasheets:
       hfe:       {text: "100 to 300", page: 2, condition: "10 mA, 1 V from collector to emitter"}
       vce_sat:   {text: "0.2 V at most", page: 2, condition: "10 mA into the collector, 1 mA into the base"}
       vbe_sat:   {text: "0.65 V to 0.85 V", page: 2, condition: "10 mA into the collector, 1 mA into the base"}
+      icex:      {text: "50 nA at most", page: 2, condition: "30 V from collector to emitter, the base held 3 V below the emitter"}
   atmega328p:
     document: "Microchip, ATmega48A/PA/88A/PA/168A/PA/328/328P Data Sheet Complete, DS40002061A, 2018"
     url: https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061A.pdf

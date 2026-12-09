@@ -245,12 +245,24 @@ def pullup_current(v, entry):
             "i_low": eng(entry["supply"] / entry["r_max"], "A"), "i_high": eng(entry["supply"] / entry["r_min"], "A")}
 
 
+def bjt_switch(v, entry):
+    """The 2N3904 switching the LED loop: the battery through a collector resistor and the LED to the collector, the
+    emitter to minus, the base driven through a base resistor from plus (on) or from minus (off). vbe is given, the
+    low end of the sheet's VBE(sat); the LED's and the transistor's drops are parts.yml's typical figures."""
+    vbe = entry["vbe"]
+    ib = (v["V"] - vbe) / v["A"]
+    ic = (v["V"] - v["D_forward"] - v["Q_saturation"]) / v["B"]
+    return {"volts": eng(v["V"], "V"), "base_ohms": eng(v["A"], "Ω"), "collector_ohms": eng(v["B"], "Ω"),
+            "vbe": eng(vbe, "V"), "base_current": eng(ib, "A"), "collector_current": eng(ic, "A"),
+            "ratio": f"{ic / ib:.1f}", "vce_on": eng(v["Q_saturation"], "V"), "vce_off": eng(v["V"] - v["D_forward_low"], "V")}
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
          "sketch_time": sketch_time, "datasheet": datasheet,
-         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current}
+         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch}
 
 
 def load(parts):
@@ -266,7 +278,7 @@ def load(parts):
                 raise SystemExit(f"course: {ident}: {letter} is {name!r}, which is not in circuits/parts.yml")
             if "value" in parts[name]:
                 values[letter] = parts[name]["value"]
-            for extra in ("resistance", "forward", "forward_low"):
+            for extra in ("resistance", "forward", "forward_low", "saturation"):
                 if extra in parts[name]:
                     values[f"{letter}_{extra}"] = parts[name][extra]
         found[ident] = KINDS[entry["kind"]](values, entry)

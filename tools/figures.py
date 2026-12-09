@@ -1142,6 +1142,30 @@ def fet_switch(ex):
     return _schematic(build)[0]
 
 
+def bjt_switch(ex):
+    """semiconductors/bipolar's loop: the 2N3904 switching the LED, its base driven through 10 kΩ from + or from −,
+    with the points where the meter's leads go."""
+    parts = _parts_values()
+
+    def build(d, elm, c):
+        t = {"BT1": parts["bt-9v"]["text"], "R1": parts["r-1k"]["text"], "R2": parts["r-10k"]["text"], "D1": parts["led-red"]["text"]}
+        source = c.cell(d, elm, t, "up", 9, plus="end")
+        d += elm.Line().right().length(4)
+        d += elm.Resistor().down().length(2.5).label(c.label(t, "R1"))
+        d += elm.LED().down().length(2.5).label(c.label(t, "D1"))
+        d += (q := elm.BjtNpn(circle=True, anchor="collector").theta(0).reverse().label("Q1\n2N3904", "left"))  # upright, base right
+        d += elm.Dot(open=True).at(q.collector).label("red lead: C", "right")
+        d += elm.Line().at(q.emitter).down().length(1)
+        d += elm.Dot(open=True).label("black lead: E", "right")
+        d += elm.Line().toy(source.start)
+        d += elm.Line().tox(source.start)
+        d += elm.Line().at(q.base).right().length(1.5)
+        d += elm.Dot(open=True).label("red lead: B", "bottom")
+        d += elm.Resistor().right().length(2.5).label(c.label(t, "R2"), "top")
+        d += elm.Dot(open=True).label("drive: to + (on)\nor to − (off)", "right")
+    return _schematic(build)[0]
+
+
 def chip_cutaway(ex):
     w, h = 600, 230
     body = [f'<rect x="150" y="50" width="300" height="130" rx="8" fill="#2b2b2b" stroke="{INK}" stroke-width="1.2"/>',
@@ -1201,16 +1225,22 @@ def package_kinds(ex):
 
 
 def pin_count(ex):
-    w, h = 640, 260
-    body = [f'<rect x="60" y="80" width="200" height="90" rx="6" fill="#2b2b2b" stroke="{INK}"/>',
-            f'<path d="M60,112 a14,14 0 0 1 0,28" fill="#555"/>', f'<circle cx="80" cy="150" r="5" fill="#888"/>']
+    w, h = 640, 330
+    # The DIP-8 stands with its notch at the top, as chips/pins holds it and as the makers' pin drawings print it:
+    # lead 1 left of the notch, 2 to 4 down the left side, 5 the lowest on the right, 8 right of the notch.
+    bx, by, bw, bh = 120, 50, 90, 210
+    body = [f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="6" fill="#2b2b2b" stroke="{INK}"/>',
+            f'<path d="M{bx + bw / 2 - 14},{by} a14,14 0 0 0 28,0" fill="#555"/>',
+            f'<circle cx="{bx + 18}" cy="{by + 22}" r="5" fill="#888"/>']
     for k in range(4):
-        x = 85 + k * 50
-        body += [line(x, 170, x, 190, "#c0c0c0", 4), text(x, 208, str(k + 1), size=12, weight=700),
-                 line(x, 80, x, 60, "#c0c0c0", 4), text(x, 50, str(8 - k), size=12, weight=700)]
-    body += [text(160, 236, "DIP-8 from above: lead 1 by the notch and the dot, then anticlockwise", size=10),
-             path([(270, 200), (290, 200), (290, 40), (270, 40)], BLUE, 1.5), f'<path d="M270,40 l8,-4 v8 z" fill="{BLUE}"/>']
-    x0, y0, s = 400, 50, 150
+        y = by + 30 + k * 50
+        body += [line(bx, y, bx - 20, y, "#c0c0c0", 4), text(bx - 28, y + 4, str(k + 1), size=12, weight=700, anchor="end"),
+                 line(bx + bw, y, bx + bw + 20, y, "#c0c0c0", 4), text(bx + bw + 28, y + 4, str(8 - k), size=12, weight=700, anchor="start")]
+    body += [path([(60, by + 20), (60, by + bh + 22), (bx + bw + 60, by + bh + 22), (bx + bw + 60, by + 20)], BLUE, 1.5),
+             f'<path d="M{bx + bw + 60},{by + 14} l-4,8 h8 z" fill="{BLUE}"/>',
+             text(bx + bw / 2, h - 22, "DIP-8 from above, notch at the top:", size=10),
+             text(bx + bw / 2, h - 8, "lead 1 left of the notch, then anticlockwise", size=10)]
+    x0, y0, s = 400, 70, 150
     body.append(f'<rect x="{x0}" y="{y0}" width="{s}" height="{s}" fill="#2b2b2b" stroke="{INK}"/>')
     body.append(f'<path d="M{x0},{y0 + 18} L{x0 + 18},{y0}" stroke="#ffffff" stroke-width="2"/>')
     body.append(f'<circle cx="{x0 + 22}" cy="{y0 + 22}" r="5" fill="#888"/>')
@@ -1219,7 +1249,8 @@ def pin_count(ex):
         body += [line(x0, y0 + o, x0 - 12, y0 + o, "#c0c0c0", 3), line(x0 + o, y0 + s, x0 + o, y0 + s + 12, "#c0c0c0", 3),
                  line(x0 + s, y0 + s - o, x0 + s + 12, y0 + s - o, "#c0c0c0", 3), line(x0 + s - o, y0, x0 + s - o, y0 - 12, "#c0c0c0", 3)]
     body += [text(x0 - 18, y0 + 29, "1", size=11, weight=700, anchor="end"),
-             text(x0 + 75, 236, "four sides: lead 1 at the marked corner, then anticlockwise", size=10)]
+             text(x0 + 75, h - 22, "four sides: lead 1 at the marked corner,", size=10),
+             text(x0 + 75, h - 8, "then anticlockwise", size=10)]
     return frame(w, h, body)
 
 
@@ -1273,7 +1304,7 @@ DRAWINGS.update({
     "pn-junction": pn_junction, "diode-pair": diode_pair, "diode-curve": diode_curve, "diode-kinds": diode_kinds,
     "led-pair": led_pair, "light-sensing-pair": light_sensing_pair, "bjt-pair": bjt_pair, "bjt-junctions": bjt_junctions,
     "fet-pair": fet_pair, "fet-switch": fet_switch, "chip-cutaway": chip_cutaway, "package-kinds": package_kinds,
-    "pin-count": pin_count, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
+    "pin-count": pin_count, "bjt-switch": bjt_switch, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
 })
 
 

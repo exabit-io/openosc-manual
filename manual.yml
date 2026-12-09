@@ -404,6 +404,7 @@ parts:
         sources: [.team/METHOD.md]
         sections:
           - {id: inputs-outputs, title: "Inputs and outputs of a chip", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "1.3.4", "title": "Logic levels", "page": "17"}, {"section": "10.2.4", "title": "Three-state and open-collector devices", "page": "720"}, {"section": "12.1.2", "title": "Input and output characteristics", "page": "794"}, {"book": "mims", "title": "Gate symbols", "page": "85"}]}
+          - {id: pins, title: "How the leads of a chip are counted", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "4.1.2", "title": "Operational amplifiers", "page": "225"}, {"book": "mims", "title": "Integrated circuits", "page": "79"}]}
       - id: practice
         title: Practice circuits
         brief: "Why build circuits to learn an instrument, what this chapter needs, and the order to take the circuits in. Every circuit runs from a 9 V battery or from the instrument's own generator."
