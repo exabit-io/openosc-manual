@@ -28,7 +28,7 @@ saved in `scope_gain.json` when you save the match. The V/div row of this page i
   {{ constant("roll.from_ms_per_div") }} ms.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Scope calibration", "Gain", "Match to other channel") }} and press
+2. Choose {{ menu("Device", "Scope calibration", "Gain", "Match to other channel") }}, on the third page of its list, and press
    {{ key("MENU") }}. The match page opens with the title {{ says("MATCH CHANNEL GAIN") }}.
 3. Follow the rows on the match page. It measures the signal, and then shows the new correction and how
    far the two channels differ near their edges. If it says {{ says("Under 60 codes: lower V/div") }} or

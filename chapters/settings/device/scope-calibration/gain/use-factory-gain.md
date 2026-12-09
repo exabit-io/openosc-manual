@@ -9,7 +9,7 @@ again, not only the one you measured. It does not touch the zero corrections; th
 {{ menu("Device", "Scope calibration", "Use factory zero") }}.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Scope calibration", "Gain", "Use factory gain") }} and press {{ key("MENU") }}.
+2. Choose {{ menu("Device", "Scope calibration", "Gain", "Use factory gain") }}, on the third page of its list, and press {{ key("MENU") }}.
 3. The screen asks {{ says("USE FACTORY GAIN?") }} and shows {{ says("Disable user gain") }} and
    {{ says("Saved gain values are kept") }}. The first choice is {{ says("Cancel") }}. Press {{ key("↓") }}
    to select the action, then press {{ key("MENU") }}.

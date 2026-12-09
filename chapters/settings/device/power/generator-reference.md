@@ -17,7 +17,7 @@ do not say why you would do that, so the choice is yours.
 The choices are {{ choices("settings/device/power/generator-reference") }}.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Power", "1 kHz reference") }} and press {{ key("MENU") }}. The row flips to the other
+2. Choose {{ menu("Device", "Power", "1 kHz reference") }}, on the second page of its list, and press {{ key("MENU") }}. The row flips to the other
    choice at once.
 
 To go back, press {{ key("MENU") }} on the row again.

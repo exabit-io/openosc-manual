@@ -17,7 +17,7 @@ the module is connected to the instrument. Do not use the module if you think it
 transmissions could interfere with your measurements.
 :::
 
-The panel's own rows are not pictured in this manual.
+The panel's own rows are not pictured in this manual. It is a long list: {{ key("↓") }} moves down it.
 
 **When to change it.** Only when the module is fitted to your instrument.
 
@@ -27,7 +27,8 @@ The panel's own rows are not pictured in this manual.
 
 **Who can reach it.** Check these before you use a fitted module.
 
-- The panel's {{ says("Network") }}, {{ says("IPv4 address") }} and {{ says("AP password") }} rows show how to reach it.
+- The panel's {{ says("Network") }}, {{ says("IPv4 address") }} and {{ says("AP password") }} rows, near the end of the
+  list, show how to reach it.
 - After a first installation the module's own network has the password `12345678`. Change it in the module's web
   page with **Save AP password**: 8 to 63 characters.
 - The web page opens without a login. Whoever is on the same network can use it, including its file manager.

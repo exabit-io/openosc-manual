@@ -14,7 +14,7 @@ run. Each kind of calibration is undone in its own way: see
 {{ ref("calibration/how#effect", "When a result takes effect") }}.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Scope calibration", "Reload calibration JSON") }} and press {{ key("MENU") }}.
+2. Choose {{ menu("Device", "Scope calibration", "Reload calibration JSON") }}, on the second page of its list, and press {{ key("MENU") }}.
 3. Read the message on the screen.
 
 The message says {{ says("Calibration loaded for new captures") }} when all went well.

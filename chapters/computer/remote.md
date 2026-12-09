@@ -50,9 +50,10 @@ The computer can take control of the instrument. Choose {{ menu("Settings", "Fil
 - the screen stays on and keeps showing live data;
 - with the USB controller on **Enabled**, entering Remote switches to the 200/100 profile if needed.
 
-To leave Remote, hold {{ key("MENU") }} until the notice reads {{ says("USB Remote off") }}, or send `SYST:REM OFF`. Holding
-{{ key("REL") }} still switches the instrument off, so do not use that key to leave. After power-on the instrument is always
-in local mode.
+To leave Remote, hold {{ key("MENU") }} until the notice reads {{ says("USB Remote off") }}, or send `SYST:REM OFF`. That
+hold only leaves Remote. It does not open Settings, as a held {{ key("MENU") }} does on a local screen: for Settings, let
+go and hold it again. Holding {{ key("REL") }} still switches the instrument off, so do not use that key to leave. After
+power-on the instrument is always in local mode.
 
 ### Some commands
 
@@ -93,9 +94,9 @@ The **Wireless Module**, an optional add-on for either model, provides SCPI over
 file manager: see {{ ref("settings/wireless-module", "Wireless Module") }}.
 
 ::: {.callout .try}
-Connect the instrument to a computer in the multimeter screen. First send `SYST:PAR?` from a terminal or a program. If
+Connect the instrument to a computer. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter. First send `SYST:PAR?` from a terminal or a program. If
 the answer is `1`, a program has left parallel mode on: send `SYST:PAR OFF`, and reopen the connection if it drops.
-Now send `*IDN?`. The profile in the answer should be `XDM1041`. Switch the instrument to the oscilloscope screen, reconnect,
+Now send `*IDN?`. The profile in the answer should be `XDM1041`. Press {{ key("MODE") }} for the oscilloscope screen, reconnect,
 and send `*IDN?` again: it should now say `DS1052`.
 :::
 

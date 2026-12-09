@@ -162,7 +162,7 @@ def rc_facts(v):
             **drain(v["R1"], v["C1"])}  # C1: with the generator off the circuit, nothing empties it
 
 
-EDGES_PRETRIGGER = 0.25  # for the view that holds a rising and a falling edge
+EDGES_PRETRIGGER, EDGES_DUTY = 0.25, 0.5  # for the view that holds a rising and a falling edge
 
 
 def time_per_division(seconds):
@@ -179,21 +179,22 @@ def highpass_facts(v):
     def share(ratio):
         return percent(ratio / math.sqrt(1 + ratio ** 2))
 
-    # The square wave of the edge exercise, as the reader sets it (two figures): its edges are half a period
-    # apart. The wide view starts before one edge and holds the next one and its spike dying away; the close
-    # view, about a time constant per division, holds the one spike at the trigger.
+    # The square wave of the edge exercise, as the reader sets it (frequency to two figures, and the duty,
+    # which the generator remembers): a rising edge, the falling one `apart` later, the next rising one `rest`
+    # after that. The wide view starts before one edge and holds the next one and its spike dying away; the
+    # close view, about a time constant per division, holds the one spike at the trigger.
     square = float(f"{cutoff / 10:.2g}")
-    apart = 1 / (2 * square)
+    apart, rest = EDGES_DUTY / square, (1 - EDGES_DUTY) / square
     after = (1 - EDGES_PRETRIGGER) * SCREEN_DIVISIONS  # divisions after the trigger point
     wide, close = time_per_division((apart + 5 * tau) / after), time_per_division(tau)
-    if not (apart > 5 * tau and apart + 5 * tau <= after * wide and 5 * tau <= after * close and close < wide):
+    if not (min(apart, rest) > 5 * tau and apart + 5 * tau <= after * wide and 5 * tau <= after * close and close < wide):
         raise SystemExit("circuits: rc-highpass: the two views no longer show the spikes of these parts at this frequency")
 
     return {"tau": eng(tau, "s"), "five_tau": eng(5 * tau, "s"), "cutoff": eng(cutoff, "Hz"), "cutoff_hz": cutoff,
             "tenth": eng(cutoff / 10, "Hz", 2), "ten_times": eng(cutoff * 10, "Hz", 2),
             "share_tenth": share(0.1), "share_cutoff": share(1), "share_ten_times": share(10),
             "lead_cutoff": "45°", "bigger_r_cutoff": eng(cutoff / 10, "Hz"),
-            "edges_apart": eng(apart, "s", 2), "edges_division": eng(wide, "s", 2),
+            "edges_duty": percent(EDGES_DUTY), "edges_apart": eng(apart, "s", 2), "edges_division": eng(wide, "s", 2),
             "edges_pretrigger": percent(EDGES_PRETRIGGER), "close_division": eng(close, "s", 2), **drain(v["R1"], v["C1"])}
 
 
@@ -263,10 +264,21 @@ def astable_facts(v):
             "two_thirds": volts(2 * v["BT1"] / 3, 0), "blink": eng(1 / slow, "Hz", 2), "blink_period": eng(slow, "s", 2)}
 
 
+ONESHOT_PRETRIGGER = 0.25   # the capture that triggers on the pulse's first edge: the pulse follows the point
+CAPACITOR_ABOVE = 0.2       # how far above its mark an electrolytic capacitor can be, as the section says
+
+
 def oneshot_facts(v):
     pulse = 1.1 * v["R2"] * v["C1"]
+    # What lies after the trigger point holds the longest pulse these parts may give. The pulse-width trigger
+    # fires at the pulse's end, so it takes the same share of the screen before the point.
+    longest = pulse * (1 + CAPACITOR_ABOVE)
+    division = time_per_division(longest / ((1 - ONESHOT_PRETRIGGER) * SCREEN_DIVISIONS))
     return {"pulse": eng(pulse, "s", 2), "two_thirds": volts(2 * v["BT1"] / 3, 0),
-            "pulse_limit": eng(pulse / 2, "s", 2)}  # a pulse-width trigger's "longer than", well inside the pulse
+            "pulse_limit": eng(pulse / 2, "s", 2),  # a pulse-width trigger's "longer than", well inside the pulse
+            "longest": eng(longest, "s", 2), "division": eng(division, "s", 2),
+            "level": volts(v["BT1"] / 2),  # for the edge trigger: the button's pin and the output both cross it
+            "pretrigger": percent(ONESHOT_PRETRIGGER), "pretrigger_end": percent(1 - ONESHOT_PRETRIGGER)}
 
 
 DRIVE = 3.0  # volts: the high level the transistor-switch section tells the reader to set, and to check on channel 1
@@ -287,10 +299,27 @@ def switch_facts(v):
 TEST_HZ, AMPLIFIER_CH1, OPAMP_CH1 = 1000.0, 0.1, 0.05
 
 
-def sine_test(ch1_target, gain, out_limit):
-    """The facts both amplifier sections quote, all peak-to-peak."""
+SINE_DIVISIONS = 6  # the most of the grid's height that each wave of the sine test takes
+
+
+def volts_per_division(volts):
+    """The smallest of the instrument's volts per division, with the probe at X1, that is at least `volts`: the
+    steps are the firmware's own, from the pinned checkout. A header without exactly one list stops the build."""
+    path = openosc.root() / "include/openosc/acquisition/ranges.hpp"
+    found = re.findall(r"\bValues\[\] = \{([\d, ]+)\}", path.read_text())
+    if len(found) != 1:
+        raise SystemExit(f"circuits: {path}: {len(found)} lists of ranges, and a fact needs exactly one")
+    return min(int(step) / 1000 for step in found[0].split(",") if int(step) / 1000 >= volts)
+
+
+def sine_test(ch1_target, gain, out_limit, reduction):
+    """The facts both amplifier sections quote, all peak-to-peak. `reduction` is how many times the resistors at
+    the input make the generator's signal smaller."""
     return {"f_test": eng(TEST_HZ, "Hz", 2), "ch1_target": eng(ch1_target, "V", 2),
-            "out_expected": eng(ch1_target * gain, "V", 2), "out_limit": eng(out_limit, "V", 2)}
+            "out_expected": eng(ch1_target * gain, "V", 2), "out_limit": eng(out_limit, "V", 2),
+            "ch1_division": eng(volts_per_division(ch1_target / SINE_DIVISIONS), "V", 2),
+            "out_division": eng(volts_per_division(ch1_target * gain / SINE_DIVISIONS), "V", 2),
+            "reduction": f"{reduction:.0f}", "gen_start": volts(ch1_target * reduction)}
 
 
 def amplifier_facts(v):
@@ -303,9 +332,9 @@ def amplifier_facts(v):
     # (the transistor off), whichever comes first; the swing is symmetric until then.
     fully_on = (collector - emitter - v["Q1_saturation"]) / (1 + 1 / gain)
     off = v["BT1"] - collector
-    return {**sine_test(AMPLIFIER_CH1, gain, 2 * min(fully_on, off)),"base": volts(base), "emitter": volts(emitter), "collector": volts(collector),
-            "current": eng(current, "A", 2), "gain": f"{v['R3'] / v['R4']:.1f}",
-            "reduction": f"{(v['R5'] + v['R6']) / v['R6']:.0f}"}
+    return {**sine_test(AMPLIFIER_CH1, gain, 2 * min(fully_on, off), (v["R5"] + v["R6"]) / v["R6"]),
+            "base": volts(base), "emitter": volts(emitter), "collector": volts(collector),
+            "current": eng(current, "A", 2), "gain": f"{v['R3'] / v['R4']:.1f}"}
 
 
 def opamp_facts(v):
@@ -324,11 +353,11 @@ def opamp_facts(v):
         low, high = (middle, high) if response(middle) < 1 / math.sqrt(2) else (low, middle)
     # The LM358's output reaches ground, but not its supply: the half nearer a limit clips first.
     out_limit = 2 * min(v["BT1"] - v["U1_high_drop"] - v["BT1"] / 2, v["BT1"] / 2)
-    return {**sine_test(OPAMP_CH1, gain, out_limit),
+    return {**sine_test(OPAMP_CH1, gain, out_limit, (v["R5"] + v["R6"]) / v["R6"]),
             "gain": f"{gain:.0f}", "bias": volts(v["BT1"] / 2),
             "gbw": eng(v["U1_gbw"], "Hz", 2), "gbw_b": eng(v["U1_gbw_b"], "Hz", 2),  # the two LM358 kinds
             "bandwidth": eng(v["U1_gbw"] / gain, "Hz", 2), "bandwidth_b": eng(v["U1_gbw_b"] / gain, "Hz", 2),
-            "low_cutoff": eng(low, "Hz", 2), "reduction": f"{(v['R5'] + v['R6']) / v['R6']:.0f}",
+            "low_cutoff": eng(low, "Hz", 2),
             **drain(v["R1"], v["C2"])}  # C2: its only other path is through the unpowered chip
 
 

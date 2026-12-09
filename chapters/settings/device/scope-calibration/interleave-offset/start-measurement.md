@@ -1,5 +1,5 @@
 {#! fingerprint: 08dbc7fae87a1e2b !#}
-{#! open: ZT-706S, Interleave offset > Start measurement: the Interleave CH1 row reading 'Auto, active' has not been seen on an instrument; neither 'Measuring...' nor 'Interleave offset saved' was seen in the one run (from the source). Firmware version of that instrument not recorded. No picture. !#}
+{#! open: ZT-706S, Interleave offset > Start measurement: neither 'Measuring...' nor 'Interleave offset saved' was seen in the one run (from the source), and the firmware version of that run was not recorded. The row 'Auto, active' was seen on its own later (board observed.interleave_auto, 2026-12-09, 0.23.19). No picture. !#}
 {#! sources: src:src/ui/settings/catalog.cpp; src:src/ui/settings/properties.cpp; src:src/application/interleave_calibration.cpp; src:src/instrument/scope_capture.cpp; src:include/openosc/acquisition/interleave.hpp; src:include/openosc/calibration/interleave_measurement.hpp; src:src/calibration/interleave_measurement.cpp; src:src/instrument/data_access.cpp; locales/en.json; docs/SCPI_DESKTOP.md; release:v0.23.12; board:observed.performance_page, observed.interleave_offset_page, observed.interleave_offset_measured (the owner's photographs of one ZT-706S, 2026-12-08) !#}
 Start measurement finds the offset between the two converters for you, from a grounded channel 1, and saves it.
 You do not need to set the value by hand first.
@@ -23,7 +23,7 @@ your own instrument's.
 4. On the oscilloscope, switch channel 2 off, set the trigger to Auto and Roll off, and leave the oscilloscope
    running, not in HOLD.
 5. With {{ says("Auto: factory rules") }}, set the time per division to 10 or 25 ns/div.
-6. Hold {{ key("MENU") }} and look at {{ menu("Device", "Performance", "Interleave CH1") }}. If it reads `waits:`,
+6. Hold {{ key("MENU") }} to open Settings again, and look at {{ menu("Device", "Performance", "Interleave CH1") }}. If it reads `waits:`,
    the words after it name the first thing that is missing. Put that right and look again.
 
 **The measurement.**

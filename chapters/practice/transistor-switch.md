@@ -19,7 +19,8 @@ You also need both probes.
 
 ### Test the LED first
 
-Do this before anything is built or powered. Put the black lead in the COM jack and the red lead in the V jack, and
+Do this before anything is built or powered. If the oscilloscope is showing, press {{ key("MODE") }} for the
+multimeter. With the leads touching nothing, put the black lead in the COM jack and the red lead in the V jack, and
 turn the multimeter to the diode test, not to continuity: the hint at the top reads {{ says("COM+V") }}. Continuity
 beeps for a path and cannot tell you which way round an LED is. The diode test shows the LED's forward voltage when
 current can pass, and {{ says("OL") }} when it cannot. Put the red lead on the LED's anode, which is usually its longer leg, and the black lead on the other leg: a
@@ -42,10 +43,11 @@ generator goes on last.
 3. Put **D1** from the collector row, with its longer leg towards **R2** and its shorter leg in the collector row.
 4. Put **R2** between the +9 V rail and the longer leg of D1.
 5. Clip the channel 2 probe to the collector row. Clip the channel 1 probe to the free row where the signal enters R1.
-   Clip both ground clips to the ground row.
-6. Connect the battery: its red wire to the +9 V rail and its black wire to the ground row.
-7. Last of all, connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its
-   signal to the point marked GEN, its ground to the ground row.
+   Clip both ground clips to the ground row, and connect the generator's ground there too.
+6. Check every wire against the drawing.
+7. Connect the battery: its red wire to the +9 V rail and its black wire to the ground row.
+8. Last of all, connect the generator's signal lead to the point marked GEN, as in
+   {{ ref("practice/building#generator", "How to build a circuit") }}.
 
 ### Measure it
 
@@ -100,12 +102,18 @@ Then use two cursors to measure the delay from the edge on channel 1 to the edge
 two edges are well apart: see {{ ref("scope-controls/horizontal", "Time per division") }}.
 
 Channel 1 is on the generator's side of R1, so this is the delay from the drive to the collector. To time from the
-base itself, move the channel 1 tip to the base row. The wave there is much smaller.
+base itself, first take the battery off, unclip the generator's signal lead and check for 0 V, as in
+{{ ref("practice/building#safe", "Stay safe while you build") }}: press {{ key("MODE") }} for the multimeter if the
+oscilloscope is showing. Lift the meter leads, move the channel 1 tip to the base row, check it against
+the drawing, connect the battery and, last, the generator's lead, and press {{ key("MODE") }} to go back to the scope.
+The wave at the base is much smaller.
 
 ### When it goes wrong
 
-Before you move a part or a wire for any of these, disconnect every source and check for 0 V, as in
-{{ ref("practice/building#safe", "Stay safe while you build") }}. Each time you have used the meter, lift its leads and press {{ key("MODE") }} to go back to the scope.
+Before you move a part or a wire for any of these, disconnect every source, and check for 0 V on DC volts as in
+{{ ref("practice/building#safe", "Stay safe while you build") }}: if the oscilloscope is showing, press {{ key("MODE") }}
+for the multimeter. When you have made the change, check the circuit against the drawing, connect the battery and, last, the generator's
+signal lead. Each time you have used the meter, lift its leads and press {{ key("MODE") }} to go back to the scope.
 
 - **Channel 1 shows a 1 kHz square whatever you set.** The generator's output is off, and that square is the
   {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}, not a fault. Switch the output on.
@@ -126,8 +134,9 @@ Before you move a part or a wire for any of these, disconnect every source and c
 ::: {.callout .try}
 Measure the delay with the cursors at {{ c.scope_rate }}, then at a faster rate, and say what changes. Do not change R2
 or R1 without working out the LED current or the base current first. To change one, take the battery off, unclip the
-generator's signal lead and check for 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Do the
-same to put the old one back.
+generator's signal lead and check for 0 V on DC volts, as in {{ ref("practice/building#safe", "Stay safe while you build") }}:
+press {{ key("MODE") }} for the multimeter if the oscilloscope is showing. Lift the meter leads, change the part, check the circuit, connect the battery and, last, the generator's lead, and press
+{{ key("MODE") }} to go back to the scope. Do the same to put the old one back.
 :::
 
 **Read more.** {{ book("transistor-switch") }}.

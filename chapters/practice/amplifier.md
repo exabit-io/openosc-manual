@@ -31,38 +31,45 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
    from the input row to the ground row.
 6. Push **C1** in with its plus leg in the base row and its minus leg in the input row. C1 is an electrolytic:
    its plus leg is the longer one.
-7. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of R5.
-8. Clip the channel 1 probe to the input row, where R5, R6 and C1 meet. Clip the channel 2 probe to the
-   collector row. Clip **both** ground clips to the ground row.
-9. Connect the battery last: its red wire to the supply row, and its black wire to the ground row.
+7. Clip the channel 1 probe to the input row, where R5, R6 and C1 meet. Clip the channel 2 probe to the
+   collector row. Clip **both** ground clips to the ground row, and connect the generator's ground there too.
+8. Check every wire against the drawing.
+9. Connect the battery: its red wire to the supply row, and its black wire to the ground row.
+10. Last, connect the generator's signal lead to the point marked GEN, the free leg of R5, as in
+    {{ ref("practice/building#generator", "How to build a circuit") }}.
 
 ### Measure it
 
-1. Set the generator to a sine wave of {{ c.f_test }}, as in
-   {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on.
+1. Set both probes to X1, and the channels to match, as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
+   Set both channels to AC coupling, as in {{ ref("scope-controls/vertical", "Open the channel panel") }}: the collector
+   sits at a steady level, and AC coupling keeps channel 2 on the screen. Set channel 1 to {{ c.ch1_division }} per
+   division and channel 2 to {{ c.out_division }} per division, as in
+   {{ ref("scope-controls/vertical", "Change the volts per division") }}.
+2. Set the generator to a sine wave of {{ c.f_test }}, as in
+   {{ ref("generator/waveforms", "Waveform and frequency") }}.
    {% if board.id == "zt703s" %}The ZT-703S makes its wave from a level profile, and the manufacturer gives no
-   voltage for it. Start with Low. The ZT-703S has no amplitude knob: if channel 1 is much bigger than about
-   {{ c.ch1_target }} peak to peak, change the profile or set Custom codes. See
-   {{ ref("generator/level-dac", "Output level") }}.
-   {% else %}The ZT-706S sets its amplitude in volts, and the amplitude is nominal on this model. Start with a
-   small amplitude. See {{ ref("generator/level-module", "Output level") }}.
+   voltage for it. Start with Low. See {{ ref("generator/level-dac", "Output level") }}.
+   {% else %}The ZT-706S sets its amplitude in volts, and the amplitude is nominal on this model. R5 and R6 make the
+   signal about {{ c.reduction }} times smaller, so start with an amplitude of about {{ c.gen_start }}. See
+   {{ ref("generator/level-module", "Output level") }}.
+   {% endif %}Switch the output on. Trigger on channel 1, with the level inside its wave, as in
+   {{ ref("scope-trigger/edge", "Set up an edge trigger") }}.
+3. Look at channel 1 first. It is the reduced signal, the wave that goes into the base. Read its peak-to-peak height,
+   as in {{ ref("scope-measure/readouts", "Choose the readouts") }}, and adjust the generator while you read it, until
+   it is about {{ c.ch1_target }} peak to peak.
+   {% if board.id == "zt703s" %}The ZT-703S has no amplitude knob: change the profile or set Custom codes. If you
+   cannot get close, use the figure channel 1 reads. If a wave runs off the grid, give its channel more volts per
+   division.
    {% endif %}
-2. Look at channel 1 first. It is the reduced signal, the wave that goes into the base. It should be about
-   {{ c.ch1_target }} peak to peak.
-3. Set both channels to AC coupling, as in {{ ref("scope-controls/vertical", "Open the channel panel") }}, and give
-   both the same volts per division, as in {{ ref("scope-controls/vertical", "Change the volts per division") }}.
-   The collector sits at a steady level, so AC coupling keeps channel 2 on the screen.
-4. Look at channel 2. It is a bigger copy of channel 1, turned upside down. Read both peak-to-peak heights with
-   {{ ref("scope-measure/readouts", "Choose the readouts") }}, and divide channel 2 by channel 1. The answer is
-   about {{ c.gain }}, so channel 2 should read about {{ c.out_expected }} peak to peak. Your answer will differ a
-   little: the gain of a transistor varies from one part to the next.
-5. Press {{ key("MODE") }} to get the multimeter, set it to DC volts as in
-   {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
-   {{ ref("dmm-first/battery#check", "Measure a battery") }}. Touch the red lead to the base row, then to the emitter
-   row, then to the collector row. The black lead stays in the ground row. The base is about {{ c.base }}, the
-   emitter about {{ c.emitter }}, and the collector about {{ c.collector }}. The emitter's current is about
-   {{ c.current }}. Your readings will differ a little from these. Lift the leads and press {{ key("MODE") }} to go back to
-   the scope.
+4. Look at channel 2. It is a bigger copy of channel 1, turned upside down. Read its peak-to-peak height. It should be
+   about {{ c.gain }} times what channel 1 reads: for {{ c.ch1_target }} in, about {{ c.out_expected }} out. Your answer
+   will differ a little: the gain of a transistor varies from one part to the next.
+5. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter. With both leads lifted, select DC volts
+   as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}. Put the black lead on the ground row. Then touch the red
+   lead to the base row, to the emitter row and to the collector row. The base is about {{ c.base }}, the emitter about
+   {{ c.emitter }}, and the collector about {{ c.collector }}. The emitter's current is about {{ c.current }}. Your
+   readings will differ a little from these. Lift both leads and press {{ key("MODE") }} to go back to the scope.
 6. Run the sweep as in {{ ref("scope-bode/run", "Run a Bode plot") }}, with the level set small first. The sweep
    {% if board.id == "zt703s" %}has its own Drive row on the ZT-703S{% else %}uses the generator's amplitude on the ZT-706S{% endif %}.
 7. Show the spectrum of channel 2 as in {{ ref("scope-measure/math-fft", "MATH and FFT") }}. With a small input, the
@@ -70,8 +77,10 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 
 ### When it goes wrong
 
-Before you move a part or a wire for any of these, disconnect every source and check for 0 V, as in
-{{ ref("practice/building#safe", "Stay safe while you build") }}. For the DC volts readings below, set up the meter as in
+Before you move a part or a wire for any of these, disconnect every source, and check for 0 V on DC volts as in
+{{ ref("practice/building#safe", "Stay safe while you build") }}: if the oscilloscope is showing, press {{ key("MODE") }}
+for the multimeter. When you have made the change, check the circuit against the drawing, connect the battery and, last, the generator's
+signal lead. For the DC volts readings below, set up the meter as in
 step 5 above, with the supplies on. Each time you have used the meter, lift its leads and press {{ key("MODE") }} to go back to the scope.
 
 - **Channel 1 shows a 1 kHz square where you expect your sine.** The generator's output is off, and that square is
@@ -91,7 +100,7 @@ step 5 above, with the supplies on. Each time you have used the meter, lift its 
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 
 ::: {.callout .try}
-Turn the generator's level down until channel 2 is a small wave. The gain has not changed, so the output is
+With the oscilloscope showing, turn the generator's level down until channel 2 is a small wave. The gain has not changed, so the output is
 smaller in the same proportion as the input.
 :::
 

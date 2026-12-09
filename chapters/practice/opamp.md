@@ -15,7 +15,7 @@ voltage and how a capacitor passes a wave and blocks the steady level.
 
 You also need both probes and the multimeter.
 
-The LM358 holds two op-amps; this circuit uses one. Leave the other safe, as step 8 of the build shows.
+The LM358 holds two op-amps; this circuit uses one. Leave the other safe, as step 6 of the build shows.
 
 ### Build it
 
@@ -31,42 +31,47 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
    input row.
 5. Push **R2** from pin 1 to pin 2. Push **R1** from pin 2 to a free row, and **C2** from that row to the ground
    row, with its plus leg in R1's row.
-6. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of R5.
-7. Clip the channel 1 probe to the input row, where R5, R6 and C1 meet. Clip the channel 2 probe to pin 1.
-   Clip **both** ground clips to the ground row.
-8. Leave the second op-amp safe: join pin 7 to pin 6, and join pin 5 to the bias row. Its output then follows
+6. Leave the second op-amp safe: join pin 7 to pin 6, and join pin 5 to the bias row. Its output then follows
    its own input, which is held at the middle, so it sits still.
-9. Connect the battery last: its red wire to the supply row, and its black wire to the ground row.
+7. Clip the channel 1 probe to the input row, where R5, R6 and C1 meet. Clip the channel 2 probe to pin 1.
+   Clip **both** ground clips to the ground row, and connect the generator's ground there too.
+8. Check every wire against the drawing.
+9. Connect the battery: its red wire to the supply row, and its black wire to the ground row.
+10. Last, connect the generator's signal lead to the point marked GEN, the free leg of R5, as in
+    {{ ref("practice/building#generator", "How to build a circuit") }}.
 
 ### Measure it
 
-1. Set the generator to a sine wave of {{ c.f_test }}, as in
-   {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on.
-   {% if board.id == "zt703s" %}The ZT-703S makes its wave from a level profile, and the manufacturer gives no
-   voltage for it. Start with Low. The ZT-703S has no amplitude knob: if channel 1 is much bigger than about
-   {{ c.ch1_target }} peak to peak, change the profile or set Custom codes. See
-   {{ ref("generator/level-dac", "Output level") }}.
-   {% else %}The ZT-706S sets its amplitude in volts, and the amplitude is nominal on this model. Start with a
-   small amplitude. See {{ ref("generator/level-module", "Output level") }}.
-   {% endif %}
-2. Look at channel 1 first. It is the reduced signal, the wave going into pin 3. It should be about
-   {{ c.ch1_target }} peak to peak; a little over is harmless.
-3. Set both probes to X1, and the channels to match, as in
+1. Set both probes to X1, and the channels to match, as in
    {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}: at X10, channel 1's small wave is hard to
-   read. Set both channels to AC coupling, as in {{ ref("scope-controls/vertical", "Open the channel panel") }}.
-   Give each channel its own volts per division, so that each wave is a few divisions tall, as in
+   read. Set both channels to AC coupling, as in {{ ref("scope-controls/vertical", "Open the channel panel") }}. Set
+   channel 1 to {{ c.ch1_division }} per division and channel 2 to {{ c.out_division }} per division, as in
    {{ ref("scope-controls/vertical", "Change the volts per division") }}.
+2. Set the generator to a sine wave of {{ c.f_test }}, as in
+   {{ ref("generator/waveforms", "Waveform and frequency") }}.
+   {% if board.id == "zt703s" %}The ZT-703S makes its wave from a level profile, and the manufacturer gives no
+   voltage for it. Start with Low. See {{ ref("generator/level-dac", "Output level") }}.
+   {% else %}The ZT-706S sets its amplitude in volts, and the amplitude is nominal on this model. R5 and R6 make the
+   signal about {{ c.reduction }} times smaller, so start with an amplitude of about {{ c.gen_start }}. See
+   {{ ref("generator/level-module", "Output level") }}.
+   {% endif %}Switch the output on. Trigger on channel 1, with the level inside its wave, as in
+   {{ ref("scope-trigger/edge", "Set up an edge trigger") }}.
+3. Look at channel 1 first. It is the reduced signal, the wave going into pin 3. Read its peak-to-peak height, as in
+   {{ ref("scope-measure/readouts", "Choose the readouts") }}, and adjust the generator while you read it, until it is
+   about {{ c.ch1_target }} peak to peak; a little over is harmless.
+   {% if board.id == "zt703s" %}The ZT-703S has no amplitude knob: change the profile or set Custom codes. If you
+   cannot get close, use the figure channel 1 reads. If a wave runs off the grid, give its channel more volts per
+   division.
+   {% endif %}
 4. Look at channel 2. The output sits on the middle level, about {{ c.bias }}, and it is the same shape as channel 1,
    the same way up. AC coupling takes the middle level out of the picture, so the wave sits on the zero line.
-   Read both peak-to-peak heights with
-   {{ ref("scope-measure/readouts", "Choose the readouts") }}, and divide channel 2 by channel 1. The answer is about
-   {{ c.gain }}, so channel 2 should read about {{ c.out_expected }} peak to peak, and stay under about
-   {{ c.out_limit }} peak to peak.
-5. Press {{ key("MODE") }} to get the multimeter, set it to DC volts as in
-   {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
-   {{ ref("dmm-first/battery#check", "Measure a battery") }}. Touch the red lead to pin 3, then to pin 1. The black lead
-   stays in the ground row. Both should read about {{ c.bias }}. Lift the leads and press {{ key("MODE") }} to go back
-   to the scope.
+   Read its peak-to-peak height. It should be about {{ c.gain }} times what channel 1 reads: for {{ c.ch1_target }} in,
+   about {{ c.out_expected }} out. Keep it under about {{ c.out_limit }} peak to peak.
+5. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter. With both leads lifted, select DC volts
+   as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}. Put the black lead on the ground row. Then touch the red
+   lead to pin 3 and to pin 1. Both should read about {{ c.bias }}. Lift both leads and press {{ key("MODE") }} to go
+   back to the scope.
 6. Run a Bode plot as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The low end of the response is about
    {{ c.low_cutoff }}, so set Start below it. The top depends on which LM358 you have. Texas Instruments gives a
    typical gain-bandwidth of {{ c.gbw }} for its LM358 and {{ c.gbw_b }} for its LM358B: at this gain, a top of
@@ -80,8 +85,10 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 
 C2 can stay charged after the battery is off. So before you move a part or a wire, follow
 {{ ref("practice/building#safe", "Stay safe while you build") }}, and for C2 push a spare {{ c.drain_r }} resistor from
-the row where R1 and C2 meet to the ground row. Leave it there for at least {{ c.drain_wait }}, take it out, and check
-that C2 reads close to 0 V.
+the row where R1 and C2 meet to the ground row. Leave it there for at least {{ c.drain_wait }}, and take it out. If the
+oscilloscope is showing, press {{ key("MODE") }} for the multimeter, and check on DC volts that C2 reads close to 0 V.
+Lift the meter leads before you make the change. When you have made it, check the circuit against the drawing, connect the battery and, last, the generator's
+signal lead.
 
 ### When it goes wrong
 
@@ -106,9 +113,10 @@ For the DC volts readings below, set up the meter as in step 5 of Measure it, wi
 
 ::: {.callout .try}
 Take the battery off and unclip the generator's signal lead, and empty C2 as under "Before you change anything"
-above. Replace R2 with a plain wire and check the circuit. Press {{ key("MODE") }} to go back to the scope, then connect
-the battery and, last, the generator's lead. The op-amp now copies its input at the same size, which is how a follower
-works. Look at channel 2 against channel 1. To put R2 back, go through the same steps.
+above. Lift the meter leads, replace R2 with a plain wire and check the circuit. Press {{ key("MODE") }} to go back to
+the scope, then connect the battery and, last, the generator's lead. The op-amp now copies its input at the same size,
+which is how a follower works. Give channel 2 the same volts per division as channel 1, and compare the two. To put R2
+back, go through the same steps.
 :::
 
 **Read more.** {{ book("opamp") }}.

@@ -6,5 +6,5 @@ is written to the file.
 **When to use it.** After you have changed the Offset row and decided not to keep the change.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Scope calibration", "Interleave offset", "Cancel") }} and press {{ key("MENU") }}.
+2. Choose {{ menu("Device", "Scope calibration", "Interleave offset", "Cancel") }}, on the second page of its list, and press {{ key("MENU") }}.
 3. Read the message. It says {{ says("Saved interleave offset in force") }}.

@@ -22,10 +22,12 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 1. Push **C1** into the breadboard with its two legs in two different rows.
 2. Push **R1** in with one leg in the row where one leg of C1 is, and its other leg in a free row. That
    free row is the ground of this circuit.
-3. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of C1.
-4. Clip the channel 1 probe to the leg of C1 where the generator is. Clip the channel 2 probe to the row
+3. Clip the channel 1 probe to the free leg of C1, the point marked GEN. Clip the channel 2 probe to the row
    where C1 and R1 meet.
-5. Clip **both** ground clips to the ground row.
+4. Clip **both** ground clips to the ground row, and connect the generator's ground there too.
+5. Check every wire against the drawing.
+6. Last, connect the generator's signal lead to the point marked GEN, as in
+   {{ ref("practice/building#generator", "How to build a circuit") }}.
 
 ### Measure it at three frequencies
 
@@ -60,11 +62,13 @@ filter holds the signal back. Above it, the signal passes.
 A sharp edge makes the filter's output spike and then die away.
 
 1. Set the generator to a square wave of {{ c.tenth }}, as in
-   {{ ref("generator/waveforms", "Waveform and frequency") }}. Its half-cycles are much longer than the time
-   constant, so each edge gives one spike.
+   {{ ref("generator/waveforms", "Waveform and frequency") }}, and set its duty to {{ c.edges_duty }}, as in
+   {{ ref("generator/waveforms", "Set the duty of a square wave") }}. The generator remembers the duty of an
+   earlier exercise. At {{ c.edges_duty }}, each half-cycle is much longer than the time constant, so each edge gives
+   one spike.
 2. Look at channel 1 first: the square wave going in.
-3. Trigger on channel 1 on the rising edge, as in {{ ref("scope-trigger/edge", "Set up an edge trigger") }}, so that the picture
-   stands still.
+3. Trigger on channel 1 on the rising edge, with the level about halfway up its square wave, as in
+   {{ ref("scope-trigger/edge", "Set up an edge trigger") }}, so that the picture stands still.
 4. Set the time per division to {{ c.edges_division }} and the pretrigger to {{ c.edges_pretrigger }}, as in
    {{ ref("scope-controls/horizontal", "Change the time per division") }} and
    {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. Both edges then fit on the screen.
@@ -90,17 +94,21 @@ A sharp edge makes the filter's output spike and then die away.
    {{ board.observed.generator_sine.frequency }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak,
    standing on the zero line.
    {% endif %}
-4. Press {{ key("MODE") }} to get the multimeter. Select DC volts, as in
-   {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
-   {{ ref("dmm-first/battery#check", "Measure a battery") }} before the probes touch anything. The red lead goes to the row where C1 and R1 meet, and
-   the black lead to the ground row. The reading is close to zero, because the filter has removed the steady part.
+4. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter. With both leads lifted, select DC
+   volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}. Then put the black lead on the ground row, and the red
+   lead on the row where C1 and R1 meet. The reading is close to zero, because the filter has removed the steady part.
    The meter and the probes are on one circuit here, with one common. Never connect the meter's leads and a probe to
    two circuits at different potentials: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. A near-zero reading proves nothing by itself: step 3 shows whether channel 1 had a steady part.
+   Then lift both leads and press {{ key("MODE") }} to go back to the scope.
 
 ### When it goes wrong
 
-Before you move a wire or a part below, unclip the generator's signal lead, then drain C1: hold a {{ c.drain_r }} resistor across it for at least {{ c.drain_wait }}, and check with DC volts that it reads close to 0 V. Take the drain resistor off before you connect the lead
-again. The steps are in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+Before you move a wire or a part below, unclip the generator's signal lead, then drain C1: hold a {{ c.drain_r }}
+resistor across it for at least {{ c.drain_wait }}. If the oscilloscope is showing, press {{ key("MODE") }} for the
+multimeter, and check with DC volts that C1 reads close to 0 V. Lift the meter leads and take the drain resistor off,
+and only then make the change. When you have made it, check the circuit against the drawing, connect the signal lead
+last, and press {{ key("MODE") }} to go back to the scope. The steps are in {{ ref("practice/building#safe", "Stay safe while you build") }}.
 
 
 - **Channel 2 looks like channel 1 at every frequency.** R1 is not on the ground row, or both legs of C1 are in
@@ -113,6 +121,8 @@ again. The steps are in {{ ref("practice/building#safe", "Stay safe while you bu
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 - **The output is much smaller than expected.** The generator's level is low. Look at channel 1 first.
 - **The spikes are not visible.** The time per division is too long. Set it to {{ c.close_division }}, the close view of one spike.
+- **Only one spike shows in the wide view.** The duty is not {{ c.edges_duty }}, so the other edge is off the screen.
+  Set the duty, as in {{ ref("generator/waveforms", "Set the duty of a square wave") }}.
 - **Channel 1 shows a square wave of a frequency you did not set.** The generator's output is off, and the instrument is
   sending its 1 kHz reference square to the signal terminal. With the output off, that square is the reference, not a fault: it
   is there while the oscilloscope is in use and {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is on, and it

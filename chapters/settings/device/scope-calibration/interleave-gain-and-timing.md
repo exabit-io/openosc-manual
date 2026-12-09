@@ -41,7 +41,8 @@ too, then open the panel again.
 **The outline.**
 
 1. Hold {{ key("MENU") }} to open Settings and choose
-   {{ menu("Device", "Scope calibration", "Interleave gain & timing") }}. Press {{ key("MENU") }}. The panel opens.
+   {{ menu("Device", "Scope calibration", "Interleave gain & timing") }}, on the second page of its list. Press
+   {{ key("MENU") }}. The panel opens.
 2. The panel shows {{ says("Capture rate") }}, for example 200 MS/s, {{ says("Progress") }} and
    {{ says("Reference frequency") }}, the frequency to apply, for example 2 MHz. The notice says
    {{ says("Apply the requested sine to CH1") }}. Feed a clean sine of that frequency into channel 1, below
