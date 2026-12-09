@@ -18,16 +18,16 @@ only says which model it is.
 
 **Test status of the {{ board.label }}.** {{ board.status }}
 
-**What the project reports for the {{ board.label }}**, chip by chip:
+**What the project reports for the Wireless Module**, model by model and chip by chip:
 
-{% if board.id == "zt706s" %}
-- **ESP32-C3:** its list of supported devices says build checked, not hardware tested. The module's wiki page says
-  that it works.
-- **ESP32-S3:** the release note for v0.23.19 and the wiki page say that it works. Neither names a hardware test.
-{% else %}
-- **ESP32-C3:** its list of supported devices says hardware tested, and the release note for v0.23.19 reports a test.
-- **ESP32-S3:** the release note for v0.23.19 and the wiki page say that it works. Neither names a hardware test.
-{% endif %}
+- **ZT-706S with ESP32-C3:** the project's list of supported devices says build checked, not hardware tested. The
+  module's wiki page says that it works.
+- **ZT-706S with ESP32-S3:** the release note for v0.23.19 and the wiki page say that it works. Neither names a hardware
+  test.
+- **ZT-703S with ESP32-C3:** the project's list of supported devices says hardware tested, and the release note for
+  v0.23.19 reports a test.
+- **ZT-703S with ESP32-S3:** the release note for v0.23.19 and the wiki page say that it works. Neither names a hardware
+  test.
 
 The module itself is described in {{ ref("settings/wireless-module", "Wireless Module") }}.
 

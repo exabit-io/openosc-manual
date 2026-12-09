@@ -53,7 +53,7 @@ Put both probe ground clips, and the generator's ground lead, on the same point 
 The generator output and the oscilloscope inputs share one ground too, as the ZT-706S manual says.
 {% else %}
 The ZT-703S manual says that the ground of its serial output, which is the signal generator output port, is the
-same as the ground of the oscilloscope probe (ZT-703S manual, PDF p. 32).
+same as the ground of the oscilloscope probe (manufacturer's manual, page 28).
 {% endif %}
 
 ### Open the analyzer
