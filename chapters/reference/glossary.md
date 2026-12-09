@@ -6,6 +6,9 @@ Every term this manual explains in a box, in alphabetical order. Each term links
 :   A size code printed on a cylindrical cell. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
 {% endif %}
 
+Absolute maximum
+:   The highest figure a maker gives for a part, beyond which the part may be damaged. It is not a range to work in. {{ ref("chips/inside", "What is inside a chip") }}
+
 AC
 :   Short for alternating current: a current that changes direction many times a second, like the mains. An AC voltage changes its polarity in the same way. {{ ref("dmm-first/battery", "Measure a battery") }}
 
@@ -66,6 +69,9 @@ Auto Setup
 backup domain
 :   The part of the processor that keeps running from a small backup supply when the main supply is off, so that it can keep a few values. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
+Base
+:   The leg of a bipolar transistor that a small current goes into to control a larger one between the collector and the emitter. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
 Battery
 :   Several cells joined to give more voltage or more current; a 9 V block is a battery. In everyday speech, a single cell too. {{ ref("parts/cell", "Cells and batteries") }}
 
@@ -81,6 +87,18 @@ BMP
 boot select
 :   The setting that tells the processor where to start on power-up: from its own program memory, or from the bootloader. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
+Bipolar transistor
+:   A transistor of two junctions back to back with three legs, the base, the collector and the emitter. A small base current lets a larger collector current pass. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
+Block diagram
+:   A drawing of boxes and lines: each box is a group of parts that does one job, and each line is a signal that passes between them. {{ ref("chips/inside", "What is inside a chip") }}
+
+BMP
+:   An older picture format that the viewer can still open. {{ ref("files/screenshots", "Screenshots") }}
+
+Bond wire
+:   A fine wire that joins a pad on a chip's die to a lead of its frame. {{ ref("chips/inside", "What is inside a chip") }}
+
 Bootloader
 :   A small program that runs first when you switch something on, and decides what runs next. {{ ref("install/recovery", "Step 1: install Recovery") }}
 
@@ -170,6 +188,9 @@ core clock
 {% endif %}
 Continuity
 :   A path of low resistance between two points. The meter beeps when the resistance between its tips is below a threshold, so a beep means a path, and silence means a break or a resistance too high to beep. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
+Collector
+:   The leg of a bipolar transistor that the larger current enters (for an NPN). {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
 Colour code
 :   The bands on a leaded resistor, each colour a digit, a multiplier or a tolerance. {{ ref("parts/resistor-codes", "Reading a resistor's value") }}
 
@@ -241,6 +262,9 @@ DC offset (DC component)
 Decompress
 :   Unpacking a compressed file so its original contents come back. {{ ref("files/captures", "Saving waveforms") }}
 
+Die
+:   The small square of silicon inside a chip's package, on which its parts are made. {{ ref("chips/inside", "What is inside a chip") }}
+
 Dielectric
 :   The insulator between the two plates of a capacitor. The kinds of capacitor, ceramic, film and electrolytic, are named after it. {{ ref("parts/capacitor", "The capacitor") }}
 
@@ -307,6 +331,9 @@ Electrolytic
 
 Electron
 :   A particle that carries negative charge. In a metal wire the electrons carry the charge, and they move from minus to plus. {{ ref("electricity/current", "Charge and current") }}
+
+Emitter
+:   The leg of a bipolar transistor that the larger current leaves (for an NPN). {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
 
 Factory block
 :   The first 128 KiB of the processor's own memory. It holds the factory bootloader and this unit's calibration and settings. {{ ref("install/back-to-stock", "Going back to the factory firmware") }}
@@ -376,6 +403,9 @@ good instrument
 GPIO
 :   General-purpose input and output: a chip pin that the program switches on or off, or reads. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
 {% endif %}
+Gain (transistor)
+:   The ratio of a bipolar transistor's collector current to its base current. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
 Ground
 :   The point that voltages in a circuit are measured from. On this instrument it is the ground clip of each probe and the generator's ground terminal, all joined inside. It is not the same as earth, the protective wire of a building's mains wiring. {{ ref("safety/mains", "Mains electricity") }}
 
@@ -457,6 +487,9 @@ Latching
 
 Lead 1
 :   The first lead of a chip, found from its mark. The other leads are numbered from it, anticlockwise seen from above. {{ ref("chips/pins", "How the leads of a chip are counted") }}
+
+Lead frame
+:   The metal strip inside a package that carries a chip's die and joins its bond wires to the leads. {{ ref("chips/inside", "What is inside a chip") }}
 
 Linear
 :   A taper in which the wiper's resistance changes in step with the turn of the knob. The kit's potentiometer is linear. {{ ref("parts/potentiometer", "The potentiometer") }}
@@ -548,6 +581,9 @@ Normally open
 Notch
 :   A cut in one end of a chip's package, which marks the end where lead 1 is. {{ ref("chips/pins", "How the leads of a chip are counted") }}
 
+NPN
+:   A bipolar transistor that turns on when its base is more positive than its emitter. The mirror kind is PNP. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
 Null
 :   The point where a value is zero. {{ ref("dmm-tools/analog", "The analog dial") }}
 
@@ -573,6 +609,9 @@ Oscillator
 
 Output
 :   A pin the chip sets and drives, high or low. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
+Package
+:   The case that encloses a chip, with its leads. {{ ref("chips/inside", "What is inside a chip") }}
 
 {% if board.inside is defined %}
 
@@ -625,6 +664,9 @@ Piezo
 
 PNG
 :   A picture format that keeps every pixel exactly, so a screenshot is never blurred by saving. {{ ref("files/screenshots", "Screenshots") }}
+
+PNP
+:   A bipolar transistor whose emitter is its most positive leg, and whose base current leaves the base. The mirror kind is NPN. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
 
 Polarised
 :   Having a plus side and a minus side that matter: a polarised part works only one way round. {{ ref("parts/capacitor", "The capacitor") }}
@@ -710,6 +752,9 @@ Quick acting
 
 Readout protection
 :   A setting kept in the processor that decides what a programmer may read or change in its memory. At level 0 (RDP0) nothing is restricted. At level 1 (RDP1) the processor restricts it. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
+Recommended operating range
+:   The supply and the other figures within which a maker states that a part works as its data sheet describes. {{ ref("chips/inside", "What is inside a chip") }}
+
 Record
 :   One capture: the block of samples the instrument took in one go. The picture on the screen is a record drawn as a wave. {{ ref("scope-first/run-stop", "Freeze and look") }}
 
