@@ -87,6 +87,12 @@ Button top
 :   An 18650 cell with a raised button on its plus end, like the one in our instrument. A flat top has no button and is shorter. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
 {% endif %}
 
+Capacitance
+:   How much charge a capacitor holds for each volt across it, measured in farads. {{ ref("parts/capacitor", "The capacitor") }}
+
+Capacitor
+:   A part that stores electric charge between two plates and gives it back. It passes a change and blocks a steady voltage. {{ ref("parts/capacitor", "The capacitor") }}
+
 Cathode
 :   The lead of a diode at the end with the stripe. The name stays with the lead whichever way the diode is connected. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
 
@@ -116,6 +122,9 @@ chip select
 {% endif %}
 CMSIS-DAP
 :   The standard language that many debugging probes speak to a computer. OpenOCD can speak it. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
+Circuit drawing
+:   A drawing of how the parts of a circuit are joined, with a symbol for each part and a line for each wire; also called a schematic. It does not show where the parts sit. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
 Cold junction
 :   The place where the probe's wires meet the instrument's own terminals. That point is also a junction of two metals, and it has a temperature too. {{ ref("dmm-functions/temperature", "Temperature") }}
 
@@ -185,6 +194,9 @@ DC offset (DC component)
 Decompress
 :   Unpacking a compressed file so its original contents come back. {{ ref("files/captures", "Saving waveforms") }}
 
+Dielectric
+:   The insulator between the two plates of a capacitor. The kinds of capacitor, ceramic, film and electrolytic, are named after it. {{ ref("parts/capacitor", "The capacitor") }}
+
 Digits
 :   The units of the last digit the screen shows. On a reading of 12.345 V the last digit is thousandths of a volt. {{ ref("dmm-tools/hold", "The four HOLD modes") }}
 
@@ -223,6 +235,9 @@ exposed-pad package
 EXTI
 :   External interrupt: a lead set so that a change on it makes the processor stop what it is doing and run a short routine at once. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+Electrolytic
+:   A capacitor in a small can, with a stripe on its minus side and a longer plus leg, made for a large capacitance. It must be fitted the right way round. {{ ref("parts/capacitor", "The capacitor") }}
+
 Factory block
 :   The first 128 KiB of the processor's own memory. It holds the factory bootloader and this unit's calibration and settings. {{ ref("install/back-to-stock", "Going back to the factory firmware") }}
 
@@ -322,6 +337,9 @@ latch pulse
 lead
 :   One of a chip's connections. A pin is the same thing. {{ ref("inside/blocks", "How the parts work together") }}
 {% endif %}
+Joint
+:   A dot in a circuit drawing where lines meet: the lines are joined there. Lines that cross with no dot are not joined. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
 Live
 :   A point that has a voltage on it, measured from ground. {{ ref("safety/mains", "Mains electricity") }}
 
@@ -361,6 +379,9 @@ NOR flash
 
 NRST
 :   The processor's reset lead. A low level on it restarts the processor. {{ ref("mods/wireless-programmer", "The module's other wires") }}
+Node
+:   A point of a circuit, with everything joined to it by wire. It carries one voltage. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
 Null
 :   The point where a value is zero. {{ ref("dmm-tools/analog", "The analog dial") }}
 
@@ -421,6 +442,9 @@ Polarity
 
 PNG
 :   A picture format that keeps every pixel exactly, so a screenshot is never blurred by saving. {{ ref("files/screenshots", "Screenshots") }}
+
+Polarised
+:   Having a plus side and a minus side that matter: a polarised part works only one way round. {{ ref("parts/capacitor", "The capacitor") }}
 
 ppm
 :   Parts per million: 1 ppm of 1 MHz is 1 Hz. {{ ref("scope-measure/counter", "The frequency counter") }}
@@ -595,6 +619,12 @@ timer
 Track
 :   A thin strip of copper on a board, which carries a signal or a current from one point to another. {{ ref("mods/wireless-holes", "Where they are") }}
 {% endif %}
+Symbol
+:   The short picture of a part that every circuit drawing shares. It shows the kind of part, not its size or make. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
+Time constant
+:   The resistance times the capacitance, τ = R × C, in seconds. A capacitor charged or emptied through that resistor covers about 63 % of the way in one time constant, and is full or empty for practical purposes after five. {{ ref("parts/capacitor-time", "A capacitor and time") }}
+
 Trend
 :   Direction over time. A trend chart is a picture of how a value has moved, so a slow drop or a sudden step shows at a glance. {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}
 
