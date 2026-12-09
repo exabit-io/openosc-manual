@@ -492,6 +492,10 @@ parts:
             title: A larger storage chip
             brief: "From wiki:Mod-Larger-NOR-Flash, in our words and complete enough to work from (R33): what the chip holds and what stays in the processor, which chips the firmware accepts (the makers by JEDEC ID, 4 KiB sector erase, SFDP, 4-byte addressing above 16 MiB), where the storage chip sits on our board (by photograph), what to copy off first, and Recovery's FORMAT EXTERNAL DISK afterwards. The project is testing a 64 MB chip; we have not done it."
             sources: [board:inside, board:observed, wiki:Mod-Larger-NOR-Flash, wiki:Hardware-Mods, wiki:Recovery, wiki:Files-on-the-Device]
+          - id: flash-change
+            title: Change the storage chip
+            brief: "The work itself, for both boards from the project's page and for the ZT-706S on our board: finding the chip (on the ZT-706S, by continuity from the processor's four storage-bus leads, which we have not done), what to copy off first, the change, Recovery's FORMAT EXTERNAL DISK afterwards and the check that the new size shows, and where the old chip goes."
+            sources: [board:inside, board:observed, wiki:Mod-Larger-NOR-Flash, wiki:Recovery, src:src/storage/spi_bus.cpp]
 
   - title: When something goes wrong
     chapters:
