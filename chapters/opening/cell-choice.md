@@ -1,4 +1,4 @@
-{#! sources: board:inside (cell, the charger part; one ZT-706S with its board marked V2.7); wiki:Mod-Battery-Charger; wiki:Settings-Menu (Battery display); src:include/openosc/power/battery.hpp (FullMv 4200, LowMv 3400, TopMv 4120: 100 %); src:src/ui/components/battery_indicator.cpp (the indicator shows charging until the charger's own status line says full; in Percent it reads CHG until the level is 100 %); zoyi:battery storage and replacement (ZT-706S manual, page 30, PDF p34); general: the kinds of 18650 cell that makers' data sheets describe (nominal voltage, charge voltage, button top and flat top, protected cells) !#}
+{#! sources: board:inside (cell, the charger part; one ZT-706S with its board marked V2.7); wiki:Mod-Battery-Charger; wiki:Settings-Menu (Battery display); src:include/openosc/power/battery.hpp (FullMv 4200, LowMv 3400; line 62: full is the charger's own status line; line 127: while charging the percentage is held at 99); src:src/ui/components/battery_indicator.cpp (lines 68 to 80: CHG in Volts and in Percent, and no bars, until the charger says full; the wiki's Settings-Menu says Percent can reach 100 % early: the source of both releases says otherwise, and we follow the source); zoyi:battery storage and replacement (ZT-706S manual, page 30, PDF p34); general: the kinds of 18650 cell that makers' data sheets describe (nominal voltage, charge voltage, button top and flat top, protected cells) !#}
 {#! open: Choose a cell: the voltage that our board charges its cell to is not measured yet (inside.cell.full_charge_v). The wiki gives 4.35 V for the part that the marking on ours matches, and says to confirm the fitted part. Whether the fitted cell has a protection circuit, and whether the board has one of its own, is not known. We have fitted no other cell. !#}
 {% set charger = board.inside.parts | selectattr("id", "equalto", "charger") | first %}
 The manufacturer's manual says to replace the battery with "the same model of 18650 lithium battery" (page 30), and it
@@ -59,11 +59,11 @@ the first full charge of a new cell.
 1. Charge the instrument until the indicator no longer shows charging.
 2. Take out the USB cable and switch the instrument off.
 3. Soon after, take the cell out as in {{ ref("opening/cell", "Take the cell out") }}, and lay it on the table.
-4. Lift both leads of the second meter. Set it to DC volts, and check what its screen shows.
+4. Lift both leads of the second meter. Set it to DC volts, and check that it is set to DC volts.
 5. Hold the black lead on the flat end of the cell first, then the red lead on the flat top of the button. Keep both
    tips away from the rim around the button: the rim is the minus side.
-6. Read the voltage. A cell that was charged to {{ charger.wiki_other_charge_voltage }} reads a little under that. A
-   reading above {{ board.inside.cell.charger_kind_threshold }} says that the charger is the {{ charger.wiki_charge_voltage }} kind.
+6. Read the voltage. A cell that was charged to {{ charger.wiki_other_charge_voltage }} reads a little under that. We take a
+   reading above {{ board.inside.cell.charger_kind_threshold }} to mean the {{ charger.wiki_charge_voltage }} kind.
 
 Without a second meter, the instrument's own **Volts** display gives a first idea, read just after you take the cable
 out ({{ ref("safety/battery", "Reading the indicator") }}). It is an estimate, not a measurement.
@@ -74,13 +74,12 @@ usual one for this kind of cell.
 **If it is the {{ charger.wiki_charge_voltage }} kind**, a cell made for {{ charger.wiki_other_charge_voltage }} would be charged above its rating at every
 charge. That wears it out quickly, and overcharging is one of the things that make a lithium cell swell, leak or catch
 fire. The indicator does not help here: it shows charging until the charger itself says full, and a charger of this
-kind says so only at its own voltage. There are three ways out:
+kind ends its charge at its own voltage. There are three ways out:
 
 - Fit a cell whose data sheet allows {{ charger.wiki_charge_voltage }}.
 - Charge the cell outside the instrument, in a charger made for {{ charger.wiki_other_charge_voltage }} cells. This needs no soldering.
 - Change the charger part, as the wiki's page describes. That is soldering work on a small part.
 
-If you must charge a {{ charger.wiki_other_charge_voltage }} cell in the instrument before one of these is done, set the battery display to
-**Percent** ({{ ref("safety/battery", "Reading the indicator") }}). It reads {{ says("CHG") }} until the firmware's estimate
-of the cell reaches 100 %, which it puts at 4.12 V, and then shows the figure. Take the cable out then. The estimate
-can be off, so check it once against the second meter, and stay with the instrument while it charges.
+In the instrument nothing shows when to stop. While the cable is in, the battery display reads {{ says("CHG") }} in
+Volts and in Percent, and the icon shows no bars, until the charger itself says full. So until one of the three is
+done, charge a {{ charger.wiki_other_charge_voltage }} cell outside the instrument.

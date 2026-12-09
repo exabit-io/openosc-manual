@@ -7,7 +7,8 @@ says what a new fuse has to match, and how a catalogue writes it.
 A fuse is described by five things. The new one matches the old one in all five.
 
 **The current.** The same, or the next lower value if the same cannot be had, and never a higher one:
-{{ board.inside.fuses.a_jack.marking.split(" ")[0] }} for the one, {{ board.inside.fuses.ma_jack.marking.split(" ")[0] }} for the other.
+{{ board.inside.fuses.a_jack.marking.split(" ")[0] }} for the one, {{ board.inside.fuses.ma_jack.marking.split(" ")[0] }} for the other. Below 600 mA, the next value that
+catalogues carry is 500 mA.
 The case prints the same limits at the jacks: "{{ board.markings.a_jack }}" and "{{ board.markings.ma_jack }}". Never fit a higher
 one so that it blows less often. The fuse is what stands between a mistake and a burnt lead or a burnt instrument.
 
@@ -28,7 +29,6 @@ a ceramic fuse with H in its marking, and never a glass one.
 Put together, a catalogue writes the pair as F10AH250V and F600mAH250V, size {{ board.inside.fuses.size_name }}: quick
 acting, the current, high breaking capacity, the voltage. We name no maker and no shop.
 
-If you cannot find 600 mA in the right kind, the next lower value that catalogues carry is 500 mA. Until you have the
-right fuse, that current jack stays out of use: a jack with no fuse has no protection against an overload. The other
+Until you have the right fuse, that current jack stays out of use: a jack with no fuse has no protection against an overload. The other
 jack has its own fuse. Never bridge the clips with wire or foil: a bridged clip leaves the jack with no fuse, and an
 overload then runs through the meter and the leads.

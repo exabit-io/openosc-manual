@@ -15,7 +15,7 @@ This is the one case in which you do not open the case at once.
 2. Carry the instrument outdoors, to a place where nothing can burn: stone, concrete or bare ground, away from
    buildings and cars. If it is too hot to hold, carry it on a shovel or a metal tray.
 3. Keep away from it and from its smoke, which is poisonous. If it burns, call the fire service.
-4. Leave it until it is cold, and then a good while longer. Then go on below.
+4. Leave it until it is cold to the touch and stays cold. Then go on below.
 
 ### What to have ready
 
@@ -55,7 +55,8 @@ Work outdoors or at an open window, on a surface that does not burn.
 ### Before the new cell goes in
 
 Something damaged the cell: a charger that charges too high, a long time left empty, heat, a hard knock, or age.
-The charger is the one you can check. Before the new cell is charged, read the marking on the charger part
+The charger is the one you can check. Before the new cell is charged, read the marking on the charger part: the wiki
+lists two versions of it, with different charge voltages, and the marking tells them apart
 ({{ ref("opening/cell-choice", "What our charger part is") }}). Stay with the instrument during the first full charge,
 so that you notice at once if the cell gets hot, and then measure what it was charged to:
 {{ ref("opening/cell-choice", "Measure what your charger does") }}.

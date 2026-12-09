@@ -1,4 +1,4 @@
-{#! sources: zoyi:battery charging, storage and replacement, fuse replacement (ZT-703S manual, PDF p33-34; ZT-706S manual, PDF p33-34), safety instructions (both manuals, PDF p6), specifications (both manuals, PDF p35); wiki:Settings-Menu (Battery display); wiki:FAQ (CHG); src:include/openosc/power/battery.hpp; src:src/application/power_policy.cpp; src:src/ui/components/battery_indicator.cpp; web:US EPA, "Used Lithium-Ion Batteries", https://www.epa.gov/recycle/used-lithium-ion-batteries; web:US EPA, "Tip Sheet: End-of-Life Household Small Format Damaged and Defective Batteries" (EPA 530-F-26-004, June 2026), https://www.epa.gov/system/files/documents/2026-05/collecting_household_small_format_damaged_and_defective_batteries.pdf !#}
+{#! sources: zoyi:battery charging, storage and replacement, fuse replacement (ZT-703S manual, PDF p33-34; ZT-706S manual, PDF p33-34), safety instructions (both manuals, PDF p6), specifications (both manuals, PDF p35); wiki:Settings-Menu (Battery display); wiki:FAQ (CHG); wiki:Mod-Battery-Charger (the two versions of the charger part and their charge voltages); src:include/openosc/power/battery.hpp; src:src/application/power_policy.cpp; src:src/ui/components/battery_indicator.cpp; web:US EPA, "Used Lithium-Ion Batteries", https://www.epa.gov/recycle/used-lithium-ion-batteries; web:US EPA, "Tip Sheet: End-of-Life Household Small Format Damaged and Defective Batteries" (EPA 530-F-26-004, June 2026), https://www.epa.gov/system/files/documents/2026-05/collecting_household_small_format_damaged_and_defective_batteries.pdf !#}
 The instrument runs on a rechargeable lithium battery. Charge it before your first session, look at
 the indicator now and then, and read this page before you put the instrument away for months.
 
@@ -62,7 +62,7 @@ nothing is asking much of it.
 
 1. Stop charging it and stop using the instrument: take out the USB cable and switch off.
 2. If it is hot, smoking or hissing now, carry the instrument outdoors to a place where nothing can burn, keep away from
-   it and from its smoke, and wait until it is cold, and then a good while longer. If it burns, call the fire service.
+   it and from its smoke, and wait until it is cold to the touch and stays cold. If it burns, call the fire service.
 3. Take the battery out.{% if board.inside is defined %} {{ ref("opening/cell-damaged", "A damaged cell") }} says how, and what to have ready.{% else %} Wear safety glasses and gloves. Open the back as for a fuse
    ({{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}), and lift the battery out with a plastic tool. Never
    pierce it, bend it or squeeze it: a pierced or crushed lithium cell can catch fire at once.{% endif +%}
@@ -94,8 +94,11 @@ replace it with the same model of 18650 lithium battery (page 30), and names no 
 2. Open the back as for a fuse ({{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}).
 3. See which way round the old battery lies, and read what is printed on it. Lift it out with a plastic tool: a metal
    tool that slips at the plus end can short it.
-4. Choose the new one by the old one: a rechargeable lithium-ion cell of the same size, with the same kind of plus end,
-   the same nominal voltage, and a charge voltage in its data sheet that is not below what the instrument charges to.
+4. Choose the new one by the old one: a rechargeable lithium-ion cell of the same size, with the same kind of plus end
+   and the same nominal voltage. Its data sheet gives the voltage it may be charged to, and the instrument's charger
+   must not charge higher than that. The OpenOSC wiki's page "Mod Battery Charger" names two versions of the charger
+   part, one for 4.20 V and one for 4.35 V, and says to confirm which one your board carries: read the marking on
+   yours.
 5. Fit it the same way round as the old one lay, and close the back.
 6. Put tape over both ends of the old battery and take it to a battery collection point. It never goes into household
    waste, where it can be crushed and start a fire.

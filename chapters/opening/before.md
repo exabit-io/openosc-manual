@@ -55,7 +55,7 @@ screws inside and a {{ board.inside.case.driver_case }} for the case screws. We 
 4. Open the back.
 5. Take the cell out before you change any part.
 
-The cell goes back in last, just before the back goes on. The reason is the cell: with it out, it cannot be shorted.
+The cell goes back in last, just before the back goes on. The reason is the cell: with it out, nothing inside the case can short it.
 With it in, a metal tool that touches two points at once can short a lithium cell, and the tool, the board and the cell
 heat up.
 
