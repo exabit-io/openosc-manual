@@ -61,7 +61,7 @@ AC voltage it is the steady voltage that heats the same resistor just as much.
 {{ shot("dmm-ac-volts", "AC volts: the top left reads AC, and the reading is about 20 V on this picture, with its level in dBm under the digits. Your reading is what your source gives.") }}
 
 {% if board.id == "zt706s" %}
-{{ photo("instrument-ac-volts-leads-open", "AC volts on one ZT-706S running OpenOSC 0.23.19, with both leads in their jacks and their tips touching nothing: a few millivolts, a frequency of 0.000 Hz and -29.04 dBm. The picture above was made on a computer and shows a reading of about 20 V.") }}
+{{ photo("instrument-ac-volts-leads-open", "AC volts on one ZT-706S running OpenOSC " ~ board.observed.on_firmware ~ ", a screenshot the instrument saved itself, with both leads in their jacks and their tips touching nothing: " ~ board.observed.ac_volts_leads_open.reading ~ ", " ~ board.observed.ac_volts_leads_open.frequency_line ~ " and " ~ board.observed.ac_volts_leads_open.dbm_line ~ ". The picture above was made on a computer and shows a reading of about 20 V.") }}
 {% endif +%}
 
 Below the reading, the lowest, highest and average values appear, as for DC. The picture above shows them for

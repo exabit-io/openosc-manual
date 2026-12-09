@@ -73,7 +73,7 @@ CRC32
 
 {% if board.inside is defined %}
 Cross-head
-:   A screw head with a cross-shaped recess, also called Phillips. In this manual the screws of the instrument are called {{ board.inside.case.screw_head }}. {{ ref("opening/before", "Before you open it") }}
+:   A screw head with a cross-shaped recess; Phillips is one kind. The owner of the instrument photographed for this manual gives its screws as {{ board.inside.case.screw_head }}. {{ ref("opening/before", "Before you open it") }}
 {% endif %}
 
 {% if board.inside is defined %}
@@ -163,7 +163,7 @@ Live
 
 {% if board.inside is defined %}
 Marking
-:   The text printed on a part. This manual writes a marking as it is printed, in quotes, and says what the part is beyond its marking only with its source. {{ ref("inside/parts", "What is on the board") }}
+:   The text printed on a part. This manual writes a marking as it is printed, and says what the part is beyond its marking only with its source. {{ ref("inside/parts", "What is on the board") }}
 {% endif %}
 
 Milli
@@ -283,7 +283,7 @@ Trigger level
 
 {% if board.inside is defined %}
 Unmarked
-:   A part with no marking that could be read. A manual describes it by its leads and where it sits, and names it only with a source. {{ ref("inside/parts", "What is on the board") }}
+:   A part with no marking that could be read. This manual describes it by its leads and where it sits, and names it only with a source. {{ ref("inside/parts", "What is on the board") }}
 {% endif %}
 
 Volt
