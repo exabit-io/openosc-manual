@@ -1125,7 +1125,9 @@ def bjt_junctions(ex):
 
 def fet_pair(ex):
     return _pair([(lambda x, y: _to92(x + 30, y, ["S", "G", "D"]), 140, "2N7000, flat face to you")],
-                 [(lambda d, elm, c: d.add(elm.NFet().label("drain, gate, source", "right")), "N-channel MOSFET")])
+                 [(lambda d, elm, c: d.add(elm.NFet().theta(0).label("drain", loc="drain", halign="left", ofst=(0.15, 0.1))
+                                            .label("source", loc="source", halign="left", ofst=(0.15, -0.1))
+                                            .label("gate", loc="gate", halign="left", ofst=(0.15, 0))), "N-channel MOSFET")])
 
 
 def fet_switch(ex):
@@ -1137,11 +1139,16 @@ def fet_switch(ex):
         d += elm.Line().right().length(4)
         d += elm.Resistor().down().length(2.5).label(c.label(t, "R1"))
         d += elm.LED().down().length(2.5).label(c.label(t, "D1"))
-        d += (q := elm.NFet(anchor="drain").label("Q1\n2N7000", "left"))  # drain on top, source below, gate right
-        d += elm.Line().at(q.source).toy(source.start)
+        # upright, drain on top, source below, gate right: placed as the transistor of bjt-switch, to lay beside it
+        d += (q := elm.NFet(anchor="drain").theta(0).label("Q1\n2N7000", "left"))
+        d += elm.Dot(open=True).at(q.drain).label("drain", "right")
+        d += elm.Line().at(q.source).down().length(1)
+        d += elm.Dot(open=True).label("source", "right")
+        d += elm.Line().toy(source.start)
         d += elm.Line().tox(source.start)
-        d += elm.Resistor().at(q.gate).right().length(2.5).label(c.label(t, "R2"), "top")
-        d += elm.Dot(open=True).label("gate:\nto + or to −", "right")
+        d += elm.Line().at(q.gate).right().length(1.5)
+        d += elm.Resistor().right().length(2.5).label(c.label(t, "R2"), "top")
+        d += elm.Dot(open=True).label("gate: to + (high)\nor to − (low)", "right")
     return _schematic(build)[0]
 
 
