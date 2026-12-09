@@ -16,7 +16,7 @@ a panel or a row where you can review its settings.
 **When to change it.** Choose the panel you open most often. Keep Cursor settings if you measure with cursors.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Scope shortcuts", "F4 hold") }} (Scope shortcuts is past the middle of the Display list) and press {{ key("MENU") }}. The choices open as a
+2. Choose {{ menu("Display", "Scope shortcuts", "F4 hold") }} (Scope shortcuts is on the {{ row_page("settings/display/scope-shortcuts") }} page of the Display list) and press {{ key("MENU") }}. The choices open as a
    list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the choice you want.
 4. Press {{ key("MENU") }} to choose it.

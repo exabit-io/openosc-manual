@@ -9,7 +9,7 @@ instrument switches off by accident.
 The choices are 1 s, 1.5 s and 2 s. The default is 2 s.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Power", "Power-off hold") }}, on the second page of its list (Power itself is on the second page of Device), and press {{ key("MENU") }}. The choices open as
+2. Choose {{ menu("Device", "Power", "Power-off hold") }}, on the {{ row_page("settings/device/power/power-off-hold") }} page of its list (Power itself is on the {{ row_page("settings/device/power") }} page of Device), and press {{ key("MENU") }}. The choices open as
    a list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the time you want.
 4. Press {{ key("MENU") }} to choose it.

@@ -12,7 +12,7 @@ while HOLD is on.
 without losing your place.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Scope shortcuts", "Keep zoom") }} (Scope shortcuts is past the middle of the Display list) and press {{ key("MENU") }}. The row flips to the
+2. Choose {{ menu("Display", "Scope shortcuts", "Keep zoom") }} (Scope shortcuts is on the {{ row_page("settings/display/scope-shortcuts") }} page of the Display list) and press {{ key("MENU") }}. The row flips to the
    other choice at once.
 
 To go back, press {{ key("MENU") }} on the row again.

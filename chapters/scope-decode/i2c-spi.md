@@ -39,8 +39,8 @@ the chip-select wire, so the panel says {{ says("SPI without CS: words from paus
    can be changed.
 2. Get the traffic on screen.
 3. Choose {{ says("SPI") }} as the protocol.
-4. Check these rows against your device's documentation. The first is on the first page of the decoder panel; the others are on
-   its second page, so press {{ key("↓") }} at the foot of the first page (where {{ says("More ↓") }} shows) to reach them.
+4. Check these rows against your device's documentation. The first, {{ says("SCLK / data") }}, is the {{ row_number("panel/scope/decoder/decoder-sclk-data") }} row of the
+   decoder panel, and the others follow it: press {{ key("↓") }} to reach them (More ↓ at the foot of a page means more rows below).
 
 | Row | Starting value | What it is |
 |---|---|---|

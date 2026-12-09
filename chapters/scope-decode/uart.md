@@ -27,8 +27,8 @@ between bytes are counted.
    significant bit first and idle level high. Change the ones that differ for your device.
 
    ::: {.callout .tip}
-   {{ says("Baud") }} is on the second page of the decoder panel: press {{ key("↓") }} at the foot of the first page, then
-   {{ key("↓") }} until it is highlighted. Press {{ key("MENU") }}: {{ key("↑") }} and {{ key("↓") }} step
+   {{ says("Baud") }} is the {{ row_number("panel/scope/decoder/decoder-baud") }} row of the decoder panel: press {{ key("↓") }} until it is highlighted
+   (More ↓ at the foot of a page means more rows below). Press {{ key("MENU") }}: {{ key("↑") }} and {{ key("↓") }} step
    through the standard rates, {{ key("←") }} and {{ key("→") }} make fine changes.
    :::
 
@@ -39,8 +39,8 @@ between bytes are counted.
 
 1. Press {{ key("HOLD") }} to stop on a picture that contains some data.
 2. On the table or split view, press {{ key("F1") }} to open the decoder panel. Do not press
-   {{ key("F4") }} here: on this screen it switches the decoder off. {{ says("Detect baud") }} is on the second page, below
-   {{ says("Baud") }}: press {{ key("↓") }} at the foot of the first page, then {{ key("↓") }} until it is highlighted. Press
+   {{ key("F4") }} here: on this screen it switches the decoder off. {{ says("Detect baud") }} is the {{ row_number("panel/scope/decoder/decoder-detect-baud") }} row,
+   right after {{ says(row_after("panel/scope/decoder/decoder-detect-baud")) }}: press {{ key("↓") }} until it is highlighted (More ↓ at the foot of a page means more rows below). Press
    {{ key("MENU") }}. It is offered for UART, RS-232 and RS-485 only.
 3. It says {{ says("measuring") }} with a percentage, then offers a rate with a question mark and
    {{ says("MENU") }}.
@@ -87,8 +87,8 @@ stay visible. A 9-bit value shows three hex digits. A character too narrow for a
 - **Every byte is wrong.** The speed or the format does not match. Try {{ says("Detect baud") }}.
 - **Everything is inverted.** Set {{ says("Idle level") }} to {{ says("Low (inverted)") }}.
 - **Nothing at all.** Check the line row. The threshold, the voltage that separates low from high, starts
-  at 1.65 V. If your signal never crosses it, change the threshold row in the decoder panel. It is on the
-  second page: press {{ key("↓") }} at the foot of the first page, and look for the row labelled {{ says("RX thr CH1") }} for channel 1.
+  at 1.65 V. If your signal never crosses it, change the threshold row in the decoder panel. It is further down
+  the panel: press {{ key("↓") }} until the row labelled {{ says("RX thr CH1") }} shows for channel 1 (More ↓ at the foot of a page means more rows below).
 
 ::: {.callout .try}
 Make your board send the same word over and over, stop on it with {{ key("HOLD") }}, open the details

@@ -10,8 +10,8 @@ something you did not expect to be high.
 
 ### Set the warning
 
-1. Press {{ key("MENU") }} briefly to open the Measurement panel. Go down to {{ menu("Measurement", "Voltage warning") }}, which is on the
-   third page (More ↓ at the foot of a page means more rows below), and press {{ key("MENU") }} briefly. The panel
+1. Press {{ key("MENU") }} briefly to open the Measurement panel. Go down to {{ menu("Measurement", "Voltage warning") }}, the
+   {{ row_number("panel/meter/measurement/voltage-warning-row") }} row, after {{ says(row_after("panel/meter/measurement/voltage-warning-row")) }} (More ↓ at the foot of a page means more rows below), and press {{ key("MENU") }} briefly. The panel
    {{ says("VOLTAGE WARNING") }} opens. A long press of {{ key("MENU") }} opens Settings instead.
 2. Choose a row, and set it:
    - {{ says("Enabled") }}: {{ says("On") }} or {{ says("Off") }}.

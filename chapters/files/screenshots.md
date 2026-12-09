@@ -44,7 +44,7 @@ complete, so an unfinished picture never looks like a finished one.
 
 ### Viewing them on the instrument
 
-Open {{ menu("Settings", "Files & USB", "Screenshots") }}, on the second page of the Files & USB list. The list shows
+Open {{ menu("Settings", "Files & USB", "Screenshots") }}, on the {{ row_page("settings/files-and-usb/screenshots") }} page of the Files & USB list. The list shows
 the files; the keys then work like this:
 
 | Key | In the list | Showing a picture |

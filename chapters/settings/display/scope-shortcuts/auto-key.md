@@ -14,7 +14,7 @@ Quick and Classic. Quick starts Auto Setup with a short press. Classic starts it
 starting Auto Setup with a hold. Keep Quick, the default, to start Auto Setup with a tap.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Scope shortcuts", "AUTO key") }} (Scope shortcuts is past the middle of the Display list) and press {{ key("MENU") }}. The choices open
+2. Choose {{ menu("Display", "Scope shortcuts", "AUTO key") }} (Scope shortcuts is on the {{ row_page("settings/display/scope-shortcuts") }} page of the Display list) and press {{ key("MENU") }}. The choices open
    as a list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the choice you want.
 4. Press {{ key("MENU") }} to choose it.

@@ -10,10 +10,10 @@ display, scope, generator, power and language settings, and the time zone of the
 **What it does not change.** The scope calibration corrections are kept in their own files, so this
 does not remove them. Your own theme file is not deleted either, but the screen goes back to the
 built-in theme. To use your theme again, choose {{ menu("Display", "Appearance", "Reload theme JSON") }}:
-{{ says("Appearance") }} is near the end of the Display list, on its fourth page.
+{{ says("Appearance") }} is on the {{ row_page("settings/display/appearance") }} page of the Display list.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Restore settings") }}, on the second page of its list, and press {{ key("MENU") }}.
+2. Choose {{ menu("Device", "Restore settings") }}, on the {{ row_page("settings/device/restore-settings") }} page of its list, and press {{ key("MENU") }}.
 3. The screen asks {{ says("RESTORE SETTINGS?") }}. The first choice is {{ says("Cancel") }}. Press
    {{ key("↓") }} to select {{ says("Restore and restart") }}, then press {{ key("MENU") }}.
 4. Wait while the instrument restarts with its default settings.

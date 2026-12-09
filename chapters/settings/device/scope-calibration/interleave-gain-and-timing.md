@@ -41,7 +41,7 @@ too, then open the panel again.
 **The outline.**
 
 1. Hold {{ key("MENU") }} to open Settings and choose
-   {{ menu("Device", "Scope calibration", "Interleave gain & timing") }}, on the second page of its list. Press
+   {{ menu("Device", "Scope calibration", "Interleave gain & timing") }}, on the {{ row_page("settings/device/scope-calibration/interleave-gain-and-timing") }} page of its list. Press
    {{ key("MENU") }}. The panel opens.
 2. The panel shows {{ says("Capture rate") }}, for example 200 MS/s, {{ says("Progress") }} and
    {{ says("Reference frequency") }}, the frequency to apply, for example 2 MHz. The notice says

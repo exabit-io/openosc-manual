@@ -13,7 +13,7 @@ reading.
 for the biggest readout.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Reading digits size") }}, near the end of the Display list ({{ key("↓") }}), and press {{ key("MENU") }}. The choices open as a list.
+2. Choose {{ menu("Display", "Reading digits size") }}, on the {{ row_page("settings/display/reading-digits-size") }} page of the Display list ({{ key("↓") }}), and press {{ key("MENU") }}. The choices open as a list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the choice you want.
 4. Press {{ key("MENU") }} to choose it.
 

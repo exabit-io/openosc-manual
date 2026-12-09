@@ -12,7 +12,7 @@ it. For example, with both leads lifted, press F2 for the Diode group, then F1 f
 that group's first function.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "DMM: remember function") }}, near the end of the Display list ({{ key("↓") }}), and press {{ key("MENU") }}. The row flips to the
+2. Choose {{ menu("Display", "DMM: remember function") }}, on the {{ row_page("settings/display/dmm-remember-function") }} page of the Display list ({{ key("↓") }}), and press {{ key("MENU") }}. The row flips to the
    other choice at once.
 
 To go back, press {{ key("MENU") }} on the row again.

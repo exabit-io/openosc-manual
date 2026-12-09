@@ -32,7 +32,7 @@ In Manual, {{ key("HOLD") }} is the quickest way to write a value down. Press it
 
 ### The other three modes
 
-Choose the mode in the meter's menu: press {{ key("MENU") }} briefly, go down to Hold, which is on the third page (More ↓ at the
+Choose the mode in the meter's menu: press {{ key("MENU") }} briefly, go down to Hold, the {{ row_number("panel/meter/measurement/hold-row") }} row, after {{ says(row_after("panel/meter/measurement/hold-row")) }} (More ↓ at the
 foot of a page means more rows below), and then choose {{ menu("Measurement", "Hold", "Mode") }}. The modes are named **Manual**,
 **Delayed**, **Stable** and **Auto**. The other rows of the Hold page set how each mode behaves.
 

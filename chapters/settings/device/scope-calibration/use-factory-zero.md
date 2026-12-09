@@ -9,7 +9,7 @@ calibration files, so nothing is lost. A new hardware zero or software zero run 
 again. It does not touch the gain corrections; those are under {{ menu("Device", "Scope calibration", "Gain") }}.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Scope calibration", "Use factory zero") }}, on the second page of its list, and press {{ key("MENU") }}.
+2. Choose {{ menu("Device", "Scope calibration", "Use factory zero") }}, on the {{ row_page("settings/device/scope-calibration/use-factory-zero") }} page of its list, and press {{ key("MENU") }}.
 3. The screen asks {{ says("USE FACTORY ZERO?") }} and shows {{ says("Disable hardware + software") }}
    and {{ says("Saved zero values are kept") }}. The first choice is {{ says("Cancel") }}. Press
    {{ key("↓") }} to select the action, then press {{ key("MENU") }}.

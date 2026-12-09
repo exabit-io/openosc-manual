@@ -87,6 +87,6 @@ faster time per division.
 | {{ says("Source not calibrated: no threshold") }} | The channel has no calibration |
 | {{ says("A source channel is off or not recorded") }} | Switch that channel on |
 
-The {{ says("Save CSV") }} row is the last row of the decoder panel, on its second page: press {{ key("↓") }} at the foot of
-the first page (where {{ says("More ↓") }} shows) to reach it. It writes the decoded rows to the drive, in the folder
+The {{ says("Save CSV") }} row is the last row of the decoder panel: press {{ key("↓") }} until it shows
+(More ↓ at the foot of a page means more rows below). It writes the decoded rows to the drive, in the folder
 `/openosc/DECODE`.

@@ -19,7 +19,7 @@ Use {{ menu("Device", "Power", "Battery offset") }} for a fixed difference inste
 The range is −10.0 % to +10.0 %. The default is 0.0 %.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Power", "Battery gain") }}, on the second page of its list (Power itself is on the second page of Device), and press {{ key("MENU") }}. The value is now
+2. Choose {{ menu("Device", "Power", "Battery gain") }}, on the {{ row_page("settings/device/power/battery-gain") }} page of its list (Power itself is on the {{ row_page("settings/device/power") }} page of Device), and press {{ key("MENU") }}. The value is now
    open for editing.
 3. Press {{ key("→") }} or {{ key("←") }} to change the gain by 0.1 %. Press {{ key("↑") }} or
    {{ key("↓") }} to change it by 1 %.

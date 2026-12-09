@@ -9,7 +9,7 @@ to have it again, you measure or type it again.
 {{ says("Factory") }}.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Scope calibration", "Interleave offset", "Reset to factory") }}, on the second page of its list, and press
+2. Choose {{ menu("Device", "Scope calibration", "Interleave offset", "Reset to factory") }}, on the {{ row_page("settings/device/scope-calibration/interleave-offset/reset-to-factory") }} page of its list, and press
    {{ key("MENU") }}.
 3. Read the message. It says {{ says("Factory interleave offset saved") }} when it worked.
 

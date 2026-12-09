@@ -19,7 +19,7 @@ the instrument can put its 1 kHz square back on the generator's signal terminal,
 {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
 
 1. {{ place("steps") }}Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Scope calibration", "Gain", "Start measurement") }}, on the second page of its list, and press {{ key("MENU") }}.
+2. Choose {{ menu("Device", "Scope calibration", "Gain", "Start measurement") }}, on the {{ row_page("settings/device/scope-calibration/gain/start-measurement") }} page of its list, and press {{ key("MENU") }}.
 3. The screen asks for the tip to be grounded. The question reads `CONNECT CH1 TIP TO GND`, with the channel
    number of the channel you chose. The first choice is {{ says("Cancel") }}. Press {{ key("↓") }} to
    select {{ says("Stop GEN / measure") }}, then press {{ key("MENU") }}.

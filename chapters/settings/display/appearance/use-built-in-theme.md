@@ -11,7 +11,7 @@ choose {{ menu("Display", "Appearance", "Reload theme JSON") }}, which reads {{ 
 load the way you want.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Appearance", "Use built-in theme") }} (Appearance is near the end of the Display list) and press {{ key("MENU") }}.
+2. Choose {{ menu("Display", "Appearance", "Use built-in theme") }} (Appearance is on the {{ row_page("settings/display/appearance") }} page of the Display list) and press {{ key("MENU") }}.
 3. The screens redraw in the built-in look at once.
 
 If the built-in theme is already in use, the action does nothing.

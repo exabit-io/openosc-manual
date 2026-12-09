@@ -1,7 +1,7 @@
 {#! sources: wiki:Calibration; src:src/ui/settings/catalog.cpp; src:src/application/settings/actions.cpp !#}
 Scope calibration adds your own corrections on top of the built-in calibration data of the oscilloscope. The
 built-in data is only read. Your corrections are stored as files on the instrument. The multimeter has its own
-calibration and is not affected. Scope calibration is the last row of Device, on its second page.
+calibration and is not affected. Scope calibration is the last row of Device, on its {{ row_page("settings/device/scope-calibration") }} page.
 
 **The risk.** A calibration can make a good oscilloscope worse. When a result is saved depends on the row:
 

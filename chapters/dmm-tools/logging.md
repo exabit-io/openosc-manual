@@ -27,7 +27,7 @@ the row off, or when the file reaches its size limit of 1 MiB. Each time you tur
 The ZT-703S can send each reading out of its serial port to a program on a computer. Nothing is written on the instrument.
 
 1. Press {{ key("MENU") }} briefly to open the Measurement panel.
-2. Go down to {{ menu("Measurement", "Serial 115200") }}, on the fifth page, and press {{ key("MENU") }} briefly to switch it on.
+2. Go down to {{ menu("Measurement", "Serial 115200") }}, the {{ row_number("panel/meter/measurement/meter-serial") }} row, after {{ says(row_after("panel/meter/measurement/meter-serial")) }}, and press {{ key("MENU") }} briefly to switch it on.
 3. Connect the signal generator output port to the computer, and set the program to 115200 baud. The manufacturer does not
    describe the wiring, so this manual does not name a cable or an adapter.
 
@@ -55,7 +55,7 @@ measurement inputs.
 ### The session log: a timed run
 
 The session log is the **Session log** row of the Measurement list. To reach it, press {{ key("MENU") }} briefly to open the list,
-and go down past **CSV logging**: Session log is the row after it, on the fourth page (More ↓ at the foot of a page means more
+and go down past {{ says(row_after("panel/meter/measurement/meter-session-log")) }}: Session log is the row after it, the {{ row_number("panel/meter/measurement/meter-session-log") }} row of the list (More ↓ at the foot of a page means more
 rows below). A long press of {{ key("MENU") }} opens Settings instead. It records in the background
 while the multimeter screen shows, and writes one **SES** file to the same folder. Its settings are:
 
@@ -94,7 +94,7 @@ To get real times, write down when you start the session, then add the seconds t
 
 ### Viewing a session on the instrument
 
-Open {{ menu("Measurement", "Session log", "Saved sessions") }}, on the fourth page of the list, to list the sessions. An unfinished session can still be
+Open {{ menu("Measurement", "Session log", "Saved sessions") }}, under the {{ row_number("panel/meter/measurement/meter-session-log") }} row of the list, to list the sessions. An unfinished session can still be
 opened. An opened session shows a trend: {{ key("←") }} and {{ key("→") }} move the cursor, {{ key("↑") }} and
 {{ key("↓") }} zoom about it, and {{ key("F1") }} and {{ key("F2") }} also zoom. {{ key("F4") }} goes back to the list, and
 {{ key("F3") }} deletes a session after asking.

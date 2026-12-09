@@ -2,7 +2,7 @@
 Each procedure starts from a row in {{ ref("settings/device/scope-calibration", "Scope calibration") }}
 ({{ menu("Settings", "Device", "Scope calibration") }}). Each row's own page explains its controls. A Settings list
 shows four rows at a time: where a row is further down, press {{ key("↓") }} until it shows. Scope calibration itself is
-on the second page of Device.
+on the {{ row_page("settings/device/scope-calibration") }} page of Device.
 
 ### Before you start
 
@@ -79,7 +79,7 @@ lift both leads. Then press {{ key("MODE") }} to go back to the oscilloscope.
    you measured. Never change only the number: the gain is computed from it.
 7. Take the probe off any circuit. Clip its ground clip to the source's return, and leave it there.
 8. Select {{ ref("settings/device/scope-calibration/gain/start-measurement#steps", "Start measurement") }}, on the
-   second page of the Gain list, and press {{ key("MENU") }}. The screen asks, for the channel you chose, {{ says("CONNECT CH1 TIP TO GND") }}. Press {{ key("↓") }}, then
+   {{ row_page("settings/device/scope-calibration/gain/start-measurement") }} page of the Gain list, and press {{ key("MENU") }}. The screen asks, for the channel you chose, {{ says("CONNECT CH1 TIP TO GND") }}. Press {{ key("↓") }}, then
    {{ key("MENU") }}, to confirm. Hold the tip on the ground clip while the zero is measured.
 9. The screen asks you to apply the reference. Move only the tip, to the output you measured, then choose
    {{ says("Reference applied") }} and press {{ key("MENU") }}.
@@ -116,7 +116,7 @@ the voltage on the tip do not agree.
    {{ says("Under 60 codes: lower V/div") }} or {{ says("Input at the ADC limit: raise V/div") }} if it is not.
 4. Open the Gain page, and set Channel to the channel to correct.
 5. Select {{ ref("settings/device/scope-calibration/gain/match-to-other-channel", "Match to other channel") }}, on the
-   third page of the Gain list, and press {{ key("MENU") }}. Then choose {{ says("Measure") }}. The refusals to check are {{ says("Select Scope first") }},
+   {{ row_page("settings/device/scope-calibration/gain/match-to-other-channel") }} page of the Gain list, and press {{ key("MENU") }}. Then choose {{ says("Measure") }}. The refusals to check are {{ says("Select Scope first") }},
    {{ says("Enable RUN and finish other operations") }} and {{ says("Both channels on, same V/div, DC") }}.
 6. The review shows the correction, the resolution and {{ says("Edge delta CH1/CH2") }}, a hint about the probe
    compensation. A correction outside 0.8 to 1.25 is refused: {{ says("Correction outside 0.8..1.25: check probes") }}.
@@ -169,7 +169,7 @@ ZT-706S; we saw one measurement save a value on one instrument, as
 3. Choose {{ ref("settings/device/scope-calibration/interleave-offset/save", "Save") }} to keep the value.
    {{ ref("settings/device/scope-calibration/interleave-offset/cancel", "Cancel") }} goes back to the saved value,
    and {{ ref("settings/device/scope-calibration/interleave-offset/reset-to-factory", "Reset to factory") }} to the built-in one.
-   These three rows are on the second page of the list.
+   These three rows are on the {{ row_page("settings/device/scope-calibration/interleave-offset/save") }} page of the list.
 {% endif %}
 
 ### When a result takes effect

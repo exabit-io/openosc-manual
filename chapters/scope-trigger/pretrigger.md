@@ -27,8 +27,8 @@ see 0.5 ms before the trigger and 1.5 ms after it.
 A short press changes the value by 1 %; holding the key changes it by 5 % at a time. At the ends, the
 message reads {{ says("Pretrigger at 0%") }} or {{ says("Pretrigger at 100%") }}.
 
-You can also set it in the trigger panel. With the card lit, press {{ key("MENU") }} and go to
-{{ says("Pretrigger") }}, on the second page. Choose {{ says("Center trigger") }} there to put the
+You can also set it in the trigger panel. With the card lit, press {{ key("MENU") }} and go down to
+{{ says("Pretrigger") }}, right after {{ says(row_after("panel/scope/trigger/trigger-pretrigger")) }}. Choose {{ says("Center trigger") }} there to put the
 trigger point in the middle of the screen, at 50 %. The message {{ says("Trigger centered") }}
 confirms it.
 

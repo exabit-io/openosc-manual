@@ -42,8 +42,8 @@ For diode readings, the dial uses a scale from 0 to 3.3 V on both models, the sa
 
 ### Layout and colours
 
-The analog view has its own layout. Its rows and blocks can be arranged in {{ menu("Measurement", "Layout") }}, on the second page of the Measurement list, which is
-separate from the digital layout. The colours of the dial come from {{ menu("Measurement", "Appearance") }}, also on the second page.
+The analog view has its own layout. Its rows and blocks can be arranged in {{ menu("Measurement", "Layout") }}, the {{ row_number("panel/meter/measurement/analyze-layout") }} row of the Measurement list, which is
+separate from the digital layout. The colours of the dial come from {{ menu("Measurement", "Appearance") }}, the {{ row_number("panel/meter/measurement/appearance") }} row.
 
 The **Base colors** row of the same panel offers {{ says("Dark") }}, {{ says("Amber") }} and {{ says("Paper") }}. Amber and
 Paper colour the top status bar and the F1–F4 cards as well as the reading area. Dark follows the instrument's theme.

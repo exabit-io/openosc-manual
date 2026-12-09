@@ -14,7 +14,7 @@ needs: when MIN and MAX are in different units from the reading, each shows its 
 
 {{ shot("dmm-vdc", "The reading with its statistics row underneath: MIN, MAX and AVG, in the default view.") }}
 
-The row is controlled by the **Statistics** row, {{ menu("Measurement", "Statistics") }}, on the second page of the list. When that
+The row is controlled by the **Statistics** row, {{ menu("Measurement", "Statistics") }}, the {{ row_number("panel/meter/measurement/meter-statistics") }} row of the list. When that
 row is on, the values stay on the main screen. When it is off, the values are hidden there, and the Statistics view
 becomes available in its place, as described in the next section.
 
@@ -41,7 +41,7 @@ The views loop: from the last one, a press of {{ key("→") }} returns to the fi
 
 The statistics run on from the moment the meter starts, until something starts them again. These things do:
 
-- the **Reset statistics** row, {{ menu("Measurement", "Reset statistics") }}, on the fourth page;
+- the **Reset statistics** row, {{ menu("Measurement", "Reset statistics") }}, the {{ row_number("panel/meter/measurement/meter-reset-statistics") }} row;
 - a change of function, such as from DC volts to AC volts, or from volts to ohms;
 - a change to the reference set with {{ key("REL") }}, as described in {{ ref("dmm-tools/relative", "Relative measurement") }}.
 
