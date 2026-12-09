@@ -27,8 +27,8 @@ the 10A jack to the copper under the right-hand clip of the fuse that lies along
 
 So the copper joins the 10A jack to the fuse that lies along the bottom edge, and the mAuA jack to the fuse that stands at
 the right edge. The markings cannot be read on these two pictures: the board file gives the first as
-{{ board.inside.fuses.a_jack.marking }} and the second as {{ board.inside.fuses.ma_jack.marking }}, read on the fuses in the
-owner's hand. The owner has not confirmed which fuse sits where, and
+{{ board.inside.fuses.a_jack.marking }} and the second as {{ board.inside.fuses.ma_jack.marking }}, read on
+photographs of the fuses' end caps. The owner has not confirmed which fuse sits where, and
 {{ ref("opening/fuse", "Replace a fuse") }} does not depend on it.
 
 What was not followed, and so is in neither the drawing nor the list above:

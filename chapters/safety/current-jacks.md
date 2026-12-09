@@ -41,7 +41,7 @@ jack, {{ says("COM+mA") }} for the small one, and {{ says("COM+V") }} for everyt
 
 {{ shot("safety-current-a", "DC current on the large jack. The line above the reading, next to DC, names the jacks to use.") }}
 
-### Measuring current safely
+### Measuring current, step by step
 
 1. Switch off the power of the circuit you want to measure.
 2. Take the probes off anything they are touching.

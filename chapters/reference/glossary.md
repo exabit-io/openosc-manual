@@ -65,6 +65,11 @@ Charge voltage
 :   The voltage a charger holds a lithium cell at when the cell is full. Each cell has its own figure, given in its data sheet, and the charger has to match it. {{ ref("opening/cell", "Replace the cell") }}
 {% endif %}
 
+{% if board.inside is defined %}
+Chip
+:   In this manual, a part in a package with leads, such as the parts listed in {{ ref("inside/parts", "What is on the board") }}.
+{% endif %}
+
 Cold junction
 :   The place where the probe's wires meet the instrument's own terminals. That point is also a junction of two metals, and it has a temperature too. {{ ref("dmm-functions/temperature", "Temperature") }}
 

@@ -43,4 +43,4 @@ There are {{ board.inside.shields }} shields, one on each side of the board. Nob
 
 The wiki names two parts that this board may carry. Neither was seen by its marking: {{ board.inside.named_by_wiki_not_seen | join(", ") }}. The firmware works with an ADC and reads a storage chip's ID, so an ADC and a storage chip are there; whether they are the parts the wiki names, and which package on the board each one is, is not known.
 
-Many small resistors and capacitors carry only a value code, and these photographs do not allow a full list of them.
+There are also many small parts, some printed with a value code and some blank. These photographs do not allow a full list of them.

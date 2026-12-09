@@ -37,7 +37,7 @@ be damaged.
 ### Measure the current
 
 The current is measured in series, so the circuit has to be opened where the meter goes. Read
-{{ ref("safety/current-jacks", "Measuring current safely") }} before you start.
+{{ ref("safety/current-jacks", "Measuring current, step by step") }} before you start.
 
 1. Disconnect the battery: its red wire from row A. Then select DC volts and check that rows B and C read close to 0 V, as
    in {{ ref("practice/building#safe", "Stay safe while you build") }}.
@@ -52,7 +52,7 @@ The current is measured in series, so the circuit has to be opened where the met
 5. The current should be {{ c.current }}. If the reading keeps changing, press {{ key("HOLD") }} to freeze it, as in
    {{ ref("dmm-tools/hold", "The four HOLD modes") }}.
 6. Disconnect the battery again, take the test leads out of the gap, and move the red lead back to the VΩHz jack, as in
-   {{ ref("safety/current-jacks", "Measuring current safely") }}. Do this every time.
+   {{ ref("safety/current-jacks", "Measuring current, step by step") }}. Do this every time.
 
 ### What the numbers mean
 
