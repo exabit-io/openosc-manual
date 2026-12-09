@@ -364,7 +364,6 @@ inside:
     - {leads: 6, side: battery, where: "right of that 8-lead part", photo: 4043}
     - {leads: 3, side: battery, where: "above the buzzer, beside the part marked Y1", photo: 4043}
     - {leads: 3, side: battery, where: "beside the part marked 4R7 near the USB socket", photo: 4023}
-    - {leads: 3, count: 2, side: battery, where: "top right, above the unmarked 8-lead part", photo: 4035}
     - {leads: "several small parts", side: display, where: "between the resistor networks and the shield", photo: 4088}
     - {leads: 5, side: display, where: "left of the pad marked NRST", read: "ends in AXA, with a maker's logo", photo: 4089}
     - {side: display, where: "on the end of a yellow flat cable at the left edge", read: "JX3515 and more, and 16V", photo: 4092}
