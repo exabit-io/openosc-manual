@@ -162,6 +162,15 @@ def rc_facts(v):
             **drain(v["R1"], v["C1"])}  # C1: with the generator off the circuit, nothing empties it
 
 
+EDGES_PRETRIGGER = 0.25  # for the view that holds a rising and a falling edge
+
+
+def time_per_division(seconds):
+    """The shortest time per division of the instrument's 1-2-5 steps that is at least `seconds`."""
+    return min(step * 10.0 ** power for power in range(-9, 3) for step in (1, 2, 5)
+               if step * 10.0 ** power >= seconds * (1 - 1e-9))
+
+
 def highpass_facts(v):
     """A capacitor into a resistor: what a high-pass filter lets through, and how far its output leads."""
     tau = v["R1"] * v["C1"]
@@ -170,10 +179,22 @@ def highpass_facts(v):
     def share(ratio):
         return percent(ratio / math.sqrt(1 + ratio ** 2))
 
+    # The square wave of the edge exercise, as the reader sets it (two figures): its edges are half a period
+    # apart. The wide view starts before one edge and holds the next one and its spike dying away; the close
+    # view, about a time constant per division, holds the one spike at the trigger.
+    square = float(f"{cutoff / 10:.2g}")
+    apart = 1 / (2 * square)
+    after = (1 - EDGES_PRETRIGGER) * SCREEN_DIVISIONS  # divisions after the trigger point
+    wide, close = time_per_division((apart + 5 * tau) / after), time_per_division(tau)
+    if not (apart > 5 * tau and apart + 5 * tau <= after * wide and 5 * tau <= after * close and close < wide):
+        raise SystemExit("circuits: rc-highpass: the two views no longer show the spikes of these parts at this frequency")
+
     return {"tau": eng(tau, "s"), "five_tau": eng(5 * tau, "s"), "cutoff": eng(cutoff, "Hz"), "cutoff_hz": cutoff,
             "tenth": eng(cutoff / 10, "Hz", 2), "ten_times": eng(cutoff * 10, "Hz", 2),
             "share_tenth": share(0.1), "share_cutoff": share(1), "share_ten_times": share(10),
-            "lead_cutoff": "45°", "bigger_r_cutoff": eng(cutoff / 10, "Hz"), **drain(v["R1"], v["C1"])}
+            "lead_cutoff": "45°", "bigger_r_cutoff": eng(cutoff / 10, "Hz"),
+            "edges_apart": eng(apart, "s", 2), "edges_division": eng(wide, "s", 2),
+            "edges_pretrigger": percent(EDGES_PRETRIGGER), "close_division": eng(close, "s", 2), **drain(v["R1"], v["C1"])}
 
 
 PWM_HZ = 1000.0  # the square wave the pwm section sets; on the ZT-703S a square wave is made by PWM from 1 kHz up
