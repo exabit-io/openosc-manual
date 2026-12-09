@@ -110,8 +110,10 @@ and AC only (page 23).
 - **The reading is much lower than the label says.** Check the source's label, then check the probes are on the
   two points you meant.
 - **The number jumps about.** The source is noisy. Read the average and the minimum and maximum below it.
-- **{{ says("OL") }} on the screen.** The voltage is more than this meter can show in the current range. Disconnect
-  the probes and check the limits in {{ ref("safety/limits", "What the inputs can take") }} before you try again.
+- **{{ says("OL") }} on the screen.** The voltage is more than the range you are on can show. On a range you chose by hand, the
+  meter may measure it on a higher range: lift the probes off the circuit, and see
+  {{ ref("dmm-tools/ranges", "When the range is overloaded") }} before you change range. Check the limits in
+  {{ ref("safety/limits", "What the inputs can take") }} before you measure again.
 
 ::: {.callout .try}
 Read the caution above before you start. Unplug the instrument's USB cable first. Select AC volts, as in {{ ref("dmm-functions/ac-voltage", "How to measure") }}, and

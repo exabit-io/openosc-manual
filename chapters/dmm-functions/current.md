@@ -88,8 +88,8 @@ When you finish, move the red lead back to the **V** jack. The reason is in {{ r
   off. Then, with the clip still off, check the circuit and the jack.
 
 ::: {.callout .try}
-Make the loop with a 9 V battery, a 1 kΩ resistor and an LED. Measure the current in the loop. Then change the resistor
-for a larger one, measure again, and compare the two readings. A larger resistor should let less current flow.
+Make the loop with a 9 V battery, a 1 kΩ resistor and an LED. Measure the current in the loop. Then take the battery's
+clip off, change the resistor for a larger one, clip the battery on again, measure again, and compare the two readings. A larger resistor should let less current flow.
 :::
 
 For the connections that make up a measurement, see {{ ref("dmm-first/which-jack", "Which jack, which function") }}.

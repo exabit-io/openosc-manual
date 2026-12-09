@@ -97,16 +97,22 @@ Check before you go on: C2's plus leg faces the generator.
 While the diode is off, the load drains C1: in one time constant the output falls to {{ c.decay_tau }} of its peak.
 
 ::: {.callout .try}
-See why not every diode will do. Try a 1N5817 Schottky from the diodes pack in place of D1, stripe to the output row. Its peaks rise about {{ c.schottky_rise }}, but it leaks backwards, so the wobble grows, and at the
-slow frequency channel 2 dips below zero. How much depends on the diode and its temperature.
+See why not every diode will do. Before D1 comes out, repeat steps 4 and 5: unclip the generator's signal lead, since an output
+marked Off can still leave the 1 kHz reference on the terminal, discharge both capacitors (for C2, hold the 10 kΩ resistor across
+it for at least {{ c.drain_wait }}), and check with DC volts that they read close to 0 V. Then fit a 1N5817 Schottky from the diodes pack in
+place of D1, stripe to the output row, check its stripe against the drawing, and clip the generator's signal lead back on last.
+Its peaks rise about {{ c.schottky_rise }}, but it leaks backwards, so the wobble grows, and at the slow frequency channel 2 dips
+below zero. How much depends on the diode and its temperature. To put the 1N4148 back, repeat steps 4 and 5 first, then fit it
+with its stripe on the output row, and clip the lead on last.
 :::
 
 ### When it goes wrong
 
-- **With the 1N4148, channel 2 is far lower, or below zero.** D1 is the wrong way round. Before you touch D1, do step 5: unclip
-  the generator's signal lead, since switching the output off is not enough, and discharge both capacitors, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then turn D1 so its stripe is on the output row, check the wiring, and
-  clip the lead back on last.
+- **With the 1N4148, channel 2 is far lower, or below zero.** D1 is the wrong way round. Before you touch D1, repeat steps 4 and
+  5: unclip the generator's signal lead, since switching the output off is not enough and an output marked Off can still leave
+  the 1 kHz reference on the terminal, and discharge both capacitors, as in
+  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then turn D1 so its stripe is on the output row, check the wiring,
+  and clip the lead back on last.
 - **Channel 1 shows a square wave where you expect your sine.** The generator's output is off, and the instrument is sending
   its 1 kHz reference square to the signal terminal. With the output off, that square is the reference, not a fault: it is
   there while the oscilloscope is in use and {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is on, and
@@ -114,8 +120,9 @@ slow frequency channel 2 dips below zero. How much depends on the diode and its 
 - **Channel 2 stays near zero.** If channel 1 is flat too, nothing reaches the circuit: the signal lead is off, or the output is
   off and the {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Otherwise the peaks do not reach
   the diode's drop, about {{ c.diode_drop }}. Raise the level, as in step 1.
-- **The DC reading is close to zero.** The meter is on AC volts. AC volts block a steady level, so the output
-  reads nearly nothing. Use DC volts for the output.
+- **The DC reading is close to zero.** Check the three things: the top left reads {{ says("DC") }}, the unit beside the number
+  is V, and the hint reads {{ says("COM+V") }}. Use DC volts to read the mean of the output. If it stays close to zero, check the
+  wiring and the way round of D1, as in the rows above.
 - **The output falls a long way between its peaks at {{ c.f_slow }}.** That is the wobble at a low frequency,
   not a fault. See step 9.
 

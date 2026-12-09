@@ -88,9 +88,10 @@ connect. Write down both readings. Then swap the probes on one of them and check
 - **A minus sign you did not expect.** The probes are the wrong way round. Swap them.
 - **The number jumps about.** The supply is noisy, or the probe is not touching a clean point. Hold the probe
   firmly on the metal, or measure at a different point.
-- **{{ says("OL") }} on the screen.** The voltage is more than this meter can show in this function. Disconnect
-  the probes from the circuit and check the limits in {{ ref("safety/limits", "What the inputs can take") }}
-  before you try again.
+- **{{ says("OL") }} on the screen.** The voltage is more than the range you are on can show. On a range you chose by hand, the
+  meter may measure it on a higher range: lift the probes off the circuit, and see
+  {{ ref("dmm-tools/ranges", "When the range is overloaded") }} before you change range. Check the limits in
+  {{ ref("safety/limits", "What the inputs can take") }} before you measure again.
 - **The reading is low even though the battery is new.** A battery that is partly used, or one that is
   connected through a load, reads lower. Compare it with a second battery, and see
   {{ ref("dmm-first/battery#check", "Measure a battery") }}.

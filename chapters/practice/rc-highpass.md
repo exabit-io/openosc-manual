@@ -63,13 +63,16 @@ A sharp edge makes the filter's output spike and then die away.
    {{ ref("generator/waveforms", "Waveform and frequency") }}. Its half-cycles are much longer than the time
    constant, so each edge gives one spike.
 2. Look at channel 1 first: the square wave going in.
-3. Trigger on channel 1, as in {{ ref("scope-trigger/edge", "Set up an edge trigger") }}, so that the picture
+3. Trigger on channel 1 on the rising edge, as in {{ ref("scope-trigger/edge", "Set up an edge trigger") }}, so that the picture
    stands still.
-4. Set the time per division to about {{ c.tau }}, as in
-   {{ ref("scope-controls/horizontal", "Change the time per division") }}. The spikes are then easy to see.
-5. Look at channel 2. At each edge it jumps, up on a rising edge and down on a falling one, and then falls back
-   toward the level it had before. In one time constant it falls by most of its height.
-6. Measure one spike's height, as in {{ ref("scope-measure/cursors", "Measure a height") }}, or with the
+4. Set the time per division to {{ c.edges_division }} and the pretrigger to {{ c.edges_pretrigger }}, as in
+   {{ ref("scope-controls/horizontal", "Change the time per division") }} and
+   {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. Both edges then fit on the screen.
+5. Look at channel 2. At the rising edge it jumps up, and the falling edge comes {{ c.edges_apart }} later and jumps down, so you
+   see one spike up and one down. Each falls back toward the level it had before.
+6. For a closer look at one spike, set the time per division to {{ c.close_division }}. In one time constant the spike falls by
+   most of its height.
+7. Measure one spike's height, as in {{ ref("scope-measure/cursors", "Measure a height") }}, or with the
    readouts, as in {{ ref("scope-measure/readouts", "Choose the readouts") }}. Expect it to be about the whole
    step of channel 1's square wave.
 
@@ -109,7 +112,7 @@ again. The steps are in {{ ref("practice/building#safe", "Stay safe while you bu
 - **The readings are ten times off.** The probe's switch and the scope's setting do not match. See
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 - **The output is much smaller than expected.** The generator's level is low. Look at channel 1 first.
-- **The spikes are not visible.** The time per division is too long. Set it to about the time constant.
+- **The spikes are not visible.** The time per division is too long. Set it to {{ c.close_division }}, the close view of one spike.
 - **Channel 1 shows a square wave of a frequency you did not set.** The generator's output is off, and the instrument is
   sending its 1 kHz reference square to the signal terminal. With the output off, that square is the reference, not a fault: it
   is there while the oscilloscope is in use and {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is on, and it
