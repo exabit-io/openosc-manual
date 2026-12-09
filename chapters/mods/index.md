@@ -13,22 +13,21 @@ the project said of its state on that day, in the project's own words.
 
 Some words in the table. A **converter** here is the part that turns the voltage at a probe into numbers the
 processor can store; the oscilloscope has one. An **FPGA** is a chip whose inner connections are set by a file loaded
-into it, so that one chip can be made into many different circuits. **Build checked** means that the firmware for
-that model was compiled and tested on a computer, not on an instrument.
+into it, so that one chip can be made into many different circuits. The project does not say what **build checked** covers; its hardware test of the module was on a ZT-703S.
 
 **The fourth modification.** The project's page says that the oscilloscope samples with one converter, which it
 names MXT2088, and that the change would replace it with a faster converter and an FPGA on a board of their own,
 with new firmware to read them. On {{ wiki_date }} the page said that this was being designed, and it gave no board
-and no steps.{% if board.inside is defined %} Inside the {{ board.label }} we opened, that converter would be under
-one of the two shields, the soldered metal covers, that we did not lift: we have not seen it.{% endif +%}
+and no steps.{% if board.inside is defined %} On the {{ board.label }} we opened we saw no part marked MXT2088, and
+the two shields, the soldered metal covers, were not lifted.{% endif +%}
 
 **We have done none of the four.** Each section says which of its steps come from the project's pages alone. What
 we read on our own instrument, and what we measured, is said as such.{% if board.inside is defined %} We have opened
 one {{ board.label }}, and the steps that rest on its board are given for it alone.{% else %} We have not opened a
 {{ board.label }}: the sections below give what the project's pages say, for this model, and no step inside the case.{% endif +%}
 
-**What every modification has in common.** All four are done with a soldering iron, on a board that is out of
-its case and has no power: a soldering iron's tip runs at a few hundred degrees Celsius, hot enough to burn skin at a
+**What every modification has in common.** All four are done with a soldering iron, with the back off and no
+power on the board: a soldering iron's tip runs at a few hundred degrees Celsius, hot enough to burn skin at a
 touch and to melt the plastic of the case.
 {% if board.inside is defined %}
 The cell comes out before the iron is switched on, and stays out until the work has been checked: a lithium cell

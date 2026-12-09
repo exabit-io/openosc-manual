@@ -192,8 +192,9 @@ probe:                                           # leaflet "P2000 1X&10X Oscillo
 # What is inside the case: we took one ZT-706S apart in December 2026 and photographed it (203 photographs in
 # two sets, with notes of the take-apart). ONE instrument, main board marked V2.7: another unit, or another
 # board revision, may differ, and the text says so. A marking is written as it is printed on the part. What a
-# part IS, beyond its marking, is in `known_from`. Measured so far: the cell's length and width, with a tape
-# measure. Nothing electrical was measured, and the instrument stayed switched off the whole time it was open.
+# part IS, beyond its marking, is in `known_from`. Measured since: the cell and the fuses, then continuity, ohms and a
+# diode test on the board with the cell out and a second meter (`cell`, `fuses`, `measured`). Nothing was read with the
+# cell in: the instrument stayed switched off the whole time it was open (`case.powered_while_open`).
 # The camera originals are not in this repository (they carry the place they were taken); the manual prints
 # only pictures made from them by tools/photos.py.
 inside:
