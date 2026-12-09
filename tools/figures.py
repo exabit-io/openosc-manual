@@ -957,6 +957,32 @@ DRAWINGS.update({
 })
 
 
+def superposition_fig(ex):
+    """The senior's circuit: the battery through R1 to node N, R3 from N to ground; the generator through C1 and R2
+    to N; channel 1 on GEN, channel 2 on N, the meter across R3."""
+    def build(d, elm, c):
+        t = _kit_texts(BT1="bt-9v", R1="r-10k", R2="r-10k", R3="r-10k", C1="c-100n")
+        source = c.cell(d, elm, t, "up", 6, plus="end")
+        d += elm.Line().right().length(1)
+        d += elm.Resistor().right().label(c.label(t, "R1"))
+        d += (n := elm.Dot().label("N", "top"))
+        d += elm.Resistor().down().length(6).label(c.label(t, "R3"), "bottom")
+        d += (g := elm.Dot())
+        d += elm.Line().left().tox(source.start)
+        d += elm.Ground().at(g.center)
+        d += elm.Resistor().at(n.center).right().label(c.label(t, "R2"))
+        d += elm.Capacitor().right().label(c.label(t, "C1"))
+        d += (gen := elm.Dot(open=True).color(c.GEN).label("GEN\n(channel 1)", "right", color=c.GEN))
+        d += elm.Line().at(n.center).up().length(1.5)
+        c.tap(d, elm, "CH2, and the\nmeter's red lead", "top", c.CH2)
+        d += elm.Line().at(g.center).right().length(6)
+        d += elm.Dot(open=True).label("ground clips, GEN ground,\nthe meter's black lead", "right")
+    return _schematic(build)[0]
+
+
+DRAWINGS["superposition"] = superposition_fig
+
+
 def placeholder(ident):
     w, h = 560, 120
     body = [f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="{WASH}" stroke="{RED}" stroke-width="1.5" '
