@@ -3,7 +3,7 @@ Every term this manual explains in a box, in alphabetical order. Each term links
 
 {% if board.inside is defined %}
 18650
-:   A size code printed on a cylindrical cell. {{ ref("opening/cell", "Replace the cell") }}
+:   A size code printed on a cylindrical cell. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
 {% endif %}
 
 AC
@@ -46,11 +46,16 @@ Bootloader
 
 {% if board.inside is defined %}
 Breaking capacity
-:   The largest current a fuse can interrupt at its rated voltage. {{ ref("opening/fuse", "Replace a fuse") }}
+:   The largest current a fuse can interrupt at its rated voltage. Catalogues mark a high one H and a low one L. {{ ref("opening/fuse-choice", "Choose a fuse") }}
 {% endif %}
 
 Bus
 :   The wire, or set of wires, that carries the data. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
+
+{% if board.inside is defined %}
+Button top
+:   An 18650 cell with a raised button on its plus end, like the one in our instrument. A flat top has no button and is shorter. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
+{% endif %}
 
 Cathode
 :   The lead of a diode at the end with the stripe. The name stays with the lead whichever way the diode is connected. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
@@ -62,7 +67,7 @@ Cell
 
 {% if board.inside is defined %}
 Charge voltage
-:   The voltage a charger holds a lithium cell at when the cell is full. Each cell has its own figure, given in its data sheet, and the charger has to match it. {{ ref("opening/cell", "Replace the cell") }}
+:   The voltage a charger holds a lithium cell at when the cell is full. Each cell has its own figure, given in its data sheet, and the charger has to match it. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
 {% endif %}
 
 {% if board.inside is defined %}
@@ -135,6 +140,11 @@ File system
 
 Firmware
 :   The program stored inside an instrument that makes it work. {{ ref("install/before", "Before you start") }}
+
+{% if board.inside is defined %}
+Flat top
+:   A cylindrical cell whose plus end has no raised button. It is shorter than a button top of the same size code. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
+{% endif %}
 
 FPS
 :   Frames per second: how many times the screen is redrawn each second. {{ ref("settings/display/top-bar-counter", "Top bar counter") }}
@@ -223,6 +233,11 @@ Prefix
 Pretrigger
 :   The share of the picture recorded before the trigger, from 0 % to 100 %. {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}
 
+{% if board.inside is defined %}
+Protected cell
+:   A cell with a small circuit under its sleeve that cuts the cell off when it is shorted, overcharged or run flat. It is a few millimetres longer than a bare cell. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
+{% endif %}
+
 Protocol
 :   The set of rules for what the wiggles mean. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
 
@@ -231,7 +246,7 @@ PWM
 
 {% if board.inside is defined %}
 Quick acting
-:   A fuse that opens soon after its rated current is passed. The speed is part of a fuse's rating. {{ ref("opening/fuse", "Replace a fuse") }}
+:   A fuse that opens soon after its rated current is passed. The speed is part of a fuse's rating: catalogues mark a quick-acting fuse F and a slow one T. {{ ref("opening/fuse-choice", "Choose a fuse") }}
 {% endif %}
 
 Record
@@ -274,7 +289,7 @@ Short
 
 {% if board.inside is defined %}
 Spudger
-:   A flat lever of plastic, for prising parts apart. Plastic does not conduct, so its tip cannot short what it touches, and it does not scratch. {{ ref("opening/cell", "Replace the cell") }}
+:   A flat lever of plastic, for prising parts apart. Plastic does not conduct, so its tip cannot short what it touches, and it does not scratch. {{ ref("opening/before", "Before you open it") }}
 {% endif %}
 
 {% if board.id == "zt703s" %}

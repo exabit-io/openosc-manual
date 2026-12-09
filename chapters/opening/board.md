@@ -11,7 +11,7 @@ Do these steps first, in this order. Nothing in this section needs the instrumen
 4. Open the back, as in {{ ref("opening/back", "Open the back, and close it again") }}.
 5. Take the cell out, as in {{ ref("opening/cell", "Replace the cell") }}, before you touch anything else: a screwdriver that slips on a board with its cell in shorts a lithium cell.
 
-A cell that is swollen, leaking or rusty, or that has got hot, comes out too. {{ ref("opening/cell", "Replace the cell") }} says how to take it out and how to get rid of it.
+A cell that is swollen, leaking or rusty, or that has got hot, comes out too. {{ ref("opening/cell-damaged", "A damaged cell") }} says how to take it out and how to get rid of it.
 
 ### What you need
 

@@ -68,7 +68,7 @@ table. A chip without one gives it by the last byte, as a power of two: {{ nor.j
 first byte.
 
 Charging and the cell. The firmware reads three lines: the cell's voltage, the charge status and the external-power status.
-The charger is in {{ ref("opening/cell", "Replace the cell") }}.
+What we know of the charging part on our board is in {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}.
 
 ### How far the firmware's statement goes
 

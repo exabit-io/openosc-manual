@@ -76,9 +76,10 @@ can damage the instrument and endanger you.
 {% if board.inside is defined %}
 {{ place("fuse") }}A fuse in a current jack can blow. The manufacturer's manual says to replace a blown fuse with a new one
 of the same model (page 30). {{ ref("opening/fuse", "Replace a fuse") }} says how to do it on the {{ board.label }}: the
-back is opened, the cell comes out first, and one fuse is changed at a time. It also gives the specification that a new
-fuse has to meet, and what to do with the old one. The manufacturer's manual itself covers only the battery and the
-fuses: for any other repair, it asks for a qualified person with the calibration, testing and maintenance instructions.
+back is opened, the cell comes out first, and one fuse is changed at a time; it also says what to do with the old one.
+{{ ref("opening/fuse-choice", "Choose a fuse") }} gives the specification that a new fuse has to meet. The manufacturer's
+manual itself covers only the battery and the fuses: for any other repair, it asks for a qualified person with the
+calibration, testing and maintenance instructions.
 {% else %}
 {{ place("fuse") }}The manufacturer's warranty does not cover blown fuses. To replace one (manufacturer's manual,
 page 30):
@@ -92,11 +93,18 @@ page 30):
 The back of the case says: "{{ board.markings.back }}".
 {% endif %}
 The manufacturer's manual does not state the ratings of the fuses, so read them off the old fuse: they are printed on
-its end caps or its body. A fuse is rated for a current, a voltage, how fast it blows, and how large a fault current it
-can interrupt (its breaking capacity). A new fuse has the same size, so that it fits the clips, the same current and the
-same speed as the old one, and a voltage and a breaking capacity at least as high. Its size shows none of the four
-ratings, so a fuse that fits the clips is not yet the right one. If the print on the old fuse cannot be read, ask the
-seller or the manufacturer which fuse it is. The manufacturer's manual itself covers only the battery and the fuses:
+its end caps or its body. A fuse is described by five things, and the new one matches the old one in all five:
+
+- the current: the same, never a higher one;
+- the voltage: the same or more;
+- the speed: the same; catalogues mark a quick-acting fuse F and a slow one T;
+- the size: the same, measured on the old fuse;
+- the breaking capacity, the largest fault current it can still switch off: the same or more; catalogues mark a high
+  one H, which a ceramic fuse filled with sand is built for, and a low one L, as on a glass fuse.
+
+The size shows none of the other four, so a fuse that fits the clips is not yet the right one. If the print on the old
+fuse cannot be read, ask the seller or the manufacturer which fuse it is. A blown fuse goes with small electrical waste.
+The manufacturer's manual itself covers only the battery and the fuses:
 for any other repair, it asks for a qualified person with the calibration, testing and maintenance instructions.
 {% endif %}
 
