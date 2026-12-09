@@ -1,26 +1,40 @@
 #!/usr/bin/env python3
-"""Our own block diagram of how the firmware connects the processor to the other blocks of an instrument.
+"""Our own block diagram of how the processor of an instrument is joined to the other blocks.
 
-  python3 tools/blocks.py zt706s     # checks every source line below, writes build/blocks-zt706s.svg
+  python3 tools/blocks.py zt706s              # checks every source line below, writes build/blocks-zt706s.svg
+  python3 tools/blocks.py zt706s --fit        # also measures every line of words against its box, in the page's font
+  python3 tools/blocks.py zt706s --board-file F.yml   # draw from another copy of the board file (to try readings)
 
-What this draws, and how far it goes (R28). Every box and every line below carries `cite`: the file and the line
-of the firmware's source (or of the wiki) that states it, and a piece of text that must be on that line. The
-checkout the manual is built against is read each time (check()), and the build stops when a cited line no longer
-says what it was cited for: the firmware moved, and whoever updates the pin reads the source again. Nothing is
-drawn from a photograph and nothing is traced on a board: a line is a link that the source names between the
-processor and a block, never a wire that anyone followed. A connector at the edge (the sockets, the meter's jacks,
-the generator's terminals, the USB socket) is not drawn, because no source states how it reaches a block.
+What this draws, and how far it goes (R28). A line of the drawing rests on one of three things, and is drawn in the
+style that says which:
+
+  * stated by the firmware: a solid line. Every box and every line of this kind carries `cite`: the file and the
+    line of the firmware's source (or of the wiki) that states it, and a piece of text that must be on that line.
+    The checkout the manual is built against is read each time (check()), and the build stops when a cited line no
+    longer says what it was cited for: the firmware moved, and whoever updates the pin reads the source again.
+  * traced on a photograph: a dashed line. It comes from `board.inside.traced`, which says in words which joints we
+    followed by eye on photographs of one board. Nothing was measured.
+  * measured once with a second meter: a double line. It is drawn only when the key of `board.inside.measured` that
+    holds the reading is not null (a null key is a reading nobody has taken), and then in the shape the reading
+    gives: true (continuity) or a number of ohms. A reading this tool does not know how to read stops the build.
+
+A line that ends in an open circle is where the tracing stopped (`board.inside.traced.not_followed`): nothing is
+claimed beyond it. A connector at the edge of the case is drawn only where a photograph traced it.
+
+Lead numbers. Each processor lead named in a box is printed with its number in ST's 100-lead package, read from
+`board.inside.pins` (the rows senior-a typed from ST's data sheet DS13196 Rev 7, Table 7). A board file without that
+block draws the names alone. A lead the drawing names that `pins` does not have stops the build.
 
 Words in the drawing follow R25a: a block is called what the source calls it. The processor is "as the firmware is
 built"; the ADC is named in a comment and in the wiki and was not seen; a block the source names only by what it
-does (the front end, the generator module, the power hold, the control word) has a dashed outline. The drawing has
-link names and no pin numbers; the table under it ({{ blocks_table() }}) has the pins, each from a line that sets it.
+does (the front end, the generator module, the power hold, the control word) has a dashed outline.
 
 Like tools/front.py this writes the SVG into the page itself ({{ blocks("caption") }}), where it takes the page's
 typeface. The caption may say {files}: it is replaced by the source files the drawing rests on.
 """
 import html
 from pathlib import Path
+import re
 import sys
 
 import yaml
@@ -28,236 +42,745 @@ import yaml
 from front import INK, MUTED, RULE, WASH, text
 
 REPO = Path(__file__).resolve().parents[1]
-WIDTH, HEIGHT = 770, 580
+WIDTH = 1000
 ARROW = 7
+TITLE, ROW, SMALL = 15.5, 13.5, 12.5      # the sizes of type, in drawing units (the page scales the drawing to its width)
+TL, RL = 19.5, 17.5                       # line heights of a title and of a row
+PAD = 9
+
+# The firmware says PC2 and PC3; ST's table names those leads PC2_C and PC3_C (a switch inside the processor joins them).
+ALIAS = {"PC2": "PC2_C", "PC3": "PC3_C"}
+
+
+def S(path, line, words):
+    return (path, line, words)
+
 
 # A cite is (file, line, text that the line must contain). A file is relative to the firmware checkout, or
 # "wiki:Name.md" for the wiki's checkout. `text` may be a tuple: every piece must be on the line.
-FIRMWARE = {
-    "zt706s": {
-        # id: (x, y, width, height, lines of words, kind, small lines under them, cites)
-        # kind: processor, part (the source names a part), function (the source names only what it does)
-        "boxes": {
-            "control": (130, 16, 580, 32, ["control word (a 16-bit register)"], "function", [],
-                        [("src/platform/control_latch.cpp", 9, "external shift clock"),
-                         ("src/platform/control_latch.cpp", 31, "GPIO_PIN_1 | GPIO_PIN_3 | GPIO_PIN_7")]),
-            "inputs": (10, 96, 70, 72, ["CH1 and", "CH2 inputs"], "function", [],
-                       [("src/acquisition/frontend.cpp", 94, "coupling[0]"),
-                        ("src/acquisition/frontend.cpp", 95, "coupling[1]")]),
-            "frontend": (130, 96, 160, 72, ["front end", "relays, coupling,", "offsets, trigger", "comparators and level"],
-                         "function", [],
-                         [("include/openosc/acquisition/frontend.hpp", 15, "CH1's relays"),
-                          ("include/openosc/acquisition/frontend.hpp", 42, "relays, coupling"),
-                          ("src/acquisition/trigger_gate.cpp", 43, "Comparator pads")]),
-            "dmm": (310, 96, 130, 72, ["DMM controller", "(DTM0660)"], "part", ["named in capabilities.hpp"],
-                    [("include/openosc/board/capabilities.hpp", 7, "DTM0660")]),
-            "generator": (460, 96, 130, 72, ["generator module"], "function", [],
-                          [("include/openosc/board/zt706s.hpp", 13, "external module on USART3")]),
-            "hold": (610, 96, 100, 72, ["power hold"], "function", [],
-                     [("src/platform/control_latch.cpp", 10, "power-hold bits"),
-                      ("include/openosc/board/zt706s.hpp", 17, "power hold")]),
-            "processor": (240, 270, 320, 230, ["processor", "(STM32H7B0, as the", "firmware is built)"], "processor", [],
-                          [("boards/zt706s.json", 5, "stm32h7b0vbt6"),
-                           ("platformio.ini", 19, "STM32H7B0xx")]),
-            "adc": (10, 270, 130, 78, ["ADC (MXT2088)"], "part", ["named in run_mode.hpp", "and the wiki, not seen"],
-                    [("include/openosc/settings/run_mode.hpp", 12, "MXT2088"),
-                     ("wiki:Mod-FPGA-and-Fast-ADC.md", 4, "MXT2088")]),
-            "display": (10, 372, 130, 56, ["display and", "backlight"], "function", [],
-                        [("src/display/panel.cpp", 80, "LTDC_PIXEL_FORMAT_RGB565"),
-                         ("src/platform/power.cpp", 20, "backlight")]),
-            "keys": (10, 450, 130, 44, ["keys"], "function", [],
-                     [("src/platform/input.cpp", 31, "F1")]),
-            "usb": (640, 270, 95, 44, ["USB"], "function", [],
-                    [("src/usb/pcd_init.cpp", 32, "USB1_OTG_HS")]),
-            "charging": (640, 350, 95, 70, ["charging and", "the cell"], "function", [],
-                         [("src/platform/battery_monitor.cpp", 13, "ExternalMask|ChargeMask"),
-                          ("include/openosc/power/battery.hpp", 15, "1S Li-ion cell"),
-                          ("include/openosc/power/battery.hpp", 14, "PC4 through")]),
-            "nor": (640, 440, 95, 56, ["external", "NOR flash"], "function", [],
-                    [("src/storage/spi_bus.cpp", 30, "SPI4"),
-                     ("src/storage/nor_probe.cpp", 63, "0x9f")]),
-        },
-        # How the alt text calls each box.
-        "names": {
-            "control": "the control word (a 16-bit register)",
-            "inputs": "the CH1 and CH2 inputs",
-            "frontend": "the front end (relays, coupling, offsets, trigger comparators and level)",
-            "dmm": "the DMM controller (DTM0660)",
-            "generator": "the generator module",
-            "hold": "the power hold",
-            "processor": "the processor (STM32H7B0, as the firmware is built)",
-            "adc": "the ADC (MXT2088, named in the source, not seen)",
-            "display": "the display and its backlight",
-            "keys": "the keys",
-            "usb": "USB",
-            "charging": "charging and the cell",
-            "nor": "the external NOR flash",
-        },
-        # a, b, polyline points, arrow at a end, arrow at b end, dashed, name for the alt text,
-        # labels (x, y, words, anchor), cites
-        "links": [
-            ("control", "frontend", [(205, 48), (205, 96)], False, True, False, "range, channel and interleave bits",
-             [(212, 66, ["range, channel,", "interleave bits"], "start")],
-             [("src/acquisition/frontend.cpp", 91, "ControlLatch::write(scopeWord_"),
-              ("include/openosc/acquisition/frontend.hpp", 57, "relay switches"),
-              ("include/openosc/acquisition/frontend.hpp", 46, "InterleaveBits")]),
-            ("control", "dmm", [(375, 48), (375, 96)], False, True, False, "the meter's supply bit",
-             [(382, 74, ["supply bit"], "start")],
-             [("src/acquisition/frontend.cpp", 139, "MeterPower"),
-              ("include/openosc/acquisition/frontend.hpp", 50, "meter's supply")]),
-            ("control", "generator", [(525, 48), (525, 96)], False, True, True, "the generator bit, whose role is not established",
-             [(532, 62, ["bit 10, role", "not established"], "start")],
-             [("include/openosc/board/zt706s.hpp", 21, "1u << 10"),
-              ("include/openosc/board/zt706s.hpp", 20, "Electrical role not established"),
-              ("include/openosc/generator/control_bits.hpp", 9, "module's output disappeared")]),
-            ("control", "hold", [(660, 48), (660, 96)], False, True, False, "the power-hold bit",
-             [(667, 74, ["hold bit"], "start")],
-             [("src/platform/control_latch.cpp", 10, "power-hold bits"),
-              ("src/platform/power.cpp", 53, "ControlLatch::write(0)"),
-              ("src/platform/board.cpp", 42, "holdPowerAtBoot")]),
-            ("processor", "control", [(548, 270), (548, 244), (750, 244), (750, 32), (710, 32)], False, True, False,
-             "shifted out, 16 bits",
-             [(650, 238, ["shifted out, 16 bits"], "middle")],
-             [("src/platform/control_latch.cpp", 21, "void ControlLatch::write"),
-              ("src/platform/control_latch.cpp", 40, "bit >= 0")]),
-            ("inputs", "frontend", [(80, 132), (130, 132)], False, True, False, "analog",
-             [(105, 126, ["analog"], "middle")],
-             [("src/acquisition/frontend.cpp", 94, "coupling[0]"),
-              ("src/acquisition/frontend.cpp", 95, "coupling[1]")]),
-            ("frontend", "adc", [(150, 168), (150, 214), (75, 214), (75, 270)], False, True, False, "analog",
-             [(112, 208, ["analog"], "middle")],
-             [("include/openosc/acquisition/frontend.hpp", 43, "before the ADC sees")]),
-            ("frontend", "processor", [(262, 168), (262, 270)], True, True, False,
-             "trigger level (DAC1), offsets (TIM8 PWM), coupling and the comparators (EXTI)",
-             [(270, 214, ["DAC1, TIM8 PWM,", "EXTI"], "start")],
-             [("src/acquisition/frontend.cpp", 108, "DAC1->DHR12R1"),
-              ("src/acquisition/frontend.cpp", 52, "GPIO_AF3_TIM8"),
-              ("src/acquisition/frontend.cpp", 94, "GPIO_PIN_12"),
-              ("src/acquisition/trigger_gate.cpp", 45, "PE0")]),
-            ("dmm", "processor", [(375, 168), (375, 270)], True, True, False, "UART5",
-             [(382, 224, ["UART5"], "start")],
-             [("src/measurement/dmm/uart_dma.cpp", 28, "GPIO_AF14_UART5")]),
-            ("generator", "processor", [(525, 168), (525, 270)], True, True, False, "USART3",
-             [(518, 224, ["USART3"], "end")],
-             [("src/generator/module_output.cpp", 72, "GPIO_AF7_USART3")]),
-            ("adc", "processor", [(140, 298), (240, 298)], False, True, False, "parallel, GPIOD",
-             [(190, 292, ["parallel, GPIOD"], "middle")],
-             [("src/acquisition/capture.cpp", 228, "GPIOD bits 0-7 are CH1"),
-              ("wiki:Mod-FPGA-and-Fast-ADC.md", 4, "parallel bus")]),
-            ("processor", "adc", [(240, 326), (140, 326)], False, True, False, "the ADC clock (TIM1)",
-             [(190, 340, ["ADC clock (TIM1)"], "middle")],
-             [("src/acquisition/adc_clock.cpp", 44, "clockPin(GPIOE"),
-              ("include/openosc/settings/run_mode.hpp", 10, "TIM1 (ADC clock)")]),
-            ("processor", "display", [(240, 392), (140, 392)], False, True, False, "LTDC",
-             [(190, 386, ["LTDC"], "middle")],
-             [("src/display/panel.cpp", 28, "GPIO_AF14_LTDC")]),
-            ("processor", "display", [(240, 416), (140, 416)], False, True, False, "the backlight's PWM",
-             [(190, 410, ["backlight PWM"], "middle")],
-             [("src/platform/power.cpp", 23, "GPIO_PIN_1"),
-              ("src/platform/power.cpp", 28, "PA1 AF4")]),
-            ("keys", "processor", [(140, 472), (240, 472)], False, True, False, "13 single inputs",
-             [(190, 466, ["13 inputs"], "middle")],
-             [("src/platform/input.cpp", 16, "GPIO_PIN_1 | GPIO_PIN_2 | GPIO_PIN_3 | GPIO_PIN_5"),
-              ("src/platform/input.cpp", 43, "Relative")]),
-            ("processor", "usb", [(560, 292), (640, 292)], True, True, False, "USB OTG",
-             [(600, 286, ["USB OTG"], "middle")],
-             [("src/usb/pcd_init.cpp", 23, "GPIO_AF10_OTG1_HS")]),
-            ("charging", "processor", [(640, 385), (560, 385)], False, True, False, "ADC1 and two status inputs",
-             [(600, 360, ["ADC1 and", "two inputs"], "middle")],
-             [("src/platform/battery_monitor.cpp", 13, "ExternalMask|ChargeMask"),
-              ("src/platform/battery_monitor.cpp", 23, "ADC1")]),
-            ("processor", "nor", [(560, 468), (640, 468)], True, True, False, "SPI4",
-             [(600, 462, ["SPI4"], "middle")],
-             [("src/storage/spi_bus.cpp", 24, "GPIO_AF5_SPI4")]),
-        ],
-        # The table under the drawing: block, link, processor pins, cites (the lines that set the pins).
-        "table": [
-            ("Front end: trigger level, offsets, coupling, comparators", "DAC1, TIM8 PWM, two output lines, EXTI",
-             "level PA4; offsets PA7 and PC8; coupling PC12 (CH1) and PB5 (CH2); comparators PA15 (CH1) and PE0 (CH2)",
-             [("src/acquisition/frontend.cpp", 102, "GPIO_PIN_4"), ("src/acquisition/frontend.cpp", 104, "GPIOA"),
-              ("src/acquisition/frontend.cpp", 52, ("GPIOA", "GPIO_PIN_7")), ("src/acquisition/frontend.cpp", 53, ("GPIOC", "GPIO_PIN_8")),
-              ("src/acquisition/frontend.cpp", 94, ("GPIOC", "GPIO_PIN_12")), ("src/acquisition/frontend.cpp", 95, ("GPIOB", "GPIO_PIN_5")),
-              ("src/acquisition/trigger_gate.cpp", 45, "PE0, CH2"), ("src/acquisition/trigger_gate.cpp", 46, "PA15, CH1")]),
-            ("ADC (MXT2088)", "parallel, GPIOD, read by DMA; the ADC clock from TIM1",
-             "data PD0 to PD15 (CH1 on 0 to 7, CH2 on 8 to 15); clock PE9 and PA10",
-             [("src/acquisition/capture.cpp", 165, "GPIO_PIN_All"), ("src/acquisition/capture.cpp", 166, "GPIOD"),
-              ("src/acquisition/capture.cpp", 228, "GPIOD bits 0-7 are CH1, 8-15 CH2"),
-              ("src/acquisition/adc_clock.cpp", 44, ("GPIOE,GPIO_PIN_9", "GPIOA,GPIO_PIN_10"))]),
-            ("DMM controller (DTM0660)", "UART5",
-             "PB12 and PB13",
-             [("src/measurement/dmm/uart_dma.cpp", 24, "GPIO_PIN_12 | GPIO_PIN_13"),
-              ("src/measurement/dmm/uart_dma.cpp", 29, "GPIOB")]),
-            ("Generator module", "USART3",
-             "PC10 (TX) and PC11 (RX)",
-             [("include/openosc/board/zt706s.hpp", 13, "PC10 TX / PC11 RX"),
-              ("src/generator/module_output.cpp", 71, "GPIO_PIN_10 | GPIO_PIN_11"),
-              ("src/generator/module_output.cpp", 74, "GPIOC")]),
-            ("Control word", "shifted out, 16 bits, most significant first. The source names bit 13 the meter's supply, "
-             "bit 10 the generator bit, 0x1000 (bit 12) the power hold at start, and bits 8 and 11 together the CH1 interleave",
-             "PE1 (the bits), PE7 (the shift clock), PE3 (one pulse after the sixteenth bit)",
-             [("src/platform/control_latch.cpp", 31, "GPIO_PIN_1 | GPIO_PIN_3 | GPIO_PIN_7"),
-              ("src/platform/control_latch.cpp", 37, "GPIOE"), ("src/platform/control_latch.cpp", 42, "GPIO_PIN_1"),
-              ("src/platform/control_latch.cpp", 44, "GPIO_PIN_7"), ("src/platform/control_latch.cpp", 48, "GPIO_PIN_3"),
-              ("src/acquisition/frontend.cpp", 10, "1U << 13"), ("include/openosc/board/zt706s.hpp", 21, "1u << 10"),
-              ("include/openosc/board/zt706s.hpp", 18, "0x1000"),
-              ("include/openosc/acquisition/frontend.hpp", 46, ("0x0900", "bits 8 and 11"))]),
-            ("Display and backlight", "LTDC; the backlight by PWM",
-             "PA3, PA5, PA8, PA9, PB0, PB1, PB8 to PB11, PB15, PC0, PC7, PE11 to PE15. PC13 is driven low for 50 ms, then "
-             "high, before the display is set up. Backlight PA1",
-             [("src/display/panel.cpp", 28, ("GPIOA", "GPIO_PIN_3 | GPIO_PIN_5 | GPIO_PIN_9")),
-              ("src/display/panel.cpp", 29, ("GPIOA", "GPIO_PIN_8")), ("src/display/panel.cpp", 30, ("GPIOB", "GPIO_PIN_0 | GPIO_PIN_1")),
-              ("src/display/panel.cpp", 31, ("GPIOB", "GPIO_PIN_8 | GPIO_PIN_9 | GPIO_PIN_10 | GPIO_PIN_11 | GPIO_PIN_15")),
-              ("src/display/panel.cpp", 32, ("GPIOC", "GPIO_PIN_0")), ("src/display/panel.cpp", 33, ("GPIOC", "GPIO_PIN_7")),
-              ("src/display/panel.cpp", 34, ("GPIOE", "GPIO_PIN_11 | GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_15")),
-              ("src/display/panel.cpp", 38, ("GPIOC", "GPIO_PIN_13", "RESET")), ("src/display/panel.cpp", 39, "delay(50)"),
-              ("src/display/panel.cpp", 40, ("GPIOC", "GPIO_PIN_13", "SET")),
-              ("src/platform/power.cpp", 23, "GPIO_PIN_1"), ("src/platform/power.cpp", 25, "GPIOA")]),
-            ("Keys", "13 single inputs. REL and the power key are one",
-             "PC1, PC2, PC3, PC5, PB2, PB3, PB4, PB6, PB7, PB14, PA0, PA2; REL and POWER on PA6",
-             [("src/platform/input.cpp", 16, "GPIO_PIN_1 | GPIO_PIN_2 | GPIO_PIN_3 | GPIO_PIN_5"), ("src/platform/input.cpp", 17, "GPIOC"),
-              ("src/platform/input.cpp", 18, "GPIO_PIN_3 | GPIO_PIN_4 | GPIO_PIN_6 | GPIO_PIN_7 | GPIO_PIN_14"),
-              ("src/platform/input.cpp", 19, "GPIOB"), ("src/platform/input.cpp", 21, "GPIO_PIN_2"), ("src/platform/input.cpp", 22, "GPIOB"),
-              ("src/platform/input.cpp", 23, "GPIO_PIN_0 | GPIO_PIN_2"), ("src/platform/input.cpp", 24, "GPIOA"),
-              ("src/platform/input.cpp", 43, "Relative"), ("include/openosc/board/zt706s.hpp", 10, "Port::A, 6")]),
-            ("External NOR flash", "SPI4, with a chip select that the firmware sets itself",
-             "PE2, PE5 and PE6; chip select PE4",
-             [("src/storage/spi_bus.cpp", 21, "GPIO_PIN_2 | GPIO_PIN_5 | GPIO_PIN_6"), ("src/storage/spi_bus.cpp", 25, "GPIOE"),
-              ("src/storage/spi_bus.cpp", 26, ("GPIOE", "GPIO_PIN_4")), ("src/storage/spi_bus.cpp", 36, "SPI_NSS_SOFT")]),
-            ("Charging and the cell", "ADC1 for the cell; two status inputs",
-             "cell PC4; charge status PC6; external power PC9",
-             [("src/platform/battery_monitor.cpp", 21, "GPIO_PIN_4"), ("src/platform/battery_monitor.cpp", 22, "GPIOC"),
-              ("src/platform/battery_monitor.cpp", 8, "GPIO_PIN_9"), ("src/platform/battery_monitor.cpp", 14, "GPIOC"),
-              ("include/openosc/board/zt706s.hpp", 11, "Port::C, 6")]),
-            ("USB", "USB OTG (the OTG1 HS core, built-in PHY)",
-             "PA11 and PA12",
-             [("src/usb/pcd_init.cpp", 20, "GPIO_PIN_11 | GPIO_PIN_12"), ("src/usb/pcd_init.cpp", 24, "GPIOA"),
-              ("src/usb/pcd_init.cpp", 35, "PCD_PHY_EMBEDDED")]),
-        ],
-    },
+# A card is (id): x, width, kind, words of the title, small words under it, rows, cites of the card as a whole.
+# kind: processor, part (the source names a part), function (the source names only what it does), seen (a part
+# that we saw on the board: a jack, a fuse). A row is (words, cites): "{PB12,PB13}" is the leads, with their
+# numbers; "{PD0-PD7}" a run of leads; "*words*" is set bold; "\n" starts a continuation line.
+CARDS = {
+    "inputs": dict(
+        kind="function", title=["CH1 and CH2 inputs"], sub=[],
+        rows=[("the oscilloscope's two channels", [S("src/acquisition/frontend.cpp", 94, "coupling[0]"),
+                                                    S("src/acquisition/frontend.cpp", 95, "coupling[1]")])]),
+    "control": dict(
+        kind="function", title=["control word"], sub=[],
+        rows=[("a 16-bit register outside the processor, loaded one bit at a time,\nmost significant bit first",
+               [S("src/platform/control_latch.cpp", 9, "external shift clock"),
+                S("src/platform/control_latch.cpp", 40, "bit >= 0")]),
+              ("GPIOE, driven by software: {PE1} data, {PE7} shift clock,\n{PE3} one pulse after the sixteenth bit",
+               [S("src/platform/control_latch.cpp", 31, "GPIO_PIN_1 | GPIO_PIN_3 | GPIO_PIN_7"),
+                S("src/platform/control_latch.cpp", 42, "GPIO_PIN_1"), S("src/platform/control_latch.cpp", 44, "GPIO_PIN_7"),
+                S("src/platform/control_latch.cpp", 48, "GPIO_PIN_3")]),
+              ("bit 12 holds the power on: set at start, cleared at power-off",
+               [S("include/openosc/board/zt706s.hpp", 18, "0x1000"), S("src/platform/power.cpp", 53, "ControlLatch::write(0)")])]),
+    "frontend": dict(
+        kind="function", title=["front end"], sub=[],
+        rows=[("relays and coupling, set by the control word", [S("include/openosc/acquisition/frontend.hpp", 42, "relays, coupling"),
+                                                                S("src/acquisition/frontend.cpp", 91, "ControlLatch::write(scopeWord_")]),
+              ("*DAC1* · {PA4} · trigger level", [S("src/acquisition/frontend.cpp", 108, "DAC1->DHR12R1"),
+                                                  S("src/acquisition/frontend.cpp", 102, "GPIO_PIN_4")]),
+              ("*TIM8* PWM · {PA7}, {PC8} · offsets", [S("src/acquisition/frontend.cpp", 52, ("GPIOA", "GPIO_PIN_7")),
+                                                       S("src/acquisition/frontend.cpp", 53, ("GPIOC", "GPIO_PIN_8")),
+                                                       S("src/acquisition/frontend.cpp", 96, "TIM8->CCR1")]),
+              ("*outputs* · {PC12} CH1, {PB5} CH2 · coupling", [S("src/acquisition/frontend.cpp", 94, ("GPIOC", "GPIO_PIN_12")),
+                                                              S("src/acquisition/frontend.cpp", 95, ("GPIOB", "GPIO_PIN_5"))]),
+              ("*output* · {PE8} · high while a channel is on", [S("src/acquisition/frontend.cpp", 93, "GPIO_PIN_8")]),
+              ("*EXTI* · {PA15} CH1, {PE0} CH2 · comparators", [S("src/acquisition/trigger_gate.cpp", 45, "PE0, CH2"),
+                                                                        S("src/acquisition/trigger_gate.cpp", 46, "PA15, CH1")])]),
+    "adc": dict(
+        kind="part", title=["ADC (MXT2088)"], sub=["named in the source and the wiki; not seen on the board"],
+        rows=[("*GPIOD* · {PD0-PD7} CH1,\n{PD8-PD15} CH2 · read by DMA", [S("src/acquisition/capture.cpp", 165, "GPIO_PIN_All"),
+                                                                        S("src/acquisition/capture.cpp", 166, "GPIOD"),
+                                                                        S("src/acquisition/capture.cpp", 228, "GPIOD bits 0-7 are CH1, 8-15 CH2")]),
+              ("*TIM1* clocks · {PE9}, {PA10} · one clock for\neach converter", [S("src/acquisition/adc_clock.cpp", 44, ("GPIOE,GPIO_PIN_9", "GPIOA,GPIO_PIN_10")),
+                                                                              S("src/acquisition/adc_clock.cpp", 23, "Both ADC clocks (CH1 and CH3)")]),
+              ("sample clock per channel: core clock ÷ 2, ÷ 2\nor ÷ 4 = 100, 140 or 90 million a second", [S("include/openosc/settings/run_mode.hpp", 27, "200000000, 80, 2, 5"),
+                                                                                                    S("include/openosc/settings/run_mode.hpp", 12, "MXT2088")])]),
+    "dmm": dict(
+        kind="part", title=["meter chip"], sub=["the source's DMM controller, DTM0660"],
+        rows=[("*UART5* · {PB12}, {PB13}\npull-up on both · 9600 baud", [S("src/measurement/dmm/uart_dma.cpp", 24, "GPIO_PIN_12 | GPIO_PIN_13"),
+                                                                       S("src/measurement/dmm/uart_dma.cpp", 28, "GPIO_AF14_UART5"),
+                                                                       S("src/measurement/dmm/uart_dma.cpp", 26, "GPIO_PULLUP"),
+                                                                       S("src/measurement/dmm/uart_dma.cpp", 42, "9600")]),
+              ("packets of 18 bytes", [S("include/openosc/measurement/dmm/packet.hpp", 8, "Bytes = 18")]),
+              ("supply: control word bit 13", [S("src/acquisition/frontend.cpp", 10, "1U << 13"),
+                                               S("src/acquisition/frontend.cpp", 139, "MeterPower")])]),
+    "generator": dict(
+        kind="function", title=["generator module"], sub=[],
+        rows=[("*USART3* · {PC10} send, {PC11}\nreceive · pull-up · 9600 baud", [S("include/openosc/board/zt706s.hpp", 13, "PC10 TX / PC11 RX"),
+                                                                              S("src/generator/module_output.cpp", 71, "GPIO_PIN_10 | GPIO_PIN_11"),
+                                                                              S("src/generator/module_output.cpp", 28, "BaudRate = 9600")]),
+              ("one 512-byte frame for each setting; the\nmodule answers with a checksum byte", [S("include/openosc/generator/frame_codec.hpp", 9, "Bytes = 512"),
+                                                                                              S("include/openosc/generator/module_link.hpp", 10, "checksum byte")]),
+              ("control word bit 10 kept set; its electrical\nrole is not established", [S("include/openosc/board/zt706s.hpp", 21, "1u << 10"),
+                                                                                         S("include/openosc/board/zt706s.hpp", 20, "Electrical role not established")]),
+              ("{PE10} low, with a pull-up, while it runs;\nwhat it joins is not known", [S("src/platform/board.cpp", 79, "Factory main drives PE10 high"),
+                                                                                         S("src/platform/board.cpp", 80, "The external circuit is unknown")])]),
+    "display": dict(
+        kind="function", title=["display"], sub=[],
+        rows=[("*LTDC* · 18 leads, in the table below", [S("src/display/panel.cpp", 28, ("GPIOA", "GPIO_PIN_3 | GPIO_PIN_5 | GPIO_PIN_9")),
+                                                         S("src/display/panel.cpp", 31, ("GPIOB", "GPIO_PIN_8 | GPIO_PIN_9 | GPIO_PIN_10 | GPIO_PIN_11 | GPIO_PIN_15")),
+                                                         S("src/display/panel.cpp", 34, ("GPIOE", "GPIO_PIN_11 | GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_15"))]),
+              ("320 × 240 pixels of 16 bits (RGB565), read from\na frame buffer in memory", [S("include/openosc/display/display.hpp", 6, "Width = 320, Height = 240"),
+                                                                                              S("src/display/panel.cpp", 80, "LTDC_PIXEL_FORMAT_RGB565")]),
+              ("{PC13} low for 50 ms, then high, before the\ndisplay is set up", [S("src/display/panel.cpp", 38, ("GPIOC", "GPIO_PIN_13", "RESET")),
+                                                                                  S("src/display/panel.cpp", 39, "delay(50)"),
+                                                                                  S("src/display/panel.cpp", 40, ("GPIOC", "GPIO_PIN_13", "SET"))])]),
+    "backlight": dict(
+        kind="function", title=["backlight"], sub=[],
+        rows=[("*TIM15* channel 1N · {PA1} · 1 kHz", [S("src/platform/power.cpp", 23, "GPIO_PIN_1"), S("src/platform/power.cpp", 28, "PA1 AF4"),
+                                                      S("src/platform/power.cpp", 14, "1 kHz")]),
+              ("brightness = how long each period is high:\nthe setting in percent × 10, out of 1000", [S("src/platform/power.cpp", 11, "percent > 100 ? 100 : percent) * 10")])]),
+    "keys": dict(
+        kind="function", title=["keys"], sub=[],
+        rows=[("*12 inputs* · pull-up · a pressed key reads low\n{PA0}, {PA2}, {PB2}, {PB3},\n{PB4}, {PB6}, {PB7}, {PB14},\n{PC1}, {PC2}, {PC3}, {PC5}",
+               [S("src/platform/input.cpp", 15, "GPIO_PULLUP"), S("src/platform/input.cpp", 16, "GPIO_PIN_1 | GPIO_PIN_2 | GPIO_PIN_3 | GPIO_PIN_5"),
+                S("src/platform/input.cpp", 18, "GPIO_PIN_3 | GPIO_PIN_4 | GPIO_PIN_6 | GPIO_PIN_7 | GPIO_PIN_14"),
+                S("src/platform/input.cpp", 21, "GPIO_PIN_2"), S("src/platform/input.cpp", 23, "GPIO_PIN_0 | GPIO_PIN_2"),
+                S("src/platform/input.cpp", 31, "!(c & GPIO_PIN_2)")]),
+              ("*REL and power* · {PA6} · no pull, reads high\nwhen pressed", [S("include/openosc/board/zt706s.hpp", 10, "Port::A, 6"),
+                                                                              S("src/platform/power.cpp", 34, "without pull"),
+                                                                              S("src/platform/power.cpp", 45, "Active high")])]),
+    "cell": dict(
+        kind="function", title=["the cell's voltage"], sub=[],
+        rows=[("*ADC1* channel 4 · {PC4} · 12 bits, every 100 ms,\nthrough \"the factory's divider scale\" (the source)", [S("src/platform/battery_monitor.cpp", 21, "GPIO_PIN_4"),
+                                                                                                        S("src/platform/battery_monitor.cpp", 23, "ADC1"),
+                                                                                                        S("src/platform/battery_monitor.cpp", 26, "ADC_RESOLUTION_12B"),
+                                                                                                        S("src/platform/battery_monitor.cpp", 56, "now+100"),
+                                                                                                        S("include/openosc/power/battery.hpp", 14, "PC4 through the factory's divider scale")])]),
+    "charger": dict(
+        kind="function", title=["charger and supply status"], sub=[],
+        rows=[("*input* · {PC6} · charge status, no pull", [S("src/platform/battery_monitor.cpp", 7, "ChargeMask"), S("src/platform/battery_monitor.cpp", 13, "ExternalMask|ChargeMask"),
+                                                            S("include/openosc/board/zt706s.hpp", 11, "Port::C, 6")]),
+              ("*input* · {PC9} · external power, no pull; the\nsource says \"not proven VBUS\"", [S("src/platform/battery_monitor.cpp", 8, "not proven VBUS"),
+                                                                                             S("src/platform/battery_monitor.cpp", 13, "GPIO_NOPULL")])]),
+    "usb": dict(
+        kind="function", title=["USB"], sub=[],
+        rows=[("*USB1 OTG HS* · {PA11}, {PA12} · the processor's\nown transceiver", [S("src/usb/pcd_init.cpp", 20, "GPIO_PIN_11 | GPIO_PIN_12"),
+                                                                                    S("src/usb/pcd_init.cpp", 23, "GPIO_AF10_OTG1_HS"),
+                                                                                    S("src/usb/pcd_init.cpp", 35, "PCD_PHY_EMBEDDED")])]),
+    "nor": dict(
+        kind="function", title=["external NOR flash"], sub=[],
+        rows=[("*SPI4* · {PE2}, {PE5}, {PE6} · clock idles high,\ndata on the second edge, 8 bits", [S("src/storage/spi_bus.cpp", 21, "GPIO_PIN_2 | GPIO_PIN_5 | GPIO_PIN_6"),
+                                                                                                        S("src/storage/spi_bus.cpp", 24, "GPIO_AF5_SPI4"),
+                                                                                                        S("src/storage/spi_bus.cpp", 34, "SPI_POLARITY_HIGH"),
+                                                                                                        S("src/storage/spi_bus.cpp", 35, "SPI_PHASE_2EDGE")]),
+              ("chip select {PE4}, set by the firmware itself", [S("src/storage/spi_bus.cpp", 26, ("GPIOE", "GPIO_PIN_4")),
+                                                                S("src/storage/spi_bus.cpp", 36, "SPI_NSS_SOFT")]),
+              ("clock: 64 MHz ÷ 8 (÷ 16 in Recovery)", [S("src/storage/spi_bus.cpp", 15, "Fixed64 MHz"), S("src/storage/spi_bus.cpp", 38, "PRESCALER_8"),
+                                                       S("src/storage/spi_bus.cpp", 40, "PRESCALER_16")])]),
+    "processor": dict(
+        kind="processor", title=["processor", "(STM32H7B0, as the", "firmware is built)"], sub=[],
+        rows=[("clock: an outside\noscillator, 25 MHz,\nswitched on (HSE)",
+               [S("src/platform/clocks.cpp", 28, "RCC_HSE_ON"), S("platformio.ini", 21, "HSE_VALUE=25000000U")]),
+              ("its leads, by ST's data\nsheet: {PH0}, {PH1}.\nNo source names a\ncrystal or says what\nis on them",
+               [S("boards/zt706s.json", 5, "stm32h7b0vbt6"), S("platformio.ini", 19, "STM32H7B0xx")])]),
 }
-LEGEND = [
-    "A solid outline is a part that the source names. A dashed outline is a function that the source names without a part.",
-    "A solid line is a link the source sets up. A dashed line is stated too, but what it does electrically is not.",
-    "An arrowhead shows which way the source moves data. Pin names are in the table under the drawing.",
+
+# The table under the drawing keeps every lead the drawing names, and the leads of a box that the drawing sends to the
+# table (the display's eighteen). Each row: block, peripheral, the leads, and the cites that set them.
+TABLE = [
+    ("Front end", "DAC1, the trigger level", ["PA4"],
+     [S("src/acquisition/frontend.cpp", 102, "GPIO_PIN_4"), S("src/acquisition/frontend.cpp", 104, "GPIOA"), S("src/acquisition/frontend.cpp", 108, "DAC1->DHR12R1")]),
+    ("Front end", "TIM8 PWM, the offsets", ["PA7", "PC8"],
+     [S("src/acquisition/frontend.cpp", 52, ("GPIOA", "GPIO_PIN_7")), S("src/acquisition/frontend.cpp", 53, ("GPIOC", "GPIO_PIN_8"))]),
+    ("Front end", "outputs, coupling (CH1, CH2) and enable", ["PC12", "PB5", "PE8"],
+     [S("src/acquisition/frontend.cpp", 94, ("GPIOC", "GPIO_PIN_12")), S("src/acquisition/frontend.cpp", 95, ("GPIOB", "GPIO_PIN_5")),
+      S("src/acquisition/frontend.cpp", 93, "GPIO_PIN_8")]),
+    ("Front end", "EXTI, the trigger comparators (CH1, CH2)", ["PA15", "PE0"],
+     [S("src/acquisition/trigger_gate.cpp", 45, "PE0, CH2"), S("src/acquisition/trigger_gate.cpp", 46, "PA15, CH1")]),
+    ("ADC", "GPIOD, the data: CH1 on PD0 to PD7, CH2 on PD8 to PD15", ["PD0-PD15"],
+     [S("src/acquisition/capture.cpp", 165, "GPIO_PIN_All"), S("src/acquisition/capture.cpp", 166, "GPIOD"),
+      S("src/acquisition/capture.cpp", 228, "GPIOD bits 0-7 are CH1, 8-15 CH2")]),
+    ("ADC", "TIM1, the two clocks", ["PE9", "PA10"],
+     [S("src/acquisition/adc_clock.cpp", 44, ("GPIOE,GPIO_PIN_9", "GPIOA,GPIO_PIN_10"))]),
+    ("Meter chip", "UART5", ["PB12", "PB13"],
+     [S("src/measurement/dmm/uart_dma.cpp", 24, "GPIO_PIN_12 | GPIO_PIN_13"), S("src/measurement/dmm/uart_dma.cpp", 29, "GPIOB")]),
+    ("Generator module", "USART3: send, receive", ["PC10", "PC11"],
+     [S("include/openosc/board/zt706s.hpp", 13, "PC10 TX / PC11 RX"), S("src/generator/module_output.cpp", 71, "GPIO_PIN_10 | GPIO_PIN_11"),
+      S("src/generator/module_output.cpp", 74, "GPIOC")]),
+    ("Generator module", "an output, low in generator mode", ["PE10"],
+     [S("src/platform/board.cpp", 82, "GPIO_PIN_10"), S("src/platform/board.cpp", 80, "The external circuit is unknown")]),
+    ("Control word", "GPIOE, driven by software: data, shift clock, latch pulse", ["PE1", "PE7", "PE3"],
+     [S("src/platform/control_latch.cpp", 31, "GPIO_PIN_1 | GPIO_PIN_3 | GPIO_PIN_7"), S("src/platform/control_latch.cpp", 37, "GPIOE")]),
+    ("Display", "LTDC", ["PA3", "PA5", "PA8", "PA9", "PB0", "PB1", "PB8", "PB9", "PB10", "PB11", "PB15", "PC0", "PC7", "PE11", "PE12", "PE13", "PE14", "PE15"],
+     [S("src/display/panel.cpp", 28, ("GPIOA", "GPIO_PIN_3 | GPIO_PIN_5 | GPIO_PIN_9")), S("src/display/panel.cpp", 29, ("GPIOA", "GPIO_PIN_8")),
+      S("src/display/panel.cpp", 30, ("GPIOB", "GPIO_PIN_0 | GPIO_PIN_1")),
+      S("src/display/panel.cpp", 31, ("GPIOB", "GPIO_PIN_8 | GPIO_PIN_9 | GPIO_PIN_10 | GPIO_PIN_11 | GPIO_PIN_15")),
+      S("src/display/panel.cpp", 32, ("GPIOC", "GPIO_PIN_0")), S("src/display/panel.cpp", 33, ("GPIOC", "GPIO_PIN_7")),
+      S("src/display/panel.cpp", 34, ("GPIOE", "GPIO_PIN_11 | GPIO_PIN_12 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_15"))]),
+    ("Display", "a lead the firmware drives by hand", ["PC13"],
+     [S("src/display/panel.cpp", 38, ("GPIOC", "GPIO_PIN_13", "RESET")), S("src/display/panel.cpp", 39, "delay(50)"), S("src/display/panel.cpp", 40, ("GPIOC", "GPIO_PIN_13", "SET"))]),
+    ("Backlight", "TIM15 channel 1N", ["PA1"],
+     [S("src/platform/power.cpp", 23, "GPIO_PIN_1"), S("src/platform/power.cpp", 25, "GPIOA"), S("src/platform/power.cpp", 28, "PA1 AF4")]),
+    ("Keys", "12 inputs", ["PA0", "PA2", "PB2", "PB3", "PB4", "PB6", "PB7", "PB14", "PC1", "PC2", "PC3", "PC5"],
+     [S("src/platform/input.cpp", 16, "GPIO_PIN_1 | GPIO_PIN_2 | GPIO_PIN_3 | GPIO_PIN_5"),
+      S("src/platform/input.cpp", 18, "GPIO_PIN_3 | GPIO_PIN_4 | GPIO_PIN_6 | GPIO_PIN_7 | GPIO_PIN_14"),
+      S("src/platform/input.cpp", 21, "GPIO_PIN_2"), S("src/platform/input.cpp", 23, "GPIO_PIN_0 | GPIO_PIN_2"), S("src/platform/input.cpp", 24, "GPIOA")]),
+    ("Keys", "REL and the power key, one lead", ["PA6"],
+     [S("include/openosc/board/zt706s.hpp", 10, "Port::A, 6"), S("src/platform/power.cpp", 34, "power key")]),
+    ("The cell", "ADC1, channel 4", ["PC4"],
+     [S("src/platform/battery_monitor.cpp", 21, "GPIO_PIN_4"), S("src/platform/battery_monitor.cpp", 22, "GPIOC"), S("src/platform/battery_monitor.cpp", 23, "ADC1")]),
+    ("Charger and supply status", "two inputs: charge status, external power", ["PC6", "PC9"],
+     [S("src/platform/battery_monitor.cpp", 8, "GPIO_PIN_9"), S("src/platform/battery_monitor.cpp", 14, "GPIOC"), S("include/openosc/board/zt706s.hpp", 11, "Port::C, 6")]),
+    ("USB", "USB1 OTG HS", ["PA11", "PA12"],
+     [S("src/usb/pcd_init.cpp", 20, "GPIO_PIN_11 | GPIO_PIN_12"), S("src/usb/pcd_init.cpp", 24, "GPIOA")]),
+    ("External flash", "SPI4", ["PE2", "PE5", "PE6"],
+     [S("src/storage/spi_bus.cpp", 21, "GPIO_PIN_2 | GPIO_PIN_5 | GPIO_PIN_6"), S("src/storage/spi_bus.cpp", 25, "GPIOE")]),
+    ("External flash", "chip select, set by the firmware", ["PE4"],
+     [S("src/storage/spi_bus.cpp", 26, ("GPIOE", "GPIO_PIN_4")), S("src/storage/spi_bus.cpp", 36, "SPI_NSS_SOFT")]),
+    ("Processor", "the outside oscillator, 25 MHz (by ST's data sheet)", ["PH0", "PH1"],
+     [S("src/platform/clocks.cpp", 28, "RCC_HSE_ON"), S("platformio.ini", 21, "HSE_VALUE=25000000U")]),
 ]
+
+# Links of the drawing that rest on the firmware and are not a row of a card: (a, b, what it says for the alt text, cites).
+SIDE_LINKS = {
+    "control-frontend": ("the control word", "the front end", "the range, channel and interleave bits",
+                         [S("src/acquisition/frontend.cpp", 91, "ControlLatch::write(scopeWord_"), S("include/openosc/acquisition/frontend.hpp", 57, "relay switches"),
+                          S("include/openosc/acquisition/frontend.hpp", 46, "InterleaveBits")]),
+    "control-dmm": ("the control word", "the meter chip", "its supply bit, bit 13",
+                    [S("src/acquisition/frontend.cpp", 139, "MeterPower"), S("include/openosc/acquisition/frontend.hpp", 50, "meter's supply")]),
+    "control-generator": ("the control word", "the generator module", "bit 10, whose electrical role is not established",
+                          [S("include/openosc/board/zt706s.hpp", 21, "1u << 10"), S("include/openosc/board/zt706s.hpp", 20, "Electrical role not established"),
+                           S("include/openosc/generator/control_bits.hpp", 9, "module's output disappeared")]),
+    "processor-control": ("the processor", "the control word", "shifted out, sixteen bits",
+                          [S("src/platform/control_latch.cpp", 21, "void ControlLatch::write"), S("src/platform/control_latch.cpp", 40, "bit >= 0")]),
+    "inputs-frontend": ("the CH1 and CH2 inputs", "the front end", "analog, one coupling setting for each",
+                        [S("src/acquisition/frontend.cpp", 94, "coupling[0]"), S("src/acquisition/frontend.cpp", 95, "coupling[1]")]),
+    "frontend-adc": ("the front end", "the ADC", "analog",
+                     [S("include/openosc/acquisition/frontend.hpp", 43, "before the ADC sees")]),
+}
+
+# The measured keys of board.inside.measured that this drawing can show as a line, and between what:
+# key -> (the two ends, words). Only the joints of the jack end; the keys that are not joints (ground_hole, gauge_v_for_cell,
+# holes_v_on, holes_v_off, wireless_swd_row) are printed by the text, not drawn.
+MEASURED_JOINTS = {
+    "a_tab_to_fuse_clip": ("jack10", "fuse10", "the 10A jack's tab and the clip of its fuse"),
+    "ma_tab_to_fuse_clip": ("jackma", "fuse600", "the mAuA jack's tab and the clip of its fuse"),
+    "ma_fuse_to_com_ohms": ("fuse600", "jackcom", "the standing fuse's upper clip and the COM jack's tab"),
+    "wire_end_to_com_tab": ("pad", "jackcom", "the bare wire's upper end and the COM jack's tab"),
+    "spring_to_usb_shell": ("spring", "usbshell", "the cell holder's spring and the USB socket's metal shell"),
+    "spring_to_shield": ("spring", "shield", "the cell holder's spring and the metal shield"),
+    "spring_to_com_tab": ("spring", "jackcom", "the cell holder's spring and the COM jack's tab"),
+}
+
+
+# ---- words, leads ---------------------------------------------------------------------------------------------
+
+def leads_of(board):
+    """Lead name -> number (or list of numbers), from board.inside.pins; {} for a board file without it."""
+    rows = (board.get("inside") or {}).get("pins") or []
+    found = {row["name"]: row["lead"] for row in rows}
+    for firmware_name, table_name in ALIAS.items():
+        if table_name in found:
+            found[firmware_name] = found[table_name]
+    return found
+
+
+def run_of(first, last):
+    """PD0-PD7 -> ['PD0', ..., 'PD7']."""
+    a, b = re.fullmatch(r"P([A-Z])(\d+)", first), re.fullmatch(r"P([A-Z])(\d+)", last)
+    if not a or not b or a.group(1) != b.group(1) or int(a.group(2)) > int(b.group(2)):
+        raise SystemExit(f"blocks: {first}-{last} is not a run of leads of one port")
+    return [f"P{a.group(1)}{n}" for n in range(int(a.group(2)), int(b.group(2)) + 1)]
+
+
+def names_in(token):
+    return run_of(*token.split("-")) if "-" in token else [token]
+
+
+def lead_words(token, leads):
+    """'PD0-PD7' -> 'PD0–PD7 (81–88)'; 'PB12' -> 'PB12 (51)'; the name alone where the board file has no leads."""
+    names = names_in(token)
+    shown = f"{names[0]}–{names[-1]}" if len(names) > 1 else names[0]
+    if not leads:
+        return shown
+    missing = [name for name in names if name not in leads]
+    if missing:
+        raise SystemExit(f"blocks: the drawing names lead {missing[0]} and board.inside.pins has no row for it")
+    numbers = [leads[name] for name in names]
+    if not all(isinstance(number, int) for number in numbers):
+        raise SystemExit(f"blocks: {token} has more than one lead number; the drawing names single leads")
+    if len(numbers) == 1:
+        return f"{shown} ({numbers[0]})"
+    ascending = all(b == a + 1 for a, b in zip(numbers, numbers[1:]))
+    return f"{shown} ({numbers[0]}–{numbers[-1]})" if ascending else f"{shown} (" + ", ".join(map(str, numbers)) + ")"
+
+
+PLACE = re.compile(r"\{([^}]+)\}")
+
+
+def expand(words, leads):
+    """The leads of one row of words: {PB12,PB13} -> PB12 (51), PB13 (52)."""
+    return PLACE.sub(lambda found: ", ".join(lead_words(token.strip(), leads) for token in found.group(1).split(",")), words)
+
+
+def placeholders(words):
+    return [name for found in PLACE.findall(words) for token in found.split(",") for name in names_in(token.strip())]
+
+
+def segments(line):
+    """'*UART5* · PB12' -> [('UART5', True), (' · PB12', False)]."""
+    out = []
+    for index, piece in enumerate(line.split("*")):
+        if piece:
+            out.append((piece, index % 2 == 1))
+    return out
+
+
+# ---- the cards ------------------------------------------------------------------------------------------------
+
+def card_lines(card, leads):
+    """The lines of a card, each (kind, words): kind is title, sub or row; a row's continuation lines are 'cont'."""
+    lines = [("title", words) for words in card["title"]] + [("sub", words) for words in card["sub"]]
+    for words, _ in card["rows"]:
+        for index, line in enumerate(expand(words, leads).split("\n")):
+            lines.append(("row" if index == 0 else "cont", line))
+    return lines
+
+
+def card_height(card, leads):
+    height = 2 * PAD
+    for kind, _ in card_lines(card, leads):
+        height += {"title": TL, "sub": SMALL * 1.35, "row": RL + 2, "cont": RL}[kind]
+    return height
+
+
+def row_y(card, leads, top, index):
+    """The height, on the drawing, of the middle of the first line of row `index` of a card whose top edge is `top`."""
+    y = top + PAD
+    seen = -1
+    for kind, _ in card_lines(card, leads):
+        step = {"title": TL, "sub": SMALL * 1.35, "row": RL + 2, "cont": RL}[kind]
+        if kind == "row":
+            seen += 1
+            if seen == index:
+                return y + RL / 2 + 1
+        y += step
+    raise SystemExit(f"blocks: a card has no row {index}")
+
+
+def draw_card(card, x, y, w, h, leads):
+    kind = card["kind"]
+    fill = {"processor": "#e3e8ee", "part": "#ffffff", "function": "#ffffff", "seen": WASH}[kind]
+    dash = ' stroke-dasharray="6 3"' if kind == "function" else ""
+    stroke = 2.2 if kind == "processor" else 1.5
+    out = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6" fill="{fill}" stroke="{INK}" stroke-width="{stroke}"{dash}/>']
+    top = y + PAD
+    for line_kind, words in card_lines(card, leads):
+        step = {"title": TL, "sub": SMALL * 1.35, "row": RL + 2, "cont": RL}[line_kind]
+        base = top + step * 0.72 if line_kind in ("title", "sub") else top + RL * 0.78
+        if line_kind == "title":
+            out.append(f'<text x="{x + PAD:.1f}" y="{base:.1f}" font-size="{TITLE}" font-weight="700" fill="{INK}">{html.escape(words)}</text>')
+        elif line_kind == "sub":
+            out.append(f'<text x="{x + PAD:.1f}" y="{base:.1f}" font-size="{SMALL}" fill="{MUTED}">{html.escape(words)}</text>')
+        else:
+            indent = 0 if line_kind == "row" else 9
+            spans = "".join(f'<tspan font-weight="700">{html.escape(piece)}</tspan>' if bold else html.escape(piece)
+                            for piece, bold in segments(words))
+            out.append(f'<text x="{x + PAD + indent:.1f}" y="{base:.1f}" font-size="{ROW}" fill="{INK}" xml:space="preserve">{spans}</text>')
+        top += step
+    return "".join(out)
+
+
+# ---- lines -----------------------------------------------------------------------------------------------------
+
+def arrow(point, toward):
+    """An arrowhead at `point`, on the line that comes from `toward`."""
+    (x, y), (px, py) = point, toward
+    length = max(((x - px) ** 2 + (y - py) ** 2) ** 0.5, 0.001)
+    ux, uy = (x - px) / length, (y - py) / length
+    bx, by = x - ux * ARROW, y - uy * ARROW
+    return (f'<polygon points="{x:.1f},{y:.1f} {bx - uy * ARROW / 2.2:.1f},{by + ux * ARROW / 2.2:.1f} '
+            f'{bx + uy * ARROW / 2.2:.1f},{by - ux * ARROW / 2.2:.1f}" fill="{INK}"/>')
+
+
+def line(points, basis, first=False, last=False):
+    """basis: firmware (solid), traced (dashed), measured (double)."""
+    d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in points)
+    if basis == "traced":
+        out = f'<path d="{d}" stroke="{INK}" stroke-width="1.8" fill="none" stroke-dasharray="7 4"/>'
+    elif basis == "measured":
+        out = (f'<path d="{d}" stroke="{INK}" stroke-width="5.2" fill="none"/>'
+               f'<path d="{d}" stroke="#ffffff" stroke-width="2" fill="none"/>')
+    else:
+        out = f'<path d="{d}" stroke="{INK}" stroke-width="1.6" fill="none"/>'
+    if first:
+        out += arrow(points[0], points[1])
+    if last:
+        out += arrow(points[-1], points[-2])
+    return out
+
+
+def open_end(point):
+    x, y = point
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#ffffff" stroke="{INK}" stroke-width="1.5"/>'
+
+
+def words_at(x, y, words, anchor="start", size=SMALL, fill=INK, weight=400):
+    lines = words if isinstance(words, list) else [words]
+    return "".join(f'<text x="{x:.1f}" y="{y + index * size * 1.25:.1f}" font-size="{size}" text-anchor="{anchor}" font-weight="{weight}" '
+                   f'fill="{fill}">{html.escape(piece)}</text>' for index, piece in enumerate(lines))
+
+
+# ---- the drawing ------------------------------------------------------------------------------------------------
+# The geometry. The left column is the analog chain and what the processor shows and reads; the right column is the
+# links to other parts; the processor stands between them as one tall box, so that every line is straight.
+
+LEFT_X, LEFT_W = 14, 352
+HUB_X, HUB_W = 396, 208
+RIGHT_X, RIGHT_W = 634, 352
+CONTROL_X, CONTROL_W = 262, 476
+INPUTS_W = 214
+LANE_X = 994
+SPACE = 18          # between two cards of a column
+
+LEFT = ["frontend", "adc", "display", "backlight", "keys"]
+RIGHT = ["dmm", "generator", "cell", "charger", "usb", "nor"]
+
+# The lines between a row of a card and the processor: card, row, which way the source moves data or drives the lead
+# ("out": the processor drives it; "in": the processor reads it; "both").
+ROWLINES = [
+    ("frontend", 1, "out"), ("frontend", 2, "out"), ("frontend", 3, "out"), ("frontend", 4, "out"), ("frontend", 5, "in"),
+    ("adc", 0, "in"), ("adc", 1, "out"),
+    ("dmm", 0, "both"),
+    ("generator", 0, "both"), ("generator", 3, "out"),
+    ("display", 0, "out"), ("display", 2, "out"),
+    ("backlight", 0, "out"),
+    ("keys", 0, "in"), ("keys", 1, "in"),
+    ("cell", 0, "in"),
+    ("charger", 0, "in"), ("charger", 1, "in"),
+    ("usb", 0, "both"),
+    ("nor", 0, "both"), ("nor", 1, "out"),
+]
+
+WAY = {"out": "the processor drives it", "in": "the processor reads it", "both": "both ways"}
+
+
+def layout(board):
+    """Where everything goes: cards (id -> x, y, w, h), lines, and the pieces of the jack end."""
+    leads = leads_of(board)
+    inside = board.get("inside") or {}
+    cards = {}
+
+    def put(name, x, y, w):
+        card = CARDS[name]
+        cards[name] = dict(x=x, y=y, w=w, h=card_height(card, leads))
+        return cards[name]
+
+    inputs = put("inputs", 14, 14, INPUTS_W)
+    control = put("control", CONTROL_X, 14, CONTROL_W)
+    top = max(control["y"] + control["h"] + 28, inputs["y"] + inputs["h"] + 34)
+    y = top
+    for name in LEFT:
+        cards[name] = dict(x=LEFT_X, y=y, w=LEFT_W, h=card_height(CARDS[name], leads))
+        y += cards[name]["h"] + SPACE
+    left_bottom = y - SPACE
+    y = top
+    for name in RIGHT:
+        cards[name] = dict(x=RIGHT_X, y=y, w=RIGHT_W, h=card_height(CARDS[name], leads))
+        y += cards[name]["h"] + SPACE
+    right_bottom = y - SPACE
+    hub_top = control["y"] + control["h"] + 30
+    bottom = max(left_bottom, right_bottom)
+    cards["processor"] = dict(x=HUB_X, y=hub_top, w=HUB_W, h=bottom - hub_top)
+
+    lines = []
+
+    def add(points, first, last, basis, words, cites, a, b):
+        lines.append(dict(points=points, first=first, last=last, basis=basis, words=words, cites=cites, a=a, b=b))
+
+    # the lines of the rows
+    for name, index, way in ROWLINES:
+        card = cards[name]
+        yy = row_y(CARDS[name], leads, card["y"], index)
+        if name in LEFT:
+            near, far = card["x"] + card["w"], HUB_X
+        else:
+            near, far = RIGHT_X, HUB_X + HUB_W
+        card_end, hub_end = (near, far)
+        add([(card_end, yy), (hub_end, yy)], way in ("in", "both") and False, False, "firmware", "", CARDS[name]["rows"][index][1], name, "processor")
+        # arrowheads: toward the card when the processor drives or both; toward the processor when it reads or both
+        line_ = lines[-1]
+        if name in LEFT:
+            line_["first"] = way in ("out", "both")      # first point is the card's edge
+            line_["last"] = way in ("in", "both")
+        else:
+            line_["first"] = way in ("out", "both")
+            line_["last"] = way in ("in", "both")
+        line_["way"] = way
+        line_["row"] = index
+    # the lines between blocks, from the source
+    fe, ad, ct, ip, dm, ge, pr = (cards[k] for k in ("frontend", "adc", "control", "inputs", "dmm", "generator", "processor"))
+    cx = lambda card: card["x"] + card["w"] / 2
+    add([(cx(ip), ip["y"] + ip["h"]), (cx(ip), fe["y"])], False, True, "firmware", SIDE_LINKS["inputs-frontend"][2], SIDE_LINKS["inputs-frontend"][3], "inputs", "frontend")
+    add([(CONTROL_X + 40, ct["y"] + ct["h"]), (CONTROL_X + 40, fe["y"])], False, True, "firmware", SIDE_LINKS["control-frontend"][2], SIDE_LINKS["control-frontend"][3], "control", "frontend")
+    add([(CONTROL_X + CONTROL_W - 40, ct["y"] + ct["h"]), (CONTROL_X + CONTROL_W - 40, dm["y"])], False, True, "firmware", SIDE_LINKS["control-dmm"][2], SIDE_LINKS["control-dmm"][3], "control", "dmm")
+    gen_y = row_y(CARDS["generator"], leads, ge["y"], 2)
+    exit_y = ct["y"] + 34
+    add([(CONTROL_X + CONTROL_W, exit_y), (LANE_X, exit_y), (LANE_X, gen_y), (RIGHT_X + RIGHT_W, gen_y)], False, True, "firmware",
+        SIDE_LINKS["control-generator"][2], SIDE_LINKS["control-generator"][3], "control", "generator")
+    add([(HUB_X + HUB_W / 2, pr["y"]), (HUB_X + HUB_W / 2, ct["y"] + ct["h"])], False, True, "firmware", SIDE_LINKS["processor-control"][2],
+        SIDE_LINKS["processor-control"][3], "processor", "control")
+    add([(LEFT_X + 60, fe["y"] + fe["h"]), (LEFT_X + 60, ad["y"])], False, True, "firmware", SIDE_LINKS["frontend-adc"][2], SIDE_LINKS["frontend-adc"][3], "frontend", "adc")
+
+    band = jack_end(board, bottom + 40)
+    height = band["bottom"] + 20
+    return dict(leads=leads, cards=cards, lines=lines, band=band, height=height, main_bottom=bottom)
+
+
+def jack_end(board, top):
+    """The pieces of the jack end of the board below the firmware's drawing, and its lines: traced from
+    board.inside.traced, measured from board.inside.measured (a null key draws nothing)."""
+    inside = board.get("inside") or {}
+    traced = inside.get("traced") or {}
+    measured = inside.get("measured") or {}
+    B = top
+    parts = {}
+
+    def part(name, title, sub, x, y, w):
+        card = dict(kind="seen", title=title, sub=sub, rows=[])
+        parts[name] = dict(card=card, x=x, y=y, w=w, h=card_height(card, {}))
+
+    J, P = B + 140, B + 212           # the row of the jacks, and the row of the pad and the fuse below it
+    part("fuse600", ["600 mA fuse"], ["standing at the right edge"], 284, B + 50, 190)
+    part("jackvz", ["V\u03a9Hz jack"], [], 14, J, 130)
+    part("jackcom", ["COM jack"], [], 164, J, 130)
+    part("jackma", ["mAuA jack"], [], 314, J, 130)
+    part("jack10", ["10A jack"], [], 464, J, 130)
+    part("pad", ["pad between COM", "and mAuA"], [], 226, P, 156)
+    pad_h = parts["pad"]["h"]
+    part("fuse10", ["10 A fuse"], ["along the bottom edge"], 449, P, 160)
+    parts["fuse10"]["y"] = P + (pad_h - parts["fuse10"]["h"]) / 2
+    spring_wanted = any(measured.get(key) is not None for key in ("spring_to_usb_shell", "spring_to_shield", "spring_to_com_tab"))
+    if spring_wanted:
+        part("spring", ["cell holder's spring"], ["the cell's negative end"], 700, J, 286)
+        part("usbshell", ["USB socket's", "metal shell"], [], 700, P, 136)
+        part("shield", ["metal shield"], [], 850, P, 136)
+
+    def at(name, side, offset=0.5):
+        p = parts[name]
+        if side == "top":
+            return (p["x"] + p["w"] * offset, p["y"])
+        if side == "bottom":
+            return (p["x"] + p["w"] * offset, p["y"] + p["h"])
+        if side == "left":
+            return (p["x"], p["y"] + p["h"] * offset)
+        return (p["x"] + p["w"], p["y"] + p["h"] * offset)
+
+    lines, stubs, labels = [], [], []
+
+    def joint(key):
+        value = measured.get(key)
+        if value is None:
+            return None
+        if isinstance(value, bool) or isinstance(value, (int, float)):
+            return value
+        raise SystemExit(f"blocks: board.inside.measured.{key} reads {value!r}; tools/blocks.py draws a joint from true, false "
+                         "or a number of ohms. Tell senior-b what the key holds.")
+
+    def trace(key, a, b, points, words, label=None, measured_key=None):
+        """A traced joint; a measured joint between the same two ends replaces the traced style."""
+        basis = "traced"
+        reading = joint(measured_key) if measured_key else None
+        if reading is not None and reading is not False:
+            basis = "measured"
+        if traced.get(key):
+            lines.append(dict(points=points, basis=basis, words=words, a=a, b=b, key=key, reading=reading, measured_key=measured_key))
+            if label:
+                labels.append(label)
+
+    x10 = parts["jack10"]["x"] + parts["jack10"]["w"] / 2
+    xma = parts["jackma"]["x"] + parts["jackma"]["w"] / 2
+    trace("a_jack_to_fuse", "jack10", "fuse10", [at("jack10", "bottom"), at("fuse10", "top")],
+          "the 10A jack's own tab to the copper under the right-hand clip of the fuse along the bottom edge",
+          (x10 + 9, P - 22, ["tab soldered under", "the right-hand clip"], "start"), measured_key="a_tab_to_fuse_clip")
+    trace("ma_jack_to_fuse", "jackma", "fuse600", [at("jackma", "top"), at("fuse600", "bottom")],
+          "the mAuA jack's tab, by a track, to the lower clip of the fuse that stands at the right edge",
+          (xma + 9, B + 127, "a track to the lower clip", "start"), measured_key="ma_tab_to_fuse_clip")
+    wire = [at("fuse10", "left"), at("pad", "right")]
+    trace("fuse_to_bare_wire", "fuse10", "pad", wire,
+          "the copper under the left-hand clip of the fuse along the bottom edge, by a bare wire, to the pad between COM and mAuA",
+          ((wire[0][0] + wire[1][0]) / 2, wire[0][1] - 7, "bare wire", "middle"))
+    for key, (a, b, words) in MEASURED_JOINTS.items():
+        if key in ("a_tab_to_fuse_clip", "ma_tab_to_fuse_clip"):
+            continue
+        reading = joint(key)
+        if reading is None or reading is False:
+            continue
+        if key == "ma_fuse_to_com_ohms":
+            start = at("jackcom", "top", 0.3)
+            end = at("fuse600", "top", 0.2)
+            points = [start, (start[0], B + 38), (end[0], B + 38), end]
+        elif key == "wire_end_to_com_tab":
+            points = [(262, at("jackcom", "bottom")[1]), (262, at("pad", "top")[1])]
+        elif key == "spring_to_usb_shell":
+            points = [(768, at("spring", "bottom")[1]), at("usbshell", "top", 0.5)]
+        elif key == "spring_to_shield":
+            points = [(918, at("spring", "bottom")[1]), at("shield", "top", 0.5)]
+        else:  # spring_to_com_tab
+            start = at("spring", "left", 0.2)
+            end = at("jackcom", "bottom", 0.1)
+            points = [start, (676, start[1]), (676, P + pad_h + 28), (end[0], P + pad_h + 28), end]
+        lines.append(dict(points=points, basis="measured", words=words, a=a, b=b, key=None, reading=reading, measured_key=key))
+    if traced.get("not_followed"):
+        stubs.append((at("fuse600", "top", 0.85), (at("fuse600", "top", 0.85)[0], parts["fuse600"]["y"] - 16), "the upper clip of the standing fuse"))
+        stubs.append((at("pad", "left", 0.5), (parts["pad"]["x"] - 22, at("pad", "left", 0.5)[1]), "the pad between COM and mAuA"))
+        stubs.append((at("jackvz", "bottom", 0.5), (at("jackvz", "bottom", 0.5)[0], J + parts["jackvz"]["h"] + 24), "the V\u03a9Hz jack's tab"))
+        stubs.append((at("jackcom", "bottom", 0.35), (at("jackcom", "bottom", 0.35)[0], J + parts["jackcom"]["h"] + 24), "the COM jack's tab"))
+    bottom = max(p["y"] + p["h"] for p in parts.values())
+    if any(line["measured_key"] == "spring_to_com_tab" for line in lines if line.get("measured_key")):
+        bottom = max(bottom, P + pad_h + 28)
+    return dict(top=B, parts=parts, lines=lines, stubs=stubs, labels=labels, bottom=bottom + 8)
+
+
+# ---- the legend, the whole drawing -------------------------------------------------------------------------------
+
+def legend_items(model):
+    any_measured = any(line["basis"] == "measured" for line in model["band"]["lines"])
+    return [
+        ("firmware", ["stated by the firmware's source; arrowheads show direction"]),
+        ("traced", ["traced by eye on photographs; nothing measured"]),
+        ("measured", ["measured once with a second meter" if any_measured else "measured once with a second meter (no reading yet)"]),
+        ("open", ["where the tracing stopped; nothing is claimed beyond it"]),
+        ("solid-box", ["a part a source names by its type, or that we saw"]),
+        ("dashed-box", ["a block the source names only by what it does"]),
+        ("lead", ["PB12 (51): the firmware's name, then ST's lead number"]),
+    ]
+
+
+def legend_svg(items, top):
+    """The legend, in two columns of samples and words. Returns the drawing of it and the height it reaches."""
+    out = [f'<line x1="14" y1="{top - 10:.1f}" x2="{WIDTH - 14}" y2="{top - 10:.1f}" stroke="{RULE}" stroke-width="1"/>']
+    ends = []
+    for column, group in enumerate((items[:4], items[4:])):
+        x = 14 if column == 0 else 520
+        y = top + 6
+        for kind, words in group:
+            sample_y = y + 2
+            if kind in ("firmware", "traced", "measured"):
+                out.append(line([(x, sample_y), (x + 60, sample_y)], kind, last=(kind == "firmware")))
+            elif kind == "open":
+                out.append(f'<path d="M{x} {sample_y} L{x + 52} {sample_y}" stroke="{INK}" stroke-width="1.5" fill="none"/>' + open_end((x + 56, sample_y)))
+            elif kind in ("solid-box", "dashed-box"):
+                dash = ' stroke-dasharray="6 3"' if kind == "dashed-box" else ""
+                out.append(f'<rect x="{x}" y="{sample_y - 7:.1f}" width="60" height="14" rx="3" fill="#ffffff" stroke="{INK}" stroke-width="1.5"{dash}/>')
+            out.append(words_at(x + (0 if kind == "lead" else 76), sample_y + 4, words, size=SMALL, fill=INK))
+            y += 20 + (len(words) - 1) * SMALL * 1.25
+        ends.append(y)
+    return "".join(out), max(ends)
+
+
+def model_of(board):
+    model = layout(board)
+    items = legend_items(model)
+    top = model["band"]["bottom"] + 22
+    _, bottom = legend_svg(items, top)
+    model["legend"] = (items, top)
+    model["height"] = bottom + 8
+    return model
+
+
+def svg(board):
+    model = model_of(board)
+    leads = model["leads"]
+    height = model["height"]
+    # The page's stylesheet sets the typeface of a drawing's text, and the browser applies it. WeasyPrint's drawing code does
+    # not read a variable in font-family and would set the PDF in DejaVu Sans, which is wider: the attribute names the face.
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" font-family="Atkinson Hyperlegible Next, sans-serif" '
+           f'viewBox="0 0 {WIDTH} {height:.0f}" width="{WIDTH}" height="{height:.0f}">']
+    for item in model["lines"]:
+        out.append(line(item["points"], item["basis"], item["first"], item["last"]))
+    for name, place in model["cards"].items():
+        out.append(draw_card(CARDS[name], place["x"], place["y"], place["w"], place["h"], leads))
+    band = model["band"]
+    out.append(words_at(14, band["top"] + 12, "The jack end of the board and the cell holder: traced on photographs of one board, and measured. The firmware says nothing of this.",
+                        size=SMALL, fill=MUTED))
+    for item in band["lines"]:
+        out.append(line(item["points"], item["basis"]))
+    for start, end, _ in band["stubs"]:
+        out.append(f'<path d="M{start[0]:.1f} {start[1]:.1f} L{end[0]:.1f} {end[1]:.1f}" stroke="{INK}" stroke-width="1.5" fill="none"/>' + open_end(end))
+    for part in band["parts"].values():
+        out.append(draw_card(part["card"], part["x"], part["y"], part["w"], part["h"], {}))
+    for x, y, words, anchor in band["labels"]:
+        out.append(words_at(x, y, words, anchor=anchor, size=SMALL, fill=MUTED))
+    items, top = model["legend"]
+    out.append(legend_svg(items, top)[0])
+    out.append("</svg>")
+    return "".join(out)
+
+
+# ---- the words that stand for the drawing, the table, the cites -----------------------------------------------------
+
+def plain(words):
+    return words.replace("*", "").replace("\n", " ")
+
+
+NAMES = {"inputs": "the CH1 and CH2 inputs", "control": "the control word", "frontend": "the front end", "adc": "the ADC (MXT2088)",
+         "dmm": "the meter chip", "generator": "the generator module", "display": "the display", "backlight": "the backlight",
+         "keys": "the keys", "cell": "the cell's voltage", "charger": "the charger and supply status", "usb": "USB",
+         "nor": "the external NOR flash", "processor": "the processor"}
+
+
+def alt(board):
+    model = model_of(board)
+    leads = model["leads"]
+    sentences = []
+    for item in model["lines"]:
+        if "row" in item:
+            name = item["a"]
+            sentences.append(f"{NAMES[name][0].upper()}{NAMES[name][1:]} ({WAY[item['way']]}): "
+                             f"{plain(expand(CARDS[name]['rows'][item['row']][0], leads))}.")
+        else:
+            sentences.append(f"{NAMES[item['a']][0].upper()}{NAMES[item['a']][1:]} to {NAMES[item['b']]}: {item['words']}.")
+    band = model["band"]
+    jack = []
+    for item in band["lines"]:
+        style = {"traced": "traced on photographs, not measured", "measured": "measured once with a second meter"}[item["basis"]]
+        extra = "" if item.get("reading") in (None, True) else f", reading {item['reading']} ohms"
+        jack.append(f"{item['words']} ({style}{extra}).")
+    stops = ", ".join(words for _, _, words in band["stubs"])
+    text = (f"A block diagram of how the processor of the {board['label']} is joined to the other blocks, in four parts. "
+            "In the middle is the processor, as the firmware is built. At the top is the control word, a register outside the processor. "
+            "On the left are the CH1 and CH2 inputs, the front end, the ADC, the display, the backlight and the keys. "
+            "On the right are the meter chip, the generator module, the cell's voltage, the charger and supply status, USB and the external flash. "
+            "Each line below is stated by the firmware's source. " + " ".join(sentences))
+    text += (" Below, the jack end of the board, from photographs and measurements and not from the firmware: " + " ".join(jack)) if jack else ""
+    if stops:
+        text += f" Lines that end in an open circle stop where we stopped following them: {stops}."
+    return text
 
 
 def facts(board):
-    if board["id"] not in FIRMWARE:
-        raise SystemExit(f"blocks: there is no block diagram of the {board['label']}: nobody has read its pins from "
-                         f"the firmware ({', '.join(FIRMWARE)} have one)")
-    return FIRMWARE[board["id"]]
+    if board["id"] not in ("zt706s",):
+        raise SystemExit(f"blocks: there is no block diagram of the {board['label']}: nobody has read its pins from the firmware "
+                         "(zt706s has one)")
+    diagram = dict(cards=CARDS, table=TABLE, side=SIDE_LINKS)
+    # every lead the drawing names is in the table under it
+    in_table = {name for _, _, tokens, _ in TABLE for token in tokens for name in names_in(token)}
+    for card in CARDS.values():
+        for words, _ in card["rows"]:
+            for name in placeholders(words):
+                if name not in in_table:
+                    raise SystemExit(f"blocks: the drawing names lead {name} and the table under it does not")
+    return diagram
 
 
 def cites(diagram):
-    """Every cite of the diagram, in order, once."""
+    """Every cite of the drawing, in order, once."""
     found = []
-    for box in diagram["boxes"].values():
-        found += box[7]
-    for link in diagram["links"]:
-        found += link[8]
-    for row in diagram["table"]:
-        found += row[3]
+    for card in diagram["cards"].values():
+        for _, row_cites in card["rows"]:
+            found += row_cites
+    for entry in diagram["side"].values():
+        found += entry[3]
+    for _, _, _, row_cites in diagram["table"]:
+        found += row_cites
     return list(dict.fromkeys(found))
 
 
@@ -292,98 +815,79 @@ def check(diagram, firmware, wiki):
                          "cite, and check the table and the labels:\n  " + "\n  ".join(problems))
 
 
-def arrow(point, toward):
-    """An arrowhead at `point`, on the line that comes from `toward`."""
-    (x, y), (px, py) = point, toward
-    length = max(((x - px) ** 2 + (y - py) ** 2) ** 0.5, 0.001)
-    ux, uy = (x - px) / length, (y - py) / length
-    bx, by = x - ux * ARROW, y - uy * ARROW
-    return (f'<polygon points="{x:.1f},{y:.1f} {bx - uy * ARROW / 2.2:.1f},{by + ux * ARROW / 2.2:.1f} '
-            f'{bx + uy * ARROW / 2.2:.1f},{by - ux * ARROW / 2.2:.1f}" fill="{INK}"/>')
-
-
-def line(points, first, last, dashed):
-    d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in points)
-    style = ' stroke-dasharray="5 3"' if dashed else ""
-    out = f'<path d="{d}" stroke="{INK}" stroke-width="1.4" fill="none"{style}/>'
-    if first:
-        out += arrow(points[0], points[1])
-    if last:
-        out += arrow(points[-1], points[-2])
-    return out
-
-
-def box(entry):
-    x, y, w, h, words, kind, small, _ = entry
-    fill = {"processor": "#e3e8ee", "part": "#ffffff", "function": "#ffffff"}[kind]
-    dash = ' stroke-dasharray="6 3"' if kind == "function" else ""
-    width = 2.2 if kind == "processor" else 1.5
-    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}" stroke="{INK}" stroke-width="{width}"{dash}/>']
-    size = 13 if kind == "processor" else 11.5
-    count = len(words) + (0.8 * len(small))
-    top = y + h / 2 - (count - 1) * size * 0.58 + size * 0.32
-    if kind == "processor":
-        top = y + 30
-    out.append(text(x + w / 2, top, words, size=size, weight=700))
-    if small:
-        below = top + (len(words) - 1) * size * 1.15 + size * 1.25
-        out.append(text(x + w / 2, below, small, size=9.5, fill=MUTED))
-    return "".join(out)
-
-
-def svg(board):
-    diagram = facts(board)
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}">']
-    for link in diagram["links"]:
-        _, _, points, first, last, dashed, _, labels, _ = link
-        out.append(line(points, first, last, dashed))
-    for entry in diagram["boxes"].values():
-        out.append(box(entry))
-    for link in diagram["links"]:
-        for x, y, words, anchor in link[7]:
-            out.append(text(x, y, words, size=11, anchor=anchor, fill=INK))
-    top = 536
-    out.append(f'<line x1="10" y1="{top - 14}" x2="{WIDTH - 10}" y2="{top - 14}" stroke="{RULE}" stroke-width="1"/>')
-    out.append(text(10, top, LEGEND, size=10.5, anchor="start", fill=MUTED))
-    out.append("</svg>")
-    return "".join(out)
-
-
-def alt(board):
-    diagram = facts(board)
-    names = diagram["names"]
-    sentences = []
-    for a, b, _, first, last, dashed, words, _, _ in diagram["links"]:
-        both = first and last
-        join = f"{names[a]} and {names[b]}, both ways" if both else f"{names[a]} to {names[b]}"
-        sentences.append(f"{join[0].upper()}{join[1:]}: {words}{', drawn dashed' if dashed else ''}.")
-    return (f"A block diagram of how the firmware connects the processor to the other blocks of the {board['label']}. "
-            f"In the middle is {names['processor']}. Along the top is {names['control']}, with a line down to each block "
-            "that its bits reach. Links: " + " ".join(sentences) + " The connectors at the edge of the case are not drawn.")
-
-
 def table(board):
-    """The table under the drawing, as markdown: how the firmware connects the processor to each block. The source
-    column names files only: the lines are in the cites above, where check() reads them on every build."""
+    """The table under the drawing, as markdown: every lead the drawing names, with its number. The source column
+    names files only: the lines are in the cites above, where check() reads them on every build."""
     diagram = facts(board)
-    rows = ["| Block | Link | Processor pins | Source |", "|---|---|---|---|"]
-    for block, link, pins, found in diagram["table"]:
+    leads = leads_of(board)
+    rows = ["| Block | Peripheral | Leads | Source |", "|-----------|---------------------|-----------------------------------|------------|"]
+    for block, peripheral, tokens, found in diagram["table"]:
         names = list(dict.fromkeys(Path(path.removeprefix("wiki:")).name for path, _, _ in found))
-        rows.append(f"| {block} | {link} | {pins} | " + ", ".join(f"`{name}`" for name in names) + " |")
+        shown = ", ".join(lead_words(token, leads) for token in tokens)
+        rows.append(f"| {block} | {peripheral} | {shown} | " + ", ".join(f"`{name}`" for name in names) + " |")
     return "\n".join(rows)
 
 
+# ---- a check that the words fit their boxes, in the page's own type ----------------------------------------------
+
+def fit(board):
+    """Measure every line of words of every card against its box, in Atkinson Hyperlegible Next. Needs Pillow and the
+    fonts that tools/fonts.py fetches; says so and stops when it has neither."""
+    try:
+        from PIL import ImageFont
+    except ImportError:
+        raise SystemExit("blocks --fit: Pillow is not installed")
+    fonts = REPO / "build" / "fonts"
+    try:
+        regular = ImageFont.truetype(str(fonts / "AtkinsonHyperlegibleNext-Regular.ttf"), 100)
+        bold = ImageFont.truetype(str(fonts / "AtkinsonHyperlegibleNext-Bold.ttf"), 100)
+    except OSError:
+        raise SystemExit("blocks --fit: the fonts are not in build/fonts (python3 tools/fonts.py fetches them)")
+    model = model_of(board)
+    leads = model["leads"]
+    problems = []
+    boxes = [(name, CARDS[name], place) for name, place in model["cards"].items()]
+    boxes += [(name, part["card"], part) for name, part in model["band"]["parts"].items()]
+    for name, card, place in boxes:
+        for kind, words in card_lines(card, {} if name in model["band"]["parts"] else leads):
+            size = {"title": TITLE, "sub": SMALL, "row": ROW, "cont": ROW}[kind]
+            width = 0.0
+            for piece, strong in (segments(words) if kind in ("row", "cont") else [(words, kind == "title")]):
+                width += (bold if strong or kind == "title" else regular).getlength(piece) * size / 100
+            room = place["w"] - 2 * PAD - (9 if kind == "cont" else 0)
+            if width > room:
+                problems.append(f"{name}: {width:.0f} > {room:.0f}: {words!r}")
+    # the legend and the labels of the jack end
+    items, _ = model["legend"]
+    for _, words in items:
+        for piece in words:
+            if regular.getlength(piece) * SMALL / 100 > WIDTH - 90 - 14:
+                problems.append(f"legend: too long: {piece!r}")
+    return problems
+
+
 if __name__ == "__main__":
-    name = sys.argv[1] if len(sys.argv) > 1 else "zt706s"
+    args = sys.argv[1:]
+    name = next((a for a in args if not a.startswith("--")), "zt706s")
+    source = REPO / "boards" / f"{name}.yml"
+    if "--board-file" in args:
+        source = Path(args[args.index("--board-file") + 1])
+        if name == source.as_posix():
+            name = "zt706s"
     import openosc
 
-    board = yaml.safe_load((REPO / "boards" / f"{name}.yml").read_text())
+    board = yaml.safe_load(source.read_text())
     board.setdefault("id", name)
-    check(facts(board), openosc.root(), openosc.wiki())
+    diagram = facts(board)
+    check(diagram, openosc.root(), openosc.wiki())
     out = REPO / "build" / f"blocks-{name}.svg"
     out.parent.mkdir(exist_ok=True)
     out.write_text(svg(board))
     print(out)
     print(alt(board))
     print(table(board))
-    print(", ".join(source_files(facts(board))))
+    print(", ".join(source_files(diagram)))
+    if "--fit" in args:
+        problems = fit(board)
+        print("fit:", "all words fit" if not problems else "\n  " + "\n  ".join(problems))
+    print("height", model_of(board)["height"])
