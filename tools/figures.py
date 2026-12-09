@@ -1016,38 +1016,44 @@ def diode_pair(ex):
 
 
 def diode_curve(ex):
-    """The shape of the diode equation, I = Is × (e^(V / (n × Vt)) − 1), drawn through the one point the kit's
-    data gives for the 1N4148 (`forward` at about a tenth of a milliampere, circuits/parts.yml). n is taken as 2:
-    an assumption, so the curve shows the shape, and only the marked point is stated."""
+    """The shape of the diode equation, I = Is × (e^(V / (n × Vt)) − 1), for the kit's 1N4148, drawn through the
+    typical figure circuits/parts.yml gives (`forward` at about a tenth of a milliampere) with n taken as 2, an
+    assumption: the curve shows the shape. Marked beside it, the maker's own stated maximum from course/
+    datasheets.yml (ds-1n4148: 1 V at most at 10 mA): a good part's curve passes to the left of that point."""
     parts = _parts_values()
     vf = parts["d-signal"]["forward"]
     i_point, n, vt = 1.0e-4, 2.0, 0.02585
     i_s = i_point / (math.exp(vf / (n * vt)) - 1)
-    vmax, imax = 0.8, 1.0e-3
-    w, h, left, top, pw, ph = 560, 300, 80, 20, 430, 220
+    sheet = ex["ds-1n4148"]
+    vmax, imax = 1.2, 12e-3
+    w, h, left, top, pw, ph = 580, 310, 80, 24, 440, 224
     body = [line(left, top + ph, left + pw, top + ph), line(left, top, left, top + ph)]
-    for k in range(0, 5):
-        x = left + pw * k / 4
+    for k in range(0, 7):
+        x = left + pw * k / 6
         body.append(line(x, top + ph, x, top + ph + 5))
-        body.append(text(x, top + ph + 18, eng(vmax * k / 4, "V"), size=10))
-    for k in range(0, 3):
-        y = top + ph * (1 - k / 2)
+        body.append(text(x, top + ph + 18, eng(vmax * k / 6, "V"), size=10))
+    for k in range(0, 4):
+        y = top + ph * (1 - k / 3)
         body.append(line(left - 5, y, left, y))
-        body.append(text(left - 8, y + 4, eng(imax * k / 2, "A"), size=10, anchor="end"))
+        body.append(text(left - 8, y + 4, eng(imax * k / 3, "A"), size=10, anchor="end"))
     pts = []
-    for i in range(0, 401):
-        v = vmax * i / 400
+    for i in range(0, 601):
+        v = vmax * i / 600
         cur = i_s * (math.exp(v / (n * vt)) - 1)
         if cur > imax:
             break
         pts.append((left + pw * v / vmax, top + ph * (1 - cur / imax)))
     body.append(path(pts, BLUE, 2.2))
-    px, py = left + pw * vf / vmax, top + ph * (1 - i_point / imax)
-    body.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="{RED}"/>')
-    body.append(text(px - 8, py - 10, f"stated: {eng(vf, 'V')} at {eng(i_point, 'A')}", size=10, anchor="end", fill=RED))
+    tx, ty = left + pw * vf / vmax, top + ph * (1 - i_point / imax)
+    body.append(f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="4" fill="{BLUE}"/>')
+    body.append(text(tx - 6, ty - 10, f"typical: {eng(vf, 'V')} at {eng(i_point, 'A')}", size=10, anchor="end", fill=BLUE))
+    mx, my = left + pw * 1.0 / vmax, top + ph * (1 - 10e-3 / imax)
+    body.append(f'<rect x="{mx - 4:.1f}" y="{my - 4:.1f}" width="8" height="8" fill="{RED}"/>')
+    body.append(text(left + pw * 0.68, my + 26, f"the maker's maximum: {sheet['vf']},", size=10, anchor="start", fill=RED))
+    body.append(text(left + pw * 0.68, my + 40, sheet["vf_condition"], size=10, anchor="start", fill=RED))
     body.append(text(left + pw / 2, h - 8, "voltage from anode to cathode", size=10.5))
     body.append(vertical(18, top + ph / 2, "current"))
-    body.append(text(left + 10, top + 14, "the shape of the diode equation, through the one stated point", size=10,
+    body.append(text(left + 10, top + 12, "the shape of the diode equation through the typical figure", size=10,
                      anchor="start", fill=MUTED))
     return frame(w, h, body)
 

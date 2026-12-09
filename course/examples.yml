@@ -90,3 +90,7 @@ examples:
   ds-bpw34:        {kind: datasheet, datasheet: bpw34}
   ds-bpw77n:       {kind: datasheet, datasheet: bpw77n}
   ds-tsop382:      {kind: datasheet, datasheet: tsop382}
+  ds-1n4148:       {kind: datasheet, datasheet: 1n4148}
+  ds-1n5817:       {kind: datasheet, datasheet: 1n5817}
+  ds-1n4001:       {kind: datasheet, datasheet: 1n4001}
+  ds-1n4733a:      {kind: datasheet, datasheet: 1n4733a}

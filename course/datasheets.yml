@@ -95,4 +95,41 @@ datasheets:
       pins:      {text: "1 OUT, 2 GND, 3 VS", page: 2, condition: "TSOP382 and TSOP384"}
       vs_rec:    {text: "2.0 V to 5.5 V", page: 1, condition: "supply voltage, as the features give it"}
       vs_max:    {text: "−0.3 V to +6 V", page: 2, condition: "absolute maximum supply voltage"}
+  # From course writer 1, 2026-12-09, each fetched from the maker's own site and read from its printed pages.
+  1n4148:
+    document: "Vishay Semiconductors, Small Signal Fast Switching Diodes, 1N4148, document 81857, Rev. 1.6, 07-Nov-2024"
+    url: https://www.vishay.com/docs/81857/1n4148.pdf
+    figures:
+      vf:        {text: "1 V at most", page: 2, condition: "10 mA forward"}
+      vrrm:      {text: "100 V", page: 1, condition: "absolute maximum, repetitive reverse"}
+      vr:        {text: "75 V", page: 1, condition: "absolute maximum, reverse"}
+      if_max:    {text: "300 mA", page: 1, condition: "absolute maximum, continuous forward"}
+      ir_20:     {text: "25 nA at most", page: 2, condition: "20 V reverse"}
+      case:      {text: "DO-35, with a black band at the cathode", page: 1, condition: "the package"}
+  1n5817:
+    document: "onsemi, Axial Lead Rectifiers, Schottky Barrier Rectifiers, 1N5817, 1N5818, 1N5819, 1N5817/D, Rev. 11, August 2021"
+    url: https://www.onsemi.com/download/data-sheet/pdf/1n5817-d.pdf
+    figures:
+      vf_01:     {text: "0.32 V at most", page: 2, condition: "0.1 A forward"}
+      vf_1:      {text: "0.45 V at most", page: 2, condition: "1.0 A forward"}
+      vf_3:      {text: "0.75 V at most", page: 2, condition: "3.0 A forward, in pulses of 300 µs at 2 % duty"}
+      vrrm:      {text: "20 V", page: 2, condition: "absolute maximum, repetitive reverse, the 1N5817"}
+      io:        {text: "1.0 A", page: 2, condition: "average rectified forward current"}
+      ifsm:      {text: "25 A", page: 2, condition: "for one cycle"}
+      case:      {text: "axial leads, the cathode marked by a band", page: 1, condition: "the package"}
+  1n4001:
+    document: "onsemi, Axial-Lead Glass Passivated Standard Recovery Rectifiers, 1N4001 to 1N4007, 1N4001/D, Rev. 18, June 2024"
+    url: https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf
+    figures:
+      vrrm:      {text: "1000 V", page: 2, condition: "absolute maximum, repetitive reverse, the 1N4007"}
+      io:        {text: "1.0 A", page: 2, condition: "average rectified, single phase, resistive load, 60 Hz, 75 °C"}
+      vf:        {text: "0.93 V typical, 1.1 V at most", page: 2, condition: "1.0 A forward, 25 °C"}
+      case:      {text: "axial leads, the cathode marked by a band", page: 1, condition: "the package"}
+  1n4733a:
+    document: "onsemi, Zener Diodes 1N4728A to 1N4758A, 1N4736AT/D, Rev. 10, August 2021"
+    url: https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf
+    figures:
+      vz:        {text: "5.1 V typical (4.845 V to 5.355 V)", page: 2, condition: "at its test current of 49 mA, the 1N4733A"}
+      pd:        {text: "1.0 W", page: 1, condition: "leads at 50 °C or less, 3/8 in long"}
+      case:      {text: "axial leads", page: 1, condition: "the package"}
 
