@@ -5,9 +5,16 @@
 ### What it does
 
 A **capacitor** stores electric charge between two plates and gives it back. The charge it holds for each volt across it is
-its **capacitance**, in farads (F). The voltage across a capacitor follows the charge and cannot jump, so a capacitor
-passes a change and blocks a steady voltage, and it smooths a ripple. A farad is huge, so the parts are marked in
+its **capacitance**, in farads (F). A farad is huge, so the parts are marked in
 microfarads (µF), nanofarads (nF) and picofarads (pF) ({{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}).
+
+The voltage across a capacitor follows the charge and cannot jump. Three things follow, each shown elsewhere in this
+manual. A steady voltage does not pass: the capacitor charges to it, and then no current flows
+({{ ref("practice/rc-highpass", "A high-pass filter") }} shows a steady level disappear). A change does pass, because charge
+flows in or out while the voltage moves ({{ ref("parts/capacitor-time", "A capacitor and time") }},
+{{ ref("practice/rc-step", "A capacitor charging through a resistor") }}). And a capacitor evens out a wobble: it takes
+charge at the peaks and gives it back in the dips, so the small wobble left after a rectifier, the **ripple**, shrinks
+({{ ref("practice/rectifier", "A rectifier and its smoothing capacitor") }}).
 
 ### What it looks like
 
@@ -65,7 +72,7 @@ here involves mains ({{ ref("safety/mains", "Mains electricity") }}).
 ### Where it sits in the instrument
 
 {% if board.inside is defined %}We cannot name a capacitor on our board by its marking. It carries many small parts, some printed
-with a value code and some blank, and one printed 226 that we have not established
+with a value code and some blank, and one printed {{ onboard("226").marking }} that we have not established
 ({{ ref("inside/parts", "What is on the board") }}). {% endif %}{% if board.probe is defined %}The probe has one you can touch: the trimmer in its
 plug, which the leaflet gives a compensation range of {{ board.probe.compensation_range }}
 ({{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}). {% endif %}The meter measures capacitance itself.

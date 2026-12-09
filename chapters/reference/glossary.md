@@ -57,6 +57,9 @@ Auto Setup
 backup domain
 :   The part of the processor that keeps running from a small backup supply when the main supply is off, so that it can keep a few values. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
+Battery
+:   Several cells joined to give more voltage or more current; a 9 V block is a battery. In everyday speech, a single cell too. {{ ref("parts/cell", "Cells and batteries") }}
+
 Baud
 :   The speed of a serial line: how many signal steps it sends per second. On a UART line each step is one bit. Each character also has a start bit and a stop bit, so a character takes more steps than its data bits. The usual values include 9600 and 115200. {{ ref("scope-decode/uart", "Serial (UART)") }}
 
@@ -93,6 +96,9 @@ Capacitance
 Capacitor
 :   A part that stores electric charge between two plates and gives it back. It passes a change and blocks a steady voltage. {{ ref("parts/capacitor", "The capacitor") }}
 
+Capacity
+:   How much charge a cell delivers before its voltage falls to a stated end voltage, measured in milliamp-hours (mAh) or amp-hours. It depends on the load. {{ ref("parts/cell", "Cells and batteries") }}
+
 Cathode
 :   The lead of a diode at the end with the stripe. The name stays with the lead whichever way the diode is connected. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
 
@@ -124,6 +130,9 @@ CMSIS-DAP
 :   The standard language that many debugging probes speak to a computer. OpenOCD can speak it. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
 Circuit drawing
 :   A drawing of how the parts of a circuit are joined, with a symbol for each part and a line for each wire; also called a schematic. It does not show where the parts sit. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
+Coil
+:   A length of wire wound into turns, which opposes a change in the current through it and stores energy in a magnetic field; also called an inductor. {{ ref("parts/coil", "The coil") }}
 
 Cold junction
 :   The place where the probe's wires meet the instrument's own terminals. That point is also a junction of two metals, and it has a temperature too. {{ ref("dmm-functions/temperature", "Temperature") }}
@@ -303,6 +312,9 @@ Ground
 Gzip
 :   The compression used for .GZ files. Most computers can unpack one with a standard tool. {{ ref("files/captures", "Saving waveforms") }}
 
+Henry
+:   The unit of inductance, written H. A coil of one henry has one volt across it when the current through it changes at one ampere each second. {{ ref("parts/coil", "The coil") }}
+
 Hexadecimal
 :   A way of writing a byte with two characters, from 00 to FF. 41 in hex stands for the letter A in the common ASCII code. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
 
@@ -315,6 +327,12 @@ HSE
 hysteresis
 :   A margin built into a comparison: the level must move past a second, different level before the output changes, so a value near the edge does not flicker. {{ ref("faults/power", "Power, start and charging") }}
 {% endif %}
+Inductance
+:   How strongly a coil opposes a change in its current, measured in henries. {{ ref("parts/coil", "The coil") }}
+
+Inductor
+:   Another name for a coil. {{ ref("parts/coil", "The coil") }}
+
 Inner resistance
 :   The resistance inside a source, which the current passes through whatever you connect to it. It is why a battery's voltage sags when it delivers a large current. {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
 
@@ -343,8 +361,14 @@ lead
 Joint
 :   A dot in a circuit drawing where lines meet: the lines are joined there. Lines that cross with no dot are not joined. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
 
+Lithium-ion
+:   The chemistry of the rechargeable cell in the instrument and of most rechargeable cells in portable equipment, with a nominal voltage of 3.6 V or 3.7 V. It must be charged to the voltage its maker states. {{ ref("parts/cell", "Cells and batteries") }}
+
 Live
 :   A point that has a voltage on it, measured from ground. {{ ref("safety/mains", "Mains electricity") }}
+
+mAh
+:   Milliamp-hour: the charge a current of one milliamp carries in one hour. The unit of a cell's capacity. {{ ref("parts/cell", "Cells and batteries") }}
 
 {% if board.inside is defined %}
 {% if board.inside is defined %}
@@ -390,6 +414,9 @@ Nano
 
 Node
 :   A point of a circuit, with everything joined to it by wire. It carries one voltage. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
+Nominal voltage
+:   The voltage a maker names a cell by, such as 1.5 V for an alkaline cell. The real voltage moves with charge and load. {{ ref("parts/cell", "Cells and batteries") }}
 
 Null
 :   The point where a value is zero. {{ ref("dmm-tools/analog", "The analog dial") }}
@@ -550,6 +577,9 @@ Sample rate
 
 Sample rate (generator)
 :   How many points of the waveform the generator moves through each second. {{ ref("generator/awg", "Your own waveforms") }}
+
+Saturation
+:   The point at which a coil's core can hold no more magnetic field, so that the coil's inductance falls away. {{ ref("parts/coil", "The coil") }}
 
 SCPI
 :   The command language that a computer uses to send commands to the instrument over USB. {{ ref("computer/remote", "Remote control") }}
