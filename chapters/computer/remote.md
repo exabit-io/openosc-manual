@@ -32,10 +32,14 @@ The profile name is not the model of your instrument. It is `DS1052` for the osc
 multimeter profile, names that existing programs recognise. To read the model and the firmware version, send
 `SYST:CAP?` and look for `MODEL=` and `FW=` in the answer.
 
-A program can also turn on **parallel mode** with `SYST:PAR ON`. The oscilloscope, the multimeter and the generator are
-then served in one connection: changing screens does not reconnect it, and `*IDN?` keeps the profile name that was in
-force when parallel mode was turned on. Parallel mode is off by default. `SYST:PAR?` answers `1` or `0`, and
-`SYST:PAR OFF` turns it off. Then the identity follows the screen again, which can reconnect the link.
+{{ place("parallel") }}A program can also turn on **parallel mode** with `SYST:PAR ON`. The oscilloscope, the multimeter and the
+generator are then served in one connection: changing screens does not reconnect it, and `*IDN?` keeps the profile name
+that was in force when parallel mode was turned on. `SYST:PAR?` answers `1` or `0`, and `SYST:PAR OFF` turns it off.
+Then the identity follows the screen again, which can reconnect the link.
+
+Parallel mode changes the instrument too. Outside it, the oscilloscope captures nothing while the meter is on the screen.
+In it, both keep running, and the oscilloscope captures as its run and trigger state allow. The screen does not show
+which of the two you have. Parallel mode is off after every start of the instrument, and only a program turns it on.
 
 ### Remote mode
 
