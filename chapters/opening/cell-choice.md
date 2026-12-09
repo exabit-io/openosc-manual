@@ -79,7 +79,7 @@ kind ends its charge at its own voltage. There are three ways out:
 
 - Fit a cell whose data sheet allows {{ charger.wiki_charge_voltage }}.
 - Charge the cell outside the instrument, in a charger made for {{ charger.wiki_other_charge_voltage }} cells. This needs no soldering.
-- Change the charger part, as the wiki's page describes. That is soldering work on a small part.
+- Change the charger part, as {{ ref("mods/charger", "A charger that stops at 4.2 V") }} describes. That is soldering work on a small part.
 
 In the instrument nothing shows when to stop before the charger's own end. While the cable is in, the battery display reads {{ says("CHG") }} in
 Volts and in Percent, and the icon shows no bars, until the charger itself says full. So until one of the three is
