@@ -376,13 +376,13 @@ inside:
   # wiki: Mod-FPGA-and-Fast-ADC: "one dual-channel 8-bit ADC, the MXT2088"; wiki: Supported-Devices and
   # Mod-Larger-NOR-Flash: "16 MiB external Flash", a SPI NOR chip. Neither was seen by its marking.
   named_by_wiki_not_seen: ["MXT2088", "a 16 MiB SPI NOR flash chip"]
-  # What could be followed by eye on the photographs 4046, 4047 and 4077 (senior editor, checked by the
-  # lead editor and by me on 4077). A drawing shows these and nothing else (R28).
+  # What could be followed by eye on the photographs 4046, 4047 and 4077, and more exactly on 4167 and 4192
+  # to 4196 of the second set, with the screws out (senior editor, checked by the lead editor). A drawing shows these and nothing else (R28).
   traced:
     how: "traced by eye on photographs of one board; nothing was measured"
-    a_jack_to_fuse: "a metal lug runs from the 10A jack's screw to the copper under the right-hand clip of the fuse that lies along the bottom edge"
-    fuse_to_bare_wire: "the copper under that fuse's left-hand clip carries a bare wire, which rises to a soldered joint between the printed words COM and mAuA; a small tube-shaped part with coloured bands is soldered to the same copper"
-    ma_jack_to_fuse: "from the mAuA jack's tab a strip of bare, slotted copper runs up and to the right to the lower clip of the fuse that stands at the right edge"
+    a_jack_to_fuse: "the 10A jack's own tab, the fork that lies under its screw, is soldered to the copper under the right-hand clip of the fuse that lies along the bottom edge"
+    fuse_to_bare_wire: "the copper under that fuse's left-hand clip carries a bare wire, and a small tube-shaped part with coloured bands is soldered to the same copper. The wire's two ends go into round pads with a hole: one is part of the solder joint on that copper, the other, between the printed words COM and mAuA, stands by itself"
+    ma_jack_to_fuse: "a track starts at the pad where the mAuA jack's tab is soldered; it is bare in a row of slots, coated between them, and ends at the lower clip of the fuse that stands at the right edge"
     not_followed:
       - "where the joint between COM and mAuA leads"
       - "where the upper clip of the standing fuse leads"
