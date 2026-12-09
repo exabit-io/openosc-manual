@@ -210,6 +210,366 @@ DRAWINGS = {
 }
 
 
+# ---- circuit drawings and parts beside their symbols ----------------------------------------------------
+
+def _schematic(build):
+    """A schemdraw drawing in the style of tools/circuits.py, as (svg, width, height)."""
+    import re
+    import circuits as c
+    schemdraw, elm = c._elements()
+    d = schemdraw.Drawing(show=False)
+    d.config(unit=3, fontsize=12.5, font=c.FONT, lw=1.5, color=c.INK, margin=0.6)
+    build(d, elm, c)
+    data = d.get_imagedata("svg").decode()
+    data = data[data.index("<svg"):]
+    w = float(re.search(r'width="([\d.]+)', data).group(1))
+    h = float(re.search(r'height="([\d.]+)', data).group(1))
+    return data, w, h
+
+
+def _place(fragment, x, y, scale=1.0):
+    """A nested drawing at (x, y) in the figure."""
+    import re
+    width = float(re.search(r'width="([\d.]+)', fragment).group(1))
+    height = float(re.search(r'height="([\d.]+)', fragment).group(1))
+    fragment = re.sub(r'<svg ', f'<svg x="{x:.1f}" y="{y:.1f}" ', fragment, count=1)
+    fragment = re.sub(r'width="[\d.]+(pt)?"', f'width="{width * scale:.1f}"', fragment, count=1)
+    fragment = re.sub(r'height="[\d.]+(pt)?"', f'height="{height * scale:.1f}"', fragment, count=1)
+    return fragment
+
+
+def _parts_values():
+    return yaml.safe_load((REPO / "circuits/parts.yml").read_text())["parts"]
+
+
+def _lead_taps(d, elm, c, top_at, bottom_at, red="red lead\n(VΩHz jack)", black="black lead\n(COM jack)"):
+    d += elm.Line().at(top_at).right().length(2)
+    c.tap(d, elm, red, "right", c.RED)
+    d += elm.Line().at(bottom_at).right().length(2)
+    c.tap(d, elm, black, "right")
+
+
+def voltage_two_points(ex):
+    parts = _parts_values()
+
+    def build(d, elm, c):
+        t = {"BT1": parts["bt-9v"]["text"]}
+        source = c.cell(d, elm, t, "up", 4, plus="end")
+        _lead_taps(d, elm, c, source.end, source.start)
+    svg_, w, h = _schematic(build)
+    return svg_
+
+
+def voltage_from_common(ex):
+    parts = _parts_values()
+    circuit = yaml.safe_load((REPO / "circuits/circuits.yml").read_text())["circuits"]["divider"]["parts"]
+
+    def build(d, elm, c):
+        t = {"BT1": parts[circuit["BT1"]]["text"], "R1": parts[circuit["R1"]]["text"], "R2": parts[circuit["R2"]]["text"]}
+        source = c.cell(d, elm, t, "up", 6, plus="end")
+        d += elm.Line().right().length(3)
+        d += (top := elm.Dot())
+        d += elm.Resistor().down().label(c.label(t, "R1"))
+        d += (middle := elm.Dot())
+        d += elm.Resistor().down().label(c.label(t, "R2"))
+        d += (bottom := elm.Dot())
+        d += elm.Line().left().tox(source.start)
+        d += elm.Line().at(top.center).right().length(2)
+        c.tap(d, elm, "red lead: the top", "right", c.RED)
+        d += elm.Line().at(middle.center).right().length(2)
+        c.tap(d, elm, "red lead: the middle", "right", c.RED)
+        d += elm.Line().at(bottom.center).right().length(2)
+        c.tap(d, elm, "black lead (COM jack):\nstays here", "right")
+    return _schematic(build)[0]
+
+
+def _loop(button=False):
+    """The 9 V battery and a 1 kΩ resistor in one loop, opened for the meter (ohm-loop) or closed by a push
+    button with the meter's leads across it (short-open)."""
+    parts = _parts_values()
+
+    def build(d, elm, c):
+        t = {"BT1": parts["bt-9v"]["text"], "R1": parts["r-1k"]["text"], "S1": parts["sw-push"]["text"]}
+        source = c.cell(d, elm, t, "up", 4, plus="end")
+        d += elm.Line().right().length(1)
+        d += elm.Resistor().right().label(c.label(t, "R1"))
+        d += elm.Line().right().length(1)
+        if button:
+            d += (a := elm.Dot())
+            d += elm.Button().down().length(4).label(c.label(t, "S1"), "left")
+            d += (b := elm.Dot())
+            d += elm.Line().left().tox(source.start)
+            d += elm.Line().at(a.center).right().length(1.5)
+            c.tap(d, elm, "red lead\n(VΩHz jack)", "right", c.RED)
+            d += elm.Line().at(b.center).right().length(1.5)
+            c.tap(d, elm, "black lead\n(COM jack)", "right")
+        else:
+            c.tap(d, elm, "red lead\n(mA jack)", "right", c.RED)
+            d += elm.Gap().down().length(4)
+            c.tap(d, elm, "black lead\n(COM jack)", "right")
+            d += elm.Line().left().tox(source.start)
+    return _schematic(build)
+
+
+# Parts as they look, drawn simply: an outline, the leads, the marking. Each returns (svg body, width, height).
+
+def _resistor_look(value=1.0e3, x=0, y=0):
+    colours = bands(value, 0.01)
+    body = [line(x, y + 20, x + 30, y + 20, MUTED, 2.5), line(x + 120, y + 20, x + 150, y + 20, MUTED, 2.5),
+            f'<rect x="{x + 30}" y="{y + 8}" width="90" height="24" rx="10" fill="#d9c7a1" stroke="{INK}" stroke-width="1.2"/>']
+    for i, colour in enumerate(colours):
+        bx = x + 44 + i * 13 if i < 4 else x + 104
+        body.append(f'<rect x="{bx}" y="{y + 8}" width="7" height="24" fill="{PAINT[colour]}"/>')
+    return body
+
+
+def _battery9v_look(x=0, y=0):
+    return [f'<rect x="{x}" y="{y + 14}" width="60" height="90" rx="6" fill="#3b4656" stroke="{INK}" stroke-width="1.2"/>',
+            f'<rect x="{x + 8}" y="{y + 4}" width="16" height="12" rx="2" fill="#c9ced6" stroke="{INK}"/>',
+            f'<rect x="{x + 36}" y="{y + 4}" width="16" height="12" rx="6" fill="#c9ced6" stroke="{INK}"/>',
+            text(x + 16, y + 34, "+", size=14, fill="#ffffff"), text(x + 44, y + 34, "−", size=14, fill="#ffffff"),
+            text(x + 30, y + 70, "9 V", size=13, fill="#ffffff", weight=700)]
+
+
+def _meter_look(x=0, y=0, jacks=("10A", "mA", "COM", "VΩHz"), red="mA"):
+    body = [f'<rect x="{x}" y="{y}" width="110" height="150" rx="12" fill="#e3e8ee" stroke="{INK}" stroke-width="1.2"/>',
+            f'<rect x="{x + 12}" y="{y + 12}" width="86" height="50" rx="4" fill="#ffffff" stroke="{INK}"/>',
+            text(x + 55, y + 44, "meter", size=11, fill=MUTED)]
+    for i, name in enumerate(jacks):
+        jx = x + 18 + i * 25
+        body.append(f'<circle cx="{jx}" cy="{y + 125}" r="7" fill="#ffffff" stroke="{INK}"/>')
+        body.append(text(jx, y + 108, name, size=7.5))
+    return body
+
+
+def _pictorial_loop(button=False):
+    """The loop's parts as they look: the battery, the resistor, the meter, joined by wires."""
+    body = _battery9v_look(10, 30)
+    body += _resistor_look(1.0e3, 110, 18)
+    body += _meter_look(300, 40)
+    # wires: battery + to the resistor's left lead, the resistor's right lead to the meter's red jack (mA),
+    # the meter's COM jack back to the battery's minus side.
+    body.append(path([(26, 34), (26, 20), (110, 20), (110, 38)], RED, 2))
+    body.append(path([(260, 38), (280, 38), (280, 210), (343, 210), (343, 172)], RED, 2))   # to the mA jack
+    body.append(path([(54, 34), (54, 24), (90, 24), (90, 235), (368, 235), (368, 172)], INK, 2))  # from COM
+    return body, 430, 250
+
+
+def ohm_loop(ex):
+    picture, pw, ph = _pictorial_loop()
+    schem, sw, sh = _loop()
+    scale = min(1.0, 250 / sh)
+    w, h = pw + 30 + sw * scale, max(ph, sh * scale) + 10
+    body = picture + [_place(schem, pw + 30, 0, scale)]
+    return frame(int(w), int(h), body)
+
+
+def short_open(ex):
+    return _loop(button=True)[0]
+
+
+def drawing_from_parts(ex):
+    return ohm_loop(ex)
+
+
+def _pair(pictures, symbols, width=600):
+    """Parts as they look on the left, their symbols on the right, each with its name below it."""
+    import circuits as c
+    body, x = [], 10
+    height = 170
+    for draw, w, name in pictures:
+        body += draw(x, 20)
+        body.append(text(x + w / 2, height - 8, name, size=10.5))
+        x += w + 24
+    x += 10
+    body.append(line(x - 17, 10, x - 17, height - 10, RULE, 1))
+    for build, name in symbols:
+        sym, sw, sh = _schematic(build)
+        scale = min(1.0, 110 / sh, 130 / sw)
+        body.append(_place(sym, x, 30, scale))
+        body.append(text(x + sw * scale / 2, height - 8, name, size=10.5))
+        x += sw * scale + 24
+    return frame(int(max(width, x)), height, body)
+
+
+def _sym(maker, length=3):
+    def build(d, elm, c):
+        d += getattr(maker(elm), "right")().length(length) if length else maker(elm)
+    return build
+
+
+def fuse_pair(ex):
+    def look(x, y):
+        return [line(x, y + 55, x + 20, y + 55, MUTED, 2.5), line(x + 150, y + 55, x + 170, y + 55, MUTED, 2.5),
+                f'<rect x="{x + 20}" y="{y + 40}" width="22" height="30" rx="3" fill="#c9ced6" stroke="{INK}"/>',
+                f'<rect x="{x + 128}" y="{y + 40}" width="22" height="30" rx="3" fill="#c9ced6" stroke="{INK}"/>',
+                f'<rect x="{x + 42}" y="{y + 42}" width="86" height="26" fill="#f4f1ea" stroke="{INK}"/>',
+                text(x + 85, y + 60, "250V", size=9.5)]
+    return _pair([(look, 170, "a cylindrical fuse, 5 × 20 mm")], [(_sym(lambda e: e.Fuse()), "fuse")])
+
+
+def relay_pair(ex):
+    def look(x, y):
+        return [f'<rect x="{x}" y="{y}" width="150" height="110" rx="6" fill="#f2efe6" stroke="{INK}" stroke-width="1.2"/>',
+                f'<rect x="{x + 18}" y="{y + 40}" width="40" height="50" fill="#b87333" stroke="{INK}"/>',
+                text(x + 38, y + 104, "coil", size=9.5),
+                path([(x + 70, y + 36), (x + 120, y + 26)], INK, 2.5), text(x + 98, y + 20, "armature", size=9.5),
+                line(x + 120, y + 44, x + 140, y + 44, INK, 2), line(x + 120, y + 70, x + 140, y + 70, INK, 2),
+                text(x + 128, y + 60, "contacts", size=8.5)]
+    return _pair([(look, 150, "a relay, its case open")], [(lambda d, elm, c: d.add(elm.Relay(unit=2.5)), "relay")])
+
+
+def crystal_pair(ex):
+    def look(x, y):
+        return [f'<rect x="{x + 20}" y="{y + 10}" width="90" height="56" rx="20" fill="#d4d8de" stroke="{INK}" stroke-width="1.2"/>',
+                text(x + 65, y + 44, "frequency", size=9.5), line(x + 50, y + 66, x + 50, y + 120, MUTED, 2.5),
+                line(x + 80, y + 66, x + 80, y + 120, MUTED, 2.5)]
+    return _pair([(look, 130, "a crystal in a metal can")], [(_sym(lambda e: e.Crystal()), "crystal")])
+
+
+def capacitor_pair(ex):
+    def ceramic(x, y):
+        return [f'<ellipse cx="{x + 45}" cy="{y + 40}" rx="38" ry="32" fill="#e3a33a" stroke="{INK}" stroke-width="1.2"/>',
+                text(x + 45, y + 45, "104", size=13, weight=700), line(x + 32, y + 70, x + 32, y + 125, MUTED, 2.5),
+                line(x + 58, y + 70, x + 58, y + 125, MUTED, 2.5)]
+
+    def electrolytic(x, y):
+        return [f'<rect x="{x + 15}" y="{y}" width="60" height="96" rx="8" fill="#20406a" stroke="{INK}" stroke-width="1.2"/>',
+                f'<rect x="{x + 15}" y="{y}" width="16" height="96" fill="#c9ced6"/>',
+                text(x + 23, y + 30, "−", size=13), text(x + 23, y + 60, "−", size=13),
+                line(x + 32, y + 96, x + 32, y + 126, MUTED, 2.5), line(x + 58, y + 96, x + 58, y + 140, MUTED, 2.5),
+                text(x + 75, y + 138, "+", size=12, anchor="start")]
+    return _pair([(ceramic, 90, "ceramic"), (electrolytic, 90, "electrolytic")],
+                 [(_sym(lambda e: e.Capacitor()), "capacitor"), (_sym(lambda e: e.Capacitor(polar=True)), "with a plus side")])
+
+
+def resistor_pair(ex):
+    def leaded(x, y):
+        return _resistor_look(1.0e4, x, y + 40)
+
+    def chip(x, y):
+        return [f'<rect x="{x + 10}" y="{y + 45}" width="50" height="26" fill="#1b1b1b" stroke="{INK}"/>',
+                f'<rect x="{x + 4}" y="{y + 45}" width="10" height="26" fill="#c9ced6" stroke="{INK}"/>',
+                f'<rect x="{x + 56}" y="{y + 45}" width="10" height="26" fill="#c9ced6" stroke="{INK}"/>',
+                text(x + 35, y + 62, "103", size=10, fill="#ffffff")]
+    return _pair([(leaded, 150, "with leads"), (chip, 70, "a chip resistor")], [(_sym(lambda e: e.Resistor()), "resistor")])
+
+
+def coil_pair(ex):
+    def leaded(x, y):
+        body = [line(x, y + 55, x + 20, y + 55, MUTED, 2.5), line(x + 110, y + 55, x + 130, y + 55, MUTED, 2.5)]
+        for i in range(8):
+            body.append(f'<ellipse cx="{x + 28 + i * 11}" cy="{y + 55}" rx="7" ry="20" fill="none" stroke="#b87333" stroke-width="2.5"/>')
+        return body
+
+    def chip(x, y):
+        return [f'<rect x="{x + 6}" y="{y + 38}" width="60" height="40" rx="4" fill="#3a3a3a" stroke="{INK}"/>',
+                text(x + 36, y + 63, "4R7", size=11, fill="#ffffff")]
+    return _pair([(leaded, 130, "a coil with leads"), (chip, 72, "a chip coil")], [(_sym(lambda e: e.Inductor2()), "coil")])
+
+
+def transformer_pair(ex):
+    def look(x, y):
+        body = [f'<rect x="{x + 10}" y="{y + 10}" width="140" height="110" fill="none" stroke="#6c7480" stroke-width="10"/>']
+        for i in range(6):
+            body.append(f'<ellipse cx="{x + 15}" cy="{y + 30 + i * 13}" rx="14" ry="5" fill="none" stroke="#b87333" stroke-width="2.5"/>')
+            body.append(f'<ellipse cx="{x + 145}" cy="{y + 30 + i * 13}" rx="14" ry="5" fill="none" stroke="#2f6db5" stroke-width="2.5"/>')
+        return body
+    return _pair([(look, 160, "two windings on one core")],
+                 [(lambda d, elm, c: d.add(elm.Transformer(t1=4, t2=4, core=True)), "transformer")])
+
+
+def pot_pair(ex):
+    def look(x, y):
+        return [f'<circle cx="{x + 60}" cy="{y + 50}" r="40" fill="#5b6470" stroke="{INK}" stroke-width="1.2"/>',
+                f'<rect x="{x + 52}" y="{y + 10}" width="16" height="40" rx="3" fill="#c9ced6" stroke="{INK}"/>',
+                line(x + 35, y + 90, x + 35, y + 130, MUTED, 2.5), line(x + 60, y + 90, x + 60, y + 130, MUTED, 2.5),
+                line(x + 85, y + 90, x + 85, y + 130, MUTED, 2.5), text(x + 60, y + 144, "wiper in the middle", size=8.5)]
+    return _pair([(look, 120, "a potentiometer")], [(_sym(lambda e: e.Potentiometer()), "potentiometer")])
+
+
+def switch_pair(ex):
+    def slide(x, y):
+        return [f'<rect x="{x}" y="{y + 40}" width="90" height="34" rx="4" fill="#3b4656" stroke="{INK}"/>',
+                f'<rect x="{x + 18}" y="{y + 28}" width="20" height="16" fill="#c9ced6" stroke="{INK}"/>',
+                line(x + 20, y + 74, x + 20, y + 110, MUTED, 2.5), line(x + 45, y + 74, x + 45, y + 110, MUTED, 2.5),
+                line(x + 70, y + 74, x + 70, y + 110, MUTED, 2.5)]
+
+    def button(x, y):
+        return [f'<rect x="{x + 10}" y="{y + 40}" width="60" height="60" rx="4" fill="#3b4656" stroke="{INK}"/>',
+                f'<circle cx="{x + 40}" cy="{y + 70}" r="16" fill="#1b1b1b" stroke="{INK}"/>',
+                line(x + 14, y + 100, x + 14, y + 118, MUTED, 2.5), line(x + 66, y + 100, x + 66, y + 118, MUTED, 2.5)]
+    return _pair([(slide, 90, "a slide switch"), (button, 80, "a push button")],
+                 [(_sym(lambda e: e.Switch()), "switch"), (lambda d, elm, c: d.add(elm.SwitchSpdt2()), "two-way switch"),
+                  (_sym(lambda e: e.Button()), "push button")], width=700)
+
+
+def button_pins(ex):
+    w, h = 420, 220
+    body = [f'<rect x="130" y="40" width="140" height="140" rx="8" fill="#3b4656" stroke="{INK}" stroke-width="1.2"/>',
+            f'<circle cx="200" cy="110" r="36" fill="#1b1b1b" stroke="{INK}"/>']
+    pins = {"A": (130, 60), "B": (270, 60), "C": (130, 160), "D": (270, 160)}
+    for name, (x, y) in pins.items():
+        side = -1 if x < 200 else 1
+        body.append(line(x, y, x + side * 30, y, MUTED, 3))
+        body.append(text(x + side * 44, y + 4, name, size=12, weight=700))
+    body.append(path([(100, 60), (100, 160)], BLUE, 2.5))
+    body.append(path([(300, 60), (300, 160)], BLUE, 2.5))
+    body.append(text(60, 114, "joined", size=10, fill=BLUE))
+    body.append(text(340, 114, "joined", size=10, fill=BLUE))
+    body.append(text(200, 26, "seen from above", size=10, fill=MUTED))
+    body.append(text(200, 206, "pressed, the button joins the left pair to the right pair", size=10.5))
+    return frame(w, h, body)
+
+
+def cell_pair(ex):
+    def aa(x, y):
+        return [f'<rect x="{x + 10}" y="{y + 20}" width="34" height="100" rx="4" fill="#c9a227" stroke="{INK}"/>',
+                f'<rect x="{x + 20}" y="{y + 12}" width="14" height="9" fill="#c9ced6" stroke="{INK}"/>',
+                text(x + 27, y + 75, "AA", size=10, weight=700)]
+
+    def nine(x, y):
+        return _battery9v_look(x, y + 14)
+
+    def li(x, y):
+        return [f'<rect x="{x + 6}" y="{y + 20}" width="40" height="110" rx="5" fill="#2e8b57" stroke="{INK}"/>',
+                f'<rect x="{x + 18}" y="{y + 12}" width="16" height="9" fill="#c9ced6" stroke="{INK}"/>',
+                text(x + 26, y + 80, "Li-ion", size=8.5, fill="#ffffff")]
+
+    def coin(x, y):
+        return [f'<circle cx="{x + 30}" cy="{y + 80}" r="28" fill="#c9ced6" stroke="{INK}" stroke-width="1.2"/>',
+                text(x + 30, y + 84, "+", size=13)]
+    return _pair([(aa, 54, "AA cell"), (nine, 60, "9 V battery"), (li, 52, "lithium cell"), (coin, 60, "coin cell")],
+                 [(lambda d, elm, c: d.add(elm.BatteryCell().right()), "cell"), (_sym(lambda e: e.Battery()), "battery")],
+                 width=720)
+
+
+def sound_pair(ex):
+    def buzzer(x, y):
+        return [f'<circle cx="{x + 40}" cy="{y + 60}" r="34" fill="#1b1b1b" stroke="{INK}"/>',
+                f'<circle cx="{x + 40}" cy="{y + 60}" r="6" fill="#3b4656"/>', text(x + 70, y + 30, "+", size=12)]
+
+    def speaker(x, y):
+        return [f'<path d="M{x + 20},{y + 45} h18 l30,-25 v80 l-30,-25 h-18 z" fill="#c9ced6" stroke="{INK}" stroke-width="1.2"/>']
+
+    def mic(x, y):
+        return [f'<circle cx="{x + 30}" cy="{y + 60}" r="22" fill="#5b6470" stroke="{INK}"/>',
+                line(x + 22, y + 82, x + 22, y + 120, MUTED, 2.5), line(x + 38, y + 82, x + 38, y + 120, MUTED, 2.5)]
+    return _pair([(buzzer, 80, "buzzer"), (speaker, 80, "speaker"), (mic, 60, "microphone")],
+                 [(lambda d, elm, c: d.add(elm.Speaker()), "speaker"), (lambda d, elm, c: d.add(elm.Mic()), "microphone")],
+                 width=720)
+
+
+DRAWINGS.update({
+    "voltage-two-points": voltage_two_points, "voltage-from-common": voltage_from_common, "ohm-loop": ohm_loop,
+    "short-open": short_open, "drawing-from-parts": drawing_from_parts, "fuse-pair": fuse_pair,
+    "relay-pair": relay_pair, "crystal-pair": crystal_pair, "capacitor-pair": capacitor_pair,
+    "resistor-pair": resistor_pair, "coil-pair": coil_pair, "transformer-pair": transformer_pair,
+    "pot-pair": pot_pair, "switch-pair": switch_pair, "button-pins": button_pins, "cell-pair": cell_pair,
+    "sound-pair": sound_pair,
+})
+
+
 def placeholder(ident):
     w, h = 560, 120
     body = [f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="{WASH}" stroke="{RED}" stroke-width="1.5" '

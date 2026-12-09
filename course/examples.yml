@@ -15,3 +15,4 @@ examples:
   tau-rc:       {kind: rc, parts: {R: r-10k, C: c-100u}}
   tol-10k:      {kind: tolerance, parts: {X: r-10k}, tolerance: 0.01, unit: Ω}
   tol-104:      {kind: tolerance, parts: {X: c-100n}, tolerance: 0.2, unit: F}
+  tol-1u:       {kind: tolerance, parts: {X: c-1u}, tolerance: 0.2, unit: F}
