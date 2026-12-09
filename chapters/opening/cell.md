@@ -1,5 +1,5 @@
 {#! sources: board:inside (the cell, the charger part; the owner's photographs of one ZT-706S with its board marked V2.7); zoyi:battery storage and replacement, fuse replacement (ZT-706S manual, page 30, PDF p34), battery charging (page 29, PDF p33), safety instructions (PDF p6); wiki:Mod-Battery-Charger; wiki:Settings-Menu (Battery display); src:include/openosc/power/battery.hpp; web:US EPA, "Used Lithium-Ion Batteries", https://www.epa.gov/recycle/used-lithium-ion-batteries !#}
-{#! open: Replace the cell: how the cell comes out of its holder was not recorded. The photographs show it in place and, in others, the holder empty; the manufacturer's manual gives no steps. The steps say to lift it out with the fingers and to stop if it does not come. No record exists of a replacement cell being fitted. !#}
+{#! open: Replace the cell: how the cell comes out of its holder was not recorded; the owner has been asked again. The photographs show it in place and, in others, the holder empty; the manufacturer's manual gives no steps. The steps say to lift it out with the fingers and to stop if it does not come. No record exists of a replacement cell being fitted. The cap on the plus end is the owner's word ("a cap with vent holes") and one edge-on view; the holes were not counted. !#}
 {#! open: Replace the cell, charger: the charge voltage of the cell that is fitted and of any cell a reader chooses, the cell's length, and the regulation voltage of the fitted charger part are not known. The wiki's page on the charger (work in progress) lists 4.35 V and 4.20 V for two parts, says to confirm the fitted part and does not say which board carries which. The text asks the reader to compare and does not say which is right. !#}
 **Do not take the cell out if it is swollen, hot or leaking, or shows rust.** The manufacturer's manual says such a
 battery should be removed and disposed of at once (page 30). This manual does not tell you how to remove it. What to do
@@ -15,8 +15,10 @@ printed on yours counts.
 
 The instrument takes one {{ board.inside.cell.size }} lithium cell (the manufacturer's manual calls it an 18650 lithium
 battery, page 30). The cell in the instrument photographed has a blue sleeve printed
-**{{ board.inside.cell.marking }}**, with {{ board.inside.cell.maker_marking }} beside it. Nothing more is known about it
-than that print. Its length was not measured, so this manual gives none.
+**{{ board.inside.cell.marking }}**, with {{ board.inside.cell.maker_marking }} beside it. The owner says: "There is
+{{ board.inside.cell.plus_cap }} on the plus (+) side terminal." In the photographs the plus end of the cell shows a raised
+cap, and one view, seen edge-on, shows a dark opening in its side. This manual does not count the holes. Nothing else is
+known about the cell beyond that print and that cap. Its length was not measured, so this manual gives none.
 
 The manufacturer's manual says to replace the battery with "the same model of 18650 lithium battery" (page 30). It does
 not name a model. The print on the old cell's sleeve is the only description of that model this manual has: read it
@@ -24,14 +26,19 @@ before you take the cell out. Hold the new cell next to the old one as well: the
 
 {{ photo("inside-cell-holder", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", with the back off: the cell in its holder, with the meter jacks below it. Numbers 1 to 3 are explained below the picture.") }}
 
-In this picture, mark 1 is the spring at the end of the holder nearest the meter jacks, with the minus end of the cell against it. Mark 2 is the plus end of the cell, at the other end of the holder. Mark 3 is the print on the sleeve.
+In this picture, mark 1 is the spring at the end of the holder nearest the meter jacks, with the minus end of the cell against it. Mark 2 is the plus end of the cell, {{ board.inside.cell.plus_end }}. Mark 3 is the print on the sleeve.
 
 ### Which way round
 
 In the instrument photographed, the minus end of the cell sits against {{ board.inside.cell.negative_end }}. The other
-end is the plus end: the photographs show {{ board.inside.cell.positive_mark }}. The manufacturer's manual says to pay
+end is the plus end, {{ board.inside.cell.plus_end }}, the top of the instrument. The owner says the plus (+) side faces
+up and the negative (-) side faces down. The photographs show {{ board.inside.cell.positive_mark }}. The manufacturer's manual says to pay
 attention to the correct polarity when you install the battery (page 30). Fit the new cell the same way round. If the
 marks on your instrument or on your cell do not agree with this, or you cannot tell the ends apart, do not fit the cell.
+
+{{ photo("inside-cell-holder-empty", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", taken with the board out of the case: the cell holder with the cell out, the meter jacks below it. Numbers 1 to 3 are explained below the picture.") }}
+
+In this picture, mark 1 is the coil spring at the end of the holder nearest the meter jacks, where the minus end of the cell lies. Mark 2 is the round metal contact at the other end, where the plus end of the cell lies. Mark 3 is the flat metal strip along the floor of the holder. The picture shows the board out of the case; when you change the cell, the board stays in the case.
 
 ### The charger
 
@@ -79,7 +86,8 @@ probe.
 The cell goes in last, just before the back goes on. Nothing else inside is touched after it is in.
 
 1. Hold the new cell next to the old one: the same length, the same diameter.
-2. Turn the new cell the same way round as the old one lay: minus end against the spring.
+2. Turn the new cell the same way round as the old one lay. The plus end is {{ board.inside.cell.plus_end }}; the minus end
+   is against the spring.
 3. Lay it into the holder with your fingers. Use no metal tool.
 4. Close the back as in {{ ref("opening/back", "Open the back, and close it again") }}.
 
