@@ -1,5 +1,4 @@
 {#! sources: board:inside (measured, traced, cell); board:observed.probe_reference; src:src/acquisition/frontend.cpp; src:include/openosc/acquisition/frontend.hpp; src:include/openosc/power/battery.hpp; zoyi:Safety Instructions (both manuals, "front or rear cover open") !#}
-{#! open: A figure of the battery side of the board with the four places named under "Where the black lead goes" marked (the spring, the USB socket's metal shell, the metal shield, the COM jack's tab): to ask the project lead for (R27). !#}
 This is the one way we take a reading on the open board while the instrument runs on its cell. Every section that measures there sends you here. It has four rules, each with its reason and the way to keep it: nothing in the jacks or the sockets, no USB cable, one sleeved tip, and the cell in last. Then it says where the black lead goes and how to write a reading down.
 
 **Why the rules exist.** With the back off the board is bare. A lithium cell feeds it, and parts stand a few millimetres apart. A slip of a metal tip across two of them is a short circuit across the cell: a joint of almost no resistance, through which the cell gives all the current it can and whatever carries it heats. We have not measured the voltages the board makes inside, so we do not assume that any point is at the cell's voltage or below it: a part of the board may make a higher one. The manufacturer's safety instructions say not to use the instrument with the front or rear cover open. Finding a fault on a board means breaking that advice, and the rules are how we keep the risk small.
@@ -16,9 +15,9 @@ This is the one way we take a reading on the open board while the instrument run
 
 Every reading of a voltage is a difference between two points. One is the point that all the others are measured from, the ground. The black lead of the second instrument, or its probe's ground clip, goes to that point and stays. With the cell in its holder, neither end of the cell can be reached on our board, so the point is another piece of metal that is joined to the cell's minus end, the spring.
 
-{{ photo("inside-cell-holder-empty", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", with the board out of the case: the cell holder with the cell out. Numbers 1 to 3 are explained below the picture.") }}
+{{ photo("board-ground", "The battery side of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", out of its case, with the cell out. Numbers 1 to 4 are explained below the picture.") }}
 
-In this picture, mark 1 is the coil spring, where the minus end of the cell lies. Mark 2 is the round metal contact at the other end, where the plus end lies. Mark 3 is the flat metal strip along the floor of the holder.
+In this picture, mark 1 is beside the coil spring at the jack end of the cell holder, where the minus end of the cell lies. Mark 2 is on the soldered metal shield, mark 3 beside one of the two oscilloscope sockets, and mark 4 beside the metal shell of the USB socket, at the top left.
 {% set m = board.inside.measured %}
 {% if m.spring_to_usb_shell is none and m.spring_to_shield is none and m.spring_to_com_tab is none %}
 

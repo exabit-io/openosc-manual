@@ -29,6 +29,13 @@ them was measured
 ({{ ref("inside/traced", "What can be followed on the photographs") }}). The upper clip of the standing fuse is not
 followed past its pad, so the ohms reading across it shows what the path is and nothing about where it goes.
 
+{{ photo("board-points", "The jack end of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", seen from the back with the cell out. Numbers 1 to 8 are explained below the picture.") }}
+
+Mark 1 is beside the cell holder's coil spring, the cell's minus end. Marks 2, 3 and 4 are beside the tabs of the
+COM, mAuA and 10A jacks. Mark 5 is beside the right-hand clip of the fuse that lies along the bottom edge. Mark 6 is
+beside the upper end of the bare wire, just below the end of the cell holder. Marks 7 and 8 are beside the lower and
+the upper clip of the fuse that stands at the right edge.
+
 To check each point, read the same two points on the good instrument. A point that reads the same on both is not the
 fault. A point that reads differently is the one to follow.
 
