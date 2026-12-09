@@ -100,14 +100,14 @@ inside-board-in-place:
   source: "the owner's photograph 4015, crop 0.13,0.27,0.53,0.85"
   cleared: "project lead, 2026-12-09: instrument and plain surface only, no label, no serial number"
   marks:
-    - {n: 1, at: [6.0, 44.2]}      # 1 to 4: beside the four black board screws that this picture shows
-    - {n: 2, at: [93.5, 44.0]}     #   (the top pair is behind the shield's top corners: inside-top-screw)
-    - {n: 3, at: [23.0, 67.8]}
-    - {n: 4, at: [74.2, 67.8]}
-    - {n: 5, at: [6.5, 79.7]}      # 5 to 8: beside the screw in each jack's tab
-    - {n: 6, at: [36.2, 87.5]}
-    - {n: 7, at: [56.8, 76.5]}
-    - {n: 8, at: [89.0, 79.5]}
+    - {n: 1, at: [13.5, 44.2]}     # 1 to 4: on the four black screws of the middle and bottom pairs
+    - {n: 2, at: [84.5, 44.1]}     #   (the top pair is behind the shield's top corners: inside-top-screw)
+    - {n: 3, at: [22.9, 72.4]}
+    - {n: 4, at: [73.9, 72.0]}
+    - {n: 5, at: [9.7, 79.4]}      # 5 to 8: beside the screw in each jack's tab
+    - {n: 6, at: [30.2, 81.6]}
+    - {n: 7, at: [61.8, 81.9]}
+    - {n: 8, at: [84.2, 79.7]}
 inside-top-screw:
   file: inside/top-screw.jpg
   board: zt706s
@@ -119,5 +119,5 @@ inside-top-screw:
   source: "the owner's photograph 4035, crop 0.30,0.03,0.97,0.33"
   cleared: "project lead, 2026-12-09: board and case only, no hand"
   marks:
-    - {n: 1, at: [24.5, 22.0]}     # left of the black screw
-    - {n: 2, at: [66.5, 22.0]}     # right of the brass insert
+    - {n: 1, at: [33.6, 32.0]}     # on the black screw at the shield's corner
+    - {n: 2, at: [69.1, 27.4]}     # right of the brass insert

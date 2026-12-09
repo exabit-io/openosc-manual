@@ -1,0 +1,78 @@
+{#! sources: board:inside; the owner's account of the take-apart (2026-12-09), for the three pairs of black screws, top, middle and bottom; photographs of one ZT-706S, read by the lead editor and editor-2, not in this manual; this manual: safety/battery !#}
+This section is for the reader who needs the display side of the board. One ZT-706S, board marked {{ board.inside.board.revision }}, was taken apart for this manual to reach that side. Another board revision may be laid out differently. To replace the cell, see {{ ref("opening/cell", "Replace the cell") }}. To replace a fuse, see {{ ref("opening/fuse", "Replace a fuse") }}. The parts on the display side are described in {{ ref("inside/parts", "What is on the board") }}.
+
+### Start every time
+
+Do these steps first, in this order. No step after them powers the instrument, touches a pad with a probe, or uses the instrument with a cover off.
+
+1. Switch the instrument off.
+2. Take out the USB cable.
+3. Take off the test leads, the probes and the generator's leads.
+4. Open the back, as in {{ ref("opening/back", "Open the back, and close it again") }}.
+5. Take the cell out, as in {{ ref("opening/cell", "Replace the cell") }}. Do not touch anything else before the cell is out.
+
+If the cell is swollen, hot or leaking, do not take it out yourself. The warnings in {{ ref("safety/battery", "Putting it away") }} and in {{ ref("opening/cell", "Replace the cell") }} say what to do instead.
+
+### What you need
+
+Have the tools listed in {{ ref("opening/before", "Before you open it") }} ready.
+
+### Take the board out
+
+{% set case = board.inside.case %}
+{% set places = case.board_screw_places %}
+{% set rev = board.inside.board.revision %}
+1. Undo the {{ case.board_screws }} black screws that hold the board to the front half of the case. They come in {{ case.board_screw_pairs | length }} pairs: {{ case.board_screw_pairs | join(", ") }}.
+2. Undo the {{ case.terminal_screws }} terminal screws. Each one goes through the tab of one meter jack.
+3. Lift the board out of the front half. The display is on the other side of the board, in its frames, and it is joined to the board by a flat cable. The display can come out with the board. Do not pull on the flat cable, and do not bend it sharply.
+4. Keep the loose parts together. These parts are loose once the board is out:
+
+{% for part in case.loose_parts +%}
+- {{ part }}
+{% endfor %}
+
+#### Where the black screws are
+
+The middle pair sits {{ places.middle }}.
+
+The bottom pair sits {{ places.bottom }}.
+
+The top pair sits {{ places.top }}.{% if case.top_pair_hidden_straight_on %} The top pair cannot be seen straight on, so it has its own picture.{% endif +%}
+
+{{ photo("inside-board-in-place", "One ZT-706S, board marked " ~ rev ~ ", with the board in place and no screw out yet. Numbers 1 to 8 are explained below the picture.") }}
+
+In this picture, marks 1 and 2 are on the middle pair. Marks 3 and 4 are on the bottom pair: 3 beside the VΩHz jack, 4 between the mA and 10A jacks. Marks 5 to 8 are beside the screw in each jack's tab: 5 for the VΩHz jack, 6 for COM, 7 for mA and 8 for 10A.
+
+{{ photo("inside-top-screw", "One ZT-706S, board marked " ~ rev ~ ", the top corner of the board, close up. Numbers 1 and 2 are explained below the picture.") }}
+
+In this picture, mark 1 is the black screw at the corner of the metal shield, and mark 2 is the brass insert in the case beside it.
+
+#### Where the loose parts sit
+
+- **The rubber keypad** goes in the front half, below the window opening. Its key legends are on one face, and its domes are on the other. Put it back the same way round as it came out.
+- **The clear window** sits in the top opening of the front half, in its frame.
+- **The two frames** are the ones the display sits in. The owner's account says the screen mounts in both of them, and that one of them also holds the clear window. The photographs do not settle which frame is in front, or whether the display goes in before or after the board.
+- **The frame around the two oscilloscope sockets** sits at the top end of the case, around the two sockets. The photographs do not settle whether it goes on before or after the board.
+- **The rubber cover** of the USB socket and the generator terminals has the marks USB, GEN and a ground symbol. Put it back where it came from.
+
+On the instrument photographed for this manual, the clear window and its frame fell out of the case when the front half was turned over with the board out. Do not turn the front half over while the window and its frame are loose. The frame has orientation holes that point towards {{ case.window_frame_holes_toward }}. Once the frame has come out it can end up reversed, so check the direction before you fit it.
+
+### Put it back
+
+Put the parts back in the reverse order.
+
+1. Put the rubber keypad in the front half, below the window opening, the same way round as it came out.
+2. Put the clear window and its frame into the top opening of the front half. The orientation holes point towards {{ case.window_frame_holes_toward }}. The frame lies flat.
+3. Put the two frames that hold the display back in position. Their order is not settled (see above).
+4. Put the frame around the two sockets back over the sockets at the top end.
+5. Put the rubber cover back where it came from.
+6. Lay the board in place, with the display joined to it by its flat cable. Check that the flat cable is in its connector on the board.
+7. Put back the {{ case.terminal_screws }} terminal screws, one through the tab of each meter jack.
+8. Put back the {{ case.board_screws }} black screws, in their {{ case.board_screw_pairs | length }} pairs: {{ case.board_screw_pairs | join(", ") }}. Do not force a screw.
+9. Check before the back goes on:
+   - every key moves;
+   - the window and both frames lie flat;
+   - the rubber cover of the USB socket and the generator terminals is in place;
+   - no screw is left over. All {{ case.board_screws }} black screws and all {{ case.terminal_screws }} terminal screws are back in place.
+10. Fit the cell last, just before the back goes on, as in {{ ref("opening/cell", "Replace the cell") }}.
+11. Close the back, as in {{ ref("opening/back", "Open the back, and close it again") }}.
