@@ -12,7 +12,7 @@ A diode passes current one way. In a running circuit, read DC volts across it, w
 - **Conducting.** The diode stands at its forward drop. The practice kit's figures are typical values from data sheets, at small currents: {{ c.forward }} for the red LED, {{ r.diode_drop }} for the 1N4148 silicon diode and {{ r.schottky_drop }} for the 1N5817 Schottky diode ({{ ref("practice/rectifier", "A rectifier and its smoothing capacitor") }} uses the last two). A Schottky diode stands lower than a silicon one, and any diode stands higher at a larger current.
 - **Not conducting.** A diode fitted backwards, or one with no current to pass, is an open part, and the whole voltage stands across it. That LED fitted backwards stays dark and reads {{ c.battery }}.
 
-The check: switch the circuit off, then test the diode alone with the diode test ({{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}). It shows a forward voltage at the meter's own small current, which should be near the figure you read in the circuit. The diode test cannot show it in the running circuit, because it belongs to a part with the source disconnected ({{ ref("practice/led", "What the numbers mean") }}).
+The check is the diode test ({{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}), which belongs to a part with the sources off ({{ ref("practice/led", "What the numbers mean") }}). So first disconnect the battery and unclip the generator's signal lead if the circuit has one: with its output off, that lead can still carry the 1 kHz reference. With DC volts, check that the diode's two ends read close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Only then select the diode test. It shows a forward voltage at the meter's own small current, which should be near the figure you read in the circuit. Afterwards lift both leads, select DC volts again and check its three signs.
 
 {% if board.inside is defined %}
 {% set m = board.inside.measured %}
@@ -29,6 +29,6 @@ A transistor in a switching circuit is either on or off. Read DC volts base to e
 | On | about {{ t.base_emitter }} | about {{ t.collector_on }} |
 | Off | close to 0 V | about {{ t.collector_off }} |
 
-These are the kit's typical figures. A collector reading well above {{ t.collector_on }} while the base reads about {{ t.base_emitter }} says the transistor is not fully on. With the battery connected and the generator's lead lifted off the point marked GEN, nothing drives the base: the transistor is off, and the second row is the one to read. We have not read these pairs with the meter. The oscilloscope levels of that section agree with them.
+These are the kit's typical figures. A collector reading well above {{ t.collector_on }} while the base reads about {{ t.base_emitter }} says the transistor is not fully on. With the battery connected and the generator's lead lifted off the point marked GEN, nothing drives the base: the transistor is off, and the second row is the one to read. We have not read these pairs with the meter. That section's oscilloscope levels are worked out from the same figures.
 
 **Read more.** {{ book("rectifier") }}. {{ book("transistor-switch") }}.

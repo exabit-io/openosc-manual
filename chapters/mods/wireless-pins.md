@@ -29,7 +29,7 @@ The module can also act as a wireless programmer. A program on a computer, OpenO
 
 The link's own jobs work at both levels. **Does your instrument offer the programmer?** Only at level 0. The instrument tests the level, and the module reads it again before it opens its port. In the firmware's source the panel is built once, the first time you open it after the instrument starts. If the level is not 0 it has two rows fewer: {{ says("Wireless SWD") }}, the second row, after {{ says("Power") }}, and {{ says("Development Mode") }}, the last. Open {{ menu("Settings", "Wireless Module") }} and look. The two rows mean level 0. Without them the module works as a link only.
 
-Two things can mislead you. While the module is not on, every row but {{ says("Power") }} and the three time rows is a line of text: you can read it, and pressing it does nothing. And the foot notice {{ says("Disconnect SWD debugger before enabling") }} shows whenever the module is not on. It is not a test for a debugger.
+Two things can mislead you. While the module is not on, every row but {{ says("Power") }} and the three time rows is a line of text: you can read it, and pressing it does nothing. And the foot notice {{ says("Disconnect SWD debugger before enabling") }} shows while the module is not on and has nothing else to report. It is not a test for a debugger.
 
 {% if m is not none %}
 {% if m.wireless_swd_row is not none %}

@@ -26,7 +26,7 @@ A minus sign means the red lead is on the lower end: swap the leads ({{ ref("dmm
 
 The parts in one loop share the source's voltage between them, and the same current passes through all of them. A fault shows as a drop in the wrong place.
 
-- **A part that should conduct and does not.** It is open. No current flows round the loop, so the other parts read 0 V, and the whole voltage stands across the open part. In the LED circuit a broken R1 reads most of the battery's {{ c.battery }} across itself, while the LED stays dark and reads 0 V. Not quite all of it: the meter itself passes a tiny current through the LED, and the LED takes a little voltage even then.
+- **A part that should conduct and does not.** It is open. No current flows round the loop, so the other parts read 0 V, and the whole voltage stands across the open part. In the LED circuit the meter across a broken R1 closes the loop through the LED with its own tiny current, and an LED keeps most of its drop even then: about {{ c.forward_low }} by the kit's typical figure. So a broken R1 reads about {{ c.open_reading }}, close to the healthy {{ c.resistor_drop }}, and that reading does not show the fault. What shows it is the dark LED and 0 V across the LED.
 - **A shorted part.** None of the voltage stands across it, and the rest take more. A shorted LED reads 0 V, and R1 takes the whole {{ c.battery }}.
 - **0 V across a part is not always a short.** It also means that no current passes at all, because the source is dead or the loop is broken somewhere else. Read the source first.
 
