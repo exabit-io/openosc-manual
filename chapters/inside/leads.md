@@ -2,7 +2,7 @@
 This is every lead of the processor, in lead order, so that a reader with a probe can follow the package round from lead 1. Find
 lead 1 first, in {{ ref("inside/lead1", "Find lead 1 of the processor") }}. The drawing there shows the count.
 
-## What the columns say
+### What the columns say
 
 A lead is one metal leg of the package. Each lead has a name in the firmware, such as PB12: the letter is a port, a group of
 sixteen leads, and the number is the lead's place in that port.
@@ -26,47 +26,26 @@ sixteen leads, and the number is the lead's place in that port.
 - **Reset and boot select.** **Reset** (NRST) is the input that starts the chip again from the beginning. **Boot select**
   (BOOT0) chooses where the chip starts from. Both are in the supply table below, and no firmware line sets them.
 
-## Caption
+### What the numbers rest on
 
-The names are the firmware's, and the last column gives the firmware's file and line for each lead. The lead numbers are those of
-ST's data sheet DS13196 Rev 7 for the 100-lead package, Table 7. Lead 1 is found by its marks, as {{ ref("inside/lead1", "Find lead 1 of the processor") }} explains, and it is still not
-checked with a meter. No lead in this table was tied to anything by a meter.
+The names are the firmware's, and the last column gives the firmware's file and line for each lead (or the data sheet,
+for a lead that no firmware line sets). The lead numbers are those of ST's data sheet DS13196 Rev 7 for the 100-lead
+package, Table 7. Lead 1 is found by its marks, as {{ ref("inside/lead1", "Find lead 1 of the processor") }} explains,
+and it is still not checked with a meter. No lead in this table was tied to anything by a meter.
 
-{% if board.inside.pins is defined %}
-### The firmware's leads
+### Every lead, in order
 
+All 100 leads, from lead 1 round the package. Two kinds of row are marked. A lead used only with the Wireless Module
+fitted, which is not part of the stock instrument, is marked "(module)". A supply, ground, reset or boot lead is
+marked "(supply)": no firmware line sets it, and where one supply has several leads, each lead has its own row.
+
+{% set rows = [] %}
+{% for p in board.inside.pins %}
+{% for n in (p.lead if p.lead is not number else [p.lead]) %}
+{% set _ = rows.append({"n": n, "p": p}) %}
+{% endfor %}
+{% endfor %}
 | Lead | What it does on the board | Firmware name | Mode | Source |
 | --- | --- | --- | --- | --- |
-{% for p in board.inside.pins if p.group == "firmware" %}| {{ p.lead }} | {{ p.used_for }} | {{ p.name }} | {{ p.mode }} | {{ p.source }} |
+{% for r in rows | sort(attribute="n") %}| {{ r.n }} | {{ r.p.used_for }}{% if r.p.group == "wireless" %} (module){% elif r.p.group == "supply" %} (supply){% endif %} | {{ r.p.name }} | {{ r.p.mode }} | {% for s in r.p.source.split("; ") %}{{ s.split("/")[-1] }}{% if not loop.last %}; {% endif %}{% endfor %} |
 {% endfor +%}
-
-### Leads not used by the firmware
-
-These leads are on the package and the firmware does not use them. Their numbers are ST's, from the same table.
-
-| Lead | What it does on the board | Name | Mode | Source |
-| --- | --- | --- | --- | --- |
-{% for p in board.inside.pins if p.group == "unused" %}| {{ p.lead }} | {{ p.used_for }} | {{ p.name }} | {{ p.mode }} | {{ p.source }} |
-{% endfor +%}
-
-### Only with the Wireless Module fitted
-
-The module is not part of the stock instrument. Its two leads are listed here because the firmware configures them.
-
-| Lead | What it does on the board | Firmware name | Mode | Source |
-| --- | --- | --- | --- | --- |
-{% for p in board.inside.pins if p.group == "wireless" %}| {{ p.lead }} | {{ p.used_for }} | {{ p.name }} | {{ p.mode }} | {{ p.source }} |
-{% endfor +%}
-
-### The supply and ground leads
-
-These leads are not configured by any source. They are listed by their numbers, because a fault finder needs them. Their
-numbers are ST's, from the same table. Where a supply has several leads, the numbers are all listed.
-
-| Lead | What it does on the board | Name | Mode | Source |
-| --- | --- | --- | --- | --- |
-{% for p in board.inside.pins if p.group == "supply" %}| {% if p.lead is iterable and p.lead is not string %}{{ p.lead | join(", ") }}{% else %}{{ p.lead }}{% endif %} | {{ p.used_for }} | {{ p.name }} | {{ p.mode }} | {{ p.source }} |
-{% endfor +%}
-{% else %}
-{#! open: this table prints from board.inside.pins, which is committed in job8/inside (91 rows). !#}
-{% endif +%}
