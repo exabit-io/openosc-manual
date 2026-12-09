@@ -78,3 +78,5 @@ examples:
   diode-1n4148:    {kind: part, parts: {X: d-signal}}
   diode-1n5817:    {kind: part, parts: {X: d-schottky}}
   led-red:         {kind: part, parts: {X: led-red}}
+  # chips/inputs-outputs: how long each state of the sketch pin_pullup lasts, read from the sketch.
+  pullup-state:    {kind: sketch_time, sketch: pin_pullup, name: STATE_MS}

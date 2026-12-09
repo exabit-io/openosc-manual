@@ -9,6 +9,8 @@
 typedef uint8_t byte;
 #define OUTPUT 1
 #define INPUT 0
+#define INPUT_PULLUP 2
+#define LED_BUILTIN 13
 #define HIGH 1
 #define LOW 0
 #define MSBFIRST 1
