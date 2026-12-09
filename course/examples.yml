@@ -80,3 +80,9 @@ examples:
   led-red:         {kind: part, parts: {X: led-red}}
   # chips/inputs-outputs: how long each state of the sketch pin_pullup lasts, read from the sketch.
   pullup-state:    {kind: sketch_time, sketch: pin_pullup, name: STATE_MS}
+  # The kit's parts by their makers' data sheets (course/datasheets.yml).
+  ds-2n7000:       {kind: datasheet, datasheet: 2n7000}
+  ds-2n3904:       {kind: datasheet, datasheet: 2n3904}
+  ds-atmega328p:   {kind: datasheet, datasheet: atmega328p}
+  ds-lm358:        {kind: datasheet, datasheet: lm358}
+  ds-ne555:        {kind: datasheet, datasheet: ne555}

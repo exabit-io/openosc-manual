@@ -1,0 +1,65 @@
+# Figures of the kit's parts, from each maker's own data sheet, fetched from the maker's site and read by the course
+# senior on 2026-12-09 (job9 notes). `page` is the sheet's printed page; `condition` what the maker states the figure
+# under. A section prints them through ex(): {% set q = ex("ds-2n7000") %} {{ q.vgs_th }} {{ q.vgs_th_condition }}
+# (page {{ q.vgs_th_page }}), and {{ q.document }} names the sheet. Nothing of a sheet's text is copied here: these
+# are its figures, written as figures.
+datasheets:
+  2n7000:
+    document: "onsemi, MOSFET - Advanced Small-Signal 2N7000BU / 2N7000TA, 2N7000TA/D, July 2023, Rev. 1"
+    url: https://www.onsemi.com/download/data-sheet/pdf/2n7000ta-d.pdf
+    figures:
+      pins:      {text: "1 source, 2 gate, 3 drain", page: 1, condition: "TO-92"}
+      vds_max:   {text: "60 V", page: 1, condition: "absolute maximum, 25 °C"}
+      id_max:    {text: "200 mA", page: 1, condition: "absolute maximum, case at 25 °C"}
+      vgs_max:   {text: "±30 V", page: 1, condition: "absolute maximum"}
+      pd_max:    {text: "400 mW", page: 1, condition: "absolute maximum, 25 °C"}
+      vgs_th:    {text: "0.4 V to 3.0 V", page: 2, condition: "drain joined to gate, 1 mA"}
+      igss:      {text: "100 nA at most", page: 2, condition: "±15 V on the gate"}
+      rds_on:    {text: "5.0 Ω at most", page: 2, condition: "10 V on the gate, 0.5 A"}
+  2n3904:
+    document: "onsemi, NPN General-Purpose Amplifier 2N3904, 2N3904/D, October 2024, Rev. 3"
+    url: https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf
+    figures:
+      pins:      {text: "1 emitter, 2 base, 3 collector", page: 1, condition: "TO-92"}
+      vceo_max:  {text: "40 V", page: 1, condition: "absolute maximum"}
+      vebo_max:  {text: "6.0 V", page: 1, condition: "absolute maximum"}
+      ic_max:    {text: "200 mA", page: 1, condition: "absolute maximum"}
+      pd_max:    {text: "625 mW", page: 1, condition: "absolute maximum"}
+      hfe:       {text: "100 to 300", page: 2, condition: "10 mA, 1 V from collector to emitter"}
+      vce_sat:   {text: "0.2 V at most", page: 2, condition: "10 mA into the collector, 1 mA into the base"}
+      vbe_sat:   {text: "0.65 V to 0.85 V", page: 2, condition: "10 mA into the collector, 1 mA into the base"}
+  atmega328p:
+    document: "Microchip, ATmega48A/PA/88A/PA/168A/PA/328/328P Data Sheet Complete, DS40002061A, 2018"
+    url: https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061A.pdf
+    figures:
+      vil:       {text: "0.3 × the supply at most", page: 322, condition: "a supply of 2.4 V to 5.5 V"}
+      vih:       {text: "0.6 × the supply at least", page: 322, condition: "a supply of 2.4 V to 5.5 V"}
+      input_current: {text: "1 µA at most", page: 323, condition: "a supply of 5.5 V, the pin high or low"}
+      pullup:    {text: "20 kΩ to 50 kΩ", page: 323, condition: "the pin's own pull-up resistor"}
+      vol:       {text: "0.9 V at most", page: 323, condition: "20 mA into the pin, a 5 V supply, 85 °C"}
+      voh:       {text: "4.2 V at least", page: 323, condition: "20 mA out of the pin, a 5 V supply, 85 °C"}
+      pin_current_max: {text: "40.0 mA", page: 322, condition: "absolute maximum, per pin"}
+  lm358:
+    document: "Texas Instruments, LM358 and family, SLOS068AB, revised October 2024"
+    url: https://www.ti.com/lit/ds/symlink/lm358.pdf
+    figures:
+      pins:      {text: "1 OUT1, 2 IN1−, 3 IN1+, 4 V−, 5 IN2+, 6 IN2−, 7 OUT2, 8 V+", page: 3, condition: "PDIP-8 and the other 8-lead packages"}
+      vs_max:    {text: "32 V", page: 4, condition: "absolute maximum, single supply"}
+      vs_rec:    {text: "3 V to 30 V", page: 5, condition: "recommended"}
+      vos:       {text: "3 mV typical, 7 mV at most", page: 10, condition: "5 V supply, 25 °C"}
+      ib:        {text: "20 nA typical, 250 nA at most", page: 10, condition: "5 V supply, 25 °C"}
+      aol:       {text: "100 V/mV typical, 25 V/mV at least", page: 10, condition: "15 V supply, a load of 2 kΩ or more"}
+      gbw:       {text: "0.7 MHz typical", page: 10, condition: "25 °C"}
+      sr:        {text: "0.3 V/µs typical", page: 10, condition: "25 °C"}
+      iq:        {text: "350 µA typical, 600 µA at most", page: 10, condition: "per amplifier, 5 V supply"}
+  ne555:
+    document: "Texas Instruments, NE555 and family, SLFS022K, revised March 2026"
+    url: https://www.ti.com/lit/ds/symlink/ne555.pdf
+    figures:
+      pins:      {text: "1 GND, 2 TRIG, 3 OUT, 4 RESET, 5 CONT, 6 THRES, 7 DISCH, 8 VCC", page: 3, condition: "the 8-lead packages"}
+      vcc_max:   {text: "18 V", page: 4, condition: "absolute maximum"}
+      vcc_rec:   {text: "4.5 V to 16 V", page: 4, condition: "recommended, NE555"}
+      io_max:    {text: "±225 mA", page: 4, condition: "absolute maximum, the output"}
+      thres_5v:  {text: "3.3 V typical (2.4 V to 4.2 V)", page: 5, condition: "a 5 V supply, 25 °C"}
+      trig_5v:   {text: "1.67 V typical (1.1 V to 2.2 V)", page: 5, condition: "a 5 V supply, 25 °C"}
+      disch_on:  {text: "0.15 V typical, 0.4 V at most", page: 5, condition: "a 5 V supply, 8 mA"}

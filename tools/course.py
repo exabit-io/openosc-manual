@@ -216,11 +216,23 @@ def sketch_time(v, entry):
     return {"time": eng(ms / 1000, "s")}
 
 
+def datasheet(v, entry):
+    """The figures of one part from course/datasheets.yml: each as written, with its page and its condition."""
+    sheets = yaml.safe_load((REPO / "course/datasheets.yml").read_text())["datasheets"]
+    sheet = sheets[entry["datasheet"]]
+    found = {"document": sheet["document"]}
+    for key, fig in sheet["figures"].items():
+        found[key] = fig["text"]
+        found[f"{key}_page"] = str(fig["page"])
+        found[f"{key}_condition"] = fig.get("condition", "")
+    return found
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
-         "sketch_time": sketch_time}
+         "sketch_time": sketch_time, "datasheet": datasheet}
 
 
 def load(parts):
