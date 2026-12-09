@@ -45,7 +45,7 @@ REPO = Path(__file__).resolve().parents[1]
 WIDTH = 1000
 ARROW = 7
 TITLE, ROW, SMALL = 15.5, 13.5, 12.5      # the sizes of type, in drawing units (the page scales the drawing to its width)
-TL, RL = 19.5, 17.5                       # line heights of a title and of a row
+TL, RL = 19, 16.6                       # line heights of a title and of a row
 PAD = 9
 
 # The firmware says PC2 and PC3; ST's table names those leads PC2_C and PC3_C (a switch inside the processor joins them).
@@ -267,7 +267,13 @@ MEASURED_JOINTS = {
     "spring_to_usb_shell": ("spring", "usbshell", "the cell holder's spring and the USB socket's metal shell"),
     "spring_to_shield": ("spring", "shield", "the cell holder's spring and the metal shield"),
     "spring_to_com_tab": ("spring", "jackcom", "the cell holder's spring and the COM jack's tab"),
+    "spring_to_scope_ground": ("spring", "scopeground", "the cell holder's spring and the ground of the oscilloscope's sockets"),
 }
+
+# Readings that are a beep (true) or no beep (false) on continuity, taken between more than two points at once. A no beep draws
+# no line: it says the resistance was above that meter's threshold, not that the points are isolated (R13), and it is printed
+# in the foot of the drawing. A beep on one of these would need a line this tool does not draw yet, and stops the build.
+NOTE_ONLY = ("spring_to_jack_tabs", "spring_to_wire_end", "spring_to_fuse_clips", "usb_shell_to_shield", "usb_shell_to_scope_ground")
 
 
 # ---- words, leads ---------------------------------------------------------------------------------------------
@@ -347,7 +353,7 @@ def card_lines(card, leads):
 def card_height(card, leads):
     height = 2 * PAD
     for kind, _ in card_lines(card, leads):
-        height += {"title": TL, "sub": SMALL * 1.35, "row": RL + 2, "cont": RL}[kind]
+        height += {"title": TL, "sub": SMALL * 1.35, "row": RL + 1.2, "cont": RL}[kind]
     return height
 
 
@@ -356,7 +362,7 @@ def row_y(card, leads, top, index):
     y = top + PAD
     seen = -1
     for kind, _ in card_lines(card, leads):
-        step = {"title": TL, "sub": SMALL * 1.35, "row": RL + 2, "cont": RL}[kind]
+        step = {"title": TL, "sub": SMALL * 1.35, "row": RL + 1.2, "cont": RL}[kind]
         if kind == "row":
             seen += 1
             if seen == index:
@@ -373,7 +379,7 @@ def draw_card(card, x, y, w, h, leads):
     out = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6" fill="{fill}" stroke="{INK}" stroke-width="{stroke}"{dash}/>']
     top = y + PAD
     for line_kind, words in card_lines(card, leads):
-        step = {"title": TL, "sub": SMALL * 1.35, "row": RL + 2, "cont": RL}[line_kind]
+        step = {"title": TL, "sub": SMALL * 1.35, "row": RL + 1.2, "cont": RL}[line_kind]
         base = top + step * 0.72 if line_kind in ("title", "sub") else top + RL * 0.78
         if line_kind == "title":
             out.append(f'<text x="{x + PAD:.1f}" y="{base:.1f}" font-size="{TITLE}" font-weight="700" fill="{INK}">{html.escape(words)}</text>')
@@ -438,7 +444,7 @@ RIGHT_X, RIGHT_W = 634, 352
 CONTROL_X, CONTROL_W = 262, 476
 INPUTS_W = 214
 LANE_X = 994
-SPACE = 18          # between two cards of a column
+SPACE = 15          # between two cards of a column
 
 LEFT = ["frontend", "adc", "display", "backlight", "keys"]
 RIGHT = ["dmm", "generator", "cell", "charger", "usb", "nor"]
@@ -529,9 +535,60 @@ def layout(board):
         SIDE_LINKS["processor-control"][3], "processor", "control")
     add([(LEFT_X + 60, fe["y"] + fe["h"]), (LEFT_X + 60, ad["y"])], False, True, "firmware", SIDE_LINKS["frontend-adc"][2], SIDE_LINKS["frontend-adc"][3], "frontend", "adc")
 
-    band = jack_end(board, bottom + 40)
+    band = jack_end(board, bottom + 32)
     height = band["bottom"] + 20
     return dict(leads=leads, cards=cards, lines=lines, band=band, height=height, main_bottom=bottom)
+
+
+def wrap(words, chars=118):
+    """Words broken into lines of at most `chars` letters, at spaces."""
+    lines, line = [], ""
+    for word in words.split():
+        if line and len(line) + 1 + len(word) > chars:
+            lines.append(line)
+            line = word
+        else:
+            line = f"{line} {word}".strip()
+    return lines + [line] if line else lines
+
+
+def listed(items):
+    """['a', 'b', 'c'] -> 'a, b or c'."""
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " or " + items[-1]
+
+
+def no_beep_notes(measured):
+    """The no beeps of board.inside.measured, as the lines of the note in the foot of the drawing. Nothing is printed for a key that is
+    null (not read) or a beep (drawn as a line). A no beep is the resistance above that meter's threshold, never isolation (R13)."""
+    def none_from(key):
+        return measured.get(key) is False
+
+    spring = []
+    if none_from("spring_to_usb_shell"):
+        spring.append("to the USB socket's metal shell")
+    if none_from("spring_to_jack_tabs"):
+        spring.append("to the tab of any of the four meter jacks")
+    elif none_from("spring_to_com_tab"):
+        spring.append("to the COM jack's tab")
+    if none_from("spring_to_wire_end"):
+        spring.append("to the bare wire's upper end")
+    if none_from("spring_to_fuse_clips"):
+        spring.append("to any clip of the two fuses")
+    shell = []
+    if none_from("usb_shell_to_shield"):
+        shell.append("to the metal shield")
+    if none_from("usb_shell_to_scope_ground"):
+        shell.append("to the ground of the oscilloscope's sockets")
+    sentences = []
+    if spring:
+        sentences.append("No beep from the cell holder's spring " + listed(spring) + ".")
+    if shell:
+        sentences.append("No beep from the USB socket's metal shell " + listed(shell) + ".")
+    if not sentences:
+        return []
+    text = ("Second meter on continuity, the cell out, each once. " + " ".join(sentences) +
+            " A no beep means the resistance was above that meter's threshold, not that the points are isolated.")
+    return wrap(text)
 
 
 def jack_end(board, top):
@@ -557,11 +614,25 @@ def jack_end(board, top):
     pad_h = parts["pad"]["h"]
     part("fuse10", ["10 A fuse"], ["along the bottom edge"], 449, P, 160)
     parts["fuse10"]["y"] = P + (pad_h - parts["fuse10"]["h"]) / 2
-    spring_wanted = any(measured.get(key) is not None for key in ("spring_to_usb_shell", "spring_to_shield", "spring_to_com_tab"))
+    def beeped(key):
+        value = measured.get(key)
+        return value is True or (isinstance(value, (int, float)) and not isinstance(value, bool))
+
+    for key in NOTE_ONLY:
+        if beeped(key):
+            raise SystemExit(f"blocks: board.inside.measured.{key} is a beep; tools/blocks.py draws a no beep as a note and "
+                             "does not yet draw a beep between these points. Tell senior-b.")
+    spring_wanted = any(beeped(key) for key in ("spring_to_usb_shell", "spring_to_shield", "spring_to_com_tab", "spring_to_scope_ground"))
     if spring_wanted:
         part("spring", ["cell holder's spring"], ["the cell's negative end"], 700, J, 286)
-        part("usbshell", ["USB socket's", "metal shell"], [], 700, P, 136)
-        part("shield", ["metal shield"], [], 850, P, 136)
+        x = 700
+        if beeped("spring_to_shield"):
+            part("shield", ["metal shield"], [], x, P, 110)
+            x += 122
+        if beeped("spring_to_scope_ground"):
+            part("scopeground", ["oscilloscope", "sockets' ground"], [], x, P, 150)
+        if beeped("spring_to_usb_shell"):
+            part("usbshell", ["USB socket's", "metal shell"], [], 700, B + 58, 136)
 
     def at(name, side, offset=0.5):
         p = parts[name]
@@ -620,9 +691,13 @@ def jack_end(board, top):
         elif key == "wire_end_to_com_tab":
             points = [(262, at("jackcom", "bottom")[1]), (262, at("pad", "top")[1])]
         elif key == "spring_to_usb_shell":
-            points = [(768, at("spring", "bottom")[1]), at("usbshell", "top", 0.5)]
+            points = [at("usbshell", "bottom", 0.5), (at("usbshell", "bottom", 0.5)[0], at("spring", "top")[1])]
         elif key == "spring_to_shield":
-            points = [(918, at("spring", "bottom")[1]), at("shield", "top", 0.5)]
+            x = at("shield", "top", 0.5)[0]
+            points = [(x, at("spring", "bottom")[1]), at("shield", "top", 0.5)]
+        elif key == "spring_to_scope_ground":
+            x = at("scopeground", "top", 0.5)[0]
+            points = [(x, at("spring", "bottom")[1]), at("scopeground", "top", 0.5)]
         else:  # spring_to_com_tab
             start = at("spring", "left", 0.2)
             end = at("jackcom", "bottom", 0.1)
@@ -636,17 +711,22 @@ def jack_end(board, top):
     bottom = max(p["y"] + p["h"] for p in parts.values())
     if any(line["measured_key"] == "spring_to_com_tab" for line in lines if line.get("measured_key")):
         bottom = max(bottom, P + pad_h + 28)
-    return dict(top=B, parts=parts, lines=lines, stubs=stubs, labels=labels, bottom=bottom + 8)
+    notes = no_beep_notes(measured)
+    note_top = bottom + 26
+    if notes:
+        bottom = note_top + len(notes) * SMALL * 1.25 - 8
+    return dict(top=B, parts=parts, lines=lines, stubs=stubs, labels=labels, notes=notes, note_top=note_top, bottom=bottom + 8,
+                readings=any(measured.get(key) is not None for key in list(MEASURED_JOINTS) + list(NOTE_ONLY)))
 
 
 # ---- the legend, the whole drawing -------------------------------------------------------------------------------
 
 def legend_items(model):
-    any_measured = any(line["basis"] == "measured" for line in model["band"]["lines"])
+    any_measured = model["band"]["readings"]
     return [
         ("firmware", ["stated by the firmware's source; arrowheads show direction"]),
         ("traced", ["traced by eye on photographs; nothing measured"]),
-        ("measured", ["measured once with a second meter" if any_measured else "measured once with a second meter (no reading yet)"]),
+        ("measured", ["measured once with a second meter; a no beep draws no line" if any_measured else "measured once with a second meter (no reading yet)"]),
         ("open", ["where the tracing stopped; nothing is claimed beyond it"]),
         ("solid-box", ["a part a source names by its type, or that we saw"]),
         ("dashed-box", ["a block the source names only by what it does"]),
@@ -709,6 +789,8 @@ def svg(board):
         out.append(draw_card(part["card"], part["x"], part["y"], part["w"], part["h"], {}))
     for x, y, words, anchor in band["labels"]:
         out.append(words_at(x, y, words, anchor=anchor, size=SMALL, fill=MUTED))
+    if band["notes"]:
+        out.append(words_at(14, band["note_top"], band["notes"], size=SMALL, fill=MUTED))
     items, top = model["legend"]
     out.append(legend_svg(items, top)[0])
     out.append("</svg>")
@@ -745,6 +827,8 @@ def alt(board):
         extra = "" if item.get("reading") in (None, True) else f", reading {item['reading']} ohms"
         jack.append(f"{item['words']} ({style}{extra}).")
     stops = ", ".join(words for _, _, words in band["stubs"])
+    if band["notes"]:
+        jack.append(" ".join(band["notes"]))
     text = (f"A block diagram of how the processor of the {board['label']} is joined to the other blocks, in four parts. "
             "In the middle is the processor, as the firmware is built. At the top is the control word, a register outside the processor. "
             "On the left are the CH1 and CH2 inputs, the front end, the ADC, the display, the backlight and the keys. "
@@ -857,6 +941,9 @@ def fit(board):
             room = place["w"] - 2 * PAD - (9 if kind == "cont" else 0)
             if width > room:
                 problems.append(f"{name}: {width:.0f} > {room:.0f}: {words!r}")
+    for line_ in model["band"]["notes"]:
+        if regular.getlength(line_) * SMALL / 100 > WIDTH - 28:
+            problems.append(f"note: too long: {line_!r}")
     # the legend and the labels of the jack end
     items, _ = model["legend"]
     for _, words in items:
