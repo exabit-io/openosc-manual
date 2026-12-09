@@ -4,7 +4,9 @@ User manuals for the ZOYI ZT-703S and ZT-706S running [OpenOSC](https://github.c
 the open-source firmware by bve. One manual per instrument, as a web page and as A4 and Letter PDF.
 
 The manuals assume no earlier knowledge: they start at the first key press, because we cannot know who will read
-them or what other help that reader will have. They are not for beginners only. The ZT-706S manual goes on to the
+them, what that reader already knows, or what other help they will have. The one thing they take for granted is that
+the reader reads English. They are written for a student, for a self-taught reader and for an engineer at the same
+time. The ZT-706S manual goes on to the
 inside of the instrument, as deep as we can take it, for people who repair or modify one and for people who want to
 contribute to OpenOSC: knowing the hardware that it runs on is the first step. The manuals are about that hardware and
 about using the instrument, not about the firmware's source code.
