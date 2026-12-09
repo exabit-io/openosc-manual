@@ -84,7 +84,7 @@ sometimes fails to make contact. A single reading may miss it. Statistics and th
    {{ says("COM+V") }}. For a fault that shows as a voltage, select DC volts and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}.
 2. Disconnect every source first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Connect the black lead to one end of the cable, connector or switch first, then the red lead to the other end, clip them on rather than holding them, and move the part slowly while you watch the
-   screen on resistance. Only a fault that shows as a voltage needs the circuit running. For that, select DC volts, as in
+   screen on resistance. Only a fault that shows as a voltage needs the circuit running. For that, lift both leads and select DC volts, as in
    {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and do this only on a circuit that you know is separated from mains and
    that stays below the manufacturer's caution voltages, {{ board.manual.caution_dc }} DC and {{ board.manual.caution_ac }} AC.
    Above that, or if you do not know, do not do it. Touch only insulated parts.
