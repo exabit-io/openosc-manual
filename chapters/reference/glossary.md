@@ -200,6 +200,9 @@ Colour code
 Common point
 :   The point in a circuit that voltages are counted from, and the one the black lead stays on. It is also called ground or 0 V. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
 
+Comparator
+:   A circuit that compares two voltages and says which is higher: its output is high on one side of the level and low on the other. {{ ref("switching/comparator", "Switching levels, and hysteresis") }}
+
 Conductor
 :   A material, usually metal, that lets current pass through it with little resistance. {{ ref("parts/wire", "Wire, cable and connectors") }}
 
@@ -456,6 +459,9 @@ hysteresis
 {% endif %}
 Hole
 :   A gap in silicon where an electron is missing. A neighbouring electron can step into it, so the hole moves the other way, as if it were a positive charge. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
+Hysteresis
+:   Two switching levels instead of one, one for a rising input and one for a falling one, so that noise near the level does not make the output chatter. {{ ref("switching/comparator", "Switching levels, and hysteresis") }}
 
 Impedance
 :   The opposition a part gives to a signal that changes, measured in ohms. A speaker's impedance is written in ohms. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
@@ -812,6 +818,9 @@ Quick acting
 
 Readout protection
 :   A setting kept in the processor that decides what a programmer may read or change in its memory. At level 0 (RDP0) nothing is restricted. At level 1 (RDP1) the processor restricts it. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
+Rail
+:   A point held at one voltage, with every part that needs that voltage joined to it; on a breadboard, one of the long rows along the edge. {{ ref("power/rails", "A supply rail") }}
+
 Recommended operating range
 :   The supply and the other figures within which a maker states that a part works as its data sheet describes. {{ ref("chips/inside", "What is inside a chip") }}
 
