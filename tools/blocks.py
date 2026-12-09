@@ -14,7 +14,7 @@ style that says which:
     longer says what it was cited for: the firmware moved, and whoever updates the pin reads the source again.
   * traced on a photograph: a dashed line. It comes from `board.inside.traced`, which says in words which joints we
     followed by eye on photographs of one board. Nothing was measured.
-  * measured once with a second meter: a double line. It is drawn only when the key of `board.inside.measured` that
+  * measured with a second meter: a double line. It is drawn only when the key of `board.inside.measured` that
     holds the reading is not null (a null key is a reading nobody has taken), and then in the shape the reading
     gives: true (continuity) or a number of ohms. A reading this tool does not know how to read stops the build.
 
@@ -268,12 +268,20 @@ MEASURED_JOINTS = {
     "spring_to_shield": ("spring", "shield", "the cell holder's spring and the metal shield"),
     "spring_to_com_tab": ("spring", "jackcom", "the cell holder's spring and the COM jack's tab"),
     "spring_to_scope_ground": ("spring", "scopeground", "the cell holder's spring and the ground of the oscilloscope's sockets"),
+    "spring_to_generator_ground": ("spring", "generatorground", "the cell holder's spring and the generator's ground terminal"),
 }
+
+# A joint read in ohms, kept as the text it is: "about 1.16 Ω" (the meter's own words for how close). Beside a beep, the ohms of that
+# joint are in the key of the same name with _ohms added.
+TEXT_OHMS = ("ma_fuse_to_com_ohms",)
+BEEP_OHMS = {"a_tab_to_fuse_clip": "a_tab_to_fuse_clip_ohms", "ma_tab_to_fuse_clip": "ma_tab_to_fuse_clip_ohms",
+             "wire_end_to_com_tab": "wire_end_to_com_tab_ohms"}
 
 # Readings that are a beep (true) or no beep (false) on continuity, taken between more than two points at once. A no beep draws
 # no line: it says the resistance was above that meter's threshold, not that the points are isolated (R13), and it is printed
 # in the foot of the drawing. A beep on one of these would need a line this tool does not draw yet, and stops the build.
-NOTE_ONLY = ("spring_to_jack_tabs", "spring_to_wire_end", "spring_to_fuse_clips", "usb_shell_to_shield", "usb_shell_to_scope_ground")
+NOTE_ONLY = ("spring_to_jack_tabs", "spring_to_wire_end", "spring_to_fuse_clips", "usb_shell_to_shield", "usb_shell_to_scope_ground",
+             "usb_shell_to_generator_ground")
 
 
 # ---- words, leads ---------------------------------------------------------------------------------------------
@@ -444,7 +452,7 @@ RIGHT_X, RIGHT_W = 634, 352
 CONTROL_X, CONTROL_W = 262, 476
 INPUTS_W = 214
 LANE_X = 994
-SPACE = 15          # between two cards of a column
+SPACE = 12          # between two cards of a column
 
 LEFT = ["frontend", "adc", "display", "backlight", "keys"]
 RIGHT = ["dmm", "generator", "cell", "charger", "usb", "nor"]
@@ -535,12 +543,12 @@ def layout(board):
         SIDE_LINKS["processor-control"][3], "processor", "control")
     add([(LEFT_X + 60, fe["y"] + fe["h"]), (LEFT_X + 60, ad["y"])], False, True, "firmware", SIDE_LINKS["frontend-adc"][2], SIDE_LINKS["frontend-adc"][3], "frontend", "adc")
 
-    band = jack_end(board, bottom + 32)
+    band = jack_end(board, bottom + 24)
     height = band["bottom"] + 20
     return dict(leads=leads, cards=cards, lines=lines, band=band, height=height, main_bottom=bottom)
 
 
-def wrap(words, chars=118):
+def wrap(words, chars=136):
     """Words broken into lines of at most `chars` letters, at spaces."""
     lines, line = [], ""
     for word in words.split():
@@ -557,7 +565,7 @@ def listed(items):
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " or " + items[-1]
 
 
-def no_beep_notes(measured):
+def no_beep_text(measured):
     """The no beeps of board.inside.measured, as the lines of the note in the foot of the drawing. Nothing is printed for a key that is
     null (not read) or a beep (drawn as a line). A no beep is the resistance above that meter's threshold, never isolation (R13)."""
     def none_from(key):
@@ -579,16 +587,42 @@ def no_beep_notes(measured):
         shell.append("to the metal shield")
     if none_from("usb_shell_to_scope_ground"):
         shell.append("to the ground of the oscilloscope's sockets")
+    if none_from("usb_shell_to_generator_ground"):
+        shell.append("to the generator's ground terminal")
     sentences = []
     if spring:
         sentences.append("No beep from the cell holder's spring " + listed(spring) + ".")
     if shell:
         sentences.append("No beep from the USB socket's metal shell " + listed(shell) + ".")
     if not sentences:
-        return []
-    text = ("Second meter on continuity, the cell out, each once. " + " ".join(sentences) +
+        return ""
+    how = measured.get("continuity_how") or "each once"
+    return (f"Second meter on continuity, the cell out; {how}. " + " ".join(sentences) +
             " A no beep means the resistance was above that meter's threshold, not that the points are isolated.")
-    return wrap(text)
+
+
+def ohms_note(measured):
+    """What the readings in ohms say, in the words the project lead ruled: the meter's own leads read so much by themselves; the
+    standing fuse's upper clip to COM read about an ohm more, so something of about an ohm lies between; no part is named, and nothing
+    is read into the differences between the joined ones, because tips held by hand on solder add a few hundredths of an ohm."""
+    leads = measured.get("leads_shorted_ohms")
+    fuse = measured.get("ma_fuse_to_com_ohms")
+    if not (isinstance(leads, str) and leads) and not (isinstance(fuse, str) and fuse):
+        return ""
+    parts_ = []
+    if isinstance(fuse, str) and fuse:
+        parts_.append(f"In ohms, the standing fuse's upper clip to the COM jack's tab read {fuse}"
+                      + (f", about an ohm more than the meter's own leads touched together ({leads})" if isinstance(leads, str) and leads else "")
+                      + ": something of about an ohm lies between them, and we do not say what.")
+    elif isinstance(leads, str) and leads:
+        parts_.append(f"In ohms, the meter's own leads touched together read {leads}.")
+    parts_.append("We read nothing into the differences between the other readings: tips held by hand on solder add a few hundredths of an ohm.")
+    return " ".join(parts_)
+
+
+def foot_notes(measured):
+    text = " ".join(piece for piece in (no_beep_text(measured), ohms_note(measured)) if piece)
+    return wrap(text) if text else []
 
 
 def jack_end(board, top):
@@ -622,7 +656,8 @@ def jack_end(board, top):
         if beeped(key):
             raise SystemExit(f"blocks: board.inside.measured.{key} is a beep; tools/blocks.py draws a no beep as a note and "
                              "does not yet draw a beep between these points. Tell senior-b.")
-    spring_wanted = any(beeped(key) for key in ("spring_to_usb_shell", "spring_to_shield", "spring_to_com_tab", "spring_to_scope_ground"))
+    spring_wanted = any(beeped(key) for key in ("spring_to_usb_shell", "spring_to_shield", "spring_to_com_tab", "spring_to_scope_ground",
+                                                "spring_to_generator_ground"))
     if spring_wanted:
         part("spring", ["cell holder's spring"], ["the cell's negative end"], 700, J, 286)
         x = 700
@@ -633,6 +668,8 @@ def jack_end(board, top):
             part("scopeground", ["oscilloscope", "sockets' ground"], [], x, P, 150)
         if beeped("spring_to_usb_shell"):
             part("usbshell", ["USB socket's", "metal shell"], [], 700, B + 58, 136)
+        if beeped("spring_to_generator_ground"):
+            part("generatorground", ["generator's", "ground terminal"], [], 850, B + 58, 136)
 
     def at(name, side, offset=0.5):
         p = parts[name]
@@ -652,28 +689,40 @@ def jack_end(board, top):
             return None
         if isinstance(value, bool) or isinstance(value, (int, float)):
             return value
-        raise SystemExit(f"blocks: board.inside.measured.{key} reads {value!r}; tools/blocks.py draws a joint from true, false "
-                         "or a number of ohms. Tell senior-b what the key holds.")
+        if isinstance(value, str) and key in TEXT_OHMS:
+            return value
+        raise SystemExit(f"blocks: board.inside.measured.{key} reads {value!r}; tools/blocks.py draws a joint from true, false, "
+                         "a number of ohms, or for the keys that hold ohms as text, that text. Tell senior-b what the key holds.")
 
-    def trace(key, a, b, points, words, label=None, measured_key=None):
+    def ohms_of(key):
+        """The ohms of a beeped joint, as the text the board file holds, or None."""
+        text = measured.get(BEEP_OHMS.get(key, ""))
+        return text if isinstance(text, str) and text else None
+
+    def trace(key, a, b, points, words, label=None, measured_key=None, ohms_label=None):
         """A traced joint; a measured joint between the same two ends replaces the traced style."""
         basis = "traced"
         reading = joint(measured_key) if measured_key else None
         if reading is not None and reading is not False:
             basis = "measured"
         if traced.get(key):
-            lines.append(dict(points=points, basis=basis, words=words, a=a, b=b, key=key, reading=reading, measured_key=measured_key))
+            ohms = ohms_of(measured_key) if basis == "measured" else None
+            lines.append(dict(points=points, basis=basis, words=words, a=a, b=b, key=key, reading=reading, measured_key=measured_key, ohms=ohms))
             if label:
                 labels.append(label)
+            if ohms and ohms_label:
+                labels.append((ohms_label[0], ohms_label[1], ohms, ohms_label[2]))
 
     x10 = parts["jack10"]["x"] + parts["jack10"]["w"] / 2
     xma = parts["jackma"]["x"] + parts["jackma"]["w"] / 2
     trace("a_jack_to_fuse", "jack10", "fuse10", [at("jack10", "bottom"), at("fuse10", "top")],
           "the 10A jack's own tab to the copper under the right-hand clip of the fuse along the bottom edge",
-          (x10 + 9, P - 22, ["tab soldered under", "the right-hand clip"], "start"), measured_key="a_tab_to_fuse_clip")
+          (x10 + 9, P - 22, ["tab soldered under", "the right-hand clip"], "start"), measured_key="a_tab_to_fuse_clip",
+          ohms_label=(x10 - 9, P - 14, "end"))
     trace("ma_jack_to_fuse", "jackma", "fuse600", [at("jackma", "top"), at("fuse600", "bottom")],
           "the mAuA jack's tab, by a track, to the lower clip of the fuse that stands at the right edge",
-          (xma + 9, B + 127, "a track to the lower clip", "start"), measured_key="ma_tab_to_fuse_clip")
+          (xma + 9, B + 127, "a track to the lower clip", "start"), measured_key="ma_tab_to_fuse_clip",
+          ohms_label=(xma - 9, B + 127, "end"))
     wire = [at("fuse10", "left"), at("pad", "right")]
     trace("fuse_to_bare_wire", "fuse10", "pad", wire,
           "the copper under the left-hand clip of the fuse along the bottom edge, by a bare wire, to the pad between COM and mAuA",
@@ -684,12 +733,16 @@ def jack_end(board, top):
         reading = joint(key)
         if reading is None or reading is False:
             continue
+        ohms = ohms_of(key)
         if key == "ma_fuse_to_com_ohms":
             start = at("jackcom", "top", 0.3)
             end = at("fuse600", "top", 0.2)
             points = [start, (start[0], B + 38), (end[0], B + 38), end]
+            labels.append(((start[0] + end[0]) / 2, B + 33, reading, "middle"))
         elif key == "wire_end_to_com_tab":
             points = [(262, at("jackcom", "bottom")[1]), (262, at("pad", "top")[1])]
+            if ohms:
+                labels.append((272, at("pad", "top")[1] - 9, ohms, "start"))
         elif key == "spring_to_usb_shell":
             points = [at("usbshell", "bottom", 0.5), (at("usbshell", "bottom", 0.5)[0], at("spring", "top")[1])]
         elif key == "spring_to_shield":
@@ -698,20 +751,25 @@ def jack_end(board, top):
         elif key == "spring_to_scope_ground":
             x = at("scopeground", "top", 0.5)[0]
             points = [(x, at("spring", "bottom")[1]), at("scopeground", "top", 0.5)]
+        elif key == "spring_to_generator_ground":
+            points = [at("generatorground", "bottom", 0.5), (at("generatorground", "bottom", 0.5)[0], at("spring", "top")[1])]
         else:  # spring_to_com_tab
             start = at("spring", "left", 0.2)
             end = at("jackcom", "bottom", 0.1)
             points = [start, (676, start[1]), (676, P + pad_h + 28), (end[0], P + pad_h + 28), end]
-        lines.append(dict(points=points, basis="measured", words=words, a=a, b=b, key=None, reading=reading, measured_key=key))
+        lines.append(dict(points=points, basis="measured", words=words, a=a, b=b, key=None, reading=reading, measured_key=key, ohms=ohms))
     if traced.get("not_followed"):
-        stubs.append((at("fuse600", "top", 0.85), (at("fuse600", "top", 0.85)[0], parts["fuse600"]["y"] - 16), "the upper clip of the standing fuse"))
-        stubs.append((at("pad", "left", 0.5), (parts["pad"]["x"] - 22, at("pad", "left", 0.5)[1]), "the pad between COM and mAuA"))
+        # a place that a reading now answers is a measured line to COM, not an open end
+        if measured.get("ma_fuse_to_com_ohms") is None:
+            stubs.append((at("fuse600", "top", 0.85), (at("fuse600", "top", 0.85)[0], parts["fuse600"]["y"] - 16), "the upper clip of the standing fuse"))
+        if not beeped("wire_end_to_com_tab"):
+            stubs.append((at("pad", "left", 0.5), (parts["pad"]["x"] - 22, at("pad", "left", 0.5)[1]), "the pad between COM and mAuA"))
         stubs.append((at("jackvz", "bottom", 0.5), (at("jackvz", "bottom", 0.5)[0], J + parts["jackvz"]["h"] + 24), "the V\u03a9Hz jack's tab"))
         stubs.append((at("jackcom", "bottom", 0.35), (at("jackcom", "bottom", 0.35)[0], J + parts["jackcom"]["h"] + 24), "the COM jack's tab"))
     bottom = max(p["y"] + p["h"] for p in parts.values())
     if any(line["measured_key"] == "spring_to_com_tab" for line in lines if line.get("measured_key")):
         bottom = max(bottom, P + pad_h + 28)
-    notes = no_beep_notes(measured)
+    notes = foot_notes(measured)
     note_top = bottom + 26
     if notes:
         bottom = note_top + len(notes) * SMALL * 1.25 - 8
@@ -726,7 +784,7 @@ def legend_items(model):
     return [
         ("firmware", ["stated by the firmware's source; arrowheads show direction"]),
         ("traced", ["traced by eye on photographs; nothing measured"]),
-        ("measured", ["measured once with a second meter; a no beep draws no line" if any_measured else "measured once with a second meter (no reading yet)"]),
+        ("measured", ["measured with a second meter; a no beep draws no line" if any_measured else "measured with a second meter (no reading yet)"]),
         ("open", ["where the tracing stopped; nothing is claimed beyond it"]),
         ("solid-box", ["a part a source names by its type, or that we saw"]),
         ("dashed-box", ["a block the source names only by what it does"]),
@@ -823,8 +881,14 @@ def alt(board):
     band = model["band"]
     jack = []
     for item in band["lines"]:
-        style = {"traced": "traced on photographs, not measured", "measured": "measured once with a second meter"}[item["basis"]]
-        extra = "" if item.get("reading") in (None, True) else f", reading {item['reading']} ohms"
+        style = {"traced": "traced on photographs, not measured", "measured": "measured with a second meter on continuity"}[item["basis"]]
+        reading = item.get("reading")
+        if isinstance(reading, str):
+            extra = f", reading {reading}"
+        elif reading in (None, True):
+            extra = f", reading {item['ohms']}" if item.get("ohms") else ""
+        else:
+            extra = f", reading {reading} ohms"
         jack.append(f"{item['words']} ({style}{extra}).")
     stops = ", ".join(words for _, _, words in band["stubs"])
     if band["notes"]:
