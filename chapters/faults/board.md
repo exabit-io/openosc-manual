@@ -39,12 +39,14 @@ the upper clip of the fuse that stands at the right edge.
 To check each point, read the same two points on the good instrument. A point that reads the same on both is not the
 fault. A point that reads differently is the one to follow.
 
-| Points to read | Good instrument | Our instrument, seen once |
+| Points to read | Good instrument | Our instrument |
 | --- | --- | --- |
 | The cell holder's spring (the cell's minus) to the metal shell of the USB socket | Same beep or no beep | {{ 'beep' if board.inside.measured.spring_to_usb_shell is true else ('no beep' if board.inside.measured.spring_to_usb_shell is false else 'not measured') }} |
 | The spring to the soldered metal shield on the battery side | Same beep or no beep | {{ 'beep' if board.inside.measured.spring_to_shield is true else ('no beep' if board.inside.measured.spring_to_shield is false else 'not measured') }} |
 | The spring to the COM jack's own tab | Same beep or no beep | {{ 'beep' if board.inside.measured.spring_to_com_tab is true else ('no beep' if board.inside.measured.spring_to_com_tab is false else 'not measured') }} |
 | The spring to the oscilloscope sockets' ground (our note: "ground on BNC probes") | Same beep or no beep | {{ 'beep' if board.inside.measured.spring_to_scope_ground is sameas true else ('no beep' if board.inside.measured.spring_to_scope_ground is sameas false else 'not measured') }} |
+| The spring to the generator's ground terminal, on the outside of the case | Same beep or no beep | {{ 'beep' if board.inside.measured.spring_to_generator_ground is sameas true else ('no beep' if board.inside.measured.spring_to_generator_ground is sameas false else 'not measured') }} |
+| The USB socket's metal shell to the generator's ground terminal | Same beep or no beep | {{ 'beep' if board.inside.measured.usb_shell_to_generator_ground is sameas true else ('no beep' if board.inside.measured.usb_shell_to_generator_ground is sameas false else 'not measured') }} |
 | The spring to each meter jack's tab, all four | Same beep or no beep | {{ 'beep' if board.inside.measured.spring_to_jack_tabs is sameas true else ('no beep' if board.inside.measured.spring_to_jack_tabs is sameas false else 'not measured') }} |
 | The spring to the bare wire's upper end, between COM and mA | Same beep or no beep | {{ 'beep' if board.inside.measured.spring_to_wire_end is sameas true else ('no beep' if board.inside.measured.spring_to_wire_end is sameas false else 'not measured') }} |
 | The spring to each clip of both fuses, all four | Same beep or no beep | {{ 'beep' if board.inside.measured.spring_to_fuse_clips is sameas true else ('no beep' if board.inside.measured.spring_to_fuse_clips is sameas false else 'not measured') }} |
@@ -55,7 +57,7 @@ fault. A point that reads differently is the one to follow.
 | The mA jack's tab to the lower clip of the standing fuse | Same beep or no beep | {{ 'beep' if board.inside.measured.ma_tab_to_fuse_clip is true else ('no beep' if board.inside.measured.ma_tab_to_fuse_clip is false else 'not measured') }} |
 | The standing fuse's upper clip to the COM jack's tab, in ohms | The same figure, or near it | {{ board.inside.measured.ma_fuse_to_com_ohms if board.inside.measured.ma_fuse_to_com_ohms is not none else 'not measured' }} |
 
-A beep means that the resistance between the two tips is below the meter's threshold. It does not mean that the connection
+Our continuity readings were taken with the cell out{% if board.inside.measured.continuity_how %}, {{ board.inside.measured.continuity_how }}{% endif %}; the ohms rows read once. A beep means that the resistance between the two tips is below the meter's threshold. It does not mean that the connection
 is good, and no beep does not mean that it is broken ({{ ref("dmm-functions/continuity-diode", "Continuity") }}).
 
 ### The fuses

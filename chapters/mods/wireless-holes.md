@@ -9,7 +9,7 @@ Turn the board so that you look at the battery side, with the cell holder in vie
 
 {{ photo("wireless-holes-place", "The right edge of the battery side of one ZT-706S, board marked " ~ board.inside.board.revision ~ ". Mark 1 is to the left of the column of four holes.") }}
 
-{{ photo("wireless-holes", "The same place, closer. Marks 1 to 4 are level with the four holes, from the top. The names are in the box above them.") }}
+{{ photo("wireless-holes", "The same place, closer. Marks 1 to 4 are level with the four holes, from the top. The names are in the box above them." ~ (" On ours, the hole at mark " ~ m.ground_hole ~ " beeped to the cell's minus: ground." if m.ground_hole is not none else "")) }}
 
 ::: {.callout .jargon}
 A **plated hole** is a hole through the board with a thin metal lining, joined to a **track**: a strip of copper on the board that works as a wire. A wire put through the hole and soldered is joined to the track.
@@ -19,7 +19,7 @@ The names and the holes are in two boxes, and nothing on the board pairs them. B
 
 ### Which hole is ground
 
-**Ground** is the point that voltages on a board are measured from. On a board that runs from one cell it is usually the cell's minus; on ours, the readings below are what would confirm it.
+**Ground** is the point that voltages on a board are measured from. On a board that runs from one cell it is usually the cell's minus; on ours, the readings below show what is joined to it.
 
 {% if m.ground_hole is not none %}
 On ours, hole {{ m.ground_hole }} from the top is joined to it{% if m.ground_hole == 4 %}, the hole that the order of the print gives to GND{% else %}, which is not the hole that the order of the print gives to GND{% endif %}.
