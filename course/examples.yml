@@ -135,7 +135,9 @@ examples:
   coil-step:       {kind: coil_step, parts: {V: bt-9v, L: l-1m, R: r-1k, A: r-10k, B: r-47k, C: c-10n}, drop: 1.7, rating: 0.25}
   # switching/opamp: practice/opamp's stage. gbw, gbw_b: parts.yml u-opamp (typical); aol_min: ds-lm358 aol (25 V/mV
   # at least); sr: ds-lm358 sr (0.3 V/µs typical); ch1_pp: practice/opamp's input height; tol: the kit's 1 % resistors.
-  feedback:        {kind: feedback, parts: {A: r-10k, B: r-100k}, gbw: 7.0e+5, gbw_b: 1.2e+6, aol_min: 25000, sr: 3.0e+5, ch1_pp: 0.05, f_high: 3.0e+5, tol: 0.01}
+  # f_high: a sine the ZT-703S makes in both its profiles (generator/waveforms: 344 kHz, and 223.2 kHz in 200/100)
+  # and the ZT-706S makes at the low amplitude used (generator/level-module).
+  feedback:        {kind: feedback, parts: {A: r-10k, B: r-100k}, gbw: 7.0e+5, gbw_b: 1.2e+6, aol_min: 25000, sr: 3.0e+5, ch1_pp: 0.05, f_high: 2.0e+5, tol: 0.01}
   # switching/attenuator: a 1 MΩ over 100 kΩ divider across the battery.
   attenuator-divider: {kind: divider_out, parts: {V: bt-9v, T: r-1m, B: r-100k}}
   # switching/attenuator: probe_x10 is the probe's input resistance at X10 (its leaflet: board.probe.input_resistance,
