@@ -81,7 +81,7 @@ parts:
             brief: Why measuring current is the easiest way to blow a fuse or worse, the rule (move the red lead back to V when you finish), and what the screen's jack hint is for.
             sources: [wiki:Multimeter, zoyi:current, src:src/application/instruments/meter_keys.cpp, src:include/openosc/measurement/dmm/terminals.hpp]
             open:
-              - "The ratings of the fuses are not stated by any source."
+              - "ZT-706S: the fuse markings were read on one instrument (board.inside.fuses); which fuse sits behind which jack was traced on photographs and not confirmed; no source gives their breaking capacity or speed, and the manufacturer's manual gives no rating. ZT-703S: no source gives any fuse rating."
               - "No screenshot of the milliamp screen (COM+mA): the emulator's F4 always selects millivolts."
           - id: battery
             title: Battery and charging

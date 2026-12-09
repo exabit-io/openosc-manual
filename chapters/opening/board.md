@@ -59,8 +59,8 @@ On the instrument photographed for this manual, the clear window and its frame f
 
 ### Put it back
 
-The photographs show where each loose part sits, not the order in which they go back. The steps below give the keypad
-and the window first because they lie in the front half under the board; for the other parts, see above.
+The photographs show where each loose part sits, not the order in which they go back. The steps below put the keypad
+and the window in first, because both sit in the front half itself; for the other parts, see above.
 
 1. Put the rubber keypad in the front half, below the window opening, the same way round as it came out.
 2. Put the clear window and its frame into the top opening of the front half. The orientation holes point towards {{ case.window_frame_holes_toward }}. The frame lies flat.

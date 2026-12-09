@@ -89,7 +89,8 @@ With the back closed and the screws in:
    ({{ ref("tour/power", "Switching on and off") }}).
 2. If it does not switch on, do not connect the USB cable. Open the back in the order of
    {{ ref("opening/cell", "Take the cell out") }}, from its first step to the one that opens the back, and check which way
-   round the cell lies.
+   round the cell lies. If it lies the right way round, close the back again: a new cell may simply be empty, so connect
+   the USB cable, charge it, and switch on again.
 3. If it does switch on, connect the USB cable, and check that the indicator shows charging
    ({{ ref("safety/battery", "Battery and charging") }}).
 
