@@ -192,7 +192,17 @@ def superposition_node(v, entry):
     return {"steady": eng(steady, "V"), "gain": f"{gain:.3f}", "vpp_gen": eng(entry["vpp"], "V"),
             "vpp_node": eng(vpp, "V"), "top": eng(steady + vpp / 2, "V"), "bottom": eng(steady - vpp / 2, "V"),
             "freq": eng(f, "Hz"), "x_c": eng(abs(z_c), "Ω"), "r_parallel": eng(rp, "Ω"),
-            "volts": eng(v["V"], "V"), "ohms": eng(r1, "Ω"), "farads": eng(c, "F")}
+            "volts": eng(v["V"], "V"), "ohms": eng(r1, "Ω"), "farads": eng(c, "F"),
+            # The current that sets C1's charge flows through the generator's output (project lead's ruling). Its
+            # bound, for both directions: the node's steady voltage across R2. Charging (battery on, C1 empty, the
+            # generator's lead clipped on): through R2 and the divider behind it, R1 in parallel with R3. Emptying
+            # (battery off, C1 charged, the lead clipped on): through R2 and R3. The generator's own resistance is
+            # not counted (not established), so each figure is the most it can be.
+            "bound": eng(steady / r2, "A"),
+            "charge_peak": eng(steady / (r2 + rp), "A"), "charge_tau": eng((r2 + rp) * c, "s"),
+            "charge_five": eng(5 * (r2 + rp) * c, "s"),
+            "empty_peak": eng(steady / (r2 + r3), "A"), "empty_tau": eng((r2 + r3) * c, "s"),
+            "empty_five": eng(5 * (r2 + r3) * c, "s")}
 
 
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
