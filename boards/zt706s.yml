@@ -234,6 +234,10 @@ inside:
     # Our note: the frame that holds the clear window has locating holes, and they point to the bottom of
     # the instrument (toward the jacks). Some of the photographs show it the other way round.
     window_frame_holes_toward: "the meter jacks"
+    # Our answer of 2026-12-09 to "the small black slotted part beside the rubber cover is the insert of the
+    # USB/GEN opening": "yes". It is mark 10 of the picture inside-parts-laid-out and the middle part of
+    # small-case-parts. How it sits in the opening was not asked and is not recorded.
+    slotted_part: "the insert of the opening for the USB socket and the generator terminals"
   cell:
     count: 1
     size: "18650"
@@ -256,9 +260,18 @@ inside:
     capacity_measured: false                     # 3400 mAh is the print on the sleeve; we have not measured it
     protection_known: false                      # whether a protection circuit sits under the sleeve: not known
     full_charge_v: null                          # the cell's voltage straight after a full charge: not measured yet
+    # Read once on 2026-12-09 with a second meter across the cell, out of the instrument. How full the cell was
+    # at that moment is not known, so this is NOT the end of a charge and says nothing about the charger.
+    rest_v_seen: "4.1228 V"
+    rest_v_seen_state: "out of the instrument, and we do not know how full it was"
     # Between the wiki's two nominal charge voltages (4.20 V and 4.35 V): a cell just off a 4.20 V charger reads a
     # little under 4.20 V, so a reading above this says the other kind. Our choice of a dividing line, not a source's.
     charger_kind_threshold: "4.25 V"
+  # The display's flat cable. 2026-12-09, our note: "I tried pushing and pulling on the edge connector and nothing
+  # moves... I didn't want to use excessive force". No photograph shows how the cable is held.
+  display_cable:
+    released: false                              # we did not get it out of the board, and did not force it
+    how_held: null                               # a latch, solder or glue: not established
   # The two fuses, each in a pair of clips on the battery side of the board, beside the meter jacks.
   # Where each one sits was traced on the photographs from the copper between the jacks and the clips.
   fuses:
@@ -267,6 +280,7 @@ inside:
       maker_marking: "BFC"
       approval_mark: "the UL recognized-component mark for Canada and the US"
       body: "white ceramic"
+      resistance_seen: "about 0.05 Ω"
       place: "lying along the bottom edge of the board, below the mA jack"
     ma_jack:
       marking: "600mA 250V"
@@ -274,13 +288,19 @@ inside:
       maker_marking_part: "FC"
       approval_mark: "the UL recognized-component mark for Canada and the US"
       body: "white ceramic"
+      resistance_seen: "about 0.30 Ω"
       place: "standing along the right edge of the board, above the 10A jack"
     place_checked: true                          # our note of 2026-12-09: "The bottom edge fuse is 10 A."
     # Our note of the same day: "No other markings on the fuses other than what is already in the photographs."
     no_other_marking_seen: true
-    # Read on photograph 4015 against the cell (68 mm), both fuses: 19 to 20 mm long, 4.5 to 5 mm across the body.
-    size_mm: "about 20 mm long and 5 mm across"
-    size_read: "on a photograph, against the cell; not with a ruler"
+    # 2026-12-09: one fuse out of its clips, laid on a scale rule divided in sixteenths of an inch: from the
+    # 6 in mark to just over 6 3/4 in, which is 20 mm, and 3/16 in (5 mm) across. Our photograph 4167 of the
+    # board has the same rule beside the standing fuse and a tape measure below the lying one: both read the same.
+    size_mm: "20 mm long and 5 mm across"
+    size_read: "measured with a rule, one fuse out of its clips"
+    # Read once each on 2026-12-09 with a second meter on ohms: "about 0.05 ohm" and "about 0.30 ohm". Not noted:
+    # whether the fuse was in its clips, and what the meter's two leads read when they touch each other.
+    resistance_read: "once each, with a second meter; what that meter's leads read by themselves was not noted"
     size_name: "5 × 20 mm"                       # the name catalogues give that size
     speed_marking: null                          # no letter for the speed was read on either cap; the back says QUICK ACTING
     breaking_capacity: null                      # not marked where the photographs show the caps: unknown
@@ -314,6 +334,21 @@ inside:
       # The ground is that this firmware runs on the board at all. The json names the 100-lead variant.
       known_from: "the firmware that runs on this board is built for an STM32H7B0 with a 25 MHz crystal; the instrument does not read out what the chip is"
       photo: 4086
+      # Lead 1, 2026-12-09. Three marks at one corner. A white dot is printed on the board just outside it and a
+      # small round dent is in the face of the package just inside it: both are on 4086 (the corner at the top
+      # right there) and we saw both again on the instrument. That corner of the package is also cut off: seen on
+      # the instrument, not clear on a photograph. The can marked 25.000 MHZ lies beside the middle of the row of
+      # leads that starts at that corner, and ST's table (DS13196 Rev 7, Table 7) puts the crystal on leads 12
+      # and 13: a place that agrees, not a track that was followed. No lead was confirmed by a measurement.
+      lead1_marks:
+        - "a white dot printed on the board just outside one corner of the package"
+        - "a small round dent in the face of the package at the same corner"
+        - "that corner of the package is cut off"
+      lead1_where: "at the marked corner, the first lead of the row that faces the can marked 25.000 MHZ"
+      lead1_count: "along that row away from the marked corner, then on around the package, anticlockwise as you look down on it"
+      lead1_not: "a larger, shallower round mark in the face of the package at the opposite corner"
+      lead1_agrees: "the can marked 25.000 MHZ lies beside the middle of that first row, where the data sheet has the crystal's leads, 12 and 13"
+      lead1_measured: false                      # no lead was tied to a pad or a hole with a meter
     - {id: crystal-25, marking: "25.000 MHZ", side: display, where: "a small metal can beside the large square part with no marking", what: "a crystal for 25 MHz", known_from: "its shape and its marking", photo: 4086}
     - id: meter-chip
       marking: "DTM0660L"
