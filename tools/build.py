@@ -136,6 +136,16 @@ def run(command, **kwargs):
         fail(f"{command[0]} failed with status {error.returncode}")
 
 
+def wiki_date():
+    """The day of the wiki's pinned commit (openosc.lock, "wiki"), as "7 December 2026": a section that reports what the
+    project's wiki says of a thing's state prints it as the date of that word, never typed."""
+    commit = openosc.lock().get("wiki")
+    day = subprocess.run(["git", "-C", str(openosc.wiki()), "log", "-1", "--format=%cs", commit],
+                         check=True, capture_output=True, text=True).stdout.strip()
+    day = datetime.date.fromisoformat(day)
+    return f"{day.day} {day:%B %Y}"
+
+
 def source_date():
     """The date printed in the manual: SOURCE_DATE_EPOCH, else the later of this repository's and the
     firmware's commit dates, so a rebuild of the same two commits is identical."""
@@ -255,6 +265,7 @@ class Book:
         self.context = {
             "board": self.board, "other_boards": others, "version": self.version,
             "date": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).strftime("%B %Y"),
+            "wiki_date": wiki_date(),
             # For the notice page and for any section that has to say it: the release as its author published it.
             "prerelease": bool(openosc.lock().get("prerelease")),
             # The edition as the cover prints it and the files carry it (editions.yml), and where a reader can
