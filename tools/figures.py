@@ -1716,11 +1716,11 @@ def crystal_oscillator(ex):
     return _schematic(build)[0]
 
 
-def _two_traces(w, h, left, pw, top1, ph1, top2, ph2, span, f1, lo1, hi1, f2, lo2, hi2, c1, c2, name1, name2, xunit_step, note):
+def _two_traces(w, h, left, pw, top1, ph1, top2, ph2, span, f1, lo1, hi1, f2, lo2, hi2, c1, c2, name1, name2, xunit_step, note, ticks1=True):
     """Two channels on one time axis, each on its own scale, as the oscilloscope shows them."""
     body = _plot_axes(left, top2, pw, ph2, span, lo2, hi2, xunit_step, (hi2 - lo2) / 2, "s", "V")
     body += [line(left, top1 + ph1, left + pw, top1 + ph1, RULE, 1), line(left, top1, left, top1 + ph1)]
-    for v in (lo1, (lo1 + hi1) / 2, hi1):
+    for v in ((lo1, (lo1 + hi1) / 2, hi1) if ticks1 else ()):
         y = top1 + ph1 * (1 - (v - lo1) / (hi1 - lo1))
         body += [line(left - 5, y, left, y), text(left - 8, y + 4, eng(v, "V"), size=9.5, anchor="end")]
     for f, lo, hi, top, ph, col in ((f1, lo1, hi1, top1, ph1, c1), (f2, lo2, hi2, top2, ph2, c2)):
@@ -1829,9 +1829,10 @@ def oneshot_trace(ex):
     outp = lambda tt: vs - 1.7 if t0 <= tt <= t0 + tw else 0.0
     w, h = 600, 330
     body = _two_traces(w, h, 70, 500, 30, 100, 160, 130, span, outp, 0, 9, cap, 0, 9, RED, BLUE,
-                       "the output", "the capacitor, up to two thirds", 0.1, "expected, from the kit's values, not measured")
+                       "the output (no scale)", "the capacitor, up to two thirds", 0.1,
+                       "expected, from the kit's values, not measured", ticks1=False)
     x0 = 70 + 500 * t0 / span
-    body += [line(x0, 30, x0, 290, MUTED, 1, "3 3"), text(x0, 302, "the button", size=9.5, fill=MUTED), text(70 + 250, h - 6 + 20, "", size=1)]
+    body += [line(x0, 30, x0, 290, MUTED, 1, "3 3"), text(x0 + 4, 148, "the button", size=9.5, anchor="start", fill=MUTED)]
     return frame(w, h + 14, body)
 
 
@@ -1872,12 +1873,13 @@ def tank_ring(ex):
     res = 1 / (2 * math.pi * math.sqrt(l * c))
     span = 8 / res
     dt = span / 4000
-    vc, il, pts = 0.0, 0.0, []
-    for k in range(4001):
-        vin = 1.0
-        dv = ((vin - vc) / r1 - il) / c
-        di = (vc - wire * il) / l
-        vc += dv * dt; il += di * dt
+    def deriv(vc, il, vin=1.0):
+        return ((vin - vc) / r1 - il) / c, (vc - wire * il) / l
+    vc, il, pts = 0.0, 0.0, [(0.0, 0.0)]
+    for k in range(1, 4001):  # fourth-order Runge-Kutta, so "worked by stepping" is as exact as the drawing needs
+        a1 = deriv(vc, il); a2 = deriv(vc + a1[0] * dt / 2, il + a1[1] * dt / 2)
+        a3 = deriv(vc + a2[0] * dt / 2, il + a2[1] * dt / 2); a4 = deriv(vc + a3[0] * dt, il + a3[1] * dt)
+        vc += dt / 6 * (a1[0] + 2 * a2[0] + 2 * a3[0] + a4[0]); il += dt / 6 * (a1[1] + 2 * a2[1] + 2 * a3[1] + a4[1])
         pts.append((k * dt, vc))
     vmax = max(abs(v) for _, v in pts) * 1.15
     w, h, left, top, pw, ph = 600, 280, 50, 30, 520, 200
