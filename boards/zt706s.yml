@@ -248,7 +248,10 @@ inside:
   # is printed on the part. `what` is there only where something says what the part is, and `known_from`
   # says what: a row without `what` prints as "not established". `photo` is the owner's photograph the
   # marking was read on (for checking, not printed). `where` describes by look and by neighbouring markings
-  # and never names what a neighbour is. Rule R25a: `what` may rest on "its shape and its marking" only for
+  # and never names what a neighbour is. Left, right, above and below are for the board seen from the back
+  # with the oscilloscope sockets at the top and the meter jacks at the bottom, as in the picture
+  # inside-board-in-place (the owner's 4015). Several close-up photographs are the other way up: a place is
+  # checked on 4015, not on the close-up the marking was read on. Rule R25a: `what` may rest on "its shape and its marking" only for
   # a kind that the form shows and a value code that any parts catalogue explains (a crystal, a coil, a
   # resistor network, a relay with its type printed). A code that several different parts carry (S4,
   # A2SHB, A5SHB, 431) stays without `what`. The editors' full reading adds rows; a marking that
@@ -269,20 +272,20 @@ inside:
     - id: meter-chip
       marking: "DTM0660L"
       side: battery
-      where: "left of the cell, beside a metal can marked 4.000"
+      where: "left of the cell, below a metal can marked 4.000"
       what: "the multimeter's controller"
       # include/openosc/board/capabilities.hpp: "the board's DMM controller (DTM0660)"
       known_from: "the firmware's source names the meter's controller DTM0660"
       photo: 4029
     # The can carries the figure alone, no unit: the text does not add one.
-    - {id: crystal-4, marking: "4.000", side: battery, where: "a metal can beside the part marked DTM0660L", what: "a crystal", known_from: "its shape and its marking", photo: 4029}
-    - {id: rs3112a, marking: "RS3112A", side: battery, where: "beside the metal can marked 4.000", photo: 4029}
-    - {id: he24c02, marking: "HE24C02", side: battery, where: "below the part marked RS3112A", photo: 4029}
+    - {id: crystal-4, marking: "4.000", side: battery, where: "a metal can above the part marked DTM0660L", what: "a crystal", known_from: "its shape and its marking", photo: 4029}
+    - {id: rs3112a, marking: "RS3112A", side: battery, where: "left of the metal can marked 4.000", photo: 4029}
+    - {id: he24c02, marking: "HE24C02", side: battery, where: "above the part marked RS3112A, beside the black screw at the left edge", photo: 4029}
     - {id: relay, marking: "OMRON G6KU-2F-Y 2.4 VDC", side: battery, where: "between the VΩHz jack and the cell holder", what: "a relay", known_from: "its marking: a maker's name and type", photo: 4028}
     - id: charger
       marking: "4086B"                           # 8 leads, with its maker's mark and "2503"
       side: battery
-      where: "left of the cell, beside a part marked 4R7"
+      where: "left of the cell, above a part marked 4R7"
       # wiki: Mod-Battery-Charger (it calls itself work in progress) lists two charger parts: "ME4086BSPG
       # (ME4086B) | ESOP-8 | 4.35 V" and "ME4086ASPG (ME4086A) | ESOP-8 | 4.20 V", and says: "A Li-ion cell
       # specified for 4.20 V requires a charger with a matching regulation voltage." It does not say which
@@ -292,11 +295,12 @@ inside:
       wiki_other_part: "ME4086A"
       wiki_other_charge_voltage: "4.20 V"
       photo: 4031
-    - {id: 4r7, marking: "4R7", side: battery, where: "beside the part marked 4086B, beside the part marked VPT 85BB-02A, and near the USB socket", count: 3, what: "a coil; 4R7 is the usual code for 4.7 µH", known_from: "its shape and its marking", photo: 4031}
-    - {id: ss34, marking: "SS34", side: battery, where: "below the part marked 4086B", photo: 4031}
+    - {id: 4r7, marking: "4R7", side: battery, where: "below the part marked 4086B, below the part marked VPT 85BB-02A, and near the USB socket", count: 3, what: "a coil; 4R7 is the usual code for 4.7 µH", known_from: "its shape and its marking", photo: 4031}
+    - {id: ss34, marking: "SS34", side: battery, where: "above and to the left of the part marked 4086B", photo: 4031}
     - {id: s4, marking: "S4", side: battery, where: "beside the parts marked 4R7", photo: 4031}
-    - {id: a2shb, marking: "A2SHB", side: battery, where: "right of the part marked 4086B", photo: 4031}
-    - {id: a5shb, marking: "A5SHB", side: battery, where: "right of the part marked 4086B", count: 3, photo: 4031}
+    - {id: a2shb, marking: "A2SHB", side: battery, where: "left of the part marked 4086B", photo: 4031}
+    # How many, and where the others are, comes with the editors' reading (LEDGER): no count until then.
+    - {id: a5shb, marking: "A5SHB", side: battery, where: "left of the part marked 4086B", photo: 4031}
     - {id: vpt, marking: "VPT 85BB-02A", side: battery, where: "right of the cell, at the edge of the board", photo: 4043}
     - id: chip-by-tx-rx
       marking: "AG32VF303KCU6"
@@ -307,7 +311,7 @@ inside:
     - {id: networks, marking: "202, 102 and 0", side: display, where: "six small parts with four terminals on each long side, in two rows below the part marked AG32VF303KCU6", count: 6, what: "resistor networks; 202 is the usual code for 2 kΩ, 102 for 1 kΩ, and 0 for a plain link", known_from: "their shape and their marking", photo: 4089}
     - {id: display-cable, marking: "XX035009SBI0 V2", side: display, where: "on the display's flat cable", photo: 4096}
   not_read:
-    - {leads: 8, side: battery, where: "below the part marked VPT 85BB-02A", read: "ends in 122U31, over 2433TC and WA591", photo: 4042}
+    - {leads: 8, side: battery, where: "left of the part marked VPT 85BB-02A", read: "ends in 122U31, over 2433TC and WA591", photo: 4042}
   unmarked:                                      # blank on top; with the unmarked processor these are the owner's four
     - {leads: 8,  side: battery, where: "beside the board revision V2.7", photo: 4037}
     - {leads: 16, side: battery, where: "beside the pads marked TMS TCK VIN GND", photo: 4038}
