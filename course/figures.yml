@@ -47,3 +47,18 @@ figures:
   wave-numbers: {alt: "A sine wave with dashed lines at its highest and lowest points, its peak and its peak to peak marked, a dotted line at its RMS level, and one period marked along the top. Drawn from its formula."}
   pulse-numbers: {alt: "A train of rectangular pulses with sloped edges. One pulse has its width marked, one period is marked below, and its rising edge has dashed lines at a tenth and nine tenths of its height for the rise time."}
   superposition: {alt: "A 9 V battery feeds node N through a 10 kΩ resistor R1, and a 10 kΩ resistor R3 goes from N to ground. The generator's signal, also on channel 1, feeds N through a 100 nF capacitor C1 and a 10 kΩ resistor R2. Channel 2 and the meter's red lead are on N; the ground clips, the generator's ground and the meter's black lead are on ground."}
+  pn-junction: {alt: "A block of p-type silicon meeting a block of n-type silicon at a dashed line, the junction. An arrow below shows current passing from p to n when p is the more positive."}
+  diode-pair: {alt: "A diode with two leads and a band near one end, the cathode, the other end the anode, beside the diode's symbol with anode and cathode named."}
+  diode-curve: {alt: "A graph of a diode's current against its voltage: almost no current until a few tenths of a volt, then a steep rise. A marked point shows the kit's 1N4148 at its stated forward voltage. The curve is the shape of the diode equation through that point."}
+  diode-kinds: {alt: "The symbols of a signal or rectifier diode, a Schottky diode, a Zener diode, an LED and a photodiode, each named."}
+  led-pair: {alt: "A 5 mm LED with a longer leg for plus and a flat side on its rim for minus, beside the LED's symbol."}
+  light-sensing-pair: {alt: "A photodiode and a three-leg infrared receiver, drawn, beside the symbols of a photodiode and a phototransistor."}
+  bjt-pair: {alt: "A transistor in a TO-92 case, flat face towards you, its legs named E, B and C as for the 2N3904, beside the symbols of an NPN and a PNP transistor."}
+  bjt-junctions: {alt: "An NPN transistor drawn as two diodes: from the base, one diode points to the collector and one to the emitter."}
+  fet-pair: {alt: "A 2N7000 in a TO-92 case, flat face towards you, its legs named S, G and D, beside the symbol of an N-channel MOSFET."}
+  fet-switch: {alt: "A 9 V battery feeding a 1 kΩ resistor and a red LED down to the drain of a 2N7000; its source goes to the battery's minus side, and its gate goes through a 100 kΩ resistor to an open circle marked gate, to plus or to minus."}
+  chip-cutaway: {alt: "A chip's case drawn cut open: a small square die in the middle, fine bond wires from the die out to the leads on both sides. Not to scale."}
+  package-kinds: {alt: "Outlines of five packages, not to scale: a DIP-8 with leads through holes, a SOIC-8 with short leads on the surface, a tiny SOT-23 with three leads, a TO-92 with three legs, and a square package with leads on all four sides."}
+  pin-count: {alt: "A DIP-8 from above with a notch and a dot at one end, its leads numbered 1 to 4 along the bottom and 5 to 8 back along the top, anticlockwise; and a square four-sided package with a marked corner, lead 1 beside it, counted anticlockwise."}
+  io-kinds: {alt: "Three panels drawn with switches and resistors: a push-pull output that can join the output to plus or to ground; an open-drain output that can only join it to ground, with a pull-up resistor to plus; and an input with a pull-down resistor to ground."}
+  datasheet-anatomy: {alt: "A page drawn as seven labelled boxes, top to bottom: title and part numbers; pin table and package; absolute maximum ratings; recommended operating conditions; electrical characteristics; typical curves; package drawing."}

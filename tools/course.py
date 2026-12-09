@@ -90,9 +90,13 @@ def ppm(v, entry):
 def part(v, entry):
     """A part of the kit as circuits/parts.yml gives it: its value with its unit, and its wire resistance where the
     catalogue gives one (a typical figure, said so there)."""
-    found = {"value": eng(v["X"], entry["unit"])}
+    found = {"value": eng(v["X"], entry["unit"])} if "X" in v else {}
     if "X_resistance" in v:
         found["resistance"] = eng(v["X_resistance"], "Ω")
+    if "X_forward" in v:  # a diode's or an LED's stated forward voltage (circuits/parts.yml: `forward`)
+        found["forward"] = eng(v["X_forward"], "V")
+    if "X_forward_low" in v:
+        found["forward_low"] = eng(v["X_forward_low"], "V")
     return found
 
 
@@ -222,9 +226,11 @@ def load(parts):
         for letter, name in entry.get("parts", {}).items():
             if name not in parts:
                 raise SystemExit(f"course: {ident}: {letter} is {name!r}, which is not in circuits/parts.yml")
-            values[letter] = parts[name]["value"]
-            if "resistance" in parts[name]:
-                values[f"{letter}_resistance"] = parts[name]["resistance"]
+            if "value" in parts[name]:
+                values[letter] = parts[name]["value"]
+            for extra in ("resistance", "forward", "forward_low"):
+                if extra in parts[name]:
+                    values[f"{letter}_{extra}"] = parts[name][extra]
         found[ident] = KINDS[entry["kind"]](values, entry)
     return found
 

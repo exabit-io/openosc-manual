@@ -73,3 +73,8 @@ examples:
   # Illustrations, said so in the questions: a sine of 2 V peak at 500 Hz; a square from 0 V to 5 V at 10 % duty.
   q-wave:          {kind: wave, peak: 2.0, frequency: 500}
   q-duty:          {kind: wave, peak: 5.0, duty: 0.1, frequency: 1000}
+  # Edition C: the kit's diodes and LED by their stated forward voltages (circuits/parts.yml, typical figures from the
+  # makers' data sheets, as its header says).
+  diode-1n4148:    {kind: part, parts: {X: d-signal}}
+  diode-1n5817:    {kind: part, parts: {X: d-schottky}}
+  led-red:         {kind: part, parts: {X: led-red}}

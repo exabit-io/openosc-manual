@@ -983,6 +983,294 @@ def superposition_fig(ex):
 DRAWINGS["superposition"] = superposition_fig
 
 
+# ---- edition C --------------------------------------------------------------------------------------------
+
+def pn_junction(ex):
+    w, h = 600, 200
+    body = [f'<rect x="80" y="50" width="220" height="90" fill="#f3d9d0" stroke="{INK}" stroke-width="1.2"/>',
+            f'<rect x="300" y="50" width="220" height="90" fill="#d6e3f3" stroke="{INK}" stroke-width="1.2"/>',
+            line(300, 40, 300, 150, RED, 2, "5 3"), text(300, 32, "the junction", size=10.5, fill=RED),
+            text(190, 100, "p: the silicon has holes,", size=10.5), text(190, 116, "places an electron can go", size=10.5),
+            text(410, 100, "n: the silicon has", size=10.5), text(410, 116, "spare electrons", size=10.5),
+            path([(110, 172), (490, 172)], INK, 1.6), f'<path d="M490,172 l-10,-5 v10 z" fill="{INK}"/>',
+            text(300, 192, "current passes this way, from p to n, when p is the more positive", size=10.5),
+            text(60, 100, "+", size=16, weight=700), text(540, 100, "−", size=16, weight=700)]
+    return frame(w, h, body)
+
+
+def _diode_look(x, y, band=True, body="#1b1b1b", length=90):
+    out = [line(x, y + 20, x + 30, y + 20, MUTED, 2.5), line(x + 30 + length, y + 20, x + 60 + length, y + 20, MUTED, 2.5),
+           f'<rect x="{x + 30}" y="{y + 10}" width="{length}" height="20" rx="4" fill="{body}" stroke="{INK}"/>']
+    if band:
+        out.append(f'<rect x="{x + 30 + length - 16}" y="{y + 10}" width="8" height="20" fill="#c9ced6"/>')
+    return out
+
+
+def diode_pair(ex):
+    def look(x, y):
+        out = _diode_look(x, y + 40)
+        out += [text(x + 20, y + 90, "anode", size=9.5), text(x + 130, y + 90, "cathode, the band", size=9.5)]
+        return out
+    return _pair([(look, 160, "a diode with its band")],
+                 [(lambda d, elm, c: d.add(elm.Diode().right().label("anode", "left").label("cathode", "right")), "diode")])
+
+
+def diode_curve(ex):
+    """The shape of the diode equation, I = Is × (e^(V / (n × Vt)) − 1), drawn through the one point the kit's
+    data gives for the 1N4148 (`forward` at about a tenth of a milliampere, circuits/parts.yml). n is taken as 2:
+    an assumption, so the curve shows the shape, and only the marked point is stated."""
+    parts = _parts_values()
+    vf = parts["d-signal"]["forward"]
+    i_point, n, vt = 1.0e-4, 2.0, 0.02585
+    i_s = i_point / (math.exp(vf / (n * vt)) - 1)
+    vmax, imax = 0.8, 1.0e-3
+    w, h, left, top, pw, ph = 560, 300, 80, 20, 430, 220
+    body = [line(left, top + ph, left + pw, top + ph), line(left, top, left, top + ph)]
+    for k in range(0, 5):
+        x = left + pw * k / 4
+        body.append(line(x, top + ph, x, top + ph + 5))
+        body.append(text(x, top + ph + 18, eng(vmax * k / 4, "V"), size=10))
+    for k in range(0, 3):
+        y = top + ph * (1 - k / 2)
+        body.append(line(left - 5, y, left, y))
+        body.append(text(left - 8, y + 4, eng(imax * k / 2, "A"), size=10, anchor="end"))
+    pts = []
+    for i in range(0, 401):
+        v = vmax * i / 400
+        cur = i_s * (math.exp(v / (n * vt)) - 1)
+        if cur > imax:
+            break
+        pts.append((left + pw * v / vmax, top + ph * (1 - cur / imax)))
+    body.append(path(pts, BLUE, 2.2))
+    px, py = left + pw * vf / vmax, top + ph * (1 - i_point / imax)
+    body.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="{RED}"/>')
+    body.append(text(px - 8, py - 10, f"stated: {eng(vf, 'V')} at {eng(i_point, 'A')}", size=10, anchor="end", fill=RED))
+    body.append(text(left + pw / 2, h - 8, "voltage from anode to cathode", size=10.5))
+    body.append(vertical(18, top + ph / 2, "current"))
+    body.append(text(left + 10, top + 14, "the shape of the diode equation, through the one stated point", size=10,
+                     anchor="start", fill=MUTED))
+    return frame(w, h, body)
+
+
+def diode_kinds(ex):
+    import circuits as c
+
+    def sym(maker, name):
+        return (lambda d, elm, cc: d.add(maker(elm).right()), name)
+    return _pair([], [sym(lambda e: e.Diode(), "signal or rectifier"), sym(lambda e: e.Schottky(), "Schottky"),
+                      sym(lambda e: e.Zener(), "Zener"), sym(lambda e: e.LED(), "LED"),
+                      sym(lambda e: e.Photodiode(), "photodiode")], width=700)
+
+
+def led_pair(ex):
+    def look(x, y):
+        return [f'<path d="M{x + 30},{y + 70} v-40 a20,20 0 0 1 40,0 v40 z" fill="#e53935" fill-opacity="0.8" stroke="{INK}"/>',
+                f'<rect x="{x + 26}" y="{y + 66}" width="48" height="6" fill="#e53935" stroke="{INK}"/>',
+                line(x + 40, y + 72, x + 40, y + 140, MUTED, 2.5), line(x + 60, y + 72, x + 60, y + 125, MUTED, 2.5),
+                text(x + 40, y + 154, "longer: +", size=9), text(x + 72, y + 140, "flat side: −", size=9, anchor="start")]
+    return _pair([(look, 130, "a 5 mm LED")], [(lambda d, elm, c: d.add(elm.LED().right()), "LED")])
+
+
+def light_sensing_pair(ex):
+    def photodiode(x, y):
+        return _diode_look(x, y + 50, band=True, body="#cfd8e3", length=60)
+
+    def receiver(x, y):
+        return [f'<rect x="{x + 10}" y="{y + 20}" width="60" height="70" rx="6" fill="#1b1b1b" stroke="{INK}"/>',
+                f'<circle cx="{x + 40}" cy="{y + 50}" r="16" fill="#3b4656" stroke="{INK}"/>',
+                line(x + 22, y + 90, x + 22, y + 140, MUTED, 2.5), line(x + 40, y + 90, x + 40, y + 140, MUTED, 2.5),
+                line(x + 58, y + 90, x + 58, y + 140, MUTED, 2.5)]
+    return _pair([(photodiode, 150, "a photodiode"), (receiver, 80, "an infrared receiver")],
+                 [(lambda d, elm, c: d.add(elm.Photodiode().right()), "photodiode"),
+                  (lambda d, elm, c: d.add(elm.BjtNpn(circle=True).label("light", "left")), "phototransistor")], width=700)
+
+
+def _to92(x, y, legs):
+    out = [f'<path d="M{x + 10},{y + 70} v-40 a30,30 0 0 1 60,0 v40 z" fill="#1b1b1b" stroke="{INK}"/>',
+           text(x + 40, y + 55, "flat face", size=8.5, fill="#ffffff")]
+    for k, name in enumerate(legs):
+        lx = x + 20 + k * 20
+        out += [line(lx, y + 70, lx, y + 130, MUTED, 2.5), text(lx, y + 146, name, size=10)]
+    return out
+
+
+def bjt_pair(ex):
+    return _pair([(lambda x, y: _to92(x, y, ["E", "B", "C"]), 90, "2N3904, flat face to you")],
+                 [(lambda d, elm, c: d.add(elm.BjtNpn(circle=True).label("NPN", "right")), "NPN"),
+                  (lambda d, elm, c: d.add(elm.BjtPnp(circle=True).label("PNP", "right")), "PNP")])
+
+
+def bjt_junctions(ex):
+    """An NPN transistor for the diode test: two diodes with their anodes at the base, one to the collector and
+    one to the emitter."""
+    def build(d, elm, c):
+        d += elm.Dot(open=True).label("base", "left")
+        d += elm.Line().right().length(2)
+        d += (b := elm.Dot())
+        d += elm.Diode().up().length(2.5)
+        d += elm.Dot(open=True).label("collector", "right")
+        d += elm.Diode().at(b.center).down().length(2.5)
+        d += elm.Dot(open=True).label("emitter", "right")
+    return _schematic(build)[0]
+
+
+def fet_pair(ex):
+    return _pair([(lambda x, y: _to92(x, y, ["S", "G", "D"]), 90, "2N7000, flat face to you")],
+                 [(lambda d, elm, c: d.add(elm.NFet().label("drain, gate, source", "right")), "N-channel MOSFET")])
+
+
+def fet_switch(ex):
+    parts = _parts_values()
+
+    def build(d, elm, c):
+        t = {"BT1": parts["bt-9v"]["text"], "R1": parts["r-1k"]["text"], "R2": parts["r-100k"]["text"], "D1": parts["led-red"]["text"]}
+        source = c.cell(d, elm, t, "up", 8, plus="end")
+        d += elm.Line().right().length(4)
+        d += elm.Resistor().down().length(2.5).label(c.label(t, "R1"))
+        d += elm.LED().down().length(2.5).label(c.label(t, "D1"))
+        d += (q := elm.NFet(anchor="drain").label("Q1\n2N7000", "left"))  # drain on top, source below, gate right
+        d += elm.Line().at(q.source).toy(source.start)
+        d += elm.Line().tox(source.start)
+        d += elm.Resistor().at(q.gate).right().length(2.5).label(c.label(t, "R2"), "top")
+        d += elm.Dot(open=True).label("gate:\nto + or to −", "right")
+    return _schematic(build)[0]
+
+
+def chip_cutaway(ex):
+    w, h = 600, 230
+    body = [f'<rect x="150" y="50" width="300" height="130" rx="8" fill="#2b2b2b" stroke="{INK}" stroke-width="1.2"/>',
+            f'<rect x="250" y="90" width="100" height="50" fill="#7b8fa6" stroke="{INK}"/>',
+            text(300, 120, "the die", size=11, fill="#ffffff")]
+    for k in range(4):
+        y = 70 + k * 30
+        body.append(line(110, y, 150, y, "#c0c0c0", 6))
+        body.append(line(450, y, 490, y, "#c0c0c0", 6))
+        body.append(path([(250, 100 + k * 10), (170, y)], "#d4a017", 1.2))
+        body.append(path([(350, 100 + k * 10), (430, y)], "#d4a017", 1.2))
+    body += [text(300, 40, "a chip, its case cut open (drawn, not to scale)", size=10.5, fill=MUTED),
+             text(110, 200, "the leads", size=10.5), text(300, 200, "bond wires from the die to the leads", size=10.5, fill="#a07a00"),
+             text(490, 200, "the case", size=10.5)]
+    return frame(w, h, body)
+
+
+def package_kinds(ex):
+    w, h = 720, 200
+    body = []
+
+    def dip(x, y, n=8):
+        out = [f'<rect x="{x}" y="{y + 30}" width="90" height="50" rx="4" fill="#2b2b2b" stroke="{INK}"/>',
+               f'<path d="M{x},{y + 48} a7,7 0 0 1 0,14" fill="#555"/>']
+        for k in range(n // 2):
+            out += [line(x + 12 + k * 22, y + 30, x + 12 + k * 22, y + 18, "#c0c0c0", 3),
+                    line(x + 12 + k * 22, y + 80, x + 12 + k * 22, y + 92, "#c0c0c0", 3)]
+        return out
+
+    def soic(x, y):
+        out = [f'<rect x="{x}" y="{y + 38}" width="60" height="34" rx="2" fill="#2b2b2b" stroke="{INK}"/>']
+        for k in range(4):
+            out += [line(x + 8 + k * 15, y + 38, x + 8 + k * 15, y + 30, "#c0c0c0", 2.5),
+                    line(x + 8 + k * 15, y + 72, x + 8 + k * 15, y + 80, "#c0c0c0", 2.5)]
+        return out
+
+    def sot23(x, y):
+        return [f'<rect x="{x}" y="{y + 45}" width="30" height="20" rx="2" fill="#2b2b2b" stroke="{INK}"/>',
+                line(x + 7, y + 65, x + 7, y + 72, "#c0c0c0", 2.5), line(x + 23, y + 65, x + 23, y + 72, "#c0c0c0", 2.5),
+                line(x + 15, y + 45, x + 15, y + 38, "#c0c0c0", 2.5)]
+
+    def quad(x, y):
+        out = [f'<rect x="{x + 10}" y="{y + 20}" width="70" height="70" fill="#2b2b2b" stroke="{INK}"/>',
+               f'<circle cx="{x + 20}" cy="{y + 30}" r="3" fill="#888"/>']
+        for k in range(6):
+            o = 16 + k * 10
+            out += [line(x + 10 + o, y + 20, x + 10 + o, y + 12, "#c0c0c0", 2), line(x + 10 + o, y + 90, x + 10 + o, y + 98, "#c0c0c0", 2),
+                    line(x + 10, y + 20 + o, x + 2, y + 20 + o, "#c0c0c0", 2), line(x + 80, y + 20 + o, x + 88, y + 20 + o, "#c0c0c0", 2)]
+        return out
+    items = [(dip, 30, "DIP-8: through holes"), (soic, 180, "SOIC-8: on the surface"), (sot23, 300, "SOT-23"),
+             (lambda x, y: _to92(x, y - 10, ["", "", ""]), 400, "TO-92"), (quad, 560, "leads on four sides")]
+    for draw, x, name in items:
+        body += draw(x, 30)
+        body.append(text(x + 45, 175, name, size=10))
+    body.append(text(w / 2, 18, "drawn, not to scale", size=10, fill=MUTED))
+    return frame(w, h, body)
+
+
+def pin_count(ex):
+    w, h = 640, 260
+    body = [f'<rect x="60" y="80" width="200" height="90" rx="6" fill="#2b2b2b" stroke="{INK}"/>',
+            f'<path d="M60,112 a14,14 0 0 1 0,28" fill="#555"/>', f'<circle cx="80" cy="150" r="5" fill="#888"/>']
+    for k in range(4):
+        x = 85 + k * 50
+        body += [line(x, 170, x, 190, "#c0c0c0", 4), text(x, 208, str(k + 1), size=12, weight=700),
+                 line(x, 80, x, 60, "#c0c0c0", 4), text(x, 50, str(8 - k), size=12, weight=700)]
+    body += [text(160, 236, "DIP-8 from above: lead 1 by the notch and the dot, then anticlockwise", size=10),
+             path([(270, 200), (290, 200), (290, 40), (270, 40)], BLUE, 1.5), f'<path d="M270,40 l8,-4 v8 z" fill="{BLUE}"/>']
+    x0, y0, s = 400, 50, 150
+    body.append(f'<rect x="{x0}" y="{y0}" width="{s}" height="{s}" fill="#2b2b2b" stroke="{INK}"/>')
+    body.append(f'<path d="M{x0},{y0 + 18} L{x0 + 18},{y0}" stroke="#ffffff" stroke-width="2"/>')
+    body.append(f'<circle cx="{x0 + 22}" cy="{y0 + 22}" r="5" fill="#888"/>')
+    for k in range(5):
+        o = 25 + k * 25
+        body += [line(x0, y0 + o, x0 - 12, y0 + o, "#c0c0c0", 3), line(x0 + o, y0 + s, x0 + o, y0 + s + 12, "#c0c0c0", 3),
+                 line(x0 + s, y0 + s - o, x0 + s + 12, y0 + s - o, "#c0c0c0", 3), line(x0 + s - o, y0, x0 + s - o, y0 - 12, "#c0c0c0", 3)]
+    body += [text(x0 - 18, y0 + 29, "1", size=11, weight=700, anchor="end"),
+             text(x0 + 75, 236, "four sides: lead 1 at the marked corner, then anticlockwise", size=10)]
+    return frame(w, h, body)
+
+
+def io_kinds(ex):
+    w, h = 720, 260
+    body = []
+    panels = ["push-pull output", "open-drain output with its pull-up", "input with a pull-down"]
+    for k, name in enumerate(panels):
+        x = 30 + k * 235
+        body.append(f'<rect x="{x}" y="40" width="210" height="170" rx="6" fill="{WASH}" stroke="{RULE}"/>')
+        body.append(text(x + 105, 232, name, size=10.5))
+    # push-pull: two switches, one to the supply, one to ground, the output between
+    x = 30
+    body += [text(x + 40, 62, "+", size=13), line(x + 40, 66, x + 40, 90), line(x + 40, 90, x + 60, 110), line(x + 40, 115, x + 40, 125),
+             line(x + 40, 125, x + 150, 125, INK, 1.5), text(x + 170, 129, "out", size=11, anchor="start"),
+             line(x + 40, 125, x + 40, 140), line(x + 40, 140, x + 60, 160), line(x + 40, 165, x + 40, 190), text(x + 40, 205, "ground", size=9.5),
+             text(x + 100, 100, "can pull up", size=9.5), text(x + 100, 160, "or pull down", size=9.5)]
+    # open drain: resistor to supply, one switch to ground
+    x = 265
+    body += [text(x + 120, 62, "+", size=13), f'<rect x="{x + 112}" y="68" width="16" height="40" fill="none" stroke="{INK}"/>',
+             text(x + 140, 92, "pull-up", size=9.5, anchor="start"), line(x + 120, 108, x + 120, 125),
+             line(x + 40, 125, x + 190, 125, INK, 1.5), text(x + 190, 118, "out", size=11, anchor="end"),
+             line(x + 40, 125, x + 40, 140), line(x + 40, 140, x + 60, 160), line(x + 40, 165, x + 40, 190), text(x + 40, 205, "ground", size=9.5),
+             text(x + 70, 152, "only pulls down", size=9.5, anchor="start")]
+    # input with pull-down
+    x = 500
+    body += [line(x + 20, 100, x + 120, 100, INK, 1.5), text(x + 20, 92, "in", size=11, anchor="start"),
+             f'<path d="M{x + 120},85 l30,15 l-30,15 z" fill="none" stroke="{INK}"/>', text(x + 135, 130, "the chip", size=9.5),
+             line(x + 70, 100, x + 70, 130), f'<rect x="{x + 62}" y="130" width="16" height="40" fill="none" stroke="{INK}"/>',
+             text(x + 90, 155, "pull-down", size=9.5, anchor="start"), line(x + 70, 170, x + 70, 190), text(x + 70, 205, "ground", size=9.5)]
+    body.append(text(w / 2, 22, "drawn as switches and resistors: what each does, not how it is built", size=10, fill=MUTED))
+    return frame(w, h, body)
+
+
+def datasheet_anatomy(ex):
+    w, h = 560, 320
+    rows = [("Title, part numbers, what the part is for", "#e3e8ee"), ("Pin table and package", "#eef3e6"),
+            ("Absolute maximum ratings: never exceed", "#f6dcd8"), ("Recommended operating conditions: work here", "#fdf1d6"),
+            ("Electrical characteristics: min, typical, max, under stated conditions", "#dbe7f5"),
+            ("Typical curves", "#ece3f3"), ("Package drawing, dimensions", "#e8e8e8")]
+    body = [f'<rect x="120" y="20" width="320" height="280" rx="4" fill="#ffffff" stroke="{INK}"/>']
+    for k, (name, colour) in enumerate(rows):
+        y = 32 + k * 38
+        body.append(f'<rect x="132" y="{y}" width="296" height="30" fill="{colour}" stroke="{RULE}"/>')
+        body.append(text(280, y + 19, name, size=9.5))
+    body.append(text(w / 2, 314, "the parts of a data sheet, in the order most makers print them (our layout)", size=10, fill=MUTED))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({
+    "pn-junction": pn_junction, "diode-pair": diode_pair, "diode-curve": diode_curve, "diode-kinds": diode_kinds,
+    "led-pair": led_pair, "light-sensing-pair": light_sensing_pair, "bjt-pair": bjt_pair, "bjt-junctions": bjt_junctions,
+    "fet-pair": fet_pair, "fet-switch": fet_switch, "chip-cutaway": chip_cutaway, "package-kinds": package_kinds,
+    "pin-count": pin_count, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
+})
+
+
 def placeholder(ident):
     w, h = 560, 120
     body = [f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="{WASH}" stroke="{RED}" stroke-width="1.5" '
