@@ -88,7 +88,7 @@ mode is shown by position, as bytes, and marked as not mode 0. The RC-5 and RC-6
 when every pulse fits their timing and the frame is whole: anything else is a {{ says("fragment") }}, never a frame
 with an error. At a low sample rate a receiver module that stretches its bursts can push a pulse past what the decoder
 accepts, so give the signal a fast time per division. The exercise in
-{{ ref("practice/infrared", "Signals from a remote control") }} sends NEC, and this manual's authors have not decoded
+{{ ref("practice/infrared", "Signals from a remote control") }} sends NEC, and we have not decoded
 an RC-5 or RC-6 remote.
 
 **MDIO** is the management wire of network chips. It uses two channels: MDC (clock) and MDIO (data). The

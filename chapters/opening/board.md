@@ -34,6 +34,8 @@ Take a photograph of each layer before you lift it out. Ours do not settle the o
 - {{ part }}
 {% endfor %}
 
+{{ photo("part-display-cable", "The display side of one ZT-706S, board marked " ~ rev ~ ": the display's flat cable in its cream connector on the board, under a dark bar along the connector's top. We did not take the cable out of it.") }}
+
 #### Where the black screws are
 
 The middle pair sits {{ places.middle }}.

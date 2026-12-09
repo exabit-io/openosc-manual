@@ -450,6 +450,10 @@ parts:
             title: What is on the board
             brief: "The parts list as a bill of materials, printed from board.inside.parts: every part on both sides that a photograph shows, its marking as printed, its package by its form, how many, where, what it is with the source of that (R25, R25a), what it does in the circuit where the firmware or a trace says so, and in a column of its own what the marking usually stands for, with the maker's document, not confirmed on our board (R25c). The unmarked parts, the two shields nobody looked under, the pads and their labels (R32: as detailed as we can make it)."
             sources: [board:inside, src:include/openosc/board/capabilities.hpp, src:include/openosc/settings/run_mode.hpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices]
+          - id: parts-close
+            title: The parts, close up
+            brief: "Close pictures of the marked parts, by side of the board, each captioned by its print and, where the board file allows, by what it is (R25, R25a); the processor, the charger part and the display's connector are pictured where they are used."
+            sources: [board:inside]
           - id: blocks
             title: How the parts work together
             brief: "A block diagram of our own, built by tools/blocks.py, as detailed as the firmware and the traces allow (R32): for each block the processor's peripheral and leads (the display, the converter's bus and clocks, the meter chip's link, the generator's link, the backlight, the cell's voltage, the charger's two status lines, the keys, the control word and its relays), each line saying whether the firmware states it, a photograph traces it, or a meter measured it (R28). The table under it with every lead and its source."
