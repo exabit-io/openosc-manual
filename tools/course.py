@@ -228,11 +228,29 @@ def datasheet(v, entry):
     return found
 
 
+def base_current(v, entry):
+    """The base current a bipolar transistor needs for a collector current, at the least gain its sheet gives."""
+    return {"ic": eng(entry["ic"], "A"), "hfe": f"{entry['hfe']:g}", "ib": eng(entry["ic"] / entry["hfe"], "A")}
+
+
+def logic_level(v, entry):
+    """The input level a chip is sure to read as high, or low: a share of its supply, from its sheet."""
+    return {"supply": eng(entry["supply"], "V"), "share": f"{entry['share']:g}",
+            "level": eng(entry["supply"] * entry["share"], "V")}
+
+
+def pullup_current(v, entry):
+    """The current through a chip's own pull-up when its pin is joined to ground, over the range its sheet gives."""
+    return {"supply": eng(entry["supply"], "V"), "r_min": eng(entry["r_min"], "Ω"), "r_max": eng(entry["r_max"], "Ω"),
+            "i_low": eng(entry["supply"] / entry["r_max"], "A"), "i_high": eng(entry["supply"] / entry["r_min"], "A")}
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
-         "sketch_time": sketch_time, "datasheet": datasheet}
+         "sketch_time": sketch_time, "datasheet": datasheet,
+         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current}
 
 
 def load(parts):

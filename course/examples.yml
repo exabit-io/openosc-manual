@@ -94,3 +94,9 @@ examples:
   ds-1n5817:       {kind: datasheet, datasheet: 1n5817}
   ds-1n4001:       {kind: datasheet, datasheet: 1n4001}
   ds-1n4733a:      {kind: datasheet, datasheet: 1n4733a}
+  # The questions of semiconductors/try and chips/try. The figures given here are the makers' (course/datasheets.yml):
+  # the 2N3904's least gain at 10 mA (ds-2n3904 hfe, 100); the ATmega328P's high level (0.6 of its supply) and its
+  # pull-up (20 kΩ to 50 kΩ), on a supply of 5 V, the Uno's from USB (an illustration: the reader reads their own).
+  q-base:          {kind: base_current, ic: 0.01, hfe: 100}
+  q-vih:           {kind: logic_level, supply: 5.0, share: 0.6}
+  q-pullup:        {kind: pullup_current, supply: 5.0, r_min: 2.0e+4, r_max: 5.0e+4}

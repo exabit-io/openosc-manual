@@ -1,0 +1,22 @@
+{#! sources: course/examples.yml (diode-1n4148, diode-1n5817, q-base, ds-2n3904, ds-2n7000, ds-1n4733a), circuits.yml (led); this manual: the chapter Semiconductors !#}
+{% set d1 = ex("diode-1n4148") %}{% set d2 = ex("diode-1n5817") %}{% set b = ex("q-base") %}{% set t = ex("ds-2n3904") %}
+{% set f = ex("ds-2n7000") %}{% set z = ex("ds-1n4733a") %}{% set led = circuits["led"].facts %}
+The questions are in {{ ref("semiconductors/try", "Things to try and to work out") }}.
+
+### Work it out
+
+1. **The 1N5817.** A Schottky diode drops less than a silicon one when it conducts, so less of the supply is lost
+   across it, and less heat is made in it.
+2. **{{ led.current }}.** The battery's voltage less the LED's drop, divided by the resistor: Ohm's law for what is
+   left across the resistor.
+3. **{{ b.ib }}.** The collector current divided by the least gain, {{ b.hfe }}. More gain only means the transistor
+   needs less; the least gain is the one a design rests on.
+4. **Yes.** Five volts is above the highest threshold the sheet gives, so every 2N7000 of that sheet turns on. How
+   far on is another matter: the sheet states its on-resistance only for 10 V on the gate.
+5. **About {{ z.vz }}.** Reverse-biased past its Zener voltage, it holds that voltage and the resistor takes the rest.
+
+### Try it
+
+6. Base to emitter and base to collector give a number, each about a diode's drop. The other way round, and between
+   collector and emitter either way, the meter shows {{ says("OL") }}. That is the two diodes of an NPN transistor.
+7. Yes: the 1N5817 reads the lower number, and each reads {{ says("OL") }} the other way round.

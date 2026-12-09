@@ -331,6 +331,9 @@ Flat top
 
 Flux
 :   A substance that cleans metal and helps solder flow onto it. {{ ref("mods/wireless-wires", "What you need") }}
+Floating
+:   Said of an input that nothing drives or holds. It is neither high nor low, and its level can change from one moment to the next. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
 FPS
 :   Frames per second: how many times the screen is redrawn each second. {{ ref("settings/display/top-bar-counter", "Top bar counter") }}
 
@@ -391,6 +394,9 @@ Inductor
 
 Inner resistance
 :   The resistance inside a source, which the current passes through whatever you connect to it. It is why a battery's voltage sags when it delivers a large current. {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
+
+Input
+:   A pin the chip reads. It takes almost no current, and it reads the voltage on it as high or low. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
 
 Insulator
 :   A material that does not let current pass. It keeps the current on its way in a wire. {{ ref("parts/wire", "Wire, cable and connectors") }}
@@ -533,8 +539,14 @@ Ohm's law
 Open
 :   A break: no path for the current to follow. An open circuit is a circuit with a break in it. {{ ref("dmm-first/continuity", "Find a broken wire") }} {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
 
+Open-drain
+:   An output that can only pull its pin down to ground. A pull-up resistor raises the pin when the output lets go. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
 Oscillator
 :   A circuit that keeps itself ringing at a frequency. A chip's clock is one, and a crystal often sets its frequency. {{ ref("parts/crystal", "The crystal") }}
+
+Output
+:   A pin the chip sets and drives, high or low. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
 
 {% if board.inside is defined %}
 
@@ -638,6 +650,12 @@ pull-up
 push-pull
 :   An output that drives its pin both high and low, rather than only pulling it low. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
+Pull-down resistor
+:   A resistor from a pin to ground, which holds the pin low when nothing drives it. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
+Pull-up resistor
+:   A resistor from a pin to the supply, which holds the pin high when nothing drives it. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
 Pulse
 :   A voltage that steps up, stays up for a time, and steps down again. {{ ref("signals/pulses", "A pulse and its four numbers") }}
 
@@ -649,6 +667,9 @@ Pulse width
 
 Push button
 :   A switch that is closed while it is pressed and opens when released: a momentary switch. {{ ref("parts/switch", "Switches and push buttons") }}
+
+Push-pull
+:   An output with a switch to the supply and a switch to ground, closing one at a time, so it pulls its pin up and pulls it down. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
 
 PWM
 :   Pulse-width modulation: a train of pulses whose on-time is set by a number. Filtered, it gives a steady voltage. Here the offsets and the backlight are set this way. {{ ref("settings/device/scope-calibration/hardware-zero-pwm", "Hardware zero (PWM)") }}
