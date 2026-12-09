@@ -71,6 +71,9 @@ DC
 DC coupling
 :   The coupling mode that shows all of a signal, including any steady voltage it sits on. {{ ref("scope-controls/vertical", "Volts per division") }}
 
+DC offset (DC component)
+:   The average voltage of a wave over one whole cycle, above or below 0 V: the steady part the wave rides on, and the part that AC coupling takes away. For a wave that has the same shape above and below its middle, such as a sine, it is halfway between the lowest and the highest point. For a pulse it is not. {{ ref("practice/pwm#average", "A voltage made from pulses") }}
+
 Decompress
 :   Unpacking a compressed file so its original contents come back. {{ ref("files/captures", "Saving waveforms") }}
 
@@ -149,7 +152,7 @@ Open
 :   A break: no path for the current to follow. {{ ref("dmm-first/continuity", "Find a broken wire") }}
 
 Panel
-:   The menu that opens with {{ key("MENU") }} on a screen. Settings is the menu for the whole instrument, and you open it by holding {{ key("MENU") }}. {{ ref("tour/panels", "How every menu works") }}
+:   The menu that opens with a short press of {{ key("MENU") }} on a screen. Settings is the menu for the whole instrument, and you open it by holding {{ key("MENU") }} on the oscilloscope, the multimeter or the generator screen. {{ ref("tour/panels", "How every menu works") }}
 
 Peak
 :   The highest value in a run of values. {{ ref("dmm-tools/analog", "The analog dial") }}
