@@ -9,7 +9,7 @@ without a key press. Keep the default, Off, when you want the output to stay off
 The choices are {{ says("Off") }} (the default) and {{ says("Restore last") }}.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Power", "Generator at startup") }} and press {{ key("MENU") }}. The choices
+2. Choose {{ menu("Device", "Power", "Generator at startup") }}, on the second page of its list, and press {{ key("MENU") }}. The choices
    open as a list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the choice you want.
 4. Press {{ key("MENU") }} to choose it.

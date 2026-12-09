@@ -9,7 +9,7 @@ value in force are the same, and the value stays after a restart.
 and checked the trace.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Scope calibration", "Interleave offset", "Save") }} and press {{ key("MENU") }}.
+2. Choose {{ menu("Device", "Scope calibration", "Interleave offset", "Save") }}, on the second page of its list, and press {{ key("MENU") }}.
 3. Read the message. It says {{ says("Interleave offset saved") }} when the file has been written.
 
 **What can go wrong.** If the file cannot be written, the screen says

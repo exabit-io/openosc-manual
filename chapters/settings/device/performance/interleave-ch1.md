@@ -1,6 +1,6 @@
 {#! fingerprint: 1401af1b0a10558f !#}
-{#! open: ZT-706S, Interleave CH1 row: that it reads active, never 'active uncal.', is from the source; not seen on an instrument. !#}
-{#! sources: src:src/ui/settings/catalog.cpp; src:src/ui/settings/properties.cpp; src:include/openosc/acquisition/interleave.hpp; src:src/instrument/scope_capture.cpp; wiki:Performance-Profiles !#}
+{#! open: ZT-706S, Interleave CH1 row: 'Auto, active' was seen once (board observed.interleave_auto, 2026-12-09). That this model never reads 'active uncal.' is from the source; 'On, active' and the 'waits:' words other than '10/25 ns' have not been seen on an instrument. !#}
+{#! sources: src:src/ui/settings/catalog.cpp; src:src/ui/settings/properties.cpp; src:include/openosc/acquisition/interleave.hpp; src:src/instrument/scope_capture.cpp; wiki:Performance-Profiles; board:observed.interleave_auto, observed.on_firmware !#}
 Interleave CH1 makes channel 1 sample twice as fast. The oscilloscope has two converters (ADCs) that
 turn the signal into numbers. With interleave on, both take turns on channel 1.
 
@@ -42,6 +42,12 @@ The row shows what is in force, and it starts with the mode: `On` or `Auto`. It 
 {% if board.id == "zt706s" %}
 interleave runs. When a condition is missing, it reads `On, waits:` and names it, for
 example `On, waits: CH2 on`. In Auto the row reads `Auto, active` or `Auto, waits:` in the same way.
+{% if board.observed is defined and board.observed.interleave_auto is defined %}
+
+On one ZT-706S running OpenOSC {{ board.observed.on_firmware }}, with the Run mode row on
+{{ says(board.observed.interleave_auto.run_mode) }} and channel 1 alone at 10 ns per division, the row read
+{{ says(board.observed.interleave_auto.row) }}.
+{% endif %}
 {% else %}
 interleave runs with a measured offset for the running profile. It reads `On, active uncal.` when interleave runs
 and that offset has not been measured yet. When a condition is missing, it reads `On, waits:` and names it, for

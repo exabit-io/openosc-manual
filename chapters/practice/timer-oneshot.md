@@ -1,8 +1,8 @@
 {#! sources: circuits/circuits.yml (timer-oneshot); tools/circuits.py (oneshot_facts); book: The Art of Electronics, third edition, section 7.2.1, part E, page 460, and section 10.4.1, page 729 (read for the citation; nothing is copied); docs/SCOPE_TRIGGERS.md (pulse width fires on the trailing crossing); this manual: practice/building, practice/timer-astable, scope-first/probe, scope-first/auto-setup, scope-first/run-stop, scope-controls/vertical, scope-controls/horizontal, scope-controls/zoom-pan, scope-controls/roll, scope-measure/cursors, scope-trigger/edge, scope-trigger/modes, scope-trigger/pretrigger, scope-trigger/advanced !#}
 {% set c = circuits["timer-oneshot"].facts %}
 The same 555 timer can also make a single pulse. A push button starts it, and one resistor and one capacitor set how
-long the pulse lasts. Press the button, and the output goes high and lights the LED. Let go, and the output goes low
-again after the pulse. If you hold the button longer than the pulse, the output stays high until you let go.
+long the pulse lasts. Tap the button and let go: the output goes high and lights the LED, and it goes low again by
+itself when that time has passed. If you hold the button longer than the pulse, the output stays high until you let go.
 
 **What it teaches.** How a timer makes a pulse of a set length from a button press, which parts set that length, and how
 to catch one pulse on the scope with a trigger.
@@ -33,50 +33,64 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
    empty: the short line at pin 5 in the drawing is only the pin's end, and nothing joins it.
 6. Put **C2** across the battery: between the +9 V rail and the ground row, close to the chip.
 7. Clip the channel 1 probe to pin 3 and the channel 2 probe to pin 2. Clip both ground clips to the ground row.
-8. Connect the battery last: its red wire to the +9 V rail, its black wire to the ground row.
+8. Check every wire against the drawing.
+9. Connect the battery last: its red wire to the +9 V rail, its black wire to the ground row.
 
 ### Measure it
 
 1. Before you measure, turn both channels on, and set the channel 2 probe to X10, as in
    {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Set both channels to DC coupling, as in
    {{ ref("scope-controls/vertical", "Open the channel panel") }}: on AC the steady voltages and the thresholds are lost.
-   Then select DC volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }} before the probes
-   touch the chip: pins 4 and 8 at the +9 V rail, pin 1 at the ground row.
-2. Lift the meter leads and press {{ key("MODE") }} to go back to the scope: unless a program has turned on
+   Then check the supply at the chip. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter. With
+   both leads lifted, select DC volts, and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}.
+   Put the black lead on the ground row, then touch the red lead to pin 8 and to pin 4, which read the battery's
+   voltage, and to pin 1, which reads close to 0 V.
+2. Lift both leads and press {{ key("MODE") }} to go back to the scope: unless a program has turned on
    {{ ref("computer/remote#parallel", "parallel mode") }}, the oscilloscope captures nothing while the meter is on the screen.
    Auto Setup has nothing to fit while both channels are flat, so set the scales by hand. Set the volts per division
    so that the 9 V supply fits the grid: {{ ref("scope-controls/vertical", "Volts per division") }}. Set the time per
-   division so that the whole pulse fits on the grid with room after its end: {{ ref("scope-controls/horizontal", "Time per division") }}.
-3. Set the trigger to channel 2 on the falling edge, and set the mode to Single, as in
-   {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. Read the top line before you make the event. If it reads
-   {{ says("SGL WAIT") }}, the scope is armed: press the button on the circuit. The oscilloscope catches the pulse and stops,
-   and the top line reads {{ says("SINGLE") }}. If it reads {{ says("SINGLE") }} or {{ says("STOP") }} before you press, press
-   {{ key("HOLD") }} to arm it, and press the button only when the top line reads {{ says("SGL WAIT") }}, as in
+   division to {{ c.division }}, as in {{ ref("scope-controls/horizontal", "Time per division") }}, and the pretrigger to
+   {{ c.pretrigger }}, as in {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. The pulse is about
+   {{ c.pulse }}. Even with C1 a fifth above its mark, about {{ c.longest }}, it then fits on the screen after the trigger
+   point.
+3. In the trigger panel, set the type to {{ says("Edge") }}, the source to channel 2, the edge to
+   {{ says("Falling") }} and the mode to Single, as in {{ ref("scope-trigger/edge", "Set up an edge trigger") }} and
+   {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. Close the panel, and move the level until the figure at
+   the top of the screen reads about {{ c.level }}, half the supply. The button takes pin 2 from the supply down to
+   0 V, so it crosses that level. Read the top line before you make the event. If it reads {{ says("SGL WAIT") }}, the
+   scope is armed: tap the button on the circuit and let go. The oscilloscope catches the pulse and stops, and the
+   top line reads {{ says("SINGLE") }}. If it reads {{ says("SINGLE") }} or {{ says("STOP") }} before you tap, press
+   {{ key("HOLD") }} to arm it, and tap the button only when the top line reads {{ says("SGL WAIT") }}, as in
    {{ ref("scope-first/run-stop", "Freeze and look") }}.
 4. Measure the pulse with two cursors, from the rising edge of channel 1 to the falling edge, as in
    {{ ref("scope-measure/cursors", "Cursors") }}. The reading should be close to {{ c.pulse }}. The capacitor is
    electrolytic, and it can be a fifth away from its marked value, so the pulse can be a little longer or shorter. A short
    tap gives one pulse of that length. Holding the button longer than the pulse keeps the output high until you let go,
    and the pulse then lasts as long as your hold.
-5. Watch the timing capacitor. First disconnect the battery. Select DC volts and check the three things in
+5. Watch the timing capacitor. First disconnect the battery. If the oscilloscope is showing, press
+   {{ key("MODE") }} for the multimeter. With both leads lifted, select DC volts, check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that C1 reads close to 0 V, as in
-   {{ ref("practice/building#safe", "Stay safe while you build") }}. Then move the channel 2 probe from pin 2 to the junction of
-   R2, C1 and pins 6 and 7, and connect the battery last. Press {{ key("MODE") }} to go back to the scope: unless a program
-   has turned on {{ ref("computer/remote#parallel", "parallel mode") }}, the oscilloscope captures nothing while the meter is
-   on the screen. Set the trigger to channel 1 on the rising edge, as in {{ ref("scope-trigger/edge", "The edge trigger") }},
-   because channel 2 no longer shows the button's edge. Then read the top line. If it reads {{ says("SGL WAIT") }}, press the
-   button. If it reads {{ says("SINGLE") }} or {{ says("STOP") }}, press {{ key("HOLD") }}, and press the button only when the top
-   line reads {{ says("SGL WAIT") }}. The voltage climbs during the pulse and reaches {{ c.two_thirds }}, and then the output goes low. Zoom in on the rising edge of the captured picture
-   to see the climb: {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. Zoom and pan are refused in Roll, so keep Roll off
-   for this step.
+   {{ ref("practice/building#safe", "Stay safe while you build") }}. Lift both leads. Then move the channel 2 probe from
+   pin 2 to the junction of R2, C1 and pins 6 and 7, check it against the drawing, and connect the battery last. Press
+   {{ key("MODE") }} to go back to the scope: unless a program has turned on
+   {{ ref("computer/remote#parallel", "parallel mode") }}, the oscilloscope captures nothing while the meter is on the
+   screen. Set the trigger to channel 1 on the rising edge, as in {{ ref("scope-trigger/edge", "The edge trigger") }},
+   because channel 2 no longer shows the button's edge, and move the level to about {{ c.level }} again. Then read the
+   top line. If it reads {{ says("SGL WAIT") }}, tap the button. If it reads {{ says("SINGLE") }} or {{ says("STOP") }},
+   press {{ key("HOLD") }}, and tap the button only when the top line reads {{ says("SGL WAIT") }}. The voltage climbs
+   during the pulse and reaches {{ c.two_thirds }}, and then the output goes low. Zoom in on the rising edge of the
+   captured picture to see the climb: {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. Zoom and pan are refused in
+   Roll, so keep Roll off for this step.
 6. To catch the pulse with a trigger rather than by hand, use a pulse-width trigger on channel 1: set the polarity to
-   positive, the level halfway between the output's low and its high, the time condition to more than, and the lower limit
-   to {{ c.pulse_limit }}. Use Normal or Single mode; in Single, read the top line before you press the button, as in step 3. The pulse-width trigger
-   fires when the pulse ends, so the pulse lies before the trigger point. Set the pretrigger to 75 %: three quarters of the
-   screen then lies before the trigger point, which holds the whole pulse. For a trigger on the leading edge, 25 % puts
-   three quarters of the screen after it. See {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. The trigger settings are in
+   positive, the level at about {{ c.level }}, between the output's low and its high, the time condition to more than, and the lower limit
+   to {{ c.pulse_limit }}. Use Normal or Single mode; in Single, read the top line before you tap the button, as in step 3. The pulse-width trigger
+   fires when the pulse ends, so the pulse lies before the trigger point. Keep the time per division, and set the
+   pretrigger to {{ c.pretrigger_end }}: three quarters of the screen then lies before the trigger point, which holds
+   the whole pulse. The edge triggers of steps 3 and 5 fire where the pulse starts, so there {{ c.pretrigger }} left three
+   quarters of the screen after the point. See {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. The trigger settings are in
    {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}.
-7. Before Roll, press {{ key("F3") }} to select the Trigger card, then {{ key("MENU") }} to open its panel. Set the mode to
+7. Before Roll, press {{ key("F3") }} once if the Trigger card is not lit: on a lit card each press changes the mode. Then
+   press {{ key("MENU") }} briefly to open the card's panel. Set the mode to
    {{ says("Auto") }} and the type to {{ says("Edge") }}, and press {{ key("F4") }} to close the panel. The top line reads
    {{ says("TRIG'D") }} when the scope runs and triggers, or {{ says("AUTO") }} when it runs without a trigger. Then set the
    scope to {{ constant("roll.from_ms_per_div") }} milliseconds per division or slower, with {{ says("Rolling") }} reading
@@ -85,28 +99,37 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
 
 ### When it goes wrong
 
+For a check with the meter below, press {{ key("MODE") }} for the multimeter if the oscilloscope is showing. Each time
+you have used it, lift its leads and press {{ key("MODE") }} to go back to the scope.
+
 - **The LED is lit all the time.** The button's two pins are a joined pair, which is always closed. Disconnect the battery
   first, and check with DC volts that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
-  Then turn the button and use two diagonal pins, and connect the battery last.
+  Lift both leads, turn the button and use two diagonal pins, check the circuit against the drawing, and connect the
+  battery last.
 - **The LED never lights.** Pin 2 is not reached, or the button is not making contact. With the battery disconnected, and C1 at close to 0 V as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}, check R1 and the button's pins with resistance: select it,
-  check its symbol, unit and hint, and touch the tips together first to see a reading near zero. Then lift the leads, and
-  check that the LED's longer leg is towards R3 before you connect the battery last.
+  {{ ref("practice/building#safe", "Stay safe while you build") }}, lift both leads and select resistance. Check its
+  symbol, unit and hint, and touch the tips together first to see a reading near zero. Then check R1 and the button's
+  pins. Lift both leads, check that the LED's longer leg is towards R3 and the wiring against the drawing, and connect
+  the battery last.
 - **The output stays high while you hold the button.** That is the chip, not a fault. The output goes low only after you let go.
 - **The pulse is far from {{ c.pulse }}.** The capacitor is the wrong one, or the wrong way round. C1 is electrolytic:
   its plus leg goes to the junction. A capacitor can be a fifth away from its mark, so a reading near that is normal. To change C1, disconnect the battery
-  first, check with DC volts that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }},
-  and connect the battery last.
+  first, and check with DC volts that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+  Lift both leads, change C1, check the circuit against the drawing, connect the battery last, and capture the pulse
+  again.
 - **The trigger does not fire on the pulse.** Check that the trigger is on channel 2 with the falling edge, or on channel
-  1 with the rising edge, and that the pulse-width limit is shorter than {{ c.pulse }}.
+  1 with the rising edge, with the level at about {{ c.level }}. With the pulse-width trigger, its limit must be shorter
+  than {{ c.pulse }}.
 - **The chip gets warm.** At once, take the battery's clip off. Do not touch the chip until it has cooled. Then check for 0 V
   as in {{ ref("practice/building#safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction against the drawing, and the battery's
-  wires. Only then connect the battery again, and check that pin 8 is at the +9 V rail and pin 1 at the ground row. If the
-  chip warms again, take the battery's clip off at once, and stop.
+  wires. Only then connect the battery again. With the multimeter on DC volts and the black lead on the ground row,
+  check that pin 8 reads the battery's voltage and pin 1 close to 0 V, and lift both leads. If the chip warms again,
+  take the battery's clip off at once, and stop.
 
 ::: {.callout .try}
-Press the button for a short tap, then hold it, and compare the two pulses on channel 1. Then say what ends each one:
-the timing, or your finger.
+Start with the scope scrolling, as step 7 of "Measure it" leaves it: the top line reads {{ says("ROLL") }}. Tap the
+button, then hold it down, and compare the two pulses on channel 1. Then say what ends each one: the timing, or your
+finger.
 :::
 
 **Read more.** {{ book("timer-oneshot") }}.
