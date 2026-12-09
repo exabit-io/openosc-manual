@@ -26,6 +26,9 @@ Accuracy
 acknowledge
 :   A reply that says a message was received. Without it, the sender cannot tell whether it arrived. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+Across
+:   Between two points, with the meter's leads on them. Across a part means across its two ends. {{ ref("electricity/series-parallel", "Series and parallel") }}
+
 ADC
 :   The analog-to-digital converter: the part of the instrument that turns a voltage into a number. Each converter takes its own samples, and interleave merges them. {{ ref("settings/device/performance/interleave-ch1", "Interleave CH1") }}
 
@@ -192,6 +195,9 @@ Crystal
 :   A quartz part that vibrates at the frequency printed on it, and is used as a clock reference. Its marking gives the frequency. {{ ref("inside/parts", "What is on the board") }}
 {% endif %}
 
+Current divider
+:   Two resistors in parallel share a current in inverse proportion to their resistances: the smaller resistor takes the larger share. {{ ref("analysis/dividers", "The divider for voltage and for current") }}
+
 Cutoff
 :   On a low-pass filter, the point where the gain has fallen by 3 dB, also called the −3 dB point. Below it the filter passes most of the signal. {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}
 
@@ -266,6 +272,9 @@ EXTI
 {% endif %}
 E series
 :   The standard series of values in which resistors are made: E12 has twelve values in each power of ten, E24 has twenty-four, E96 ninety-six. {{ ref("parts/resistor-codes", "Reading a resistor's value") }}
+
+Earth
+:   The protective wire of a building's mains wiring. It is not the common point of a circuit. {{ ref("electricity/ground", "Ground, common and earth") }}
 
 Electrolytic
 :   A capacitor in a small can, with a stripe on its minus side and a longer plus leg, made for a large capacitance. It must be fitted the right way round. {{ ref("parts/capacitor", "The capacitor") }}
@@ -512,6 +521,9 @@ Pad
 
 Panel
 :   The menu that opens with a short press of {{ key("MENU") }} on a screen. Settings is the menu for the whole instrument, and you open it by holding {{ key("MENU") }} on the oscilloscope, the multimeter or the generator screen. {{ ref("tour/panels", "How every menu works") }}
+
+Parallel
+:   Two parts that join the same two points, so that each has the same voltage across it. {{ ref("electricity/series-parallel", "Series and parallel") }}
 
 Peak
 :   The highest value in a run of values. {{ ref("dmm-tools/analog", "The analog dial") }}
@@ -848,14 +860,17 @@ Wi-Fi
 Voltage
 :   The push that drives a current between two points. It exists only between two points, and it is measured as their difference, in volts. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
 
+Voltage divider
+:   Two resistors in series share the voltage of a source, each in proportion to its resistance. {{ ref("analysis/dividers", "The divider for voltage and for current") }}
+
+Voltage drop
+:   The voltage across a part that a current passes through, counted in the direction of the current. {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}
+
 Winding
 :   The coil of insulated wire of a transformer or an inductor, wound on a core. {{ ref("parts/transformer", "The transformer") }}
 
 Wiper
 :   The third terminal of a potentiometer: the contact that slides along the track and divides its resistance. {{ ref("parts/potentiometer", "The potentiometer") }}
-
-Voltage drop
-:   The voltage across a part that a current passes through, counted in the direction of the current. {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}
 
 X1 and X10
 :   The two positions of the probe's switch. In X1 the probe passes the signal as it is. In X10 it makes the signal one tenth as large before it reaches the input. {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}
