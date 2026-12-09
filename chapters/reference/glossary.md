@@ -390,6 +390,12 @@ lead
 Joint
 :   A dot in a circuit drawing where lines meet: the lines are joined there. Lines that cross with no dot are not joined. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
 
+Kirchhoff's first law
+:   The currents flowing into a joint add up to the currents flowing out of it. {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}
+
+Kirchhoff's second law
+:   Round any loop, the voltages add up to zero: the drops across the parts add up to the voltage of the source. {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}
+
 Latching
 :   Said of a relay that stays in its last position after its coil current stops. A set signal sets it and a reset signal resets it. {{ ref("parts/relay", "The relay") }}
 
@@ -401,6 +407,9 @@ Lithium-ion
 
 Live
 :   A point that has a voltage on it, measured from ground. {{ ref("safety/mains", "Mains electricity") }}
+
+Load
+:   Anything connected to two points that takes current from them: a resistor, a circuit, a meter. {{ ref("analysis/thevenin", "One source and one resistance in place of a network") }}
 
 Logarithmic
 :   A taper in which the resistance changes unevenly with the turn, as a volume control needs. {{ ref("parts/potentiometer", "The potentiometer") }}
@@ -761,6 +770,9 @@ Symbol
 Throw
 :   One position that a pole of a switch can connect to. {{ ref("parts/switch", "Switches and push buttons") }}
 
+Thévenin equivalent
+:   The one voltage source and one resistance in series that a network of sources and resistors behaves as, seen from two points. {{ ref("analysis/thevenin", "One source and one resistance in place of a network") }}
+
 Time constant
 :   The resistance times the capacitance, τ = R × C, in seconds. A capacitor charged or emptied through that resistor covers about 63 % of the way in one time constant, and is full or empty for practical purposes after five. {{ ref("parts/capacitor-time", "A capacitor and time") }}
 
@@ -841,6 +853,9 @@ Winding
 
 Wiper
 :   The third terminal of a potentiometer: the contact that slides along the track and divides its resistance. {{ ref("parts/potentiometer", "The potentiometer") }}
+
+Voltage drop
+:   The voltage across a part that a current passes through, counted in the direction of the current. {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}
 
 X1 and X10
 :   The two positions of the probe's switch. In X1 the probe passes the signal as it is. In X10 it makes the signal one tenth as large before it reaches the input. {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}
