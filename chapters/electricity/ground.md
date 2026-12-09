@@ -28,7 +28,7 @@ Of the four holes below the box of pads, the hole number {{ board.inside.measure
 A beep means the resistance between the two tips is below that meter's threshold. No beep means it is above that threshold. Neither says that two points are separate from each other. Every input is part of one instrument, and the rule of the previous section applies to every reading here. A reader who wants to repeat our readings uses a second meter on an instrument that is switched off, with the cell out, as we did.
 {% else %}
 Our readings of the ground points were taken on one ZT-706S, and this edition does not give them for the ZT-703S.
-{% endif %}
+{% endif +%}
 
 ### Measure it
 

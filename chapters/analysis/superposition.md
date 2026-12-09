@@ -39,6 +39,6 @@ You need the test leads, both probes, the 9 V battery with its clip, three resis
 
 ### In the instrument
 
-DC coupling draws the whole voltage and AC coupling only the part that changes, the same split as DC volts and a wave on top ({{ ref("electricity/dc-ac", "Direct and alternating current") }}).{% if board.observed is defined %} On one ZT-706S a sine set to {{ board.observed.generator_sine.setting }} stood on the zero line, its lowest point about {{ board.observed.generator_sine.lowest }}, seen once. That steady part is what C1 stops from reaching N.{% endif %}
+DC coupling draws the whole voltage and AC coupling only the part that changes, the same split as DC volts and a wave on top ({{ ref("electricity/dc-ac", "Direct and alternating current") }}).{% if board.observed is defined %} On one ZT-706S a sine set to {{ board.observed.generator_sine.setting }} stood on the zero line, its lowest point about {{ board.observed.generator_sine.lowest }}, seen once. That steady part is what C1 stops from reaching N.{% endif +%}
 
 **Read more.** {{ book() }}

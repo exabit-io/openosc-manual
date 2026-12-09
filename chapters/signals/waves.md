@@ -36,6 +36,6 @@ You need the instrument and one probe.
 
 ### In the instrument
 
-The readout list is in {{ ref("scope-measure/readouts", "Automatic measurements") }}: frequency, period, peak to peak, the average, the RMS with the average included, and the AC RMS with it taken out.{% if board.observed is defined %} On one ZT-706S the reference read {{ board.observed.probe_reference.frequency }}, and a sine set to {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at {{ board.observed.generator_sine.frequency }}, standing on the zero line. We saw each once, with no standard to compare them with.{% endif %}
+The readout list is in {{ ref("scope-measure/readouts", "Automatic measurements") }}: frequency, period, peak to peak, the average, the RMS with the average included, and the AC RMS with it taken out.{% if board.observed is defined %} On one ZT-706S the reference read {{ board.observed.probe_reference.frequency }}, and a sine set to {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at {{ board.observed.generator_sine.frequency }}, standing on the zero line. We saw each once, with no standard to compare them with.{% endif +%}
 
 **Read more.** {{ book() }}

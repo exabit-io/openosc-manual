@@ -31,6 +31,6 @@ The check: the copper wire and the coin should read a small number of ohms, beca
 {{ photo("inside-opened", "An opened ZT-706S, board " ~ board.inside.board.revision ~ ", with the circuit board in the front half and the cell in its holder.") }}
 
 The case is plastic: our take-apart notes say that its clips are plastic, and so is the opening pick we used, {{ board.inside.case.clip_tool }} ({{ ref("opening/before", "Before you open it") }}). The copper areas on the board carry the current from one point to another, and they are the conductors that the fuses and the jacks sit on ({{ ref("inside/traced", "What can be followed on the photographs") }}). What the board itself is made of, we have not identified.
-{% endif %}
+{% endif +%}
 
 **Read more.** {{ book() }}

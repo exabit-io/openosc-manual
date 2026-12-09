@@ -14,7 +14,7 @@ A sine wave of {{ w.peak }} peak, at {{ w.frequency }}, has a peak-to-peak heigh
 
 On the oscilloscope, the coupling decides which part of a signal is drawn. With DC coupling the picture shows the whole voltage, including any steady part. With AC coupling the steady part is taken away, so the wave is drawn around the zero line, as {{ ref("scope-controls/vertical", "Coupling") }} explains. A capacitor in series does the same to a steady level: {{ ref("practice/rc-highpass", "A high-pass filter") }} shows it.
 
-{% if board.observed is defined %}On one ZT-706S, a sine set to {{ board.observed.generator_sine.setting }} read from {{ board.observed.generator_sine.lowest }} up to {{ board.observed.generator_sine.peak_to_peak }} peak to peak, so it never went below zero. That is one reading, taken once, and it is not a specification.{% endif %}
+{% if board.observed is defined %}On one ZT-706S, a sine set to {{ board.observed.generator_sine.setting }} read from {{ board.observed.generator_sine.lowest }} up to {{ board.observed.generator_sine.peak_to_peak }} peak to peak, so it never went below zero. That is one reading, taken once, and it is not a specification.{% endif +%}
 
 ### Measure it
 

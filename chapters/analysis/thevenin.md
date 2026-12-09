@@ -35,6 +35,6 @@ You need the test leads, the 9 V battery with its clip, two resistors of {{ d.r1
 
 ### In the instrument
 
-The meter is a load, too. Its input draws a little current through whatever it is connected across, so a divider with large resistances reads low: its Thévenin resistance is large, and the meter's input is no longer large beside it. The manufacturer gives no input resistance for the volts functions, so we give no figure. A probe on a node is a load as well.{% if board.probe is defined %} The leaflet of the probe in the box gives its input resistance as {{ board.probe.input_resistance }}, for its two switch positions.{% endif %}
+The meter is a load, too. Its input draws a little current through whatever it is connected across, so a divider with large resistances reads low: its Thévenin resistance is large, and the meter's input is no longer large beside it. The manufacturer gives no input resistance for the volts functions, so we give no figure. A probe on a node is a load as well.{% if board.probe is defined %} The leaflet of the probe in the box gives its input resistance as {{ board.probe.input_resistance }}, for its two switch positions.{% endif +%}
 
 **Read more.** {{ book() }}
