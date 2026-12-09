@@ -195,6 +195,7 @@ inside:
   board:
     revision: "V2.7"                             # printed beside the pads marked TMS TCK VIN GND
     date_code: "2625"                            # printed under the board maker's mark, with "94V0"
+    printed: "a maker's logo, 94V0 and 2625"     # battery side, right of the cell, beside the buzzer (4044, 4045)
   case:
     back_screws: 4                               # they hold the back half; loosened, they stay in it
     back_screws_stay: true                       # the owner: the plastic holds on to them, they are not true captive screws
@@ -225,7 +226,7 @@ inside:
     marking: "ICR18650-3400mAh 3.7V 12.58Wh"     # printed on the cell's blue sleeve
     maker_marking: "YANNAI YN26F01"
     negative_end: "the spring, at the end nearest the meter jacks"   # the minus sign on the sleeve is at the spring
-    positive_mark: "a + printed on the board at the other end of the holder"
+    positive_mark: "two + marks printed on the board at the other end of the holder"   # read on 4075 and 4020
     length_mm: null                              # not measured yet: asked of the owner (a protected cell is longer)
   # The two fuses, each in a pair of clips on the battery side of the board, beside the meter jacks.
   # Where each one sits was traced on the photographs from the copper between the jacks and the clips.
@@ -250,15 +251,21 @@ inside:
   # marking was read on (for checking, not printed). `where` describes by look and by neighbouring markings
   # and never names what a neighbour is. Left, right, above and below are for the board seen from the back
   # with the oscilloscope sockets at the top and the meter jacks at the bottom, as in the picture
-  # inside-board-in-place (the owner's 4015). Several close-up photographs are the other way up: a place is
-  # checked on 4015, not on the close-up the marking was read on. Rule R25a: `what` may rest on "its shape and its marking" only for
+  # inside-board-in-place (the owner's 4015); on the display side, seen from the front with the sockets at
+  # the top (4078). A place is checked on those overviews, not on a crop: my first crops of 4029 and 4031
+  # were turned for reading, and four places written from them were upside down (the editors found it).
+  # `also` is what else is printed on the part (a second line, a date or lot code). `count` counts the
+  # markings read whole; `more` says what was read only in part beside them. Rule R25a: `what` may rest on "its shape and its marking" only for
   # a kind that the form shows and a value code that any parts catalogue explains (a crystal, a coil, a
   # resistor network, a relay with its type printed). A code that several different parts carry (S4,
   # A2SHB, A5SHB, 431) stays without `what`. The editors' full reading adds rows; a marking that
   # could not be read whole is under `not_read`, never guessed.
   parts:
     - id: processor
-      marking: null                              # 100 leads, the top of the package blank
+      marking: null                              # the top of the package is blank
+      # Leads on all four sides. 25 were counted on the top and 25 on the bottom (4086); the other two sides
+      # are partly under the display's flat cable. "100 leads" is the firmware's variant (vbt6), not a count.
+      leads: "on all four sides, 25 on each side that the photographs show whole"
       side: display
       where: "beside the display's connector, next to a small metal can marked 25.000 MHZ"
       what: "the processor, an STM32H7B0"
@@ -271,6 +278,7 @@ inside:
     - {id: crystal-25, marking: "25.000 MHZ", side: display, where: "a small metal can beside the unmarked 100-lead part", what: "a crystal for 25 MHz", known_from: "its shape and its marking", photo: 4086}
     - id: meter-chip
       marking: "DTM0660L"
+      also: "a maker's logo, V271 and RP52W.B"
       side: battery
       where: "left of the cell, below a metal can marked 4.000"
       what: "the multimeter's controller"
@@ -279,11 +287,12 @@ inside:
       photo: 4029
     # The can carries the figure alone, no unit: the text does not add one.
     - {id: crystal-4, marking: "4.000", side: battery, where: "a metal can above the part marked DTM0660L", what: "a crystal", known_from: "its shape and its marking", photo: 4029}
-    - {id: rs3112a, marking: "RS3112A", side: battery, where: "left of the metal can marked 4.000", photo: 4029}
-    - {id: he24c02, marking: "HE24C02", side: battery, where: "above the part marked RS3112A, beside the black screw at the left edge", photo: 4029}
+    - {id: rs3112a, marking: "RS3112A", also: "S686310", side: battery, where: "left of the metal can marked 4.000", photo: 4029}
+    - {id: he24c02, marking: "HE24C02", also: "Y401P", side: battery, where: "above the part marked RS3112A, beside the black screw at the left edge", photo: 4029}
     - {id: relay, marking: "OMRON G6KU-2F-Y 2.4 VDC", side: battery, where: "between the VΩHz jack and the cell holder", what: "a relay", known_from: "its marking: a maker's name and type", photo: 4028}
     - id: charger
-      marking: "4086B"                           # 8 leads, with its maker's mark and "2503"
+      marking: "4086B"                           # 8 leads
+      also: "a maker's logo and 2503"
       side: battery
       where: "left of the cell, above a part marked 4R7"
       # wiki: Mod-Battery-Charger (it calls itself work in progress) lists two charger parts: "ME4086BSPG
@@ -297,21 +306,46 @@ inside:
       photo: 4031
     - {id: 4r7, marking: "4R7", side: battery, where: "below the part marked 4086B, below the part marked VPT 85BB-02A, and near the USB socket", count: 3, what: "a coil; 4R7 is the usual code for 4.7 µH", known_from: "its shape and its marking", photo: 4031}
     - {id: ss34, marking: "SS34", side: battery, where: "above and to the left of the part marked 4086B", photo: 4031}
-    - {id: s4, marking: "S4", side: battery, where: "beside the parts marked 4R7", photo: 4031}
-    - {id: a2shb, marking: "A2SHB", side: battery, where: "left of the part marked 4086B", photo: 4031}
-    # How many, and where the others are, comes with the editors' reading (LEDGER): no count until then.
-    - {id: a5shb, marking: "A5SHB", side: battery, where: "left of the part marked 4086B", photo: 4031}
-    - {id: vpt, marking: "VPT 85BB-02A", side: battery, where: "right of the cell, at the edge of the board", photo: 4043}
+    - {id: s4, marking: "S4", side: battery, where: "two beside the black screw at the left edge, three beside the part marked VPT 85BB-02A", count: 5, photo: 4031}
+    - {id: s4-display, marking: "S4", side: display, where: "beside the parts marked 226 and 220", count: 2, photo: 4085}
+    # 220 on a square part with a round core: a coil's value code, like 4R7. 226 is not a value a coil of
+    # this size has, so that part stays not established.
+    - {id: "220", marking: "220", side: display, where: "bottom middle, near the pad marked NRST", what: "a coil; 220 is the usual code for 22 µH", known_from: "its shape and its marking", photo: 4089}
+    - {id: "226", marking: "226", side: display, where: "below the display's connector", photo: 4085}
+    - {id: a2shb, marking: "A2SHB", side: battery, where: "one left of the part marked 4086B, two right of the part marked R050", count: 3, more: "one more, above the part marked 431, was read as A2SH with its last letter not seen", photo: 4030}
+    - {id: a5shb, marking: "A5SHB", side: battery, where: "three left of the part marked 4086B, one right of the part marked R050, printed the other way up", count: 4, more: "a fifth part beside them carries a marking that was read only in part", photo: 4030}
+    - {id: "431", marking: "431", side: battery, where: "above and to the right of the part marked 4086B", photo: 4031}
+    - {id: y1, marking: "Y1", side: battery, where: "above the buzzer", photo: 4044}
+    - {id: buzzer, marking: null, side: battery, where: "right of the cell, above the fuse that stands at the right edge; round and black, with a + printed on the board beside it", what: "a buzzer", known_from: "its shape", photo: 4044}
+    - {id: vpt, marking: "VPT 85BB-02A", also: "2545L", leads: "six, three on each side", side: battery, where: "right of the cell, at the edge of the board", photo: 4043}
     - id: chip-by-tx-rx
       marking: "AG32VF303KCU6"
+      also: "2606"
+      leads: "on all four sides"
       side: display
       where: "beside a small metal can marked 8.000 MHZ and four pads marked NRST, BOOT, TX and RX"
       photo: 4089
     - {id: crystal-8, marking: "8.000 MHZ", side: display, where: "a small metal can beside the part marked AG32VF303KCU6", what: "a crystal for 8 MHz", known_from: "its shape and its marking", photo: 4089}
     - {id: networks, marking: "202, 102 and 0", side: display, where: "six small parts with four terminals on each long side, in two rows below the part marked AG32VF303KCU6", count: 6, what: "resistor networks; 202 is the usual code for 2 kΩ, 102 for 1 kΩ, and 0 for a plain link", known_from: "their shape and their marking", photo: 4089}
     - {id: display-cable, marking: "XX035009SBI0 V2", side: display, where: "on the display's flat cable", photo: 4096}
-  not_read:
-    - {leads: 8, side: battery, where: "left of the part marked VPT 85BB-02A", read: "ends in 122U31, over 2433TC and WA591", photo: 4042}
+  not_read:                                      # a marking is there and could not be read whole on any photograph
+    - {leads: 8, side: battery, where: "left of the part marked VPT 85BB-02A", read: "ends in 122U31, over 2433TC and WA591, with a maker's logo (a circle with a cross)", photo: 4042}
+    - {leads: 6, side: battery, where: "left of that 8-lead part", photo: 4042}
+    - {leads: 6, side: battery, where: "right of that 8-lead part", photo: 4043}
+    - {leads: 3, side: battery, where: "above the buzzer, beside the part marked Y1", photo: 4043}
+    - {leads: 3, side: battery, where: "beside the part marked 4R7 near the USB socket", photo: 4023}
+    - {leads: 3, count: 2, side: battery, where: "top right, above the unmarked 8-lead part", photo: 4035}
+    - {leads: "several small parts", side: display, where: "between the resistor networks and the shield", photo: 4088}
+    - {leads: 5, side: display, where: "left of the pad marked NRST", read: "ends in AXA, with a maker's logo", photo: 4089}
+    - {side: display, where: "on the end of a yellow flat cable at the left edge", read: "JX3515 and more, and 16V", photo: 4092}
+  no_marking:                                    # nothing is printed on these (besides the blank chips under `unmarked`)
+    - {side: display, where: "bottom middle, below the shield", look: "two oblong metal cans", photo: 4088}
+    - {side: battery, where: "beside the VΩHz jack", look: "two small tube-shaped parts with coloured bands", photo: 4028}
+    - {side: battery, where: "beside the relay", look: "a round green part with two leads", photo: 4028}
+    - {side: battery, where: "around the relay", look: "several small three-lead parts", photo: 4028}
+  # Besides these: about twenty small chip resistors and capacitors on the battery side and about ten on the
+  # display side, some with a value code (R050, R120, 30C among the larger ones). The photographs do not
+  # give a full list of them, and the text says so in one sentence.
   unmarked:                                      # blank on top; with the unmarked processor these are the owner's four
     - {leads: 8,  side: battery, where: "beside the board revision V2.7", photo: 4037}
     - {leads: 16, side: battery, where: "beside the pads marked TMS TCK VIN GND", photo: 4038}
@@ -321,6 +355,18 @@ inside:
   # wiki: Mod-FPGA-and-Fast-ADC: "one dual-channel 8-bit ADC, the MXT2088"; wiki: Supported-Devices and
   # Mod-Larger-NOR-Flash: "16 MiB external Flash", a SPI NOR chip. Neither was seen by its marking.
   named_by_wiki_not_seen: ["MXT2088", "a 16 MiB SPI NOR flash chip"]
+  # What could be followed by eye on the photographs 4046, 4047 and 4077 (senior editor, checked by the
+  # lead editor and by me on 4077). A drawing shows these and nothing else (R28).
+  traced:
+    how: "traced by eye on photographs of one board; nothing was measured"
+    a_jack_to_fuse: "a metal lug runs from the 10A jack's screw to the copper under the right-hand clip of the fuse that lies along the bottom edge"
+    fuse_to_bare_wire: "the copper under that fuse's left-hand clip carries a bare wire, which rises to a soldered joint between the printed words COM and mAuA; a small tube-shaped part with coloured bands is soldered to the same copper"
+    ma_jack_to_fuse: "from the mAuA jack's tab a strip of bare, slotted copper runs up and to the right to the lower clip of the fuse that stands at the right edge"
+    not_followed:
+      - "where the joint between COM and mAuA leads"
+      - "where the upper clip of the standing fuse leads"
+      - "where the tabs of the VΩHz and COM jacks lead"
+      - "anything between the charger and the cell's contacts"
   pads:
     battery_side: ["TMS", "TCK", "VIN", "GND"]
     display_side: ["NRST", "BOOT", "TX", "RX", "3V", "GND", "TMS", "TCK"]

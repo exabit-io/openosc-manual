@@ -121,3 +121,68 @@ inside-top-screw:
   marks:
     - {n: 1, at: [24.5, 22.0]}     # left of the black screw
     - {n: 2, at: [66.5, 22.0]}     # right of the brass insert
+inside-cell-holder:
+  file: inside/cell-holder.jpg
+  board: zt706s
+  kind: photograph
+  width: 58
+  alt: >-
+    The cell in its holder on the circuit board, seen from the back with the meter jacks at the bottom. The
+    cell is blue, with print along its sleeve, a plus sign near its top end and a minus sign near its bottom
+    end. A coil spring presses on the bottom end. Below the holder are the four meter jacks and a white fuse.
+  source: "the owner's photograph 4015, crop 0.18,0.41,0.51,0.81"
+  cleared: "project lead, 2026-12-09: board and case only, no label, no serial number"
+  marks:
+    - {n: 1, at: [43.0, 69.0]}     # the spring, against the cell's minus end
+    - {n: 2, at: [45.0, 9.0]}      # the cell's plus end
+    - {n: 3, at: [42.0, 34.0]}     # the print on the sleeve
+inside-fuse-places:
+  file: inside/fuse-places.jpg
+  board: zt706s
+  kind: photograph
+  width: 80
+  alt: >-
+    The jack end of the circuit board, seen from the back. Four meter jacks stand in a row, each with a
+    screw through a metal tab; the board is printed VCΩHz, COM, mAuA and 10A beside them. One white fuse
+    lies in two clips along the bottom edge. A second white fuse stands in two clips at the right edge,
+    above the jack printed 10A.
+  source: "the owner's photograph 4015, crop 0.18,0.60,0.51,0.81"
+  cleared: "project lead, 2026-12-09: board and case only, no label"
+  marks:
+    - {n: 1, at: [52.0, 85.0]}     # the fuse lying along the bottom edge
+    - {n: 2, at: [85.0, 29.0]}     # the fuse standing at the right edge
+    - {n: 3, at: [54.0, 69.0]}     # the jack the board prints mAuA
+    - {n: 4, at: [81.0, 66.0]}     # the jack the board prints 10A
+inside-jack-end-wire:
+  file: inside/jack-end-wire.jpg
+  board: zt706s
+  kind: photograph
+  width: 70
+  alt: >-
+    The jack end of the board seen from the battery side, jacks at the bottom: the printed words COM and
+    mAuA, a bare wire running down from a joint between them to a copper area, and a white cartridge fuse
+    lying along the bottom edge in two clips, each on a copper area.
+  source: "the owner's photograph 4047, crop 0.00,0.00,1.00,0.84"
+  cleared: "project lead, 2026-12-09: board and case rim only, no hand, nothing of the room"
+  marks:
+    - {n: 1, at: [28.0, 34.0]}     # the printed word COM
+    - {n: 2, at: [35.0, 54.0]}     # the bare wire
+    - {n: 3, at: [26.0, 80.0]}     # the copper at the fuse's left-hand clip
+    - {n: 4, at: [66.0, 89.0]}     # the fuse lying along the bottom edge
+    - {n: 5, at: [89.0, 74.0]}     # the copper at its right-hand clip
+inside-ma-strip:
+  file: inside/ma-strip.jpg
+  board: zt706s
+  kind: photograph
+  width: 62
+  alt: >-
+    Close view of the board near two jacks: a hooked metal tab at the left jack, a diagonal strip of bare
+    copper in a row of slots rising to the right toward a white fuse standing in a clip, and a flat metal
+    lug lying under the screw of the right jack.
+  source: "the owner's photograph 4046, whole"
+  cleared: "project lead, 2026-12-09: board and case only, no hand"
+  marks:
+    - {n: 1, at: [26.0, 47.0]}     # the hooked tab of the jack printed mAuA
+    - {n: 2, at: [60.0, 24.0]}     # the strip of bare copper
+    - {n: 3, at: [87.0, 33.0]}     # the lower clip of the standing fuse
+    - {n: 4, at: [63.0, 72.0]}     # the lug between the 10A jack and the lying fuse's right-hand clip
