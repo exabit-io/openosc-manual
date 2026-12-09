@@ -1,5 +1,5 @@
 {#! sources: src:src/platform/power.cpp (the soft-off comment in powerOff); board:inside (seen, board.revision, case.clip_tool, case.lever_tool, case.powered_while_open, case.screw_head, case.driver_case, case.driver_inside, case.back_screws, case.board_screws, case.terminal_screws); our notes of the take-apart, 2026-12-09 (the screws, their sizes, the tools); zoyi:battery and fuse replacement (ZT-706S manual, PDF p33-34, printed page 30); photographs 4015, 4016, 4052, 4127 and 4214 (ours; the manual prints cuts of them) !#}
-{#! open: Before you open it: the flat slotted part (mark 10 of the first picture) is not placed yet. We think it is the insert of the USB and generator opening and have not checked. !#}
+{#! open: Mark 10, the flat slotted part, is the insert of the opening for the USB socket and the generator terminals (the owner's answer). No picture we took shows it seated in that opening; it is loose in every one. Whether it is held in place when the case is closed is not established. !#}
 This part shows how the case opens, and what is inside it. There are three reasons to open it: to replace the cell, to
 replace a fuse, and to see the board. The cell sits in a holder and the fuses sit in clips, so that they can be
 changed, and the manufacturer's manual gives steps for both (page 30). It names no cell and gives no ratings for the
@@ -25,7 +25,7 @@ The marks:
 - Mark 7 is the {{ board.inside.case.board_screws }} black board screws, {{ board.inside.case.driver_inside }}, in {{ board.inside.case.board_screw_pairs | length }} pairs.
 - Mark 8 is the frame around the two oscilloscope sockets.
 - Mark 9 is the {{ board.inside.case.terminal_screws }} terminal screws with their washers. They hold the metal tabs of the meter jacks to the board.
-- Mark 10 is a flat slotted part that we have not placed yet.
+- Mark 10 is the flat slotted part, the insert of the opening for the USB socket and the generator terminals. In our photographs it is loose, not seated in its opening, so it can come out when the case is opened: set it aside with the other loose parts.
 - Mark 11 is the {{ board.inside.case.back_screws }} back screws, {{ board.inside.case.driver_case }}: the longer screws below the washers.
 
 **What you need.**

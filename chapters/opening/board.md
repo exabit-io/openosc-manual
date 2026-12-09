@@ -27,7 +27,7 @@ Take a photograph of each layer before you lift it out. Ours do not settle the o
 2. Undo the {{ case.terminal_screws }} terminal screws. Each one goes through the tab of one meter jack, and each has a washer. Keep each washer with its screw.
 
    If a screw will not turn, press the {{ case.driver_inside }} screwdriver firmly into its head and turn with steady pressure. A screwdriver of the wrong size, or one that is not pressed in, slips and rounds out the cross in the head.
-3. Lift the board out of the front half. The display is on the other side of the board, in its frames, and it is joined to the board by a flat cable. The display can come out with the board. Hold the board by its edges and keep the display with it: a flat cable that is pulled, or folded sharply, can tear or come out of its connector. If the board does not lift freely, a screw is still in: count the screws in the tray, {{ case.board_screws }} black and {{ case.terminal_screws }} terminal screws.
+3. Lift the board out of the front half. The display is on the other side of the board, in its frames, and it is joined to the board by a flat cable. This manual does not unplug the flat cable: every step is done with the display still joined to the board, so the display comes out with the board. The cable's end is held in a connector on the board under a dark lock bar. We did not see solder or glue on it, and the photographs do not show whether the bar is closed. Hold the board by its edges and keep the display with it: a flat cable that is pulled, or folded sharply, can tear or come out of its connector. If the board does not lift freely, a screw is still in: count the screws in the tray, {{ case.board_screws }} black and {{ case.terminal_screws }} terminal screws.
 4. Keep the loose parts together. These parts are loose once the board is out:
 
 {% for part in case.loose_parts +%}
@@ -80,7 +80,7 @@ and the window in first, because both sit in the front half itself; for the othe
 1. Put the rubber keypad in the front half, below the window opening, the same way round as it came out.
 2. Put the clear window into its frame, and the frame into the top opening of the front half. The orientation holes point towards {{ case.window_frame_holes_toward }}. The frame lies flat.
 3. Put the frame that holds the display, the frame around the two sockets and the rubber cover back where they came from. If the board will not sit flat in the next step, lift it out again and look at these parts before you go on.
-4. Lay the board in place, with the display joined to it by its flat cable. Check that the flat cable is in its connector on the board.
+4. Lay the board in place, with the display joined to it by its flat cable. Check that the flat cable is in its connector on the board, and that nothing pulls on it.
 5. Put back the {{ case.terminal_screws }} terminal screws, each with its washer, one through the tab of each meter jack. That is {{ case.terminal_washers }} washers in all.
 6. Put back the {{ case.board_screws }} black screws, in their {{ case.board_screw_pairs | length }} pairs: {{ case.board_screw_pairs | join(", ") }}. Start each one by turning it backwards until you feel it drop into its thread, then tighten it until it is snug. If a screw does not turn easily, take it out and start it again, straight: a screw forced in at an angle cuts a new thread and no longer holds.
 7. Check before the back goes on:
