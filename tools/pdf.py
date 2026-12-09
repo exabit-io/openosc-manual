@@ -16,9 +16,12 @@ page with its text on the next one, and a table row cut in two by a page break.
 A page number printed in a reference ("page 304", and the numbers of the contents) comes from CSS
 (`target-counter`), and WeasyPrint can leave one a page behind: it lays the book out, fills the numbers in,
 and when a filled-in number moves a heading over a page break, a reference laid out earlier keeps the old
-number. So every printed number is compared with the page its target is on. A number that is wrong is
+number. One sentence that grows by a line can move a chapter to the next page and leave every number after
+it one short. So every printed number is compared with the page its target is on. A number that is wrong is
 written into a small stylesheet for that one target and the book is laid out again, until every number is
-right; if that does not settle, the wrong numbers are reported like everything else.
+right; if that does not settle, the wrong numbers are reported like everything else. However many are wrong
+in a layout, the next one corrects them: what stops the build at once is a page whose own printed number is
+not its place in the book, because the comparison rests on that.
 
 The PDF is written tagged: headings, lists, tables and the text that stands for each picture are marked in
 it, so that a screen reader can read the book in order and find its way by the headings. Files named with
@@ -174,6 +177,19 @@ def references(document):
     return len(found), wrong
 
 
+def numbering(document):
+    """The first sheet whose printed page number is not its place in the book, as (sheet, number printed), or None.
+    The numbers are in the page margins. The check of the references compares a printed number with the sheet its
+    target is on, so the two have to be the same thing."""
+    for number, page in enumerate(document.pages, 1):
+        for box in page._page_box.children:
+            if isinstance(box, boxes.MarginBox):
+                text = "".join(leaf.text for leaf in box.descendants() if isinstance(leaf, boxes.TextBox)).strip()
+                if text.isdigit() and int(text) != number:
+                    return number, text
+    return None
+
+
 def corrections(wrong, fixed):
     """A stylesheet that prints the right number for each target whose number came out wrong. It is handed
     to WeasyPrint beside the page's own stylesheets, where a rule only wins with `!important`."""
@@ -205,10 +221,13 @@ def main():
         extra = [CSS(string=corrections([], fixed))] if fixed else []
         document = HTML(filename=arguments.html).render(stylesheets=stylesheets + extra)
         count, wrong = references(document)
-        if count and len(wrong) > max(20, count // 10):
-            sys.exit(f"pdf: {len(wrong)} of {count} printed page numbers differ from the page of their target, first "
-                     f"{wrong[0]}: the pages are no longer numbered from 1 at the first sheet, or WeasyPrint's boxes "
-                     "changed: read references() in tools/pdf.py")
+        odd = numbering(document)
+        if odd:
+            sys.exit(f"pdf: sheet {odd[0]} carries the page number {odd[1]}: the pages are no longer numbered from 1 at the "
+                     "first sheet, and the check of the printed page numbers rests on that: read references() in tools/pdf.py")
+        if count and not any(item["target_page"] is not None for item in wrong) and wrong:
+            sys.exit(f"pdf: {len(wrong)} of {count} page references have no target or no number, first {wrong[0]}: "
+                     "WeasyPrint's boxes changed, or a link points nowhere: read references() in tools/pdf.py")
         history.append(wrong)
         if not wrong:
             break
