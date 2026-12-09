@@ -17,6 +17,7 @@ examples:
   tol-104:      {kind: tolerance, parts: {X: c-100n}, tolerance: 0.2, unit: F}
   tol-1u:       {kind: tolerance, parts: {X: c-1u}, tolerance: 0.2, unit: F}
 
+  coil-kit:     {kind: part, parts: {X: l-1m}, unit: H}
   # The questions of parts/try; the answers are printed from the same entries in answers/parts.
   q-bands-47k:  {kind: colour_code, parts: {R: r-47k}}
   q-code-103:   {kind: code3, code: 103, unit: F}

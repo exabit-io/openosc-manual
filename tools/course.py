@@ -86,8 +86,17 @@ def ppm(v, entry):
     return {"frequency": eng(entry["frequency"], "Hz"), "ppm": f"{entry['ppm']:g}", "off": eng(hertz, "Hz")}
 
 
+def part(v, entry):
+    """A part of the kit as circuits/parts.yml gives it: its value with its unit, and its wire resistance where the
+    catalogue gives one (a typical figure, said so there)."""
+    found = {"value": eng(v["X"], entry["unit"])}
+    if "X_resistance" in v:
+        found["resistance"] = eng(v["X_resistance"], "Ω")
+    return found
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
-         "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm}
+         "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part}
 
 
 def load(parts):
@@ -102,6 +111,8 @@ def load(parts):
             if name not in parts:
                 raise SystemExit(f"course: {ident}: {letter} is {name!r}, which is not in circuits/parts.yml")
             values[letter] = parts[name]["value"]
+            if "resistance" in parts[name]:
+                values[f"{letter}_resistance"] = parts[name]["resistance"]
         found[ident] = KINDS[entry["kind"]](values, entry)
     return found
 
