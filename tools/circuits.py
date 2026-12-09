@@ -353,7 +353,18 @@ def amplifier_facts(v):
     # (the transistor off), whichever comes first; the swing is symmetric until then.
     fully_on = (collector - emitter - v["Q1_saturation"]) / (1 + 1 / gain)
     off = v["BT1"] - collector
-    return {**sine_test(AMPLIFIER_CH1, gain, 2 * min(fully_on, off), (v["R5"] + v["R6"]) / v["R6"]),
+    # The band the resistors' 1 % alone gives (the battery's own voltage and the junction's drop add their spread):
+    # each level at its two worst cases.
+    t = 0.01
+    def levels(r1, r2, r3, r4):
+        b_ = v["BT1"] * r2 / (r1 + r2); e_ = b_ - 0.65
+        return b_, e_, v["BT1"] - e_ / r4 * r3
+    lo = levels(v["R1"] * (1 + t), v["R2"] * (1 - t), v["R3"] * (1 + t), v["R4"] * (1 - t))
+    hi = levels(v["R1"] * (1 - t), v["R2"] * (1 + t), v["R3"] * (1 - t), v["R4"] * (1 + t))
+    band = {}
+    for k, name in enumerate(("base", "emitter", "collector")):
+        band[f"{name}_low"], band[f"{name}_high"] = volts(min(lo[k], hi[k]), 2), volts(max(lo[k], hi[k]), 2)
+    return {**sine_test(AMPLIFIER_CH1, gain, 2 * min(fully_on, off), (v["R5"] + v["R6"]) / v["R6"]), **band,
             "base": volts(base), "emitter": volts(emitter), "collector": volts(collector),
             "current": eng(current, "A", 2), "gain": f"{v['R3'] / v['R4']:.1f}"}
 
@@ -401,24 +412,42 @@ def tank_facts(v):
     ideal = v["R1"] / (2 * math.pi * resonance * v["L1"])  # a coil without losses
     wire = v["L1_resistance"]
 
-    def share(frequency):  # channel 2 as a share of channel 1: R1 into C1 beside the coil and its wire
+    def share(frequency, r1=v["R1"]):  # channel 2 as a share of channel 1: R1 into C1 beside the coil and its wire
         w = 2j * math.pi * frequency
         both = 1 / (1 / (wire + w * v["L1"]) + w * v["C1"])
-        return abs(both / (v["R1"] + both))
+        return abs(both / (r1 + both))
 
-    peak = max((resonance * (0.5 + step / 2000) for step in range(2000)), key=share)  # from 0.5 to 1.5 times
+    def peak_of(r1):
+        return max((resonance * (0.5 + step / 2000) for step in range(2000)), key=lambda f: share(f, r1))  # 0.5 to 1.5 times
 
-    def edge(inside, outside):  # where the response has fallen to 71 % of its peak
-        for _ in range(60):
-            middle = (inside + outside) / 2
-            inside, outside = (middle, outside) if share(middle) > share(peak) / math.sqrt(2) else (inside, middle)
-        return inside
+    def width_of(r1):
+        top = peak_of(r1)
 
-    width = edge(peak, peak * 4) - edge(peak, peak / 4)
-    return {**per_volt, "resonance": eng(resonance, "Hz"), "period": eng(1 / resonance, "s"), "tenth": eng(resonance / 10, "Hz", 2),
+        def edge(inside, outside):  # where the response has fallen to 71 % of its peak
+            for _ in range(60):
+                middle = (inside + outside) / 2
+                inside, outside = (middle, outside) if share(middle, r1) > share(top, r1) / math.sqrt(2) else (inside, middle)
+            return inside
+        return top, edge(top, top * 4) - edge(top, top / 4)
+
+    def step125(x, up):  # the 1-2-5 step at or beyond x, the way the sweep's ends are set
+        k = math.floor(math.log10(x))
+        steps = [m * 10 ** e for e in (k - 1, k, k + 1) for m in (1, 2, 5)]
+        return min(s for s in steps if s >= x * 0.999) if up else max(s for s in steps if s <= x * 1.001)
+
+    peak, width = width_of(v["R1"])
+    swap = {}
+    for name, ident in (("big", "r-4k7"), ("small", "r-100")):  # the swap: a bigger and a smaller R1 from the pack
+        r1 = v[f"{ident}_value"]
+        top, wide = width_of(r1)
+        swap.update({f"{name}_r1": eng(r1, "Ω"), f"{name}_peak_share": percent(share(top, r1)), f"{name}_q": f"{top / wide:.1f}"})
+    return {**per_volt, **swap, "resonance": eng(resonance, "Hz"), "period": eng(1 / resonance, "s"), "tenth": eng(resonance / 10, "Hz", 2),
             "ten_times": eng(resonance * 10, "Hz", 2), "q_ideal": f"{ideal:.0f}",
             "bandwidth_ideal": eng(resonance / ideal, "Hz", 2), "coil_resistance": eng(wire, "Ω", 2),
-            "q_real": f"{peak / width:.1f}", "bandwidth_real": eng(width, "Hz", 2), "peak_share": percent(share(peak))}
+            "q_real": f"{peak / width:.1f}", "bandwidth_real": eng(width, "Hz", 2), "peak_share": percent(share(peak)),
+            "tenth_share": percent(share(resonance / 10)), "ten_times_share": percent(share(resonance * 10)),
+            "sweep_start": eng(step125(0.63 * resonance, False), "Hz"), "sweep_stop": eng(step125(1.25 * resonance, True), "Hz"),
+            "sweep_wide": eng(step125(3 * resonance, True), "Hz")}
 
 
 def bounce_facts(v):

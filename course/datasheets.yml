@@ -29,6 +29,10 @@ datasheets:
       vce_sat:   {text: "0.2 V at most", page: 2, condition: "10 mA into the collector, 1 mA into the base"}
       vbe_sat:   {text: "0.65 V to 0.85 V", page: 2, condition: "10 mA into the collector, 1 mA into the base"}
       icex:      {text: "50 nA at most", page: 2, condition: "30 V from collector to emitter, the base held 3 V below the emitter"}
+      td:        {text: "35 ns at most", page: 2, condition: "the sheet's own test circuit: 3 V supply, 10 mA into the collector, 1 mA into the base"}
+      tr:        {text: "35 ns at most", page: 2, condition: "the sheet's own test circuit: 3 V supply, 10 mA into the collector, 1 mA into the base"}
+      ts:        {text: "200 ns at most", page: 2, condition: "the sheet's own test circuit: 3 V supply, 10 mA into the collector, 1 mA into the base"}
+      tf:        {text: "50 ns at most", page: 2, condition: "the sheet's own test circuit: 3 V supply, 10 mA into the collector, 1 mA into the base"}
   atmega328p:
     document: "Microchip, ATmega48A/PA/88A/PA/168A/PA/328/328P Data Sheet Complete, DS40002061A, 2018"
     url: https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061A.pdf
@@ -80,6 +84,7 @@ datasheets:
       sec_package: {text: "the mechanical information", page: 20, condition: "section 10"}
       thres_15v: {text: "10 V typical (8.8 V to 11.2 V)", page: 5, condition: "a 15 V supply, 25 °C"}
       thres_share: {text: "about two thirds of the supply", page: 1, condition: "the threshold level, as the sheet's description gives it"}  # read by the course senior
+      trig_share: {text: "about one third of the supply", page: 1, condition: "the trigger level, as the sheet's description gives it"}  # read by the course senior
       monostable: {text: "the sequence ends only if the trigger is high for at least 10 µs before the end of the timing interval", page: 11, condition: "monostable operation"}  # read by the course senior
       voh_5v:    {text: "3.3 V typical, 2.75 V at least", page: 6, condition: "a 5 V supply, 100 mA out of the output"}  # read by the course senior
       voh_15v:   {text: "13.3 V typical, 12.75 V at least", page: 6, condition: "a 15 V supply, 100 mA out of the output"}

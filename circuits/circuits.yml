@@ -95,6 +95,7 @@ circuits:
     generator: true
     alt: The generator feeds a {R1} resistor. After the resistor a {L1} coil and a {C1} capacitor both go to ground. Channel 1 looks at the generator's signal and channel 2 at the coil and the capacitor. Both ground clips and the generator's ground wire are on the ground point.
     parts: {R1: r-1k, L1: l-1m, C1: c-100n}
+    also: {r-4k7: 1, r-100: 1}   # the swap of R1: a bigger and a smaller resistor from the same pack
     book: [{section: "1.7.14", title: "Resonant circuits", page: "52-53"}]
     exercises: [dmm-functions/resistance, generator/waveforms, scope-first/auto-setup, scope-bode/run, scope-measure/readouts, scope-measure/math-fft, scope-measure/cursors, scope-trigger/edge]
   transistor-switch:
