@@ -26,8 +26,11 @@ prohibited to apply voltage in the continuity and diode modes.
    - touch the two tips together: it beeps;
    - hold them apart in the air: the screen shows {{ says("OL") }} and the beeper is silent;
    - test one loose wire that you know is good: it beeps;
-   - test a known high-value resistor from the pack, such as 10 kΩ: it stays silent. Switch to the resistance function, as in step 3, and read
-     its value in ohms.
+   - test a known high-value resistor from the pack, such as 10 kΩ: it stays silent. Before you switch to the resistance
+     function, read the note at {{ ref("dmm-first/resistor#supply", "Measure a resistor") }}. Then switch as in step 3, and check
+     the resistor symbol at the top left, the unit and the hint {{ says("COM+V") }} before you read its value in ohms.
+   Lift both tips. Press {{ key("F2") }} until the speaker symbol shows again. Check the speaker symbol at the top left, the
+   unit {{ says("Ω") }} and the hint {{ says("COM+V") }}, then touch the tips together and check the beep before you test the cable.
 5. Touch the red probe to one end of the cable and the black probe to the other end.
 6. Listen and look. If the resistance between the tips is below the threshold, the beeper sounds and the screen
    shows a small number in ohms. If it is above, nothing sounds and the number is replaced by {{ says("OL") }}.
@@ -46,7 +49,8 @@ another.
 ### What open looks like on screen
 
 When the path is broken, the meter cannot find a value. The display shows {{ says("OL") }}, the badge at the top left
-shows {{ says("OVERLOAD") }}, and the buzzer stays silent. That is what an open path looks like. Silence alone does not prove a
+shows {{ says("OVERLOAD") }}, and the buzzer stays silent. On the screen picture, that is what an open path shows: OL from the overload rule. No source says what a real open
+path reads in continuity. Silence alone does not prove a
 break: a path with a resistance above the threshold also stays silent, and another path between the probes can make the
 buzzer sound even when the cable is broken. Check a wire you know is good before you trust a silence.
 
@@ -58,7 +62,7 @@ tells you the resistance is below the threshold; it does not name a short.
 ### Testing a fuse
 
 A fuse is a thin wire inside a small holder, built to break on purpose if too much current flows. Take it
-out of its holder before you test it, so the meter does not measure the rest of the circuit as well. A
+out of its holder before you test it, so the meter does not measure the rest of the circuit as well. An
 intact fuse makes the beeper sound: its resistance between the two ends is below the threshold. A blown fuse does
 not, because the two ends are no longer joined.
 

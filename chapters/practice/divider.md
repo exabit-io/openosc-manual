@@ -62,10 +62,11 @@ The same two resistors give a much smaller voltage when the top resistor is much
 row "for the variations" of the parts list in place of **R1**.
 
 1. Disconnect the battery: its red wire from the free leg of **R1**, and its black wire from the free leg of **R2**. Then
-   select DC volts, as in the volts step above, and check that the points you will touch read close to 0 V. See
+   select DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }} (the top left reads {{ says("DC") }},
+   the unit {{ says("V") }}, the hint {{ says("COM+V") }}), and check that the points you will touch read close to 0 V. See
    {{ ref("practice/building#safe", "Stay safe while you build") }}.
-2. Remove **R1** and measure the variations resistor on its own, as in the first steps above. Then push it in where
-   **R1** was.
+2. Remove **R1**. Select resistance as in step 1 under **Measure the resistors first**, above: the resistor symbol, the unit
+   and the hint must read as there. Measure the variations resistor on its own, then push it in where **R1** was.
 3. Connect the battery last, as in {{ ref("practice/building#supply", "How to build a circuit") }}: its red wire to the free leg of **R1**,
    and its black wire to the free leg of **R2**.
 4. Select the millivolt function, as in {{ ref("dmm-functions/millivolts", "Millivolts") }}: the top left reads {{ says("DC") }}, the
@@ -95,7 +96,7 @@ is loading the divider. The lower resistor is the one it loads.
 Predict before you measure. Disconnect the battery, and check with DC volts that the points you will touch read close to 0 V.
 Put **R1** back on top, and the resistor from the variations row in
 place of **R2**, so that the top resistor is the small one. Will the reading on row B rise or fall? Work out the answer
-from the two resistors. Then reconnect the battery, set the meter back to DC volts (the top left reads {{ says("DC") }}, the unit
+from the two resistors. Then reconnect the battery last, set the meter back to DC volts (the top left reads {{ says("DC") }}, the unit
 is {{ says("V") }}, and the hint reads {{ says("COM+V") }}), as in {{ ref("dmm-first/battery#check", "Measure a battery") }}, and measure: the answer is far above what the millivolt function
 can show.
 :::

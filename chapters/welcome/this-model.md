@@ -11,16 +11,25 @@ or a video about the other model, the table tells you which parts of it apply to
 | Signal generator | Built-in DAC output. Square waves also by PWM. | External generator module, up to 10 MHz for sine waves. |
 | Generator level | DAC level profiles: Low, High and Custom codes | Amplitude in volts, in 0.1 V steps |
 | File names | Contain `ZT703S` | Contain `ZT706S` |
-| Optional Wireless Module (ESP32-C3 or ESP32-S3) | ESP32-C3 hardware tested | ESP32-C3 build checked, not hardware tested |
+| Optional Wireless Module | See the chip list below | See the chip list below |
 
 Each model's manual leaves out the sections that do not apply to it. A sentence that applies to one model
 only says which model it is.
 
 **Test status of the {{ board.label }}.** {{ board.status }}
 
-The wireless row is the project's list of supported devices. The ESP32-S3 module is also named as working with both models
-in the release note for v0.23.19. Which of the two statements about the ZT-706S is current is not stated by the project:
-see {{ ref("settings/wireless-module", "Wireless Module") }}.
+**What the project reports for the {{ board.label }}**, chip by chip:
+
+{% if board.id == "zt706s" %}
+- **ESP32-C3:** its list of supported devices says build checked, not hardware tested. The module's wiki page says
+  that it works.
+- **ESP32-S3:** the release note for v0.23.19 and the wiki page say that it works. Neither names a hardware test.
+{% else %}
+- **ESP32-C3:** its list of supported devices says hardware tested, and the release note for v0.23.19 reports a test.
+- **ESP32-S3:** the release note for v0.23.19 and the wiki page say that it works. Neither names a hardware test.
+{% endif %}
+
+The module itself is described in {{ ref("settings/wireless-module", "Wireless Module") }}.
 
 ### What the OpenOSC maintainer tested
 

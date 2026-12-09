@@ -7,7 +7,7 @@ first. That makes it the quickest way to see something you have never looked at 
 the scale and the trigger by hand until the wave appears.
 
 **When would I use it.** You have connected a probe to a circuit and the screen shows a jumble, a flat
-line or nothing you can count. Press {{ key("AUTO") }} and let the instrument try.
+line or nothing you can count. Press {{ key("AUTO") }}, a tap or a hold as the AUTO key setting says, and let the instrument try.
 
 ### Check the {{ says("AUTO key") }} setting
 
@@ -74,7 +74,8 @@ To stop Auto Setup while it is running, tap {{ key("AUTO") }} again. The notice 
 time per division by hand also cancels it.
 
 ::: {.callout .try}
-Tap {{ key("AUTO") }} and write down the two numbers on the first card. If the F1 card is not lit, press
-{{ key("F1") }} once. Then change the volts per division with {{ key("↑") }} or {{ key("↓") }}. Tap {{ key("AUTO") }} again. Do the
+Press {{ key("AUTO") }} the way the AUTO key setting says (a tap on Quick, a two-second hold on Classic: see
+{{ ref("scope-first/auto-setup", "Check the AUTO key setting") }}) and write down the two numbers on the first card. If the F1 card is not lit, press
+{{ key("F1") }} once. Then change the volts per division with {{ key("↑") }} or {{ key("↓") }}. Press {{ key("AUTO") }} again: a tap cancels a run on either setting. Do the
 numbers come back to the same values? Try it on a steady signal, then on a flat line, and compare.
 :::

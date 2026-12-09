@@ -50,7 +50,8 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
    pausing for a few seconds at each end so that the meter takes several readings there. The minimum and the maximum
    should match the two ends.
 2. For a smooth needle instead of digits, use the analog dial, as in {{ ref("dmm-tools/analog", "The analog dial") }}.
-3. Press {{ key("MODE") }} to leave the multimeter for the oscilloscope. Clip the channel 1 probe to the middle leg, and
+3. Lift the meter leads from the circuit, then press {{ key("MODE") }} to leave the multimeter for the oscilloscope. Clip the
+   channel 1 probe to the middle leg, and
    its ground clip to the bottom row, the row the battery's black wire goes to. Set channel 1 to DC coupling, as in
    {{ ref("scope-controls/vertical", "Open the channel panel") }}: on AC the steady level of the trace is lost. Set the volts
    per division so that the whole swing of the knob fits on the screen. Set the time per division to {{ constant("roll.from_ms_per_div") }} milliseconds per division or slower, then set

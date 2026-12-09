@@ -80,8 +80,10 @@ After any current measurement, move the red lead back to the V jack before you d
 - **The hint shows a jack you do not have the lead in.** Take the probes off the circuit first. If the function would be continuity, resistance, diode or
   capacitance, disconnect the supply first and check with DC volts, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
   Then move the lead to the jack the hint names, or change the function to match the lead.
-- **{{ says("OL") }} on the screen.** The value is beyond what the meter can measure in this function. This is
-  not a fault by itself; see {{ ref("dmm-tools/ranges", "Auto and manual range") }}.
+- **{{ says("OL") }} on the screen.** On a range you chose by hand, OL means the input is more than that range can show;
+  the function may still measure it on a higher range. Lift the leads before you change the range: see
+  {{ ref("dmm-tools/ranges", "When the range is overloaded") }}. For continuity and for a diode, OL is that function's
+  open path, not a range: see {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
 
 ::: {.callout .try}
 Put the red lead in the V jack and press {{ key("F1") }} until DC shows with the unit V and the hint reads {{ says("COM+V") }}.

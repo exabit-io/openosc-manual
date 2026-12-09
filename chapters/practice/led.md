@@ -92,8 +92,8 @@ while the battery is connected. Use it on the LED alone, with the battery discon
   put **R1** back, and connect the battery last. See {{ ref("practice/building#safe", "Stay safe while you build") }}.
 
 ::: {.callout .try}
-Disconnect the battery and check with DC volts first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Then replace **R1** with a larger resistor from the resistor pack in the shopping list. A smaller one would let more
-current through the LED. Before you measure, work out the new current: the battery's voltage less the LED's forward
+Disconnect the battery and check with DC volts first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Then replace **R1** with a larger resistor from the resistor pack in the shopping list, and connect the battery last. A
+smaller one would let more current through the LED. Before you measure, work out the new current: the battery's voltage less the LED's forward
 drop, divided by the new resistance. Then measure it with the same setting.
 :::
 

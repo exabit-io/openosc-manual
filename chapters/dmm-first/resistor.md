@@ -8,7 +8,7 @@ a drawer. A length of pencil lead also works: graphite conducts a little, so it 
 read.
 
 ::: {.callout .safety}
-Before you select resistance, disconnect the supply first: every source the circuit uses, the battery, the USB cable of a
+{{ place("supply") }}Before you select resistance, disconnect the supply first: every source the circuit uses, the battery, the USB cable of a
 computer board, and the generator's signal lead, unclipped (switching the output off is not enough). Then select DC volts
 and check that the points you will touch read close to 0 V, and only then select resistance. See
 {{ ref("practice/building#safe", "Stay safe while you build") }}. It is strictly prohibited to apply voltage in this range.
