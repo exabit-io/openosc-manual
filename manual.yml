@@ -470,6 +470,10 @@ parts:
             title: Load the module before it is wired
             brief: "The module is loaded alone, by its own USB socket, before any wire is soldered: the release file for its chip, BOOT and RESET, the command; the README and the wiki disagree on the esptool version, and both are given. The default password. Never the module's own USB socket while it is wired to the instrument."
             sources: [wiki:Mod-ESP32-C3-Wireless-Module, src:src/esp32/README.md, src:src/esp32/partitions.csv]
+          - id: wireless-first
+            title: The module's first start, on its own
+            brief: "After loading and before any wire: how the reader tells that the load worked (the module's own network appears under its name, the web page opens), the default password and changing it at once (settings/wireless-module, Who can reach it), sleep and waking, and what to do when nothing appears. Prints for both boards."
+            sources: [wiki:Mod-ESP32-C3-Wireless-Module, src:src/esp32/README.md]
           - id: wireless-holes
             boards: [zt706s]
             title: The four holes for the module
