@@ -423,11 +423,12 @@ def rc_clock(v, entry):
 def gate_count(v, entry):
     """time/counting: a counter that counts a signal's edges for a gate time: the firmware's window between its least
     and its most, aimed at a target number of edges (src/acquisition/counter_window.hpp, read by course writer 1)."""
-    f = entry["frequency"]
-    gate = min(entry["maximum"], max(entry["minimum"], entry["target"] / f))
+    f, n = entry["frequency"], entry.get("windows", 1)
+    window = min(entry["maximum"], max(entry["minimum"], entry["target"] / f))
+    gate = n * window  # a clean reading adds the windows at the unfiltered level (the senior's reading of the source)
     return {"frequency": eng(f, "Hz"), "minimum": eng(entry["minimum"], "s"), "maximum": eng(entry["maximum"], "s"),
-            "target": f"{entry['target']:g}", "gate": eng(gate, "s"), "edges": f"{f * gate:g}", "step": eng(1 / gate, "Hz"),
-            "relative": f"{100 / (f * gate):g} %"}
+            "target": f"{entry['target']:g}", "window": eng(window, "s"), "windows": f"{n:g}", "gate": eng(gate, "s"),
+            "edges": f"{f * gate:g}", "step": eng(1 / gate, "Hz"), "relative": f"{100 / (f * gate):g} %"}
 
 
 def reciprocal(v, entry):

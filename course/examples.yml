@@ -152,7 +152,9 @@ examples:
   # time/counting: the firmware's gate window (counter_window.hpp: 20 ms to 200 ms, aimed at 2000 edges) for a 1 kHz
   # signal; and reciprocal counting at the default run mode's 200 MHz clock (run_mode.hpp, instrument_preferences.hpp)
   # over a 250 ms window, for a 500 Hz signal (read by course writer 1).
-  gate-count:      {kind: gate_count, frequency: 1000, minimum: 0.02, maximum: 0.2, target: 2000}
+  # A clean reading is the first and the last of the five windows of a cycle, added as one (the senior's reading of
+  # pulse_counters.cpp): two windows.
+  gate-count:      {kind: gate_count, frequency: 1000, minimum: 0.02, maximum: 0.2, target: 2000, windows: 2}
   reciprocal:      {kind: reciprocal, clock: 2.0e+8, window: 0.25, signal: 500}
   # time/oscillator: the ATmega328P's own RC oscillator, ±10 % as it leaves the factory (ds-atmega328p rc_factory),
   # and the square wave the sketch clock_toggle sets, with what 1, 100 and 1000 ppm of it are.

@@ -1659,7 +1659,7 @@ def gate_count(ex):
     body.append(path(pts, BLUE, 2))
     g0, g1 = left + pw * 2 / n - 6, left + pw * 12 / n - 6
     body += [f'<rect x="{g0:.1f}" y="70" width="{g1 - g0:.1f}" height="90" fill="{BLUE}" fill-opacity="0.06" stroke="{INK}" stroke-dasharray="5 3"/>',
-             text((g0 + g1) / 2, 62, f"the gate: {q['gate']}", size=10.5)]
+             text((g0 + g1) / 2, 62, f"the gate: {q['windows']} windows of {q['window']}, {q['gate']} in all" if q['windows'] != "1" else f"the gate: {q['gate']}", size=10.5)]
     for k in range(2, 12):
         x = left + pw * k / n
         body.append(f'<circle cx="{x:.1f}" cy="{y1 - 8}" r="2.5" fill="{RED}"/>')
