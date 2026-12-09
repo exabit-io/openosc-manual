@@ -455,9 +455,25 @@ inside:
   measured:
     how: "with a second meter, each once, on one instrument"
     # The cell out. From the spring of the cell holder, which is the cell's minus:
-    spring_to_usb_shell: null                    # to the metal shell of the USB socket
-    spring_to_shield: null                       # to the soldered metal shield on the battery side
-    spring_to_com_tab: null                      # to the COM jack's own tab
+    # Our readings of 2026-12-09, the cell out, a second meter on continuity (its beeper). A beep is true. No beep
+    # is false: it says that the resistance is above that meter's threshold, NOT that the two points are isolated.
+    spring_to_usb_shell: false                   # to the metal shell of the USB socket
+    spring_to_shield: true                       # to the soldered metal shield on the battery side
+    spring_to_com_tab: false                     # to the COM jack's own tab
+    spring_to_scope_ground: true                 # our note: "ground on BNC probes", the ground of the oscilloscope's sockets
+    # Our note also names a "ground clip" that beeps to the spring. Which clip is meant is asked, not yet answered:
+    # no text names it until it is.
+    spring_to_ground_clip: true
+    ground_clip_is: null
+    # No beep from the spring to any of these: the tabs of all four meter jacks, the bare wire's upper end, and
+    # all four fuse clips.
+    spring_to_jack_tabs: false                   # VΩHz, COM, mAuA and 10A, each
+    spring_to_wire_end: false                    # the bare wire's upper end, between COM and mAuA
+    spring_to_fuse_clips: false                  # both clips of both fuses, each
+    # From the USB socket's metal shell: no beep to the spring (above), the shield, the "ground clip" or the
+    # ground of the oscilloscope's sockets.
+    usb_shell_to_shield: false
+    usb_shell_to_scope_ground: false
     ground_hole: null                            # which of the four holes below the box TMS TCK VIN GND: 1 to 4 from the top
     a_tab_to_fuse_clip: null                     # the 10A jack's tab to the right-hand clip of the lying fuse
     wire_end_to_com_tab: null                    # the bare wire's upper end (between COM and mAuA) to the COM jack's tab
