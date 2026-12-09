@@ -11,7 +11,7 @@ current flows.
 
 In the figure a battery drives current through a resistor, and the meter in the loop reads it. For a resistor, the voltage
 across it is the current through it times its resistance: **V = I × R**. The same law reads **I = V ÷ R** and
-**R = V ÷ I**. Pick the form that has the unknown on the left.
+**R = V ÷ I**.
 
 With {{ ohm.volts }} across {{ ohm.ohms }} the current is {{ ohm.current }}. Ten times the resistance, {{ ohm10.ohms }},
 gives a tenth of the current, {{ ohm10.current }}. The next figure draws both: each line is straight, because twice the
@@ -77,8 +77,7 @@ breadboard ({{ ref("bench/kit", "What to buy") }}).
 5. Work out R = V ÷ I from the voltage of step 3 and the current of step 4.
 
 **Check.** The R of step 5 agrees with the ohms reading of step 1, and the current of step 3 with the milliamps of step 4,
-to within the accuracy of the readings ({{ ref("reference/specifications", "Reading an accuracy figure") }}). Three readings
-of one resistor, three ways.
+to within the accuracy of the readings ({{ ref("reference/specifications", "Reading an accuracy figure") }}). Three readings of one resistor, three ways.
 
 ::: {.callout .try}
 Predict first: with the {{ ohm10.ohms }} resistor the current should be {{ ohm10.current }}. Change the resistor as in
@@ -88,8 +87,8 @@ Predict first: with the {{ ohm10.ohms }} resistor the current should be {{ ohm10
 ### In the instrument
 
 The leads add a resistance of their own, which matters for a small one: touch the tips together on resistance, press
-{{ key("REL") }}, and it is taken away ({{ ref("dmm-tools/relative", "Relative measurement") }}). {% if board.inside is defined %}The current jacks put a fuse into the loop. On the one instrument where we read them, once
-each with a second meter and without noting what its own leads read, the 10A fuse showed
-{{ board.inside.fuses.a_jack.resistance_seen }} and the 600 mA fuse {{ board.inside.fuses.ma_jack.resistance_seen }}.{% endif +%}
+{{ key("REL") }}, and it is taken away ({{ ref("dmm-tools/relative", "Relative measurement") }}). {% if board.inside is defined %}{% set m = board.inside.measured %}The current jacks put a fuse into the loop. On the one instrument where we read them, {{ board.inside.fuses.resistance_read }}, the 10A fuse showed {{ board.inside.fuses.a_jack.resistance_seen }} and the mA jack's fuse {{ board.inside.fuses.ma_jack.resistance_seen }}. These were seen once, and they are not a specification.
+
+A small resistance is read beside the leads' own. With the cell out, the same meter read {{ m.ma_fuse_to_com_ohms }} between the upper clip of the fuse at the right edge and the COM jack's tab; its leads read {{ m.leads_shorted_ohms }} touched together. That is about an ohm more: something of about an ohm lies between those two points, and we have not found what. Between two other pairs of points it read {{ m.a_tab_to_fuse_clip_ohms }} and {{ m.wire_end_to_com_tab_ohms }}, within hundredths of an ohm of the leads, which a hand-held meter's tips can add on their own: those points are joined, and no more. Each was read once.{% endif %}
 
 **Read more.** {{ book() }}

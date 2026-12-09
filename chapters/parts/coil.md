@@ -7,6 +7,18 @@ A **coil**, also called an **inductor**, is a length of wire wound into turns. I
 
 A steady current meets only the wire. A changing current meets the opposition. So a coil passes a steady current and holds back a quick change, the opposite of a capacitor ({{ ref("parts/capacitor", "The capacitor") }}).
 
+Cut the current through a coil and it does not stop at once. The coil drives a voltage of its own, of the polarity that
+tries to keep the current flowing. That voltage is the inductance times how fast the current is falling, so a current cut
+in a very short time gives a voltage far larger than the supply's. You meet it first in the coil of a relay
+({{ ref("parts/relay", "The relay") }}), and later in every circuit that switches a coil.
+
+::: {.callout .safety}
+That voltage can damage the part that cut the current, a transistor or the contacts of a switch, and it can arc across
+contacts as they open. The way it is handled is to give the coil's current somewhere else to go the moment the switch
+opens: a diode across the coil is the usual way, and a later part of this manual explains it. When you switch a coil in a
+circuit of your own, add that protection first, and keep your fingers off the contacts and leads while its current is cut.
+:::
+
 ### What it looks like
 
 {{ figure("coil-pair", "A coil of wire with two leads and a small chip coil printed 4R7, each drawn beside the symbol of a coil.") }}
