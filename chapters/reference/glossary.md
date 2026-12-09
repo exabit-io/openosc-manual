@@ -435,6 +435,9 @@ Ohm's law
 Open
 :   A break: no path for the current to follow. An open circuit is a circuit with a break in it. {{ ref("dmm-first/continuity", "Find a broken wire") }} {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
 
+Oscillator
+:   A circuit that keeps itself ringing at a frequency. A chip's clock is one, and a crystal often sets its frequency. {{ ref("parts/crystal", "The crystal") }}
+
 {% if board.inside is defined %}
 
 Open drain
@@ -521,6 +524,9 @@ push-pull
 {% endif %}
 PWM
 :   Pulse-width modulation: a train of pulses whose on-time is set by a number. Filtered, it gives a steady voltage. Here the offsets and the backlight are set this way. {{ ref("settings/device/scope-calibration/hardware-zero-pwm", "Hardware zero (PWM)") }}
+
+Quartz
+:   A mineral that is piezoelectric: it bends when a voltage is applied, and makes a voltage when it is bent. A slice of it rings at a frequency set by its size. {{ ref("parts/crystal", "The crystal") }}
 
 {% if board.inside is defined %}
 Quick acting
@@ -671,6 +677,9 @@ Symbol
 
 Time constant
 :   The resistance times the capacitance, τ = R × C, in seconds. A capacitor charged or emptied through that resistor covers about 63 % of the way in one time constant, and is full or empty for practical purposes after five. {{ ref("parts/capacitor-time", "A capacitor and time") }}
+
+Time delay
+:   A fuse that tolerates a short surge, such as a motor starting, before it opens. Catalogues mark its speed T. {{ ref("parts/fuse", "The fuse") }}
 
 Tolerance
 :   The allowed distance of a part from its marked value, written as a percentage. A reading inside the band that the tolerance gives is within tolerance. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
