@@ -299,8 +299,9 @@ inside:
     size_mm: "20 mm long and 5 mm across"
     size_read: "measured with a rule, one fuse out of its clips"
     # Read once each on 2026-12-09 with a second meter on ohms: "about 0.05 ohm" and "about 0.30 ohm". Not noted:
-    # whether the fuse was in its clips, and what the meter's two leads read when they touch each other.
-    resistance_read: "once each, with a second meter; what that meter's leads read by themselves was not noted"
+    # whether the fuse was in its clips. The leads' own reading, about 0.04 Ω, was noted later that day with the
+    # readings along the current paths (`measured.leads_shorted_ohms`); nobody said it was the same meter and leads.
+    resistance_read: "once each, with a second meter; its leads read about 0.04 Ω touched together, when we noted that later the same day"
     size_name: "5 × 20 mm"                       # the name catalogues give that size
     speed_marking: null                          # no letter for the speed was read on either cap; the back says QUICK ACTING
     breaking_capacity: null                      # not marked where the photographs show the caps: unknown
@@ -488,10 +489,19 @@ inside:
     ss34_diode_test_leads: "the red lead on the end nearer the oscilloscope sockets, the black lead on the end with the printed lines"
     ss34_diode_test_reversed: "no reading"
     ground_hole: 4                               # the fourth hole from the top beeps to the spring (2026-12-09): the print's last name, GND
-    a_tab_to_fuse_clip: null                     # the 10A jack's tab to the right-hand clip of the lying fuse
-    wire_end_to_com_tab: null                    # the bare wire's upper end (between COM and mAuA) to the COM jack's tab
-    ma_tab_to_fuse_clip: null                    # the mAuA jack's tab to the lower clip of the standing fuse
-    ma_fuse_to_com_ohms: null                    # the standing fuse's upper clip to the COM jack's tab, in ohms
+    # Along the two current paths, 2026-12-09, the cell out, a second meter on ohms. Our note: "T4 to 6: 0.05 ohm
+    # approx / T2 to 9: 0.20 ohm approx / T3 to 8: 0.20 ohm approx / T2 to 7: 1.16 ohm approx / Test probe lead to lead
+    # short: 0.04 ohm approx". The first three are next to nothing beside the leads' own reading: joined. The fourth is
+    # about an ohm more than the leads: something of about one ohm lies between that clip and COM. A hand-held meter's
+    # tips on solder add a few hundredths of an ohm of their own, so no more is read into the differences.
+    a_tab_to_fuse_clip: true                     # the 10A jack's tab to the right-hand clip of the lying fuse
+    a_tab_to_fuse_clip_ohms: "about 0.05 Ω"
+    wire_end_to_com_tab: true                    # the bare wire's upper end (between COM and mAuA) to the COM jack's tab
+    wire_end_to_com_tab_ohms: "about 0.20 Ω"
+    ma_tab_to_fuse_clip: true                    # the mAuA jack's tab to the lower clip of the standing fuse
+    ma_tab_to_fuse_clip_ohms: "about 0.20 Ω"
+    ma_fuse_to_com_ohms: "about 1.16 Ω"          # the standing fuse's upper clip to the COM jack's tab
+    leads_shorted_ohms: "about 0.04 Ω"           # that meter's two leads touched together, read with these four
     # The cell in, the instrument running on it, the back off, nothing plugged in:
     gauge_v_for_cell: null                       # the instrument's own Volts figure with the cell that read `cell.rest_v_seen`
     wireless_swd_row: null                       # "Wireless SWD" is the second row of the Wireless Module panel: true / false
