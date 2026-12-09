@@ -9,6 +9,21 @@
 # `date` is empty until the edition is published: the tag v<version> publishes it (DESIGN.md, "Publishing an
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
+- version: 0.23.20-3
+  date:
+  changes:
+    - "New for both instruments: a chapter on modifying the hardware. The Wireless Module (an ESP32-S3 or ESP32-C3 board): what it takes, how the module is loaded before it is wired, the four connections, what the module does with the two leads it uses. A charger that stops at 4.2 V. A larger storage chip. We have done none of these ourselves; the chapter says so, and says what the OpenOSC project states about each and on what date."
+    - "New for the ZT-706S: where the four holes for the Wireless Module are on the board, with photographs, and how the module is soldered in and checked."
+    - "New for the ZT-706S: finding a fault with a second instrument. The order of work, power and charging, whether the processor runs, the multimeter, the oscilloscope and the generator, and what to check on the open board. With it, in the part on opening the case: how to measure on the open board while it runs, and where the black lead goes."
+    - "New for the ZT-706S: how to find lead 1 of the processor, and a table of every one of its leads with what the firmware uses it for."
+    - "The list of parts on the board is now a bill of materials, with close photographs of the parts. Where several different parts carry the same print, the list names the part that the print usually stands for, with the maker's document, and says that we have not confirmed it."
+    - "The drawing of how the parts work together shows more: which lead of the processor serves which block, and for every line whether the firmware states it, we followed it on a photograph, or we measured it."
+    - "New in the multimeter chapter: the voltage across one part, taken while a circuit runs. Across a resistor it gives the current without a wire being opened. The same for a diode and a transistor."
+    - "New in the calibration chapter: check the instrument against what you know, with a fresh battery, a resistor, and the instrument's own 1 kHz signal."
+    - "Measured on one ZT-706S and printed as measured: the cell's minus, the metal shield, the ground of the oscilloscope sockets and the generator's ground terminal are one point by a continuity tester, and the USB socket's shell and the four meter jacks are not joined to it; which of the four holes is ground; the paths from the two current jacks through their fuses; the fuses' size and resistance; a diode on the board; where lead 1 of the processor is."
+    - "Changed: the cover and the welcome page say who the manual is for. It assumes no earlier knowledge except that you read English, and it is not for beginners only."
+    - "Corrected: the Wireless Module section said that fitting a module is not taught here. It is now. The text on taking the board out no longer suggests that the display's flat cable unplugs: we leave the display joined to the board."
+    - "Not yet measured, and said so where it matters: what voltage the supply hole for the Wireless Module carries, and what voltage our charger charges the cell to."
 - version: 0.23.20-2
   date: 2026-12-09
   changes:

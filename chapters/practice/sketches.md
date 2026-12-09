@@ -11,9 +11,9 @@ edition at {{ downloads }}{% endif %}, one folder per sketch, so you do not have
 [The PDF of this manual carries the same files inside it. A PDF program lists them as attachments, often under a paper-clip symbol, and saves them from there: {{ attached_sketches | join(", ") }}.]{.print-only}
 
 {% set test = sketch_test %}
-On {{ test.date }} the authors compiled these sketches for the {{ test.compiled_for | join(" and the ") }} with
+On {{ test.date }} we compiled these sketches for the {{ test.compiled_for | join(" and the ") }} with
 {{ test.tool }}, {{ test.core }} and {{ test.library }}, and loaded each one onto an {{ test.run_on }} with nothing on
-its pins. All five sketches compiled and uploaded. The authors observed USB output from two:
+its pins. All five sketches compiled and uploaded. We observed USB output from two:
 
 - `serial_uart`: {{ test.sketches.serial_uart.seen }}
 - `onewire`: {{ test.sketches.onewire.seen }}

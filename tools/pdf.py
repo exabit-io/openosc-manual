@@ -159,14 +159,37 @@ def printed(box, number, contents, found):
         printed(child, number, contents, found)
 
 
+def first_content(box, names, number, where):
+    """The page on which each element with an id first shows something: its first piece of text or its first
+    picture. `names` are the ids of the elements around this box that have shown nothing yet."""
+    element = getattr(box, "element", None)
+    name = element.get("id") if element is not None else None
+    if name and name not in where and name not in names:
+        names = names + [name]
+    if names and ((isinstance(box, boxes.TextBox) and box.text.strip()) or isinstance(box, boxes.ReplacedBox)):
+        for name in names:
+            where.setdefault(name, number)
+        return
+    for child in getattr(box, "children", ()):
+        first_content(child, [name for name in names if name not in where], number, where)
+
+
 def references(document):
     """(how many page numbers are printed, the wrong ones). A wrong one is {"page", "target", "contents",
-    "printed", "target_page"}."""
-    where, found = {}, {}
+    "printed", "target_page"}.
+
+    A target's page is the page where a reader finds it: the page of its first text or picture. WeasyPrint's own
+    list of anchors gives the page where the target's box begins, and a section whose heading did not fit at the
+    foot of a page begins there with nothing in it: its heading, and the number a reader needs, are on the next
+    page. The anchors are used only for a target that shows nothing at all (an empty mark set by place())."""
+    where, begins, found = {}, {}, {}
     for number, page in enumerate(document.pages, 1):
         for name in page.anchors:
-            where.setdefault(name, number)
+            begins.setdefault(name, number)
+        first_content(page._page_box, [], number, where)
         printed(page._page_box, number, False, found)
+    for name, number in begins.items():
+        where.setdefault(name, number)
     wrong = []
     for number, contents, target, text in found.values():
         said = NUMBER.search(text)
