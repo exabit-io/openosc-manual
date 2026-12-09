@@ -988,6 +988,12 @@ timer
 Track
 :   A thin strip of copper on a board, which carries a signal or a current from one point to another. {{ ref("mods/wireless-holes", "Where they are") }}
 {% endif %}
+Step-down converter
+:   A switching converter whose output is lower than its input: the switch joins the supply to the coil, and a diode carries the coil's current on when the switch opens. {{ ref("power/switching", "The switching converter") }}
+
+Step-up converter
+:   A switching converter whose output is higher than its input: the switch joins the coil to the common, and when it opens the coil's voltage adds to the supply's. {{ ref("power/switching", "The switching converter") }}
+
 Stranded
 :   Said of a wire made of many fine strands twisted together, which bends more easily than a solid one. {{ ref("parts/wire", "Wire, cable and connectors") }}
 
@@ -999,6 +1005,9 @@ Surface-mounted
 
 Switch
 :   A part that opens and closes a path for current by hand. {{ ref("parts/switch", "Switches and push buttons") }}
+
+Switching converter
+:   A supply that moves energy in pulses through a coil, switched on and off, instead of burning the difference as heat. {{ ref("power/switching", "The switching converter") }}
 
 Symbol
 :   The short picture of a part that every circuit drawing shares. It shows the kind of part, not its size or make. {{ ref("electricity/drawings", "How a circuit drawing is read") }}

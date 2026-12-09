@@ -429,6 +429,13 @@ parts:
         sources: [.team/METHOD.md]
         sections:
           - {id: regulator, title: "The linear regulator", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "9.3.2", "title": "Three-terminal fixed regulators", "page": "601"}, {"book": "mims", "title": "Voltage regulators", "page": "95"}]}
+          - {id: switching, title: "The switching converter", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "1.6.7", "title": "Inductive loads and diode protection", "page": "38"}, {"section": "9.6.4", "title": "Converters with inductors: the basic non-isolated topologies", "page": "641"}, {"book": "mims", "title": "Coils", "page": "39"}]}
+      - id: switching
+        title: Switching and amplifying
+        brief: "Chapter text: switching a coil, gain, feedback, the comparator, the attenuator."
+        sources: [.team/METHOD.md]
+        sections:
+          - {id: attenuator, title: "Bringing a large voltage down", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "1.2.3", "title": "Voltage dividers", "page": "7"}, {"section": "Appendix O", "title": "The Oscilloscope", "page": "1158"}, {"book": "mims", "title": "Resistors", "page": "31"}]}
       - id: practice
         title: Practice circuits
         brief: "Why build circuits to learn an instrument, what this chapter needs, and the order to take the circuits in. Every circuit runs from a 9 V battery or from the instrument's own generator."
