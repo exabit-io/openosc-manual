@@ -120,7 +120,8 @@ observed:
   # (the owner's photographs, 2026-12-08; the firmware version of that instrument was not recorded).
   # First at 500 µs/div with Interleave CH1 on "Auto: factory rules": the row waited and Start measurement
   # refused. Then at 10 ns/div with channel 1 alone and grounded: the measurement ran and saved a value.
-  # Nobody photographed the Interleave CH1 row at 10 ns/div ("Auto, active" is the firmware's text for it).
+  # The Interleave CH1 row at 10 ns/div was not in those photographs; it was seen a day later, reading
+  # "Auto, active": interleave_auto, further up.
   performance_page:
     run_mode: "280 MHz"                          # the list: "CPU 200 MHz  ADC 100", "CPU 280 MHz  ADC 140", "CPU 360 MHz  ADC 90"
     interleave_ch1: "Auto, waits: 10/25 ns"      # the list: "Off", "On: CH1 alone", "Auto: factory rules"
