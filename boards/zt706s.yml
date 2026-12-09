@@ -283,7 +283,7 @@ inside:
       where: "left of the cell, below a metal can marked 4.000"
       what: "the multimeter's controller"
       # include/openosc/board/capabilities.hpp: "the board's DMM controller (DTM0660)"
-      known_from: "the firmware's source names the meter's controller DTM0660"
+      known_from: "the firmware's source names the meter's controller DTM0660; this part is marked DTM0660L, and the source does not mention the last letter"
       photo: 4029
     # The can carries the figure alone, no unit: the text does not add one.
     - {id: crystal-4, marking: "4.000", side: battery, where: "a metal can above the part marked DTM0660L", what: "a crystal", known_from: "its shape and its marking", photo: 4029}
