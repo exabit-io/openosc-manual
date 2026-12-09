@@ -13,7 +13,12 @@ The questions are in {{ ref("signals/try", "Things to try and to work out") }}.
 
 ### Try it
 
-4. The two agree within a count or two. One period of a 1 kHz wave lasts one millisecond; the reference's own frequency
-   is nominal, and on one ZT-706S we read it a little under 1 kHz.
-5. The tip on its own ground clip gives the smallest trace: the instrument's own noise. Held in the fingers, the tip
-   picks up what is around you, mostly from the mains wiring of the room, and the trace grows and becomes regular.
+These are what the parts' figures and the instrument's data lead us to expect, not readings of ours, unless an
+answer says we read it.
+
+4. The two should agree within a count or two. One period of a 1 kHz wave lasts one millisecond; the reference's own
+   frequency is nominal{% if board.observed is defined and board.observed.probe_reference is defined %}, and on one
+   ZT-706S we read {{ board.observed.probe_reference.readout_frequency }} on the frequency readout{% endif %}.
+5. The tip on its own ground clip should give the smallest trace: the instrument's own noise. Held in the fingers, the
+   tip picks up what is around you, mostly from the mains wiring of the room, so the trace should grow and become
+   regular.

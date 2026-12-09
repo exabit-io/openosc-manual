@@ -17,6 +17,10 @@ The questions are in {{ ref("semiconductors/try", "Things to try and to work out
 
 ### Try it
 
-6. Base to emitter and base to collector give a number, each about a diode's drop. The other way round, and between
-   collector and emitter either way, the meter shows {{ says("OL") }}. That is the two diodes of an NPN transistor.
-7. Yes: the 1N5817 reads the lower number, and each reads {{ says("OL") }} the other way round.
+These are what the parts' figures and the instrument's data lead us to expect, not readings of ours, unless an
+answer says we read it.
+
+6. Base to emitter and base to collector should give a number, each about a diode's drop. The other way round, and
+   between collector and emitter either way, the meter should show {{ says("OL") }}. That is the two diodes of an NPN
+   transistor.
+7. It should: the 1N5817 should read the lower number, and each should read {{ says("OL") }} the other way round.

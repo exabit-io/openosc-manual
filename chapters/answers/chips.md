@@ -15,4 +15,7 @@ The questions are in {{ ref("chips/try", "Things to try and to work out") }}.
 
 ### Try it
 
+These are what the parts' figures and the instrument's data lead us to expect, not readings of ours, unless an
+answer says we read it.
+
 6. Lead 1 is beside the notch or the dot. Lead 8 is straight across from it, at the same end of the case.

@@ -21,8 +21,11 @@ The questions are in {{ ref("electricity/try", "Things to try and to work out") 
 
 ### Try it
 
-8. Yes, within a digit or two: that is the second law of {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}, met
-   here before its chapter.
-9. Yes: two resistors in parallel always make less than the smaller of them. Two equal ones make half.
-10. The reading falls when the fingers are wet. Skin conducts a little, and water on it conducts more. That is why the
-    fingers stay off the tips when a resistance is read.
+These are what the parts' figures and the instrument's data lead us to expect, not readings of ours, unless an
+answer says we read it.
+
+8. They should, within a digit or two: that is the second law of {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }},
+   met here before its chapter.
+9. It should: two resistors in parallel always make less than the smaller of them. Two equal ones make half.
+10. The reading should fall when the fingers are wet. Skin conducts a little, and water on it conducts more. That is
+    why the fingers stay off the tips when a resistance is read.

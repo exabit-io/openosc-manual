@@ -21,7 +21,10 @@ The questions are in {{ ref("analysis/try", "Things to try and to work out") }}.
 
 ### Try it
 
-6. Within the tolerance of the resistors and the accuracy of the meter, yes. A reading far off is a resistor in the
-   wrong row, or a value read wrongly from its bands.
-7. Yes: the unloaded reading is the single source's voltage, and the loaded one is what that source gives through its
-   single resistance into the load.
+These are what the parts' figures and the instrument's data lead us to expect, not readings of ours, unless an
+answer says we read it.
+
+6. They should agree, within the tolerance of the resistors and the accuracy of the meter. A reading far off points to
+   a resistor in the wrong row, or a value read wrongly from its bands.
+7. It should: the unloaded reading is the single source's voltage, and the loaded one is what that source gives through
+   its single resistance into the load.

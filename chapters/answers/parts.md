@@ -29,13 +29,16 @@ The questions are in {{ ref("parts/try", "Things to try and to work out") }}.
 
 ### Try it
 
-11. Each resistor reads inside the band of its tolerance, a hundredth either side of its marking. If one does not,
-    read its bands again from the other end: the tolerance band is the one set a little apart from the others.
-12. One pair of pins beeps whether the button is pressed or not: they are joined inside. Across the diagonal, there is
-    a beep only while the button is pressed.
+These are what the parts' figures and the instrument's data lead us to expect, not readings of ours, unless an
+answer says we read it.
+
+11. Each resistor should read inside the band of its tolerance, a hundredth either side of its marking. If one does
+    not, read its bands again from the other end: the tolerance band is the one set a little apart from the others.
+12. One pair of pins should beep whether the button is pressed or not: they are joined inside. Across the diagonal,
+    there should be a beep only while the button is pressed.
 13. Close to zero: a coil is a length of wire, and its resistance is only that of the wire. Coils like the kit's have a
     wire resistance of a few tens of ohms at most (the practice data takes {{ tank.coil_resistance }}). {{ says("OL") }}
     would mean the wire inside is broken.
-14. On capacitance, about its marked value, within its tolerance. On resistance, a reading that climbs towards
-    {{ says("OL") }}, because the meter's own current charges it. On DC volts afterwards, a small voltage: the charge the
-    resistance function left in it. Through a resistor, that voltage falls to close to 0 V.
+14. On capacitance, about its marked value, within its tolerance. On resistance, a reading that should climb towards
+    {{ says("OL") }}, because the meter's own current charges it. On DC volts afterwards, a small voltage should remain:
+    the charge the resistance function left in it. Through a resistor, that voltage should fall to close to 0 V.
