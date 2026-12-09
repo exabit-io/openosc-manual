@@ -1,12 +1,10 @@
 {#! sources: board:observed (probe_reference); src:include/openosc/generator/waveform.hpp (the 1 kHz reference: 50 % duty; a TIM13 PWM on the ZT-703S; the module's frame at its default 3.0 V on the ZT-706S); wiki:Calibration !#}
 {#! open: A picture of the oscilloscope showing the 1 kHz reference at 500 µs per division with the two time cursors one repeat apart and dT near 1 ms: an emulator shot (shots.yml), for the project lead to decide. !#}
-An instrument is trusted when it has agreed with something you already know. This section gives five short checks. Each measures a source whose value you know, or measures one thing a second way, and says what agreement looks like. Make them when the instrument is new to you, after a fall or a repair, and before you calibrate. Every measuring section of this manual can end here.
-
-**What it is for.** Finding out whether the instrument's readings can be trusted before you rely on one.
+An instrument is trusted when it has agreed with something you already know. This section gives five short checks. Each measures a source whose value you know, or measures one thing a second way, and says what agreement looks like. Make them when the instrument is new to you, after a fall or a repair, and before you calibrate.
 
 **When would I use it.** The first time you use it; after a repair; whenever a reading looks strange; and before a calibration ({{ ref("calibration/when", "When to calibrate") }}), because a calibration treats its source as the truth.
 
-**You need:** the {{ board.label }}, one probe, the test leads, a fresh AA or AAA battery, and a resistor of 1 kΩ or 10 kΩ from {{ ref("practice/parts", "What to buy") }}.
+**You need:** the {{ board.label }}, two probes, the test leads, a fresh AA or AAA battery, and a 1 kΩ and a 10 kΩ resistor from {{ ref("practice/parts", "What to buy") }}.
 
 ::: {.callout .jargon}
 **Tolerance** is how far a part may be from the value printed on it. A 1 % resistor marked 1 kΩ is anything from 990 Ω to 1010 Ω, and a reading agrees with it when it falls in that band.
@@ -15,9 +13,9 @@ An instrument is trusted when it has agreed with something you already know. Thi
 ### 1. The meter on a fresh battery
 
 1. Read the battery as {{ ref("dmm-first/battery", "Measure a battery") }} says.
-2. It should read a little over 1.5 V, and that is as exact as we can say. A reading of a tenth or ten times that is a setup fault: the red lead in the wrong jack, or the wrong function.
+2. It should read a little over 1.5 V, and that is as exact as we can say. A reading far from that is a setup fault. Check the function and the jack before the leads touch, as {{ ref("dmm-first/battery", "Measure a battery") }} says: a red lead in a current jack across a battery is a short through the fuse.
 
-A fresh battery cannot show a small error, and it can show a large one. {% if board.observed is defined %}We have not read a fresh battery with the instrument's own meter.{% else %}We have read none on a {{ board.label }}.{% endif +%}
+{% if board.observed is defined %}We have not read a fresh battery with the instrument's own meter.{% else %}We have read none on a {{ board.label }}.{% endif +%}
 
 ### 2. The meter on a resistor
 
@@ -46,15 +44,15 @@ This check has a blind spot. The reference is a timer of the processor itself, p
 The reference of the {{ board.label }} is played by the generator module, and the source does not say what clock the module keeps time by, so we cannot say how independent of the oscilloscope's clock this check is.
 {% endif %}
 
-The height of the reference is not a check: the firmware's figure is a nominal 3.0 V, not a standard. {% if board.observed is defined and board.observed.probe_reference is defined %}On one ZT-706S the screen read {{ board.observed.probe_reference.screen_read }} with the probe switch at {{ board.observed.probe_reference.probe_switch }} and the channel at {{ board.observed.probe_reference.channel_setting }}, a tenth of the signal, so {{ board.observed.probe_reference.peak_to_peak }} peak to peak. With the two matched, the readout was {{ board.observed.probe_reference.readout_peak_to_peak }} with the spikes on the edges counted in.{% else %}We have read none on a {{ board.label }}.{% endif +%}
+The height of the reference is not a check: {% if board.id == "zt703s" %}the firmware gives no figure for it on this model{% else %}the firmware's figure is a nominal 3.0 V, not a standard{% endif %}. {% if board.observed is defined and board.observed.probe_reference is defined %}On one ZT-706S the screen read {{ board.observed.probe_reference.screen_read }} with the probe switch at {{ board.observed.probe_reference.probe_switch }} and the channel at {{ board.observed.probe_reference.channel_setting }}, a tenth of the signal, so {{ board.observed.probe_reference.peak_to_peak }} peak to peak. With the two matched, the readout was {{ board.observed.probe_reference.readout_peak_to_peak }} with the spikes on the edges counted in.{% else %}We have read none on a {{ board.label }}.{% endif +%}
 
 ### 4. One channel against the other on one point
 
-Put the probe of channel 1 and the probe of channel 2 on the same point, the reference or a battery, with both ground clips on the same ground. Set both channels to the same volts per division, the same ratio and DC coupling. The two traces show the same height and the same shape. The two traces should lie on one line. If one is higher, the channels' gains differ, and {{ ref("calibration/how", "Running the calibrations") }} has the match of the two channels. We have not measured how close two good channels lie, and we have not compared our own two on one point.
+Put the probe of channel 1 and the probe of channel 2 on the same point, the reference or a battery, with both ground clips on the same ground. Set both channels to the same volts per division, the same ratio and DC coupling. The two traces should lie on one line, with the same height and the same shape. If one is higher, the channels' gains differ, and {{ ref("calibration/how", "Running the calibrations") }} has the match of the two channels. We have not measured how close two good channels lie, and we have not compared our own two on one point.
 
 ### 5. The meter against the oscilloscope on one battery
 
-Read the battery with the meter, as in check 1. Then put the probe on it, switch at X1 and the channel at 1:1, DC coupling, and read the level with the voltage cursors. Both readings are of one voltage. They agree closely, but not to the last digit: a cursor can be placed to a small part of a division, and the meter has more digits. We have not measured how closely. If they differ by ten, the probe's ratio is wrong. We have not tried this check.
+Read the battery with the meter, as in check 1. Lift the meter leads and press {{ key("MODE") }} to go back to the oscilloscope. Put the probe's ground clip on the battery's minus end and its tip on the plus end, switch at X1 and the channel at 1:1, DC coupling, and read the level with the voltage cursors. Both readings are of one voltage. They agree closely, but not to the last digit: a cursor can be placed to a small part of a division, and the meter has more digits. We have not measured how closely. If they differ by ten, the probe's ratio is wrong. We have not tried this check.
 
 ### When a check fails
 
