@@ -479,7 +479,10 @@ class Book:
         def place(item):
             pages = str(item["page"]).replace("-", "\u2013")
             word = "pages" if "\u2013" in pages else "page"
-            where = f"section {item['section']}, \u201c{item['title']}\u201d, " if item.get("section") else (
+            # A numbered section prints as "section 1.2.3"; an appendix prints as itself ("Appendix B").
+            section = str(item.get("section", ""))
+            label = section if section.startswith("Appendix") else f"section {section}"
+            where = f"{label}, \u201c{item['title']}\u201d, " if item.get("section") else (
                 f"\u201c{item['title']}\u201d, " if item.get("title") else "")
             return f"{where}{word} {pages}"
 
