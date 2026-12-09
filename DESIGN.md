@@ -135,6 +135,9 @@ releases of a private repository open only for its members.
 | A notice page after the cover (`templates/notice.html`): what the manual is, what was checked, the disclaimer | works |
 | Printed page numbers: `tools/pdf.py` compares every "(page N)" and every number of the contents with the page its target is on, sets the ones WeasyPrint left a page behind and lays the book out again; one that stays wrong fails the build | works (0.23.19-1 printed three that were one page low) |
 | A section with `page: own` that runs onto a second page fails the build (`tools/pdf.py`) | works |
+| Subsections: every `###` and `####` heading inside a section gets an anchor, and a `ref()` whose text is such a heading's title lands on it, not on the head of its section a page earlier | works (62 references on the ZT-706S at 0.23.19-4) |
+| Web addresses in the text are links in the web page and the PDF (`+autolink_bare_uris`); the cover picture carries its screenshot's description | works |
+| An information page of Settings (About, Storage, Memory) counts as a section: a new one is reported missing, a changed one stale | works |
 | Tagged PDFs: headings, lists, tables and each picture's text are marked for screen readers; a drawing's text is its `<title>` (`described()` in `tools/build.py`) | works |
 | The sketches inside every PDF as attached files (`tools/pdf.py --attach`), described by their first line | works |
 | Sketches compiled on the host (`tools/sketches.py`, `tools/sketch_host/`): each sketch as C++ against stand-ins for the Arduino core and the Wire, SPI and OneWire libraries, warnings as errors, then run; the 1-Wire sketch against a sensor and four faults. The build runs it | works |

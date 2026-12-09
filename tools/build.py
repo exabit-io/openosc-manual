@@ -52,7 +52,10 @@ PAGES = {"a4": ("A4", "A4"), "letter": ("Letter", "letter")}
 SKETCH_ARCHIVE = "OpenOSC-Manual-Sketches.zip"  # the practice part's sketches, as files
 SKETCHES_CHECKED = False
 LONG_SCREEN_TEXT = 20  # characters
-PANDOC_FROM = "markdown+smart+bracketed_spans+fenced_divs+implicit_figures+inline_notes+pipe_tables+definition_lists"
+# +autolink_bare_uris: a web address in the text is a link in the web page and in the PDF, whether a writer typed it
+# or a template value such as {{ downloads }} printed it.
+PANDOC_FROM = ("markdown+smart+bracketed_spans+fenced_divs+implicit_figures+inline_notes+pipe_tables+definition_lists"
+               "+autolink_bare_uris")
 
 
 def sketch_files():
@@ -65,6 +68,41 @@ def sketch_files():
             fail(f"{path.relative_to(MANUAL)}: the first line has to be `// {path.name}: what the sketch does`, without "
                  "an equals sign: it becomes the description of the file attached to the PDF")
         found.append((path, f"Sketch for an Arduino Uno or Nano: {said.group(1)}"))
+    return found
+
+
+# A heading's own attributes stand after a space at its end: `### Title {.class}`. Braces straight after a
+# bracket belong to a span inside the title, such as a key: `### What [REL]{.key} does`.
+SUBHEADING = re.compile(r"^(#{3,4}) (.+?)(?:\s+\{([^{}]*)\})?\s*$")
+
+
+def plain(title):
+    """A heading's words without their markup, for comparing a reference's text with a subsection's title."""
+    title = re.sub(r"`([^`]*)`\{=html\}", r"\1", title)      # raw HTML that a template function printed
+    title = re.sub(r"<[^>]+>", "", title)
+    title = re.sub(r"\[([^\]]*)\]\{[^}]*\}", r"\1", title)   # [text]{.class}
+    title = re.sub(r"[*_`]", "", title)
+    return " ".join(title.split()).strip(" .:").casefold()
+
+
+def slug(title):
+    return "-".join(re.findall(r"[a-z0-9]+", plain(title))) or "x"
+
+
+def subheadings(text):
+    """The ### and #### headings of a section's text that stand outside code blocks: (line number, marks, title,
+    attributes)."""
+    found, fence = [], None
+    for number, line in enumerate(text.split("\n")):
+        opening = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if opening:
+            fence = None if fence and line.strip().startswith(fence) else (fence or opening.group(1))
+            continue
+        if fence:
+            continue
+        heading = SUBHEADING.match(line)
+        if heading:
+            found.append((number, heading.group(1), heading.group(2), heading.group(3)))
     return found
 
 
@@ -201,6 +239,9 @@ class Book:
         self.found = None  # the board's inventory, built when a chapter or a helper first needs it
         # Places inside sections: place("name") marks one, ref("chapter/section#name") links to it.
         self.places, self.wanted_places, self.current_id, self.current_file = set(), [], None, None
+        # Subsections: every ### and #### heading inside a section gets an anchor of its own, and a ref() whose
+        # text is such a heading's title lands on it, not on the head of the section a page or more before.
+        self.subsections, self.anchored, self.wanted_subsections = {}, set(), []
         # "{#" opens a Pandoc heading attribute ({#sec-id}), so Jinja2 comments use {#! ... !#} here.
         self.env = jinja2.Environment(
             loader=jinja2.FileSystemLoader(str(MANUAL / "chapters")), undefined=jinja2.StrictUndefined,
@@ -284,9 +325,32 @@ class Book:
         if section not in self.ids:
             fail(f"ref({target!r}) is not a chapter or section id of manual.yml for {self.board['id']}")
         if not name:
+            # The text names a subsection of that section: land on the subsection (render() takes this back for
+            # a heading that this board's edition does not have).
+            found = self.subsections.get(self.ids[section], {}).get(plain(text))
+            if found and plain(text) != plain(self.titles.get(section, "")):
+                ident = f"{self.ids[section]}--s-{found}"
+                self.wanted_subsections.append((ident, self.ids[section]))
+                return f"[{text}](#{ident}){{.xref}}"
             return f"[{text}](#{self.ids[section]}){{.xref}}"
         self.wanted_places.append((f"{self.ids[section]}--{name}", target, self.current_file))
         return f"[{text}](#{self.ids[section]}--{name}){{.xref}}"
+
+    def anchor_subsections(self, body):
+        """Gives every ### and #### heading of the section being written the anchor <section id>--s-<its title>,
+        unless it has an id of its own."""
+        if not self.current_id:
+            return body
+        lines, seen = body.split("\n"), {}
+        for number, marks, title, attributes in subheadings(body):
+            if attributes and "#" in attributes:
+                continue
+            name = slug(title)
+            seen[name] = seen.get(name, 0) + 1
+            ident = f"{self.current_id}--s-{name}" + (f"-{seen[name]}" if seen[name] > 1 else "")
+            self.anchored.add(ident)
+            lines[number] = f"{marks} {title} {{#{ident}{' ' + attributes if attributes else ''}}}"
+        return "\n".join(lines)
 
     def place(self, name):
         """Marks a place inside the section being written, for ref("chapter/section#name", ...) elsewhere:
@@ -606,8 +670,12 @@ class Book:
                 self.ids[ident] = anchor(feature)
                 self.titles[ident] = " \u203a ".join(path)
                 relative = ident[len(prefix):]
+                # A page's own text (index.md) is optional: its rows carry the content. An information page has
+                # no rows: its index is all there is, so a new one is a missing section and a changed one is stale.
                 items.append((f"## {' \u203a '.join(path)} {{#{anchor(feature)}}}",
-                              f"{chapter['id']}/{relative}/index.md", {"feature": feature, "optional": True}))
+                              f"{chapter['id']}/{relative}/index.md",
+                              {"feature": feature, "optional": feature["kind"] != "information",
+                               "brief": f"Describe the page {' \u203a '.join(path)}: what it shows and when to look at it."}))
             for child in children:
                 if child["kind"] == "row":
                     self.ids[child["id"]] = anchor(child)
@@ -629,7 +697,24 @@ class Book:
         shutil.rmtree(source, ignore_errors=True)
         source.mkdir(parents=True)
         paths = []
-        for index, (heading, template, node) in enumerate(self.plan()):
+        plan = self.plan()
+        # First the titles of every section's subsections, read from the files as they are written, so that a
+        # ref() can land on one that comes later in the book. A title that a template builds is not listed.
+        for heading, template, node in plan:
+            anchor = re.search(r"\{#([^}\s]+)", heading)
+            if anchor and template and (MANUAL / "chapters" / template).exists():
+                titles = {}
+                for _, _, title, attributes in subheadings((MANUAL / "chapters" / template).read_text()):
+                    if "{%" in title or (attributes and "#" in attributes):
+                        continue
+                    if "{{" in title:  # a key or a screen text in the title: render the title by itself
+                        try:
+                            title = self.env.from_string(title).render(self.context)
+                        except jinja2.TemplateError:
+                            continue
+                    titles.setdefault(plain(title), slug(title))
+                self.subsections[anchor.group(1)] = titles
+        for index, (heading, template, node) in enumerate(plan):
             heading = self.env.from_string(heading).render(self.context)
             anchor = re.search(r"\{#([^}\s]+)", heading)
             self.current_id, self.current_file = anchor.group(1) if anchor else None, f"chapters/{template}"
@@ -647,6 +732,7 @@ class Book:
                     fail(f"chapters/{template}: {error}")
                 body, glued = lost_blank_lines(body, starts)
                 self.glued += [f"chapters/{template}:{line}" for line in glued]
+                body = self.anchor_subsections(body)
                 if re.match(r"\s*#{1,2} ", body):
                     fail(f"chapters/{template}: starts with a heading; its title comes from manual.yml")
                 # A derived section records the fingerprint of the feature it was written for:
@@ -679,6 +765,16 @@ class Book:
             fail(f"{self.board['id']}: a paragraph, heading or box lost the blank line before it when the template was "
                  "rendered, so it would run on into the text above. A block tag at the end of the line above "
                  "swallows the line break: write it as {% endif +%}.\n  " + "\n  ".join(self.glued))
+        # A ref() that named a subsection this edition does not have (a heading inside {% if %}) lands on the
+        # section after all.
+        absent = {(ident, section) for ident, section in self.wanted_subsections if ident not in self.anchored}
+        for path in paths if absent else ():
+            text = path.read_text()
+            for ident, section in absent:
+                text = text.replace(f"](#{ident})", f"](#{section})")
+            path.write_text(text)
+        landed = len(self.wanted_subsections) - sum(1 for item in self.wanted_subsections if tuple(item) in absent)
+        print(f"manual: {self.board['id']}: {landed} reference(s) land on the subsection they name")
         missing = [f"{where}: ref({target!r}): that section marks no such place with place()"
                    for ident, target, where in self.wanted_places if ident not in self.places]
         if missing:
@@ -699,6 +795,8 @@ class Book:
                                        undefined=jinja2.StrictUndefined, autoescape=True)
         (self.out / "cover.html").write_text(templates.get_template("cover.html").render(
             self.context, title=title, manifest=self.manifest,
+            # The cover's picture is one of the screenshots: it carries that screenshot's own description.
+            cover_alt=self.catalog[self.manifest["cover_shot"]]["alt"],
             tagline=self.env.from_string(self.manifest["tagline"]).render(self.context)))
         # The page after the cover: what the manual is, what was checked, and the publisher's disclaimer.
         (self.out / "notice.html").write_text(templates.get_template("notice.html").render(
