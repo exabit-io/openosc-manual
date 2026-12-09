@@ -570,6 +570,132 @@ DRAWINGS.update({
 })
 
 
+def wire_kinds(ex):
+    w, h = 680, 190
+    body = []
+    # solid: one copper core in insulation, stripped at the end
+    body += [f'<rect x="20" y="40" width="120" height="16" rx="8" fill="#c62828" stroke="{INK}"/>',
+             line(140, 48, 175, 48, "#b87333", 4), text(95, 90, "solid wire", size=10.5),
+             text(95, 106, "one core", size=9.5, fill=MUTED)]
+    # stranded: several thin strands
+    body += [f'<rect x="200" y="40" width="120" height="16" rx="8" fill="#1f5fbf" stroke="{INK}"/>']
+    for dy in (-4, -1.5, 1, 3.5):
+        body.append(path([(320, 48 + dy), (340, 48 + dy * 1.6), (355, 48 + dy * 2.2)], "#b87333", 1.2))
+    body += [text(275, 90, "stranded wire", size=10.5), text(275, 106, "many thin strands", size=9.5, fill=MUTED)]
+    # jumper wire with pins
+    body += [path([(390, 48), (420, 30), (470, 30), (500, 48)], "#2e8b57", 4),
+             f'<rect x="380" y="44" width="14" height="10" fill="#1b1b1b"/>', f'<rect x="496" y="44" width="14" height="10" fill="#1b1b1b"/>',
+             line(376, 49, 380, 49, "#c0c0c0", 3), line(510, 49, 514, 49, "#c0c0c0", 3),
+             text(445, 90, "jumper wire", size=10.5), text(445, 106, "a pin at each end", size=9.5, fill=MUTED)]
+    # flat cable
+    for i in range(6):
+        body.append(line(540, 36 + i * 4, 660, 36 + i * 4, "#8c8c8c" if i else "#c62828", 3))
+    body += [text(600, 90, "flat cable", size=10.5), text(600, 106, "wires side by side", size=9.5, fill=MUTED)]
+    body.append(text(w / 2, 160, "Drawn, not to scale.", size=9.5, fill=MUTED))
+    return frame(w, h, body)
+
+
+def _chip(x, y, code, w=64, h=30, colour="#1b1b1b", ink="#ffffff"):
+    return [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{colour}" stroke="{INK}"/>',
+            f'<rect x="{x - 8}" y="{y}" width="10" height="{h}" fill="#c9ced6" stroke="{INK}"/>',
+            f'<rect x="{x + w - 2}" y="{y}" width="10" height="{h}" fill="#c9ced6" stroke="{INK}"/>',
+            text(x + w / 2, y + h / 2 + 5, code, size=13, fill=ink, weight=700)]
+
+
+def chip_codes(ex):
+    """Chip resistors printed 102, 4R7 and 0, with what each code stands for (the usual reading of a printed code:
+    two digits and a number of zeros; R for the decimal point; 0 for a link)."""
+    w, h = 600, 150
+    rows = [("102", ["10, then 2 zeros:", "1000 Ω = 1 kΩ"]), ("4R7", ["R is the decimal point:", "4.7 Ω"]),
+            ("0", ["a link of almost", "no resistance"])]
+    body = []
+    for i, (code, words) in enumerate(rows):
+        x = 60 + i * 190
+        body += _chip(x, 30, code)
+        body.append(text(x + 32, 92, words, size=10.5))
+    return frame(w, h, body)
+
+
+def ceramic_code(ex):
+    w, h = 560, 170
+    body = [f'<ellipse cx="110" cy="70" rx="56" ry="46" fill="#e3a33a" stroke="{INK}" stroke-width="1.2"/>',
+            text(110, 77, "104", size=20, weight=700), line(95, 116, 95, 160, MUTED, 2.5), line(125, 116, 125, 160, MUTED, 2.5)]
+    steps = [("1 0", "the first two digits"), ("× 10 000", "4: that many zeros"), ("= 100 000 pF", "in picofarads"),
+             ("= 100 nF", "the same value, shorter")]
+    for i, (a, b) in enumerate(steps):
+        body.append(text(240, 40 + i * 30, a, size=13, anchor="start", weight=700))
+        body.append(text(380, 40 + i * 30, b, size=10.5, anchor="start", fill=MUTED))
+    return frame(w, h, body)
+
+
+def electrolytic_marks(ex):
+    w, h = 560, 220
+    body = [f'<rect x="80" y="20" width="90" height="140" rx="10" fill="#20406a" stroke="{INK}" stroke-width="1.2"/>',
+            f'<rect x="80" y="20" width="22" height="140" fill="#c9ced6"/>']
+    for k in range(4):
+        body.append(text(91, 50 + k * 30, "−", size=15))
+    body += [text(136, 80, "100µF", size=12, fill="#ffffff", weight=700), text(136, 100, "16V", size=12, fill="#ffffff"),
+             line(100, 160, 100, 192, MUTED, 2.5), line(150, 160, 150, 212, MUTED, 2.5)]
+    notes = [(60, "a stripe of minus signs: the minus side"), (95, "the value and the voltage it may take"),
+             (190, "the minus lead is the shorter one"), (210, "the plus lead is the longer one")]
+    for y, words in notes:
+        body.append(line(185, y, 230, y, RULE, 0.8))
+        body.append(text(238, y + 4, words, size=10.5, anchor="start"))
+    return frame(w, h, body)
+
+
+def battery_clip(ex):
+    w, h = 560, 240
+    body = _battery9v_look(30, 90)
+    body += [f'<rect x="34" y="70" width="52" height="22" rx="4" fill="#1b1b1b" stroke="{INK}"/>']
+    # the breadboard's two rails
+    body += [f'<rect x="250" y="60" width="290" height="150" rx="6" fill="#f4f4f2" stroke="{INK}"/>',
+             line(260, 76, 530, 76, RED, 1.5), line(260, 196, 530, 196, BLUE, 1.5)]
+    for k in range(18):
+        body.append(f'<circle cx="{268 + k * 15}" cy="86" r="2.5" fill="#555"/>')
+        body.append(f'<circle cx="{268 + k * 15}" cy="186" r="2.5" fill="#555"/>')
+    # the clip's wires, drawn over the board, each ending in a hole of its rail
+    body += [path([(46, 70), (46, 40), (298, 40), (298, 86)], RED, 3),
+             path([(74, 70), (74, 56), (220, 56), (220, 186), (283, 186)], INK, 3),
+             f'<circle cx="298" cy="86" r="4" fill="{RED}"/>', f'<circle cx="283" cy="186" r="4" fill="{INK}"/>']
+    body += [text(395, 112, "the rail you use as +9 V", size=10.5), text(395, 172, "the rail you use as ground", size=10.5),
+             text(170, 30, "red wire: plus", size=10, fill=RED), text(180, 220, "black wire: minus", size=10)]
+    return frame(w, h, body)
+
+
+def breadboard_holes(ex):
+    """A breadboard from above: runs of five holes joined on each side of the centre gap, and the rails along
+    both edges, one of them split in the middle as on some boards."""
+    w, h, cols = 640, 260, 30
+    x0, dx = 40, 19
+    body = [f'<rect x="20" y="10" width="600" height="240" rx="8" fill="#f4f4f2" stroke="{INK}" stroke-width="1.2"/>',
+            f'<rect x="20" y="124" width="600" height="12" fill="#e2e2de"/>']
+    rails = [(28, RED), (40, BLUE), (220, RED), (232, BLUE)]
+    for y, colour in rails:
+        for k in range(cols):
+            body.append(f'<circle cx="{x0 + k * dx}" cy="{y}" r="2.6" fill="#555"/>')
+    body.append(line(x0, 28, x0 + (cols - 1) * dx, 28, RED, 1.6))
+    body.append(line(x0, 40, x0 + (cols - 1) * dx, 40, BLUE, 1.6))
+    half = (cols // 2) - 1
+    body.append(line(x0, 220, x0 + half * dx, 220, RED, 1.6))
+    body.append(line(x0 + (half + 1) * dx, 220, x0 + (cols - 1) * dx, 220, RED, 1.6))
+    body.append(line(x0, 232, x0 + (cols - 1) * dx, 232, BLUE, 1.6))
+    body.append(text(x0 + (half + 0.5) * dx, 214, "split", size=9, fill=MUTED))
+    for k in range(cols):
+        x = x0 + k * dx
+        for top in (58, 146):
+            for r in range(5):
+                body.append(f'<circle cx="{x}" cy="{top + r * 14}" r="2.6" fill="#555"/>')
+            if k in (3, 4, 12):
+                body.append(line(x, top, x, top + 56, "#2e8b57", 2))
+    body.append(text(320, 130 + 4, "centre gap: nothing joined across it", size=9.5, fill=MUTED))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"wire-kinds": wire_kinds, "chip-codes": chip_codes, "ceramic-code": ceramic_code,
+                 "electrolytic-marks": electrolytic_marks, "battery-clip": battery_clip, "breadboard-holes": breadboard_holes})
+
+
 def placeholder(ident):
     w, h = 560, 120
     body = [f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="{WASH}" stroke="{RED}" stroke-width="1.5" '
