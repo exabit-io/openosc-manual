@@ -41,7 +41,7 @@ photographed has a part marked **{{ charger.marking }}**. That marking is all th
 
 The wiki's page about the battery charger ("Mod Battery Charger", which calls itself work in progress) lists two charger
 parts and gives each a nominal charge voltage: {{ charger.wiki_part }}, {{ charger.wiki_charge_voltage }}, and
-{{ charger.wiki_other_part }}, {{ charger.wiki_other_charge_voltage }}. It says that a cell specified for 4.20 V requires a
+{{ charger.wiki_other_part }}, {{ charger.wiki_other_charge_voltage }}. It says that a cell specified for {{ charger.wiki_other_charge_voltage }} requires a
 charger with a matching regulation voltage, and that the fitted part is to be confirmed. It does not say which board
 carries which part. The firmware's battery display counts 4.20 V as full (the same wiki page, and the firmware's own source).
 
