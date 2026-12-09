@@ -220,7 +220,9 @@ def divider_facts(v):
 def led_facts(v):
     drop = v["BT1"] - v["D1_forward"]  # what R1 takes: the battery less the LED's forward drop
     return {"forward": volts(v["D1_forward"]), "current": eng(drop / v["R1"], "A", 2),
-            "battery": volts(v["BT1"], 0), "resistor": eng(v["R1"], "Ω"), "resistor_drop": volts(drop)}
+            "battery": volts(v["BT1"], 0), "resistor": eng(v["R1"], "Ω"), "resistor_drop": volts(drop),
+            # An open R1 read with the meter across it: the meter's own tiny current still passes through the LED, which keeps most of its drop.
+            "forward_low": volts(v["D1_forward_low"]), "open_reading": volts(v["BT1"] - v["D1_forward_low"])}
 
 
 FAST_HZ, SLOW_HZ = 1000.0, 100.0  # the two sine waves the rectifier section compares

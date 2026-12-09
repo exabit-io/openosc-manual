@@ -516,6 +516,11 @@ parts:
             title: What the supply hole carries
             brief: "What the sources say VIN carries (three figures that disagree), how the reader measures it on theirs, the check against the cell's own voltage, and the arithmetic of the ESP32-C3's 3.0 V to 3.6 V range against 3.4 V to 4.2 V."
             sources: [board:inside, wiki:Mod-ESP32-C3-Wireless-Module, src:src/esp32/README.md, src:include/openosc/power/battery.hpp]
+          - id: wireless-route
+            boards: [zt706s]
+            title: Which way to wire the supply
+            brief: "What follows from a reading of the supply hole, with the arithmetic of the ESP32-C3's 3.0 V to 3.6 V range against the cell's levels, and what to choose: a range the reader holds, the wiki's stated range for a C3 through the series diode, and what to choose meanwhile for an S3, whose range no source gives (R30a)."
+            sources: [board:inside, wiki:Mod-ESP32-C3-Wireless-Module, src:include/openosc/power/battery.hpp]
           - id: wireless-fit
             boards: [zt706s]
             title: Solder the module in, and check it
