@@ -387,6 +387,46 @@ parts:
               - "ZT-706S, Interleave offset: the wiki says the page that sets it by hand has not been tested on a ZT-706S. Start measurement was run once on one ZT-706S by the owner (boards/zt706s.yml, observed); no other report of it on this model is known."
               - "Gain: that the probe's ground clip stays on the source's return while only the tip moves is ordinary practice built on the ground clip's role, not a step the wiki spells out."
 
+  # The owner's teardown of one ZT-706S (board V2.7), December 2026: board.inside in boards/zt706s.yml. Rules R24 to
+  # R29 in .team/DECISIONS.md. The ZT-703S has no board.inside: its edition prints none of this part.
+  - title: Inside the instrument
+    boards: [zt706s]
+    chapters:
+      - id: opening
+        title: Opening the case
+        sections:
+          - id: before
+            title: Before you open it
+            brief: "What this part is for, and who should stop here. What you need: a cross-head screwdriver that fits, a plastic opening pick, a tray for the screws. The rule every procedure starts with (R24). What the manual did: one instrument, one board revision, nothing powered or probed while it was open."
+            sources: [board:inside, "zoyi:battery and fuse replacement (ZT-706S manual, PDF p33-34)", "zoyi:safety instructions (PDF p6)"]
+          - id: back
+            title: Open the back, and close it again
+            brief: "The four screws that stay in the back half, the two clips at mid-length and the pick. Closing: the halves seat all round before the screws go in, and nothing is forced."
+            sources: [board:inside, "zoyi:fuse replacement (ZT-706S manual, PDF p34)"]
+          - id: cell
+            title: Replace the cell
+            brief: "A swollen, hot or leaking cell is not taken out by the reader: said first. Which cell is fitted, as marked, and which way round it goes (the spring, the + on the board). What the manufacturer's manual says ('the same model', by page). The charger, exactly as the brief gives it: marked 4086B, what the wiki says, what the cell's sleeve says, what the reader looks up. The procedure moves here from safety/battery."
+            sources: [board:inside, wiki:Mod-Battery-Charger, src:include/openosc/power/battery.hpp, "zoyi:battery charging, storage and replacement (ZT-706S manual, PDF p33-34)"]
+          - id: fuse
+            title: Replace a fuse
+            brief: "The two fuses as marked, and what we could not read (size, breaking capacity, a letter for the speed): unknown. One fuse at a time, the same part in the same clips (R26). The back of the case says quick acting. A reader who cannot establish an equal part does not use that jack. The procedure moves here from safety/current-jacks."
+            sources: [board:inside, board:markings, "zoyi:fuse replacement (ZT-706S manual, PDF p34)"]
+          - id: board
+            title: Take the board out
+            brief: "For a reader who needs the display side: the six black screws in three pairs, the four terminal screws, the loose parts, the window frame's locating holes toward the jacks. Putting it back, in order, and what to check before the back goes on: every key moves, the window and both frames sit flat, the rubber cover is in, no screw is left over."
+            sources: [board:inside]
+      - id: inside
+        title: What is inside
+        sections:
+          - id: parts
+            title: What is on the board
+            brief: "A table of the parts that carry a marking, printed from board.inside: the marking as printed, where it sits, and what it is with the source of that (R25). The unmarked parts, with their leads and place. The two shields nobody looked under. The pads and their labels. Nothing sends the reader under a shield, to a soldering iron or to a pad with a probe."
+            sources: [board:inside, src:include/openosc/board/capabilities.hpp, src:include/openosc/settings/run_mode.hpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices]
+          - id: blocks
+            title: How the parts work together
+            brief: "A block diagram of our own, built by a tool from the firmware's source and the wiki, each line with its source (R28). Then what can be traced on the photographs: the meter's current path and the cell and charger. One sentence: a full schematic needs measurements and is not in this edition."
+            sources: [board:inside, src:include/openosc/board/zt706s.hpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices]
+
   - title: When something goes wrong
     chapters:
       - id: troubleshooting
