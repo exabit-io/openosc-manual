@@ -161,6 +161,8 @@ core clock
 {% endif %}
 Continuity
 :   A path of low resistance between two points. The meter beeps when the resistance between its tips is below a threshold, so a beep means a path, and silence means a break or a resistance too high to beep. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
+Colour code
+:   The bands on a leaded resistor, each colour a digit, a multiplier or a tolerance. {{ ref("parts/resistor-codes", "Reading a resistor's value") }}
 
 Common point
 :   The point in a circuit that voltages are counted from, and the one the black lead stays on. It is also called ground or 0 V. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
@@ -256,6 +258,9 @@ exposed-pad package
 EXTI
 :   External interrupt: a lead set so that a change on it makes the processor stop what it is doing and run a short routine at once. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+E series
+:   The standard series of values in which resistors are made: E12 has twelve values in each power of ten, E24 has twenty-four, E96 ninety-six. {{ ref("parts/resistor-codes", "Reading a resistor's value") }}
+
 Electrolytic
 :   A capacitor in a small can, with a stripe on its minus side and a longer plus leg, made for a large capacitance. It must be fitted the right way round. {{ ref("parts/capacitor", "The capacitor") }}
 
@@ -376,11 +381,17 @@ Joint
 Latching
 :   Said of a relay that stays in its last position after its coil current stops. A set signal sets it and a reset signal resets it. {{ ref("parts/relay", "The relay") }}
 
+Linear
+:   A taper in which the wiper's resistance changes in step with the turn of the knob. The kit's potentiometer is linear. {{ ref("parts/potentiometer", "The potentiometer") }}
+
 Lithium-ion
 :   The chemistry of the rechargeable cell in the instrument and of most rechargeable cells in portable equipment, with a nominal voltage of 3.6 V or 3.7 V. It must be charged to the voltage its maker states. {{ ref("parts/cell", "Cells and batteries") }}
 
 Live
 :   A point that has a voltage on it, measured from ground. {{ ref("safety/mains", "Mains electricity") }}
+
+Logarithmic
+:   A taper in which the resistance changes unevenly with the turn, as a volume control needs. {{ ref("parts/potentiometer", "The potentiometer") }}
 
 mAh
 :   Milliamp-hour: the charge a current of one milliamp carries in one hour. The unit of a cell's capacity. {{ ref("parts/cell", "Cells and batteries") }}
@@ -522,6 +533,9 @@ Polarity
 
 Pole
 :   One separate circuit that a switch opens and closes. {{ ref("parts/switch", "Switches and push buttons") }}
+
+Potentiometer
+:   A resistor with a third terminal, the wiper, that slides along the resistor as the knob turns. {{ ref("parts/potentiometer", "The potentiometer") }}
 
 Power of ten
 :   A ten multiplied by itself a number of times: 10³ is a thousand. A negative power divides instead: 10⁻³ is one over 10³, a thousandth. Each prefix names one power of ten. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
@@ -732,6 +746,9 @@ Time delay
 Tolerance
 :   The allowed distance of a part from its marked value, written as a percentage. A reading inside the band that the tolerance gives is within tolerance. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
+Tolerance letter
+:   A letter printed after a capacitor's value to give its tolerance: J is ±5 %, K is ±10 % and M is ±20 %. {{ ref("parts/capacitor-codes", "Reading a capacitor's value") }}
+
 Trend
 :   Direction over time. A trend chart is a picture of how a value has moved, so a slow drop or a sudden step shows at a glance. {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}
 
@@ -740,6 +757,9 @@ Trigger
 
 Trigger level
 :   The voltage in the trigger rule. A small triangle at the right edge of the grid shows it. {{ ref("scope-trigger", "Making the picture stand still") }}
+
+Trimmer
+:   A small preset potentiometer, set once with a screwdriver and not turned in use. {{ ref("parts/potentiometer", "The potentiometer") }}
 
 {% if board.inside is defined %}
 
@@ -775,6 +795,9 @@ USART3
 USB OTG HS
 :   The processor's USB block, with On-The-Go and High Speed: it can work as a device or as a host, at high speed. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+Value code
+:   The digits and the letter or multiplier printed on a part to give its value, such as 202 for 2 kΩ on a chip resistor. {{ ref("parts/resistor-codes", "Reading a resistor's value") }}
+
 Volt
 :   The unit of voltage. {{ ref("dmm-functions/millivolts", "Millivolts") }}
 
@@ -782,6 +805,9 @@ Wi-Fi
 :   A radio standard for wireless computer networks. The module uses it to make a network of its own, or to join yours. {{ ref("mods/wireless", "What it is and what it gives") }}
 Voltage
 :   The push that drives a current between two points. It exists only between two points, and it is measured as their difference, in volts. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+
+Wiper
+:   The third terminal of a potentiometer: the contact that slides along the track and divides its resistance. {{ ref("parts/potentiometer", "The potentiometer") }}
 
 X1 and X10
 :   The two positions of the probe's switch. In X1 the probe passes the signal as it is. In X10 it makes the signal one tenth as large before it reaches the input. {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}
