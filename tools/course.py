@@ -132,9 +132,11 @@ def loaded_divider(v, entry):
     """Two resistors as a divider, its output unloaded and with loads; the one source and one resistance it acts as."""
     r1, r2 = v["R1"], v["R2"]
     vth, rth = v["V"] * r2 / (r1 + r2), r1 * r2 / (r1 + r2)
-    out = {"unloaded": eng(vth, "V"), "thevenin_v": eng(vth, "V"), "thevenin_r": eng(rth, "Ω")}
+    out = {"unloaded": eng(vth, "V"), "thevenin_v": eng(vth, "V"), "thevenin_r": eng(rth, "Ω"),
+           "volts": eng(v["V"], "V"), "r1": eng(r1, "Ω"), "r2": eng(r2, "Ω")}
     for name, load in entry["loads"].items():
         out[f"loaded_{name}"] = eng(vth * load / (rth + load), "V")
+        out[f"load_{name}"] = eng(load, "Ω")
     return out
 
 
@@ -146,6 +148,7 @@ def source_load(v, entry):
         out[f"v_{name}"] = eng(i * load, "V")
         out[f"i_{name}"] = eng(i, "A")
         out[f"drop_{name}"] = eng(i * v["Rs"], "V")
+        out[f"ohms_{name}"] = eng(load, "Ω")
     return out
 
 
@@ -162,9 +165,39 @@ def wave(v, entry):
     return out
 
 
+def ladder2(v, entry):
+    """The battery through R1 to node A; R2 from A to ground; R3 from A to node B; R4 from B to ground."""
+    rb = v["R3"] + v["R4"]
+    ra = v["R2"] * rb / (v["R2"] + rb)
+    i1 = v["V"] / (v["R1"] + ra)
+    va = i1 * ra
+    vb = va * v["R4"] / rb
+    return {"volts": eng(v["V"], "V"), "r1": eng(v["R1"], "Ω"), "r2": eng(v["R2"], "Ω"), "r3": eng(v["R3"], "Ω"),
+            "r4": eng(v["R4"], "Ω"), "v_a": eng(va, "V", 4), "v_b": eng(vb, "V", 4), "i1": eng(i1, "A", 4),
+            "i2": eng(va / v["R2"], "A", 4), "i3": eng(vb / v["R4"], "A", 4)}
+
+
+def superposition_node(v, entry):
+    """The battery through R1 to node N, R3 from N to ground; the generator through C1 and R2 to N. Each source by
+    itself: the battery gives the steady part (C1 passes no steady current), the generator the changing part,
+    divided by R2, C1's reactance and R1 in parallel with R3, as a complex ratio. The generator's own resistance is
+    not counted: it is not established, and R2 is large beside it."""
+    import cmath
+    r1, r2, r3, c, f = v["R1"], v["R2"], v["R3"], v["C"], entry["frequency"]
+    steady = v["V"] * r3 / (r1 + r3)
+    rp = r1 * r3 / (r1 + r3)
+    z_c = 1 / (2j * cmath.pi * f * c)
+    gain = abs(rp / (r2 + z_c + rp))
+    vpp = entry["vpp"] * gain
+    return {"steady": eng(steady, "V"), "gain": f"{gain:.3f}", "vpp_gen": eng(entry["vpp"], "V"),
+            "vpp_node": eng(vpp, "V"), "top": eng(steady + vpp / 2, "V"), "bottom": eng(steady - vpp / 2, "V"),
+            "freq": eng(f, "Hz"), "x_c": eng(abs(z_c), "Ω"), "r_parallel": eng(rp, "Ω")}
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
-         "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave}
+         "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
+         "ladder2": ladder2, "superposition_node": superposition_node}
 
 
 def load(parts):
