@@ -464,10 +464,12 @@ inside:
     spring_to_shield: true                       # to the soldered metal shield on the battery side
     spring_to_com_tab: false                     # to the COM jack's own tab
     spring_to_scope_ground: true                 # our note: "ground on BNC probes", the ground of the oscilloscope's sockets
-    # Our note also names a "ground clip" that beeps to the spring. Which clip is meant is asked, not yet answered:
-    # no text names it until it is.
+    # Our note also names a "ground clip" that beeps to the spring. Asked which, our answer of the same day: "The
+    # ground clip on the exterior side of the case, the one next to the signal gen." That is the generator's ground
+    # terminal, beside its signal terminal, where the rubber cover opens.
     spring_to_ground_clip: true
-    ground_clip_is: null
+    ground_clip_is: "the generator's ground terminal, on the side of the case beside its signal terminal"
+    spring_to_generator_ground: true
     # No beep from the spring to any of these: the tabs of all four meter jacks, the bare wire's upper end, and
     # all four fuse clips.
     spring_to_jack_tabs: false                   # VΩHz, COM, mAuA and 10A, each
@@ -477,6 +479,7 @@ inside:
     # ground of the oscilloscope's sockets.
     usb_shell_to_shield: false
     usb_shell_to_scope_ground: false
+    usb_shell_to_generator_ground: false
     # 2026-12-09, a second meter on its diode test, the cell out, the part in the board: across the two ends of the
     # part printed SS34. Our note: "0.236V Positive lead on top, neg on bottom, no reading with the DMM probe leads
     # reversed." Top is the end nearer the oscilloscope sockets (the close picture part-charger has the same way up
