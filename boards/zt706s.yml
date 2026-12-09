@@ -225,6 +225,7 @@ inside:
     size: "18650"
     marking: "ICR18650-3400mAh 3.7V 12.58Wh"     # printed on the cell's blue sleeve
     maker_marking: "YANNAI YN26F01"
+    nominal_marking: "3.7V"                      # the voltage in that print; no charge voltage shows on the sleeve
     negative_end: "the spring, at the end nearest the meter jacks"   # the minus sign on the sleeve is at the spring
     positive_mark: "two + marks printed on the board at the other end of the holder"   # read on 4075 and 4020
     length_mm: null                              # not measured yet: asked of the owner (a protected cell is longer)
@@ -303,6 +304,8 @@ inside:
       wiki_charge_voltage: "4.35 V"
       wiki_other_part: "ME4086A"
       wiki_other_charge_voltage: "4.20 V"
+      # the same wiki page: "The battery indicator already counts 4.20 V as 100 %"
+      wiki_indicator_full: "4.20 V"
       photo: 4031
     - {id: 4r7, marking: "4R7", side: battery, where: "below the part marked 4086B, below the part marked VPT 85BB-02A, and near the USB socket", count: 3, what: "a coil; 4R7 is the usual code for 4.7 µH", known_from: "its shape and its marking", photo: 4031}
     - {id: ss34, marking: "SS34", side: battery, where: "above and to the left of the part marked 4086B", photo: 4031}

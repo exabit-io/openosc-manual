@@ -26,9 +26,9 @@ Mark 3 is the lower clip of the fuse that stands at the right edge. Mark 4 is th
 the 10A jack to the copper under the right-hand clip of the fuse that lies along the bottom edge.
 
 So the copper joins the 10A jack to the fuse that lies along the bottom edge, and the mAuA jack to the fuse that stands at
-the right edge. The markings cannot be read on these two pictures: the board file gives the first as
-{{ board.inside.fuses.a_jack.marking }} and the second as {{ board.inside.fuses.ma_jack.marking }}, read on
-photographs of the fuses' end caps. The owner has not confirmed which fuse sits where, and
+the right edge. The markings cannot be read on these two pictures. They were read on other photographs, of the fuses'
+end caps: {{ board.inside.fuses.a_jack.marking }} and {{ board.inside.fuses.ma_jack.marking }}. Going by the copper, the
+first is the fuse along the bottom edge and the second the fuse at the right edge. The owner has not confirmed which fuse sits where, and
 {{ ref("opening/fuse", "Replace a fuse") }} does not depend on it.
 
 What was not followed, and so is in neither the drawing nor the list above:

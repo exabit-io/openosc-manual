@@ -75,3 +75,19 @@ and the window in first, because both sit in the front half itself; for the othe
    - no screw is left over. All {{ case.board_screws }} black screws and all {{ case.terminal_screws }} terminal screws are back in place.
 8. Fit the cell last, just before the back goes on, as in {{ ref("opening/cell", "Replace the cell") }}.
 9. Close the back, as in {{ ref("opening/back", "Open the back, and close it again") }}.
+
+### Afterwards
+
+The {{ case.terminal_screws }} terminal screws carry what the meter jacks measure, and the display and every key were
+apart. With the back closed and the screws in, check the instrument before you rely on it:
+
+1. With no cable connected, switch on ({{ ref("tour/power", "Switching on and off") }}). Look at the whole screen, and
+   press every key once.
+2. Measure a battery you know, as in {{ ref("dmm-first/battery", "Measure a battery") }}.
+3. Touch the two test leads together on the continuity function, as in
+   {{ ref("dmm-first/continuity", "Find a broken wire") }}.
+4. Check each current jack with the walk-through in {{ ref("dmm-functions/current", "Current") }}: a 9 V battery, a
+   resistor and an LED.
+
+If a reading is missing, or jumps when you move a lead in its jack, do not use the instrument. Open it again in the
+order of this section and look at the {{ case.terminal_screws }} terminal screws and at the flat cable of the display.
