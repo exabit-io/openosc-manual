@@ -27,16 +27,16 @@ the ground of the oscilloscope probe (manufacturer's manual, page 28).
 
 ### Build it
 
-1. Check **C1** on its own first, out of the circuit, with nothing connected to it. Select capacitance, as in
+1. Check **C1** on its own first, out of the circuit, with nothing connected to it. With both leads lifted, select capacitance, as in
    {{ ref("dmm-functions/capacitance", "Capacitance") }}: the top left shows the capacitor symbol, the hint reads
-   {{ says("COM+V") }}, and the unit at the top right is F. Then lift the leads before you build: the next meter check selects its function again.
+   {{ says("COM+V") }}, and the unit at the top right is F. Then connect the black lead to one leg of C1 first, and the red lead to the other, read the value, and lift the leads before you build: the next meter check selects its function again.
 2. Push **R1** into the breadboard, with one leg in row A and the other in row B.
 3. Push **C1** in with one leg in row B and the other in row C, the ground row.
-4. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the
-   point marked GEN, its ground to the ground row. The point marked GEN is row A, the free leg of **R1**.
-5. Clip the channel 1 probe to the point marked GEN. Clip the channel 2 probe to row B, where R1 and C1 meet.
-   Set the switch as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
-6. Clip **both** ground clips to row C.
+4. Clip the channel 1 probe to the point marked GEN, which is row A, the free leg of **R1**. Clip the channel 2 probe to
+   row B, where R1 and C1 meet. Set the switch as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
+5. Clip **both** ground clips to row C.
+6. Check every wire against the drawing. Then connect the generator last, as in
+   {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
 
 ### Look at channel 1 first
 
@@ -121,14 +121,16 @@ much.
 {% endif %}
 
 ::: {.callout .try}
-Replace **R1** with a larger resistor from the resistor pack. First follow the steps in
+Replace **R1** with a larger resistor from the resistor pack. If the oscilloscope is showing, press {{ key("MODE") }} for the meter
+first. Then follow the steps in
 {{ ref("practice/building#safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold another resistor of
-{{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and select DC volts and check the three things in
-{{ ref("dmm-first/battery#check", "Measure a battery") }} before you check that C1 reads close to 0 V. Lift the meter leads and press {{ key("MODE") }} to go back to the scope.
-Then change R1, connect the generator last, and work out the new time constant first, before you measure the time to reach
+{{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and, with both leads lifted, select DC volts and check the three things in
+{{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the ground row and then the red lead to C1,
+and check that C1 reads close to 0 V. Lift the meter leads and press {{ key("MODE") }} to go back to the scope.
+Then change R1, check the wiring against the drawing, connect the generator last, and work out the new time constant first, before you measure the time to reach
 {{ c.one_tau_share }} again. To put R1 back, do the same steps first: unclip the generator's signal lead, hold a resistor of
 {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, check with DC volts that C1 reads close to 0 V, lift the leads, then
-change R1 back, connect the generator last, and press {{ key("MODE") }} to go back to the scope.
+change R1 back, check the wiring against the drawing, connect the generator last, and press {{ key("MODE") }} to go back to the scope.
 :::
 
 **Read more.** {{ book("rc-step") }}.

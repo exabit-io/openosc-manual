@@ -24,9 +24,10 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 2. Push **C1** into the breadboard with its plus leg in the middle row and its minus leg in the ground row.
    **C1** is an electrolytic capacitor, and it must go in this way round. The leg beside the stripe on its
    side is minus. Reversed, it can be damaged, so check the stripe before you switch on.
-3. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
-4. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
-5. Clip **both** ground clips to the ground row.
+3. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
+4. Clip **both** ground clips to the ground row.
+5. Check every wire against the drawing. Then connect the generator last, as in
+   {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
 
 ### Measure it
 
@@ -55,22 +56,23 @@ guide, and check them against your own parts.
    {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Single") }}. Set the time per
    division so that the climb, which takes about {{ c.five_tau }}, fits across the screen. Then empty C1. Follow the
    steps in {{ ref("practice/building#safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold a
-   resistor of {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and check with DC volts that C1 reads close to 0 V. Select DC
-   volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Take the resistor away.
-   Then press {{ key("MODE") }} to go back to the scope: unless a program has turned on
+   resistor of {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}. Then press {{ key("MODE") }} for the meter. Select DC
+   volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Connect the black lead
+   to the ground row, then the red lead to C1's plus leg, and check that C1 reads close to 0 V. Take the resistor away, lift
+   the meter leads, and press {{ key("MODE") }} to go back to the scope: unless a program has turned on
    {{ ref("computer/remote#parallel", "parallel mode") }}, the oscilloscope captures nothing while the meter is on the screen.
    Read the top line. If it reads {{ says("SGL WAIT") }}, the scope is armed. If it reads {{ says("SINGLE") }} or {{ says("STOP") }},
    press {{ key("HOLD") }} to arm it, and read the top line again. Only when it reads {{ says("SGL WAIT") }}, clip the
    generator's signal lead back on. The capacitor climbs, and the armed trigger catches the climb.
-5. Read the steady level with the multimeter on DC volts, as in
-   {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. Check the three things in
-   {{ ref("dmm-first/battery#check", "Measure a battery") }} before the probes touch anything: the top left reads {{ says("DC") }}, the unit
-   is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. The black lead goes to the ground row, and the red lead to the middle row. Wait
+5. If the oscilloscope is showing, press {{ key("MODE") }} for the meter. Select DC volts, as in
+   {{ ref("dmm-functions/dc-voltage", "DC voltage") }}, and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }} before the leads touch anything: the top left reads {{ says("DC") }}, the unit
+   is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. Connect the black lead to the ground row first, then the red lead to the middle row. Wait
    {{ c.five_tau }} after any change of duty before you read. Turn the meter's statistics on, as in
    {{ ref("dmm-tools/statistics", "Statistics") }}, and read the average once it settles. {{ place("average") }}The steady level is the low
    level plus the duty times the difference between high and low, give or take the ripple. Write the duty as a
-   fraction: 50 % is 0.50.
-6. Go back to the oscilloscope with {{ key("MODE") }}. The climb is captured, and the top line reads {{ says("SINGLE") }}.
+   fraction: 50 % is 0.50. When the reading is taken, lift the meter leads.
+6. Lift the meter leads, if they are still connected, and press {{ key("MODE") }} to go back to the scope. The climb is captured, and the top line reads {{ says("SINGLE") }}.
    The wobble repeats, so set the trigger for a repeating signal: in the trigger panel, set the type to {{ says("Edge") }}
    and the mode to {{ says("Auto") }}. The top line reads {{ says("TRIG'D") }} when the scope runs and triggers, or
    {{ says("AUTO") }} when it runs without a trigger. If it reads {{ says("STOP") }}, press {{ key("HOLD") }}. Then the steady
@@ -97,8 +99,10 @@ guide, and check them against your own parts.
 - **C1 is warm, or smells.** At once, unclip the generator's signal lead from the circuit: switching the output off is not
   enough. Do not touch C1 until it has cooled. Then follow the steps in
   {{ ref("practice/building#safe", "Stay safe while you build") }}. Where they say to hold a resistor across a capacitor, hold one of
-  {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and check with DC volts that it reads close to 0 V. It is probably the wrong way
-  round, so check its stripe before you start again.
+  {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and, with both leads lifted, select DC volts, check the three things in
+  {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the ground row and then the red lead to
+  C1, and check that it reads close to 0 V. It is probably the wrong way
+  round, so check its stripe. Then check the wiring against the drawing, and clip the generator's signal lead back on last.
 
 ::: {.callout .try}
 Set the duty near one end of its range, then near the other. Once the reading has settled, the steady
