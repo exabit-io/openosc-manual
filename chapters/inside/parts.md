@@ -19,6 +19,16 @@ that anyone followed.
 {% for p in board.inside.parts if p.does is defined %}| {% if p.marking %}marked {{ p.marking }}{% else %}{{ p.what | default(p.id) }}, no marking{% endif %} | {{ p.does }} | {{ p.does_from }} |
 {% endfor +%}
 
+**What a marking usually stands for, not confirmed on our board.** A short code or a type number that no source of
+the project names is looked up in a maker's own document. Where one shows the same marking on a part of the same form,
+the table names that part and the document. It is not a finding: the same print can stand for parts of other makers,
+and nothing on our board was measured to tell them apart. A marking with no row here has no such document yet.
+
+| Marking | A part that carries it (not confirmed on our board) | The maker's document |
+| --- | --- | --- |
+{% for p in board.inside.parts if p.candidate is defined %}| {{ p.marking }} | {{ p.candidate }} | {{ p.candidate_basis }} |
+{% endfor +%}
+
 **The connectors and the cell holder.** These are named as what they are. The board's own print beside a connector
 is given as print.
 
