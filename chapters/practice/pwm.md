@@ -67,7 +67,7 @@ guide, and check them against your own parts.
    {{ ref("dmm-first/battery#check", "Measure a battery") }} before the probes touch anything: the top left reads {{ says("DC") }}, the unit
    is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. The black lead goes to the ground row, and the red lead to the middle row. Wait
    {{ c.five_tau }} after any change of duty before you read. Turn the meter's statistics on, as in
-   {{ ref("dmm-tools/statistics", "Statistics") }}, and read the average once it settles. The steady level is the low
+   {{ ref("dmm-tools/statistics", "Statistics") }}, and read the average once it settles. {{ place("average") }}The steady level is the low
    level plus the duty times the difference between high and low, give or take the ripple. Write the duty as a
    fraction: 50 % is 0.50.
 6. Go back to the oscilloscope with {{ key("MODE") }}. The climb is captured, and the top line reads {{ says("SINGLE") }}.
