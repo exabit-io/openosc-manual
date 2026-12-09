@@ -1,0 +1,47 @@
+name: Contribution terms
+
+# A pull request from outside the organisation is merged only when its description has the ticked box of
+# CONTRIBUTING.md, "Contribution licensing". This runs from the base branch (pull_request_target) and treats
+# the pull request as data: nothing of it is checked out or run, and its text reaches the script through the
+# environment, never through the command line.
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  agreement:
+    name: Contribution licensing agreed
+    runs-on: ubuntu-latest
+    steps:
+      - name: Look for the ticked box
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+          ASSOCIATION: ${{ github.event.pull_request.author_association }}
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          EXPECTED = ("I have read and agree to the [contribution licensing terms]"
+                      "(https://github.com/exabit-io/openosc-manual/blob/main/CONTRIBUTING.md#contribution-licensing) "
+                      "and license my contribution to Exabit, Inc. and its affiliates on those terms.")
+          if os.environ.get("ASSOCIATION") in ("OWNER", "MEMBER"):
+              print("A pull request of the organisation itself: Exabit's own work.")
+              sys.exit(0)
+          body = os.environ.get("BODY") or ""
+          body = re.sub(r"<!--.*?(?:-->|\Z)", "", body, flags=re.S)       # nothing inside a comment counts
+          fenced, lines = False, []
+          for line in body.splitlines():
+              if re.match(r"^ {0,3}(`{3,}|~{3,})", line):
+                  fenced = not fenced
+                  continue
+              if not fenced:
+                  lines.append(line)
+          ticked = any(re.fullmatch(r"\s*[-*]\s*\[[xX]\]\s*" + re.escape(EXPECTED) + r"\s*", line) for line in lines)
+          if ticked:
+              print("The contribution licensing terms are agreed.")
+              sys.exit(0)
+          sys.exit("Please read CONTRIBUTING.md, \"Contribution licensing\", and tick its box in the description "
+                   "of this pull request.")
+          PY
