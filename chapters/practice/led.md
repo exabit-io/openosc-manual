@@ -46,7 +46,7 @@ The current is measured in series, so the circuit has to be opened where the met
    {{ key("F4") }} for the mA jack, as in {{ ref("dmm-functions/current", "Current") }}. The top left shows
    {{ says("DC") }}, the unit is {{ says("mA") }}, and the hint reads {{ says("COM+mA") }}. The current here is far below what the mA jack is built
    for. What each jack takes is in {{ ref("safety/limits", "What the inputs can take") }}.
-3. Touch the red test lead to row B and the black test lead to row C. Together they close the gap, and the current
+3. Touch the black test lead to row C, then the red test lead to row B. Together they close the gap, and the current
    now runs through the meter.
 4. Reconnect the battery's red wire to row A. The LED lights, and the reading shows the current.
 5. The current should be {{ c.current }}. If the reading keeps changing, press {{ key("HOLD") }} to freeze it, as in
@@ -67,11 +67,10 @@ The forward drop is a typical figure for this kind of LED, not a measured one. I
 current through it. A lower drop gives a higher current, so your reading will differ from the figure above.
 
 To measure the drop, first close the gap with a jumper wire between rows B and C, so that the loop is whole again.
-Then reconnect the battery's red wire to row A, with the red lead in VΩHz. The LED lights. Set DC volts as in
+Then reconnect the battery's red wire to row A, with the red lead in VΩHz. The LED lights. With both leads lifted, set DC volts as in
 {{ ref("dmm-first/battery#check", "Measure a battery") }} (the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, the hint reads
-{{ says("COM+V") }}), and touch the red test lead to row C, the anode, and the black
-test lead to row D, the cathode. The reading is the LED's forward drop. Then disconnect the battery and take the jumper
-wire out. Do not use the diode test on the circuit
+{{ says("COM+V") }}), and touch the black test lead to row D, the cathode, then the red test lead to row C, the anode. The reading is the LED's
+forward drop. Lift both leads, then disconnect the battery and take the jumper wire out. Do not use the diode test on the circuit
 while the battery is connected. Use it on the LED alone, with the battery disconnected and checked as in
 {{ ref("practice/building#safe", "Stay safe while you build") }}. For the test, see
 {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
@@ -92,9 +91,9 @@ while the battery is connected. Use it on the LED alone, with the battery discon
   put **R1** back, and connect the battery last. See {{ ref("practice/building#safe", "Stay safe while you build") }}.
 
 ::: {.callout .try}
-Disconnect the battery and check with DC volts first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Then replace **R1** with a larger resistor from the resistor pack in the shopping list, and connect the battery last. A
+Disconnect the battery. With both leads lifted, select DC volts (the top left reads {{ says("DC") }}, the unit {{ says("V") }}, the hint {{ says("COM+V") }}) and check the points you will touch, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Then replace **R1** with a larger resistor from the resistor pack in the shopping list, and connect the battery last. A
 smaller one would let more current through the LED. Before you measure, work out the new current: the battery's voltage less the LED's forward
-drop, divided by the new resistance. Then measure it with the same setting.
+drop, divided by the new resistance. Then measure the current as in steps 2 and 3.
 :::
 
 **Read more.** {{ book("led") }}.

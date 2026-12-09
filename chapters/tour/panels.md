@@ -4,7 +4,7 @@ screen work the same way, so you only learn it once. This page explains it. Othe
 rows to pick and what to set them to.
 
 ::: {.callout .jargon}
-A **panel** is the menu that opens with {{ key("MENU") }} on a screen, such as the oscilloscope or the
+A **panel** is the menu that opens with a short press of {{ key("MENU") }} on a screen, such as the oscilloscope or the
 multimeter. **Settings** is the menu for the whole instrument. You open it by holding
 {{ key("MENU") }}.
 :::
@@ -80,8 +80,8 @@ works like {{ key("F4") }}.
 Brightness is a number in Settings, so it shows most of the rules above.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Settings", "Display") }} and press {{ key("MENU") }} to open it.
-3. Choose Brightness and press {{ key("MENU") }} to start changing it.
+2. Choose {{ menu("Settings", "Display") }} and press {{ key("MENU") }} (a short press) to open it.
+3. Choose Brightness and press {{ key("MENU") }} (a short press) to start changing it.
 4. Press {{ key("←") }} or {{ key("→") }} to step the value. The screen gets darker or brighter as you
    step.
 5. Press {{ key("MENU") }} to keep the value. Or press {{ key("F4") }}, and the screen goes back to

@@ -14,7 +14,7 @@ line or nothing you can count. Press {{ key("AUTO") }}, a tap or a hold as the A
 The {{ key("AUTO") }} key works in one of two ways, and the setting decides which one.
 
 1. Hold {{ key("MENU") }} for about a second to open Settings.
-2. Choose {{ menu("Settings", "Display", "Scope shortcuts", "AUTO key") }} and press {{ key("MENU") }}.
+2. Choose {{ menu("Settings", "Display", "Scope shortcuts", "AUTO key") }} and press {{ key("MENU") }} (a short press).
 3. Read the list. It shows {{ says("Quick: tap setup") }} and {{ says("Classic: hold setup") }}, and marks
    the current choice with <. {{ says("Quick: tap setup") }} is the default.
 4. Press {{ key("F4") }} to go back.
@@ -75,7 +75,8 @@ time per division by hand also cancels it.
 
 ::: {.callout .try}
 Press {{ key("AUTO") }} the way the AUTO key setting says (a tap on Quick, a two-second hold on Classic: see
-{{ ref("scope-first/auto-setup", "Check the AUTO key setting") }}) and write down the two numbers on the first card. If the F1 card is not lit, press
-{{ key("F1") }} once. Then change the volts per division with {{ key("↑") }} or {{ key("↓") }}. Press {{ key("AUTO") }} again: a tap cancels a run on either setting. Do the
-numbers come back to the same values? Try it on a steady signal, then on a flat line, and compare.
+{{ ref("scope-first/auto-setup", "Check the AUTO key setting") }}). Wait until the run has finished, and write down the two
+numbers on the first card. If the F1 card is not lit, press {{ key("F1") }} once. Then change the volts per division with
+{{ key("↑") }} or {{ key("↓") }}: that cancels a run still in progress, so the comparison needs a fresh run. Run Auto Setup
+again the same way (a tap on Quick, a two-second hold on Classic). Do the numbers come back to the same values? Try it on a steady signal, then on a flat line, and compare.
 :::

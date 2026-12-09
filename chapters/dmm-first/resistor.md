@@ -50,7 +50,7 @@ The meter reads everything that is connected between its two probes at the same 
 still soldered or wired into a board shares the path with the rest of that circuit, so the number you see
 is not the resistor's own value. Lift one end of the part out of the circuit, or take it out completely,
 before you measure. Before you lift it, disconnect the supply and check with DC volts that its points read close to 0 V, as in
-the note at the top of this page.
+the safety note of {{ ref("dmm-first/resistor#supply", "Measure a resistor") }}.
 
 ### Keep your fingers off the tips
 
