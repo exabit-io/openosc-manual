@@ -79,4 +79,8 @@ figures:
   comparator-levels: {alt: "The output against the wiper's voltage, 0 V to 2.5 V: high below the falling level of about 1.61 V, low above the rising level of 1.73 V to 1.77 V, keeping what it had in the gap between; a dashed line marks the reference at 1.67 V."}
   feedback-loop: {alt: "An op-amp: the signal goes to its plus input; a 100 kΩ resistor joins its output back to its minus input, and a 10 kΩ resistor joins the minus input to the common."}
   attenuator: {alt: "Two drawings. Left: the 9 V battery across a 1 MΩ resistor over a 100 kΩ resistor, the output taken where they meet. Right: the probe tip through a resistor inside the probe to the instrument's input, which goes to the common through its own resistance, so that the input sees a tenth; no values."}
+  rc-clock: {alt: "The capacitor's voltage over two periods: it rises along a curve from the lower level to the upper, then falls along a curve back to the lower, and again; the two levels dashed."}
+  timer-astable-wave: {alt: "Two traces on one time axis. Above: the capacitor's voltage between a third and two thirds of the supply, rising and falling along curves. Below: the output, high while the capacitor rises and low while it falls."}
+  gate-count: {alt: "A square wave with a dashed box over part of it, the gate; dots mark each rising edge inside the box, the edges the counter counts."}
+  ne555-block: {alt: "Our block drawing of the 555's inside: three equal resistors from VCC to GND, their two joints at two thirds and a third; two comparators, one taking THRES against two thirds and one TRIG against a third; both feed a latch, which RESET can clear; the latch drives the output stage to OUT and the discharge transistor to DISCH; CONT is the two-thirds joint."}
 

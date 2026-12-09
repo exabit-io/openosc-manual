@@ -1579,6 +1579,123 @@ def attenuator(ex):
     return _schematic(build)[0]
 
 
+def rc_clock(ex):
+    """time/rc-clock: practice/relaxation's capacitor between its two levels over two periods, worked from the kit's
+    values: rising towards the output's high level from the lower level to the upper, falling towards the common."""
+    parts = _parts_values()
+    vs, drop = parts["bt-9v"]["value"], parts["u-opamp"]["high_drop"]
+    r, c = parts["r-100k"]["value"], parts["c-10n"]["value"]
+    top = vs - drop
+    upper, lower = (vs + top) / 3, vs / 3
+    rise = r * c * math.log((top - lower) / (top - upper)); fall = r * c * math.log(upper / lower)
+    period = rise + fall
+    w, h, left, top_, pw, ph = 600, 280, 70, 30, 500, 190
+    span = 2 * period
+    body = _plot_axes(left, top_, pw, ph, span, 0, 9, 0.5e-3, 3, "s", "V")
+    Y = lambda v: top_ + ph * (1 - v / 9)
+    pts = []
+    for i in range(0, 601):
+        tt = span * i / 600; ph_ = tt % period
+        v = top - (top - lower) * math.exp(-ph_ / (r * c)) if ph_ < rise else upper * math.exp(-(ph_ - rise) / (r * c))
+        pts.append((left + pw * tt / span, Y(v)))
+    body.append(path(pts, BLUE, 2.2))
+    for lv, name in ((upper, "upper level"), (lower, "lower level")):
+        body += [line(left, Y(lv), left + pw, Y(lv), MUTED, 1, "4 3"), text(left + pw + 4, Y(lv) + 4, name, size=9, anchor="start", fill=MUTED)]
+    xr = left + pw * rise / span
+    body += [text(left + pw * rise / span / 2, Y(lower) + 16, "rise", size=10), text(xr + pw * fall / span / 2, Y(lower) + 16, "fall", size=10)]
+    body.append(text(left + pw / 2, h - 6, "time", size=10.5))
+    body.append(vertical(18, top_ + ph / 2, "the capacitor"))
+    body.append(text(w / 2, 16, "worked from the kit's values, not measured", size=10, fill=MUTED))
+    return frame(w + 60, h, body)
+
+
+def timer_astable_wave(ex):
+    """time/timer: practice/timer-astable's capacitor between a third and two thirds of the supply, and the output, high
+    while the capacitor charges through both resistors and low while it empties through one; from the kit's values."""
+    parts = _parts_values()
+    vs = parts["bt-9v"]["value"]
+    a, b, c = parts["r-10k"]["value"], parts["r-47k"]["value"], parts["c-10n"]["value"]
+    th, tl = 0.693 * (a + b) * c, 0.693 * b * c
+    period = th + tl
+    w, h, left, top_, pw = 600, 330, 70, 30, 500
+    span = 2 * period
+    ph1, gap, ph2 = 170, 30, 70
+    Y1 = lambda v: top_ + ph1 * (1 - v / vs)
+    Y2 = lambda v: top_ + ph1 + gap + ph2 * (1 - v / vs)
+    body = _plot_axes(left, top_, pw, ph1, span, 0, vs, 250e-6, 3, "s", "V")
+    pts, out = [], []
+    for i in range(0, 801):
+        tt = span * i / 800; ph_ = tt % period
+        if ph_ < th:
+            v = vs - (vs - vs / 3) * math.exp(-ph_ / ((a + b) * c)); o = vs - 1.7
+        else:
+            v = (2 * vs / 3) * math.exp(-(ph_ - th) / (b * c)); o = 0.0
+        x = left + pw * tt / span
+        pts.append((x, Y1(v))); out.append((x, Y2(o)))
+    body += [path(pts, BLUE, 2.2), path(out, RED, 2.2)]
+    body += [line(left, top_ + ph1 + gap + ph2, left + pw, top_ + ph1 + gap + ph2), line(left, top_ + ph1 + gap, left, top_ + ph1 + gap + ph2)]
+    for frac, name in ((2 / 3, "two thirds"), (1 / 3, "a third")):
+        body += [line(left, Y1(frac * vs), left + pw, Y1(frac * vs), MUTED, 1, "4 3"), text(left + pw + 4, Y1(frac * vs) + 4, name, size=9, anchor="start", fill=MUTED)]
+    body += [text(left + 8, Y1(vs) + 14, "the capacitor", size=10, anchor="start", fill=BLUE),
+             text(left + 8, Y2(vs) - 4, "the output", size=10, anchor="start", fill=RED)]
+    body.append(text(left + pw / 2, h - 6, "time (the axis is the capacitor's)", size=10.5))
+    body.append(text(w / 2, 16, "worked from the kit's values and the sheet's equations, not measured", size=10, fill=MUTED))
+    return frame(w + 60, h, body)
+
+
+def gate_count(ex):
+    """time/counting: a counter counts a signal's rising edges inside a gate. Drawn with fewer edges than the example's
+    count, which the labels give from ex gate-count."""
+    q = ex["gate-count"]
+    w, h, left, pw = 620, 220, 40, 540
+    body = []
+    n = 14
+    y0, y1 = 140, 100
+    pts = [(left, y0)]
+    for k in range(n):
+        x = left + pw * k / n
+        pts += [(x, y0), (x, y1), (x + pw / n / 2, y1), (x + pw / n / 2, y0)]
+    pts.append((left + pw, y0))
+    body.append(path(pts, BLUE, 2))
+    g0, g1 = left + pw * 2 / n - 6, left + pw * 12 / n - 6
+    body += [f'<rect x="{g0:.1f}" y="70" width="{g1 - g0:.1f}" height="90" fill="{BLUE}" fill-opacity="0.06" stroke="{INK}" stroke-dasharray="5 3"/>',
+             text((g0 + g1) / 2, 62, f"the gate: {q['gate']}", size=10.5)]
+    for k in range(2, 12):
+        x = left + pw * k / n
+        body.append(f'<circle cx="{x:.1f}" cy="{y1 - 8}" r="2.5" fill="{RED}"/>')
+    body += [text((g0 + g1) / 2, 185, f"a {q['frequency']} signal: {q['edges']} rising edges counted in {q['gate']}, so the count steps by {q['step']}", size=10, fill=RED),
+             text(w / 2, 22, "drawn with fewer edges than it counts", size=10, fill=MUTED)]
+    return frame(w, h, body)
+
+
+def ne555_block(ex):
+    """time/timer: our block drawing of what the NE555's sheet says is inside it (ds-ne555 block): a divider of three
+    equal resistors, two comparators, a latch, the output stage and the discharge transistor. Pins by name."""
+    w, h = 680, 330
+    body = []
+    def box(x, y, bw, bh, label, fill="#eef3f8"):
+        return [f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="5" fill="{fill}" stroke="{INK}"/>', text(x + bw / 2, y + bh / 2 + 4, label, size=10)]
+    body += [f'<rect x="20" y="20" width="600" height="290" rx="8" fill="none" stroke="{RULE}" stroke-width="1.5"/>']
+    # divider
+    for k in range(3):
+        y = 60 + k * 70
+        body += [f'<rect x="60" y="{y}" width="16" height="40" fill="none" stroke="{INK}"/>', line(68, y + 40, 68, y + 70)]
+    body += [line(68, 40, 68, 60), text(68, 34, "VCC", size=9.5), line(68, 270, 68, 290), text(68, 302, "GND", size=9.5),
+             text(84, 104, "2/3", size=9, anchor="start", fill=MUTED), text(84, 194, "1/3", size=9, anchor="start", fill=MUTED)]
+    # comparators
+    body += box(150, 85, 110, 50, "comparator") + box(150, 175, 110, 50, "comparator")
+    body += [line(68, 110, 150, 110), line(68, 200, 150, 200), text(130, 104, "", size=1)]
+    body += [line(110, 95, 150, 95), line(110, 95, 110, 50), text(110, 44, "THRES", size=9.5), line(110, 215, 150, 215), line(110, 215, 110, 275), text(110, 288, "TRIG", size=9.5)]
+    body += [line(68, 110, 34, 110), text(26, 126, "CONT", size=9, anchor="start")]
+    # latch, output, discharge
+    body += box(320, 130, 90, 60, "latch") + box(470, 90, 110, 44, "output stage") + box(470, 190, 110, 44, "discharge")
+    body += [line(260, 110, 320, 145), line(260, 200, 320, 175), line(410, 150, 470, 112), line(410, 170, 470, 212),
+             line(580, 112, 610, 112), text(612, 116, "OUT", size=9.5, anchor="start"), line(580, 212, 610, 212), text(612, 216, "DISCH", size=9.5, anchor="start"),
+             line(365, 130, 365, 60), text(365, 52, "RESET", size=9.5)]
+    body.append(text(w / 2, 324, "our drawing of what the sheet says is inside (not the maker's figure)", size=9.5, fill=MUTED))
+    return frame(w, h + 6, body)
+
+
 def chip_cutaway(ex):
     w, h = 600, 230
     body = [f'<rect x="150" y="50" width="300" height="130" rx="8" fill="#2b2b2b" stroke="{INK}" stroke-width="1.2"/>',
@@ -1720,7 +1837,8 @@ DRAWINGS.update({
     "pin-count": pin_count, "clip-lead-tip": clip_lead_tip, "coil-switch": coil_switch, "coil-switch-trace": coil_switch_trace,
     "cc-cv": cc_cv, "gain-waves": gain_waves, "coil-step": coil_step, "coil-step-trace": coil_step_trace,
     "converter-buck": converter_buck, "converter-boost": converter_boost, "rail-load": rail_load, "reverse-diode": reverse_diode,
-    "comparator-levels": comparator_levels, "feedback-loop": feedback_loop, "attenuator": attenuator, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
+    "comparator-levels": comparator_levels, "feedback-loop": feedback_loop, "attenuator": attenuator,
+    "rc-clock": rc_clock, "timer-astable-wave": timer_astable_wave, "gate-count": gate_count, "ne555-block": ne555_block, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
 })
 
 
