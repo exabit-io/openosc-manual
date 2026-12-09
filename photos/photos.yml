@@ -135,7 +135,7 @@ inside-cell-holder:
   marks:
     - {n: 1, at: [43.0, 69.0]}     # the spring, against the cell's minus end
     - {n: 2, at: [45.0, 9.0]}      # the cell's plus end
-    - {n: 3, at: [42.0, 34.0]}     # the print on the sleeve
+    - {n: 3, at: [49.0, 34.0]}     # beside the print on the sleeve (at 42 it covered part of the print)
 inside-fuse-places:
   file: inside/fuse-places.jpg
   board: zt706s

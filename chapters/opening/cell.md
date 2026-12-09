@@ -22,7 +22,9 @@ The manufacturer's manual says to replace the battery with "the same model of 18
 not name a model. The print on the old cell's sleeve is the only description of that model this manual has: read it
 before you take the cell out. Hold the new cell next to the old one as well: the same length, the same diameter.
 
-{#! FIGURE: cell-holder !#}
+{{ photo("inside-cell-holder", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", with the back off: the cell in its holder, with the meter jacks below it. Numbers 1 to 3 are explained below the picture.") }}
+
+In this picture, mark 1 is the spring at the end of the holder nearest the meter jacks, with the minus end of the cell against it. Mark 2 is the plus end of the cell, at the other end of the holder. Mark 3 is the print on the sleeve.
 
 ### Which way round
 

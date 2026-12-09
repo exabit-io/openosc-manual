@@ -30,7 +30,9 @@ Where each fuse sits was traced on the photographs, from the copper between the 
 confirmed it. Do not go by the place: go by the marking on the fuse you take out.
 {% endif +%}
 
-{#! FIGURE: fuse-places !#}
+{{ photo("inside-fuse-places", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", the jack end of the board seen from the back." ~ ("" if board.inside.fuses.place_checked else " Which fuse is which was traced on photographs and is not confirmed.") ~ " Numbers 1 to 4 are explained below the picture.") }}
+
+In this picture, mark 1 is the fuse that lies along the bottom edge, and mark 2 is the fuse that stands along the right edge. Mark 3 is the jack that the board prints mAuA (the case says mA), and mark 4 is the jack that the board prints 10A. The marking on each fuse cannot be read at this size.
 
 ### What is not known
 
