@@ -19,7 +19,7 @@ The names and the holes are in two boxes, and nothing on the board pairs them. B
 
 ### Which hole is ground
 
-**Ground** is the point that voltages are measured from. Here it is the minus of the cell.
+**Ground** is the point that voltages on a board are measured from. On a board that runs from one cell it is usually the cell's minus; on ours, the readings below are what would confirm it.
 
 {% if m.ground_hole is not none %}
 On ours, hole {{ m.ground_hole }} from the top is joined to it{% if m.ground_hole == 4 %}, the hole that the order of the print gives to GND{% else %}, which is not the hole that the order of the print gives to GND{% endif %}.
@@ -45,7 +45,7 @@ It {{ "beeped" if m.spring_to_com_tab else "did not beep" }} to the tab of the C
 
 ### Which hole is which
 
-The print gives names, not a measurement. Two sets of readings tell the three holes that are not ground apart. Take both with the black tip on the ground hole, by the method of {{ ref("opening/live", "Measure on the open board while it runs") }}. For the first, switch the instrument on, open {{ menu("Settings", "Wireless Module") }} and choose {{ says("Power") }}, the row of the panel and not the red key, with no module fitted. The link starts, gets no answer and gives up with {{ says("No reply") }}. When it closes, it sets the processor's lead PA13 to a pull-up and PA14 to a pull-down (the firmware's own settings, which we read in its source). Read the three holes then. For the second set, switch the instrument off, with the cell in, and read them again.
+The print gives names, not a measurement. Two sets of readings tell the three holes that are not ground apart. Take both with the black tip on the ground hole, by the method of {{ ref("opening/live", "Measure on the open board while it runs") }}: nothing in the jacks or the sockets, no USB cable, one sleeved tip, the cell in last. For the first, switch the instrument on, open {{ menu("Settings", "Wireless Module") }} and choose {{ says("Power") }}, the row of the panel and not the red key, with no module fitted. The link starts, gets no answer and gives up with {{ says("No reply") }}. When it closes, it sets the processor's lead PA13 to a pull-up and PA14 to a pull-down (the firmware's own settings, which we read in its source). Read the three holes then. For the second set, switch the instrument off, with the cell in, and read them again.
 
 ::: {.callout .jargon}
 A **pull-up** is a weak connection from a lead to the supply, and a **pull-down** one to ground. Each holds a lead at a known level, high or low, while nothing else drives it.
