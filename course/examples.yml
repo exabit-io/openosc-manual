@@ -18,6 +18,7 @@ examples:
   tol-1u:       {kind: tolerance, parts: {X: c-1u}, tolerance: 0.2, unit: F}
 
   coil-kit:     {kind: part, parts: {X: l-1m}, unit: H}
+  pot-kit:      {kind: part, parts: {X: rv-10k}, unit: Ω}
   # parts/resistor-codes and parts/capacitor-codes: the kit's three resistors by their bands, and printed codes.
   bands-1k:     {kind: colour_code, parts: {R: r-1k}}
   bands-10k:    {kind: colour_code, parts: {R: r-10k}}
