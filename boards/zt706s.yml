@@ -125,6 +125,23 @@ observed:
     run_mode: "280 MHz"                          # the list: "CPU 200 MHz  ADC 100", "CPU 280 MHz  ADC 140", "CPU 360 MHz  ADC 90"
     interleave_ch1: "Auto, waits: 10/25 ns"      # the list: "Off", "On: CH1 alone", "Auto: factory rules"
     record_memory: "64K total points"
+  # The owner, 2026-12-09, one ZT-706S that its About page gives as OpenOSC 0.23.19: screenshots that the
+  # instrument saved itself (hold HOLD), read off its drive. Seen once each.
+  on_firmware: "0.23.19"                         # Settings > Device > About, first line: "OpenOSC 0.23.19"
+  generator_screen:
+    card_lit_when_opened: "Frequency"            # the card above F2, after switching on and holding MODE; nothing else pressed
+    preview_line: "Amplitude 3.0 V, module nominal"
+  interleave_auto:                               # Settings > Device > Performance, the row Interleave CH1
+    run_mode: "280 MHz"
+    row: "Auto, active"                          # channel 1 alone at 10 ns per division
+  ac_volts_leads_open:                           # AC volts, both leads in their jacks, tips touching nothing
+    reading: "a few millivolts"                  # 0.0079 V on the screenshot
+    word_after_ac: "RMS"
+    frequency_line: "0.000 Hz"                   # under the digits, at the left
+    dbm_line: "-29.04 dBm @50Ω"                  # under the digits, at the right
+    range: "AUTO 6.6 V"
+  measurement_list:                              # the multimeter's MENU panel: a short press of MENU; a long press opens Settings
+    owner_did_not_find: "Session log"            # it is the 15th of 19 rows, on the fourth page of the list
   interleave_offset_page:
     offset: "-1.0 codes"
     in_force: "-1.0 codes"

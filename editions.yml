@@ -9,6 +9,14 @@
 # `date` is empty until the edition is published: the tag v<version> publishes it (DESIGN.md, "Publishing an
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
+- version: 0.23.19-4
+  date:
+  changes:
+    - An erratum to 0.23.19-3, after an outside review of the published edition.
+    - "Corrected: the explanation of a wave's DC offset in the generator chapter was right for the sine it showed and wrong as a rule. The DC part of a wave is its average over a whole cycle."
+    - "Corrected: in several practice sections a source was connected before the wiring was finished, or the meter's function was changed with the leads still on the circuit."
+    - References that name a subsection now lead to it, not to the page before; web addresses are links.
+    - Three things were seen on a ZT-706S running OpenOSC 0.23.19 and are now written as seen (the generator screen as it opens, interleave on Auto, AC volts with the leads open).
 - version: 0.23.19-3
   date: 2026-12-09
   changes:
