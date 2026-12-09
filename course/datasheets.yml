@@ -173,7 +173,8 @@ datasheets:
       vi_range:  {text: "7 V to 20 V", page: 3, condition: "the input range of the output-voltage row"}
       dropout:   {text: "1.7 V typical", page: 3, condition: "25 °C"}
       dropout_rule: {text: "typically 2.0 V above the output, even at the low point of the input ripple", page: 2, condition: "the sheet's note under its standard application"}
-      iib:       {text: "3.8 mA typical, 6.0 mA at most", page: 3, condition: "25 °C, the input bias current (the part's own current to ground)"}
+      iib:       {text: "3.8 mA typical, 6.0 mA at most", page: 3, condition: "25 °C"}
+      reference: {text: "a Zener diode (Z1) as the reference", page: 1, condition: "the representative schematic, Figure 1"}
       load_reg:  {text: "5.0 mV typical, 30 mV at most", page: 3, condition: "25 °C, 1 mA to 40 mA"}
       io:        {text: "100 mA", page: 1, condition: "the regulated supply the series is made for"}
       protection: {text: "internal short-circuit current limiting and thermal overload protection", page: 1, condition: "the sheet's features"}

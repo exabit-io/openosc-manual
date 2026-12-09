@@ -273,11 +273,15 @@ def fet_switch(v, entry):
 
 def regulator_loop(v, entry):
     """The 78L05 from the 9 V battery, with a light and a heavy load resistor on its output. vo is the sheet's typical
-    output and rthja its junction-to-ambient figure (ds-mc78l05a); the rise is above the room's temperature."""
+    output, iq its typical bias current to ground and rthja its junction-to-ambient figure (ds-mc78l05a). All the
+    energy that does not reach the load is heat in the part: (input − output) × load current, plus input × its own
+    current. The rise is above the room's temperature."""
     vo, i_l, i_h = entry["vo"], entry["vo"] / v["L"], entry["vo"] / v["H"]
-    heat = (v["V"] - vo) * i_h
+    drop_heat, bias_heat = (v["V"] - vo) * i_h, v["V"] * entry["iq"]
+    heat = drop_heat + bias_heat
     return {"volts": eng(v["V"], "V"), "vo": eng(vo, "V"), "light_ohms": eng(v["L"], "Ω"), "heavy_ohms": eng(v["H"], "Ω"),
             "light_current": eng(i_l, "A"), "heavy_current": eng(i_h, "A"), "heavy_power": eng(vo * i_h, "W"),
+            "iq": eng(entry["iq"], "A"), "drop_heat": eng(drop_heat, "W"), "bias_heat": eng(bias_heat, "W"),
             "reg_heat": eng(heat, "W"), "reg_rise": f"{entry['rthja'] * heat:.0f} °C"}
 
 
