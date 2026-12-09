@@ -11,7 +11,7 @@ probe.
 probe. You also need it when a voltage reading looks ten times too big or too small.
 
 ::: {.callout .safety}
-Keep your fingers behind the safety collar on the probe body. Do not touch the metal parts on the top of the probe
+Keep your fingers behind the protective collar on the probe body. Do not touch the metal parts on the top of the probe
 when it is connected to a high-voltage source.
 The limits for the probe are in {{ ref("safety/limits", "What the inputs can take") }}.
 :::

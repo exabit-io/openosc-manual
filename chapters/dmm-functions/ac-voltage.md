@@ -9,7 +9,7 @@ written on its label. Do not start with the mains.
 ::: {.callout .safety}
 Do not measure mains, or anything connected to mains. This manual teaches you on low-voltage sources only. Read
 {{ ref("safety/mains", "Mains electricity") }} and {{ ref("safety/limits", "What the inputs can take") }} before you
-connect the leads to anything. Keep your fingers behind the protective shield of the test probe.
+connect the leads to anything. Keep your fingers behind the protective collar of the test probe.
 :::
 
 ### When you would use it

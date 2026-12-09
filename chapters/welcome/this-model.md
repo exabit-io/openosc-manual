@@ -34,10 +34,10 @@ The module itself is described in {{ ref("settings/wireless-module", "Wireless M
 ### What the OpenOSC maintainer tested
 
 The maintainer's release note for v{{ version }} says: "Tested on a ZT703S with ESP32-C3 and ran offline checks for both
-models." That is the project's own check of the release. It is separate from anything this manual's authors did.
+models." That is the project's own check of the release. It is separate from anything we did.
 
 {% if board.observed is defined %}
-### What this manual's authors saw on one ZT-706S
+### What we saw on one ZT-706S
 
 These are readings from one ZT-706S, taken as described in each row. They are not a specification, and the notice at the
 front of this manual says what was checked in general.

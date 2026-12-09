@@ -45,7 +45,7 @@ it is based on.
    page *{{ board.factory.downloads_title }}*, <{{ board.factory.downloads }}>, in the row
    **{{ board.factory.row }}**. The site may change.
 {% if not board.factory.firmware_listed %}
-   The people who wrote this manual saw that row but did not open it, so they cannot say whether the file is there.
+   We saw that row but did not open it, so we cannot say whether the file is there.
 {% endif %}
    You need the file only to go back, but it is wise to have it before you change anything. See
    {{ ref("install/back-to-stock", "Going back to the factory firmware") }}.

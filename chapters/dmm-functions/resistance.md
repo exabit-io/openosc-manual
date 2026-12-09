@@ -62,7 +62,7 @@ If there is no valid reading to take as the reference, the meter refuses and say
 
 - **A reading that is too low.** Something else is connected to the part, or the part is not out of its circuit. See
   {{ ref("dmm-first/resistor", "Measure a resistor") }}.
-- **A reading that changes when you touch the part.** Your fingers are in the path. Hold the probes by their handles, with your fingers behind the collars, and touch only the tips to the part.
+- **A reading that changes when you touch the part.** Your fingers are in the path. Hold the probes by their handles, with your fingers behind the protective collars, and touch only the tips to the part.
 - **{{ says("OL") }} on the screen.** The part is open, the probes touch nothing, or the value is larger than the meter
   can show in the range it is on. A broken wire usually shows this.
 - **A reading in the wrong unit.** Check the unit at the top right. It is not a fault; the meter changes the unit as the

@@ -3,7 +3,7 @@ The OpenOSC documentation says you can return to the manufacturer's firmware at 
 replaces only the program part of the instrument. It never changes the factory bootloader, which runs
 before OpenOSC every time you switch on and still takes the manufacturer's updates.
 {% if board.id == "zt706s" %}
-The people who wrote this manual found no report of anyone going back on a {{ board.label }}.
+We found no report of anyone going back on a {{ board.label }}.
 {% endif %}
 
 ### Go back
@@ -14,7 +14,7 @@ The people who wrote this manual found no report of anyone going back on a {{ bo
 {% if board.factory.firmware_listed %}
    When it was checked, that row held a file ending in `.ZTK`.
 {% else %}
-   The people who wrote this manual saw that row but did not open it, so they cannot say whether the file is there.
+   We saw that row but did not open it, so we cannot say whether the file is there.
 {% endif %}
 2. Switch the instrument off. Hold {{ key("F1") }} while switching it on, and release it when the
    screen shows {{ says("USB: Disk Driver") }}, as in
