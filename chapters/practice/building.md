@@ -70,6 +70,11 @@ Use the two hook-clip leads: one from the signal terminal to the circuit, and on
 row. Only the hook is known to fit a terminal, so hook each lead on its terminal. Once a lead is on the signal terminal,
 put channel 1's hook on the circuit's input instead: the point marked GEN, not the terminal.
 
+The ground lead goes on with the rest of the wiring. The signal lead goes on the point marked GEN last of all: after
+every part, wire, probe and clip, after the check against the drawing, and after the battery or the power bank. That
+holds while the generator's output reads {{ says("Off") }} too: while the output is off, the signal terminal carries a
+1 kHz square, as step 1 of "Stay safe while you build" below says.
+
 {% if board.observed is defined and board.observed.generator_sine is defined %}
 Look at channel 1 first. On this model the wave runs from {{ board.observed.generator_sine.lowest }} up to about the
 amplitude you set, {{ board.observed.generator_sine.setting }}. One instrument read it as
@@ -86,8 +91,8 @@ Connect nothing else to the generator's output, ever.
 breadboard, across the centre gap, with its pins in the rows. An Uno does not fit a breadboard, so it stands beside it,
 and you reach its pins with jumper wires from its sockets. Either way, run it from a USB power bank while you measure,
 not from a computer. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} before you connect a
-computer to anything here. The sketches in {{ ref("practice/sketches", "The sketches") }} have not yet been run on
-either board.
+computer to anything here. The sketches in {{ ref("practice/sketches", "The sketches") }} were compiled for both boards
+and uploaded to an {{ sketch_test.run_on }}. That section says what was seen on the board, and what was not.
 
 ### Stay safe while you build
 
@@ -104,16 +109,19 @@ wire, or test a circuit that has been powered with continuity, resistance, diode
    from the power bank or the computer, and unclip the generator's signal lead from the circuit. Switching the
    generator's output off is not enough. While the output is off, the instrument puts a 1 kHz square on the signal
    terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
-2. Select DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Hold the probes across each capacitor in
-   the circuit, the red one on the leg marked + if it has one, and then across the supply rails. Each reading must
-   be close to 0 V.
+2. If the oscilloscope is showing, press {{ key("MODE") }} for the meter. With both meter leads in the air, select DC
+   volts and check it as in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Hold the meter leads across
+   each capacitor in the circuit, the red one on the leg marked + if it has one, and then across the supply rails. Each
+   reading must be close to 0 V.
 3. If a reading is not close to 0 V, wait a minute and measure again. Where a circuit's own steps tell you to hold a
    resistor across a capacitor, do that, for the time they give, and measure again. If it still does not read close
    to 0 V, change nothing: check that every supply is really off, and stop if you cannot find why.
-4. Only now change the part or the wire, or select continuity, resistance, diode or capacitance.
-5. When you have finished, check the circuit against the drawing, connect the supply last as in step 6 of "Build it"
-   below, and repeat the measurement that sent you here. If it was on the oscilloscope, lift the meter leads and press
-   {{ key("MODE") }} to go back to the scope first.
+4. Lift both meter leads. Only now change the part or the wire, or select continuity, resistance, diode or
+   capacitance.
+5. When you have finished, put every part back with the supplies still off, lift the meter leads, and check the
+   circuit against the drawing. Then connect the supplies as in steps 6 to 8 of "Build it" below: the battery or the
+   power bank, and the generator's signal lead last. Repeat the measurement that sent you here. If it was on the
+   oscilloscope, lift the meter leads and press {{ key("MODE") }} to go back to the scope first.
 
 ### Before each circuit
 
@@ -134,26 +142,35 @@ steps say otherwise:
 2. Put in the parts as the drawing shows. Push each leg all the way in: a leg that is only half in can look connected
    and is not.
 3. Put the wires in one at a time, and check each against the drawing.
-4. Join the ground row. Put the generator's ground and the probes' ground clips on it.
-5. Check every wire against the drawing once more.
-6. {{ place("supply") }}Connect the supply last, and only the one the drawing shows. A battery: its red wire to the rail for +9 V, its black
-   wire to the ground row. The small computer board: its USB cable to the power bank. The generator: its signal lead to
-   the point marked GEN.
-7. With a battery, measure the +9 V rail: select DC volts as in {{ ref("dmm-first/battery#check", "Measure a battery") }},
-   black probe on the ground row, red probe on the rail. A battery is rarely exactly 9 V, so the reading is close to
-   nine volts, not equal to it. If the reading has a minus sign, disconnect the battery at once: its wires are the
-   wrong way round.
+4. Join the ground row. Put the generator's ground lead and the probes' ground clips on it, and each probe's hook on
+   the point the drawing marks for its channel. Leave the generator's signal lead off the circuit.
+5. Check every part, wire, probe and clip against the drawing once more. Nothing is wired after the next step: a
+   change after it starts again at "Stay safe while you build".
+6. {{ place("supply") }}Now connect the supplies, and only the ones the drawing shows. A battery: its red wire to the rail for +9 V, its
+   black wire to the ground row. The small computer board: its USB cable to the power bank.
+7. With a battery, measure the +9 V rail. If the oscilloscope is showing, press {{ key("MODE") }} for the meter. With
+   both meter leads in the air, select DC volts and check it as in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}. Then put the black lead on the ground row and the red lead
+   on the rail. A battery is rarely exactly 9 V, so the reading is close to nine volts, not equal to it. If the reading
+   has a minus sign, disconnect the battery at once: its wires are the wrong way round. Lift both leads when you have
+   the reading.
+8. Last, if the drawing shows the generator: clip its signal lead to the point marked GEN, as in "Connect the
+   generator" above.
 
 ### When it goes wrong
 
 - **Nothing happens, though every part is in.** The holes may not be joined the way the drawing assumes. Disconnect
   every supply and check for 0 V, as in "Stay safe while you build" above, then test the holes again with the
-  continuity function.
-- **The trace jumps, or looks noisy.** A ground clip is not on the ground row. Move it, and check again.
+  continuity function. Put right what you find with the supplies still off, then connect them again as in steps 5 to 8
+  of "Build it".
+- **The trace jumps, or looks noisy.** A ground clip may not be on the ground row. Disconnect every supply as in step 1
+  of "Stay safe while you build", move the clip to the ground row, and check it against the drawing. Then connect the
+  supplies again as in steps 6 to 8 of "Build it", and look again.
 - **A part is warm, or smells.** At once, disconnect every supply the drawing shows: take the battery's clip off,
   unplug the small computer board's USB cable, and unclip the generator's signal lead. Do not touch the warm part
   until it has cooled. Then check for 0 V as in "Stay safe while you build" above, and check that the battery is the
-  right way round and that every polarised part is turned as the drawing shows.
+  right way round and that every polarised part is turned as the drawing shows. Put right what you find with the
+  supplies still off, then connect them again as in steps 5 to 8 of "Build it".
 - **The reading is far from nine volts.** The battery is flat, or its clip is not pressed onto its wire ends.
 
 ::: {.callout .try}

@@ -26,7 +26,7 @@ left. The numbers run down the left side and back up the right side, so pin 8 fa
    chip's own switching from disturbing its supply.
 7. Clip the channel 1 probe to pin 3 and the channel 2 probe to pin 2. Clip both ground clips to the
    ground row.
-8. Connect the battery last: its red wire to the +9 V row, its black wire to the ground row.
+8. Check every wire against the drawing. Then connect the battery last: its red wire to the +9 V row, its black wire to the ground row.
 
 ### Measure it
 
@@ -71,23 +71,32 @@ channel 2 lines up with an edge of channel 1.
 
 ### Slow it down until you can see it
 
-1. Disconnect the battery. Select DC volts and check the three things in
-   {{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that C1 reads close to 0 V, as in
+1. Disconnect the battery. With both leads lifted, select DC volts and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the ground row first, then the red lead
+   to C1, and check that C1 reads close to 0 V, as in
    {{ ref("practice/building#safe", "Stay safe while you build") }}: the chip drains it, so no resistor is needed. Lift the meter leads and press {{ key("MODE") }} to go back to the scope before any part comes out.
 2. Swap C1 for the larger electrolytic capacitor from the variations in the parts list. This kind has a plus
    side and a minus side: the leg beside the stripe is minus and goes to ground.
 3. Put the resistor from the variations and the LED in a chain from pin 3 to ground. The LED's shorter leg goes to
    ground.
-4. Connect the battery. The LED now blinks: one cycle takes about {{ c.blink_period }}.
+4. Check the new parts and their wiring against the drawing, then connect the battery. The LED now blinks: one cycle takes about {{ c.blink_period }}.
 5. A signal this slow suits Roll mode, where the trace moves across the screen like a paper chart:
    see {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}.
 
 ### When it goes wrong
 
-- **Nothing on channel 1.** Check that the battery's clip is on. Then check pin 8 and pin 4 at +9 V and pin 1 at ground. Select DC volts and check the three things in
-  {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Then check that the chip is the right way round.
+- **Nothing on channel 1.** Check that the battery's clip is on. Then check pin 8 and pin 4 at +9 V and pin 1 at ground. With both leads lifted, select DC volts and check the three things in
+  {{ ref("dmm-first/battery#check", "Measure a battery") }} first, with the black lead on the ground row and the red lead on each pin in turn. Then check that the chip is the right way round.
 - **The output stays high or stays low.** Pin 6 and pin 2 are not joined, or C1 is not connected.
-- **The frequency is far off.** A resistor is the wrong value. With the battery disconnected, measure R1 and R2 out of the circuit: select resistance, check its symbol, unit and hint, and touch the tips together first to see a reading near zero. Then lift the leads, and press {{ key("MODE") }} to go back to the scope.
+- **The frequency is far off.** A resistor is the wrong value. Disconnect the battery. If the oscilloscope is showing, press
+  {{ key("MODE") }} for the meter. With both leads lifted, select DC
+  volts, check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the
+  ground row and then the red lead to C1, and check that C1 reads close to 0 V, as in
+  {{ ref("practice/building#safe", "Stay safe while you build") }}. Lift the leads, and take R1 and R2 out of the circuit. Measure
+  each with resistance: with both leads lifted, select resistance, check its symbol, unit and hint, connect the leads and touch
+  the tips together to see a reading near zero, then connect them across the resistor and read it, and lift the leads again.
+  Then reinstall both resistors with the battery still disconnected, check the wiring against the drawing, connect the battery
+  last, press {{ key("MODE") }} to go back to the scope, and measure the frequency again.
 - **The picture will not stand still.** The trigger is on channel 2 or its level is outside the signal.
 - **The chip gets warm.** At once, take the battery's clip off. Do not touch the chip until it has cooled. Then check for 0 V
   as in {{ ref("practice/building#safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction
@@ -95,12 +104,13 @@ channel 2 lines up with an edge of channel 1.
   against ground. If the chip warms again, take the battery's clip off at once, and stop.
 
 ::: {.callout .try}
-Disconnect the battery. Select DC volts and check the three things in
-{{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that C1 reads close to 0 V, as in
+Disconnect the battery. With both leads lifted, select DC volts and check the three things in
+{{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the ground row first, then the red lead to
+C1, and check that C1 reads close to 0 V, as in
 {{ ref("practice/building#safe", "Stay safe while you build") }}. Lift the meter leads and press {{ key("MODE") }} to go back to the scope. Then swap R2
-for a resistor ten times its value, from the same pack, and connect the battery last. Before you measure, say whether the high
+for a resistor ten times its value, from the same pack, check the wiring against the drawing, and connect the battery last. Before you measure, say whether the high
 time gets longer or shorter, and why. Then measure it and compare it with the high time above. To put the original R2 back, disconnect the battery, check
-that C1 reads close to 0 V as before, swap the resistor back, and connect the battery last.
+that C1 reads close to 0 V as before, swap the resistor back, check the wiring against the drawing, and connect the battery last.
 :::
 
 **Read more.** {{ book("timer-astable") }}.

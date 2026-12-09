@@ -125,12 +125,12 @@ shots:
     tool: screens
     screen: generator
     boards: [zt703s]
-    alt: The generator screen with the output off. The top left reads Off. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line DAC 600-3600, factory label 2.5V under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (Dedicated) and Output (Off). The Wave card is the one highlighted.
+    alt: The generator screen with the output off. The top left reads Off. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line DAC 600-3600, factory label 2.5V under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (Dedicated) and Output (Off). The Wave card is the one highlighted, because this picture was made on a computer with Wave selected.
   generator-screen-706:
     tool: screens
     screen: generator
     boards: [zt706s]
-    alt: The generator screen with the output off. The top left reads Off. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line Amplitude 3.0 V, module nominal under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (3.0 V) and Output (Off). The Wave card is the one highlighted.
+    alt: The generator screen with the output off. The top left reads Off. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line Amplitude 3.0 V, module nominal under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (3.0 V) and Output (Off). The Wave card is the one highlighted, because this picture was made on a computer with Wave selected.
   generator-wave-arbitrary-706:
     tool: screens
     screen: generator-wave-arbitrary

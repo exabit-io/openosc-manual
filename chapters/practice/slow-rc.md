@@ -34,13 +34,13 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
    turn: turned that way, it is always closed.
 5. Join the two sides of row C with a jumper wire, so that C1's minus leg, the battery's black wire, the black lead
    and the button all share one ground.
-6. Connect the battery last. Its red wire goes to row A, and its black wire to row C.
+6. Check every wire against the drawing. Then connect the battery last. Its red wire goes to row A, and its black wire to row C.
 
 ### Measure it
 
-1. Select DC volts, as in {{ ref("dmm-functions/dc-voltage", "DC voltage") }}, and check the three things in
-   {{ ref("dmm-first/battery#check", "Measure a battery") }} before the probes touch anything: the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. Plug the black lead into COM
-   and the red lead into VΩHz. Touch the red lead to row B and the black lead to row C.
+1. With both leads lifted, select DC volts, as in {{ ref("dmm-functions/dc-voltage", "DC voltage") }}, and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }} before the leads touch anything: the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. Plug the black lead into COM
+   and the red lead into VΩHz. Then connect the black lead to row C first, and the red lead to row B.
 2. Start the log, as in {{ ref("dmm-tools/logging", "Logging to a file") }}, and switch to the analog view, as in
    {{ ref("dmm-tools/analog", "The analog dial") }}, before you press the button. Push the two lead tips into rows B and
    C so that they stay there, and your hand is free for the button.
@@ -80,27 +80,34 @@ may end a little lower than the table, and it may arrive a little sooner.
 
 - **The reading does not climb, and stays near {{ c.pressed_voltage }}.** The button is turned a quarter turn, and so
   it is always closed. Disconnect the battery first, and check with DC volts that C1 reads close to 0 V, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then turn the button back a quarter turn, and connect the
-  battery last. Check the battery's wires too.
+  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then turn the button back a quarter turn, check the wiring against the
+  drawing, the battery's wires included, and connect the battery last.
 - **The reading starts near the battery's voltage.** C1 was not emptied. Press and hold the button for about a second,
   then release it to start the count.
 - **The reading settles low and arrives early on the oscilloscope.** The probe is on X1 and loads the junction. Set the
   probe to X10 and the channel to match.
 - **The reading is negative.** The leads are the wrong way round.
-- **The reading takes much longer than the table.** R1, between rows A and B, may be the wrong resistor. Disconnect the battery, take R1 out of the circuit, and check it
-  against the parts list with resistance: select it, check its symbol, unit and hint, and touch the tips together first to
-  see a reading near zero. Then lift the leads, select DC volts again, and check the three things in
-  {{ ref("dmm-first/battery#check", "Measure a battery") }} before you put R1 back and connect the battery last.
+- **The reading takes much longer than the table.** R1, between rows A and B, may be the wrong resistor. Disconnect the
+  battery, and hold the button for at least {{ c.drain_wait }} to empty C1. If the oscilloscope is showing, press
+  {{ key("MODE") }} for the meter. With both leads lifted, select DC volts, check the
+  three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to row C and then the red
+  lead to row B, and check that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+  Lift the leads, and take R1 out of the circuit. Check it against the parts list with resistance: with both leads lifted,
+  select it, check its symbol, unit and hint, connect the leads and touch the tips together to see a reading near zero, then
+  connect them across R1 and read it, and lift the leads again. Then put R1 back with the battery still disconnected, check the wiring against the drawing,
+  connect the battery last, and time the charge again.
 
 ::: {.callout .try}
-Replace **R1** with a smaller resistor from the resistor pack in the shopping list. First follow the steps in
+Replace **R1** with a smaller resistor from the resistor pack in the shopping list. If the oscilloscope is showing, press
+{{ key("MODE") }} for the meter first. Then follow the steps in
 {{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect the battery, hold the button for at least {{ c.drain_wait }}, which
-puts R2 across C1 and empties it. Then select DC volts and check the three things in
-{{ ref("dmm-first/battery#check", "Measure a battery") }}, and check that the reading is close to 0 V. Then lift the leads, change R1, and
-connect the battery last. Predict whether the reading reaches half the battery's voltage sooner or later, then clip the
+puts R2 across C1 and empties it. Then, with both leads lifted, select DC volts and check the three things in
+{{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to row C and then the red lead to row B, and
+check that the reading is close to 0 V. Then lift the leads, change R1, check the wiring against the drawing, and connect the
+battery last. Predict whether the reading reaches half the battery's voltage sooner or later, then clip the
 leads back to rows B and C and measure it. To put R1 back, do the same steps first: disconnect the battery, hold the button
-for at least {{ c.drain_wait }}, check with DC volts that the reading is close to 0 V, lift the leads, change R1 back, and
-connect the battery last.
+for at least {{ c.drain_wait }}, check with DC volts that the reading is close to 0 V, lift the leads, change R1 back, check the
+wiring against the drawing, and connect the battery last.
 :::
 
 **Read more.** {{ book("slow-rc") }}.

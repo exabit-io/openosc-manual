@@ -19,8 +19,9 @@ read their rows. A row that opens one of them is in its tree, and the panel behi
 
 ### Settings
 
-Hold {{ key("MENU") }} for about a second to open Settings. The {{ ref("settings", "Settings") }} chapter
-follows this tree row by row.
+Hold {{ key("MENU") }} for about a second, on the oscilloscope, the multimeter or the generator screen, to open
+Settings. In USB Remote the first hold leaves Remote; hold it again for Settings. The {{ ref("settings", "Settings") }}
+chapter follows this tree row by row.
 
 {{ settings_tree() }}
 
@@ -63,7 +64,9 @@ The Decoder panel. The rows after the first five depend on the protocol. See
 
 ### Multimeter
 
-{{ key("MENU") }} on the multimeter screen opens {{ says("MEASUREMENT") }}. The chapters
+A short press of {{ key("MENU") }} on the multimeter screen opens {{ says("MEASUREMENT") }}; a hold opens Settings
+instead. Its rows do not fit on one screen: press {{ key("↓") }} to go down, page by page, while {{ says("More ↓") }}
+shows at the foot. The rows below are in the order you meet them. The chapters
 {{ ref("dmm-tools", "Getting more from a reading") }} and
 {{ ref("dmm-functions", "Every multimeter function") }} explain the rows.
 

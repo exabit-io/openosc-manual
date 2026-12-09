@@ -6,7 +6,7 @@ those four keys do right now.
 | Key | Short press | Hold |
 | --- | --- | --- |
 | {{ key("MODE") }} | Switches between the oscilloscope and the multimeter. From the generator, returns to the oscilloscope. Closes an open panel. | Opens the generator from the oscilloscope or the multimeter. From the generator, opens the multimeter. |
-| {{ key("MENU") }} | Opens the panel of the current screen. In a panel or a menu, takes the selected row. | Opens Settings, after about 1 second. |
+| {{ key("MENU") }} | Opens the panel of the current screen. In a panel or a menu, takes the selected row. | From the oscilloscope, the multimeter or the generator: opens Settings, after about 1 second. In USB Remote, the first hold leaves Remote. |
 | {{ key("HOLD") }} | Oscilloscope: run or stop. Multimeter: hold the reading. Generator: output on or off (off can still leave the 1 kHz reference on the terminal). | Takes a screenshot of the screen, after about 1 second. |
 | {{ key("AUTO") }} | Oscilloscope, Quick mode: Auto Setup, or cancel it. Classic mode: reset the pan, or cancel. Multimeter: manual range, then the next range. | Held 2 seconds: Quick mode opens Zoom & Pan, Classic mode starts Auto Setup. Multimeter: auto range. |
 | {{ key("REL") }} and {{ key("POWER") }} | Oscilloscope: changes the measurements page. Multimeter: relative measurement on or off. | Hold the red key to switch the instrument off. The bar {{ says("Hold to power off") }} appears after half a second. The hold time is 1, 1.5 or 2 seconds. Let go before the bar appears and the key does its short-press job. Let go after it appears and nothing happens. |

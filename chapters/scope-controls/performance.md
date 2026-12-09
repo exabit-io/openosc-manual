@@ -36,8 +36,8 @@ ZT-706S, with the 280/140 profile chosen, the row read {{ says(board.observed.pe
 ### Change the profile
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Settings", "Device", "Performance", "Run mode") }} and press {{ key("MENU") }} to open the list.
-3. Choose the profile, and press {{ key("MENU") }} to keep it.
+2. Choose {{ menu("Settings", "Device", "Performance", "Run mode") }} and give {{ key("MENU") }} a short press to open the list.
+3. Choose the profile, and give {{ key("MENU") }} a short press to keep it.
 4. Press {{ key("F4") }} until you are back on the picture.
 
 The change takes effect at once and does not need a restart. Changing the profile keeps your Interleave CH1 setting and restarts
@@ -66,8 +66,8 @@ Interleave CH1 is a second way to get a faster sample rate on channel 1. It samp
 turn, so the rate doubles. It works only when channel 1 is the only channel on. Choosing Interleave does not switch channel 2 off for you.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Settings", "Device", "Performance", "Interleave CH1") }} and press {{ key("MENU") }} to open the list.
-3. Choose the setting, and press {{ key("MENU") }} to keep it. The choices are {{ says("Off") }},
+2. Choose {{ menu("Settings", "Device", "Performance", "Interleave CH1") }} and give {{ key("MENU") }} a short press to open the list.
+3. Choose the setting, and give {{ key("MENU") }} a short press to keep it. The choices are {{ says("Off") }},
    {{ says("On: CH1 alone") }} and the automatic setting.
 4. Press {{ key("F4") }} until you are back on the picture.
 

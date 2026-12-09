@@ -83,5 +83,5 @@ Questions go in the project's [Discussions](https://github.com/bve/OpenOSC/discu
 {% if corrections %}
 
 A mistake in this manual does not go to the project, whose author did not write it: report it at
-<{{ corrections }}>, with the edition ({{ edition }}) and the page.
+{{ corrections }}, with the edition ({{ edition }}) and the page.
 {% endif %}

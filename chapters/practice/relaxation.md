@@ -32,15 +32,15 @@ Pins 1, 2 and 3 are the first op-amp's output, minus input and plus input. Pins 
 7. Put **C2** across the battery: between the +9 V rail and the ground row, close to the chip.
 8. Clip the channel 1 probe to pin 1 and the channel 2 probe to the junction of R4 and C1, at pin 2. Clip both ground
    clips to the ground row.
-9. Connect the battery last: its red wire to the +9 V rail, its black wire to the ground row.
+9. Check every wire against the drawing. Then connect the battery last: its red wire to the +9 V rail, its black wire to the ground row.
 
 ### Measure it
 
 1. Turn both channels on. Set the channel 2 probe to X10 before you measure, as in
    {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. An X1 probe adds its own load to the capacitor's
-   node and changes the rate, so the frequency you read would be wrong. Then select DC volts and check the three things in
-   {{ ref("dmm-first/battery#check", "Measure a battery") }} before the probes touch the chip: pin 8 at the +9 V rail, pin 4 at
-   the ground row. Lift the meter leads and press {{ key("MODE") }} to go back to the scope. Then let Auto Setup find the picture:
+   node and changes the rate, so the frequency you read would be wrong. Then press {{ key("MODE") }} for the meter. With both leads lifted, select DC volts and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }} before the leads touch the chip: pin 8 at the +9 V rail, pin 4 at
+   the ground row. Connect the black lead to the ground row first, then the red lead to pin 8. Lift the meter leads and press {{ key("MODE") }} to go back to the scope. Then let Auto Setup find the picture:
    {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 2. Trigger on channel 1's rising edge, as in {{ ref("scope-trigger/edge", "The edge trigger") }}. Channel 1, the output,
    rises to about {{ c.top }} and falls to close to the ground row. The output is a square-like wave, and its edges slope
@@ -61,13 +61,13 @@ Pins 1, 2 and 3 are the first op-amp's output, minus input and plus input. Pins 
 
 - **The output sits at the top or the bottom and does not change.** The plus and minus inputs are swapped, pins 3 and 2.
   Or R4 does not reach pin 2, or C1 is not joined to the ground row. To change any wire, disconnect the battery first and check
-  with DC volts that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}; connect the
+  with DC volts that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}; check the wiring against the drawing, and connect the
   battery last.
 - **The wave is not square, and it looks noisy.** The unused op-amp floats. Disconnect the battery and check that C1 reads close to 0 V, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then make the connections of build step 6, and connect the battery last.
+  {{ ref("practice/building#safe", "Stay safe while you build") }}. Then make the connections of build step 6, check the wiring against the drawing, and connect the battery last.
 - **The frequency is far from {{ c.frequency }}.** The capacitor is the wrong one. Read the mark on C1 against the parts
-  list, and check the resistors too. A capacitor ten times larger makes the wave about ten times slower. To change C1, disconnect the battery and check that C1
-  reads close to 0 V first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then connect the battery last.
+  list, and check the resistors too: with the battery disconnected, take each out of the circuit, select resistance with both leads lifted, check its symbol, unit and hint, touch the tips together first, then read it, and lift the leads again. A capacitor ten times larger makes the wave about ten times slower. To change C1, disconnect the battery and check that C1
+  reads close to 0 V first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, check the wiring against the drawing, then connect the battery last.
 - **The trace changes when you touch the probe.** The channel 2 probe is on X1. Use X10, as in step 1.
 - **The chip gets warm.** At once, take the battery's clip off. Do not touch the chip until it has cooled. Then check for 0 V
   as in {{ ref("practice/building#safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction
