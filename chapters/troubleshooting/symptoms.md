@@ -14,7 +14,7 @@ from the converters to memory without the processor doing each copy.
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | The reading shows {{ says("NO VALUE") }}. | The meter has no number yet: its display shows blanks or dashes. {{ says("NO VALUE") }} during a range change is normal. | Wait for the range change to finish. Auto and manual range are explained in {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
-| The reading shows OL and the {{ says("OVERLOAD") }} badge. | The input is above the range you are on. | In AUTO the meter moves up by itself. In MANUAL, step up to a larger range. See {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
+| The reading shows OL and the {{ says("OVERLOAD") }} badge. | The input is above the range you are on. | In AUTO the meter moves up by itself. In MANUAL, lift the probes off the circuit, step up one range, then connect them again. If OL stays on the top range, leave the probes off and check {{ ref("safety/limits", "What the inputs can take") }}. See {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
 | Continuity or diode test shows OL. | These have no range to step up. OL means an open path or a reverse-biased diode. | If the part is in a circuit, disconnect every supply first: {{ ref("practice/building#safe", "Stay safe while you build") }}. Then see {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}. |
 | The reading shows {{ says("INVALID") }}. | A reading that cannot be interpreted. | Report it: {{ ref("troubleshooting/symptoms#report", "Reporting a problem") }}. |
 
@@ -64,7 +64,7 @@ from the converters to memory without the processor doing each copy.
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | Settings were lost after a reset. | Settings are saved at an orderly power-off, at a restart and when Recovery is entered. Changes made since the last save are lost. | Switch the instrument off with the red {{ key("POWER") }} key before you remove the battery or reset it. See {{ ref("tour/power", "Switching on and off") }}. |
-| The instrument switches off when you release the power button. | Not explained in full. Both OpenOSC images assert the power latch early in startup. | If you can reach the drive, {{ ref("install/empty-drive#save", "Save your files first") }}. Then install a Recovery and a firmware from the same stable release, the one the releases page marks as *Latest*. It may be older than the version of this manual: see {{ ref("install/updating", "Updating later") }}. |
+| The instrument switches off when you release the power button. | No cause is given: the OpenOSC documentation gives only the fix. | If you can reach the drive, {{ ref("install/empty-drive#save", "Save your files first") }}. Then install a Recovery and a firmware from the same stable release, the one the releases page marks as *Latest*. It may be older than the version of this manual: see {{ ref("install/updating", "Updating later") }}. |
 | The battery indicator shows CHG. | The firmware detects active charging from the board's status lines. It has no battery current reading, so a percentage can reach 100 % early during the constant-voltage phase. | This is expected while charging. {{ ref("settings/device/power/battery-gain", "Battery gain") }} and {{ ref("settings/device/power/battery-offset", "Battery offset") }} correct the displayed voltage and the estimate. For charging, see {{ ref("safety/battery", "Battery and charging") }}. |
 
 ### Reporting a problem

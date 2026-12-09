@@ -1,7 +1,7 @@
 {#! sources: wiki:Screenshots-and-Captures; wiki:Third-Party-Applications; src:src/data/recorders.cpp; src:src/data/csv.cpp; src:include/openosc/data/csv.hpp; src:src/application/captures.cpp; src:src/application/instruments/scope_keys.cpp; locales/en.json; src:src/data/fat_file.cpp; src:src/application/instruments/service.cpp !#}
 A **saved waveform** is a file holding a copy of the oscilloscope's record: the numbers behind the picture on the screen, not the
 picture itself. Use one when you want to measure a trace on a computer, compare two saved waveforms, or keep a signal for later.
-A saved waveform file is larger than a screenshot, so the instrument saves it in a compressed form.
+The instrument saves it in a compressed form.
 
 **You need:** the {{ board.label }} with a waveform on the screen, and, to open the saved file, a computer with a
 decompression tool and a spreadsheet.

@@ -1,7 +1,10 @@
 {#! sources: README.md (Going back to the stock firmware, factory block backup); wiki:Recovery; wiki:Installation; src:src/recovery/backup.cpp; web:ZOYI UK, Official ZOYI UK Stores, https://zoyi.co.uk/content/9-official-stores; web:ZOYI, Product Downloads, https://zotektools.com/?support/ !#}
-You can return to the manufacturer's firmware at any time. OpenOSC replaces only the program part of
-the instrument. The factory bootloader is never changed, and it runs before OpenOSC every time you
-switch on, so it can always put the factory firmware back.
+The OpenOSC documentation says you can return to the manufacturer's firmware at any time, because OpenOSC
+replaces only the program part of the instrument. It never changes the factory bootloader, which runs
+before OpenOSC every time you switch on and still takes the manufacturer's updates.
+{% if board.id == "zt706s" %}
+The people who wrote this manual found no report of anyone going back on a {{ board.label }}.
+{% endif %}
 
 ### Go back
 
@@ -11,7 +14,7 @@ switch on, so it can always put the factory firmware back.
 {% if board.factory.firmware_listed %}
    When it was checked, that row held a file ending in `.ZTK`.
 {% else %}
-   The people who wrote this manual saw that row but did not open it.
+   The people who wrote this manual saw that row but did not open it, so they cannot say that the file is there.
 {% endif %}
 2. Switch the instrument off. Hold {{ key("F1") }} while switching it on, and release it when the
    screen shows {{ says("USB: Disk Driver") }}, as in
@@ -22,7 +25,7 @@ switch on, so it can always put the factory firmware back.
 4. Wait. The factory bootloader replaces both OpenOSC Recovery and OpenOSC with the factory firmware.
 
 Your calibration and the factory settings are stored in the factory block, which OpenOSC never writes,
-so the factory firmware uses them as before.
+so they are still there for the factory firmware.
 
 ::: {.callout .jargon}
 The **factory block** is the first 128 KiB of the processor's own memory. It holds the factory
