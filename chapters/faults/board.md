@@ -1,5 +1,5 @@
 {#! sources: board:inside (measured, fuses, traced, cell); the readings are ours, seen once each, and each says so !#}
-Every reading on this page is made under the conditions of {{ ref("opening/live", "Measure on the open board while it runs") }}: nothing in the jacks or the sockets, no USB cable, one sleeved probe tip, and the cell in last. The readings below are made with the back off, the cell out and the instrument switched off.
+Every reading on this page is made with the back off, the cell out and the instrument switched off: nothing on the board is powered. A reading on the board while it runs is a different job, with its own rules, in {{ ref("opening/live", "Measure on the open board while it runs") }}: nothing in the jacks or the sockets, no USB cable, one sleeved probe tip, and the cell in last.
 
 **What you need.** A second meter, set to ohms, and the good instrument to compare with. Open the back as
 {{ ref("opening/back", "Open the back, and close it again") }} says, and take the cell out as
@@ -16,10 +16,10 @@ tip on the second. Lift both again when the reading is taken.
 
 Before the first reading, touch the two tips together. The meter then shows the leads' own resistance, the floor that every
 reading below must rise above. If it does not show a near-zero figure, the leads or the function are wrong, and no reading
-after it is trustworthy yet. A capacitor on the board can keep a charge after the power is off, and it gives a false ohms
-reading: if the meter shows a voltage between two points, wait, and read the voltage again.
+after it is trustworthy yet. A capacitor on the board can keep a little charge for a while after the cell comes out, and that upsets an ohms
+reading: if a figure drifts while the tips are still, wait a minute and read again.
 
-## The current path
+### The current path
 
 Each current jack has its own fuse. The 10 A jack's tab is soldered to the right-hand clip of the fuse that lies along
 the bottom edge of the board, and the mA jack's tab is joined by a track to the lower clip of the fuse that stands at the
@@ -45,7 +45,7 @@ fault. A point that reads differently is the one to follow.
 A beep means that the resistance between the two tips is below the meter's threshold. It does not mean that the connection
 is good, and no beep does not mean that it is broken ({{ ref("dmm-functions/continuity-diode", "Continuity") }}).
 
-## The fuses
+### The fuses
 
 The two fuses are in clips on the battery side, beside the meter jacks. The fuse that lies along the bottom edge is
 below the mA jack, and it is marked {{ board.inside.fuses.a_jack.marking }}. The fuse that stands along the right edge,
@@ -65,6 +65,6 @@ new one, look for what blew it. A new fuse that blows again at once shows a faul
 {{ ref("opening/fuse", "Replace a fuse") }} says how to replace a fuse, with the cell out, and
 {{ ref("opening/fuse-choice", "Choose a fuse") }} says what the new one has to match.
 
-## What is not measured yet
+### What is not measured yet
 
 A row that says "not measured" has no reading on our instrument yet. When a reading is in, it prints in place of those words.

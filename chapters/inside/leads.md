@@ -1,6 +1,6 @@
 {#! sources: board:inside.pins (91 rows, typed from the firmware's pin configuration); src:src/platform/input.cpp; src:src/platform/power.cpp; src:src/platform/board.cpp; src:src/platform/control_latch.cpp; src:src/platform/battery_monitor.cpp; src:src/platform/clocks.cpp; src:src/acquisition/frontend.cpp; src:src/acquisition/adc_clock.cpp; src:src/acquisition/capture.cpp; src:src/acquisition/pulse_counters.cpp; src:src/acquisition/trigger_gate.cpp; src:src/display/panel.cpp; src:src/storage/spi_bus.cpp; src:src/measurement/dmm/uart_dma.cpp; src:src/generator/module_output.cpp; src:src/usb/pcd_init.cpp; src:src/application/companion/uart.cpp; src:boards/zt706s.json; src:platformio.ini; web:STMicroelectronics, STM32H7B0xB data sheet DS13196 Rev 7, Table 7 (pin/ball definition, LQFP100 column) !#}
 This is every lead of the processor, in lead order, so that a reader with a probe can follow the package round from lead 1. Find
-lead 1 first, in {{ ref("inside/lead1", "Find lead 1 of the processor") }}. The drawing there shows the count.
+lead 1 first: {{ ref("inside/lead1", "Find lead 1 of the processor") }} says how, and its drawing shows the count.
 
 ### What the columns say
 
@@ -8,8 +8,8 @@ A lead is one metal leg of the package. Each lead has a name in the firmware, su
 sixteen leads, and the number is the lead's place in that port.
 
 - **Mode, in words.** The mode is what the firmware sets the lead to. **Input** means the processor reads the lead. **Output**
-  means the processor drives it. **Push-pull** means an output that drives the lead both high and low itself. **Pull-up** is a weak connection inside the chip to its supply, which holds an input high when
-  nothing else drives it. **No pull** means no such connection is set. **Very high** or **low speed** is the drive strength
+  means the processor drives it. **Push-pull** means an output that drives the lead both high and low itself. **Pull-down** is the same to ground, which holds an input low. **Pull-up** is a weak connection inside the chip to its supply, which holds an input high when
+  nothing else drives it. **No pull** means no such connection is set. **Very high**, **high** or **low speed** is the drive strength
   the firmware asks for: a faster edge takes more current and more care with the wiring.
 - **Alternate function n (AF n).** A lead can be wired to one of the processor's built-in blocks instead of being a plain
   input or output. The number is the setting that selects that block. **Analog** means the lead is connected to an analog
@@ -20,11 +20,13 @@ sixteen leads, and the number is the lead's place in that port.
   SPI is a synchronous link with a shift clock, a line the processor sends a clock on so that the other device reads each bit
   in step; UART is an asynchronous link with no shared clock. A **shift clock** is the clock line of a serial link.
   **LTDC** is the display controller, and **USART3** and **UART5** are two serial ports of the processor.
+  **SWJ** is the processor's programming and debug port, on the two leads that the Wireless Module also uses (alternate
+  function 0). **USB OTG HS** is the processor's USB block (OTG: it can act as a device or as a host; HS: high speed).
 - **Backup domain.** Some leads belong to a part of the chip that keeps running on a battery when the main supply is off.
-  The supply table below says so where it applies. A **regulator** holds a supply at a set voltage. A **reference voltage** is
+  The table below marks such leads (supply). A **regulator** holds a supply at a set voltage. A **reference voltage** is
   a fixed voltage that other voltages are compared with.
 - **Reset and boot select.** **Reset** (NRST) is the input that starts the chip again from the beginning. **Boot select**
-  (BOOT0) chooses where the chip starts from. Both are in the supply table below, and no firmware line sets them.
+  (BOOT0) chooses where the chip starts from. Both are marked (supply) in the table below, and no firmware line sets them.
 
 ### What the numbers rest on
 

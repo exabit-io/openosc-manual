@@ -25,15 +25,14 @@ at 4.35 V charges the cell past the voltage the display counts as full.
 ### The two versions of the charger part
 
 The project's page names two single-cell charger parts of one maker, Micro One: the ME4086BSPG (ME4086B), with a charge
-voltage of 4.35 V, and the ME4086ASPG (ME4086A), with 4.20 V. It lists both in the same package, ESOP-8: eight leads, four
-on each long side, and a metal pad under the body, the exposed pad, that is soldered to the board to carry heat away. It
+voltage of 4.35 V, and the ME4086ASPG (ME4086A), with 4.20 V. It lists both in the same package, ESOP-8: eight leads and a metal pad under the body, the exposed pad, that is soldered to the board to carry heat away. It
 names the maker's data sheet for the pins. The 4.20 V part is the one the page proposes in place of the 4.35 V part. The maker's own list of its charger parts, as we read it on 9 December 2026, names the ME4086A at 4.2 V and no ME4086B: which part is fitted, and what it charges to, is settled on the board and not by the list.
 
 {% if board.inside is defined %}
 On our board the charger is the part marked 4086B. It sits to the left of the cell, above the part marked 4R7. We read only the
 marking. The marking does not tell us which of the two versions it is, or whether it is either of them. The page says that the
-fitted part is to be confirmed on the board, and that is still the case. How a reader finds out what their board charges to is in
-{{ ref("opening/cell-choice", "What our charger part is") }}.
+fitted part is to be confirmed on the board, and that is still the case. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }} says how a reader finds out what their board
+charges to.
 {% else %}
 The page says that the fitted part is to be confirmed on the board. This chapter does not give the charger's place on a ZT-703S,
 because we have not opened one.
@@ -71,11 +70,12 @@ voltage can be checked with a second meter and nothing else. Put the cell back, 
 cable until the battery display stops showing {{ says("CHG") }}: that is the charger's own word that the charge has
 ended. Take the cable out, {% if board.inside is defined %}open the case, take the cell out{% else %}take the battery out as the
 manufacturer's manual describes{% endif %} and read it at once on the second meter's DC volts. A cell from a charger that
-stops at 4.20 V reads a little under 4.20 V; one that reads {% if board.inside is defined %}more than
-{{ board.inside.cell.charger_kind_threshold }}{% else %}clearly more than 4.20 V{% endif %} was charged by a charger that
-stops higher.{% if board.inside is defined %} The same reading, step by step, is in
+stops at 4.20 V reads a little under 4.20 V, and one from a charger that stops at 4.35 V reads clearly more than 4.20 V.
+{% if board.inside is defined %}We take a reading above {{ board.inside.cell.charger_kind_threshold }} to mean the higher kind:
+that is our own dividing line between the two charge voltages, not a figure from a source.{% endif %} We have not made
+this reading after a change, so we give no reading of ours to compare.{% if board.inside is defined %} The same reading, step by step, is in
 {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}.{% endif %} Check the second meter first on a
 source whose value you know, such as a new 1.5 V cell, which reads a little above 1.5 V, so that a wrong reading is not
 taken for a wrong charger.
 
-We have not fitted a charger of either version, and we have not made this reading after a change.
+We have not fitted a charger of either version.

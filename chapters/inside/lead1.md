@@ -44,7 +44,7 @@ place that fits, not a track that we followed.
 
 {% if not cpu.lead1_measured %}No lead was confirmed with a meter.{% endif %} The lead numbers in this section, and in the table
 that follows, are the data sheet's numbers for the 100-lead package; they are not printed on the chip, whose top carries
-no marking, so the count here rests on the three marks above. On our photographs the package has leads {{ cpu.leads }}.
+no marking, so the count here rests on the three marks above. Our photographs show leads on all four sides; we counted 25 on each side they show whole, and the other two sides are under the flat cable or outside our photographs.
 
 **How the count can be checked.** A reader with a second meter can test it, with the cell out (no power anywhere on the
 board, so a probe that slips between two leads does no harm). Set the meter to continuity, which beeps when its two

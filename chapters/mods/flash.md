@@ -5,7 +5,7 @@ in progress: its author is testing a 64 MB chip, and "this section will be updat
 
 How the chip is changed is in {{ ref("mods/flash-change", "Change the storage chip") }}.
 
-## What the chip holds
+### What the chip holds
 
 The instrument keeps its files on a **NOR flash** chip of 16 MiB. A MiB is 1024 × 1024 bytes. NOR flash is a memory
 that keeps what is written in it when the power is off. It is written and erased in blocks, and the erase block here
@@ -22,7 +22,7 @@ What does not live on that chip is the firmware, Recovery and the built-in calib
 own internal flash, so the device still starts with a blank chip (`wiki:Mod-Larger-NOR-Flash`, "Before you replace the
 chip").
 
-## Which chips the firmware accepts
+### Which chips the firmware accepts
 
 At every start-up the firmware reads the chip's **JEDEC ID**, three bytes that the chip gives when it is asked. The
 first byte is the maker's code. The second says the kind of memory, and the third gives the size as a power of two.
@@ -42,7 +42,7 @@ A chip that fits none of these is refused. The firmware reports **UNSUPPORTED NO
 **UNSUPPORTED SFDP GEOMETRY** when the chip has an SFDP table that the firmware does not accept
 (`src/storage/nor_probe.cpp`, lines 68 to 72).
 
-## The state of the work
+### The state of the work
 
 The project's status table gives this mod the state "Testing a 64 MB version" (`wiki:Hardware-Mods`). The mod's own page
 says the same, and its last change is dated 22 November 2026. We have not tested a larger chip. The firmware's checks

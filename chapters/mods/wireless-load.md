@@ -1,14 +1,14 @@
 {#! sources: wiki:Mod-ESP32-C3-Wireless-Module (First-time USB installation; Wiring; ESP32-S3 SuperMini on the ZT703S and ZT706S); src:src/esp32/README.md (the table of release files; Build and install; Use from the instrument); src:src/esp32/main/network_identity.cpp (the password rule); src:src/esp32/main/portal_page.hpp (the Access point password form); src:src/application/companion/menu.cpp (the AP password row); src:include/openosc/companion/protocol.hpp (the default password); wiki:USB-and-Remote-Mode (the instrument's USB port is not isolated) !#}
 {#! open: We have not loaded a Wireless Module. Both esptool forms below are the sources' own. They disagree on the esptool version and on the command's spelling, and we have run neither. !#}
 {% if board.inside is defined %}**We have not loaded a module.**{% else %}**We have not opened a ZT-703S, and we have not loaded a module.** The project's status table says that its C3 module was hardware tested on a ZT-703S, and that the ZT-706S build was only checked (`wiki:Hardware-Mods`). Nothing in the steps below depends on which instrument the module goes to.{% endif %} What follows is the project's own procedure, from its wiki and its README, written
-out so that you need neither to follow it. One file serves both instruments: the same image works on the ZT-703S and the
+out here so that the job needs neither of them. One file serves both instruments: the same image works on the ZT-703S and the
 ZT-706S for a given chip (`src/esp32/README.md`, line 3). The chip decides which file you take.
 
 **The one rule that matters most: load the module alone.** Load it by its own USB socket, before any wire from it goes
 to the instrument. Nothing is soldered yet, and the instrument is not connected to anything. Once a wire joins the
 module to the instrument, the module's USB socket must stay unplugged. The reason is below.
 
-## What you need
+### What you need
 
 - A computer, and a USB data cable for the module (the wiki's words). A cable that carries power only does not show the
   module to the computer.
@@ -25,7 +25,7 @@ module to the instrument, the module's USB socket must stay unplugged. The reaso
 
 A module accepts only the application and Recovery files built for its own chip (`src/esp32/README.md`, line 10).
 
-## Keep the module alone while you load it
+### Keep the module alone while you load it
 
 The sources give a rule for the module's USB socket and not the reason for it:
 
@@ -39,7 +39,7 @@ into the module's socket would tie its own supply and ground to the instrument t
 measured that. The socket is used only before the wiring, and then the instrument is switched off and disconnected. The
 README also says to disconnect the module from the instrument before its USB cable goes in (`src/esp32/README.md`, line 61).
 
-## Enter the bootloader and write the file
+### Enter the bootloader and write the file
 
 The module starts in its normal program. To write a new one, it must first start in its **bootloader**: a small
 program that waits for a computer and writes the file. Put it there with the module's two buttons:

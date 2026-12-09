@@ -2,11 +2,9 @@
 {#! open: Where the storage chip sits on our board: not identified on our photographs (PLACES question d). The firmware's bus to it is known, and its four processor leads are printed below; the chip itself is not. !#}
 We have not changed the storage chip of an instrument. The steps below are the project's, from its page, and the firmware's own screens and checks.
 
-## Finding the chip
+### Finding the chip
 
 {% if board.inside is defined %}
-### On the ZT-706S
-
 We have not identified the storage chip on our board. Our photographs do not show it, and we do not name a part that we
 have not found. What the firmware does say is this. It drives the chip over its SPI4 bus (`src/storage/spi_bus.cpp`).
 That bus uses four of the processor's leads, and their numbers in ST's table for the 100-lead package are these:
@@ -26,12 +24,10 @@ the processor's leads are found by the marks in {{ ref("inside/lead1", "Find lea
 A reader can find the chip by continuity, with the cell out and the instrument switched off. Set the second meter to
 ohms, and check the continuity from each of those four leads to each lead of an eight-lead part on the board. A part
 whose leads join those four processor leads is the chip, or the candidate for it. That is the method. We have not done
-it, and we have not measured any of these connections. Check the method first on a pair you know is joined: the two
-clips of an intact fuse, as {{ ref("faults/board", "On the open board") }} describes. A small figure there shows the
-method works on your board; an open reading means it does not.
+it, and we have not measured any of these connections. Check the meter and its leads first on a pair you know is joined: the two clips of an intact fuse, as
+{{ ref("faults/board", "On the open board") }} describes. A reading of next to nothing there shows that the meter, its
+leads and your way of holding them work; no reading there means the fault is in the meter or the leads, not the board.
 {% else %}
-### On the ZT-703S
-
 We have not opened a ZT-703S, so we do not say where its storage chip sits, nor how to find it on the board. The steps
 below, from the project's page, do not depend on the board.
 {% endif +%}
@@ -46,7 +42,7 @@ If the firmware refuses the new chip, put the old one back. The old chip is the 
 new chip has been formatted and has held a full set of your files with no error. If the new chip is still refused, the
 project's page asks for a report: name the chip and its JEDEC ID (`wiki:Mod-Larger-NOR-Flash`, the last line).
 
-## Before you change the chip
+### Before you change the chip
 
 {% if board.inside is defined %}The chip is soldered to the board, and a soldering iron needs the instrument open. So the
 cell comes out first, as {{ ref("opening/cell", "Take the cell out") }} says, and the USB cable is out and the instrument
@@ -61,7 +57,7 @@ the calibration files. The folders to copy are `SETTINGS`, `CALIBRATION` (your c
 {{ ref("files/screenshots", "Copying them to a computer") }} describes for the screenshots folder: the others are on the
 same drive and are copied the same way. Check the copy on the computer before you change anything.
 
-## After the replacement
+### After the replacement
 
 1. Hold **F2** while you switch the instrument on. That opens Recovery (`src/main.cpp`, line 24; `wiki:Recovery`).
 2. Select **FORMAT EXTERNAL DISK** and confirm. The screen asks "FORMAT EXTERNAL DISK?", warns that all files will be
@@ -69,14 +65,14 @@ same drive and are copied the same way. Check the copy on the computer before yo
    format is complete (`src/recovery/fat_screens.cpp`, lines 36 to 40). Keep the power on until the screen says it is
    done.
 3. Copy your files back over USB, to the same folders.
-4. Open **Settings → Device → Storage**. It shows the new size (`wiki:Mod-Larger-NOR-Flash`, step 4). Check that figure
+4. Open {{ menu("Settings", "Device", "Storage") }}. It shows the new size (`wiki:Mod-Larger-NOR-Flash`, step 4). Check that figure
    against the chip's own data sheet, for its marking. The firmware takes the size from the chip's SFDP table or from its
    JEDEC ID (`src/storage/nor_probe.cpp`), so a figure that differs from the data sheet means the chip's ID says something
    other than the data sheet does. Do not take the instrument's figure as right until you know which is wrong.
 
 The format creates a new file system that uses the whole chip (`wiki:Mod-Larger-NOR-Flash`).
 
-## When the chip is no longer wanted
+### When the chip is no longer wanted
 
 The old chip is electronic waste. Take it to the place where your area accepts electronic waste, and do not put it in
 the household bin. Our sources name no collection point, so the place is yours to find.
