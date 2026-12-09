@@ -64,6 +64,7 @@ datasheets:
       trig_5v:   {text: "1.67 V typical (1.1 V to 2.2 V)", page: 5, condition: "a 5 V supply, 25 °C"}
       disch_on:  {text: "0.15 V typical, 0.4 V at most", page: 5, condition: "a 5 V supply, 8 mA"}
       vi_max:    {text: "the supply voltage", page: 4, condition: "absolute maximum, the input pins CONT, RESET, THRES and TRIG"}
+      block:     {text: "a resistor divider, trigger logic, threshold logic, a latch and an output stage", page: 10, condition: "the functional block diagram, as course writer 2 read it"}
   # From course writer 2, 2026-12-09, each fetched from the maker's own site.
   tlhg540:
     document: "Vishay Semiconductors, TLHR540., TLHY540., TLHG540., High Efficiency LED, 5 mm Tinted Diffused Package, document 83012, Rev. 2.6, 09-Sep-2022"
