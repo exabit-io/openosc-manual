@@ -38,6 +38,8 @@ the computer and from the power bank.
 
 ### Measure it
 
+If the meter is still on the screen, lift its leads and press {{ key("MODE") }} to go back to the scope.
+
 1. Set the channel 1 probe to X10, as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. With no remote
    pointed at the receiver, the line is flat, and Auto Setup has nothing to fit. Set the volts per division by hand so
    that the {{ c.supply }} level is on the screen, because Auto Setup needs a moving picture to fit. The output stays high,

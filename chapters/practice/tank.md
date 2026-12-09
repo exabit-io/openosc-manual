@@ -38,6 +38,8 @@ no supply connected and the generator's signal lead unclipped.
 
 ### Measure it
 
+If the meter is still on the screen, lift its leads and press {{ key("MODE") }} to go back to the scope.
+
 1. Set the generator to a sine wave, as in {{ ref("generator/waveforms", "Waveform and frequency") }}, and
    switch its output on. Check that the output reads {{ says("On") }} on the generator screen, and that its symbol shows
    in the top bar of the oscilloscope, as in {{ ref("generator/background", "Tell whether the output is on") }}.
@@ -105,8 +107,10 @@ Before you check any lead or part, disconnect every supply the drawing shows, as
   not your signal. Switch the output on, and check the top bar again, as in step 1 of the measurements.
 
 ::: {.callout .try}
-Swap R1 for a bigger resistor from the same pack. The signal gets much smaller, and the peak only a little
-sharper. Then swap in a smaller one, and compare the heights again.
+Before each swap, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect every supply the drawing
+shows, and check with DC volts that the points you touch read close to 0 V. Swap R1 for a bigger resistor from the same pack.
+The signal gets much smaller, and the peak only a little sharper. Then do the same before you swap in a smaller one, and
+compare the heights again.
 :::
 
 **Read more.** {{ book("tank") }}.

@@ -36,7 +36,10 @@ either: keep its own cable unplugged while you measure. See
 4. In the program, open **Tools**, then **Board**, then **Arduino AVR Boards**. Choose **Arduino Uno** if your board is
    an Uno, or **Arduino Nano** if it is a Nano.
 5. Open **Tools**, then **Port**, and choose the port that appeared when you plugged the board in.
-6. Open a new sketch with **File**, then **New Sketch**. Delete what it holds, and paste in one of the sketches below.
+6. [The shorter way comes first. The PDF carries each sketch as an attachment: save the attached file into a folder with the
+   sketch's name, and open the .ino file in the Arduino program. If your PDF program hides attachments, use the listing
+   instead, as below.]{.print-only} Open a new sketch with **File**, then **New Sketch**. Delete what it holds, and paste in
+   one of the sketches below.
 7. Press **Upload**, the arrow button at the top. Wait until the program says that the upload is done.
 8. Unplug the board from the computer, as in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. Do not
    put the probes on yet: each circuit's section says when to put them on and when to connect the power bank.

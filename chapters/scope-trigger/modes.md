@@ -63,7 +63,7 @@ Move the level further into your signal and try again.
 After a finished Single, a change in the trigger panel, a move of the trigger level, or a change in the channel panel or
 the vertical position arms the oscilloscope again ({{ says("SGL WAIT") }}), and the next trigger replaces your picture. Look at
 it, measure it or save it first.
-The meter screen captures nothing: an event made while it is up is lost. The generator screen keeps the scope running
+While the meter is on the screen the oscilloscope captures nothing, so an event made then is lost. {{ ref("computer/remote#parallel", "Parallel mode") }}, which only a program turns on, is the exception: both keep running, and the oscilloscope captures as its run and trigger state allow. The generator screen keeps the scope running
 behind it. Back on the scope, a Single is as you left it. The {{ key("F3") }} mode step, the arrow keys and {{ says("Center trigger") }} leave it stopped, and so do
 the volts-per-division and time-per-division keys.
 :::

@@ -41,7 +41,7 @@ are connected to each other inside the instrument.
    {{ key("F1") }} until all three are right. Measure Data+ and Data− against that common, one line at a time: the COM lead
    stays on the common, and the V lead goes to one line. Each reading checks that line's steady level. Then choose V/div for
    a readable trace.
-4. Connect **both ground clips** to that reference. Never clip a ground lead to Data+ or Data−. The clip
+4. Lift the meter leads and press {{ key("MODE") }} to go back to the scope. Then connect **both ground clips** to that reference. Never clip a ground lead to Data+ or Data−. The clip
    would short that line to the instrument's ground.
 5. Connect the **CH1 tip to Data+** and the **CH2 tip to Data−**.
 
