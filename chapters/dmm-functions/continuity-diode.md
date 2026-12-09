@@ -24,8 +24,9 @@ shows the screen with the continuity symbol.
 {{ shot("dmm-continuity", "Continuity: the speaker symbol at the top left, and a reading in ohms.") }}
 
 The buzzer is a yes or no. The manufacturer does not give the resistance at which it sounds, so do not use
-the number to judge a cable more finely than the beep does. When the probes touch nothing, the display shows
-{{ says("OL") }}, as in the next picture.
+the number to judge a cable more finely than the beep does. Above the beeper's threshold the meter stays silent. Use the
+resistance function if you need the value. An open path shows {{ says("OL") }}: with the probes touching nothing, the display
+shows OL, as in the next picture. That has not been checked on an instrument yet.
 
 {{ shot("dmm-continuity-open", "Continuity with OL and the OVERLOAD badge: there is no path between the probes.") }}
 
@@ -38,15 +39,16 @@ measures the voltage across the diode when it lets current through. That voltage
    {{ ref("dmm-first/which-jack", "Which jack, which function") }}.
 2. Press {{ key("F2") }} until the top left shows the diode symbol, a triangle with a bar, the bar at the bottom of the screen
    reads 0 V to 3.3 V, and the hint at the top reads {{ says("COM+V") }}. From continuity, one more press of {{ key("F2") }} goes to diode.
-3. Touch the **red** probe to the diode's positive lead (the anode) and the **black** probe to its negative lead
-   (the cathode).
+3. Connect the **black** probe to the diode's negative lead (the cathode) first, then touch the **red** probe to its positive lead
+   (the anode).
 4. Read the number. It is the forward voltage, in volts, at the small test current the meter uses. The forward voltage depends
    on the diode and on that current, so do not treat one reading as the value of the diode: compare it with a known part of the
-   same kind.
+   same kind. Then lift both probes off the diode.
 
 {{ shot("dmm-diode", "Diode test: a reading of 0.6121 V, with the bar scaled from 0 to 3.3 V. The diode symbol is at the top left.") }}
 
-Then turn the diode around, so the red probe goes on the negative lead and the black probe on the positive lead.
+Then lift both probes, turn the diode around, so the red probe goes on the negative lead and the black probe on the positive lead, and
+connect the black probe first.
 
 The screen should show a number with the red probe on the positive lead. With the probes reversed, the manufacturer's
 manual says the display shows {{ says("OL") }}, and the same happens when the diode is faulty. A number both ways round is
@@ -68,7 +70,8 @@ Do not rely on the beep alone for a diode: read the number too.
 {% if board.id == "zt703s" %}
 ### Diode tones
 
-The Measurement panel has one more diode option on this model: {{ menu("Measurement", "Diode tones") }}. When it is on, a connected Wireless Module plays a sound for each diode reading through its buzzer. The module has to be wired to the buzzer first. That is part of fitting it, which this manual does not teach. For a person qualified for that work, the wiki page is [Mod-ESP32-C3-Wireless-Module](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module), section on the buzzer.
+The Measurement panel has one more diode option on this model: {{ menu("Measurement", "Diode tones") }}. Press {{ key("MENU") }} briefly
+to open the panel; it is the last row, on the last page (More ↓ at the foot of a page means more rows below). When it is on, a connected Wireless Module plays a sound for each diode reading through its buzzer. The module has to be wired to the buzzer first. That is part of fitting it, which this manual does not teach. For a person qualified for that work, the wiki page is [Mod-ESP32-C3-Wireless-Module](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module), section on the buzzer.
 
 With a diode reading, the sounds are these. The bands are approximate.
 
@@ -85,7 +88,8 @@ With a diode reading, the sounds are these. The bands are approximate.
 - **A number both ways round.** The pattern does not match a working diode. A good diode gives a number one way only.
 - **A reading that jumps.** The probes are on a poor contact, or the part is still connected to a circuit. Switch off or
   disconnect the circuit's supply first, then take the part out.
-- **OL on continuity.** The meter measures no path between the probes, so no beep sounds. Check that both probes touch the part.
+- **OL on continuity.** An open path shows {{ says("OL") }}, and no beep sounds. A resistance above the threshold stays silent: use the
+  resistance function for its value. Check that both probes touch the part.
 
 ::: {.callout .try}
 Test an LED both ways round. Note which way gives a forward voltage, and which way gives {{ says("OL") }}. That tells you

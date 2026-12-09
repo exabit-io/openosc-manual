@@ -22,9 +22,10 @@ Use {{ key("REL") }} when a small amount is in the way of the number you want. T
 
 1. Select the function you want, and check its three things before the probes touch anything: for voltage, as in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}; for resistance, as in {{ ref("dmm-functions/resistance", "How to measure") }}.
-   Then put the probes on the thing that will be the reference, and wait until the reading is steady.
+   Then connect the black probe to the thing that will be the reference first, touch the red probe to it, and wait until the reading
+   is steady.
 2. Press {{ key("REL") }}. The reading now shows zero, because the value on the screen is measured from the reference.
-3. Move the probes to the next thing you want to compare. The screen shows the difference from the reference, with a
+3. Lift both probes, then move them to the next thing you want to compare, connecting the black probe first. The screen shows the difference from the reference, with a
    sign: a minus sign means the new value is lower.
 4. Give {{ key("REL") }} a short press again to clear the reference. The reading returns to the plain value. Hold the key
    for longer and the instrument switches off instead, so keep the press short.

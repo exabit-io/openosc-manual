@@ -42,9 +42,9 @@ the parts of a board; measuring it tells you whether the power is there at all.
    reads {{ says("COM+V") }}. DC alone is not enough: the current functions show it too. If any of the three differs, check that
    the red lead is in the V jack, then press {{ key("F1") }} until all three are right. Each press moves to the next voltage
    function, so if the screen shows AC, press {{ key("F1") }} again.
-4. Touch the red probe to the positive point and the black probe to the negative or ground point. On a small
+4. Connect the black probe to the negative or ground point first, then touch the red probe to the positive point. On a small
    board, ground is the metal rail or pin the manufacturer labels GND, or the negative end of the battery.
-5. Read the large number. Its unit is at the top right.
+5. Read the large number. Its unit is at the top right. Then lift both probes off the circuit.
 
 {{ shot("dmm-vdc", "DC volts: the top left reads DC, the jack hint reads COM+V, and the reading is in volts. Your reading is your supply's voltage.") }}
 
@@ -76,11 +76,11 @@ voltage. The sign tells you which end of a supply is which, so you can use it on
 {{ shot("dmm-negative", "A negative reading on DC volts: the minus sign sits in front of the digits, -12.345 V.") }}
 
 ::: {.callout .try}
-Measure two DC supplies that you know are different: two batteries, such as a new one and an old one from a drawer, or a
+With DC volts selected, as in step 3 above, measure two DC supplies that you know are different: two batteries, such as a new one and an old one from a drawer, or a
 battery and a DC adapter whose output is labelled. Unplug the instrument's USB cable before a probe touches the adapter. Check that its case and cable are
 undamaged and that you know it is separated from mains; if you do not know that, use a second battery instead. The black lead
 goes on the output's negative wire, as the drawing on the label shows; if the label does not show which wire is which, do not
-connect. Write down both readings. Then swap the probes on one of them and check that only the minus sign changes.
+connect. Write down both readings. Then lift both probes, swap their connections on one of them, connect the black probe first, and check that only the minus sign changes.
 :::
 
 ### What can go wrong

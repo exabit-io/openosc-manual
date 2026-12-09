@@ -25,10 +25,10 @@ before you push a part in or move a wire: see {{ ref("practice/building#safe", "
    free row.
 4. Push **R1** from the output row to the ground row, and **C1** from the output row to the ground row. C1 is
    ceramic: it has no plus side.
-5. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to
-   the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of C2, the plus one.
-6. Clip the channel 1 probe to the input row, and the channel 2 probe to the output row. Clip **both** ground clips
+5. Clip the channel 1 probe to the input row, and the channel 2 probe to the output row. Clip **both** ground clips
    to the ground row.
+6. Last, connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its
+   signal to the point marked GEN, its ground to the ground row. The point marked GEN is the free leg of C2, the plus one.
 
 Check before you go on: C2's plus leg faces the generator.
 
@@ -57,11 +57,12 @@ Check before you go on: C2's plus leg faces the generator.
    is in use, the instrument can still put a 1 kHz square on the signal terminal, unless
    {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
 5. Discharge both capacitors. C1 empties through R1 by itself. C2 does not, once its lead is off: its free side leads nowhere.
-   Hold a {{ c.drain_r }} resistor across C2 for at least {{ c.drain_wait }}, then take it off. Then press {{ key("MODE") }} to get the multimeter,
-   select DC volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
-   {{ ref("dmm-first/battery#check", "Measure a battery") }}. Read across C1, the output row to the ground row, and across C2, the point
-   marked GEN to the input row. Both should read close to 0 V. Press {{ key("MODE") }} to get the
-   oscilloscope back.
+   Hold a {{ c.drain_r }} resistor across C2 for at least {{ c.drain_wait }}, then take it off. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter.
+   Select DC volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}. Connect the black lead to the ground row first, then the red lead to
+   the output row, and read across C1: it should read close to 0 V. Lift both leads. Connect the black lead to the input row first,
+   then the red lead to the point marked GEN, and read across C2: it should read close to 0 V. Lift both leads, and press
+   {{ key("MODE") }} to get the oscilloscope back.
 6. Take C1 out. Check the wiring against the drawing, and clip the generator's signal lead back on to GEN. Set the time per
    division so that a few cycles fill the screen, as in {{ ref("scope-controls/horizontal", "Change the time per division") }}.
    Channel 2 shows only the upper halves.
@@ -84,11 +85,13 @@ Check before you go on: C2's plus leg faces the generator.
    {{ c.ripple_slow }}. Expect a little less.
 10. Set the generator back to {{ c.f_fast }} and show channel 2's spectrum, as in
    {{ ref("scope-measure/math-fft", "MATH and FFT") }}: the wobble is a line at {{ c.f_fast }}.
-11. Press {{ key("MODE") }} to get the multimeter. Select DC volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the
-   three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Put the red lead on the output row and the black on the ground row. It
-   should read close to the level of channel 2. Then select AC volts, as in
+11. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter. Select DC volts, as in
+   {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}. Connect the black lead to the ground row first, then the red lead to the
+   output row. It should read close to the level of channel 2. Then lift both leads, select AC volts, as in
    {{ ref("dmm-functions/ac-voltage", "How to measure") }}, and check that the top left reads {{ says("AC") }}, the unit beside the number is
-   {{ says("V") }}, and the hint reads {{ says("COM+V") }}. Put the red lead on the input row: that is the input's RMS, well below its peak.
+   {{ says("V") }}, and the hint reads {{ says("COM+V") }}. Connect the black lead to the ground row first, then the red lead to the
+   input row: that is the input's RMS, well below its peak. Lift both leads again after the reading.
    The meter and the probes are on one circuit here, with one common. Never connect the meter's leads and a probe to
    two circuits at different potentials: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 
@@ -97,7 +100,8 @@ Check before you go on: C2's plus leg faces the generator.
 While the diode is off, the load drains C1: in one time constant the output falls to {{ c.decay_tau }} of its peak.
 
 ::: {.callout .try}
-See why not every diode will do. Before D1 comes out, repeat steps 4 and 5: unclip the generator's signal lead, since an output
+If the multimeter is showing, lift both leads and press {{ key("MODE") }} for the oscilloscope. See why not every diode will do.
+Before D1 comes out, repeat steps 4 and 5: unclip the generator's signal lead, since an output
 marked Off can still leave the 1 kHz reference on the terminal, discharge both capacitors (for C2, hold the 10 kΩ resistor across
 it for at least {{ c.drain_wait }}), and check with DC volts that they read close to 0 V. Then fit a 1N5817 Schottky from the diodes pack in
 place of D1, stripe to the output row, check its stripe against the drawing, and clip the generator's signal lead back on last.

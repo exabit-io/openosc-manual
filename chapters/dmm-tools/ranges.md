@@ -38,7 +38,8 @@ decimal places of its range, so the number does not change its prefix as the val
 To return to automatic, hold {{ key("AUTO") }} for about two seconds. The label returns to {{ says("AUTO") }}.
 
 ::: {.callout .tip}
-You can also choose the range in the meter's menu, with {{ menu("Measurement", "Range") }}: choose Auto or Manual there.
+You can also choose the range in the meter's menu: press {{ key("MENU") }} briefly, go down to {{ menu("Measurement", "Range") }}, the first
+row, and choose Auto or Manual there.
 {{ ref("dmm-tools/hold", "The four HOLD modes") }} and the other rows of that panel are described in the sections of this
 chapter.
 :::

@@ -29,17 +29,18 @@ is the value the design needs, or to see whether an old electrolytic capacitor h
 1. Switch the instrument on, and make sure the power of the circuit is off and the capacitor is discharged.
 2. Plug the black lead into **COM** and the red lead into the jack for voltage and resistance. The screen shows
    {{ says("COM+V") }} at the top.
-      Before you select capacitance, select DC volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, check the three things in
-   {{ ref("dmm-first/battery#check", "Measure a battery") }}, and touch the probes to the capacitor's two leads. If a voltage shows, the
-   capacitor is still charged. Do not go on until the voltage reads zero.
+         Before you select capacitance, select DC volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, check the three things in
+   {{ ref("dmm-first/battery#check", "Measure a battery") }}, and connect the black probe to one of the capacitor's leads first, then
+   touch the red probe to the other. If a voltage shows, the capacitor is still charged. Do not go on until the voltage reads zero.
+   Then lift both probes off the capacitor.
 3. Press {{ key("F2") }} until the top left shows the capacitor symbol: two short parallel plates. From voltage, that
    is the fourth press of {{ key("F2") }}: resistance, continuity, diode, then capacitance. Check the three things: the unit beside
    the number is a farad unit (pF, nF or µF), and the hint at the top reads {{ says("COM+V") }}. The hint also reads COM+V on
    resistance and diode, so check the symbol as well.
-4. If the capacitor is polarised, with a + and a − on its body, touch the **red** probe to the + terminal and the
-   **black** probe to the − terminal. A ceramic or film capacitor has no polarity, so either way round works.
+4. If the capacitor is polarised, with a + and a − on its body, connect the **black** probe to the − terminal first, then touch
+   the **red** probe to the + terminal. A ceramic or film capacitor has no polarity, so either way round works.
 5. Wait until the reading settles. The manufacturer's manual says to read the value once it stabilises. Then read the
-   large number and its unit at the top right.
+   large number and its unit at the top right. Then lift both probes off the capacitor.
 
 {{ shot("dmm-capacitance", "Capacitance in nanofarads: 9.999 nF with the capacitor symbol at the top left. The range label reads AUTO 9.999 nF.") }}
 

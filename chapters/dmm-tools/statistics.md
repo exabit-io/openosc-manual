@@ -14,7 +14,7 @@ needs: when MIN and MAX are in different units from the reading, each shows its 
 
 {{ shot("dmm-vdc", "The reading with its statistics row underneath: MIN, MAX and AVG, in the default view.") }}
 
-The row is controlled by the **Statistics** row, {{ menu("Measurement", "Statistics") }}. When that
+The row is controlled by the **Statistics** row, {{ menu("Measurement", "Statistics") }}, on the second page of the list. When that
 row is on, the values stay on the main screen. When it is off, the values are hidden there, and the Statistics view
 becomes available in its place, as described in the next section.
 
@@ -41,7 +41,7 @@ The views loop: from the last one, a press of {{ key("→") }} returns to the fi
 
 The statistics run on from the moment the meter starts, until something starts them again. These things do:
 
-- the **Reset statistics** row, {{ menu("Measurement", "Reset statistics") }};
+- the **Reset statistics** row, {{ menu("Measurement", "Reset statistics") }}, on the fourth page;
 - a change of function, such as from DC volts to AC volts, or from volts to ohms;
 - a change to the reference set with {{ key("REL") }}, as described in {{ ref("dmm-tools/relative", "Relative measurement") }}.
 
@@ -83,8 +83,7 @@ sometimes fails to make contact. A single reading may miss it. Statistics and th
    shows the resistor symbol, the unit beside the number is Ω, kΩ or MΩ, the black lead is in COM, and the hint at the top reads
    {{ says("COM+V") }}. For a fault that shows as a voltage, select DC volts and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}.
-2. Disconnect every source first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Connect the leads to the two
-   ends of the cable, connector or switch, clip them on rather than holding them, and move the part slowly while you watch the
+2. Disconnect every source first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Connect the black lead to one end of the cable, connector or switch first, then the red lead to the other end, clip them on rather than holding them, and move the part slowly while you watch the
    screen on resistance. Only a fault that shows as a voltage needs the circuit running. For that, select DC volts, as in
    {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and do this only on a circuit that you know is separated from mains and
    that stays below the manufacturer's caution voltages, {{ board.manual.caution_dc }} DC and {{ board.manual.caution_ac }} AC.
@@ -109,8 +108,7 @@ overload is left out of the statistics, and it shows as a gap in the trend. A re
   value.
 
 ::: {.callout .try}
-Select DC volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Push the two wires of the battery clip into two breadboard rows, one wire to each row, then clip it onto the battery. Touch the
-probes to those two rows. Read the battery's voltage. Clip the battery
+If the meter is showing another function, select DC volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Push the two wires of the battery clip into two breadboard rows, one wire to each row, then clip it onto the battery. Connect the black probe to one of those rows first, then touch the red probe to the other. Read the battery's voltage. Clip the battery
 off, fit a 10 kΩ resistor between the two rows, and clip the battery on again. With the probes still on the rows, reset the
 statistics, so that MIN records the battery and not open probes, and let the trend run for a minute. Write down the MIN and MAX.
 Clip the battery off, take the resistor out, and clip the battery on again. Reset the statistics again, so that the second MIN is
