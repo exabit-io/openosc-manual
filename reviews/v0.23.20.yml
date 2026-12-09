@@ -5,64 +5,71 @@
 from: v0.23.19
 to: v0.23.20
 releases:
-  v0.23.20: ''
+  v0.23.20: "Every point of the release note is in the manual or checked to need nothing: Recovery's interrupted USB write and the matching .ZTK (install/updating, troubleshooting/recovery-screens, R10 kept); the four new decoders and RC-5, extended RC-5 and RC-6 (scope-decode/others, what-decoding, practice/infrared); Detect baud's new messages (scope-decode/uart); the Wireless Module's keyboard, Time zone, icon after a power toggle and saved Wi-Fi Off at start, and Bluetooth's replies and steadier signal (settings/wireless-module, tour/screen, files/* dates); Settings > Device > Memory (settings/device/memory, new); DMM UART errors at start (the INVALID row of troubleshooting/symptoms); the generator module's acknowledgements (internal: generator-reference and the NO ACK sentence still true). Testing: \"Tested on a ZT703S with ESP32-C3 and ran offline checks for both models\", quoted in welcome/this-model and settings/wireless-module for v0.23.20. Nothing in the release was decoded, tried or pictured on an instrument by the manual's authors: the open lines say so. The owner's bench observations of 2026-12-09 stay what they are, seen once on OpenOSC 0.23.19, and say so (observed.on_firmware)."
 rows:
-  panel/scope/decoder/msg-protocol: ''
-  panel/scope/decoder/msg-view: ''
-  panel/scope/decoder/decoder-update: ''
-  panel/scope/decoder/decoder-hysteresis: ''
-  panel/scope/decoder/decoder-min-pulse: ''
-  panel/scope/decoder/count: ''
-  panel/scope/decoder/decoder-baud: ''
-  panel/scope/decoder/decoder-idle-level: ''
-  panel/scope/decoder/bode-save-csv: ''
-  panel/scope/decoder/mode: ''
+  panel/scope/decoder/msg-protocol: "Protocol gained MAVLink, SBUS, CRSF and DShot: what-decoding \"Which bus is which\" has a row for each with its one line (editor-2, 153eb44); each is described in scope-decode/others (senior-b); uart and i2c-spi name none of them. scope-decode/others: a paragraph for each of the four, from their source, and the IR paragraph for NEC, RC-5 and RC-6 (senior-b, 484347f)."
+  panel/scope/decoder/msg-view: "View now also offered for the four new decoders: what uart, what-decoding, serial, math-fft and xy-reference say of the View row is still true (editor-2, 153eb44)."
+  panel/scope/decoder/decoder-update: "The row is now also offered for the four new decoders; no section names it for a protocol, and what the decoder chapter says of it is unchanged (editor-2, 153eb44)."
+  panel/scope/decoder/decoder-hysteresis: "The row is now also offered for the four new decoders; no section names it for a protocol, and what the decoder chapter says of it is unchanged (editor-2, 153eb44)."
+  panel/scope/decoder/decoder-min-pulse: "The row is now also offered for the four new decoders; no section names it for a protocol, and what the decoder chapter says of it is unchanged (editor-2, 153eb44)."
+  panel/scope/decoder/count: "The RX line row now also for the four new decoders: uart's Set RX line (row 4, page 1) still true (editor-2, 153eb44); the new decoders' line rows are in scope-decode/others."
+  panel/scope/decoder/decoder-baud: "Baud now also for MAVLink (UART's own row): uart says Baud and Detect baud are on the second page, and Detect baud is for UART, RS-232 and RS-485 only (editor-2, 153eb44). scope-decode/others: MAVLink's Baud is UART's own row (machine.cpp), with no Detect baud; SBUS and CRSF have fixed speeds and no Baud row (senior-b, 484347f)."
+  panel/scope/decoder/decoder-idle-level: "Idle level gained Normal (idle high) and Inverted (idle low): scope-decode/others gives SBUS Inverted (idle low) as the start and Normal for a tap that is not inverted, and High or Low (inverted) for MAVLink and CRSF, from decoder_properties.cpp and machine.cpp (senior-b, 484347f); uart's UART choices unchanged (editor-2, 153eb44)."
+  panel/scope/decoder/bode-save-csv: "Save CSV also for the four new decoders: still the decoder panel's last row, on page 2, as what-decoding says (editor-2, 153eb44); scope-bode/run's Save CSV is the Bode setup's own row."
+  panel/scope/decoder/mode: "A new row Mode for DShot, in the place of Idle level (decoder_properties.cpp line 175): scope-decode/others, Unidirectional (the start) or Bidirectional, and what bidirectional DShot sends back (senior-b, 484347f). dmm-tools/hold and scope-trigger/modes, listed by the word Mode, are untouched: the meter's Hold Mode row is the same at both tags (editor-4)."
 texts:
-  settings_memory: ''
-  page_memory: ''
-  memory_static: ''
-  memory_used: ''
-  memory_free: ''
-  memory_size: ''
-  memory_gui_heap: ''
-  memory_heap_detail: ''
-  memory_note: ''
-  msg_detect_baud_cannot_measure: ''
-  msg_detect_baud_few_edges: ''
-  msg_detect_baud_bits_too_short: ''
-  msg_detect_baud_no_clean_rate: ''
-  msg_detect_baud_two_rates: ''
-  companion_time_zone: ''
-  companion_local_time: ''
-  companion_space: ''
-  decoder_dshot_bidirectional: ''
-  decoder_dshot_normal: ''
+  settings_memory: "The row Memory under Settings > Device (src/ui/settings/catalog.cpp, Action::None, Page::Memory): the new section settings/device/memory says how to open it (editor-1, 0825e81)."
+  page_memory: "MEMORY, the page's title: named in settings/device/memory through says()."
+  memory_static: "\"Static, KiB\", the heading over the areas' figures: printed through says() as the unit of the table."
+  memory_used: "The Used column: the memory each area gives the program when it is linked; it does not change while the instrument runs (data/memory.hpp, memory_layout.cpp)."
+  memory_free: "The Free column: the room above the program; the stack's room in DTCM, room for a larger program in Flash."
+  memory_size: "The Size column: the size of the area."
+  memory_gui_heap: "The GUI heap row: used, free and total of the screen's pool, which change while the instrument runs; dashes when the pool cannot be read (gui_heap.cpp) (2331c77)."
+  memory_heap_detail: "\"Peak {peak}, largest free block {block}\": explained (the most the pool has held since the start, the largest single free piece); a format string, printed in quotes as the source has it."
+  memory_note: "\"{stack} free is stack room; the GUI heap is in {heap}\": explained as the last line, shown when the pool's bank is known."
+  msg_detect_baud_cannot_measure: "scope-decode/uart, the Detect baud table: \"Detect baud cannot measure\" with its four reasons (decode_channel_off, decode_coupling, decode_no_scale, decode_threshold_outside), through says(), and what to do (editor-2, 153eb44)."
+  msg_detect_baud_few_edges: "scope-decode/uart, the Detect baud table: too few clean edges; capture more characters or check the threshold (editor-2, 153eb44)."
+  msg_detect_baud_bits_too_short: "scope-decode/uart, the Detect baud table: bits too short to sample (uart.hpp undersampled()); raise the sample rate, then HOLD and MENU (editor-2, 153eb44)."
+  msg_detect_baud_no_clean_rate: "scope-decode/uart, the Detect baud table: no rate decodes cleanly; check data bits, parity and stop bits, or capture more (editor-2, 153eb44)."
+  msg_detect_baud_two_rates: "scope-decode/uart, the Detect baud table: two rates fit; capture other characters or set Baud by hand (editor-2, 153eb44)."
+  companion_time_zone: "settings/wireless-module \"The time of day\": Time zone, past the middle of the list, the offset from UTC (UTC-12:00 to UTC+14:00 with the half and quarter hours, time_zone.hpp), the instrument's own setting, saved with the settings, no summer time (senior-a, ec1007e)."
+  companion_local_time: "settings/wireless-module: the UTC and Local time rows show the time, or Unsynced; new files carry the local date and time once the instrument has had it (senior-a, ec1007e)."
+  companion_space: "settings/wireless-module: Space on the keyboard's bottom row, beside Connect (property_panel.cpp, text_keyboard.cpp) (senior-a, ec1007e)."
+  decoder_dshot_bidirectional: "Bidirectional, DShot's Mode choice: scope-decode/others through says(), with what the controller's answers show (senior-b, 484347f)."
+  decoder_dshot_normal: "Unidirectional, DShot's Mode choice and its start: scope-decode/others through says() (senior-b, 484347f)."
 pictures: {}
 screens: {}
 sources:
-  README.md: ''
-  docs/SCPI_DESKTOP.md: ''
-  include/openosc/companion/signal_levels.hpp: ''
-  include/openosc/companion/wireless_glyph.hpp: ''
-  include/openosc/decode/protocols/ir.hpp: ''
-  include/openosc/decode/protocols/uart.hpp: ''
-  include/openosc/decode/settings.hpp: ''
-  include/openosc/settings/preferences.hpp: ''
-  src/application/companion/menu.cpp: ''
-  src/application/controller.cpp: ''
-  src/application/data_display.cpp: ''
-  src/application/instruments/decoder_keys.cpp: ''
-  src/application/settings_actions.cpp: ''
-  src/decode/job.cpp: ''
-  src/decode/protocols/ir.cpp: ''
-  src/decode/protocols/uart.cpp: ''
-  src/decode/table_text.cpp: ''
-  src/esp32/README.md: ''
-  src/generator/module_output.cpp: ''
-  src/i18n/catalog.cpp: ''
-  src/settings/preferences_json.cpp: ''
-  src/ui/editors/decoder_properties.cpp: ''
-  src/ui/settings/catalog.cpp: ''
+  README.md: "The decoder list now names IR (NEC, RC-5, RC-6), MAVLink, SBUS, CRSF and DShot, and the download badges changed. No section prints README's decoder list: the decoders are described from the source in scope-decode (four new paragraphs and the IR paragraph in \"The other decoders\"). Nothing else in the sections that cite README (install, licence, specifications, storage, language, recovery screens, welcome) is touched by the diff."
+  docs/SCPI_DESKTOP.md: "Every hunk is about the decoder: the CSV events of RC-5 and RC-6 and of the four new decoders, the protocol names MAVLINK, SBUS, CRSF, DSHOT for DEC:PROT, MAVLink on DEC:UART:BAUD, MAVLink and CRSF on DEC:UART:POL, DEC:SBUS:POL and DEC:DSHOT:MODE. The sections that cite it for other commands (safety/mains, voltage-warning, auto-setup, generator-reference, start-measurement, auto-offset) are not touched by the diff. Checked again for voltage-warning (editor-4) and auto-offset (senior-a): nothing there changes. computer/remote lists no decoder command or protocol name, so nothing there (senior-b)."
+  include/openosc/companion/signal_levels.hpp: "The Bluetooth signal figure is now the middle of the last five readings (SignalMedian<5>); settings/wireless-module says so, and that it is in the module's own program, which an instrument update does not change (senior-a, ec1007e)."
+  include/openosc/companion/wireless_glyph.hpp: "The glyph is now hidden while the module's power is off (Link::State::Off), and the Idle line names Station after a failed join. tour/screen states all five states from the header: hidden with no module or its power off; muted while Wi-Fi is not up (starting, stopping, unavailable, Bluetooth alone, Station with no network or after a failed join); faint arcs while joining or scanning; accent when connected or running its own network (editor-3, 40aecbe; aee2515)."
+  include/openosc/decode/protocols/ir.hpp: "The infrared decoder now reads RC-5, extended RC-5 and RC-6 (mode 0 decoded, other modes as bytes) beside NEC: practice/infrared says so and that its exercise and timing are NEC's, with RC-6 read more reliably at 20 kS/s or more (editor-2, 153eb44); the IR paragraph of scope-decode/others (senior-b)."
+  include/openosc/decode/protocols/uart.hpp: "BaudEstimator::undersampled() and the count of passing rates: the \"bits too short\" and \"two rates\" messages of the Detect baud table in scope-decode/uart (editor-2, 153eb44)."
+  include/openosc/decode/settings.hpp: "Protocol gained Mavlink, Sbus, Crsf, Dshot, with sbusNormal (standard SBUS idles low) and dshotBidirectional: what-decoding's rows (editor-2, 153eb44); scope-decode/others (senior-b). scope-decode/others: the four protocols, SBUS's inverted start and DShot's bidirectional choice (senior-b, 484347f)."
+  include/openosc/settings/preferences.hpp: "One new preference, utcOffsetQuarters (Settings > Wireless Module > Time zone, saved as utc_offset_minutes); ThemeMode now one byte to make room. The sections that cite the file for other preferences are not touched; the time zone is described in settings/wireless-module. Checked for the display rows and the USB controller by senior-a: none of their rows or values change. settings/device/restore-settings now names the time zone going back to UTC (senior-b, 484347f)."
+  src/application/companion/menu.cpp: "settings/wireless-module: the password keyboard (arrows, MENU types, F1 capitals, F2 symbols, F3 deletes, F4 back, Space and Connect; fewer than 8 characters refused), the Time zone and Local time rows, Power bringing back the saved Wi-Fi mode, Off included; all from the source, not tried with a module (open line) (senior-a, ec1007e)."
+  src/application/controller.cpp: "Three additions: the saved time zone is sent to the companion at start and on Reload settings JSON, and the Memory page is drawn from a fresh report each time. The key handling the citing sections describe (the MENU hold, Remote, screenshots, power-off hold) is unchanged; the key sheet's MENU row stays true. Checked for files/screenshots, usb-remote, symptoms and language by senior-a (lines 354-440): unchanged. Newly cited by restore-settings for the zone applied from the settings at start (senior-b, 484347f)."
+  src/application/data_display.cpp: "One addition: on the instrument (not the emulator) the Wireless Module panel's own soft keys are served first (the on-screen keyboard). The citing sections (calibration/when, voltage-warning, scope-bode/run, what-decoding) are not touched. Checked for voltage-warning by editor-4 and for the decoder sections by editor-2: not their logic. calibration/when checked by senior-b."
+  src/application/instruments/decoder_keys.cpp: "Each Detect baud miss mapped to its message: the table in scope-decode/uart, through says(); what-decoding unchanged (editor-2, 153eb44)."
+  src/application/settings_actions.cpp: "A comment only: Memory, like About and Storage, also returns on MENU. Nothing to change in the citing sections. Checked for the settings/device pages that cite it by senior-b."
+  src/decode/job.cpp: "The baud search's refusal reasons, as decoder_keys.cpp maps them: the cannot-measure row of the table; the decoders added to the job are described in scope-decode/others (editor-2, 153eb44). For scope-decode/others (Detect baud on RS-485): the change only returns the reason a search found no rate; nothing there changes (senior-b, 484347f)."
+  src/decode/protocols/ir.cpp: "The RC-5 and RC-6 decoding behind ir.hpp: as that line (editor-2, 153eb44)."
+  src/decode/protocols/uart.cpp: "The implementation of undersampled() and passing: as uart.hpp (editor-2, 153eb44)."
+  src/decode/table_text.cpp: "The table text of the four new decoders (identifier, data, details, status codes N/C, CRC, INC, FS, PE, FE, CUT, Fs?) and of RC-5 and RC-6: scope-decode/others describes each column and code (senior-b, 484347f); uart's codes ok, PE, FE, BRK unchanged (editor-2). Two oddities (the SBUS and DShot detail words follow the UART Idle level; no word before line/thr for MAVLink, SBUS, CRSF) are in open lines, promised nowhere, and written up for the project lead in firmware-notes.md."
+  src/esp32/README.md: "The module notes now describe the keyboard, the Time zone and Bluetooth re-pairing; settings/wireless-module agrees and links the notes at the pinned tag for installing the module's own files (senior-a, ec1007e)."
+  src/generator/module_output.cpp: "The interrupt-to-foreground ring of the generator module's acknowledgements is now std::atomic with release and acquire (the release note's \"handled more reliably\"); the conditions that hold or report the output are unchanged, module_link.cpp and output.cpp identical. generator-reference and generator/what-for's NO ACK sentence stay true (senior-b, editor-1)."
+  src/i18n/catalog.cpp: "The generated text catalogue, regenerated for the new texts in every language (the texts themselves are answered one by one under texts). auto-offset, the section that cites it, prints none of the changed texts."
+  src/settings/preferences_json.cpp: "utc_offset_minutes read and written (absent or not a time zone's offset: UTC, never a reason to refuse the file). generator-reference and adjustment-popups, the citing sections, are not touched. Checked for generator-reference by senior-b."
+  src/ui/editors/decoder_properties.cpp: "The rows of the new decoders and DShot's Mode in place of Idle level: uart's page directions checked against the row order (Baud, Detect baud and Save CSV on page 2) (editor-2, 153eb44); the new decoders' rows in scope-decode/others (senior-b). scope-decode/others: the rows each new decoder offers and their choices (senior-b, 484347f)."
+  src/ui/settings/catalog.cpp: "A new row Memory under Settings > Device, opening the MEMORY page (Action::None, Page::Memory). Written as settings/device/memory (editor-1, 0825e81, 2331c77); the menu map prints it with the settings tree; the \"how far down\" phrases for the Device list re-checked (senior-a, senior-b). With Memory as Device's third row, Power and Scope calibration are on Device's second page: the nine Power pages and scope-calibration/index say so (senior-b, 484347f)."
+  include/openosc/data/memory.hpp: "Newly cited by settings/device/memory: the memory report (the areas' used, free and size, the GUI heap and its peak and largest free block) the Memory page shows (editor-1, 0825e81)."
+  src/decode/machine.cpp: "Newly cited by scope-decode/others: how the new decoders are set up (MAVLink takes the UART's baud and polarity, SBUS inverted unless Normal is chosen, CRSF the UART polarity, DShot bidirectional by its Mode row) (senior-b, 484347f)."
+  src/esp32/main/bluetooth.cpp: "Newly cited by settings/wireless-module: Bluetooth keeps SCPI replies after a bonded reconnect, re-pairing by switching Bluetooth LE off and on (one try within a minute), the signal figure the middle of the last five readings; in the module's own program, not tried (open line) (senior-a, ec1007e)."
+  src/measurement/dmm/uart_dma.cpp: "Newly cited in troubleshooting/symptoms: a transfer error while the meter's link starts now stays as a hardware error, shown as INVALID (format/meter.hpp), and the link watchdog restarts it; the INVALID row says to wait a few seconds after a start before reporting it (editor-4's finding, 54e1ffc)."
+  src/storage/fat_time.cpp: "Newly cited by files/screenshots and files/captures: a new file carries a local date and time, by the Time zone, only after the instrument has had the time from the module since it was switched on (senior-a, ec1007e)."
+  src/ui/property_panel.cpp: "Newly cited by settings/wireless-module for the on-screen keyboard: its rows, the bottom row with Space and Connect, the field showing the last character typed (senior-a, ec1007e)."
+  vendor/usb/Class/MSC/Src/usbd_msc_bot.c: "Newly cited by install/updating and troubleshooting/recovery-screens: on a storage error partway through a write, Recovery halts the transfer and returns a failed status before the next command; a firmware update alone does not bring this Recovery (senior-a, ec1007e; no typed version, 2c46643)."
 wiki: {}
 languages: {}
 files: {}

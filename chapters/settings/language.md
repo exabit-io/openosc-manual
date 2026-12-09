@@ -11,7 +11,7 @@ languages in your file.
 are drawn again in the new language when you choose it.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Settings", "Language") }}, on the second page of the Settings list, and press {{ key("MENU") }}. The
+2. Choose {{ menu("Settings", "Language") }}, on the {{ row_page("settings/language") }} page of the Settings list, and press {{ key("MENU") }}. The
    list of languages opens.
 3. Press {{ key("↑") }} or {{ key("↓") }} to choose a language.
 4. Press {{ key("MENU") }} to keep it. Press {{ key("F4") }} to close the list without a change.
