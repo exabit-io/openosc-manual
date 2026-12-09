@@ -404,7 +404,7 @@ def fuse_pair(ex):
                 f'<rect x="{x + 20}" y="{y + 40}" width="22" height="30" rx="3" fill="#c9ced6" stroke="{INK}"/>',
                 f'<rect x="{x + 128}" y="{y + 40}" width="22" height="30" rx="3" fill="#c9ced6" stroke="{INK}"/>',
                 f'<rect x="{x + 42}" y="{y + 42}" width="86" height="26" fill="#f4f1ea" stroke="{INK}"/>',
-                text(x + 85, y + 60, "250V", size=9.5)]
+                text(x + 85, y + 60, "current, voltage", size=8.5, fill=MUTED)]
     return _pair([(look, 170, "a cylindrical fuse, 5 × 20 mm")], [(_sym(lambda e: e.Fuse()), "fuse")])
 
 

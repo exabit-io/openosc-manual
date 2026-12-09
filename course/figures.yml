@@ -11,7 +11,7 @@ figures:
   drawing-from-parts: {alt: "The parts of a loop of a battery, a resistor and the meter laid out on a breadboard, and beside it the same loop as a circuit drawing, each part with its symbol and its name."}
   short-open: {alt: "A 9 V battery, a 1 kΩ resistor and a push button in one loop, with the meter's leads across the push button."}
   wire-kinds: {alt: "Four kinds of wire, drawn: a solid wire, a stranded wire, a jumper wire with its pins, and a flat cable of several wires side by side."}
-  fuse-pair: {alt: "A cylindrical fuse of 5 by 20 millimetres with metal caps at both ends and its marking on the body, beside the symbol of a fuse."}
+  fuse-pair: {alt: "A cylindrical fuse of 5 by 20 millimetres with metal caps at both ends, its current and voltage printed on the body, beside the symbol of a fuse: a narrow rectangle with the line running through it."}
   switch-pair: {alt: "A slide switch and a push button, drawn, beside the symbols of a one-way switch, a two-way switch and a push button."}
   button-pins: {alt: "A four-pin push button seen from above. Lines show the two pairs of pins that are joined inside; the button joins the two pairs while it is pressed."}
   relay-pair: {alt: "A relay drawn with its case open: a coil on an iron core, a moving armature and a set of contacts. Beside it, the symbol of a relay with its coil and its contacts."}

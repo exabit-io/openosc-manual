@@ -38,7 +38,7 @@ def tolerance(v, entry):
     """A part's marked value and the band its tolerance allows."""
     share, unit = entry["tolerance"], entry["unit"]
     value = v["X"]
-    return {"value": eng(value, unit), "tolerance": percent(share), "low": eng(value * (1 - share), unit, 4),
+    return {"value": eng(value, unit), "tolerance": f"{share * 100:g}\u00a0%", "low": eng(value * (1 - share), unit, 4),
             "high": eng(value * (1 + share), unit, 4), "low_value": value * (1 - share), "high_value": value * (1 + share)}
 
 
