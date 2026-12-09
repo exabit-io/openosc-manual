@@ -77,7 +77,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
 - **The decoder shows nothing, although the bursts are on the screen.** Check that the protocol is the infrared one and that
   its channel is channel 1. The decoder reads NEC, RC-5 (and extended RC-5), and RC-6 of mode 0. A remote in another format
   shows only fragment rows, with no address or command, and an RC-6 frame of another mode shows its data as bytes. This
-  exercise and its timing are NEC's, so use a NEC remote for it. RC-6 is read more reliably at 20 kS/s or more.
+  exercise and its timing are NEC's, so use an NEC remote for it. RC-6 is read more reliably at 20 kS/s or more.
 - **Only one frame shows, although the key is held.** The record is too short for the next frame, which starts {{ c.period_early }} to {{ c.period_late }}
   after the first. Set the time per division to 50 ms, as in step 2.
 - **Decoded rows show a check failure, or the frames do not line up.** The light is too strong or too weak, or the remote's
