@@ -82,7 +82,10 @@ def svg(board, marked=()):
     """marked: lead numbers drawn in red, named in the legend (a section that is about those leads)."""
     cpu, can = facts(board)
     marked = sorted(set(int(n) for n in marked))
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}">']
+    # font-family on the root: WeasyPrint does not read the stylesheet's var(--sans) for an SVG, and a browser still
+    # takes the stylesheet's rule (senior-b's finding, job 8).
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" font-family="Atkinson Hyperlegible Next, sans-serif" '
+           f'viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}">']
     # The board around the package, as a wash, so that the printed dot can be drawn white on it.
     out.append(f'<rect x="20" y="20" width="{WIDTH - 40}" height="{HEIGHT - 90}" rx="8" fill="{WASH}" stroke="{RULE}" stroke-width="1"/>')
     # The can beside the middle of the first row (the row that starts at lead 1).
