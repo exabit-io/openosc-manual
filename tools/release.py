@@ -256,7 +256,9 @@ class Delta:
         for key in added:
             # A short single word ("Good", "Both") is quoted somewhere for another reason: only a longer
             # text counts as dealt with because the manual quotes it.
-            distinct = [variant for variant in new[key]["variants"] if " " in variant.strip() or len(variant) >= 10]
+            # A message of several lines is quoted a line at a time: a quoted line of it counts.
+            distinct = [part for variant in new[key]["variants"] for part in {variant, *variant.split("\n")}
+                        if " " in part.strip() or len(part) >= 10]
             quoted = sorted({section for variant in distinct for section in self.said.get(variant, [])})
             note = f" ({new[key]['note']})" if new[key]["note"] else ""
             self.add("text", key, f"new text “{new[key]['text']}”{note}", where=used.get(key, ()),
@@ -272,6 +274,8 @@ class Delta:
         # A text the manual quotes that the firmware had and no longer has, catalogue or source literal.
         had = {variant for entry in old.values() for variant in entry["variants"]} | literals(self.firmware, self.old)
         has = {variant for entry in new.values() for variant in entry["variants"]} | literals(self.firmware, self.new)
+        # A text that gained a second line is still there: the manual's quote of its first line holds.
+        has |= {line for text in list(has) if "\n" in text for line in text.split("\n") if line.strip()}
         for text, where in sorted(self.said.items()):
             if text in had and text not in has:
                 self.add("quote", text, f"the manual quotes “{text}”, which the firmware no longer has", where=where)
