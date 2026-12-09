@@ -95,6 +95,8 @@ def part(v, entry):
         found["resistance"] = eng(v["X_resistance"], "Ω")
     if "X_forward" in v:  # a diode's or an LED's stated forward voltage (circuits/parts.yml: `forward`)
         found["forward"] = eng(v["X_forward"], "V")
+    if "X_name" in v:  # the part as the parts list names it, for buying (circuits/parts.yml: `name`)
+        found["name"] = v["X_name"]
     if "X_forward_current" in v:  # the current a diode's typical forward voltage is given at
         found["forward_current"] = eng(v["X_forward_current"], "A")
     if "X_forward_low" in v:
@@ -290,7 +292,7 @@ def load(parts):
                 raise SystemExit(f"course: {ident}: {letter} is {name!r}, which is not in circuits/parts.yml")
             if "value" in parts[name]:
                 values[letter] = parts[name]["value"]
-            for extra in ("resistance", "forward", "forward_low", "saturation", "forward_current"):
+            for extra in ("resistance", "forward", "forward_low", "saturation", "forward_current", "name"):
                 if extra in parts[name]:
                     values[f"{letter}_{extra}"] = parts[name][extra]
         found[ident] = KINDS[entry["kind"]](values, entry)
