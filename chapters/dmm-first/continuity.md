@@ -48,9 +48,9 @@ another.
 
 ### What open looks like on screen
 
-When the path is broken, the meter cannot find a value. The display shows {{ says("OL") }}, the badge at the top left
-shows {{ says("OVERLOAD") }}, and the buzzer stays silent. On the screen picture, that is what an open path shows: OL from the overload rule. No source says what a real open
-path reads in continuity. Silence alone does not prove a
+When the path is broken, expect what the picture above shows: {{ says("OL") }} in place of the number, the
+{{ says("OVERLOAD") }} badge at the top left, and no beep. That picture was made on a computer from an overload reading;
+what the instrument shows for an open path has not been checked on one. Silence alone does not prove a
 break: a path with a resistance above the threshold also stays silent, and another path between the probes can make the
 buzzer sound even when the cable is broken. Check a wire you know is good before you trust a silence.
 
