@@ -15,7 +15,8 @@
 //   one is short:           full height, SHORT_US long
 // (The names in capitals are set below; the _US ones are in microseconds.)
 //
-// NOT RUN: this sketch has not been compiled for a board or run on one.
+// TESTED: compiled for the Uno and the Nano with the Arduino tools, and loaded onto an Uno R3.
+// What was seen there is in the manual, under "The sketches".
 
 const byte D2_ONLY = bit(2);            // D2 is bit 2 of the chip's "port D"
 const byte D2_AND_D3 = bit(2) | bit(3);  // D3 is bit 3

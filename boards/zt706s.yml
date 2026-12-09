@@ -99,6 +99,9 @@ observed:
     frequency: "0.999 kHz"                       # the other instrument's frequency readout
   probe_reference:                               # the square wave at the signal terminal while the generator output is off
     peak_to_peak: "3.16 V"                       # read as 316 mV with the probe at X10 and the channel at 1:1 (the owner confirmed the X10)
+    probe_switch: "X10"                          # the switch on the probe, confirmed by the owner
+    channel_setting: "1:1"                       # the channel's Probe row
+    screen_read: "316 mV"                        # what the screen showed, a tenth of the signal
     frequency: "0.996 kHz"                       # the frequency readout; the firmware's nominal figures are 1 kHz and 3.0 V
     # A second look (the owner's photographs, 2026-12-08): probe at X10, channel at 10:1, 1 V/div, 500 µs/div.
     readout_peak_to_peak: "3.45 V to 3.49 V"     # the Vpp readout, which includes the spikes on the edges

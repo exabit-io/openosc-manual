@@ -9,7 +9,8 @@
 // A 16 MHz board cannot make BAUD exactly: it really sends at about 117600 for BAUD = 115200,
 // 2 % fast. It still decodes, but a measured baud rate may read higher than BAUD.
 //
-// NOT RUN: this sketch has not been compiled for a board or run on one.
+// TESTED: compiled for the Uno and the Nano with the Arduino tools, and loaded onto an Uno R3.
+// What was seen there is in the manual, under "The sketches".
 
 const long BAUD = 115200;            // bits a second
 const char MESSAGE[] = "Hello";      // what is sent

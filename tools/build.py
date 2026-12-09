@@ -224,6 +224,10 @@ class Book:
                             if self.manifest["publication"]["public"] else ""),
             # The names of the sketch files that every PDF carries inside it as attachments (pdf()).
             "attached_sketches": [path.name for path, _ in sketch_files()],
+            # What was done with the sketches on the Arduino tools and on a real board (circuits/sketches/tested.yml,
+            # written by tools/sketches.py --board and checked against the files): .date, .tool, .core, .library,
+            # .compiled_for, .run_on, .sketches[name].seen.
+            "sketch_test": sketch_check.tested(),
             "year": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).year,
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
             "place": self.place, "front": self.front,

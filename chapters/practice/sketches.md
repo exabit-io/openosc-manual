@@ -10,10 +10,20 @@ The same files come with this manual as `{{ sketch_archive }}`{% if downloads %}
 edition at {{ downloads }}{% endif %}, one folder per sketch, so you do not have to copy them from these pages.
 [The PDF of this manual carries the same files inside it. A PDF program lists them as attachments, often under a paper-clip symbol, and saves them from there: {{ attached_sketches | join(", ") }}.]{.print-only}
 
-These sketches are compiled on a computer, against stand-ins for the Arduino core and the three libraries, with warnings
-as errors. That finds a misspelt name or a missing bracket. The 1-Wire sketch is also run there against a simulated sensor:
-no sensor, a wire held low, and a sensor that goes away. They are **not** compiled for a board with the Arduino program, and
-they have **not** been run on a board.
+{% set test = sketch_test %}
+On {{ test.date }} the authors compiled these sketches for the {{ test.compiled_for | join(" and the ") }} with
+{{ test.tool }}, {{ test.core }} and {{ test.library }}, and loaded each one onto an {{ test.run_on }} with nothing on
+its pins. Two of them print over USB, and that was read:
+
+- `serial_uart`: {{ test.sketches.serial_uart.seen }}
+- `onewire`: {{ test.sketches.onewire.seen }}
+
+Nobody looked at the board's pins with an oscilloscope in that run. So it shows that the sketches build and start. It
+does not show their signals, and the 1-Wire sketch was not tried with a sensor.
+
+Every build of this manual also compiles the sketches on a computer, against stand-ins for the Arduino core and the three
+libraries, with warnings as errors. The 1-Wire sketch is run there against a simulated sensor: no sensor, a wire held low,
+and a sensor that goes away.
 
 ::: {.callout .jargon}
 To **upload** a sketch is to copy it from the computer into the board. The board keeps it, and runs it every time

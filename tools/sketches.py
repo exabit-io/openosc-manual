@@ -1,26 +1,40 @@
 #!/usr/bin/env python3
-"""Compile the sketches of the practice part on this computer and run them against stand-ins.
+"""The sketches of the practice part: compiled on this computer in every build, and on a real board when asked.
 
-  python3 tools/sketches.py             # every sketch in circuits/sketches
-  python3 tools/sketches.py onewire     # only these
+  python3 tools/sketches.py                      # every sketch, on this computer, against stand-ins
+  python3 tools/sketches.py onewire              # only these
+  python3 tools/sketches.py --board /dev/ttyACM1 # with the Arduino tools, onto the Uno on that port
 
-This is not a build for a board. Nobody on this manual has compiled a sketch with the Arduino program or run
-one on a board yet, and every sketch says so in its first lines. What this does is less, and it is what can be
-done without a board or the Arduino program: each sketch is compiled as C++ against tools/sketch_host (a few
-dozen lines that declare what the sketches use of the Arduino core and of the Wire, SPI and OneWire
-libraries), with every warning an error, and then run for a few rounds of loop(). That finds a misspelt
-name, a missing bracket and a wrong argument. It does not find anything that depends on the real core: the
-size of an `int`, timing, or a library that differs from the stand-in.
+**On this computer** (the build runs this, tools/build.py): each sketch is compiled as C++ against
+tools/sketch_host (a few dozen lines that declare what the sketches use of the Arduino core and of the Wire,
+SPI and OneWire libraries), with every warning an error, and then run for a few rounds of loop(). That finds
+a misspelt name, a missing bracket and a wrong argument. It does not find anything that depends on the real
+core: the size of an `int`, timing, or a library that differs from the stand-in. A sketch that reads
+something is also run against the faults its text describes (TRIALS): the 1-Wire sketch must print a
+temperature for a sensor that answers, and must not print one when the wire is held low or the sensor is gone.
 
-A sketch that reads something is also run against the faults its text describes (TRIALS): the 1-Wire sketch
-must print a temperature for a sensor that answers, and must not print one when the wire is held low or the
-sensor is gone. The build runs this (tools/build.py), so a sketch that stops compiling stops the build.
+**On a board** (--board; needs `arduino-cli` with the core arduino:avr and the library OneWire, and an Arduino
+Uno on the port, nothing on its pins): each sketch is compiled for the Uno and the Nano, loaded onto the Uno
+and verified there, and what a printing sketch sends over USB is read back (SEEN). The result goes to
+circuits/sketches/tested.yml with the versions of the tools and the SHA-256 of each file, and the practice
+part prints it. Nobody has looked at the pins with an oscilloscope in this run: it shows that the sketches
+build and start, not what their signals look like.
+
+The build compares each sketch with tested.yml (tested()): a sketch that has changed since it was on the
+board stops the build until it has been on the board again, or until its entry is taken out of tested.yml
+and its first lines say NOT RUN again.
 """
 from pathlib import Path
+import datetime
+import hashlib
+import json
 import re
 import subprocess
 import sys
 import tempfile
+import time
+
+import yaml
 
 REPO = Path(__file__).resolve().parents[1]
 SKETCHES = REPO / "circuits/sketches"
@@ -99,6 +113,95 @@ def run(names=()):
         return {name: check(name, Path(work)) for name in names}
 
 
+TESTED = SKETCHES / "tested.yml"
+BOARDS = {"arduino:avr:uno": "Arduino Uno", "arduino:avr:nano": "Arduino Nano"}
+RUN_ON = "Arduino Uno R3"
+# What a printing sketch has to send over USB on the board, at the speed it sets, and how the manual says it.
+SEEN = {
+    "serial_uart": (b"Hello\r\n", "Its output was read over USB: Hello and the two line-ending bytes, once a second."),
+    "onewire": (b"No sensor found. Check the wiring.\r\n",
+                "With no sensor connected it printed, over USB: No sensor found. Check the wiring."),
+}
+
+
+def digest(name):
+    return hashlib.sha256((SKETCHES / name / f"{name}.ino").read_bytes()).hexdigest()
+
+
+def tested():
+    """What tested.yml says, checked against the files: {"date", "tool", "core", "compiler", "library",
+    "compiled_for", "run_on", "sketches": {name: {"sha256", "seen"}}}. A sketch that is in it must be the file
+    that was on the board and must say TESTED in its first lines; one that is not in it must say NOT RUN."""
+    record = yaml.safe_load(TESTED.read_text()) if TESTED.exists() else {"sketches": {}}
+    for path in sorted(SKETCHES.glob("*/*.ino")):
+        name, text = path.parent.name, path.read_text()
+        entry = record["sketches"].get(name)
+        if entry is None:
+            if "// NOT RUN:" not in text:
+                raise SystemExit(f"sketches: {name}.ino is not in tested.yml: its first lines have to say `// NOT RUN: ...`")
+            continue
+        if "// TESTED:" not in text or "// NOT RUN:" in text:
+            raise SystemExit(f"sketches: {name}.ino is in tested.yml: its first lines have to say `// TESTED: ...`")
+        if entry["sha256"] != digest(name):
+            raise SystemExit(f"sketches: {name}.ino has changed since it was on a board ({record['date']}). Put it on a board "
+                             "again (tools/sketches.py --board PORT), or take its entry out of circuits/sketches/tested.yml "
+                             "and make its first lines say NOT RUN")
+    return record
+
+
+def cli(*arguments):
+    ran = subprocess.run(["arduino-cli", *arguments], capture_output=True, text=True)
+    if ran.returncode:
+        raise SystemExit(f"sketches: arduino-cli {' '.join(arguments)} failed:\n{ran.stdout}{ran.stderr}")
+    return ran.stdout + ran.stderr
+
+
+def on_board(port):
+    """Compile every sketch for the Uno and the Nano, load it onto the Uno on `port`, read what it prints, and
+    write tested.yml."""
+    import serial  # pyserial: only this mode needs it
+    names = sorted(path.name for path in SKETCHES.iterdir() if path.is_dir())
+    record = {"sketches": {}}
+    with tempfile.TemporaryDirectory() as work:
+        for name in names:
+            for board in BOARDS:
+                said = cli("compile", "--fqbn", board, "--warnings", "all", "--build-path", f"{work}/{board.split(':')[-1]}-{name}",
+                           str(SKETCHES / name))
+                if re.search(rf"{name}\.ino:\d+.*warning", said):
+                    raise SystemExit(f"sketches: {name}.ino compiles for {BOARDS[board]} with a warning of its own:\n{said}")
+            cli("upload", "--fqbn", "arduino:avr:uno", "-p", port, "--input-dir", f"{work}/uno-{name}", "--verify", str(SKETCHES / name))
+            seen = None
+            if name in SEEN:
+                wanted, seen = SEEN[name]
+                speed = int(re.search(r"(?:MONITOR_BAUD|BAUD) = (\d+)", (SKETCHES / name / f"{name}.ino").read_text()).group(1))
+                with serial.Serial(port, speed, timeout=0.2) as link:  # opening the port restarts the board
+                    end, data = time.time() + 6, b""
+                    while time.time() < end:
+                        data += link.read(256)
+                if data.count(wanted) < 2:
+                    raise SystemExit(f"sketches: {name} on the board sent {data!r}, not {wanted!r} at least twice")
+            record["sketches"][name] = {"sha256": digest(name), "seen": seen}
+            print(f"{name}: compiled for {' and '.join(BOARDS.values())}, on the board" + (f"; {seen}" if seen else ""))
+    version = json.loads(cli("version", "--json"))["VersionString"]
+    cores = json.loads(cli("core", "list", "--json"))
+    core = next(item for item in cores["platforms"] if item["id"] == "arduino:avr")
+    libraries = json.loads(cli("lib", "list", "--json"))["installed_libraries"]
+    onewire = next(item["library"] for item in libraries if item["library"]["name"] == "OneWire")
+    tools = Path.home() / ".arduino15/packages/arduino/tools/avr-gcc"
+    compiler = sorted(path.name for path in tools.iterdir())[-1].split("-")[0] if tools.exists() else None
+    record = {"date": datetime.date.today().isoformat(), "tool": f"arduino-cli {version}",
+              "core": f"Arduino AVR Boards {core['installed_version']}", "compiler": f"avr-gcc {compiler}" if compiler else None,
+              "library": f"OneWire {onewire['version']}", "compiled_for": list(BOARDS.values()), "run_on": RUN_ON, **record}
+    header = ("# What was done with the sketches on the Arduino tools and on a real board, and when: written by\n"
+              "# `python3 tools/sketches.py --board PORT`, printed by the practice part ({{ sketch_test }}). Nobody looked at\n"
+              "# the pins with an oscilloscope in this run. A sketch whose file no longer has the SHA-256 recorded here stops\n"
+              "# the build (tools/sketches.py, tested()).\n")
+    TESTED.write_text(header + yaml.safe_dump(record, sort_keys=False, allow_unicode=True, width=110))
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--board"]:
+        on_board(sys.argv[2])
+        sys.exit(0)
     for sketch, trials in run(sys.argv[1:]).items():
         print(f"{sketch}: compiles against the stand-ins, {trials} trial(s) passed")
