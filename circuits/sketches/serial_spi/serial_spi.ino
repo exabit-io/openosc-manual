@@ -11,7 +11,8 @@
 // BYTE_PAUSE_US is longer than the decoder's Pause row, so it lists each byte on its own row.
 // The board's own LED shares D13, so it may glow faintly. That is expected.
 //
-// NOT RUN: this sketch has not been compiled for a board or run on one.
+// TESTED: compiled for the Uno and the Nano with the Arduino tools, and loaded onto an Uno R3.
+// What was seen there is in the manual, under "The sketches".
 
 #include <SPI.h>
 

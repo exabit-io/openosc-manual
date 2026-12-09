@@ -12,7 +12,8 @@
 // The temperature is also printed at MONITOR_BAUD (set below), so you can check the wiring
 // with the Serial Monitor before any probe is connected.
 //
-// NOT RUN: this sketch has not been compiled for a board or run on one.
+// TESTED: compiled for the Uno and the Nano with the Arduino tools, and loaded onto an Uno R3.
+// What was seen there is in the manual, under "The sketches".
 
 #include <OneWire.h>
 

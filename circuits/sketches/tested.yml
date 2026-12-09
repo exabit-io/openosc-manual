@@ -1,0 +1,29 @@
+# What was done with the sketches on the Arduino tools and on a real board, and when: written by
+# `python3 tools/sketches.py --board PORT`, printed by the practice part ({{ sketch_test }}). Nobody looked at
+# the pins with an oscilloscope in this run. A sketch whose file no longer has the SHA-256 recorded here stops
+# the build (tools/sketches.py, tested()).
+date: '2026-12-09'
+tool: arduino-cli 1.6.0
+core: Arduino AVR Boards 1.8.8
+compiler: avr-gcc 7.3.0
+library: OneWire 2.3.8
+compiled_for:
+- Arduino Uno
+- Arduino Nano
+run_on: Arduino Uno R3
+sketches:
+  glitch:
+    sha256: 6a9a541685ae947b18a847cb3ad682bb668ad85d1ef60ad79547244ae6d36d9c
+    seen: null
+  onewire:
+    sha256: 3cf9870015229ff61b1a80d9f1a02c049f948b9c6ef476c4b04caf9d2fa183a2
+    seen: 'With no sensor connected it printed, over USB: No sensor found. Check the wiring.'
+  serial_i2c:
+    sha256: 2433e85c4bc5222e9bbcc0cf9e0499e0fc93ed5564da723562fcc6014706a1f2
+    seen: null
+  serial_spi:
+    sha256: b698bf6647b9ca15d4ef345fa2a58cf5f393e8c1b3ad7e0d139061e642bdb206
+    seen: null
+  serial_uart:
+    sha256: 8512d52749882ed126f4dc6cc8ce928d74e7d2139e458298812df3ab3c8d5c53
+    seen: 'Its output was read over USB: Hello and the two line-ending bytes, once a second.'
