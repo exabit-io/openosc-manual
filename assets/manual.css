@@ -61,6 +61,15 @@ figure img { max-width: 100%; }
 /* A circuit drawing (tools/circuits.py): SVG in the page itself, so its text uses the page's typeface. */
 figure.circuit svg { max-width: 100%; height: auto; }
 figure.circuit svg text { font-family: var(--sans); }
+/* A photograph of an instrument (tools/photos.py). The numbered marks are text set over the picture: each is
+   placed by its centre, in per cent of the picture, and explained in the text beside the figure. */
+figure.photo .frame { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+figure.photo .frame img { display: block; width: 100%; height: auto; border-radius: 3px; }
+figure.photo .mark {
+  position: absolute; width: 1.5em; height: 1.5em; margin: -0.75em 0 0 -0.75em; border-radius: 50%;
+  background: #ffffff; color: #10151d; border: 0.11em solid #10151d; box-sizing: border-box;
+  font-family: var(--sans); font-weight: 700; font-size: 0.82rem; line-height: 1.28em; text-align: center;
+}
 img.screen {
   width: 320px; height: 240px; image-rendering: pixelated;
   border: 7px solid #10151d; border-radius: 9px; background: #10151d;

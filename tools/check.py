@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import circuits  # noqa: E402
 import inventory  # noqa: E402
 import openosc  # noqa: E402
+import photos  # noqa: E402
 import release  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
@@ -179,6 +180,8 @@ def main():
     checker = Checker(arguments.board)
     for path in files:
         checker.check(path)
+    if not arguments.files:     # the whole manual: the picture files and their catalogue too (tools/photos.py)
+        checker.errors += photos.check()
     for line in [] if arguments.errors else checker.warnings:
         print(f"warning: {line}")
     for line in checker.errors:

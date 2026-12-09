@@ -38,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import circuits  # noqa: E402
 import edition as editions  # noqa: E402
 import front  # noqa: E402
+import photos  # noqa: E402
 import fonts  # noqa: E402
 import inventory  # noqa: E402
 import openosc  # noqa: E402
@@ -231,6 +232,7 @@ class Book:
         self.out = REPO / "build" / board
         self.catalog = shots.load_catalog(board)
         self.used_shots, self.stubs, self.stale = set(), [], []
+        self.used_photos = set()
         self.open_notes = []  # what a section could not establish: `open:` in manual.yml, {#! open: ... !#} in a file
         self.outside = []  # per page size: what tools/pdf.py found beyond the page
         self.glued = []  # source lines whose block lost the blank line before it in rendering
@@ -271,7 +273,7 @@ class Book:
             "sketch_test": sketch_check.tested(),
             "year": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).year,
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
-            "place": self.place, "front": self.front,
+            "place": self.place, "front": self.front, "photo": self.photo,
             "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite, "the_book": self.book,
             # How many circuits there are to build: one per section (the serial section has three drawings).
             "circuit_count": len({entry.get("section", name) for name, entry in self.circuits.items()
@@ -298,6 +300,14 @@ class Book:
         self.used_shots.add(name)
         alt = self.catalog[name]["alt"].replace('"', "'")
         return f'\n\n![{caption}](shots/{name}.png){{.screen alt="{alt}"}}\n\n'
+
+    def photo(self, name, caption):
+        """A photograph of an instrument, or a screenshot an instrument saved, as a numbered figure
+        (photos/photos.yml, tools/photos.py). The caption says what it is: these are the only pictures in the
+        manual that were not drawn or made on a computer."""
+        found = photos.entry(name, self.board["id"])
+        self.used_photos.add(found["file"])
+        return photos.figure(name, found, caption)
 
     @staticmethod
     def key(*names):
@@ -845,6 +855,10 @@ class Book:
             shutil.rmtree(self.out / name, ignore_errors=True)
         shutil.copytree(MANUAL / "assets", self.out / "assets", ignore=shutil.ignore_patterns("*.lua"))
         shutil.copytree(fonts.ensure(), self.out / "fonts")
+        shutil.rmtree(self.out / "photos", ignore_errors=True)
+        for name in sorted(self.used_photos):      # only the pictures this edition shows
+            (self.out / "photos" / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(photos.PHOTOS / name, self.out / "photos" / name)
         title = self.env.from_string(self.manifest["title"]).render(self.context)
         templates = jinja2.Environment(loader=jinja2.FileSystemLoader(str(MANUAL / "templates")),
                                        undefined=jinja2.StrictUndefined, autoescape=True)
@@ -923,6 +937,9 @@ def check_weasyprint(strict):
 
 
 def build(board, formats, release, any_weasyprint):
+    problems = photos.check()   # a picture with metadata, or one nobody listed, stops every build
+    if problems:
+        fail("\n  ".join(problems))
     book = Book(board, release)
     book.out.mkdir(parents=True, exist_ok=True)
     shots.take(board)
