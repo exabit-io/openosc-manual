@@ -86,7 +86,7 @@ page 30):
 
 1. Remove the test leads, the probes, the generator leads and the USB cable, and switch the instrument off.
 2. Unscrew the four screws on the back cover and take the cover off.
-3. Take out the old fuse and fit a new one of the same model.
+3. Take out the old fuse and fit a new one of the same model. The five points below say what "the same" means.
 4. Refit the back cover and tighten the screws.
 
 {% if board.markings.back is defined %}
@@ -99,7 +99,7 @@ The manufacturer's manual says "the same model" and does not state the ratings o
 fuse: they are printed on its end caps or its body. A fuse is described by five things, and the new one matches the old
 one in all five:
 
-- the current: the same; if the same is not to be had, the next lower value that catalogues carry, never a higher one;
+- the current: the same, or the next lower value if the same cannot be had, and never a higher one;
 - the voltage: the same or more;
 - the speed: the same; catalogues mark a quick-acting fuse F and a slow one T. If the old fuse gives no speed, choose
   quick acting, which opens sooner on an overload;
