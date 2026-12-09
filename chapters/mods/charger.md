@@ -1,4 +1,4 @@
-{#! sources: wiki:Mod-Battery-Charger (the project's page, which calls itself work in progress); wiki:Hardware-Mods; board:inside (charger: marking 4086B, where, photograph 4031; ZT-706S only); src:include/openosc/power/battery.hpp:30-31 (FullMv 4200, TopMv 4120) !#}
+{#! sources: wiki:Mod-Battery-Charger (the project's page, which calls itself work in progress); wiki:Hardware-Mods; board:inside (charger: marking 4086B, where, photograph 4031; ZT-706S only); src:include/openosc/power/battery.hpp:30-31 (FullMv 4200, TopMv 4120); web:Micro One (Nanjing Micro One Electronics), the list of its Li-ion charger parts, https://www.microne.com.cn/en/li-ion-battery-charger, read 2026-12-09 by editor-4 (ME4086A at 4.2 V; no ME4086B) !#}
 {#! open: photograph 4031, the battery side with the part marked 4086B and the part marked 4R7 beside it, for the place of the charger on our board (lead editor, R27). !#}
 We have not made this change on any instrument, and we have not measured a charger on any board. What follows is the
 project's own page on the change, in our words, and what the page leaves open.
@@ -27,7 +27,7 @@ at 4.35 V charges the cell past the voltage the display counts as full.
 The project's page names two single-cell charger parts of one maker, Micro One: the ME4086BSPG (ME4086B), with a charge
 voltage of 4.35 V, and the ME4086ASPG (ME4086A), with 4.20 V. It lists both in the same package, ESOP-8: eight leads, four
 on each long side, and a metal pad under the body, the exposed pad, that is soldered to the board to carry heat away. It
-names the maker's data sheet for the pins. The 4.20 V part is the one the page proposes in place of the 4.35 V part.
+names the maker's data sheet for the pins. The 4.20 V part is the one the page proposes in place of the 4.35 V part. The maker's own list of its charger parts, as we read it on 9 December 2026, names the ME4086A at 4.2 V and no ME4086B: which part is fitted, and what it charges to, is settled on the board and not by the list.
 
 {% if board.inside is defined %}
 On our board the charger is the part marked 4086B. It sits to the left of the cell, above the part marked 4R7. We read only the
