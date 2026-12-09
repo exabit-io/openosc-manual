@@ -75,6 +75,6 @@ figures:
   converter-buck: {alt: "The step-down arrangement, no values: a switch from the input to a node, a diode from the common up to that node, a coil from the node to the output, and a capacitor and a load from the output to the common."}
   converter-boost: {alt: "The step-up arrangement, no values: a coil from the input to a node, a switch from that node to the common, a diode from the node to the output, and a capacitor and a load from the output to the common."}
   rail-load: {alt: "A source with its own resistance in series, feeding a point marked the rail, with a load from the rail back to the source."}
-  reverse-diode: {alt: "A schematic: the 9 V battery, a 1N5817 in series, and a 1 kΩ resistor as the load back to the battery; open circles on each side of the diode where the meter goes."}
-  comparator-levels: {alt: "The output against the input: high while the input rises, dropping low where it passes the upper level; low while it falls, rising high again only below the lower level. A dashed line marks the reference between the two levels."}
+  reverse-diode: {alt: "One series loop: the 9 V battery, a 1N5817 with its anode towards the battery's plus and its band towards the resistor, and a 1 kΩ resistor back to the battery's minus."}
+  comparator-levels: {alt: "The output against the wiper's voltage, 0 V to 2.5 V: high below the falling level of about 1.61 V, low above the rising level of 1.73 V to 1.77 V, keeping what it had in the gap between; a dashed line marks the reference at 1.67 V."}
 

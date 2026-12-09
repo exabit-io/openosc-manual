@@ -1495,37 +1495,35 @@ def reverse_diode(ex):
         t = {"BT1": parts["bt-9v"]["text"], "D1": parts["d-schottky"]["text"], "R1": parts["r-1k"]["text"]}
         source = c.cell(d, elm, t, "up", 5, plus="end")
         d += elm.Line().right().length(1)
-        d += (a := elm.Dot(open=True))
         d += elm.Diode().right().length(2.5).label(c.label(t, "D1"))
-        d += (b := elm.Dot(open=True))
         d += elm.Line().right().length(1)
         d += (r := elm.Resistor().down().toy(source.start).label(c.label(t, "R1"), "right"))
         d += elm.Line().tox(source.start)
-        d += elm.Label().at((a.center[0] + 1.25, a.center[1] + 1.0)).label("meter across D1, then across R1", fontsize=10)
     return _schematic(build)[0]
 
 
 def comparator_levels(ex):
-    """switching/comparator: the output against the input, with the two switching levels of comparator-levels: the
-    output high until the input rises past the upper level, low until it falls past the lower one."""
-    parts = _parts_values()
-    vs = 5.0
-    ten, hun = parts["r-10k"]["value"], parts["r-100k"]["value"]
-    bottom = ten / 2
-    ref, rth = vs * bottom / (ten + bottom), ten * bottom / (ten + bottom)
-    lvl = lambda vo: (ref * hun + vo * rth) / (rth + hun)
-    vh, vl, vhigh = lvl(vs), lvl(0.0), vs - 0.75
-    w, h, left, top, pw, ph = 580, 300, 70, 30, 470, 210
-    xmax = 2.5
-    X = lambda v: left + pw * v / xmax
+    """switching/comparator: the output against the wiper's voltage, with the levels of comparator-levels: the output
+    high below the lower level, low above the upper one, and between them it keeps what it had. The upper level is a
+    range (the output's high level is a range by the sheet); it is drawn at its middle with its range written."""
+    q = ex["comparator-levels"]
+    num = lambda s: float(str(s).split()[0].replace("\u00a0", " ").split()[0])
+    vs, ref, vl = 5.0, num(q["ref"].replace("\xa0", " ")), num(q["vl"].replace("\xa0", " "))
+    lo_hi = [float(x) for x in q["vh"].replace(" V", "").split(" to ")]
+    vh, span = sum(lo_hi) / 2, num(q["span_hi"].replace("\xa0", " "))
+    vhigh = vs - 0.75
+    w, h, left, top, pw, ph = 600, 310, 70, 40, 480, 210
+    X = lambda v: left + pw * v / span
     Y = lambda v: top + ph * (1 - v / vs)
-    body = _plot_axes(left, top, pw, ph, xmax, 0, vs, 0.5, 1, "V", "V")
-    body += [path([(X(0), Y(vhigh)), (X(vh), Y(vhigh)), (X(vh), Y(0.02)), (X(xmax), Y(0.02))], RED, 2.2),
-             path([(X(xmax), Y(0.02) - 6), (X(vl), Y(0.02) - 6), (X(vl), Y(vhigh) + 6), (X(0), Y(vhigh) + 6)], BLUE, 1.8)]
-    body += [text(X(vh) + 6, Y(vhigh / 2), f"rising: about {vh:.2f} V".replace(".", "."), size=9.5, anchor="start", fill=RED),
-             text(X(vl) - 6, Y(vhigh / 2) + 16, f"falling: about {vl:.2f} V", size=9.5, anchor="end", fill=BLUE),
-             line(X(ref), top, X(ref), top + ph, MUTED, 1, "3 3"), text(X(ref), top - 6, "reference", size=9.5, fill=MUTED)]
-    body.append(text(left + pw / 2, h - 6, "the input from the potentiometer", size=10.5))
+    body = _plot_axes(left, top, pw, ph, span, 0, vs, 0.5, 1, "V", "V")
+    body += [path([(X(0), Y(vhigh)), (X(vh), Y(vhigh)), (X(vh), Y(0.02)), (X(span), Y(0.02))], RED, 2.2),
+             path([(X(span), Y(0.02) - 6), (X(vl), Y(0.02) - 6), (X(vl), Y(vhigh) + 6), (X(0), Y(vhigh) + 6)], BLUE, 1.8)]
+    body += [text(X(vh) + 6, Y(vhigh * 0.55), f"rising: {q['vh']}", size=9.5, anchor="start", fill=RED),
+             text(X(vl) - 6, Y(vhigh * 0.35), f"falling: {q['vl']}", size=9.5, anchor="end", fill=BLUE),
+             line(X(ref), top, X(ref), top + ph, MUTED, 1, "3 3"), text(X(ref), top - 22, f"reference {q['ref']}", size=9.5, fill=MUTED),
+             path([(X(vl), top - 6), (X(vh), top - 6)], INK, 1), line(X(vl), top - 10, X(vl), top - 2), line(X(vh), top - 10, X(vh), top - 2),
+             text(X(vh) + 6, top - 4, f"the gap: {q['gap']}", size=9.5, anchor="start")]
+    body.append(text(left + pw / 2, h - 6, "the wiper's voltage", size=10.5))
     body.append(vertical(18, top + ph / 2, "output"))
     return frame(w, h, body)
 
