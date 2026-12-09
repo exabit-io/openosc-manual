@@ -250,10 +250,16 @@ def rectifier_facts(v):
     # middle drops by R2/R1 of the output. The seen_* figures are computed for the height seen on one ZT-706S
     # (board data) and belong in that edition only.
     seen = observed("zt706s", "generator_sine", "peak_to_peak")
-    output = (seen / 2 - v["D1_forward"]) / (1 + v["R2"] / v["R1"])
+    # R3 and R2 divide the wave on its way in: C2 is a short at the signal's frequency (its reactance at 1 kHz is a
+    # few ohms against R2's kilohms), so the diode's input swings R2 / (R2 + R3) of what it would without R3.
+    into = seen / 2 * v["R2"] / (v["R2"] + v["R3"])
+    output = (into - v["D1_forward"]) / (1 + v["R2"] / v["R1"])
     shift = output * v["R2"] / v["R1"]
     # Half-wave: the capacitor is filled once a cycle and empties through R1 for the rest of it.
-    return {"seen_pp": volts(seen, 2), "seen_input_peak": volts(seen / 2 - shift), "seen_output_peak": volts(output),
+    return {"series_ohms": eng(v["R3"], "Ω"),
+            # No data of ours gives the generator's highest level: the bound is per volt of it, over R3.
+            "gen_bound_per_volt": eng(1.0 / v["R3"], "A"),
+            "seen_pp": volts(seen, 2), "seen_input_peak": volts(into - shift), "seen_output_peak": volts(output),
             "seen_shift": volts(shift), "diode_drop": volts(v["D1_forward"]), "schottky_drop": volts(v["d-schottky_forward"]),
             # The variation: a Schottky diode needs less voltage, so the peaks come that much higher.
             "schottky_rise": volts(v["D1_forward"] - v["d-schottky_forward"]),
@@ -382,6 +388,11 @@ def relaxation_facts(v):
 
 
 def tank_facts(v):
+    # The generator is the only source (the project lead's case iii): R1 bounds every current through its output, and
+    # the steady part of its wave flows through R1 and the coil's wire. No data gives the generator's levels, so both
+    # are per volt: of its average level, and of its largest.
+    per_volt = {"dc_current_per_volt": eng(1.0 / (v["R1"] + v["L1_resistance"]), "A"),
+                "gen_bound_per_volt": eng(1.0 / v["R1"], "A")}
     resonance = 1 / (2 * math.pi * math.sqrt(v["L1"] * v["C1"]))
     ideal = v["R1"] / (2 * math.pi * resonance * v["L1"])  # a coil without losses
     wire = v["L1_resistance"]
@@ -400,7 +411,7 @@ def tank_facts(v):
         return inside
 
     width = edge(peak, peak * 4) - edge(peak, peak / 4)
-    return {"resonance": eng(resonance, "Hz"), "period": eng(1 / resonance, "s"), "tenth": eng(resonance / 10, "Hz", 2),
+    return {**per_volt, "resonance": eng(resonance, "Hz"), "period": eng(1 / resonance, "s"), "tenth": eng(resonance / 10, "Hz", 2),
             "ten_times": eng(resonance * 10, "Hz", 2), "q_ideal": f"{ideal:.0f}",
             "bandwidth_ideal": eng(resonance / ideal, "Hz", 2), "coil_resistance": eng(wire, "Ω", 2),
             "q_real": f"{peak / width:.1f}", "bandwidth_real": eng(width, "Hz", 2), "peak_share": percent(share(peak))}
@@ -774,7 +785,10 @@ def _shared_ground(d, elm, first, second):
 def draw_rectifier(d, elm, t):
     tap(d, elm, "GEN", "left")
     d += elm.Line().right().length(0.6)
-    # C2, plus toward the generator, takes away the steady part of its wave; R2 holds the diode's input at ground.
+    # R3 bounds every current through the generator's output (the project lead's rule (i)): the path C2, D1, C1 to
+    # ground has no other resistor. C2, plus toward the generator, takes away the steady part of its wave; R2 holds
+    # the diode's input at ground.
+    d += elm.Resistor().right().label(label(t, "R3"))
     d += elm.Capacitor(polar=True).right().label(label(t, "C2"))
     d += (source := elm.Dot())
     d += elm.Line().at(source.center).up().length(1)
