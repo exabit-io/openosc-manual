@@ -6,6 +6,7 @@
 // exist and how each is opened: a panel class the firmware adds has to be added to main() below, and
 // tools/inventory.py says so when it finds a PropertyList class that is not named here.
 #include "openosc/acquisition/request.hpp"
+#include "openosc/power/battery.hpp"
 #include "openosc/ui/editors/decoder_properties.hpp"
 #include "openosc/ui/editors/generator_editor.hpp"
 #include "openosc/ui/editors/measurement_editor.hpp"
@@ -220,6 +221,13 @@ int main() {
         }
         std::printf(",\"roll.from_ms_per_div\":%llu", static_cast<unsigned long long>(low / 1000000));
     }
+    // The cell's levels as the battery gauge holds them (include/openosc/power/battery.hpp): the low verdict, the
+    // 100 % point, "full", and the bounds of the user's trim. In millivolts, as the firmware keeps them.
+    std::printf(",\"battery.low_mv\":%u,\"battery.top_mv\":%u,\"battery.full_mv\":%u,\"battery.no_cell_mv\":%u",
+                unsigned(power::BatteryGauge::LowMv), unsigned(power::BatteryGauge::TopMv),
+                unsigned(power::BatteryGauge::FullMv), unsigned(power::BatteryGauge::NoCellMv));
+    std::printf(",\"battery.trim_offset_mv\":%d,\"battery.trim_gain_permille\":%d",
+                power::BatteryGauge::TrimOffsetMv, power::BatteryGauge::TrimGainPermille);
     std::printf("}}\n");
     return 0;
 }
