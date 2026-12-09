@@ -409,11 +409,12 @@ class Book:
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
                 f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
 
-    def package(self, caption):
+    def package(self, caption, leads=()):
         """Our own drawing of the processor's package, to find lead 1 and count the leads (tools/package.py), from
         the lead 1 marks of the part `processor` and the can `crystal-25` in the board file. Only for a board with
-        those marks: {% if board.inside is defined %}."""
-        drawing = described(package.svg(self.board), package.alt(self.board))
+        those marks: {% if board.inside is defined %}. `leads`, a list of lead numbers, draws those leads in red
+        and names them in the legend, for a section about them: package("caption", [1, 3, 4, 5])."""
+        drawing = described(package.svg(self.board, leads), package.alt(self.board, leads))
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
                 f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
 

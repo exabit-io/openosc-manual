@@ -21,7 +21,7 @@ import sys
 
 import yaml
 
-from front import INK, MUTED, RULE, WASH, text
+from front import INK, MUTED, RED, RULE, WASH, text
 
 REPO = Path(__file__).resolve().parents[1]
 WIDTH, HEIGHT = 660, 500
@@ -78,8 +78,10 @@ def number_at(number, x, y, horizontal):
     return (x - gap, y + 4, "end") if x < X0 else (x + gap, y + 4, "start")
 
 
-def svg(board):
+def svg(board, marked=()):
+    """marked: lead numbers drawn in red, named in the legend (a section that is about those leads)."""
     cpu, can = facts(board)
+    marked = sorted(set(int(n) for n in marked))
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="{WIDTH}" height="{HEIGHT}">']
     # The board around the package, as a wash, so that the printed dot can be drawn white on it.
     out.append(f'<rect x="20" y="20" width="{WIDTH - 40}" height="{HEIGHT - 90}" rx="8" fill="{WASH}" stroke="{RULE}" stroke-width="1"/>')
@@ -92,7 +94,7 @@ def svg(board):
     # The leads.
     for number, x, y, horizontal in leads():
         w, h = (LEAD_LONG, LEAD_WIDE) if horizontal else (LEAD_WIDE, LEAD_LONG)
-        fill = INK if number == 1 else "#ffffff"
+        fill = RED if number in marked else INK if number == 1 else "#ffffff"
         out.append(f'<rect x="{x - w / 2:.1f}" y="{y - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{fill}" '
                    f'stroke="{INK}" stroke-width="0.8"/>')
     # The body, with the marked corner (top right) cut off.
@@ -131,15 +133,25 @@ def svg(board):
     # The legend under the board.
     top = HEIGHT - 40
     out.append(f'<line x1="20" y1="{top - 14}" x2="{WIDTH - 20}" y2="{top - 14}" stroke="{RULE}" stroke-width="1"/>')
-    out.append(text(20, top, [f"Seen from above, turned as in our photograph {cpu['photo']}. Lead 1 is drawn filled.",
-                              "Numbers: ST's for the 100-lead package. No lead was checked with a meter."],
-                    size=10.5, anchor="start", fill=MUTED))
+    legend = [f"Seen from above, turned as in our photograph {cpu['photo']}. Lead 1 is drawn filled.",
+              "Numbers: ST's for the 100-lead package. No lead was checked with a meter."]
+    if marked:
+        legend[0] += f" Drawn in red: {said(marked)}."
+    out.append(text(20, top, legend, size=10.5, anchor="start", fill=MUTED))
     out.append("</svg>")
     return "".join(out)
 
 
-def alt(board):
+def said(numbers):
+    words = [str(n) for n in numbers]
+    lead = "lead " if len(words) == 1 else "leads "
+    return lead + (words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1])
+
+
+def alt(board, marked=()):
     cpu, can = facts(board)
+    marked = sorted(set(int(n) for n in marked))
+    extra = f" {said(marked)[0].upper()}{said(marked)[1:]} are drawn in red." if len(marked) > 1 else (f" Lead {marked[0]} is drawn in red." if marked else "")
     return (f"A drawing of the processor's package seen from above, turned as in our photograph {cpu['photo']}: a "
             "square with 25 leads on each side. At the top right corner there are three marks: a dot printed on the "
             "board outside the package, a small round dent in the package's face just inside the corner, and the "
@@ -147,7 +159,7 @@ def alt(board):
             "Lead 1 is the right-hand end of the top row. Leads 1 to 25 run right to left along the top, 26 to 50 "
             "down the left side, 51 to 75 left to right along the bottom, and 76 to 100 up the right side. A larger, "
             "shallower round mark at the bottom left corner is not the mark of lead 1. The numbers are ST's for the "
-            "100-lead package; no lead was checked with a meter.")
+            "100-lead package; no lead was checked with a meter." + extra)
 
 
 if __name__ == "__main__":
