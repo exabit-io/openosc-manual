@@ -96,9 +96,11 @@ replace it with the same model of 18650 lithium battery (page 30), and names no 
    tool that slips at the plus end can short it.
 4. Choose the new one by the old one: a rechargeable lithium-ion cell of the same size, with the same kind of plus end
    and the same nominal voltage. Its data sheet gives the voltage it may be charged to, and the instrument's charger
-   must not charge higher than that. The OpenOSC wiki's page "Mod Battery Charger" names two versions of the charger
-   part, one for 4.20 V and one for 4.35 V, and says to confirm which one your board carries: read the marking on
-   yours.
+   must not charge higher than that. We have not opened a {{ board.label }} and do not know what its charger charges
+   to; the OpenOSC wiki's page "Mod Battery Charger" names charger parts for 4.20 V and for 4.35 V. A cell whose data
+   sheet allows 4.35 V is not overcharged by either. For a cell made for 4.20 V, find out first: charge the old
+   battery until the instrument no longer shows charging, take it out, and measure it with a meter set to DC volts.
+   A reading above 4.25 V means that the charger is the 4.35 V kind.
 5. Fit it the same way round as the old one lay, and close the back.
 6. Put tape over both ends of the old battery and take it to a battery collection point. It never goes into household
    waste, where it can be crushed and start a fire.

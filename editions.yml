@@ -10,7 +10,7 @@
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
 - version: 0.23.20-2
-  date:
+  date: 2026-12-09
   changes:
     - For OpenOSC 0.23.20, which its author published as a pre-release of the firmware.
     - "New for the ZT-706S: a part about the inside of the instrument. How the case opens; how the cell and a fuse are replaced, what a new cell and a new fuse have to match, how to deal with a damaged cell and where the old one goes; what is on the circuit board and how its parts work together. We took one instrument apart for it."

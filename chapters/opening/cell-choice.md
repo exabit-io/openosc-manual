@@ -10,7 +10,7 @@ charges to.
 
 **The kind.** A rechargeable lithium-ion cell with a nominal voltage of 3.6 V or 3.7 V. Ours is printed
 {{ board.inside.cell.nominal_marking }}. The firmware is written for that kind: its battery display counts
-{{ charger.wiki_indicator_full }} as full, and it switches the instrument off at about 3.4 V
+{{ charger.wiki_indicator_full }} as a full cell, and it switches the instrument off at about 3.4 V
 ({{ ref("safety/battery", "When the battery runs low") }}). A lithium iron phosphate cell, sold as LiFePO4 or IFR with
 3.2 V, is the wrong kind: this charger would overcharge it.
 
@@ -59,7 +59,8 @@ the first full charge of a new cell.
 1. Charge the instrument until the indicator no longer shows charging.
 2. Take out the USB cable and switch the instrument off.
 3. Soon after, take the cell out as in {{ ref("opening/cell", "Take the cell out") }}, and lay it on the table.
-4. Lift both leads of the second meter. Set it to DC volts, and check that it is set to DC volts.
+4. Lift both leads of the second meter and set it to DC volts. Check on its display that DC volts is selected before
+   you connect it.
 5. Hold the black lead on the flat end of the cell first, then the red lead on the flat top of the button. Keep both
    tips away from the rim around the button: the rim is the minus side.
 6. Read the voltage. A cell that was charged to {{ charger.wiki_other_charge_voltage }} reads a little under that. We take a
@@ -80,6 +81,6 @@ kind ends its charge at its own voltage. There are three ways out:
 - Charge the cell outside the instrument, in a charger made for {{ charger.wiki_other_charge_voltage }} cells. This needs no soldering.
 - Change the charger part, as the wiki's page describes. That is soldering work on a small part.
 
-In the instrument nothing shows when to stop. While the cable is in, the battery display reads {{ says("CHG") }} in
+In the instrument nothing shows when to stop before the charger's own end. While the cable is in, the battery display reads {{ says("CHG") }} in
 Volts and in Percent, and the icon shows no bars, until the charger itself says full. So until one of the three is
 done, charge a {{ charger.wiki_other_charge_voltage }} cell outside the instrument.

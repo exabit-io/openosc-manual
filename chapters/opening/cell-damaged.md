@@ -56,7 +56,8 @@ Work outdoors or at an open window, on a surface that does not burn.
 
 Something damaged the cell: a charger that charges too high, a long time left empty, heat, a hard knock, or age.
 The charger is the one you can check. Before the new cell is charged, read the marking on the charger part: the wiki
-lists two versions of it, with different charge voltages, and the marking tells them apart
+lists two versions of it, with different charge voltages, and the marking tells them apart (ours ends in B, like the
+version for the higher voltage)
 ({{ ref("opening/cell-choice", "What our charger part is") }}). Stay with the instrument during the first full charge,
 so that you notice at once if the cell gets hot, and then measure what it was charged to:
 {{ ref("opening/cell-choice", "Measure what your charger does") }}.
