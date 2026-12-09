@@ -88,13 +88,14 @@ may end a little lower than the table, and it may arrive a little sooner.
   probe to X10 and the channel to match.
 - **The reading is negative.** The leads are the wrong way round.
 - **The reading takes much longer than the table.** R1, between rows A and B, may be the wrong resistor. Disconnect the
-  battery, and hold the button for at least {{ c.drain_wait }} to empty C1. With both leads lifted, select DC volts, check the
+  battery, and hold the button for at least {{ c.drain_wait }} to empty C1. If the oscilloscope is showing, press
+  {{ key("MODE") }} for the meter. With both leads lifted, select DC volts, check the
   three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to row C and then the red
   lead to row B, and check that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
   Lift the leads, and take R1 out of the circuit. Check it against the parts list with resistance: with both leads lifted,
   select it, check its symbol, unit and hint, connect the leads and touch the tips together to see a reading near zero, then
-  connect them across R1 and read it, and lift the leads again. Then put R1 back with the battery still disconnected, check the wiring against the drawing, and
-  connect the battery last.
+  connect them across R1 and read it, and lift the leads again. Then put R1 back with the battery still disconnected, check the wiring against the drawing,
+  connect the battery last, and time the charge again.
 
 ::: {.callout .try}
 Replace **R1** with a smaller resistor from the resistor pack in the shopping list. If the oscilloscope is showing, press

@@ -88,7 +88,8 @@ channel 2 lines up with an edge of channel 1.
 - **Nothing on channel 1.** Check that the battery's clip is on. Then check pin 8 and pin 4 at +9 V and pin 1 at ground. With both leads lifted, select DC volts and check the three things in
   {{ ref("dmm-first/battery#check", "Measure a battery") }} first, with the black lead on the ground row and the red lead on each pin in turn. Then check that the chip is the right way round.
 - **The output stays high or stays low.** Pin 6 and pin 2 are not joined, or C1 is not connected.
-- **The frequency is far off.** A resistor is the wrong value. Disconnect the battery. With both leads lifted, select DC
+- **The frequency is far off.** A resistor is the wrong value. Disconnect the battery. If the oscilloscope is showing, press
+  {{ key("MODE") }} for the meter. With both leads lifted, select DC
   volts, check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the
   ground row and then the red lead to C1, and check that C1 reads close to 0 V, as in
   {{ ref("practice/building#safe", "Stay safe while you build") }}. Lift the leads, and take R1 and R2 out of the circuit. Measure

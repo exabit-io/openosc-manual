@@ -29,8 +29,8 @@ The generator has its own screen. The oscilloscope and the multimeter are the ot
 
 1. Hold {{ key("MODE") }} for about one second, while the oscilloscope or the multimeter is showing. The generator
    screen opens.{% if board.observed is defined and board.observed.generator_screen is defined %} On one ZT-706S running OpenOSC {{ board.observed.on_firmware }}, after
-   switching on and holding MODE, it opened with the {{ says(board.observed.generator_screen.card_lit_when_opened) }} card
-   lit, the one above F2, not the {{ says("Wave") }} card. The pictures below show Wave lit, because they were made on a
+   switching on and holding {{ key("MODE") }}, it opened with the {{ says(board.observed.generator_screen.card_lit_when_opened) }} card
+   lit, the one above {{ key("F2") }}, not the {{ says("Wave") }} card. The pictures below show Wave lit, because they were made on a
    computer with Wave selected.{% endif %}
 2. Tap {{ key("MODE") }} to go back to the oscilloscope.
 3. Hold {{ key("MODE") }} in the oscilloscope or the multimeter to return to the generator.
