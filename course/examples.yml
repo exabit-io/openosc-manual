@@ -16,3 +16,15 @@ examples:
   tol-10k:      {kind: tolerance, parts: {X: r-10k}, tolerance: 0.01, unit: Ω}
   tol-104:      {kind: tolerance, parts: {X: c-100n}, tolerance: 0.2, unit: F}
   tol-1u:       {kind: tolerance, parts: {X: c-1u}, tolerance: 0.2, unit: F}
+
+  # The questions of parts/try; the answers are printed from the same entries in answers/parts.
+  q-bands-47k:  {kind: colour_code, parts: {R: r-47k}}
+  q-code-103:   {kind: code3, code: 103, unit: F}
+  q-code-472:   {kind: code3, code: 472, unit: Ω}
+  q-pot:        {kind: divider_pot, parts: {R: rv-10k}, share: 0.3}
+  q-power-1k:   {kind: resistor_power, parts: {V: bt-9v, R: r-1k}, rating: 0.25}  # the kit's resistors are 1/4 W
+  q-tau:        {kind: rc, parts: {R: r-47k, C: c-10u}}
+  q-tol-47k:    {kind: tolerance, parts: {X: r-47k}, tolerance: 0.01, unit: Ω}
+  # Illustrations, said so in the questions: six AA cells of a nominal 1.5 V each; a 25 MHz crystal of 20 ppm.
+  q-cells:      {kind: cells, count: 6, each: 1.5}
+  q-ppm:        {kind: ppm, frequency: 2.5e+7, ppm: 20}

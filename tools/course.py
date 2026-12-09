@@ -42,7 +42,52 @@ def tolerance(v, entry):
             "high": eng(value * (1 + share), unit, 4), "low_value": value * (1 - share), "high_value": value * (1 + share)}
 
 
-KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance}
+def colour_code(v, entry):
+    """The colour bands of a 1 % resistor of this value (five bands, IEC 60062), and the band of its tolerance."""
+    from figures import bands
+    colours = bands(v["R"], 0.01)
+    return {"ohms": eng(v["R"], "Ω"), "bands": ", ".join(colours), "first": colours[0], "second": colours[1],
+            "third": colours[2], "multiplier": colours[3], "tolerance_band": colours[4],
+            "low": eng(v["R"] * 0.99, "Ω", 4), "high": eng(v["R"] * 1.01, "Ω", 4)}
+
+
+def code3(v, entry):
+    """A three-digit code: two digits and a number of zeros, in picofarads for a capacitor and ohms for a resistor."""
+    code, unit = str(entry["code"]), entry["unit"]
+    base = {"F": 1e-12, "Ω": 1.0}[unit]
+    value = int(code[:2]) * 10 ** int(code[2]) * base
+    return {"code": code, "digits": code[:2], "zeros": code[2], "value": eng(value, unit),
+            "raw": f"{int(code[:2]) * 10 ** int(code[2])} {'pF' if unit == 'F' else 'Ω'}"}
+
+
+def divider_pot(v, entry):
+    """A potentiometer end to end, and the wiper at a share of the way along its track: the two readings from the
+    wiper to each end add up to the whole."""
+    share = entry["share"]
+    return {"ohms": eng(v["R"], "Ω"), "one": eng(v["R"] * share, "Ω"), "other": eng(v["R"] * (1 - share), "Ω")}
+
+
+def resistor_power(v, entry):
+    """A resistor across the battery: the current, the power in it, and the share of its power rating that is."""
+    current = v["V"] / v["R"]
+    power = v["V"] * current
+    return {"volts": eng(v["V"], "V"), "ohms": eng(v["R"], "Ω"), "current": eng(current, "A"), "power": eng(power, "W"),
+            "rating": eng(entry["rating"], "W"), "share": percent(power / entry["rating"])}
+
+
+def cells(v, entry):
+    """Cells in series: their voltages add up."""
+    return {"count": str(entry["count"]), "each": eng(entry["each"], "V"), "total": eng(entry["count"] * entry["each"], "V")}
+
+
+def ppm(v, entry):
+    """A frequency and a tolerance in parts per million: how far it may be off, in hertz."""
+    hertz = entry["frequency"] * entry["ppm"] / 1e6
+    return {"frequency": eng(entry["frequency"], "Hz"), "ppm": f"{entry['ppm']:g}", "off": eng(hertz, "Hz")}
+
+
+KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
+         "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm}
 
 
 def load(parts):
