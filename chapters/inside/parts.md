@@ -1,5 +1,5 @@
 {#! sources: board:inside, src:include/openosc/board/capabilities.hpp, src:src/ui/settings/information.cpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices !#}
-These are the parts whose marking was read on the photographs of one ZT-706S, taken apart in December 2026. That is one instrument: other units may differ. The board carries {{ board.inside.board.printed }} and is marked {{ board.inside.board.revision }}.
+These are the parts whose markings we read on our photographs of {{ board.inside.seen }}. That is one instrument: other units may differ. The board carries {{ board.inside.board.printed }} and is marked {{ board.inside.board.revision }}.
 
 Left, right, above and below are as you see the battery side with the back cover off, the oscilloscope sockets at the top and the meter jacks at the bottom; for the display side, as you see it from the front with the sockets at the top.
 
@@ -13,7 +13,7 @@ Each row gives the marking as it is printed. What a part is, is given only where
 Notes on the counts. {% for p in board.inside.parts if p.more is defined %}For {{ p.marking }}: {{ p.more }}. {% endfor +%}
 
 {% if board.inside.not_read %}
-These markings could not be read whole on any photograph, so they are not guessed.
+We could not read these markings whole on any photograph, so we do not guess them.
 
 | Leads | Side | Where | Read |
 | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ These markings could not be read whole on any photograph, so they are not guesse
 {% endif +%}
 
 {% if board.inside.no_marking %}
-These parts have nothing printed on them. The photographs do not identify them, so they are not named here.
+These parts have nothing printed on them. Our photographs do not identify them, so we do not name them.
 
 | Side | Where | What it looks like |
 | --- | --- | --- |
@@ -39,8 +39,8 @@ Besides the large square part with no marking, {{ board.inside.unmarked | length
 
 The external storage chip, on the processor's SPI4 bus, has a JEDEC ID. {{ menu("Settings", "Device", "Storage") }} shows it as six digits (see {{ ref("settings/device/storage", "Storage") }}), and Recovery's main menu shows the same ID after "NOR:". On one ZT-706S it read "JEDEC: {{ board.observed.storage_page.jedec }}". The ID names the chip, not the package on the board that holds it, so the unmarked chips above stay unmarked.
 
-There are {{ board.inside.shields }} shields, one on each side of the board. Nobody has looked under them, and this manual does not send you under a shield. The pads on the battery side are {{ board.inside.pads.battery_side | join(", ") }}. The pads on the display side are {{ board.inside.pads.display_side | join(", ") }}. This manual does not use a probe on any pad.
+There are {{ board.inside.shields }} shields, one on each side of the board. We did not look under them: they are soldered to the board, and nothing in this edition needs one off. The pads on the battery side are {{ board.inside.pads.battery_side | join(", ") }}. The pads on the display side are {{ board.inside.pads.display_side | join(", ") }}. We have not yet measured on any pad: measuring on an opened instrument, with a second instrument, is in work for a later edition.
 
-The wiki names two parts that this board may carry. Neither was seen by its marking: {{ board.inside.named_by_wiki_not_seen | join(", ") }}. The firmware works with an ADC and reads a storage chip's ID, so an ADC and a storage chip are there; whether they are the parts the wiki names, and which package on the board each one is, is not known.
+The wiki names two parts that this board may carry. We did not see either by its marking: {{ board.inside.named_by_wiki_not_seen | join(", ") }}. The firmware works with an ADC and reads a storage chip's ID, so an ADC and a storage chip are there; whether they are the parts the wiki names, and which package on the board each one is, is not known.
 
-There are also many small parts, some printed with a value code and some blank. These photographs do not allow a full list of them.
+There are also many small parts, some printed with a value code and some blank. Our photographs do not allow a full list of them.

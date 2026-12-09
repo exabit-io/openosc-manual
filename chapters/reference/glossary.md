@@ -78,7 +78,7 @@ CRC32
 
 {% if board.inside is defined %}
 Cross-head
-:   A screw head with a cross-shaped recess; Phillips is one kind. The owner of the instrument photographed for this manual gives its screws as {{ board.inside.case.screw_head }}. {{ ref("opening/before", "Before you open it") }}
+:   A screw head with a cross-shaped recess; Phillips is one kind. All the screws of the ZT-706S we took apart are {{ board.inside.case.screw_head }}. {{ ref("opening/before", "Before you open it") }}
 {% endif %}
 
 {% if board.inside is defined %}
@@ -271,6 +271,11 @@ Shield
 
 Short
 :   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }}
+
+{% if board.inside is defined %}
+Spudger
+:   A flat lever of plastic, for prising parts apart. Plastic does not conduct, so its tip cannot short what it touches, and it does not scratch. {{ ref("opening/cell", "Replace the cell") }}
+{% endif %}
 
 {% if board.id == "zt703s" %}
 Spur

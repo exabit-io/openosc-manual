@@ -1,4 +1,4 @@
-{#! sources: wiki:USB-and-Remote-Mode; wiki:Multimeter; zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p6), multimeter extended functions (ZT-703S manual, PDF p32), signal generator notes: the generator output shares the oscilloscope's ground (ZT-706S manual, PDF p25); board:observed.com_to_scope_ground (the owner's continuity test on one ZT-706S, 2026-12-08) !#}
+{#! sources: wiki:USB-and-Remote-Mode; wiki:Multimeter; zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p6), multimeter extended functions (ZT-703S manual, PDF p32), signal generator notes: the generator output shares the oscilloscope's ground (ZT-706S manual, PDF p25); board:observed.com_to_scope_ground (our continuity test on one ZT-706S, 2026-12-08) !#}
 The USB port is **not isolated** from the measurement inputs. While the cable is plugged into a
 computer, the ground clips of both probes are joined to the computer's USB ground, and each probe tip measures from
 that ground. This is easy to

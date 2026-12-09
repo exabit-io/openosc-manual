@@ -20,14 +20,17 @@ always stays in **COM**. What each is rated for is in
 
 Before you use either current jack, work out the largest current the circuit could draw, from its voltage and its
 resistance. A motor, a lamp, or a circuit with large capacitors draws more for a moment when it is switched on than
-while it runs: count that moment too. If you cannot work it out, do not measure current. If it could reach the
-marking beside the **10A** jack{% if board.markings_seen == "instrument" %} (on the {{ board.label }} photographed for
-this manual: {{ board.markings.a_jack }}){% else %} ({{ board.markings.a_jack }}){% endif %}, do not measure it. Within
-that bound, the manufacturer says to start on the **10A** jack when you are not sure how big the current is, then
+while it runs: count that moment too. If you cannot work it out from the circuit, read the label of the device or of its
+power supply: it gives the current, or the power, and the power divided by the voltage is the current. If the current
+could reach the marking beside the **10A** jack{% if board.markings_seen == "instrument" %} (on the {{ board.label }} we
+photographed for this manual: {{ board.markings.a_jack }}){% else %} ({{ board.markings.a_jack }}){% endif %}, it is more
+than this jack is made to carry: measure it with an instrument made for that current, such as a clamp meter, which
+measures around one wire without becoming part of the circuit. Within that bound, the manufacturer says to start on the
+**10A** jack when you are not sure how big the current is, then
 choose the jack and range from what you read.
 
 The limit of the **mA** jack is what is printed beside it on your instrument.{% if board.markings_seen == "instrument" %} On
-the {{ board.label }} photographed for this manual it reads {{ board.markings.ma_jack }}.{% else %} The manufacturer's
+the {{ board.label }} we photographed for this manual it reads {{ board.markings.ma_jack }}.{% else %} The manufacturer's
 drawing shows {{ board.markings.ma_jack }}.{% endif %}{% if board.id == "zt706s" %} The
 manufacturer's manual gives other figures for this jack. {{ ref("safety/limits", "What the inputs can take") }} says where
 they come from: obey the marking on the case.{% endif %} {% if board.inside is defined %}On
@@ -73,10 +76,9 @@ can damage the instrument and endanger you.
 {% if board.inside is defined %}
 {{ place("fuse") }}A fuse in a current jack can blow. The manufacturer's manual says to replace a blown fuse with a new one
 of the same model (page 30). {{ ref("opening/fuse", "Replace a fuse") }} says how to do it on the {{ board.label }}: the
-back is opened, the cell comes out first, and one fuse is changed at a time. It also says what is not known about the
-fuses. If you cannot establish an equal fuse, do not use that jack. Apart from the battery and the fuses, the
-manufacturer says not to repair or change the instrument unless you are qualified to do it and have the calibration,
-testing and maintenance instructions.
+back is opened, the cell comes out first, and one fuse is changed at a time. It also gives the specification that a new
+fuse has to meet, and what to do with the old one. The manufacturer's manual itself covers only the battery and the
+fuses: for any other repair, it asks for a qualified person with the calibration, testing and maintenance instructions.
 {% else %}
 {{ place("fuse") }}The manufacturer's warranty does not cover blown fuses. To replace one (manufacturer's manual,
 page 30):
@@ -89,12 +91,13 @@ page 30):
 {% if board.markings.back is defined %}
 The back of the case says: "{{ board.markings.back }}".
 {% endif %}
-The manufacturer's manual does not state the ratings of the fuses, so read the markings on the old
-one and replace it with the same model. If you cannot read them, ask the seller or the manufacturer which fuse it is.
-A fuse is rated for a current, a voltage, how large a fault it can safely break, and how fast it blows. Its size shows
-none of these, so do not choose a fuse by its size. Apart from the battery and the fuses, the manufacturer says not to
-repair or change the instrument unless you are qualified to do it and have the calibration, testing
-and maintenance instructions.
+The manufacturer's manual does not state the ratings of the fuses, so read them off the old fuse: they are printed on
+its end caps or its body. A fuse is rated for a current, a voltage, how fast it blows, and how large a fault current it
+can interrupt (its breaking capacity). A new fuse has the same size, so that it fits the clips, the same current and the
+same speed as the old one, and a voltage and a breaking capacity at least as high. Its size shows none of the four
+ratings, so a fuse that fits the clips is not yet the right one. If the print on the old fuse cannot be read, ask the
+seller or the manufacturer which fuse it is. The manufacturer's manual itself covers only the battery and the fuses:
+for any other repair, it asks for a qualified person with the calibration, testing and maintenance instructions.
 {% endif %}
 
 ::: {.callout .try}

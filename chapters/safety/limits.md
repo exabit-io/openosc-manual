@@ -7,7 +7,7 @@ instrument and be hurt. Look here before you connect anything you have not measu
 The marking beside a jack **is** its limit. How far a measuring range goes is not a rating. Voltage
 is measured between the jack and **COM**.
 {% if board.markings_seen == "instrument" %}
-These are the markings on the case of the {{ board.label }} that was photographed for this manual:
+These are the markings on the case of the {{ board.label }} we photographed for this manual:
 {% else %}
 These are the markings as the manufacturer's manual for the {{ board.label }} draws them, and as the
 manufacturer's own picture of the instrument shows them:
@@ -83,8 +83,8 @@ than its RMS value.
 :::
 
 {% if board.probe is defined %}
-The probe has a leaflet of its own. The probe in the box of the instrument photographed for this
-manual is a {{ board.probe.model }}, and its leaflet gives its limit in another measure:
+The probe has a leaflet of its own. The probe in the box of the {{ board.label }} we photographed for
+this manual is a {{ board.probe.model }}, and its leaflet gives its limit in another measure:
 "{{ board.probe.max_input }}". That is an RMS figure, not a peak. Compare the signal's RMS value with it, and the
 signal's peak with the manual's figure above. Both apply, and neither raises the other.
 {% if board.probe.derating is defined %}The leaflet's curve, "{{ board.probe.derating.title }}", shows that its

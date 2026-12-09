@@ -1,19 +1,19 @@
-{#! sources: board:inside (traced, fuses, board.revision; the owner's photographs 4046, 4047 and 4077 of the first set and 4167, 4192 to 4196 of the second, of one ZT-706S, read by the lead editor, senior-b and the project lead, not in this manual) !#}
-This section is about {{ board.inside.seen }}, board marked {{ board.inside.board.revision }}. On its photographs a few
-joints at the jack end of the board could be followed by eye. They are the meter's current path as far as it can be seen,
+{#! sources: board:inside (traced, fuses, board.revision; our photographs 4046, 4047 and 4077 of the first set and 4167, 4192 to 4196 of the second, of one ZT-706S, read by the lead editor, senior-b and the project lead, not in this manual) !#}
+This section is about {{ board.inside.seen }}, board marked {{ board.inside.board.revision }}. On our photographs of it we could
+follow a few joints at the jack end of the board by eye. They are the meter's current path as far as it can be seen,
 and nothing more. What the firmware's source says about the connections is in
-{{ ref("inside/blocks", "How the parts work together") }}. Nothing here is a reason to open the instrument, and none of
-it tells you where to put a probe.
+{{ ref("inside/blocks", "How the parts work together") }}. The measurements that would confirm the path, from each jack
+to its fuse, are in work for a later edition.
 
 These joints were {{ board.inside.traced.how }}. A copper area that looks joined may not be joined, and a joint that looks
-sound may not carry current: no one checked any of them with a meter. Left and right are as seen from the back, with the
-oscilloscope sockets at the top and the meter jacks at the bottom. Three joints could be followed:
+sound may not carry current: we did not check any of them with a meter. Left and right are as seen from the back, with the
+oscilloscope sockets at the top and the meter jacks at the bottom. We could follow three joints:
 
 - The 10A jack: {{ board.inside.traced.a_jack_to_fuse }}.
 - The fuse along the bottom edge: {{ board.inside.traced.fuse_to_bare_wire }}.
 - The mAuA jack: {{ board.inside.traced.ma_jack_to_fuse }}.
 
-What was not followed, and so is neither in the list above nor in the drawing in
+What we did not follow, and so is neither in the list above nor in the drawing in
 {{ ref("inside/blocks", "How the parts work together") }}:
 
 {% for item in board.inside.traced.not_followed +%}
@@ -33,13 +33,13 @@ Mark 3 is the lower clip of the fuse that stands at the right edge. Mark 4 is th
 under its screw, where it is soldered to the copper under the right-hand clip of the fuse that lies along the bottom edge.
 
 So the copper joins the 10A jack to the fuse that lies along the bottom edge, and the mAuA jack to the fuse that stands at
-the right edge. The fuses' markings were read on other photographs, of their end caps.
+the right edge. We read the fuses' markings on other photographs, of their end caps.
 {% if board.inside.fuses.place_checked %}
-The owner confirmed which fuse sits where: the fuse along the bottom edge is the one marked
+We checked on the instrument itself which fuse sits where: the fuse along the bottom edge is the one marked
 {{ board.inside.fuses.a_jack.marking }}, and the one at the right edge is marked {{ board.inside.fuses.ma_jack.marking }}.
-The links from the jacks to them stay as traced: the owner did not check them.
+We did not check the links from the jacks to them with a meter, so they stay as traced.
 {% else %}
 Going by the copper, the fuse along the bottom edge is the one marked {{ board.inside.fuses.a_jack.marking }} and the one
-at the right edge is marked {{ board.inside.fuses.ma_jack.marking }}. The owner has not confirmed which fuse sits where,
-and {{ ref("opening/fuse", "Replace a fuse") }} does not depend on it.
+at the right edge is marked {{ board.inside.fuses.ma_jack.marking }}. We have not checked on the instrument itself which fuse sits
+where, and {{ ref("opening/fuse", "Replace a fuse") }} does not depend on it.
 {% endif +%}

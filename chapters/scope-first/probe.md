@@ -72,7 +72,7 @@ X10 position. {% else %}Before you adjust, set the probe switch and the channel'
    it, or with a non-metal rod of the same kind. Change it a little, and check the picture again.
 
 {% if board.probe is defined %}
-The leaflet of the {{ board.probe.model }} probe, the one in the box of the instrument photographed for
+The leaflet of the {{ board.probe.model }} probe, the one in the box of the {{ board.label }} we photographed for
 this manual, adds two things. The leaflet says the trimmer is for the X10 position. The trimmer is the small screw in the body of the plug that goes
 into the instrument, and the rod is what the leaflet calls the adjustment tool. Turn the trimmer until
 the top of the square wave is flat.
