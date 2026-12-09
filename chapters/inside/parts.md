@@ -7,7 +7,7 @@ Each row gives the marking as it is printed. What a part is, is given only where
 
 | Marking as printed | Leads | Side | Where | Count | What it is |
 | --- | --- | --- | --- | --- | --- |
-{% for p in board.inside.parts %}| {{ p.marking or "not printed" }}{% if p.also is defined %} (also {{ p.also }}){% endif %} | {{ p.leads | default("") }} | {{ p.side }} | {{ p.where }} | {{ p.count | default(1) }}{% if p.more is defined %} and more (see the notes){% endif %} | {% if p.what is defined %}{{ p.what }}{% if p.known_from is defined %} ({{ p.known_from }}){% endif %}{% else %}not established{% endif %} |
+{% for p in board.inside.parts %}| {% if p.marking %}{{ p.marking }}{% if p.also is defined %} (also {{ p.also }}){% endif %}{% elif p.also is defined %}{{ p.also }}{% else %}not printed{% endif %} | {{ p.leads | default("") }} | {{ p.side }} | {{ p.where }} | {{ p.count | default(1) }}{% if p.more is defined %} and more (see the notes){% endif %} | {% if p.what is defined %}{{ p.what }}{% if p.known_from is defined %} ({{ p.known_from }}){% endif %}{% else %}not established{% endif %} |
 {% endfor +%}
 
 Notes on the counts. {% for p in board.inside.parts if p.more is defined %}For {{ p.marking }}: {{ p.more }}. {% endfor +%}
@@ -37,7 +37,7 @@ Besides the large square part with no marking, {{ board.inside.unmarked | length
 {% for u in board.inside.unmarked %}| {{ u.leads }} | {{ u.side }} | {{ u.where }} |
 {% endfor +%}
 
-The external storage chip, on the processor's SPI4 bus, has a JEDEC ID. Read on one ZT-706S, the {{ row_page("settings/device/storage") }} page of Device shows it as six digits, "JEDEC: {{ board.observed.storage_page.jedec }}" (see {{ ref("settings/device/storage", "Storage") }}), and Recovery's main menu shows the same ID after "NOR:". The ID names the chip, not the package on the board that holds it, so the unmarked chips above stay unmarked.
+The external storage chip, on the processor's SPI4 bus, has a JEDEC ID. {{ menu("Settings", "Device", "Storage") }} shows it as six digits (see {{ ref("settings/device/storage", "Storage") }}), and Recovery's main menu shows the same ID after "NOR:". On one ZT-706S it read "JEDEC: {{ board.observed.storage_page.jedec }}". The ID names the chip, not the package on the board that holds it, so the unmarked chips above stay unmarked.
 
 There are {{ board.inside.shields }} shields, one on each side of the board. Nobody has looked under them, and this manual does not send you under a shield. The pads on the battery side are {{ board.inside.pads.battery_side | join(", ") }}. The pads on the display side are {{ board.inside.pads.display_side | join(", ") }}. This manual does not use a probe on any pad.
 
