@@ -210,4 +210,34 @@ datasheets:
     figures:
       cin:       {text: "0.33 µF recommended", page: 4, condition: "to counteract the effect of source resistance and inductance; the regulator needs no external capacitor for stability"}
       cout:      {text: "0.1 µF recommended", page: 4, condition: "to improve the load and line transient performance"}
+  # time/oscillator, read by the course senior, 2026-12-09.
+  stm32h7b0:
+    document: "STMicroelectronics, STM32H7B0xB Datasheet, DS13196 Rev 7, May 2022"
+    url: https://www.st.com/resource/en/datasheet/stm32h7b0vb.pdf
+    figures:
+      plls:      {text: "three PLLs: one for system clock, two for kernel clocks", page: 16, condition: "the clock controller"}
+      hse:       {text: "a 4 to 50 MHz crystal/ceramic resonator oscillator", page: 91, condition: "the high-speed external clock"}
+  uno_r3:
+    document: "Arduino, Arduino UNO R3 datasheet, A000066, modified 07/12/2026"
+    url: https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
+    figures:
+      clock_part: {text: "Y1, ECS-160-20-4X-DU Oscillator", page: 6, condition: "the board topology table"}
+  nano:
+    document: "Arduino, Arduino Nano datasheet, A000005, modified 07/12/2026"
+    url: https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf
+    figures:
+      clock:     {text: "a clock frequency of 16 MHz", page: 7, condition: "section 3.2, the processor"}
+  crystal16:
+    document: "ECS Inc., HC-49USX quartz crystal, Rev. 2017"
+    url: https://www.ecsxtal.com/store/pdf/hc-49usx.pdf
+    figures:
+      tolerance: {text: "±30 ppm", page: 1, condition: "at +25 °C"}
+      three_lead: {text: "a version with a third lead in line (4X-3IL)", page: 1, condition: "figure 2 and the part numbering guide"}
+  resonator16:
+    document: "ECS Inc., ECS-CTE SMD ceramic resonator, Rev. 2024"
+    url: https://ecsxtal.com/store/pdf/ECS-CTE.pdf
+    figures:
+      tolerance: {text: "±0.5 %", page: 1, condition: "at +25 °C, 8.00 MHz to 16.00 MHz"}
+      terminals: {text: "three pad connections: 1 In/Out, 2 Gnd, 3 Out/In", page: 1, condition: "the pad connections table"}
+      purpose:   {text: "a low cost frequency control solution when absolute frequency accuracy is not important", page: 1, condition: "the sheet's own description"}
 

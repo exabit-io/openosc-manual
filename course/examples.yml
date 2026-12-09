@@ -160,3 +160,10 @@ examples:
   # and the square wave the sketch clock_toggle sets, with what 1, 100 and 1000 ppm of it are.
   rc-factory:      {kind: ppm, frequency: 8.0e+6, ppm: 100000}
   clock-scale:     {kind: ppm_scale, sketch: clock_toggle, name: OUT_HZ, nominal: CLOCK_HZ, pin: D9}
+  ds-stm32h7b0:    {kind: datasheet, datasheet: stm32h7b0}
+  ds-uno-r3:       {kind: datasheet, datasheet: uno_r3}
+  ds-nano:         {kind: datasheet, datasheet: nano}
+  ds-crystal-16:   {kind: datasheet, datasheet: crystal16}
+  ds-resonator-16: {kind: datasheet, datasheet: resonator16}
+  # time/oscillator: a 16 MHz ceramic resonator's ±0.5 % (ds-resonator-16 tolerance) in ppm and hertz.
+  resonator-ppm:   {kind: ppm, frequency: 1.6e+7, ppm: 5000}
