@@ -14,7 +14,7 @@ manual_tested: >-
 # (named_by, read 2026-12-08) has a card "ZOYI Factory Website: Visit the official ZOYI / Zotek factory
 # website ... Official manufacturer website" whose button leads to https://zotektools.com/. The download
 # page is that site's Support page, titled "Product Downloads - zotektools". The manufacturer's manual
-# itself names no website. The owner found both pages and sent screenshots of them. That day the list had a row ZT-703S marked "2 files"; nobody opened it, so what
+# itself names no website. We found both pages and kept screenshots of them. That day the list had a row ZT-703S marked "2 files"; nobody opened it, so what
 # the two files are is not known here (the ZT-706S row held a user manual and a .ZTK firmware file).
 factory:
   downloads: "https://zotektools.com/?support/"
@@ -57,7 +57,7 @@ markings:
   v_jack: "600V CAT IV, 1000V CAT III"
   ma_jack: "250V MAX, 250mA MAX, FUSED"
   a_jack: "250V MAX, 10A MAX, FUSED"
-# The generator output. The owner reports (2026-12-03) that by all appearances it is the same as on the
+# The generator output. Our note (2026-12-03): by all appearances it is the same as on the
 # ZT-706S: two bare terminals beside the USB socket. Nobody on this project has checked it on a ZT-703S,
 # so the text must say that and tell the reader to compare the drawing with the instrument.
 generator_terminals:

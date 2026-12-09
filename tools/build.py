@@ -888,7 +888,8 @@ class Book:
             tagline=self.env.from_string(self.manifest["tagline"]).render(self.context)))
         # The page after the cover: what the manual is, what was checked, and the publisher's disclaimer.
         (self.out / "notice.html").write_text(templates.get_template("notice.html").render(
-            self.context, licence_title=self.titles.get("reference/licence", "Licence and credits")))
+            self.context, licence_title=self.titles.get("reference/licence", "Licence and credits"),
+            safety_title=self.titles.get("safety", "Stay safe")))
         (self.out / "meta.yaml").write_text(yaml.safe_dump({
             "pagetitle": f"{title} · OpenOSC {self.version}, revision {self.edition['revision']}", "lang": "en",
             "toc-title": "Contents"}))

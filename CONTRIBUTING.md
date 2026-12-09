@@ -24,7 +24,7 @@ and on page 2) and the page. Especially welcome:
 
 ## Contribution licensing
 
-The manuals are published under the GNU General Public License, version 3 ([LICENSE](LICENSE)), with the
+The manuals are published under the GNU General Public License, version 3 only (GPL-3.0-only, [LICENSE](LICENSE)), with the
 notice on page 2 of every edition.
 
 Exabit, Inc. publishes the manuals and wants to stay free to publish them in other forms, a printed book for

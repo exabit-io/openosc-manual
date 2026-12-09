@@ -6,7 +6,7 @@ label: ZT-706S               # as printed on the instrument
 openosc_board: 706           # scripts/emulator.py --board, -DOPENOSC_BOARD
 status: >-                   # wiki: Supported-Devices
   Runs on users' units. The OpenOSC maintainer does not own one, so some features are untested on this model.
-# What the people who wrote this manual did on this model (the owner's two instruments: the case markings, the generator's terminals and the readings under `observed`).
+# What the people who wrote this manual did on this model (our two instruments: the case markings, the generator's terminals and the readings under `observed`).
 # Printed on the notice page after the cover (templates/notice.html): keep it true.
 manual_tested: >-
   Only a few of its steps were tried on a real ZT-706S. Where the text gives something that was seen on an instrument, it says so.
@@ -14,7 +14,7 @@ manual_tested: >-
 # (named_by, read 2026-12-08) has a card "ZOYI Factory Website: Visit the official ZOYI / Zotek factory
 # website ... Official manufacturer website" whose button leads to https://zotektools.com/. The download
 # page is that site's Support page, titled "Product Downloads - zotektools". The manufacturer's manual
-# itself names no website. The owner found both pages and sent screenshots of them. That day the list had a row ZT-706S with two files: a user manual, and a firmware
+# itself names no website. We found both pages and kept screenshots of them. That day the list had a row ZT-706S with two files: a user manual, and a firmware
 # file whose name ends in .ZTK (ZOYI-706S-FW-V1631.ZTK, dated 2026-09-23). The file's name carries its
 # version and will change: the text names the page and the row, never the file.
 factory:
@@ -40,7 +40,7 @@ features:
   dac_level_profiles: false
   selectable_interleave: false
 # What is printed on the instrument and on what ships with it, read off a ZT-706S bought in late 2026
-# (the owner's photographs, 2026-12-03). The manufacturer's manual draws a different mA marking
+# (our photographs, 2026-12-03). The manufacturer's manual draws a different mA marking
 # (250mA MAX: the drawing is the one in the ZT-703S manual) and gives 660 mA in its jack table. The
 # marking on the instrument is the limit.
 markings_seen: instrument                        # "instrument": read off a real one; "manual": the manual's drawing
@@ -64,7 +64,7 @@ markings:
   back: "CAUTION TO PREVENT DAMAGE OR INJURY INSTALL QUICK ACTING FUSES WITH AMP/VOLT RATINGS SHOWN IN MANUAL"
   test_leads: "1000V MAX, CAT III, 20A"
   front: "66000 COUNTS T-RMS"
-# The front of the case as it is printed, read off the owner's photographs (2026-12-03 and 2026-12-08), for
+# The front of the case as it is printed, read off our photographs (2026-12-03 and 2026-12-08), for
 # the drawing of tools/front.py. `keys` goes from the manual's name of a key (keys: below) to the words on
 # it; the red key carries REL and a power symbol. The brand's logo on the name plate is left out.
 front_panel:
@@ -81,14 +81,14 @@ front_panel:
     MODE: MODE
     MENU: MENU
   jacks: ["10A", "mA", "COM", "VΩHz"]             # left to right
-# The signal generator's output, seen with the cover open (the owner's photographs and words, 2026-12-03).
+# The signal generator's output, seen with the cover open (our photographs and notes, 2026-12-03).
 # It is not a socket: two bare metal terminals beside the USB socket. The same signal terminal carries the
 # 1 kHz reference square wave for the probe check. The oscilloscope probe's hook fits the signal terminal.
 generator_terminals:
   signal: "the flat terminal with an opening, beside the USB socket"
   ground: "the round terminal with a hole, on the other side of the signal terminal from the USB socket"
 generator_terminals_checked: true                # seen on an instrument
-# What was seen at the generator's signal terminal (the owner's photograph, 2026-12-03): one ZT-706S's
+# What was seen at the generator's signal terminal (our photograph, 2026-12-03): one ZT-706S's
 # generator measured by a second ZT-706S, probe switch at X10 and the channel at 10:1. One measurement on
 # one pair of instruments, neither checked against a standard: what to expect, not a specification.
 observed:
@@ -98,17 +98,17 @@ observed:
     lowest: "about 0 V"                          # the wave stands on the zero line: it does not go negative
     frequency: "0.999 kHz"                       # the other instrument's frequency readout
   probe_reference:                               # the square wave at the signal terminal while the generator output is off
-    peak_to_peak: "3.16 V"                       # read as 316 mV with the probe at X10 and the channel at 1:1 (the owner confirmed the X10)
-    probe_switch: "X10"                          # the switch on the probe, confirmed by the owner
+    peak_to_peak: "3.16 V"                       # read as 316 mV with the probe at X10 and the channel at 1:1 (we confirmed the X10 on the probe)
+    probe_switch: "X10"                          # the switch on the probe, confirmed on the probe
     channel_setting: "1:1"                       # the channel's Probe row
     screen_read: "316 mV"                        # what the screen showed, a tenth of the signal
     frequency: "0.996 kHz"                       # the frequency readout; the firmware's nominal figures are 1 kHz and 3.0 V
-    # A second look (the owner's photographs, 2026-12-08): probe at X10, channel at 10:1, 1 V/div, 500 µs/div.
+    # A second look (our photographs, 2026-12-08): probe at X10, channel at 10:1, 1 V/div, 500 µs/div.
     readout_peak_to_peak: "3.45 V to 3.49 V"     # the Vpp readout, which includes the spikes on the edges
     readout_rms: "2.06 V"
     readout_duty: "50 %"
     readout_frequency: "996 Hz"
-  # The owner, 2026-12-08, with a continuity tester on one ZT-706S: "No continuity between COM jack and probe's
+  # Our note of 2026-12-08, with a continuity tester on one ZT-706S: "No continuity between COM jack and probe's
   # ground clip nor the ground hook on the right side. I hear relays clicking on and off while modes change
   # and the unit turns on and off." Which function was selected, and whether the instrument was on, is not
   # recorded. A continuity test is not an isolation rating and no source gives one: the text reports what
@@ -117,7 +117,7 @@ observed:
     probe_ground_clip: "no continuity"
     generator_ground_terminal: "no continuity"
   # Settings > Device > Performance and Scope calibration > Interleave offset as a real ZT-706S shows them
-  # (the owner's photographs, 2026-12-08; the firmware version of that instrument was not recorded).
+  # (our photographs, 2026-12-08; the firmware version of that instrument was not recorded).
   # First at 500 µs/div with Interleave CH1 on "Auto: factory rules": the row waited and Start measurement
   # refused. Then at 10 ns/div with channel 1 alone and grounded: the measurement ran and saved a value.
   # The Interleave CH1 row at 10 ns/div was not in those photographs; it was seen a day later, reading
@@ -126,11 +126,11 @@ observed:
     run_mode: "280 MHz"                          # the list: "CPU 200 MHz  ADC 100", "CPU 280 MHz  ADC 140", "CPU 360 MHz  ADC 90"
     interleave_ch1: "Auto, waits: 10/25 ns"      # the list: "Off", "On: CH1 alone", "Auto: factory rules"
     record_memory: "64K total points"
-  # The owner, 2026-12-09, one ZT-706S that its About page gives as OpenOSC 0.23.19: screenshots that the
+  # Our note of 2026-12-09, one ZT-706S that its About page gives as OpenOSC 0.23.19: screenshots that the
   # instrument saved itself (hold HOLD), read off its drive. Seen once each.
   on_firmware: "0.23.19"                         # Settings > Device > About, first line: "OpenOSC 0.23.19"
-  # The owner's photograph 4106 (2026-12-09) of the page Settings > Device > Storage on one ZT-706S. Which of
-  # the owner's two instruments it was, and its firmware at that moment, are not recorded. The JEDEC line is
+  # Our photograph 4106 (2026-12-09) of the page Settings > Device > Storage on one ZT-706S. Which of
+  # our two instruments it was, and its firmware at that moment, are not recorded. The JEDEC line is
   # what the storage chip answers on its bus: it names no package on the board.
   storage_page:
     external_nor: "16 MiB"
@@ -150,13 +150,13 @@ observed:
     dbm_line: "-29.04 dBm @50Ω"                  # under the digits, at the right
     range: "AUTO 6.6 V"
   measurement_list:                              # the multimeter's MENU panel: a short press of MENU; a long press opens Settings
-    owner_did_not_find: "Session log"            # it is the 15th of 19 rows, on the fourth page of the list
+    not_found_at_first: "Session log"           # it is the 15th of 19 rows, on the fourth page of the list
   interleave_offset_page:
     offset: "-1.0 codes"
     in_force: "-1.0 codes"
     saved: "Factory"
     start_measurement_refused: "Needs CH1 alone at 10/25 ns, no Roll/GEN"   # the time base was 500 µs/div
-  # The same instrument a little later (the owner's photographs, 2026-12-08), oscilloscope at 200 mV/div and
+  # The same instrument a little later (our photographs, 2026-12-08), oscilloscope at 200 mV/div and
   # 10 ns/div, CH1 DC x10, trigger Auto: the question "GROUND CH1?" with the choices "Cancel" and
   # "Measure interleave offset" (F4 reads "Cancel"), and afterwards the page with the measured value.
   interleave_offset_measured:
@@ -173,7 +173,7 @@ probe:                                           # leaflet "P2000 1X&10X Oscillo
   input_capacitance: "10X: 14 pF to 70 pF"
   max_input: "1X: 150V RMS CAT II & 10X: 300V RMS CAT II"   # falls with frequency above about 50 kHz (rating curve)
   compensation_range: "10 pF to 35 pF"
-  # The leaflet's graph "Voltage vs Frequency Rating Curve(RMS)", read off the owner's photograph of it. Both
+  # The leaflet's graph "Voltage vs Frequency Rating Curve(RMS)", read off our photograph of it. Both
   # ratings are level from the graph's left edge (10 kHz) to the knee and fall together above it. These are
   # readings of a small printed graph: the text says "about", and sends the reader to the leaflet's own curve.
   derating:
@@ -189,27 +189,29 @@ probe:                                           # leaflet "P2000 1X&10X Oscillo
   combination: >-                                # the leaflet's own words
     The measurement category of a combination of a PROBE ASSEMBLY and an accessory (an auxiliary to the
     measurement) is the lower of the measurement categories of the PROBE ASSEMBLY and of the accessory.
-# What is inside the case: read off the owner's photographs of one ZT-706S that the owner took apart
-# (2026-12-08, 92 photographs) and the owner's account of taking it apart (2026-12-09). ONE instrument, main
-# board marked V2.7: another unit, or another board revision, may differ, and the text says so. A marking
-# is written as it is printed on the part. What a part IS, beyond its marking, is in `known_from`. Nothing
-# here was measured. Whether the instrument was switched on while it was open is not recorded: the cell is
-# in its holder in several photographs, and the owner has not said. The text speaks only of its own steps.
-# The originals stay with the owner (they carry the place they were taken); the manual prints only
-# pictures made from them by tools/photos.py.
+# What is inside the case: we took one ZT-706S apart in December 2026 and photographed it (203 photographs in
+# two sets, with notes of the take-apart). ONE instrument, main board marked V2.7: another unit, or another
+# board revision, may differ, and the text says so. A marking is written as it is printed on the part. What a
+# part IS, beyond its marking, is in `known_from`. Measured so far: the cell's length and width, with a tape
+# measure. Nothing electrical was measured, and the instrument stayed switched off the whole time it was open.
+# The camera originals are not in this repository (they carry the place they were taken); the manual prints
+# only pictures made from them by tools/photos.py.
 inside:
-  seen: "one ZT-706S that its owner took apart in December 2026"
+  seen: "one ZT-706S that we took apart in December 2026"
   board:
     revision: "V2.7"                             # printed beside the pads marked TMS TCK VIN GND
     date_code: "2625"                            # printed under the board maker's mark, with "94V0"
     printed: "a maker's logo, 94V0 and 2625"     # battery side, right of the cell, beside the buzzer (4044, 4045)
   case:
     back_screws: 4                               # they hold the back half; loosened, they stay in it
-    back_screws_stay: true                       # the owner: the plastic holds on to them, they are not true captive screws
-    clips: 2                                     # the owner: two plastic clips at mid-length hold the halves together
-    clip_tool: "a plastic opening pick"          # the owner used a triangular plastic pick (in the photographs)
+    back_screws_stay: true                       # our note: the plastic holds on to them, they are not true captive screws
+    clips: 2                                     # our note: two plastic clips at mid-length hold the halves together
+    clip_tool: "a plastic opening pick"          # we used a triangular plastic pick (in the photographs)
+    lever_tool: "a plastic spudger"              # for the cell and the fuses. We levered ours out from underneath with
+                                                 # the tip of a screwdriver (the cell at its button end); plastic is right.
+    powered_while_open: false                    # the instrument stayed switched off during the whole take-apart
     board_screws: 6                              # black, in three pairs: top, middle and bottom of the board
-    board_screw_pairs: ["top", "middle", "bottom"]   # the owner: "three sets of two black screws ... top, middle, and bottom"
+    board_screw_pairs: ["top", "middle", "bottom"]   # our note: "three sets of two black screws ... top, middle, and bottom"
     # Where each pair sits, read on the photographs (4015 straight on; 4034 and 4035 for the top pair):
     board_screw_places:
       top: "at the two top corners of the metal shield, each beside a brass insert of the case"
@@ -217,11 +219,11 @@ inside:
       bottom: "just above the meter jacks: one beside the VΩHz jack, one between the mA and 10A jacks"
     top_pair_hidden_straight_on: true            # in 4015 the shield's corners hide the top pair
     terminal_screws: 4                           # one through the metal tab of each meter jack
-    screw_head: "Phillips (cross-head)"          # the owner, 2026-12-09: "The screws are all Philips"
-    # The owner, 2026-12-09: "The Phillips size was PH1 for the internal screws and PH2 for the external case screws."
+    screw_head: "Phillips (cross-head)"          # our note of 2026-12-09: "The screws are all Philips"
+    # Our note of 2026-12-09: "The Phillips size was PH1 for the internal screws and PH2 for the external case screws."
     driver_case: "PH2"                           # the four screws of the back
     driver_inside: "PH1"                         # the black board screws and the terminal screws
-    terminal_washers: 4                          # each terminal screw has a washer (the owner's photographs 4127, 4128)
+    terminal_washers: 4                          # each terminal screw has a washer (our photographs 4127, 4128)
     stand_comes_off: true                        # the tilt stand, seen taken off the back (4113 to 4115)
     loose_parts:                                 # what comes free when the board is lifted out of the front half
       - "the rubber cover of the USB socket and the generator terminals"
@@ -229,7 +231,7 @@ inside:
       - "the rubber keypad, in one piece"
       - "the clear window in front of the display"
       - "two black frames that the display sits in"
-    # The owner: the frame that holds the clear window has locating holes, and they point to the bottom of
+    # Our note: the frame that holds the clear window has locating holes, and they point to the bottom of
     # the instrument (toward the jacks). Some of the photographs show it the other way round.
     window_frame_holes_toward: "the meter jacks"
   cell:
@@ -239,12 +241,21 @@ inside:
     maker_marking: "YANNAI YN26F01"
     nominal_marking: "3.7V"                      # the voltage in that print; no charge voltage shows on the sleeve
     negative_end: "the spring, at the end nearest the meter jacks"   # the minus sign on the sleeve is at the spring
-    # The owner, 2026-12-09: "the plus (+) side faces up and the negative (-) side faces down. There is a cap
+    # Our note of 2026-12-09: "the plus (+) side faces up and the negative (-) side faces down. There is a cap
     # with vent holes on the plus (+) side terminal." Up is the end with the oscilloscope sockets.
     plus_end: "the end nearest the oscilloscope sockets"
-    plus_cap: "a cap with vent holes"
+    plus_cap: "a raised button with a vent hole in its side"   # a hole shows in the side of the button (2026-12-09)
+    minus_end_look: "flat bare metal"
     positive_mark: "two + marks printed on the board at the other end of the holder"   # read on 4075 and 4020
-    length_mm: null                              # not measured yet: asked of the owner (a protected cell is longer)
+    # Measured 2026-12-09 with a tape measure in inches, read off photographs of the tape held against the cell.
+    length_mm: 68                                # 2 11/16 in, the button included
+    length_read: "2 11/16 in on a tape measure, read to about a sixteenth of an inch"
+    diameter_mm: 18                              # about 11/16 in across
+    name_length_mm: 65                           # what the name 18650 stands for: 18 mm across, 65 mm long
+    data_sheet_found: false                      # no data sheet or seller found for the marking YANNAI YN26F01
+    capacity_measured: false                     # 3400 mAh is the print on the sleeve; we have not measured it
+    protection_known: false                      # whether a protection circuit sits under the sleeve: not known
+    full_charge_v: null                          # the cell's voltage straight after a full charge: not measured yet
   # The two fuses, each in a pair of clips on the battery side of the board, beside the meter jacks.
   # Where each one sits was traced on the photographs from the copper between the jacks and the clips.
   fuses:
@@ -261,19 +272,22 @@ inside:
       approval_mark: "the UL recognized-component mark for Canada and the US"
       body: "white ceramic"
       place: "standing along the right edge of the board, above the 10A jack"
-    place_checked: true                          # the owner, 2026-12-09: "The bottom edge fuse is 10 A."
-    # The owner, the same day: "No other markings on the fuses other than what is already in the photographs."
-    owner_saw_no_other_marking: true
-    size_mm: null                                # length and diameter not measured yet: asked of the owner
+    place_checked: true                          # our note of 2026-12-09: "The bottom edge fuse is 10 A."
+    # Our note of the same day: "No other markings on the fuses other than what is already in the photographs."
+    no_other_marking_seen: true
+    # Read on photograph 4015 against the cell (68 mm), both fuses: 19 to 20 mm long, 4.5 to 5 mm across the body.
+    size_mm: "about 20 mm long and 5 mm across"
+    size_read: "on a photograph, against the cell; not with a ruler"
+    size_name: "5 × 20 mm"                       # the name catalogues give that size
     speed_marking: null                          # no letter for the speed was read on either cap; the back says QUICK ACTING
     breaking_capacity: null                      # not marked where the photographs show the caps: unknown
   # Every part whose marking was read on a photograph, one row of the printed table each. `marking` is what
   # is printed on the part. `what` is there only where something says what the part is, and `known_from`
-  # says what: a row without `what` prints as "not established". `photo` is the owner's photograph the
+  # says what: a row without `what` prints as "not established". `photo` is our photograph the
   # marking was read on (for checking, not printed). `where` describes by look and by neighbouring markings
   # and never names what a neighbour is. Left, right, above and below are for the board seen from the back
   # with the oscilloscope sockets at the top and the meter jacks at the bottom, as in the picture
-  # inside-board-in-place (the owner's 4015); on the display side, seen from the front with the sockets at
+  # inside-board-in-place (our photograph 4015); on the display side, seen from the front with the sockets at
   # the top (4078). A place is checked on those overviews, not on a crop: my first crops of 4029 and 4031
   # were turned for reading, and four places written from them were upside down (the editors found it).
   # `also` is what else is printed on the part (a second line, a date or lot code). `count` counts the
@@ -375,11 +389,11 @@ inside:
   # Besides these: about twenty small chip resistors and capacitors on the battery side and about ten on the
   # display side, some with a value code (R050, R120, 30C among the larger ones). The photographs do not
   # give a full list of them, and the text says so in one sentence.
-  unmarked:                                      # blank on top; with the unmarked processor these are the owner's four
+  unmarked:                                      # blank on top; with the unmarked processor these are the four we counted
     - {leads: 8,  side: battery, where: "beside the board revision V2.7", photo: 4037}
     - {leads: 16, side: battery, where: "beside the pads marked TMS TCK VIN GND", photo: 4038}
     - {leads: 16, side: battery, where: "beside the other 16-lead part", photo: 4039}
-  unmarked_chips: 4                              # the owner's count; the four above
+  unmarked_chips: 4                              # our count; the four above
   shields: 2                                     # soldered metal covers, one on each side; nobody has looked under them
   # wiki: Mod-FPGA-and-Fast-ADC: "one dual-channel 8-bit ADC, the MXT2088"; wiki: Supported-Devices and
   # Mod-Larger-NOR-Flash: "16 MiB external Flash", a SPI NOR chip. Neither was seen by its marking.
@@ -419,7 +433,7 @@ keys: [F1, F2, F3, F4, MENU, MODE, HOLD, AUTO, REL, POWER, "←", "→", "↑", 
 # Texts the screen shows that are not in the firmware's English catalogue (locales/en.json), each seen
 # on a screenshot. tools/check.py warns about any other says("...").
 screen_words: ["COM+V", "COM+10A", "DC", "AC", "OL", "TRIG'D", "STOP", "8K", "CH1 AUTO", "CH1 DC x1", "500mV 200us",
-               # Composed by the firmware from a format, seen on the owner's photographs of 2026-12-08:
+               # Composed by the firmware from a format, seen on our photographs of 2026-12-08:
                "CPU 200 MHz  ADC 100", "CPU 280 MHz  ADC 140", "CPU 360 MHz  ADC 90", "280 MHz",
                "Auto, waits: 10/25 ns", "64K total points",
                "f", "Vpp", "--"]

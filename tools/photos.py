@@ -198,7 +198,7 @@ def derive(arguments):
     print(f"photos: wrote {target.relative_to(MANUAL)} ({clean.size[0]}x{clean.size[1]}, {target.stat().st_size // 1024} KiB)")
     print("Add to photos/photos.yml, after LOOKING at the file:\n")
     print(f"NAME:\n  file: {arguments.to}\n  board: zt706s\n  kind: photograph\n  alt: >-\n    ...\n"
-          f"  source: \"the owner's photograph {Path(arguments.source).stem.replace('IMG_', '')}, "
+          f"  source: \"our photograph {Path(arguments.source).stem.replace('IMG_', '')}, "
           f"crop {arguments.crop}\"\n  cleared: \"...\"")
 
 

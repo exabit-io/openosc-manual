@@ -6,12 +6,12 @@
 #   board    the instrument it shows: an edition for another model may not use it
 #   kind     photograph | screen (a screenshot that an instrument saved itself)
 #   alt      the words that stand for the picture, for a reader who cannot see it
-#   source   where it comes from. The camera originals are the owner's and stay outside the repository.
+#   source   where it comes from. The camera originals stay outside the repository.
 #   cleared  who looked at the finished file before it went in, when, and what they looked for
 #   width    per cent of the text width (photograph only; 100 if left out)
 #   marks    numbered marks over a photograph: n counts from 1, at is [per cent from the left, from the top]
 #
-# The owner of the instruments allowed these on 2026-12-09, on the condition that a picture shows no
+# The rule for every picture here, since 2026-12-09: it shows no
 # clutter, no room, no person and nothing personal.
 
 # ---- screenshots saved by one ZT-706S running OpenOSC 0.23.19 (hold HOLD), read off its drive on 2026-12-09 ----
@@ -22,7 +22,7 @@ instrument-about:
   alt: >-
     The About page as an instrument shows it. Under the title ABOUT and the path Settings / Device / About
     are three lines: OpenOSC 0.23.19, ZT706S / STM32H7B0, and LVGL 9.6.0. The key bar has Back above F4.
-  source: "a screenshot the owner's ZT-706S saved, OpenOSC 0.23.19, 2026-12-09"
+  source: "a screenshot that one of our ZT-706S instruments saved, OpenOSC 0.23.19, 2026-12-09"
   cleared: "project lead, 2026-12-09: the screen only, no serial number, the file has no metadata"
 instrument-generator-opened:
   file: instrument/generator-opened.png
@@ -32,7 +32,7 @@ instrument-generator-opened:
     The generator screen as an instrument shows it after it is opened. SET FREQUENCY 1.00000 kHz, Applied
     1kHz, a preview of one sine wave, and the line Amplitude 3.0 V, module nominal. Of the four cards at the
     bottom (Wave Sine, Frequency 1kHz, Params 3.0 V, Output Off) the Frequency card is lit.
-  source: "a screenshot the owner's ZT-706S saved, OpenOSC 0.23.19, 2026-12-09"
+  source: "a screenshot that one of our ZT-706S instruments saved, OpenOSC 0.23.19, 2026-12-09"
   cleared: "project lead, 2026-12-09: the screen only, the file has no metadata"
 instrument-performance-auto-active:
   file: instrument/performance-auto-active.png
@@ -42,7 +42,7 @@ instrument-performance-auto-active:
     The Performance page as an instrument shows it, page 1 of 2. Run mode reads 280 MHz, Interleave CH1
     reads Auto, active, Record memory reads 64K total points, and below them is Restart device. A line
     above the rows says USB data only at 200 MHz, no restart.
-  source: "a screenshot the owner's ZT-706S saved, OpenOSC 0.23.19, 2026-12-09"
+  source: "a screenshot that one of our ZT-706S instruments saved, OpenOSC 0.23.19, 2026-12-09"
   cleared: "project lead, 2026-12-09: the screen only, the file has no metadata"
 instrument-ac-volts-leads-open:
   file: instrument/ac-volts-leads-open.png
@@ -52,10 +52,10 @@ instrument-ac-volts-leads-open:
     AC volts on an instrument with the test leads touching nothing. The top line reads AC, RMS, COM+V and
     AUTO 6.6 V. The large digits read 0.0079. Under them are 0.000 Hz on the left and -29.04 dBm @50Ω on the
     right, then MIN 0.0000, MAX 0.0253 and AVG 0.0084, and a bar graph from 0 to 6.6 V.
-  source: "a screenshot the owner's ZT-706S saved, OpenOSC 0.23.19, 2026-12-09"
+  source: "a screenshot that one of our ZT-706S instruments saved, OpenOSC 0.23.19, 2026-12-09"
   cleared: "project lead, 2026-12-09: the screen only, the file has no metadata"
 
-# ---- photographs of one ZT-706S taken apart by its owner, 2026-12-08 (board marked V2.7) ----
+# ---- photographs of one ZT-706S that we took apart, 2026-12-08 (board marked V2.7) ----
 inside-opened:
   file: inside/opened.jpg
   board: zt706s
@@ -65,7 +65,7 @@ inside-opened:
     seen from the back: a metal shield at the top, the blue cell in its holder down the middle, two white
     fuses and the four meter jacks at the bottom. On the right is the back half, inside up, with a screw
     standing in each of its four corners.
-  source: "the owner's photograph 4015, crop 0.12,0.27,0.96,0.85"
+  source: "our photograph 4015, crop 0.12,0.27,0.96,0.85"
   cleared: "project lead, 2026-12-09: instrument and plain surface only, no label, no serial number"
   marks:
     - {n: 1, at: [59.5, 1.0]}      # 1 to 4: beside each of the four screws of the back half (1 and 2: beside the top posts)
@@ -82,7 +82,7 @@ inside-tools-and-halves:
     rubber cover of the USB socket, a red triangular plastic pick and two small screwdrivers. On the right
     is the front half with the circuit board, the blue cell down its middle and the four meter jacks at
     the bottom.
-  source: "the owner's photograph 4052, crop 0.10,0.12,0.90,0.90"
+  source: "our photograph 4052, crop 0.10,0.12,0.90,0.90"
   cleared: "project lead, 2026-12-09: instrument, tools and plain surface only, no hand, no label"
   marks:
     - {n: 1, at: [51.0, 39.5]}     # on the red pick
@@ -97,7 +97,7 @@ inside-board-in-place:
     the top of the board, with the USB socket to its left. The blue cell lies in its holder down the middle.
     At the bottom are the four meter jacks, each with a screw through a metal tab, and two white fuses: one
     lying along the bottom edge, one standing at the right edge.
-  source: "the owner's photograph 4015, crop 0.13,0.27,0.53,0.85"
+  source: "our photograph 4015, crop 0.13,0.27,0.53,0.85"
   cleared: "project lead, 2026-12-09: instrument and plain surface only, no label, no serial number"
   marks:
     - {n: 1, at: [13.5, 44.2]}     # 1 to 4: on the four black screws of the middle and bottom pairs
@@ -116,7 +116,7 @@ inside-top-screw:
   alt: >-
     A top corner of the circuit board, close up. A black screw sits at the corner of the metal shield, and
     beside it, in the case, is a brass threaded insert.
-  source: "the owner's photograph 4035, crop 0.30,0.03,0.97,0.33"
+  source: "our photograph 4035, crop 0.30,0.03,0.97,0.33"
   cleared: "project lead, 2026-12-09: board and case only, no hand"
   marks:
     - {n: 1, at: [33.6, 32.0]}     # on the black screw at the shield's corner
@@ -130,7 +130,7 @@ inside-cell-holder:
     The cell in its holder on the circuit board, seen from the back with the meter jacks at the bottom. The
     cell is blue, with print along its sleeve, a plus sign near its top end and a minus sign near its bottom
     end. A coil spring presses on the bottom end. Below the holder are the four meter jacks and a white fuse.
-  source: "the owner's photograph 4015, crop 0.18,0.41,0.51,0.81"
+  source: "our photograph 4015, crop 0.18,0.41,0.51,0.81"
   cleared: "project lead, 2026-12-09: board and case only, no label, no serial number"
   marks:
     - {n: 1, at: [43.0, 69.0]}     # the spring, against the cell's minus end
@@ -146,7 +146,7 @@ inside-fuse-places:
     Four forked metal tabs stand at four round openings, with the jacks' names printed on the board beside
     them. One white fuse lies in two clips along the bottom edge. A second white fuse stands in
     two clips at the right edge, above the right-hand tab.
-  source: "the owner's photograph 4167, crop 0.20,0.62,0.76,0.92"
+  source: "our photograph 4167, crop 0.20,0.62,0.76,0.92"
   cleared: "project lead, 2026-12-09: board and white paper only; the tape and the ruler are outside"
   marks:
     - {n: 1, at: [64.0, 83.0]}     # the fuse lying along the bottom edge
@@ -162,7 +162,7 @@ inside-jack-end-wire:
     The jack end of the board seen from the battery side, jacks at the bottom: the printed words COM and
     mAuA, a bare wire running down from a joint between them to a copper area, and a white cartridge fuse
     lying along the bottom edge in two clips, each on a copper area.
-  source: "the owner's photograph 4047, crop 0.00,0.00,1.00,0.84"
+  source: "our photograph 4047, crop 0.00,0.00,1.00,0.84"
   cleared: "project lead, 2026-12-09: board and case rim only, no hand, nothing of the room"
   marks:
     - {n: 1, at: [28.0, 34.0]}     # the printed word COM
@@ -179,7 +179,7 @@ inside-ma-strip:
     Close view of the board near two jacks: a hooked metal tab at the left jack, a diagonal strip of bare
     copper in a row of slots rising to the right toward a white fuse standing in a clip, and the forked tab of
     the right jack, a flat strip lying under its screw and soldered to a copper area.
-  source: "the owner's photograph 4046, whole"
+  source: "our photograph 4046, whole"
   cleared: "project lead, 2026-12-09: board and case only, no hand"
   marks:
     - {n: 1, at: [26.0, 47.0]}     # the hooked tab of the jack printed mAuA
@@ -187,7 +187,7 @@ inside-ma-strip:
     - {n: 3, at: [87.0, 33.0]}     # the lower clip of the standing fuse
     - {n: 4, at: [63.0, 72.0]}     # the 10A jack's own tab, soldered to the copper at the lying fuse's right-hand clip
 
-# ---- from the owner's second set (2026-12-09, white paper, the same instrument) ----
+# ---- from our second set (2026-12-09, white paper, the same instrument) ----
 inside-terminal-screws:
   file: inside/terminal-screws.jpg
   board: zt706s
@@ -196,7 +196,7 @@ inside-terminal-screws:
   alt: >-
     Four terminal screws and four plain flat washers, laid out on white paper; each screw has a flange
     under its head.
-  source: "the owner's photograph 4127, crop 0.38,0.24,0.62,0.63"
+  source: "our photograph 4127, crop 0.38,0.24,0.62,0.63"
   cleared: "project lead, 2026-12-09: screws, washers and white paper only; the tape and the ruler are outside"
   marks:
     - {n: 1, at: [71.0, 91.0]}     # one of the four terminal screws
@@ -210,7 +210,7 @@ inside-small-case-parts:
     Three small black parts on white paper: at left the rubber cover of the USB socket and the generator
     terminals, lying on its side; in the middle a flat black part with slots; at right the frame around the
     two oscilloscope sockets, printed CH1 and CH2 with a ground symbol, a caution triangle and CAT II.
-  source: "the owner's photograph 4143, crop 0.12,0.33,0.772,0.68"
+  source: "our photograph 4143, crop 0.12,0.33,0.772,0.68"
   cleared: "project lead, 2026-12-09: the three parts and white paper only; the tape and the ruler are outside"
   marks:
     - {n: 1, at: [7.0, 52.0]}      # the rubber cover
@@ -225,7 +225,7 @@ inside-cell-holder-empty:
     The empty cell holder on the circuit board, seen from the back with the meter jacks at the bottom: a
     black open trough with a coil spring at its bottom end, a round metal contact at its top end and a flat
     metal strip along its floor.
-  source: "the owner's photograph 4169, crop 0.12,0.10,0.80,0.98"
+  source: "our photograph 4169, crop 0.12,0.10,0.80,0.98"
   cleared: "project lead, 2026-12-09: board and white paper only, no hand, no label"
   marks:
     - {n: 1, at: [60.7, 78.5]}     # the coil spring at the jack end
@@ -241,7 +241,7 @@ inside-parts-laid-out:
     window; the tilt stand; and to the right of them the rubber cover, a flat black part with slots, the
     frame of the two oscilloscope sockets, the screws in groups with four washers, a red plastic pick, a
     screwdriver and two bits.
-  source: "the owner's photograph 4214, crop 0.00,0.40,0.96,0.945"
+  source: "our photograph 4214, crop 0.00,0.40,0.96,0.945"
   cleared: "project lead, 2026-12-09: parts, tools and white paper only; the front half with the maker's logo is outside, no tape, no label"
   marks:
     - {n: 1, at: [14.0, 49.0]}     # the board, battery side
