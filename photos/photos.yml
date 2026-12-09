@@ -1,0 +1,75 @@
+# The photographs and instrument screenshots that the manual prints, and nothing else in this folder
+# (tools/photos.py checks both, and that no file carries metadata). A section shows one with
+# {{ photo("name", "caption") }}.
+#
+#   file     path under photos/
+#   board    the instrument it shows: an edition for another model may not use it
+#   kind     photograph | screen (a screenshot that an instrument saved itself)
+#   alt      the words that stand for the picture, for a reader who cannot see it
+#   source   where it comes from. The camera originals are the owner's and stay outside the repository.
+#   cleared  who looked at the finished file before it went in, when, and what they looked for
+#   width    per cent of the text width (photograph only; 100 if left out)
+#   marks    numbered marks over a photograph: n counts from 1, at is [per cent from the left, from the top]
+#
+# The owner of the instruments allowed these on 2026-12-09, on the condition that a picture shows no
+# clutter, no room, no person and nothing personal.
+
+# ---- screenshots saved by one ZT-706S running OpenOSC 0.23.19 (hold HOLD), read off its drive on 2026-12-09 ----
+instrument-about:
+  file: instrument/about.png
+  board: zt706s
+  kind: screen
+  alt: >-
+    The About page as an instrument shows it. Under the title ABOUT and the path Settings / Device / About
+    are three lines: OpenOSC 0.23.19, ZT706S / STM32H7B0, and LVGL 9.6.0. The key bar has Back above F4.
+  source: "a screenshot the owner's ZT-706S saved, OpenOSC 0.23.19, 2026-12-09"
+  cleared: "project lead, 2026-12-09: the screen only, no serial number, the file has no metadata"
+instrument-generator-opened:
+  file: instrument/generator-opened.png
+  board: zt706s
+  kind: screen
+  alt: >-
+    The generator screen as an instrument shows it after it is opened. SET FREQUENCY 1.00000 kHz, Applied
+    1kHz, a preview of one sine wave, and the line Amplitude 3.0 V, module nominal. Of the four cards at the
+    bottom (Wave Sine, Frequency 1kHz, Params 3.0 V, Output Off) the Frequency card is lit.
+  source: "a screenshot the owner's ZT-706S saved, OpenOSC 0.23.19, 2026-12-09"
+  cleared: "project lead, 2026-12-09: the screen only, the file has no metadata"
+instrument-performance-auto-active:
+  file: instrument/performance-auto-active.png
+  board: zt706s
+  kind: screen
+  alt: >-
+    The Performance page as an instrument shows it, page 1 of 2. Run mode reads 280 MHz, Interleave CH1
+    reads Auto, active, Record memory reads 64K total points, and below them is Restart device. A line
+    above the rows says USB data only at 200 MHz, no restart.
+  source: "a screenshot the owner's ZT-706S saved, OpenOSC 0.23.19, 2026-12-09"
+  cleared: "project lead, 2026-12-09: the screen only, the file has no metadata"
+instrument-ac-volts-leads-open:
+  file: instrument/ac-volts-leads-open.png
+  board: zt706s
+  kind: screen
+  alt: >-
+    AC volts on an instrument with the test leads touching nothing. The top line reads AC, RMS, COM+V and
+    AUTO 6.6 V. The large digits read 0.0079. Under them are 0.000 Hz on the left and -29.04 dBm @50Ω on the
+    right, then MIN 0.0000, MAX 0.0253 and AVG 0.0084, and a bar graph from 0 to 6.6 V.
+  source: "a screenshot the owner's ZT-706S saved, OpenOSC 0.23.19, 2026-12-09"
+  cleared: "project lead, 2026-12-09: the screen only, the file has no metadata"
+
+# ---- photographs of one ZT-706S taken apart by its owner, 2026-12-08 (board marked V2.7) ----
+inside-opened:
+  file: inside/opened.jpg
+  board: zt706s
+  kind: photograph
+  alt: >-
+    An opened ZT-706S lying on a gray surface. On the left is the front half with the circuit board in it,
+    seen from the back: a metal shield at the top, the blue cell in its holder down the middle, two white
+    fuses and the four meter jacks at the bottom. On the right is the back half, inside up, with a screw
+    standing in each of its four corners.
+  source: "the owner's photograph 4015, crop 0.12,0.27,0.96,0.85"
+  cleared: "project lead, 2026-12-09: instrument and plain surface only, no label, no serial number"
+  marks:
+    - {n: 1, at: [62.5, 9.0]}      # 1 to 4: beside each of the four screws of the back half
+    - {n: 2, at: [91.0, 9.0]}
+    - {n: 3, at: [64.0, 80.0]}
+    - {n: 4, at: [90.5, 80.0]}
+    - {n: 5, at: [24.5, 55.0]}     # on the cell

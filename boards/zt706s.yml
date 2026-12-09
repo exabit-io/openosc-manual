@@ -200,6 +200,7 @@ inside:
     clip_tool: "a plastic opening pick"          # the owner used a triangular plastic pick (in the photographs)
     board_screws: 6                              # black, in three pairs: top, middle and bottom of the board
     terminal_screws: 4                           # one through the metal tab of each meter jack
+    screw_head: "Phillips (cross-head)"          # the owner, 2026-12-09: "The screws are all Philips"
     loose_parts:                                 # what comes free when the board is lifted out of the front half
       - "the rubber cover of the USB socket and the generator terminals"
       - "the frame around the two oscilloscope sockets"
@@ -234,33 +235,67 @@ inside:
     size_mm: null                                # length and diameter not measured yet: asked of the owner
     speed_marking: null                          # no letter for the speed was read on either cap; the back says QUICK ACTING
     breaking_capacity: null                      # not marked where the photographs show the caps: unknown
-  # Parts whose marking was read on a photograph. `marking` is what is printed; `known_from` says what
-  # else is known and where from. No data sheet was copied.
+  # Every part whose marking was read on a photograph, one row of the printed table each. `marking` is what
+  # is printed on the part. `what` is there only where something says what the part is, and `known_from`
+  # says what: a row without `what` prints as "not established". `photo` is the owner's photograph the
+  # marking was read on (for checking, not printed). The editors' full reading adds rows; a marking that
+  # could not be read whole is under `not_read`, never guessed.
   parts:
-    meter_chip:      {marking: "DTM0660L", side: battery, beside: "a 4.000 MHz crystal"}
-    meter_memory:    {marking: "HE24C02", side: battery}
-    relay:           {marking: "OMRON G6KU-2F-Y 2.4 VDC", side: battery}
-    charger:
-      marking: "4086B"                           # an 8-lead part with its maker's mark and "2503"
-      side: battery
-      # wiki: Mod-Battery-Charger (marked work in progress there): "ME4086BSPG (ME4086B) | ESOP-8 | 4.35 V" and
-      # "A Li-ion cell specified for 4.20 V requires a charger with a matching regulation voltage."
-      known_from: "the OpenOSC wiki's page about the charger"
-      wiki_charge_voltage: "4.35 V"
-      wiki_other_variant: "4.20 V"
-    generator_chip:  {marking: "AG32VF303KCU6", side: display, beside: "an 8.000 MHz crystal and pads marked NRST, BOOT, TX and RX"}
-    display_cable:   {marking: "XX035009SBI0 V2", side: display}
-    processor:
-      marking: null                              # 100 leads, the top of the package ground or etched blank
+    - id: processor
+      marking: null                              # 100 leads, the top of the package blank
       side: display
-      beside: "a 25.000 MHz crystal"
+      where: "beside the display's connector, next to a crystal marked 25.000 MHZ"
+      what: "the processor, an STM32H7B0"
       # openosc/boards/zt706s.json: "mcu": "stm32h7b0vbt6"; platformio.ini: -DSTM32H7B0xx, -DHSE_VALUE=25000000U.
       # The owner's instrument, Settings > Device > About (its own screenshot, 2026-12-09): "ZT706S / STM32H7B0".
-      known_from: "the firmware is built for an STM32H7B0 with a 25 MHz crystal, and the About page of the owner's instrument reads ZT706S / STM32H7B0"
-    unmarked_battery_side:
-      - {leads: 8,  beside: "the board revision V2.7"}
-      - {leads: 16, beside: "the pads marked TMS TCK VIN GND"}
-      - {leads: 16, beside: "the other 16-lead part"}
+      known_from: "the firmware is built for an STM32H7B0 with a 25 MHz crystal, and the About page of this instrument reads ZT706S / STM32H7B0"
+      photo: 4086
+    - {id: crystal-25, marking: "25.000 MHZ", side: display, where: "beside the unmarked 100-lead part", photo: 4086}
+    - id: meter-chip
+      marking: "DTM0660L"
+      side: battery
+      where: "left of the cell, beside a crystal marked 4.000"
+      what: "the multimeter's controller"
+      # include/openosc/board/capabilities.hpp: "the board's DMM controller (DTM0660)"
+      known_from: "the firmware's source names the meter's controller DTM0660"
+      photo: 4029
+    - {id: crystal-4, marking: "4.000", side: battery, where: "beside the part marked DTM0660L", photo: 4029}
+    - {id: rs3112a, marking: "RS3112A", side: battery, where: "beside the 4.000 crystal", photo: 4029}
+    - {id: he24c02, marking: "HE24C02", side: battery, where: "below the part marked RS3112A", photo: 4029}
+    - {id: relay, marking: "OMRON G6KU-2F-Y 2.4 VDC", side: battery, where: "between the VΩHz jack and the cell holder", photo: 4028}
+    - id: charger
+      marking: "4086B"                           # 8 leads, with its maker's mark and "2503"
+      side: battery
+      where: "left of the cell, beside a coil marked 4R7"
+      # wiki: Mod-Battery-Charger (it calls itself work in progress) lists two charger parts: "ME4086BSPG
+      # (ME4086B) | ESOP-8 | 4.35 V" and "ME4086ASPG (ME4086A) | ESOP-8 | 4.20 V", and says: "A Li-ion cell
+      # specified for 4.20 V requires a charger with a matching regulation voltage." It does not say which
+      # board carries which: "Confirm the fitted part". The text gives the marking and the wiki's table.
+      wiki_part: "ME4086B"
+      wiki_charge_voltage: "4.35 V"
+      wiki_other_part: "ME4086A"
+      wiki_other_charge_voltage: "4.20 V"
+      photo: 4031
+    - {id: coil-4r7, marking: "4R7", side: battery, where: "three, each beside a small power part", count: 3, photo: 4031}
+    - {id: diode-ss34, marking: "SS34", side: battery, where: "below the part marked 4086B", photo: 4031}
+    - {id: diode-s4, marking: "S4", side: battery, where: "in pairs beside the coils", photo: 4031}
+    - {id: a2shb, marking: "A2SHB", side: battery, where: "right of the part marked 4086B", photo: 4031}
+    - {id: a5shb, marking: "A5SHB", side: battery, where: "right of the part marked 4086B", count: 3, photo: 4031}
+    - {id: vpt, marking: "VPT 85BB-02A", side: battery, where: "right of the cell, at the edge of the board", photo: 4043}
+    - id: chip-by-tx-rx
+      marking: "AG32VF303KCU6"
+      side: display
+      where: "beside an 8.000 MHZ crystal and four pads marked NRST, BOOT, TX and RX"
+      photo: 4089
+    - {id: crystal-8, marking: "8.000 MHZ", side: display, where: "beside the part marked AG32VF303KCU6", photo: 4089}
+    - {id: networks, marking: "202, 102 and 0", side: display, where: "six resistor networks in two rows below the part marked AG32VF303KCU6", count: 6, photo: 4089}
+    - {id: display-cable, marking: "XX035009SBI0 V2", side: display, where: "on the display's flat cable", photo: 4096}
+  not_read:
+    - {leads: 8, side: battery, where: "below the part marked VPT 85BB-02A", read: "ends in 122U31, over 2433TC and WA591", photo: 4042}
+  unmarked:                                      # blank on top; with the unmarked processor these are the owner's four
+    - {leads: 8,  side: battery, where: "beside the board revision V2.7", photo: 4037}
+    - {leads: 16, side: battery, where: "beside the pads marked TMS TCK VIN GND", photo: 4038}
+    - {leads: 16, side: battery, where: "beside the other 16-lead part", photo: 4039}
   unmarked_chips: 4                              # the owner's count; the four above
   shields: 2                                     # soldered metal covers, one on each side; nobody has looked under them
   # wiki: Mod-FPGA-and-Fast-ADC: "one dual-channel 8-bit ADC, the MXT2088"; wiki: Supported-Devices and
