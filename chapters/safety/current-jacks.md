@@ -1,4 +1,4 @@
-{#! sources: wiki:Multimeter; zoyi:multimeter input terminals and jack labels (ZT-703S and ZT-706S manuals, PDF p28), current measurement (both, PDF p29-30), fuse replacement (both, PDF p34), warranty (both, PDF p2); src:src/application/instruments/meter_keys.cpp; src:include/openosc/measurement/dmm/terminals.hpp; screenshot safety-current-a; board:markings (the label on the back of the case) !#}
+{#! sources: wiki:Multimeter; zoyi:multimeter input terminals and jack labels (ZT-703S and ZT-706S manuals, PDF p28), current measurement (both, PDF p29-30), fuse replacement (both, PDF p34), warranty (both, PDF p2); src:src/application/instruments/meter_keys.cpp; src:include/openosc/measurement/dmm/terminals.hpp; screenshot safety-current-a; board:markings (the label on the back of the case); board:inside (the fuse marking, on the ZT-706S) !#}
 **Current** is how much electricity flows through a wire. To measure it, the meter has to be part of
 the wire: you break the circuit and let the current run through the meter. Measuring voltage is the
 opposite: you touch two points and the circuit stays as it was.
@@ -30,8 +30,11 @@ The limit of the **mA** jack is what is printed beside it on your instrument.{% 
 the {{ board.label }} photographed for this manual it reads {{ board.markings.ma_jack }}.{% else %} The manufacturer's
 drawing shows {{ board.markings.ma_jack }}.{% endif %}{% if board.id == "zt706s" %} The
 manufacturer's manual gives other figures for this jack. {{ ref("safety/limits", "What the inputs can take") }} says where
-they come from: obey the marking on the case.{% endif %} No source gives the rating of the fuse behind the jack, so keep
-mA measurements well below the marking.
+they come from: obey the marking on the case.{% endif %} {% if board.inside is defined %}On
+{{ board.inside.seen }} (board marked {{ board.inside.board.revision }}), the fuse traced on photographs to this
+jack is marked {{ board.inside.fuses.ma_jack.marking }}.{% if not board.inside.fuses.place_checked %} Which fuse sits behind which jack
+is not confirmed.{% endif %} The marking on the case stays the limit, so keep mA measurements well below it.{% else %}No source gives the rating of the fuse behind the jack, so keep
+mA measurements well below the marking.{% endif +%}
 
 The screen tells you which jacks the selected function uses: {{ says("COM+10A") }} for the large
 jack, {{ says("COM+mA") }} for the small one, and {{ says("COM+V") }} for everything else.
@@ -67,6 +70,14 @@ can damage the instrument and endanger you.
 
 ### If a fuse has blown
 
+{% if board.inside is defined %}
+{{ place("fuse") }}A fuse in a current jack can blow. The manufacturer's manual says to replace a blown fuse with a new one
+of the same model (page 30). {{ ref("opening/fuse", "Replace a fuse") }} says how to do it on the {{ board.label }}: the
+back is opened, the cell comes out first, and one fuse is changed at a time. It also says what is not known about the
+fuses. If you cannot establish an equal fuse, do not use that jack. Apart from the battery and the fuses, the
+manufacturer says not to repair or change the instrument unless you are qualified to do it and have the calibration,
+testing and maintenance instructions.
+{% else %}
 {{ place("fuse") }}The manufacturer's warranty does not cover blown fuses. To replace one (manufacturer's manual,
 page 30):
 
@@ -84,6 +95,7 @@ A fuse is rated for a current, a voltage, how large a fault it can safely break,
 none of these, so do not choose a fuse by its size. Apart from the battery and the fuses, the manufacturer says not to
 repair or change the instrument unless you are qualified to do it and have the calibration, testing
 and maintenance instructions.
+{% endif %}
 
 ::: {.callout .try}
 With no leads connected, press {{ key("F3") }} and read the jack line. Press {{ key("F4") }} and read

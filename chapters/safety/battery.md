@@ -57,7 +57,7 @@ If you will not use it for a long time, such as more than six months:
    manual, pages 30 and 31).
 
 ::: {.callout .safety}
-If the lithium battery shows rust, leaks, swells or gets hot:
+{% if board.inside is defined %}{{ place("damaged") }}{% endif %}If the lithium battery shows rust, leaks, swells or gets hot:
 
 1. Stop using the instrument, and stop charging it: unplug the USB cable.
 2. Do not handle a cell that is hot or leaking, and do not force a swollen cell out of the case.
@@ -70,12 +70,19 @@ in the way the manufacturer or the battery service tells you.
 
 ### Replacing the battery
 
+{% if board.inside is defined %}
+A lithium battery wears out. If the time it lasts has dropped noticeably, the manufacturer says to
+replace it with the same model of 18650 lithium battery (page 30). {{ ref("opening/cell", "Replace the cell") }} says how
+to do it on the {{ board.label }}, and when the cell is not to be taken out at all. Do not use the instrument with the
+front or back cover open.
+{% else %}
 A lithium battery wears out. If the time it lasts has dropped noticeably, the manufacturer says to
 replace it with the same model of 18650 lithium battery (page 30). First switch the instrument off and remove the
 USB cable, the test leads, the probes and the generator leads. Then open the back as for a fuse
 ({{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}), and fit the new one the right way round.
 
 Do not use the instrument with the front or back cover open.
+{% endif %}
 
 ::: {.callout .try}
 Change {{ menu("Settings", "Display", "Battery") }} to **Volts** and note the number. Charge for ten
