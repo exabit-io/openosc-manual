@@ -90,6 +90,6 @@ Predict first: with the {{ ohm10.ohms }} resistor the current should be {{ ohm10
 The leads add a resistance of their own, which matters for a small one: touch the tips together on resistance, press
 {{ key("REL") }}, and it is taken away ({{ ref("dmm-tools/relative", "Relative measurement") }}). {% if board.inside is defined %}The current jacks put a fuse into the loop. On the one instrument where we read them, once
 each with a second meter and without noting what its own leads read, the 10A fuse showed
-{{ board.inside.fuses.a_jack.resistance_seen }} and the 600 mA fuse {{ board.inside.fuses.ma_jack.resistance_seen }}.{% endif %}
+{{ board.inside.fuses.a_jack.resistance_seen }} and the 600 mA fuse {{ board.inside.fuses.ma_jack.resistance_seen }}.{% endif +%}
 
 **Read more.** {{ book() }}

@@ -21,7 +21,8 @@ The questions are in {{ ref("parts/try", "Things to try and to work out") }}.
    constants {{ q6.left_five }} of the voltage is left, which is less than one hundredth.
 7. **{{ q7.total }}.** Cells in series add their voltages: {{ q7.count }} times {{ q7.each }}.
 8. **{{ q8.off }}, either way.** A ppm is one millionth: {{ q8.ppm }} millionths of {{ q8.frequency }}.
-9. **Its speed and its breaking capacity.** For the instrument's own fuses, {{ ref("opening/fuse-choice", "Choose a fuse") }}
+9. **Its speed and its breaking capacity.** For the instrument's own fuses,
+   {% if board.inside is defined %}{{ ref("opening/fuse-choice", "Choose a fuse") }}{% else %}{{ ref("safety/current-jacks", "If a fuse has blown") }}{% endif %}
    says what to choose and why.
 10. **The coil and the contacts.** The coil works the contacts by its magnet. Nothing joins the two electrically, so a
     small current in the coil can switch a separate circuit.

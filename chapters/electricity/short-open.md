@@ -33,7 +33,7 @@ battery: a solder bridge, a loose strand or a probe's ground clip on the wrong p
 A lithium cell holds much energy in a small can and can pass a very large current. A metal tool slipping across its two
 ends heats the tool, the cell and the board together. Do not join a cell's ends to see
 what happens: the figures above show it. When you must work near one, take it out first, lever with plastic, and put it
-down where nothing metal can touch both ends ({{ ref("opening/before", "Before you open it") }}).
+down where nothing metal can touch both ends{% if board.inside is defined %} ({{ ref("opening/before", "Before you open it") }}){% endif %}.
 :::
 
 ### An open circuit
