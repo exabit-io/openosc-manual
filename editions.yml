@@ -9,6 +9,11 @@
 # `date` is empty until the edition is published: the tag v<version> publishes it (DESIGN.md, "Publishing an
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
+- version: 0.23.20-2
+  date:
+  changes:
+    - "New for the ZT-706S: a part about the inside of the instrument. How the case opens, how the cell and a fuse are replaced, what is on the circuit board and how its parts work together. It rests on photographs of one instrument that its owner took apart."
+    - The manual now prints photographs, and four screenshots that an instrument saved itself. Each caption says so.
 - version: 0.23.20-1
   date:
   changes:
