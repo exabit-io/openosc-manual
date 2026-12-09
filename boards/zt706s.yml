@@ -474,14 +474,19 @@ inside:
     # The cell out. From the spring of the cell holder, which is the cell's minus:
     # Our readings of 2026-12-09, the cell out, a second meter on continuity (its beeper). A beep is true. No beep
     # is false: it says that the resistance is above that meter's threshold, NOT that the two points are isolated.
+    # Our note of the same day: "I checked that the meter was working by shorting the test leads together to get it to
+    # beep and I tested each three separate times."
+    continuity_how: "each tried three times, after the beeper had been proved by touching the meter's own leads together"
     spring_to_usb_shell: false                   # to the metal shell of the USB socket
     spring_to_shield: true                       # to the soldered metal shield on the battery side
     spring_to_com_tab: false                     # to the COM jack's own tab
     spring_to_scope_ground: true                 # our note: "ground on BNC probes", the ground of the oscilloscope's sockets
-    # Our note also names a "ground clip" that beeps to the spring. Which clip is meant is asked, not yet answered:
-    # no text names it until it is.
+    # Our note also names a "ground clip" that beeps to the spring. Asked which, our answer of the same day: "The
+    # ground clip on the exterior side of the case, the one next to the signal gen." That is the generator's ground
+    # terminal, beside its signal terminal, where the rubber cover opens.
     spring_to_ground_clip: true
-    ground_clip_is: null
+    ground_clip_is: "the generator's ground terminal, on the side of the case beside its signal terminal"
+    spring_to_generator_ground: true
     # No beep from the spring to any of these: the tabs of all four meter jacks, the bare wire's upper end, and
     # all four fuse clips.
     spring_to_jack_tabs: false                   # VΩHz, COM, mAuA and 10A, each
@@ -491,6 +496,7 @@ inside:
     # ground of the oscilloscope's sockets.
     usb_shell_to_shield: false
     usb_shell_to_scope_ground: false
+    usb_shell_to_generator_ground: false
     # 2026-12-09, a second meter on its diode test, the cell out, the part in the board: across the two ends of the
     # part printed SS34. Our note: "0.236V Positive lead on top, neg on bottom, no reading with the DMM probe leads
     # reversed." Top is the end nearer the oscilloscope sockets (the close picture part-charger has the same way up
@@ -498,7 +504,7 @@ inside:
     ss34_diode_test: "0.236 V"
     ss34_diode_test_leads: "the red lead on the end nearer the oscilloscope sockets, the black lead on the end with the printed lines"
     ss34_diode_test_reversed: "no reading"
-    ground_hole: null                            # which of the four holes below the box TMS TCK VIN GND: 1 to 4 from the top
+    ground_hole: 4                               # the fourth hole from the top beeps to the spring (2026-12-09): the print's last name, GND
     a_tab_to_fuse_clip: null                     # the 10A jack's tab to the right-hand clip of the lying fuse
     wire_end_to_com_tab: null                    # the bare wire's upper end (between COM and mAuA) to the COM jack's tab
     ma_tab_to_fuse_clip: null                    # the mAuA jack's tab to the lower clip of the standing fuse
