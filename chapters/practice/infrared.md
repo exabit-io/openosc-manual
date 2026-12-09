@@ -1,5 +1,6 @@
-{#! sources: circuits/circuits.yml (infrared); circuits/parts.yml (a-nano, u-irrx, c-100n); tools/circuits.py (infrared_facts, draw_infrared); openosc/src/decode/protocols/ir.cpp and openosc/include/openosc/decode/protocols/ir.hpp (NEC, RC-5 and RC-6 of mode 0 are decoded; other formats give fragment rows; docs/SCPI_DESKTOP.md (RC-6 at 20 kS/s); the frame periods of 108 and 110 ms are given there); safety/usb-not-isolated; this manual: practice/building, scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-first/probe, scope-first/auto-setup, scope-measure/cursors, files/screenshots !#}
+{#! sources: circuits/circuits.yml (infrared); circuits/parts.yml (a-nano, u-irrx, c-100n); course/datasheets.yml (ds-tsop382: the leg order, from the Vishay sheet); tools/circuits.py (infrared_facts, draw_infrared); openosc/src/decode/protocols/ir.cpp and openosc/include/openosc/decode/protocols/ir.hpp (NEC, RC-5 and RC-6 of mode 0 are decoded; other formats give fragment rows; docs/SCPI_DESKTOP.md (RC-6 at 20 kS/s); the frame periods of 108 and 110 ms are given there); safety/usb-not-isolated; this manual: practice/building, scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-first/probe, scope-first/auto-setup, scope-measure/cursors, files/screenshots !#}
 {% set c = circuits["infrared"].facts %}
+{% set d = ex("ds-tsop382") %}
 A remote control sends each key as short bursts of infrared light, switched on and off at about {{ c.carrier }}. A
 receiver on the breadboard turns those bursts into a signal you can see. The receiver's output stays high when there is
 no light and drops low during each burst. Each key sends its own pattern of bursts, and the pattern can be decoded.
@@ -15,7 +16,8 @@ the decoder also reads RC-5 and RC-6.
 {{ bom("infrared") }}
 
 You also need a remote control that sends the NEC format, both probes and the ground clips, as in
-{{ ref("practice/building", "How to build a circuit") }}. The instrument's USB port is not isolated. Read
+{{ ref("practice/building", "How to build a circuit") }}. A short through the instrument and the computer can damage both,
+and it is dangerous. The instrument's USB port is not isolated: read
 {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} before you connect a computer to anything here.
 
 ### Build it
@@ -23,9 +25,11 @@ You also need a remote control that sends the NEC format, both probes and the gr
 Before you fit a part, follow {{ ref("bench/safe", "Stay safe while you build") }}: the board unplugged from
 the computer and from the power bank.
 
-1. Find the receiver's three legs. Read the type printed on your receiver, and look up its data sheet for the leg order.
-   The drawing uses the order of the TSOP38238 and the VS1838B: out, ground, supply. Other receivers may differ, so do
-   not push it in until you know which leg is which.
+1. Find the receiver's three legs. The data sheet we have is for {{ d.pins_condition }}. Its legs, in order, are
+   {{ d.pins }} ({{ d.document }}, page {{ d.pins_page }}). Those are that type's legs, by name, and not necessarily yours:
+   the drawing uses the order of the TSOP38238 and the VS1838B, out, ground, supply. A receiver with another print needs
+   its own maker's data sheet before you push it in, and this manual does not have that sheet. Do not push it in until
+   you know which leg is which.
 2. Push the receiver into the breadboard with its legs in three different rows: one for the output, one for the ground
    and one for the supply.
 3. Put the board in place, as {{ ref("practice/building#board", "How to build a circuit") }} describes. Join its 5V pin to the
@@ -77,7 +81,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
 - **The decoder shows nothing, although the bursts are on the screen.** Check that the protocol is the infrared one and that
   its channel is channel 1. The decoder reads NEC, RC-5 (and extended RC-5), and RC-6 of mode 0. A remote in another format
   shows only fragment rows, with no address or command, and an RC-6 frame of another mode shows its data as bytes. This
-  exercise and its timing are NEC's, so use an NEC remote for it. RC-6 is read more reliably at 20 kS/s or more.
+  exercise and its timing are NEC's, so use an NEC remote for it. The decoder's own documentation gives 20 kS/s for RC-6.
 - **Only one frame shows, although the key is held.** The record is too short for the next frame, which starts {{ c.period_early }} to {{ c.period_late }}
   after the first. Set the time per division to 50 ms, as in step 2.
 - **Decoded rows show a check failure, or the frames do not line up.** The light is too strong or too weak, or the remote's

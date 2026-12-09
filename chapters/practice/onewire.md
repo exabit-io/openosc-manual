@@ -1,8 +1,8 @@
-{#! sources: circuits/circuits.yml (onewire); web:Paul Stoffregen, OneWire library, https://github.com/PaulStoffregen/OneWire (the times of the conversion and the read are computed from its code, not measured); src:include/openosc/decode/protocols/onewire.hpp (its reset and presence limits); tools/circuits.py (onewire facts, read from circuits/sketches/onewire/onewire.ino); book: The Art of Electronics, third edition, section 15.8.1, page 1079 (read for the citation; nothing is copied); this manual: scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-controls/vertical, scope-controls/zoom-pan, files/captures, safety/usb-not-isolated !#}
+{#! sources: circuits/circuits.yml (onewire); web:Paul Stoffregen, OneWire library, https://github.com/PaulStoffregen/OneWire (the times of the conversion and the read are computed from its code, not measured); src:include/openosc/decode/protocols/onewire.hpp (its reset and presence limits); tools/circuits.py (onewire facts, read from circuits/sketches/onewire/onewire.ino); book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; this manual: scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-controls/vertical, scope-controls/zoom-pan, files/captures, safety/usb-not-isolated !#}
 {% set c = circuits["onewire"].facts %}
-A DS18B20 is a temperature sensor that talks on one wire. The board pulls that wire low to start each
-exchange, and the sensor answers on the same wire. The board sends commands and reads back the sensor's
-memory, which holds the temperature. The decoder shows the traffic, as in
+A DS18B20 is a temperature sensor that talks on one wire. As the OneWire library runs it, the board pulls that
+wire low to start each exchange, and the sensor answers on the same wire. The board sends commands and reads back
+the sensor's memory, which the library reads as the temperature. The decoder shows the traffic, as in
 {{ ref("scope-decode/what-decoding", "What decoding does") }}.
 
 **What it teaches.** How one data wire carries a conversation in both directions: the reset that starts it,
@@ -17,24 +17,28 @@ the command bytes, and the reply.
 You also need both probes, the board's USB cable and a USB power bank.
 
 ::: {.callout .safety}
-The instrument's USB port is not isolated. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}
-first, and run the instrument on its battery, with its USB cable out, for every measurement here.
+A short through the instrument and the computer can damage both, and it is dangerous. The instrument's USB port is
+not isolated: read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} first, and run the instrument
+on its battery, with its USB cable out, for every measurement here.
 :::
 
 ### Build it
 
-1. Install the OneWire library, by Paul Stoffregen, from Arduino's Library Manager. Load the sketch onewire from
-   a computer, as in {{ ref("practice/sketches", "The sketches") }}.
-2. Before you push a part in, follow {{ ref("bench/safe", "Stay safe while you build") }}: the board unplugged from the computer and from the power bank. Unplug the board from the computer before you push the sensor in. Hold the sensor with its flat face towards
-   you and its legs down. Push it into the breadboard: its left leg goes to GND, its middle leg (the data leg)
-   to pin D2, and its right leg to 5V. If it gets hot, at once disconnect every supply the drawing shows: unplug the board's USB cable, and do not touch the sensor
-   until it has cooled. The sensor is the wrong way round.
+1. Load the sketch onewire from a computer, as in {{ ref("practice/sketches", "Load a sketch") }}. The OneWire library
+   must already be on the computer (see {{ ref("practice/sketches", "Before you start") }}). Then unplug the board from
+   the computer.
+2. Before you push a part in, follow {{ ref("bench/safe", "Stay safe while you build") }}: the board unplugged from the
+   computer and from the power bank. Hold the sensor with its flat face towards you and its legs down. Push it into the
+   breadboard: its left leg goes to GND, its middle leg (the data leg) to pin D2, and its right leg to 5V. A sensor
+   fitted the wrong way round can get hot and be damaged. If it gets hot, at once disconnect every supply the drawing
+   shows: unplug the board's USB cable, and do not touch the sensor until it has cooled.
 3. Put **R1** between the row of the data leg and the 5V row.
-4. Plug the board back into the computer, and set the Serial Monitor to {{ c.monitor_baud }} baud. It prints a
-   temperature. The text "No sensor found" means the sensor did not answer the first reset: check the wiring.
-5. Unplug the board from the computer, as in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
-6. Clip the channel 1 probe to the data row, and its ground clip to the GND pin.
-7. Connect the USB power bank to the board with its cable. The sketch runs from the bank.
+4. Check the sensor and R1 against the drawing. Then plug the board into the computer, with the probes off, and set the
+   Serial Monitor to {{ c.monitor_baud }} baud. It prints a temperature. The text "No sensor found" means the sensor did
+   not answer the first reset: check the wiring, unplug the board, and repeat this step.
+5. Unplug the board from the computer. Clip the channel 1 probe to the data row, and its ground clip to the GND pin.
+6. Check the wiring against the drawing. Then connect the USB power bank to the board with its cable, last. The sketch
+   runs from the bank, and the line is the one to look at, as in the measurement below.
 
 ### Measure it
 

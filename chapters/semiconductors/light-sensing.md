@@ -46,10 +46,10 @@ The kit has no photodiode or phototransistor. The only part of the kit that migh
 
 You need the kit's LED, the breadboard, two jumper wires, the two clip leads from the kit, and the meter. Keep the LED out of any circuit, with the battery disconnected.
 
-1. Put the LED in the breadboard, its cathode, the flat side, in one row and its anode, the longer leg, in another row. Push a jumper wire into each of the two rows, so that each has a free end.
+1. Put the LED in the breadboard, its cathode, the flat side, in row D and its anode, the longer leg, in row C. Push a jumper wire into each of the two rows, so that each has a free end.
 2. Lift both leads. Plug the black lead into COM and the red lead into VΩHz. Select the millivolt function, as {{ ref("dmm-functions/millivolts", "Millivolts") }} explains: the top left reads {{ says("DC") }}, the unit is {{ says("mV") }}, and the hint reads {{ says("COM+V") }}. The voltage may be small, and the millivolt function shows smaller steps than the volts range.
-3. Let the two clip leads hold the meter's tips to the jumpers, as {{ ref("electricity/current", "Measure it") }} does. Clip the black tip to the free end of the cathode's jumper first, then the red tip to the free end of the anode's jumper. Check that neither clip touches the other. With both clips fixed, both hands are free.
-4. Cover the LED so that no light reaches it, and read the display. Uncover it in a bright room, and read again. While you cover and uncover it, do not touch the LED or the jumpers: a hand's warmth and a moved clip change the reading. Lift both clips.
+3. Use clip leads, as {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} explains: clip the black lead on row D first, then the red lead on row C. Check that neither clip touches the other. With both clips fixed, both hands are free.
+4. Cover the LED so that no light reaches it, and read the display. Uncover it in a bright room, and read again. While you cover and uncover it, do not touch the LED or the jumpers: a hand's warmth and a moved clip change the reading. Lift both leads.
 5. Check: the two readings should differ if the LED gives a voltage in light. If they are the same, the LED gives no voltage this meter can show, and that is also a result. We have not measured it, so this section gives neither number.
 
 The meter's own input resistance is not stated by any source we have read, so a small voltage from the LED may read lower than it really is. For the infrared receiver, the reading that matters is its output, and {{ ref("practice/infrared", "Signals from a remote control") }} is where that is measured.

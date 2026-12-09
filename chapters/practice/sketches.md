@@ -1,9 +1,10 @@
-{#! sources: circuits/sketches (serial_uart, serial_i2c, serial_spi, glitch, onewire); tools/circuits.py (facts read from the sketches); this manual: practice/serial, practice/glitch, practice/onewire, safety/usb-not-isolated; the Arduino IDE steps are general knowledge of that program, not tried by the authors !#}
+{#! sources: circuits/sketches (serial_uart, serial_i2c, serial_spi, glitch, onewire); tools/circuits.py (facts read from the sketches); this manual: practice/serial, practice/glitch, practice/onewire, safety/usb-not-isolated; the Arduino IDE steps are general knowledge of that program, not tried by us; the library and tool versions are from circuits/sketches/tested.yml (sketch_test) !#}
 {% set uart = circuits["serial-uart"].facts %}
 {% set i2c = circuits["serial-i2c"].facts %}
 {% set spi = circuits["serial-spi"].facts %}
 {% set glitch = circuits["glitch"].facts %}
 {% set onewire = circuits["onewire"].facts %}
+{% set d = sketch_test.library_details %}
 Some practice circuits use an Arduino Uno or Nano, a small computer board, to make signals. A **sketch** is
 Arduino's name for a program that runs on such a board. Here are the sketches those circuits name, and how to load them.
 The same files come with this manual as `{{ sketch_archive }}`{% if downloads %}, one of the files published with each
@@ -30,39 +31,47 @@ To **upload** a sketch is to copy it from the computer into the board. The board
 it gets power.
 :::
 
+### Before you start: what must be on the computer
+
+The Arduino software and the OneWire library are not in this manual, and the manual cannot carry them. So get them on
+the computer while you have a network, before the day you need them.
+
+- **The Arduino software.** Download the free Arduino IDE, the program that uploads sketches, from Arduino's website,
+  arduino.cc, and install it. The board run that checked these sketches used {{ test.tool }}, with the core
+  {{ test.core }}.
+- **The OneWire library**, for the 1-Wire sketch only. Once the IDE is installed:
+  1. Open **Sketch**, then **Include Library**, then **Manage Libraries**.
+  2. Search for **OneWire**.
+  3. Choose the library named exactly **OneWire**, with Paul Stoffregen among its authors, and install it.
+
+  It is {{ d.name }}, version {{ d.version }}, by {{ d.maintainer }} and others, from {{ d.website }}. Our host check
+  compiles against its own stand-in for the library, not the library itself; the version {{ d.version }} is the one the
+  board run compiled against.
+
 ### Load a sketch
 
 Loading needs a computer. Measuring does not, and the two are kept apart.
 
 ::: {.callout .safety}
-Never have the probes on the board while it is plugged into a computer. The instrument's USB port is not isolated
-either: keep its own cable unplugged while you measure. See
+A probe on the board while the board is plugged into a computer can short the two through the instrument, and that
+can damage both and is dangerous. So never have the probes on the board while it is plugged into a computer. The
+instrument's USB port is not isolated either: keep its own cable unplugged while you measure. See
 {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 :::
 
 1. Take every probe off the board.
-2. Install the **Arduino IDE**, the free program that uploads sketches, from Arduino's website, arduino.cc.
-3. Connect the board to the computer with a USB cable that carries data, not one that only charges.
-4. In the program, open **Tools**, then **Board**, then **Arduino AVR Boards**. Choose **Arduino Uno** if your board is
+2. Connect the board to the computer with a USB cable that carries data, not one that only charges.
+3. In the program, open **Tools**, then **Board**, then **Arduino AVR Boards**. Choose **Arduino Uno** if your board is
    an Uno, or **Arduino Nano** if it is a Nano.
-5. Open **Tools**, then **Port**, and choose the port that appeared when you plugged the board in.
-6. [The shorter way: the PDF carries each sketch as an attachment. Save the attached file into a folder with the sketch's
+4. Open **Tools**, then **Port**, and choose the port that appeared when you plugged the board in.
+5. [The shorter way: the PDF carries each sketch as an attachment. Save the attached file into a folder with the sketch's
    name, and open the .ino file in the Arduino program. If your PDF program hides attachments, use the listing instead, as
    below.]{.print-only} Open a new sketch with **File**, then **New Sketch**. Delete what it holds, and paste in
    one of the sketches below.
-7. For the 1-Wire sketch, first install the library, as in {{ ref("practice/sketches", "Add the OneWire library") }}. Then press
+6. For the 1-Wire sketch, the OneWire library must already be on the computer (see above). Then press
    **Upload**, the arrow button at the top. Wait until the program says that the upload is done.
-8. Unplug the board from the computer, as in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. Do not
+7. Unplug the board from the computer, as in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. Do not
    put the probes on yet: each circuit's section says when to put them on and when to connect the power bank.
-
-### Add the OneWire library
-
-A **library** is ready-made code that a sketch uses. `Wire` and `SPI` come with the program. The temperature
-sensor's sketch also needs **OneWire**, which you add once.
-
-1. Open **Sketch**, then **Include Library**, then **Manage Libraries**.
-2. Search for **OneWire**.
-3. Choose the library named exactly **OneWire**, with Paul Stoffregen among its authors, and install it.
 
 ### serial_uart
 
@@ -106,7 +115,7 @@ one is a half-height runt and one lasts only {{ glitch.short }}. It is for the
 
 ::: {style="break-after: avoid"}
 It asks a DS18B20 temperature sensor for its reading again and again, which makes 1-Wire traffic for the
-{{ ref("practice/onewire", "temperature sensor") }} circuit. Add the OneWire library first. The program's **Serial
+{{ ref("practice/onewire", "temperature sensor") }} circuit. The OneWire library must already be on the computer (see above). The program's **Serial
 Monitor** shows the temperature while the board is on the computer, with the probes off. Set the monitor to
 {{ onewire.monitor_baud }} baud, or it shows nonsense.
 :::
@@ -120,7 +129,7 @@ Monitor** shows the temperature while the board is on the computer, with the pro
 - **The upload fails.** Check that the board chosen under **Tools** is the one you have, and that the port is right.
   With an original Nano sold before 2018, or a Nano made by others than Arduino, also try **Tools**, then **Processor**, then **ATmega328P (Old Bootloader)**.
 - **The program says it cannot find `OneWire.h`.** The OneWire library is not installed.
-- **The board does nothing on the power bank.** Some banks switch themselves off when the load is as small as this.
+- **The board does nothing on the power bank.** Some power banks switch themselves off at a small load. That is a general property of such banks, not a reading of ours.
   While the bank is connected, look at the board's power light and see whether it goes out. Then disconnect the power bank
   before you handle the board.
 

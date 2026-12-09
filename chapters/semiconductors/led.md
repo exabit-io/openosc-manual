@@ -45,16 +45,16 @@ The light of the instrument's display is its own backlight. We have not identifi
 
 ### Measure it
 
-You need the kit's LED, the breadboard, two jumper wires, the two clip leads from the kit ({{ ref("bench/kit", "What to buy") }}), the meter, and, for step 6, the resistor and the battery of {{ ref("practice/led", "An LED and its resistor") }}. The LED stays in the same place for every step.
+You need the kit's LED, the breadboard, two jumper wires, the two clip leads from the kit ({{ ref("bench/kit", "What to buy") }}), as {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} explains, the meter, and, for step 6, the resistor and the battery of {{ ref("practice/led", "An LED and its resistor") }}. The LED stays in the same place for every step.
 
 Set up first. Put the LED in the breadboard as {{ ref("practice/led", "An LED and its resistor") }} does: its anode, the longer leg, in row C, and its cathode, the flat side, in row D. Push one jumper wire into row C and one into row D, so that each has a free end. Leave the battery and the resistor out for now.
 
 1. Lift both leads. Plug the black lead into COM and the red lead into VΩHz. Select the diode test, as in {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}, and check the three things: the diode symbol at the top left, the unit, and the hint, which reads {{ says("COM+V") }}.
-2. Clip the black clip to the free end of the jumper in row D, the cathode, first. Then clip the red clip to the free end of the jumper in row C, the anode. Check that neither clip touches the other. Read the forward voltage. Lift both clips.
-3. Reverse the clips: the black clip on the jumper in row C first, then the red clip on the jumper in row D. Read the display. It should show {{ says("OL") }}. Lift both clips.
+2. Clip the black lead on row D, the cathode, first. Then clip the red lead on row C, the anode. Check that neither clip touches the other. Read the forward voltage. Lift both leads.
+3. Reverse the leads: clip the black lead on row C first, then the red lead on row D. Read the display. It should show {{ says("OL") }}. Lift both leads.
 4. Check: a number one way and OL the other is a working LED. This number is the forward voltage at the meter's own small test current, which no source gives; it need not equal the loop's figure. Step 6 gives the loop's figure.
 5. Build the rest of the loop of {{ ref("practice/led", "An LED and its resistor") }} around the LED, without moving it: the resistor from row A to row B, and a jumper wire from row B to row C. The battery stays off. Select DC volts, and check the three things, as in {{ ref("dmm-first/battery#check", "Measure a battery") }}.
-6. Clip the black clip to the jumper in row D first, then the red clip to the jumper in row C. Connect the battery last, its red wire to row A and its black wire to row D: the LED lights. Read the voltage across the lit LED. Lift both clips, and disconnect the battery before you take the jumper out, as {{ ref("practice/led", "An LED and its resistor") }} says.
+6. Clip the black lead on row D first, then the red lead on row C. Connect the battery last, its red wire to row A and its black wire to row D: the LED lights. Read the voltage across the lit LED. Lift both leads, and disconnect the battery before you take the jumper out, as {{ ref("practice/led", "An LED and its resistor") }} says.
 7. Check: the reading is close to {{ c.forward }}, the kit's typical figure at a few milliamperes. It is the second way to the same part.
 
 **Read more.** {{ book() }}

@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (bounce); circuits/parts.yml (sw-push, r-10k, c-100n); tools/circuits.py (bounce_facts, draw_bounce); book: The Art of Electronics, third edition, section 10.4.1, part A, page 729, and section 1.4.2, page 21 (see also; read for the citation; nothing is copied); this manual: practice/building, practice/timer-oneshot, scope-first/probe, scope-first/run-stop, scope-trigger/edge, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-controls/zoom-pan, scope-measure/cursors, scope-measure/xy-reference !#}
+{#! sources: circuits/circuits.yml (bounce); circuits/parts.yml (sw-push, r-10k, c-100n); tools/circuits.py (bounce_facts, draw_bounce); book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; this manual: practice/building, practice/timer-oneshot, scope-first/probe, scope-first/run-stop, scope-trigger/edge, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-controls/zoom-pan, scope-measure/cursors, scope-measure/xy-reference !#}
 {% set c = circuits["bounce"].facts %}
 A push button is a pair of springy contacts. When it is pressed, the contacts touch, spring apart and touch again
 several times before they settle. A circuit that counts presses sees each of those contacts as a press. This circuit
@@ -33,8 +33,9 @@ capacitor is added in the second part, after the first part is built and measure
 
 1. Set the channel 1 probe to X10, as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Its input is in
    parallel with R1, so X10 changes the node least. Then press {{ key("MODE") }} for the meter. With both leads lifted, select DC volts and check the three things in
-   {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Then connect the black lead to the ground row, and the red
-   lead to the node. With the button
+   {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Then use clip leads, as
+   {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} explains: clip the black lead on the ground row first, then the red lead on the
+   node, with neither clip touching the other. Both hands are then free for the button. With the button
    released, the node reads close to the battery's voltage. With the button pressed, it reads close to zero. When the
    button is pressed, {{ c.pressed_current }} flows through R1 and the button.
 2. Halfway between the node's two levels is {{ c.half }}. That is the trigger level to use.

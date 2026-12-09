@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (serial-uart, serial-i2c, serial-spi); tools/circuits.py (serial facts, read from circuits/sketches: serial_uart, serial_i2c, serial_spi); book: The Art of Electronics, third edition, sections 14.7.8 (page 1038), 14.7.2 (page 1034) and 14.7.1 (pages 1032–1033) (read for the citations; nothing is copied); this manual: scope-decode/what-decoding, scope-decode/uart, scope-decode/i2c-spi, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-first/auto-setup, scope-controls/zoom-pan, practice/building, safety/usb-not-isolated !#}
+{#! sources: circuits/circuits.yml (serial-uart, serial-i2c, serial-spi); tools/circuits.py (serial facts, read from circuits/sketches: serial_uart, serial_i2c, serial_spi); book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; this manual: scope-decode/what-decoding, scope-decode/uart, scope-decode/i2c-spi, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-first/auto-setup, scope-controls/zoom-pan, practice/building, safety/usb-not-isolated !#}
 {% set u = circuits["serial-uart"].facts %}
 {% set i = circuits["serial-i2c"].facts %}
 {% set s = circuits["serial-spi"].facts %}
@@ -13,11 +13,14 @@ off the computer.
 
 ### What you need
 
-The board with its USB cable, and a USB power bank giving 5 V.
+The board with its USB cable, and a USB power bank giving 5 V. The Arduino software and the sketches are
+prerequisites: see {{ ref("practice/sketches", "Before you start: what must be on the computer") }}. They must be on the
+computer before the day you need them; the manual cannot carry them.
 
 ::: {.callout .safety}
-The instrument's USB port is not isolated. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}
-first. Run the instrument on its battery, with its USB cable out, for every measurement here.
+A short through the instrument and the computer can damage both, and it is dangerous. The instrument's USB port is
+not isolated: read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} first. Run the instrument on its
+battery, with its USB cable out, for every measurement here.
 :::
 
 ### Load the sketch, then leave the computer behind
