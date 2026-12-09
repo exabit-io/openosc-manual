@@ -1096,12 +1096,12 @@ def _to92(x, y, legs):
            text(x + 40, y + 55, "flat face", size=8.5, fill="#ffffff")]
     for k, name in enumerate(legs):
         lx = x + 20 + k * 20
-        out += [line(lx, y + 70, lx, y + 130, MUTED, 2.5), text(lx, y + 146, name, size=10)]
+        out += [line(lx, y + 70, lx, y + 110, MUTED, 2.5), text(lx, y + 124, name, size=10)]
     return out
 
 
 def bjt_pair(ex):
-    return _pair([(lambda x, y: _to92(x, y, ["E", "B", "C"]), 90, "2N3904, flat face to you")],
+    return _pair([(lambda x, y: _to92(x + 30, y, ["E", "B", "C"]), 140, "2N3904, flat face to you")],
                  [(lambda d, elm, c: d.add(elm.BjtNpn(circle=True).label("NPN", "right")), "NPN"),
                   (lambda d, elm, c: d.add(elm.BjtPnp(circle=True).label("PNP", "right")), "PNP")])
 
@@ -1121,7 +1121,7 @@ def bjt_junctions(ex):
 
 
 def fet_pair(ex):
-    return _pair([(lambda x, y: _to92(x, y, ["S", "G", "D"]), 90, "2N7000, flat face to you")],
+    return _pair([(lambda x, y: _to92(x + 30, y, ["S", "G", "D"]), 140, "2N7000, flat face to you")],
                  [(lambda d, elm, c: d.add(elm.NFet().label("drain, gate, source", "right")), "N-channel MOSFET")])
 
 
