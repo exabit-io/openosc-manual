@@ -33,6 +33,22 @@ The amplitude can be set from 0 V to 5 V. The limit depends on the shape, and th
 for the shape as the max figure next to it. A sine can go to 5 V only below 1 MHz. Triangle, half sine and positive sine
 go to 5 V below 1 MHz and to 4 V from 1 MHz up. Sawtooth is limited to 4 V. A square wave can go to 5 V.
 
+{% if board.observed is defined and board.observed.generator_sine is defined %}
+### Where the wave sits
+
+A wave has a lowest point and a highest point. The difference between them is its peak-to-peak height, the size the
+amplitude sets. Halfway between them is the wave's middle, and the distance of that middle from 0 V is its **DC
+offset**: the steady part the wave rides on.
+
+On the one ZT-706S measured for this manual, the 1 kHz sine set to {{ board.observed.generator_sine.setting }} did not
+swing around 0 V. Its lowest point was {{ board.observed.generator_sine.lowest }}, and its highest point was its
+peak-to-peak height, {{ board.observed.generator_sine.peak_to_peak }}, above that. So its middle, and its DC offset,
+was half that height above 0 V. To see this yourself, look at the output on channel 1 with DC coupling: the whole wave
+sits above the zero line. With AC coupling the steady part is taken away and the wave is drawn around the zero line, as
+{{ ref("scope-controls/vertical", "Volts per division") }} explains. Read the lowest and highest points of your own
+instrument from the oscilloscope before a circuit depends on them.
+
+{% endif %}
 ### The highest sine depends on the amplitude
 
 The module cannot make every sine at every amplitude. The higher the amplitude, the lower the highest sine
