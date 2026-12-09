@@ -52,6 +52,9 @@ REPO = Path(__file__).resolve().parents[1]
 MANUAL = REPO
 WEASYPRINT = "70.0"
 PAGES = {"a4": ("A4", "A4"), "letter": ("Letter", "letter")}
+PAGE_HEIGHT_MM = {"a4": 297.0, "letter": 279.4}
+PAGE_MARGINS_MM = 22 + 24     # above and below the text: @page in assets/manual.css
+DRAWING_ROOM_MM = 26          # under a drawing as high as the page allows: the figure's margins and four caption lines
 SKETCH_ARCHIVE = "OpenOSC-Manual-Sketches.zip"  # the practice part's sketches, as files
 SKETCHES_CHECKED = False
 LONG_SCREEN_TEXT = 20  # characters
@@ -929,10 +932,16 @@ class Book:
 
     def pdf(self, page):
         label, size = PAGES[page]
-        (self.out / f"page-{page}.css").write_text(f"@page {{ size: {size}; }}\n")
+        # A drawing set into the page is scaled to the width of the text. A tall one would then be higher than the
+        # page, and a figure does not break: so a drawing is never higher than a page of this size holds, less
+        # DRAWING_ROOM_MM for the figure's own margins and a caption of four lines. The page's margins are those
+        # of @page in assets/manual.css. tools/pdf.py still fails the build if anything reaches beyond a page.
+        tallest = PAGE_HEIGHT_MM[page] - PAGE_MARGINS_MM - DRAWING_ROOM_MM
+        rules = f"@page {{ size: {size}; }}\nfigure.circuit svg {{ max-height: {tallest:.0f}mm; width: auto; }}\n"
         if page != "a4":  # The cover block is sized to the page.
             height = {"letter": "11in"}[page]
-            (self.out / f"page-{page}.css").write_text(f"@page {{ size: {size}; }}\n.cover {{ height: {height}; }}\n")
+            rules += f".cover {{ height: {height}; }}\n"
+        (self.out / f"page-{page}.css").write_text(rules)
         target = f"{self.name}-{label}.pdf"
         # tools/pdf.py renders with WeasyPrint as a library and then looks at every page for text or
         # pictures beyond the page's content area. Status 3: the PDF is written, but something sticks out.
