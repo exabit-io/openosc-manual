@@ -1,0 +1,70 @@
+{#! sources: board:inside (measured, fuses, traced, cell); the readings are ours, seen once each, and each says so !#}
+Every reading on this page is made under the conditions of {{ ref("opening/live", "Measure on the open board while it runs") }}: nothing in the jacks or the sockets, no USB cable, one sleeved probe tip, and the cell in last. The readings below are made with the back off, the cell out and the instrument switched off.
+
+**What you need.** A second meter, set to ohms, and the good instrument to compare with. Open the back as
+{{ ref("opening/back", "Open the back, and close it again") }} says, and take the cell out as
+{{ ref("opening/cell", "Take the cell out") }} says, before anything else. The cell comes out first because a metal
+probe that slips on a board with its cell in short-circuits the cell, and a lithium cell that is shorted can catch fire.
+With the cell out, nothing on the board is powered.
+
+**Before each reading.** Keep the USB cable out, and nothing plugged into any jack or socket. The probe tips touch the
+metal tabs of the jacks inside the case, and the clips and the pads on the board. They do not go into the jacks.
+
+Set the meter as {{ ref("dmm-functions/resistance", "Resistance") }} describes. Lift both leads, select ohms, and check
+the symbol and the unit on the screen before you touch the board. Then put the black tip on the first point and the red
+tip on the second. Lift both again when the reading is taken.
+
+Before the first reading, touch the two tips together. The meter then shows the leads' own resistance, the floor that every
+reading below must rise above. If it does not show a near-zero figure, the leads or the function are wrong, and no reading
+after it is trustworthy yet. A capacitor on the board can keep a charge after the power is off, and it gives a false ohms
+reading: if the meter shows a voltage between two points, wait, and read the voltage again.
+
+## The current path
+
+Each current jack has its own fuse. The 10 A jack's tab is soldered to the right-hand clip of the fuse that lies along
+the bottom edge of the board, and the mA jack's tab is joined by a track to the lower clip of the fuse that stands at the
+right edge. The fuse that lies along the bottom edge has a bare wire at its left-hand clip, and that wire's upper end
+stands between the printed words COM and mAuA. The joints were traced by eye on photographs of one board, and nothing in
+them was measured
+({{ ref("inside/traced", "What can be followed on the photographs") }}). The upper clip of the standing fuse is not
+followed past its pad, so the ohms reading across it shows what the path is and nothing about where it goes.
+
+To check each point, read the same two points on the good instrument. A point that reads the same on both is not the
+fault. A point that reads differently is the one to follow.
+
+| Points to read | Good instrument | Our instrument, seen once |
+| --- | --- | --- |
+| The cell holder's spring (the cell's minus) to the metal shell of the USB socket | Same beep or no beep | {{ 'beep' if board.inside.measured.spring_to_usb_shell is true else ('no beep' if board.inside.measured.spring_to_usb_shell is false else 'not measured') }} |
+| The spring to the soldered metal shield on the battery side | Same beep or no beep | {{ 'beep' if board.inside.measured.spring_to_shield is true else ('no beep' if board.inside.measured.spring_to_shield is false else 'not measured') }} |
+| The spring to the COM jack's own tab | Same beep or no beep | {{ 'beep' if board.inside.measured.spring_to_com_tab is true else ('no beep' if board.inside.measured.spring_to_com_tab is false else 'not measured') }} |
+| The 10 A jack's tab to the right-hand clip of the fuse that lies along the bottom edge | Same beep or no beep | {{ 'beep' if board.inside.measured.a_tab_to_fuse_clip is true else ('no beep' if board.inside.measured.a_tab_to_fuse_clip is false else 'not measured') }} |
+| The bare wire's upper end, between COM and mA, to the COM jack's tab | Same beep or no beep | {{ 'beep' if board.inside.measured.wire_end_to_com_tab is true else ('no beep' if board.inside.measured.wire_end_to_com_tab is false else 'not measured') }} |
+| The mA jack's tab to the lower clip of the standing fuse | Same beep or no beep | {{ 'beep' if board.inside.measured.ma_tab_to_fuse_clip is true else ('no beep' if board.inside.measured.ma_tab_to_fuse_clip is false else 'not measured') }} |
+| The standing fuse's upper clip to the COM jack's tab, in ohms | The same figure, or near it | {{ board.inside.measured.ma_fuse_to_com_ohms if board.inside.measured.ma_fuse_to_com_ohms is not none else 'not measured' }} |
+
+A beep means that the resistance between the two tips is below the meter's threshold. It does not mean that the connection
+is good, and no beep does not mean that it is broken ({{ ref("dmm-functions/continuity-diode", "Continuity") }}).
+
+## The fuses
+
+The two fuses are in clips on the battery side, beside the meter jacks. The fuse that lies along the bottom edge is
+below the mA jack, and it is marked {{ board.inside.fuses.a_jack.marking }}. The fuse that stands along the right edge,
+above the 10 A jack, is marked {{ board.inside.fuses.ma_jack.marking }}. Both have white ceramic bodies and the UL
+recognized-component mark.
+
+What matters on ohms is whether a fuse reads a small figure or no reading at all. A small figure says that the fuse
+carries current. No reading, with the meter showing that it has no value, says that the fuse is open. Ours were read
+once each with a second meter, and we did not note what that meter's own leads read when they touched each other. So
+our two figures tell you little on their own: on the 10 A fuse {{ board.inside.fuses.a_jack.resistance_seen }}, and on
+the 600 mA fuse {{ board.inside.fuses.ma_jack.resistance_seen }}. Read your own two fuses against the good instrument's,
+and say which reading you made. Before you read the joints, read across each fuse's own two clips. An intact fuse reads a
+small figure there, so that reading shows whether the meter and the method work on this board.
+
+If your fuse reads open and the good instrument's reads a small figure, the fuse is the likely fault. Before you fit a
+new one, look for what blew it. A new fuse that blows again at once shows a fault that is still there.
+{{ ref("opening/fuse", "Replace a fuse") }} says how to replace a fuse, with the cell out, and
+{{ ref("opening/fuse-choice", "Choose a fuse") }} says what the new one has to match.
+
+## What is not measured yet
+
+A row that says "not measured" has no reading on our instrument yet. When a reading is in, it prints in place of those words.

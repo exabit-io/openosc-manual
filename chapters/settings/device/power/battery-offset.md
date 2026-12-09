@@ -10,7 +10,7 @@ percentage or the icon, chosen under {{ menu("Display", "Battery") }}.
 
 **When to change it.** Only if the instrument's battery reading differs from a figure you can trust, taken with
 a separate meter set to DC volts. The battery is inside the case, and the manufacturer says not to use the instrument with the
-front or rear cover open. Do not open it to take a reading while it runs. Without such a figure, leave the
+front or rear cover open. {% if board.inside is defined %}A reading with the case open and the instrument running is taken by one method only: {{ ref("opening/live", "Measure on the open board while it runs") }}. A metal probe that slips on the board with its cell in can short the cell, which is why that method has its rules. {{ ref("faults/power", "Power, start and charging") }} says whether the reading is needed at all.{% else %}Taking that reading means working on the battery inside the case with the power on, and a metal probe that slips can short the lithium cell. We have not opened a ZT-703S, so this manual gives no step for it. With the case closed there is no reference reading to compare.{% endif %} Without such a figure, leave the
 offset at 0 mV.
 
 **Gain or offset?** One comparison cannot tell them apart, since either one can make a single reading agree. It

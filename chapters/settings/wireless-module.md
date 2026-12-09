@@ -8,10 +8,7 @@ Opens the panel for the optional Wireless Module. The module is a small add-on b
 SuperMini, and is not part of the instrument. Fitted to the instrument, it adds Wi-Fi and Bluetooth LE remote
 control, and a file manager for the drive that you use in a web browser.
 
-**This page starts from a module that is already fitted.** Fitting one is a separate hardware modification, which
-this manual does not teach. If no module is fitted to your instrument, stop here. For a person qualified for that
-work, the wiki page is
-[Mod-ESP32-C3-Wireless-Module](https://github.com/bve/OpenOSC/wiki/Mod-ESP32-C3-Wireless-Module).
+**This page starts from a module that is already fitted.** Fitting one is a hardware modification, and {{ ref("mods/wireless", "The Wireless Module: what it takes") }} says what it takes, what each step rests on, and what can go wrong. If no module is fitted to your instrument, stop here.
 
 ::: {.callout .safety}
 Do not use the instrument with the front or back cover open. Never plug a USB cable into the module's own socket while
@@ -32,10 +29,9 @@ The panel's own rows are not pictured in this manual. It is a long list: {{ key(
 - The panel's {{ says("Network") }}, {{ says("IPv4 address") }} and {{ says("AP password") }} rows, near the end of the
   list, show how to reach it.
 - After a first installation the module's own network has the password `12345678`. Change it in the module's web
-  page with **Save AP password**: 8 to 63 characters.
+  page with **Save password**: 8 to 63 characters.
 - The web page opens without a login. Whoever is on the same network can use it, including its file manager.
-- To switch both radios off, choose {{ says("Power") }} again. This does not work while the module's Development
-  Mode is on: see the wiki page.
+- To switch both radios off, choose {{ says("Power") }} again. This does not work while the module's Development Mode is on: {{ ref("mods/wireless-pins", "Development Mode") }} says what that mode is for.
 
 **Joining your own network.**
 
@@ -77,9 +73,7 @@ module from that device's list, the module still keeps its copy of the pairing. 
 Each off and on allows one attempt.
 
 **The module has its own program.** The steadier Bluetooth figure and the pairing behaviour above are in it, and
-updating the instrument does not change it. The release has files for the module, with `ESP32` in their names; the
-project's [module notes](https://github.com/bve/OpenOSC/blob/v{{ version }}/src/esp32/README.md) say how to install
-them.
+updating the instrument does not change it. The release has files for the module, with `ESP32` in their names. {{ ref("mods/wireless-load", "Load the module before it is wired") }} says which file to take and how to write it.
 
 **The time of day.** {{ says("Time zone") }}, past the middle of the list, sets how far your local time is from UTC,
 the world's reference time. Press {{ key("MENU") }}, choose the offset with {{ key("↑") }} and {{ key("↓") }}, and

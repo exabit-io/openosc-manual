@@ -1,0 +1,56 @@
+{#! sources: wiki:Mod-ESP32-C3-Wireless-Module (step 4 of the C3 steps; the module may sleep until the instrument wakes it); src:src/esp32/README.md (Use from the instrument, lines 74 to 80; Build and install, line 59); src:src/esp32/main/main.cpp (app_main, lines 510 to 530: when the module sleeps at start-up); src:include/openosc/companion/protocol.hpp (the default password); src:src/esp32/main/network_identity.cpp (the password rule) !#}
+This is the module's first start, with nothing else connected to it. You have written the file. The module is still
+alone, with no wire to the instrument, so the instrument cannot wake it yet. Check the load with what the computer
+tells you, as below.
+
+## How you know the load worked
+
+The check that needs nothing but the computer is esptool's own output. It names the chip it found, and it checks what it
+wrote. The wiki calls that "verification": its step is "after esptool finishes verification" (`wiki:Mod-ESP32-C3-Wireless-Module`,
+step 4). The chip named must be the one your file is for. If esptool names the other chip, the file is for the wrong
+module: take the file for your chip from the same release, which the README says each module accepts only
+(`src/esp32/README.md`, line 10).
+
+On its own, the module does not start its network. The firmware's start-up sends it back to sleep when no instrument has
+woken it and no network was saved (`src/esp32/main/main.cpp`, lines 510 to 530). So a missing network after the load is
+what the firmware does, and it is not a failed load. The network is checked later, when the instrument can wake the
+module. {% if board.inside is defined %}That is in {{ ref("mods/wireless-fit", "Solder the module in, and check it") }}, after
+the module is wired.{% else %}We have not wired a module to a ZT-703S, so we give no step for that check on that
+instrument.{% endif +%}
+
+When the instrument is awake and the module is wired, the check is this. Open **Wireless Module** in the Settings menu and
+select **Power**. Then select **Wi-Fi mode**, then **Access point**. In access-point mode the **Network** row shows the
+name, which is `OpenOSC-` followed by six hexadecimal digits (`src/esp32/README.md`, lines 74 and 75;
+`src/esp32/main/main.cpp`, line 335). Those six digits are the last six
+of the module's own Wi-Fi address, so the name tells you which module answered. Open `http://openosc.local/` in a
+browser. If the name does not resolve, use `http://192.168.4.1/` (lines 75 and 80).
+
+## Change the password at once
+
+After the full image, the module's network has the password **12345678** (`src/esp32/README.md`, line 75;
+`include/openosc/companion/protocol.hpp`). Change it at once, before you use the network for anything else. Anyone who can
+join the network can reach the web page, which opens without a login. The steps, and who can reach the module, are in
+{{ ref("settings/wireless-module", "Who can reach it") }}. The new password must have 8 to 63 characters
+(`src/esp32/main/network_identity.cpp`).
+
+## Sleep and waking
+
+The module sleeps when it is idle. The setting **Sleep when idle** offers Never, 1, 5, 15 or 30 minutes, and the default is
+15 minutes. The countdown starts again after the last client disconnects, or after an action in the Wireless Module menu.
+A device joined to the access point, a Bluetooth LE link, or an open SCPI or web connection keeps the module awake
+(`src/esp32/README.md`, line 78).
+
+To wake it, use the instrument: open **Wireless Module** and select **Power** (`src/esp32/README.md`, line 74). The
+project's wiki says the same: the module may go to sleep and disappear from USB until the instrument wakes it
+(`wiki:Mod-ESP32-C3-Wireless-Module`, step 4).
+
+## When nothing appears
+
+1. The computer shows no serial port after the BOOT and RESET steps. Check that the cable carries data, not power only
+   (`wiki:Mod-ESP32-C3-Wireless-Module`, What you need). Then repeat the BOOT and RESET steps and run esptool again.
+2. esptool names a chip other than your file's. Stop, and take the file for your chip from the release. The module refuses
+   a file built for the other chip (`src/esp32/README.md`, line 10).
+3. The instrument is awake, but the Network row shows no name. Check that Power is on in the Wireless Module panel, and that
+   **Wi-Fi mode** is set to **Access point** (`src/esp32/README.md`, lines 74 and 75).
+4. Nothing appears on the computer, with the module alone and the USB cable in. That is most likely the sleep described
+   above, and not a fault: the module wakes from the instrument, once it is wired.

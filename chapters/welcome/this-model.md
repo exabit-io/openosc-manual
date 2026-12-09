@@ -54,6 +54,6 @@ front of this manual says what was checked in general.
 
 ::: {.callout .tip}
 If a feature in this manual does not behave the way the text says on your {{ board.label }}, the
-OpenOSC maintainers want to know. The wiki explains how to report it:
-[Troubleshooting](https://github.com/bve/OpenOSC/wiki/Troubleshooting).
+OpenOSC maintainers want to know. The steps to take first, and how to report the problem, are in
+{{ ref("troubleshooting/symptoms", "Symptoms and fixes") }}.
 :::

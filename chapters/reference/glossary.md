@@ -15,6 +15,10 @@ AC coupling
 AC peak
 :   In the manufacturer's input limits, written DC+AC peak: the voltage at its farthest from zero, at any instant. Take the highest and the lowest voltage the signal reaches, spikes included, leave off the minus sign, and use the larger. It is never less than the number a multimeter shows for the same AC voltage, its RMS, and for a sine wave it is larger. {{ ref("safety/limits", "What the inputs can take") }}
 
+{% if board.inside is defined %}
+Access point
+:   A Wi-Fi network that a device makes itself, so that other devices join it directly. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
+{% endif %}
 Accuracy
 :   A figure written ±(0.5%+3) means the true value is within 0.5 % of the number you see, plus 3 steps of its last digit. {{ ref("reference/specifications", "Specifications") }}
 
@@ -25,9 +29,19 @@ ADC code
 :   One step of the converter's number scale. The converter turns the voltage into a number, and the number is counted in codes. {{ ref("settings/device/scope-calibration/gain/expected-span", "Expected span") }}
 
 {% if board.id == "zt706s" %}
+
+{% if board.inside is defined %}
+alternate function
+:   A second use of a processor pin, chosen by a setting. The same pin can carry a serial link, a timer or a converter's signal, instead of plain input or output. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
 Amplitude
 :   The height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen is the module's nominal figure.{% if board.observed is defined and board.observed.generator_sine is defined %} A 1 kHz sine from one ZT-706S, set to {{ board.observed.generator_sine.setting }}, read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on a second ZT-706S, with only that instrument's probe as the load: what one instrument showed, not a specification.{% endif %} {{ ref("generator/level-module", "Output level") }}
 {% endif %}
+{% if board.inside is defined %}
+analog
+:   A lead setting: the lead is connected to an analog block of the processor, not to its digital input and output. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
+
 
 Anode
 :   The lead of a diode at the end without the stripe. The name stays with the lead whichever way the diode is connected. Current flows through the diode from the anode to the cathode, when the anode is the more positive. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
@@ -35,12 +49,22 @@ Anode
 Auto Setup
 :   The oscilloscope's one-press setting that fits the picture to the signal. {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}
 
+{% if board.inside is defined %}
+backup domain
+:   The part of the processor that keeps running from a small backup supply when the main supply is off, so that it can keep a few values. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
 Baud
 :   The speed of a serial line: how many signal steps it sends per second. On a UART line each step is one bit. Each character also has a start bit and a stop bit, so a character takes more steps than its data bits. The usual values include 9600 and 115200. {{ ref("scope-decode/uart", "Serial (UART)") }}
 
+Bluetooth LE
+:   A short-range radio standard for low-power links. The module offers it for remote control, next to Wi-Fi. {{ ref("mods/wireless", "What it is and what it gives") }}
 BMP
 :   An older picture format that the viewer can still open. {{ ref("files/screenshots", "Screenshots") }}
 
+{% if board.inside is defined %}
+boot select
+:   The setting that tells the processor where to start on power-up: from its own program memory, or from the bootloader. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
 Bootloader
 :   A small program that runs first when you switch something on, and decides what runs next. {{ ref("install/recovery", "Step 1: install Recovery") }}
 
@@ -49,6 +73,8 @@ Breaking capacity
 :   The largest current a fuse can interrupt at its rated voltage. Catalogues mark a high one H and a low one L. {{ ref("opening/fuse-choice", "Choose a fuse") }}
 {% endif %}
 
+Breakpoint
+:   A place in a program at which a debugger stops the processor, so that its state can be looked at. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
 Bus
 :   The wire, or set of wires, that carries the data. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
 
@@ -75,8 +101,17 @@ Chip
 :   In this manual, a part in a package with leads, such as the parts listed in {{ ref("inside/parts", "What is on the board") }}.
 {% endif %}
 
+CMSIS-DAP
+:   The standard language that many debugging probes speak to a computer. OpenOCD can speak it. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
 Cold junction
 :   The place where the probe's wires meet the instrument's own terminals. That point is also a junction of two metals, and it has a temperature too. {{ ref("dmm-functions/temperature", "Temperature") }}
+
+{% if board.inside is defined %}
+comparator
+:   A circuit that compares two voltages and gives a high or a low output, according to which one is higher. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
+Continuity
+:   The test of a connection with a meter: its beeper sounds below a small resistance, or its ohms show the resistance. {{ ref("dmm-functions/continuity-diode", "Continuity") }}
 
 CRC32
 :   A checksum: a short number computed from a file, so that a copy which differs from the original shows up. Recovery uses it to see that the file is complete. {{ ref("install/firmware", "Step 2: install the firmware") }}
@@ -95,6 +130,11 @@ Cutoff
 :   On a low-pass filter, the point where the gain has fallen by 3 dB, also called the −3 dB point. Below it the filter passes most of the signal. {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}
 
 {% if board.id == "zt703s" %}
+
+{% if board.inside is defined %}
+DAC
+:   Digital-to-analog converter: a circuit that turns a number into a voltage. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
 DAC code
 :   A step number for the digital-to-analog converter that makes the output. Code 0 is the lowest step and code 4095 the highest. {{ ref("generator/level-dac", "Output level") }}
 {% endif %}
@@ -122,6 +162,26 @@ Digits
 
 Discharge
 :   Letting the charge a capacitor holds leave it, so it is no longer charged. {{ ref("dmm-functions/capacitance", "Capacitance") }}
+
+{% if board.inside is defined %}
+
+{% if board.inside is defined %}
+
+DMA unit
+:   A block of the processor that copies data between memory and a peripheral while the program does other work. {{ ref("mods/wireless-pins", "Job one: the link") }}
+drive strength
+:   A pin setting for how much current the output can supply, and how fast it changes. The speed settings run from low to very high. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
+ESP32
+:   A family of processors with Wi-Fi and Bluetooth built in. The Wireless Module carries one of two of them. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
+{% endif %}
+{% if board.inside is defined %}
+esptool
+:   The program that writes a firmware file into a module's flash memory, over its USB serial port. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
+{% endif %}
+
+exposed-pad package
+:   A chip package with a flat metal pad under its body. The pad is soldered to the board to carry heat and to connect to ground. {{ ref("mods/charger", "A charger that stops at 4.2 V") }}
 
 Factory block
 :   The first 128 KiB of the processor's own memory. It holds the factory bootloader and this unit's calibration and settings. {{ ref("install/back-to-stock", "Going back to the factory firmware") }}
@@ -161,6 +221,10 @@ Gain
 Gain (calibration)
 :   How the instrument turns the converter's numbers into volts. A gain correction makes one range read a known voltage correctly. {{ ref("settings/device/scope-calibration/gain/channel", "Channel") }}
 
+{% if board.inside is defined %}
+GPIO
+:   General-purpose input and output: a chip pin that the program switches on or off, or reads. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
+{% endif %}
 Ground
 :   The point that voltages in a circuit are measured from. On this instrument it is the ground clip of each probe and the generator's ground terminal, all joined inside. It is not the same as earth, the protective wire of a building's mains wiring. {{ ref("safety/mains", "Mains electricity") }}
 
@@ -173,20 +237,51 @@ Hexadecimal
 Isolated
 :   Two things are isolated when no current can pass directly between them. This instrument's measurement side and its USB side are not. {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}
 
+{% if board.inside is defined %}
+JEDEC ID
+:   The three bytes that a memory chip gives when asked: its maker's code, its kind and its size. {{ ref("mods/flash", "A larger storage chip") }}
+{% endif %}
+
+{% if board.inside is defined %}
+Joint
+:   The place where a part's lead is soldered to a pad or a track, so that the two are electrically joined. {{ ref("mods/wireless-fit", "Make the joints") }}
+{% endif %}
 Live
 :   A point that has a voltage on it, measured from ground. {{ ref("safety/mains", "Mains electricity") }}
 
 {% if board.inside is defined %}
+{% if board.inside is defined %}
+
+{% if board.inside is defined %}
+LTDC
+:   The processor's display controller: the block that sends picture data to a colour display. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
+MAC address
+:   The hardware address that a network card carries, unique to that card. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
+{% endif %}
 Marking
 :   The text printed on a part. This manual writes a marking as it is printed, and says what the part is beyond its marking only with its source. {{ ref("inside/parts", "What is on the board") }}
 {% endif %}
 
+{% if board.inside is defined %}
+MiB
+:   A mebibyte: 1024 × 1024 bytes. Memory sizes are given in MiB. {{ ref("mods/flash", "A larger storage chip") }}
+{% endif %}
 Milli
 :   One thousandth: 1 V is 1000 mV, and 0.1234 V is 123.4 mV. {{ ref("dmm-functions/millivolts", "Millivolts") }}
 
 MS/s
 :   Millions of samples per second. {{ ref("scope-controls/performance", "Performance profiles") }}
 
+{% if board.inside is defined %}
+
+{% if board.inside is defined %}
+no pull
+:   A pin setting with no built-in pull-up or pull-down. The pin floats unless something else holds it. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
+NOR flash
+:   A kind of flash memory that keeps its contents with the power off, and is written and erased in blocks. {{ ref("mods/flash", "A larger storage chip") }}
+{% endif %}
 Null
 :   The point where a value is zero. {{ ref("dmm-tools/analog", "The analog dial") }}
 
@@ -202,6 +297,9 @@ Open
 :   A break: no path for the current to follow. {{ ref("dmm-first/continuity", "Find a broken wire") }}
 
 {% if board.inside is defined %}
+
+OpenOCD
+:   A free program for a computer that talks to a processor's programming interface through a probe: it can stop the processor, read and write its memory, set breakpoints, reset it, and program its flash. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
 Pad
 :   A bare metal contact on a board, for a connection or a test. Some pads carry a printed label. {{ ref("inside/parts", "What is on the board") }}
 {% endif %}
@@ -221,6 +319,15 @@ Period
 Phase
 :   How far the output is shifted from the input in time, given in degrees of one cycle. The output can lag, coming later, or lead, coming earlier. {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}
 
+{% if board.inside is defined %}
+Pin
+:   One of a chip's connections. The program uses its name, such as PA13, and the package carries its number. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
+{% endif %}
+
+{% if board.inside is defined %}
+Plated hole
+:   A hole in a board whose wall is coated with metal, so that copper on one side connects to copper on the other. {{ ref("mods/wireless-holes", "Where they are") }}
+{% endif %}
 PNG
 :   A picture format that keeps every pixel exactly, so a screenshot is never blurred by saving. {{ ref("files/screenshots", "Screenshots") }}
 
@@ -234,6 +341,9 @@ Pretrigger
 :   The share of the picture recorded before the trigger, from 0 % to 100 %. {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}
 
 {% if board.inside is defined %}
+
+Programming interface
+:   A pair of wires built into the processor, by which a programmer joined to them can stop it, read and write its memory and start it again. In this processor it is SWD: SWDIO carries data and SWCLK the clock. {{ ref("mods/wireless-pins", "What the module does with the two leads") }}
 Protected cell
 :   A cell with a small circuit under its sleeve that cuts the cell off when it is shorted, overcharged or run flat. It is usually a little longer than a bare cell of the same size code. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
 {% endif %}
@@ -241,6 +351,15 @@ Protected cell
 Protocol
 :   The set of rules for what the wiggles mean. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
 
+{% if board.inside is defined %}
+pull-up
+:   A resistor, or a setting that acts like one, that holds a pin high when nothing else drives it low. A pull-down holds a pin low in the same way. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
+
+{% if board.inside is defined %}
+push-pull
+:   An output that drives its pin both high and low, rather than only pulling it low. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
 PWM
 :   Pulse-width modulation: a signal whose pulses are wider or narrower to set a level. {{ ref("settings/device/scope-calibration/hardware-zero-pwm", "Hardware zero (PWM)") }}
 
@@ -249,15 +368,33 @@ Quick acting
 :   A fuse that opens soon after its rated current is passed. The speed is part of a fuse's rating: catalogues mark a quick-acting fuse F and a slow one T. {{ ref("opening/fuse-choice", "Choose a fuse") }}
 {% endif %}
 
+Readout protection
+:   A setting kept in the processor that decides what a programmer may read or change in its memory. At level 0 (RDP0) nothing is restricted. At level 1 (RDP1) the processor restricts it. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
 Record
 :   One capture: the block of samples the instrument took in one go. The picture on the screen is a record drawn as a wave. {{ ref("scope-first/run-stop", "Freeze and look") }}
 
+{% if board.inside is defined %}
+reference voltage
+:   A fixed voltage that a converter or a comparator measures a signal against. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
+
+regulation voltage
+:   The voltage that a charger or a regulator holds its output at. {{ ref("mods/charger", "A charger that stops at 4.2 V") }}
+
+{% if board.inside is defined %}
+regulator
+:   A circuit that holds an output voltage at a set level while the input or the load changes. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
 REL
 :   Short for relative: the reading on the screen becomes the zero point, and the meter then shows how each new reading differs from it. Press {{ key("REL") }} again to clear it. {{ ref("tour/keys", "The keys") }}
 
 Repetition frequency
 :   The sample rate of the generator divided by the number of points: the shape repeats that many times a second. {{ ref("generator/awg", "Your own waveforms") }}
 
+{% if board.inside is defined %}
+reset
+:   A signal that puts the processor back to its start state. Its pin is labelled NRST on the board's pads. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
 RMS
 :   Root mean square. For a steady DC voltage it is the size of the voltage, without its sign. For an AC voltage it is the steady voltage that heats the same resistor just as much. {{ ref("dmm-functions/ac-voltage", "AC voltage") }}
 
@@ -273,9 +410,26 @@ Sample rate (generator)
 SCPI
 :   The command language that a computer uses to send commands to the instrument over USB. {{ ref("computer/remote", "Remote control") }}
 
+{% if board.inside is defined %}
+Sector
+:   The smallest part of a flash chip that can be erased at once. The chip in the instrument erases 4 KiB at a time. {{ ref("mods/flash", "A larger storage chip") }}
+{% endif %}
+{% if board.inside is defined %}
+
+{% if board.inside is defined %}
+serial link
+:   A connection that carries data one bit after another, over one or two wires. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
+Serial port
+:   The name a computer gives to a USB link that sends data one bit after another. On Linux a name such as /dev/ttyACM0, on Windows COM3. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
+{% endif %}
 Series
 :   Measuring in series means the meter sits in the path of the current, like a link added to a chain. {{ ref("safety/current-jacks", "The current jacks") }}
 
+{% if board.inside is defined %}
+SFDP
+:   Serial Flash Discoverable Parameters: a table inside a flash chip that gives the chip's own size and commands. {{ ref("mods/flash", "A larger storage chip") }}
+{% endif %}
 SHA-256
 :   A checksum like CRC32: a short number computed from a file, so that a copy which differs from the original shows up. {{ ref("troubleshooting/recovery-screens", "Recovery") }}
 
@@ -284,10 +438,21 @@ Shield
 :   A metal cover soldered over part of a board, to screen the parts under it. {{ ref("inside/parts", "What is on the board") }}
 {% endif %}
 
+{% if board.inside is defined %}
+shift clock
+:   The clock line of a serial bus. It sets the moment at which each bit is moved. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
 Short
 :   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }}
 
 {% if board.inside is defined %}
+
+{% if board.inside is defined %}
+Solder bridge
+:   An unwanted thin link of solder between two pads or leads, which joins them electrically. {{ ref("mods/wireless-fit", "Make the joints") }}
+{% endif %}
+SPI
+:   Serial Peripheral Interface: a bus that connects a processor to a memory chip over a few wires, one bit at a time. {{ ref("inside/leads", "The processor's leads") }}
 Spudger
 :   A flat lever of plastic, for prising parts apart. Plastic does not conduct, so its tip cannot short what it touches, and it does not scratch. {{ ref("opening/before", "Before you open it") }}
 {% endif %}
@@ -297,6 +462,18 @@ Spur
 :   A small unwanted peak in a spectrum or a trace. {{ ref("settings/device/scope-calibration/interleave-gain-and-timing", "Interleave gain & timing") }}
 {% endif %}
 
+{% if board.inside is defined %}
+SuperMini
+:   A small board with an ESP32 chip, the board the Wireless Module is built on. It is not part of the instrument. {{ ref("mods/wireless", "The Wireless Module: what it takes") }}
+{% endif %}
+
+TCP
+:   Transmission Control Protocol: the network protocol that carries a connection between two computers, in order and without loss. The module's SCPI port is a TCP connection. {{ ref("mods/wireless", "What it costs") }}
+
+{% if board.inside is defined %}
+Track
+:   A thin strip of copper on a board, which carries a signal or a current from one point to another. {{ ref("mods/wireless-holes", "Where they are") }}
+{% endif %}
 Trend
 :   Direction over time. A trend chart is a picture of how a value has moved, so a slow drop or a sudden step shows at a glance. {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}
 
@@ -307,12 +484,29 @@ Trigger level
 :   The voltage in the trigger rule. A small triangle at the right edge of the grid shows it. {{ ref("scope-trigger", "Making the picture stand still") }}
 
 {% if board.inside is defined %}
+
+{% if board.inside is defined %}
+UART
+:   Universal asynchronous receiver-transmitter: a serial link that sends each character with a start bit and a stop bit, and has no shared clock line. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
+
+{% if board.inside is defined %}
+UART5
+:   The processor's fifth serial block, set up as a UART. On our board it carries the link to the meter chip. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
 Unmarked
 :   A part with no marking that could be read. This manual describes it by its leads and where it sits, and names it only with a source. {{ ref("inside/parts", "What is on the board") }}
 {% endif %}
 
+{% if board.inside is defined %}
+USART3
+:   The processor's third serial block. It can work as a UART or as a clocked serial link. On our board it carries the link to the generator. {{ ref("inside/leads", "The processor's leads") }}
+{% endif %}
 Volt
 :   The unit of voltage. {{ ref("dmm-functions/millivolts", "Millivolts") }}
+
+Wi-Fi
+:   A radio standard for wireless computer networks. The module uses it to make a network of its own, or to join yours. {{ ref("mods/wireless", "What it is and what it gives") }}
 
 X1 and X10
 :   The two positions of the probe's switch. In X1 the probe passes the signal as it is. In X10 it makes the signal one tenth as large before it reaches the input. {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}
