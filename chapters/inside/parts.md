@@ -3,7 +3,7 @@ These are the parts whose marking was read on the photographs of one ZT-706S, ta
 
 Left, right, above and below are as you see the battery side with the back cover off, the oscilloscope sockets at the top and the meter jacks at the bottom; for the display side, as you see it from the front with the sockets at the top.
 
-Each row gives the marking as it is printed. What a part is, is given only where the firmware's source, the wiki, or the part's shape together with its marking says so; otherwise the table reads "not established". The large square part with no marking is the processor.
+Each row gives the marking as it is printed. What a part is, is given only where the firmware's source, the wiki, or the part's shape together with its marking says so; otherwise the table reads "not established".
 
 | Marking as printed | Leads | Side | Where | Count | What it is |
 | --- | --- | --- | --- | --- | --- |
