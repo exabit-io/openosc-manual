@@ -448,6 +448,26 @@ inside:
       - "where the upper clip of the fuse that stands at the right edge leads: it sits on a small oval pad at the board's edge, and nothing leaves that pad on this side that can be seen"
       - "where the tabs of the VΩHz and COM jacks lead beyond the pads they are soldered to"
       - "anything between the charger and the cell's contacts"
+  # What a second meter read on the open instrument, each once. null means: we asked it of ourselves and have not
+  # read it yet, and the text then says "not measured". true and false are a beep and no beep on continuity.
+  # (The cell's and the fuses' own readings are under `cell` and `fuses`.) Marks: the project lead's picture of
+  # 4167 with numbered points, which is not in the tree.
+  measured:
+    how: "with a second meter, each once, on one instrument"
+    # The cell out. From the spring of the cell holder, which is the cell's minus:
+    spring_to_usb_shell: null                    # to the metal shell of the USB socket
+    spring_to_shield: null                       # to the soldered metal shield on the battery side
+    spring_to_com_tab: null                      # to the COM jack's own tab
+    ground_hole: null                            # which of the four holes below the box TMS TCK VIN GND: 1 to 4 from the top
+    a_tab_to_fuse_clip: null                     # the 10A jack's tab to the right-hand clip of the lying fuse
+    wire_end_to_com_tab: null                    # the bare wire's upper end (between COM and mAuA) to the COM jack's tab
+    ma_tab_to_fuse_clip: null                    # the mAuA jack's tab to the lower clip of the standing fuse
+    ma_fuse_to_com_ohms: null                    # the standing fuse's upper clip to the COM jack's tab, in ohms
+    # The cell in, the instrument running on it, the back off, nothing plugged in:
+    gauge_v_for_cell: null                       # the instrument's own Volts figure with the cell that read `cell.rest_v_seen`
+    wireless_swd_row: null                       # "Wireless SWD" is the second row of the Wireless Module panel: true / false
+    holes_v_on: null                             # the three holes that are not ground, from the top, after Power once ("No reply")
+    holes_v_off: null                            # the same three with the instrument switched off and the cell in
   pads:
     battery_side: ["TMS", "TCK", "VIN", "GND"]
     display_side: ["NRST", "BOOT", "TX", "RX", "3V", "GND", "TMS", "TCK"]
