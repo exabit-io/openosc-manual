@@ -35,6 +35,7 @@ import jinja2
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import blocks  # noqa: E402
 import circuits  # noqa: E402
 import edition as editions  # noqa: E402
 import front  # noqa: E402
@@ -274,6 +275,7 @@ class Book:
             "year": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).year,
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
             "place": self.place, "front": self.front, "photo": self.photo,
+            "blocks": self.blocks, "blocks_table": self.blocks_table,
             "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite, "the_book": self.book,
             # How many circuits there are to build: one per section (the serial section has three drawings).
             "circuit_count": len({entry.get("section", name) for name, entry in self.circuits.items()
@@ -382,6 +384,23 @@ class Book:
         drawing = described(front.svg(self.board), front.alt(self.board))
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
                 f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+
+    def blocks(self, caption):
+        """Our own block diagram of how the firmware connects the processor to the other blocks (tools/blocks.py).
+        Every box and line carries the line of the firmware's source that states it, and the build stops when
+        that line no longer says so. {files} in the caption becomes the files the drawing rests on. Only for a
+        board whose pins were read from the firmware: {% if board.inside is defined %}."""
+        diagram = blocks.facts(self.board)
+        blocks.check(diagram, openosc.root(), openosc.wiki())
+        drawing = described(blocks.svg(self.board), blocks.alt(self.board))
+        caption = caption.replace("{files}", ", ".join(blocks.source_files(diagram)))
+        return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
+                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+
+    def blocks_table(self):
+        """The table under the block diagram: how the firmware connects the processor to each block, with the pins
+        and the lines of source that set them."""
+        return "\n\n" + blocks.table(self.board) + "\n\n"
 
     # ---- practice circuits (circuits/*.yml, tools/circuits.py) ------------------------------------
 
