@@ -391,10 +391,10 @@ inside:
     a_jack_to_fuse: "the 10A jack's own tab, the fork that lies under its screw, is soldered to the copper under the right-hand clip of the fuse that lies along the bottom edge"
     fuse_to_bare_wire: "the copper under that fuse's left-hand clip carries a bare wire, and a small tube-shaped part with coloured bands is soldered to the same copper. The wire's two ends go into round pads with a hole: one is part of the solder joint on that copper, the other, between the printed words COM and mAuA, stands by itself"
     ma_jack_to_fuse: "a track starts at the pad where the mAuA jack's tab is soldered; it is bare in a row of slots, coated between them, and ends at the lower clip of the fuse that stands at the right edge"
-    not_followed:
-      - "where the joint between COM and mAuA leads"
-      - "where the upper clip of the standing fuse leads"
-      - "where the tabs of the VΩHz and COM jacks lead"
+    not_followed:                                # each follows "What was not followed ...:", so no capital and no stop
+      - "where the pad between the printed words COM and mAuA leads: nothing leaves it on this side that can be seen"
+      - "where the upper clip of the fuse that stands at the right edge leads: it sits on a small oval pad at the board's edge, and nothing leaves that pad on this side that can be seen"
+      - "where the tabs of the VΩHz and COM jacks lead beyond the pads they are soldered to"
       - "anything between the charger and the cell's contacts"
   pads:
     battery_side: ["TMS", "TCK", "VIN", "GND"]
