@@ -13,7 +13,7 @@ The marks:
 
 - Mark 1 is the circuit board, battery side, with the cell holder empty.
 - Mark 2 is the back half of the case, inside up.
-- Mark 3 is one of the two black frames the display sits in.
+- Mark 3 is the black frame with two lugs on one long edge, the frame that holds the clear window.
 - Mark 4 is the clear window.
 - Mark 5 is the tilt stand, which comes off the back.
 - Mark 6 is the rubber cover of the USB socket and the generator's terminals. Its printed symbols are upside down in the picture.
@@ -35,7 +35,7 @@ The marks:
 {{ photo("inside-tools-and-halves", "The tools the owner used on one ZT-706S, board marked " ~ board.inside.board.revision ~ ": the plastic pick and two small screwdrivers, with the two halves of the case beside them.") }}
 
 Mark 1 is the plastic pick, the one in the list above. Mark 2 is the two small screwdrivers. The owner used a {{ board.inside.case.driver_inside }} for the
-screws inside and a {{ board.inside.case.driver_case }} for the case screws; which of the two is which is not recorded. All the screws are
+screws inside and a {{ board.inside.case.driver_case }} for the case screws; which of the two screwdrivers in the picture is which is not recorded. All the screws are
 {{ board.inside.case.screw_head }}, by the owner's word.
 
 **The rule every procedure starts with.** Each procedure in this part begins the same way:

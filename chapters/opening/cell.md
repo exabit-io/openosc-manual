@@ -66,8 +66,8 @@ the meter jacks, and, in other photographs, the same holder empty. How the cell 
 manual gives no steps for it.
 
 1. Switch the instrument off: hold {{ key("POWER") }} until the bar is full. The instrument saves its settings when it
-   switches off, and a battery pull loses every change made since the last save
-   ({{ ref("tour/power", "What is saved when you switch off") }}).
+   switches off, and a battery pull loses every change made since the last save; see
+   {{ ref("tour/power", "What is saved when you switch off") }}.
 2. Take the USB cable out of the instrument.
 3. Take off the test leads, the probes and the generator's leads.
 4. Open the back as in {{ ref("opening/back", "Open the back, and close it again") }}.

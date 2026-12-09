@@ -143,9 +143,9 @@ inside-fuse-places:
   width: 80
   alt: >-
     The jack end of the circuit board, out of the case and seen from the back, with the cell holder empty.
-    Four forked metal tabs stand at four round openings; the board is printed VCΩHz at the left one and 10A
-    at the right one. One white fuse lies in two clips along the bottom edge. A second white fuse stands in
-    two clips at the right edge, above the tab printed 10A.
+    Four forked metal tabs stand at four round openings, with the jacks' names printed on the board beside
+    them. One white fuse lies in two clips along the bottom edge. A second white fuse stands in
+    two clips at the right edge, above the right-hand tab.
   source: "the owner's photograph 4167, crop 0.20,0.62,0.76,0.92"
   cleared: "project lead, 2026-12-09: board and white paper only; the tape and the ruler are outside"
   marks:

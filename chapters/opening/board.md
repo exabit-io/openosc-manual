@@ -48,7 +48,7 @@ In this picture, mark 1 is the black screw at the corner of the metal shield, an
 
 #### The terminal screws
 
-The {{ case.terminal_screws }} terminal screws each have a washer, so there are {{ case.terminal_washers }} washers in all. The washers are plain flat rings.
+The {{ case.terminal_screws }} terminal screws each have a flange under the head and a separate flat washer, so there are {{ case.terminal_washers }} washers in all.
 
 {{ photo("inside-terminal-screws", "One ZT-706S, board marked " ~ rev ~ ", the four terminal screws and their washers, laid out on white paper. Numbers 1 and 2 are explained below the picture.") }}
 
@@ -58,13 +58,13 @@ In this picture, mark 1 is one of the terminal screws, with a flange under its h
 
 - **The rubber keypad** goes in the front half, below the window opening. Its key legends are on one face, and its domes are on the other. Put it back the same way round as it came out.
 - **The clear window** is a separate clear piece. It sits in its own black frame, which has two lugs with holes on one of its long edges. The window is seated in the frame, and the frame sits in the top opening of the front half.
-- **The two frames** are the ones that hold the screen. The owner's account says one of them also holds the clear window. The photographs show which is which: the frame with two lugs holds the clear window, and the other frame, with a notch in its top edge, holds the display. The photographs do not settle which frame is in front of the display, or whether the display goes in before or after the board.
+- **The two black frames**: one holds the clear window, the other holds the display (the owner's account says the screen mounts in both and one of them also holds the window). The photographs show which is which: the frame with two lugs holds the clear window, and the frame with a notch in its top edge holds the display. The photographs do not settle which frame is in front of the display, or whether the display goes in before or after the board.
 - **The frame around the two oscilloscope sockets** sits at the top end of the case, around the two sockets. The photographs do not settle whether it goes on before or after the board.
 - **The rubber cover** of the USB socket and the generator terminals. Put it back where it came from.
 
 {{ photo("inside-small-case-parts", "One ZT-706S, board marked " ~ rev ~ ", three small case parts, laid out on white paper. Numbers 1 to 3 are explained below the picture.") }}
 
-In this picture, mark 1 is the rubber cover, lying on its side. Mark 2 is a flat black part with slots; its place in the instrument is still being asked of the owner. Mark 3 is the frame around the two oscilloscope sockets, with the holes marked CH1 and CH2.
+In this picture, mark 1 is the rubber cover, lying on its side. Mark 2 is a flat black part with slots; its place in the instrument is not known. Mark 3 is the frame around the two oscilloscope sockets, with the holes marked CH1 and CH2.
 
 On the instrument photographed for this manual, the clear window and its frame fell out of the case when the front half was turned over with the board out. Do not turn the front half over while the window and its frame are loose. The frame has orientation holes that point towards {{ case.window_frame_holes_toward }}. Once the frame has come out it can end up reversed, and some of the owner's photographs show it so: check the direction before you fit it.
 

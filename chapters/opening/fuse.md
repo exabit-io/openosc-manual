@@ -25,7 +25,7 @@ back with the jacks along the bottom:
 
 {% if board.inside.fuses.place_checked %}
 The owner has confirmed which fuse sits where: "The bottom edge fuse is 10 A." Which jack each fuse serves was traced on
-photographs and not tested ({{ ref("inside/traced", "What can be followed on the photographs") }}). Your instrument may
+photographs and not tested, as {{ ref("inside/traced", "What can be followed on the photographs") }} says. Your instrument may
 differ: go by the marking on the fuse you take out.
 {% else %}
 Where each fuse sits was traced on the photographs, from the copper between the jacks and the clips. The owner has not
@@ -43,7 +43,7 @@ these, so do not choose a fuse by its size.{% if not (board.inside.fuses.speed_m
 
 - **The back of the case** is printed: "{{ board.markings.back }}". The manufacturer's manual gives no rating for either
   fuse, so the ratings that the case refers to are not there. What the case does say is quick acting.
-- **The speed:** {% if board.inside.fuses.speed_marking %}{{ board.inside.fuses.speed_marking }}{% elif board.inside.fuses.owner_saw_no_other_marking %}not known from the print: no marking that was read on the end caps is known to be a letter for it, and the owner saw no other marking{% else %}no letter for it was read on either end cap{% endif %}.
+- **The speed:** {% if board.inside.fuses.speed_marking %}{{ board.inside.fuses.speed_marking }}{% elif board.inside.fuses.owner_saw_no_other_marking %}not known: no marking on the end caps is known to give it, and the owner saw no other marking{% else %}no letter for it was read on either end cap{% endif %}.
 - **The breaking capacity:** {% if board.inside.fuses.breaking_capacity %}{{ board.inside.fuses.breaking_capacity }}{% elif board.inside.fuses.owner_saw_no_other_marking %}not known from the print: none was identified on either fuse, and the owner saw no other marking{% else %}it is not printed where the photographs show the end caps{% endif %}.
 - **The size:** {% if board.inside.fuses.size_mm %}{{ board.inside.fuses.size_mm }}{% else %}the length and the diameter were not measured{% endif %}.
 
@@ -54,8 +54,8 @@ came out is not an equal fuse. If you cannot establish an equal fuse, do not fit
 
 Do one fuse at a time. Finish the first before you touch the second, so that the two cannot be mixed up.
 
-1. Switch the instrument off: hold {{ key("POWER") }} until the bar is full
-   ({{ ref("tour/power", "What is saved when you switch off") }}).
+1. Switch the instrument off: hold {{ key("POWER") }} until the bar is full; see
+   {{ ref("tour/power", "What is saved when you switch off") }}.
 2. Take the USB cable out of the instrument.
 3. Take off the test leads, the probes and the generator's leads.
 4. Open the back as in {{ ref("opening/back", "Open the back, and close it again") }}.
