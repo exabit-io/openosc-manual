@@ -13,7 +13,7 @@ edition at {{ downloads }}{% endif %}, one folder per sketch, so you do not have
 {% set test = sketch_test %}
 On {{ test.date }} the authors compiled these sketches for the {{ test.compiled_for | join(" and the ") }} with
 {{ test.tool }}, {{ test.core }} and {{ test.library }}, and loaded each one onto an {{ test.run_on }} with nothing on
-its pins. Two of them print over USB, and that was read:
+its pins. All five sketches compiled and uploaded. The authors observed USB output from two:
 
 - `serial_uart`: {{ test.sketches.serial_uart.seen }}
 - `onewire`: {{ test.sketches.onewire.seen }}

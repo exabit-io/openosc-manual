@@ -28,14 +28,14 @@ The analyzer refuses to start, and says why, if the record on the screen does no
 {% if board.generator_terminals is defined %}
    Put a lead with a small hook clip on each generator terminal: one on the signal terminal, {{ board.generator_terminals.signal }},
    and one on the ground terminal, {{ board.generator_terminals.ground }}. The terminals are shown in
-   {{ ref("tour/jacks", "Jacks and connectors") }}. Connect the signal lead to the circuit's input, and the ground lead to
-   the circuit's ground.
+   {{ ref("tour/jacks", "Jacks and connectors") }}. Connect the ground lead to the circuit's ground first, and the signal
+   lead to the circuit's input last.
    {% if not board.generator_terminals_checked %}
    Nobody on this project has checked these terminals on a ZT-703S. Compare the drawing in
    {{ ref("tour/jacks", "Jacks and connectors") }} with your instrument before you rely on it.
    {% endif %}
 {% else %}
-   Connect the generator output to the circuit's input, and its ground to the circuit's common.
+   Connect the generator's ground to the circuit's common first, and its output to the circuit's input last.
 {% endif %}
 
 ::: {.callout .safety}
