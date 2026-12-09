@@ -1716,6 +1716,181 @@ def crystal_oscillator(ex):
     return _schematic(build)[0]
 
 
+def _two_traces(w, h, left, pw, top1, ph1, top2, ph2, span, f1, lo1, hi1, f2, lo2, hi2, c1, c2, name1, name2, xunit_step, note):
+    """Two channels on one time axis, each on its own scale, as the oscilloscope shows them."""
+    body = _plot_axes(left, top2, pw, ph2, span, lo2, hi2, xunit_step, (hi2 - lo2) / 2, "s", "V")
+    body += [line(left, top1 + ph1, left + pw, top1 + ph1, RULE, 1), line(left, top1, left, top1 + ph1)]
+    for v in (lo1, (lo1 + hi1) / 2, hi1):
+        y = top1 + ph1 * (1 - (v - lo1) / (hi1 - lo1))
+        body += [line(left - 5, y, left, y), text(left - 8, y + 4, eng(v, "V"), size=9.5, anchor="end")]
+    for f, lo, hi, top, ph, col in ((f1, lo1, hi1, top1, ph1, c1), (f2, lo2, hi2, top2, ph2, c2)):
+        pts = [(left + pw * k / 600, top + ph * (1 - (f(span * k / 600) - lo) / (hi - lo))) for k in range(601)]
+        body.append(path(pts, col, 2))
+    body += [text(left + 8, top1 + 12, name1, size=10, anchor="start", fill=c1), text(left + 8, top2 + 12, name2, size=10, anchor="start", fill=c2),
+             text(w / 2, 16, note, size=10, fill=MUTED)]
+    return body
+
+
+def switch_trace(ex):
+    """practice/transistor-switch: the generator's square on channel 1 and the collector on channel 2, expected: the
+    collector low while the base is driven, at the battery less the LED's drop at a tiny current while it is not."""
+    parts = _parts_values()
+    vs, low, sat = parts["bt-9v"]["value"], parts["led-red"]["forward_low"], parts["q-npn"]["saturation"]
+    drive, f = 3.0, 1000.0
+    span = 2 / f
+    sq = lambda tt: drive if (tt * f) % 1 < 0.5 else 0.0
+    col = lambda tt: sat if (tt * f) % 1 < 0.5 else vs - low
+    w, h = 600, 330
+    body = _two_traces(w, h, 70, 500, 30, 100, 160, 130, span, sq, 0, 4, col, 0, 9, BLUE, RED,
+                       "channel 1: the generator's square", "channel 2: the collector", 0.25e-3,
+                       "expected, from the circuit's numbers, not measured")
+    body.append(text(70 + 250, h - 6, "time", size=10.5))
+    return frame(w, h, body)
+
+
+def rectifier_trace(ex):
+    """practice/rectifier: the shape of the wave after R3 and C2, centred a little below zero, and the output: the
+    half-wave peaks with the capacitor emptying through R1 between them. The ripple is worked from R1 and C1 at the
+    faster frequency; the heights are left off, since the generator's level differs from board to board."""
+    parts = _parts_values()
+    tau = parts["r-100k"]["value"] * parts["c-100n"]["value"]
+    f = 1000.0
+    span = 3 / f
+    shift = 0.1
+    inp = lambda tt: math.sin(2 * math.pi * f * tt) - shift
+    def out(tt):
+        # the capacitor follows the input's top less the diode, then empties through R1 until the next top
+        ph = (tt * f) % 1
+        peak_t = 0.25
+        if 0.2 <= ph <= 0.25:
+            return (math.sin(2 * math.pi * ph) - shift) - 0.25
+        since = (ph - peak_t) % 1
+        return (1 - shift - 0.25) * math.exp(-since / (f * tau))
+    w, h, left, top, pw, ph = 600, 290, 50, 34, 520, 210
+    mid = top + ph / 2
+    Y = lambda v: mid - v * ph / 2.4
+    body = [line(left, mid, left + pw, mid, RULE, 1), line(left, top, left, top + ph)]
+    body.append(path([(left + pw * k / 600, Y(inp(span * k / 600))) for k in range(601)], BLUE, 2))
+    body.append(path([(left + pw * k / 600, Y(out(span * k / 600))) for k in range(601)], RED, 2.2))
+    body += [text(left + 6, top + 10, "after R3 and C2", size=10, anchor="start", fill=BLUE),
+             text(left + pw - 6, Y(1 - shift - 0.25) - 8, "the output, with its ripple", size=10, anchor="end", fill=RED),
+             text(left - 6, mid + 4, "0", size=9.5, anchor="end"),
+             text(w / 2, 16, "the shape, expected: the ripple worked from R1 and C1, no heights", size=10, fill=MUTED),
+             text(left + pw / 2, h - 6, "time", size=10.5)]
+    return frame(w, h, body)
+
+
+def opamp_trace(ex):
+    """practice/opamp: channel 1's small sine and channel 2's, in phase and the gain times taller, on their own scales."""
+    gain = 11.0
+    f = 1000.0
+    span = 2 / f
+    a = 0.025
+    w, h = 600, 330
+    body = _two_traces(w, h, 70, 500, 30, 100, 160, 130, span, lambda tt: a * math.sin(2 * math.pi * f * tt), -0.04, 0.04,
+                       lambda tt: gain * a * math.sin(2 * math.pi * f * tt), -0.4, 0.4, BLUE, RED,
+                       "channel 1: the input", "channel 2: the output, in step with it", 0.25e-3,
+                       "expected, from the circuit's numbers, not measured")
+    body.append(text(70 + 250, h - 6, "time", size=10.5))
+    return frame(w, h, body)
+
+
+def relaxation_trace(ex):
+    """practice/relaxation: the capacitor between its two levels, and the output beneath it, high while the capacitor
+    rises and low while it falls; from the kit's values."""
+    parts = _parts_values()
+    vs, drop = parts["bt-9v"]["value"], parts["u-opamp"]["high_drop"]
+    r, c = parts["r-100k"]["value"], parts["c-10n"]["value"]
+    top = vs - drop
+    upper, lower = (vs + top) / 3, vs / 3
+    rise = r * c * math.log((top - lower) / (top - upper)); fall = r * c * math.log(upper / lower)
+    period = rise + fall
+    span = 2 * period
+    def cap(tt):
+        ph = tt % period
+        return top - (top - lower) * math.exp(-ph / (r * c)) if ph < rise else upper * math.exp(-(ph - rise) / (r * c))
+    outp = lambda tt: top if tt % period < rise else 0.0
+    w, h = 600, 330
+    body = _two_traces(w, h, 70, 500, 30, 100, 160, 130, span, cap, 0, 9, outp, 0, 9, BLUE, RED,
+                       "the capacitor", "the output", 0.5e-3, "worked from the kit's values, not measured")
+    body.append(text(70 + 250, h - 6, "time", size=10.5))
+    return frame(w, h, body)
+
+
+def oneshot_trace(ex):
+    """practice/timer-oneshot: the capture after the button: the output high for 1.1 R C, the capacitor climbing to two
+    thirds of the supply, then emptied at once; from the kit's values and the sheet's equation."""
+    parts = _parts_values()
+    vs, r, c = parts["bt-9v"]["value"], parts["r-47k"]["value"], parts["c-10u"]["value"]
+    tw = 1.1 * r * c
+    span = 1.0
+    t0 = 0.25 * span
+    cap = lambda tt: 0.0 if tt < t0 or tt > t0 + tw else vs * (1 - math.exp(-(tt - t0) / (r * c)))
+    outp = lambda tt: vs - 1.7 if t0 <= tt <= t0 + tw else 0.0
+    w, h = 600, 330
+    body = _two_traces(w, h, 70, 500, 30, 100, 160, 130, span, outp, 0, 9, cap, 0, 9, RED, BLUE,
+                       "the output", "the capacitor, up to two thirds", 0.1, "expected, from the kit's values, not measured")
+    x0 = 70 + 500 * t0 / span
+    body += [line(x0, 30, x0, 290, MUTED, 1, "3 3"), text(x0, 302, "the button", size=9.5, fill=MUTED), text(70 + 250, h - 6 + 20, "", size=1)]
+    return frame(w, h + 14, body)
+
+
+def tank_response(ex):
+    """practice/tank: channel 2 as a share of channel 1 against frequency, the peak at the resonance and its width at
+    71 % marked; worked from the kit's coil (with its wire), capacitor and R1."""
+    parts = _parts_values()
+    r1, l, wire, c = parts["r-1k"]["value"], parts["l-1m"]["value"], parts["l-1m"]["resistance"], parts["c-100n"]["value"]
+    def share(f):
+        w_ = 2j * math.pi * f
+        both = 1 / (1 / (wire + w_ * l) + w_ * c)
+        return abs(both / (r1 + both))
+    res = 1 / (2 * math.pi * math.sqrt(l * c))
+    lo, hi = res / 10, res * 10
+    w, h, left, top, pw, ph = 600, 290, 70, 30, 500, 200
+    X = lambda f: left + pw * math.log10(f / lo) / math.log10(hi / lo)
+    peak = max(share(res * (0.5 + k / 2000)) for k in range(2000))
+    Y = lambda s: top + ph * (1 - s / (peak * 1.1))
+    body = [line(left, top + ph, left + pw, top + ph), line(left, top, left, top + ph)]
+    pts = [(X(lo * (hi / lo) ** (k / 600)), Y(share(lo * (hi / lo) ** (k / 600)))) for k in range(601)]
+    body.append(path(pts, BLUE, 2.2))
+    for f in (lo, res, hi):
+        body += [line(X(f), top + ph, X(f), top + ph + 5), text(X(f), top + ph + 18, eng(f, "Hz", 2), size=9.5)]
+    body += [line(left, Y(peak / math.sqrt(2)), left + pw, Y(peak / math.sqrt(2)), MUTED, 1, "4 3"),
+             text(left + pw - 4, Y(peak / math.sqrt(2)) - 6, "71 % of the peak: the width", size=9.5, anchor="end", fill=MUTED),
+             text(X(res), Y(peak) - 8, "the resonance", size=10)]
+    body.append(text(left + pw / 2, h - 6, "frequency (a log scale)", size=10.5))
+    body.append(vertical(18, top + ph / 2, "channel 2 / channel 1"))
+    body.append(text(w / 2, 16, "worked from the kit's values, not measured", size=10, fill=MUTED))
+    return frame(w, h, body)
+
+
+def tank_ring(ex):
+    """practice/tank: channel 2 just after a rising edge of a square through R1: the coil and the capacitor ring at
+    their resonance and die away; worked by stepping the circuit's two equations from the kit's values."""
+    parts = _parts_values()
+    r1, l, wire, c = parts["r-1k"]["value"], parts["l-1m"]["value"], parts["l-1m"]["resistance"], parts["c-100n"]["value"]
+    res = 1 / (2 * math.pi * math.sqrt(l * c))
+    span = 8 / res
+    dt = span / 4000
+    vc, il, pts = 0.0, 0.0, []
+    for k in range(4001):
+        vin = 1.0
+        dv = ((vin - vc) / r1 - il) / c
+        di = (vc - wire * il) / l
+        vc += dv * dt; il += di * dt
+        pts.append((k * dt, vc))
+    vmax = max(abs(v) for _, v in pts) * 1.15
+    w, h, left, top, pw, ph = 600, 280, 50, 30, 520, 200
+    mid = top + ph / 2
+    body = [line(left, mid, left + pw, mid, RULE, 1), line(left, top, left, top + ph)]
+    body.append(path([(left + pw * tt / span, mid - v / vmax * ph / 2) for tt, v in pts], RED, 2))
+    body += [text(left + 6, top + 10, "channel 2, just after the edge", size=10, anchor="start", fill=RED),
+             text(left - 6, mid + 4, "0", size=9.5, anchor="end"),
+             text(left + pw / 2, h - 6, f"time: eight periods of the resonance, {eng(res, 'Hz', 2)}", size=10.5),
+             text(w / 2, 16, "the shape, worked from the kit's values, not measured", size=10, fill=MUTED)]
+    return frame(w, h, body)
+
+
 def chip_cutaway(ex):
     w, h = 600, 230
     body = [f'<rect x="150" y="50" width="300" height="130" rx="8" fill="#2b2b2b" stroke="{INK}" stroke-width="1.2"/>',
@@ -1858,7 +2033,9 @@ DRAWINGS.update({
     "cc-cv": cc_cv, "gain-waves": gain_waves, "coil-step": coil_step, "coil-step-trace": coil_step_trace,
     "converter-buck": converter_buck, "converter-boost": converter_boost, "rail-load": rail_load, "reverse-diode": reverse_diode,
     "comparator-levels": comparator_levels, "feedback-loop": feedback_loop, "attenuator": attenuator,
-    "rc-clock": rc_clock, "crystal-oscillator": crystal_oscillator, "timer-astable-wave": timer_astable_wave, "gate-count": gate_count, "ne555-block": ne555_block, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
+    "rc-clock": rc_clock, "crystal-oscillator": crystal_oscillator, "switch-trace": switch_trace, "rectifier-trace": rectifier_trace,
+    "opamp-trace": opamp_trace, "relaxation-trace": relaxation_trace, "oneshot-trace": oneshot_trace, "tank-response": tank_response,
+    "tank-ring": tank_ring, "timer-astable-wave": timer_astable_wave, "gate-count": gate_count, "ne555-block": ne555_block, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
 })
 
 

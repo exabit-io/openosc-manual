@@ -213,7 +213,7 @@ datasheets:
   # time/oscillator, read by the course senior, 2026-12-09.
   stm32h7b0:
     document: "STMicroelectronics, STM32H7B0xB Datasheet, DS13196 Rev 7, May 2022"
-    # url: the course senior read a local copy; the address it came from is to be added by the senior
+    url: https://www.st.com/resource/en/datasheet/stm32h7b0vb.pdf   # fetched and read by the course senior, 2026-12-09
     figures:
       plls:      {text: "three PLLs: one for system clock, two for kernel clocks", page: 16, condition: "the clock controller"}
       hse:       {text: "a 4 to 50 MHz crystal/ceramic resonator oscillator", page: 91, condition: "the high-speed external clock"}

@@ -84,4 +84,11 @@ figures:
   gate-count: {alt: "A square wave with a dashed box over part of it, the gate; dots mark each rising edge inside the box, the edges the counter counts."}
   ne555-block: {alt: "Our block drawing of the 555's inside: three equal resistors from VCC to GND, their two joints at two thirds and a third; two comparators, one taking THRES against two thirds and one TRIG against a third; both feed a latch, which RESET can clear; the latch drives the output stage to OUT and the discharge transistor to DISCH; CONT is the two-thirds joint."}
   crystal-oscillator: {alt: "An inverting amplifier inside the chip, its input at the pin XTAL1 and its output at the pin XTAL2; a crystal or resonator joins the two pins outside, and a capacitor, C1 and C2, goes from each pin to the common."}
+  switch-trace: {alt: "Two traces, expected: above, the generator's square wave; below, the collector, low while the square is high and high while it is low."}
+  rectifier-trace: {alt: "The shape, expected: a sine centred a little below zero, and over it the output, which follows each top less the diode's drop and then falls slowly until the next, the ripple."}
+  opamp-trace: {alt: "Two sines, expected, each on its own scale: the small input above and the output below, in step with it and taller."}
+  relaxation-trace: {alt: "Two traces, expected: above, the capacitor rising and falling between two levels; below, the output, high while the capacitor rises and low while it falls."}
+  oneshot-trace: {alt: "Two traces after the button, expected: the output high for one pulse, and the capacitor climbing along a curve to two thirds of the supply, then falling to zero as the pulse ends."}
+  tank-response: {alt: "Channel 2 as a share of channel 1 against frequency on a log scale: low far below and far above, rising to a peak at the resonance; a dashed line at 71 % of the peak marks the width."}
+  tank-ring: {alt: "Channel 2 just after a rising edge: a wave that swings at the resonance, each swing smaller, dying away within a few periods to a small steady level, the drop across the coil's wire."}
 
