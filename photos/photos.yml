@@ -177,15 +177,15 @@ inside-ma-strip:
   width: 62
   alt: >-
     Close view of the board near two jacks: a hooked metal tab at the left jack, a diagonal strip of bare
-    copper in a row of slots rising to the right toward a white fuse standing in a clip, and a flat metal
-    lug lying under the screw of the right jack.
+    copper in a row of slots rising to the right toward a white fuse standing in a clip, and the forked tab of
+    the right jack, a flat strip lying under its screw and soldered to a copper area.
   source: "the owner's photograph 4046, whole"
   cleared: "project lead, 2026-12-09: board and case only, no hand"
   marks:
     - {n: 1, at: [26.0, 47.0]}     # the hooked tab of the jack printed mAuA
     - {n: 2, at: [60.0, 24.0]}     # the strip of bare copper
     - {n: 3, at: [87.0, 33.0]}     # the lower clip of the standing fuse
-    - {n: 4, at: [63.0, 72.0]}     # the lug between the 10A jack and the lying fuse's right-hand clip
+    - {n: 4, at: [63.0, 72.0]}     # the 10A jack's own tab, soldered to the copper at the lying fuse's right-hand clip
 
 # ---- from the owner's second set (2026-12-09, white paper, the same instrument) ----
 inside-terminal-screws:
