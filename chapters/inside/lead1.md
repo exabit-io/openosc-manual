@@ -1,7 +1,6 @@
 {#! sources: board:inside (parts, processor: lead1_marks, lead1_where, lead1_count, lead1_not, lead1_agrees, lead1_measured); photograph 4086 (first set, read by the project lead); web:STMicroelectronics, STM32H7B0xB data sheet DS13196 Rev 7, Table 7 (pin/ball definition, LQFP100 column) and Table 127 (LQFP100 mechanical data: the leads 0.50 mm apart); board:inside (pins: the VSS leads; measured.ground_hole) !#}
 {% set cpu = board.inside.parts | selectattr("id", "equalto", "processor") | first %}
 {% set pins = board.inside.pins %}
-{#! open: figure request for photograph 4086 with the white dot, the dent and the can marked (lead editor, R27). The drawing below is ours; the photograph is not yet a figure. !#}
 The processor is the chip that runs the firmware. On our board it is the large square part on the display side, beside the
 display's connector. Its package has 100 leads. A lead is one of the metal legs that come out of a package, and it is the
 only place where a wire can touch the chip inside. The leads are numbered from 1 to 100 round the package. Lead 1 is the
@@ -20,6 +19,8 @@ clear on the photograph.
 {% for mark in cpu.lead1_marks +%}
 {{ loop.index }}. {{ mark[0] | upper }}{{ mark[1:] }}.
 {% endfor %}
+
+{{ photo("part-processor", "A photograph of the processor of one ZT-706S, board marked " ~ board.inside.board.revision ~ ". Mark 1 is beside the white dot printed on the board, mark 2 beside the small round dent in the package's face, both at the same corner; mark 3 is beside the can printed 25.000 MHZ, upside down in the picture; mark 4 is beside the larger, shallower round mark at the opposite corner, which is not the mark of lead 1.") }}
 
 The dot and the dent are on the same corner. The corner that has them is the one the count starts from.
 

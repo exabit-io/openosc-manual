@@ -345,6 +345,11 @@ part-processor:
     cable covers the lower left corner, and the edge of a metal shield shows at the right.
   source: "our photograph 4086, crop 0.28,0.25,0.585,0.72"
   cleared: "project lead, 2026-12-09: the board, its parts and the display's cable only"
+  marks:                           # measured on 4086 by the lead editor, in the crop's frame
+    - {n: 1, at: [94.5, 23.6]}     # just right of the white dot printed on the board, outside the marked corner
+    - {n: 2, at: [63.5, 37.0]}     # just left of the small round dent in the package's face at that corner
+    - {n: 3, at: [56.0, 11.3]}     # just right of the can printed 25.000 MHZ, beside the middle of the first row
+    - {n: 4, at: [24.5, 82.0]}     # just right of the larger, shallower round mark at the opposite corner: not lead 1
 part-crystal-chip:
   file: inside/part-crystal-chip.jpg
   board: zt706s

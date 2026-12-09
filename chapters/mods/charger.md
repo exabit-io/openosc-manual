@@ -1,5 +1,4 @@
 {#! sources: wiki:Mod-Battery-Charger (the project's page, which calls itself work in progress); wiki:Hardware-Mods; board:inside (charger: marking 4086B, where, photograph 4031; ZT-706S only); src:include/openosc/power/battery.hpp:30-31 (FullMv 4200, TopMv 4120); web:Micro One (Nanjing Micro One Electronics), the list of its Li-ion charger parts, https://www.microne.com.cn/en/li-ion-battery-charger, read 2026-12-09 by editor-4 (ME4086A at 4.2 V; no ME4086B) !#}
-{#! open: photograph 4031, the battery side with the part marked 4086B and the part marked 4R7 beside it, for the place of the charger on our board (lead editor, R27). !#}
 We have not made this change on any instrument, and we have not measured a charger on any board. What follows is the
 project's own page on the change, in our words, and what the page leaves open.
 
@@ -29,6 +28,8 @@ voltage of 4.35 V, and the ME4086ASPG (ME4086A), with 4.20 V. It lists both in t
 names the maker's data sheet for the pins. The 4.20 V part is the one the page proposes in place of the 4.35 V part. The maker's own list of its charger parts, as we read it on 9 December 2026, names the ME4086A at 4.2 V and no ME4086B: which part is fitted, and what it charges to, is settled on the board and not by the list.
 
 {% if board.inside is defined %}
+{{ photo("part-charger", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", battery side, near the cell: the part printed 4086B and 2503, with eight leads, four on each long side. Beside it are a coil printed 4R7 and parts printed SS34, A5SHB, A2SHB and S4.") }}
+
 On our board the charger is the part marked 4086B. It sits to the left of the cell, above the part marked 4R7. We read only the
 marking. The marking does not tell us which of the two versions it is, or whether it is either of them. The page says that the
 fitted part is to be confirmed on the board, and that is still the case. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }} says how a reader finds out what their board
