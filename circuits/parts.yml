@@ -8,6 +8,7 @@
 # (`carrier`), the resistance of a coil's wire, in ohms (`resistance`: small coils of an assortment have about
 # 10 to 30 Ω). `polar: true` marks a capacitor with a plus side.
 parts:
+  r-100:   {kind: resistor, value: 1.0e+2, text: "100 Ω", name: "Resistor 100 Ω, 1/4 W", buy: resistors}
   r-1k:    {kind: resistor, value: 1.0e+3, text: "1 kΩ", name: "Resistor 1 kΩ, 1/4 W", buy: resistors}
   r-4k7:   {kind: resistor, value: 4.7e+3, text: "4.7 kΩ", name: "Resistor 4.7 kΩ, 1/4 W", buy: resistors}
   r-10k:   {kind: resistor, value: 1.0e+4, text: "10 kΩ", name: "Resistor 10 kΩ, 1/4 W", buy: resistors}

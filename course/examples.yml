@@ -45,3 +45,15 @@ examples:
   # Illustrations, said so in the questions: six AA cells of a nominal 1.5 V each; a 25 MHz crystal of 20 ppm.
   q-cells:      {kind: cells, count: 6, each: 1.5}
   q-ppm:        {kind: ppm, frequency: 2.5e+7, ppm: 20}
+
+  # Edition B (BRIEFS-B.md): the rest of Electricity, Working a circuit out, Signals.
+  series-1k-10k:   {kind: series2, parts: {V: bt-9v, R1: r-1k, R2: r-10k}}
+  parallel-1k-10k: {kind: parallel2, parts: {V: bt-9v, R1: r-1k, R2: r-10k}}
+  joint-3:         {kind: joint3, parts: {V: bt-9v, R1: r-1k, R2: r-10k, R3: r-10k}}
+  loaded-divider:  {kind: loaded_divider, parts: {V: bt-9v, R1: r-10k, R2: r-10k}, loads: {10k: 1.0e+4, 100k: 1.0e+5, 1m: 1.0e+6}}
+  source-load:     {kind: source_load, parts: {V: bt-9v, Rs: r-1k}, loads: {1k: 1.0e+3, 10k: 1.0e+4, 100k: 1.0e+5}}
+  heat-1k:         {kind: resistor_power, parts: {V: bt-9v, R: r-1k}, rating: 0.25}
+  heat-100:        {kind: resistor_power, parts: {V: bt-9v, R: r-100}, rating: 0.25}
+  # Illustrations, said so where printed: a sine of 1 V peak at 1 kHz, and a square from 0 V to 1 V at a 25 % duty.
+  wave-sine:       {kind: wave, peak: 1.0, frequency: 1.0e+3}
+  wave-square:     {kind: wave, peak: 1.0, duty: 0.25, frequency: 1.0e+3}

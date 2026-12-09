@@ -72,7 +72,8 @@ def resistor_power(v, entry):
     current = v["V"] / v["R"]
     power = v["V"] * current
     return {"volts": eng(v["V"], "V"), "ohms": eng(v["R"], "Ω"), "current": eng(current, "A"), "power": eng(power, "W"),
-            "rating": eng(entry["rating"], "W"), "share": percent(power / entry["rating"])}
+            "rating": eng(entry["rating"], "W"), "share": percent(power / entry["rating"]),
+            "times": f"{power / entry['rating']:.1f}"}
 
 
 def cells(v, entry):
@@ -102,8 +103,68 @@ def code4(v, entry):
     return {"code": code, "digits": code[:3], "zeros": code[3], "value": eng(value, unit), "raw": f"{value} Ω"}
 
 
+def series2(v, entry):
+    """Two resistors in series across a source: the total, the one current, the voltage across each."""
+    total = v["R1"] + v["R2"]
+    i = v["V"] / total
+    return {"volts": eng(v["V"], "V"), "r1": eng(v["R1"], "Ω"), "r2": eng(v["R2"], "Ω"), "total": eng(total, "Ω"),
+            "current": eng(i, "A"), "v1": eng(i * v["R1"], "V"), "v2": eng(i * v["R2"], "V"),
+            "share1": percent(v["R1"] / total), "share2": percent(v["R2"] / total)}
+
+
+def parallel2(v, entry):
+    """Two resistors in parallel across a source: the combined resistance and the current in each branch."""
+    total = v["R1"] * v["R2"] / (v["R1"] + v["R2"])
+    return {"volts": eng(v["V"], "V"), "r1": eng(v["R1"], "Ω"), "r2": eng(v["R2"], "Ω"), "total": eng(total, "Ω"),
+            "i1": eng(v["V"] / v["R1"], "A"), "i2": eng(v["V"] / v["R2"], "A"), "current": eng(v["V"] / total, "A")}
+
+
+def joint3(v, entry):
+    """A source through R1 into a joint, and two branches R2 and R3 from the joint to minus."""
+    branches = v["R2"] * v["R3"] / (v["R2"] + v["R3"])
+    i_in = v["V"] / (v["R1"] + branches)
+    v_joint = i_in * branches
+    return {"volts": eng(v["V"], "V"), "i_in": eng(i_in, "A"), "v_joint": eng(v_joint, "V"),
+            "v_r1": eng(i_in * v["R1"], "V"), "i_a": eng(v_joint / v["R2"], "A"), "i_b": eng(v_joint / v["R3"], "A")}
+
+
+def loaded_divider(v, entry):
+    """Two resistors as a divider, its output unloaded and with loads; the one source and one resistance it acts as."""
+    r1, r2 = v["R1"], v["R2"]
+    vth, rth = v["V"] * r2 / (r1 + r2), r1 * r2 / (r1 + r2)
+    out = {"unloaded": eng(vth, "V"), "thevenin_v": eng(vth, "V"), "thevenin_r": eng(rth, "Ω")}
+    for name, load in entry["loads"].items():
+        out[f"loaded_{name}"] = eng(vth * load / (rth + load), "V")
+    return out
+
+
+def source_load(v, entry):
+    """A source with a resistance of its own (Rs) and a load: the voltage the load gets, and the drop inside."""
+    out = {"open": eng(v["V"], "V"), "rs": eng(v["Rs"], "Ω")}
+    for name, load in entry["loads"].items():
+        i = v["V"] / (v["Rs"] + load)
+        out[f"v_{name}"] = eng(i * load, "V")
+        out[f"i_{name}"] = eng(i, "A")
+        out[f"drop_{name}"] = eng(i * v["Rs"], "V")
+    return out
+
+
+def wave(v, entry):
+    """A wave's numbers worked from its peak: a sine's RMS and a square's average at a duty."""
+    peak = entry["peak"]
+    if "duty" in entry:  # a square from 0 V up to its peak, at a duty
+        out = {"high": eng(peak, "V"), "peak_to_peak": eng(peak, "V"), "duty": percent(entry["duty"]),
+               "average": eng(peak * entry["duty"], "V")}
+    else:  # a sine centred on 0 V
+        out = {"peak": eng(peak, "V"), "peak_to_peak": eng(2 * peak, "V"), "rms": eng(peak / 2 ** 0.5, "V")}
+    if "frequency" in entry:
+        out.update({"frequency": eng(entry["frequency"], "Hz"), "period": eng(1 / entry["frequency"], "s")})
+    return out
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
-         "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4}
+         "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
+         "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave}
 
 
 def load(parts):
