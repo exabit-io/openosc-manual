@@ -426,6 +426,10 @@ parts:
             title: How the parts work together
             brief: "A block diagram of our own, built by a tool from the firmware's source and the wiki, each line with its source (R28). Then what can be traced on the photographs: the meter's current path and the cell and charger. One sentence: a full schematic needs measurements and is not in this edition."
             sources: [board:inside, src:include/openosc/board/zt706s.hpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices]
+          - id: traced
+            title: What can be followed on the photographs
+            brief: "The joints followed by eye on photographs of one board (board.inside.traced): the meter's current path at the jack end, with the two pictures, which fuse is which as far as the photographs show, and what was not followed. Traced, not measured (R28)."
+            sources: [board:inside]
 
   - title: When something goes wrong
     chapters:

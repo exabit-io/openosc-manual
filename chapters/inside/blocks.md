@@ -1,8 +1,9 @@
 {#! sources: board:inside; src:include/openosc/board/zt706s.hpp; src:include/openosc/board/capabilities.hpp; src:include/openosc/settings/run_mode.hpp; src:boards/zt706s.json; src:platformio.ini; src:src/platform/control_latch.cpp; src:src/platform/power.cpp; src:src/acquisition/frontend.cpp; src:include/openosc/acquisition/frontend.hpp; src:src/acquisition/capture.cpp; src:src/acquisition/adc_clock.cpp; src:src/acquisition/trigger_gate.cpp; src:src/measurement/dmm/uart_dma.cpp; src:include/openosc/measurement/dmm/meter_commands.hpp; src:src/generator/module_output.cpp; src:include/openosc/generator/control_bits.hpp; src:docs/AWG.md; src:src/display/panel.cpp; src:src/platform/input.cpp; src:src/storage/spi_bus.cpp; src:src/storage/nor_probe.cpp; src:src/ui/settings/information.cpp; src:src/recovery/screens.cpp; src:src/platform/battery_monitor.cpp; src:src/usb/pcd_init.cpp; wiki:Mod-FPGA-and-Fast-ADC; wiki:Mod-Larger-NOR-Flash; wiki:Supported-Devices !#}
 This section is about how the parts are joined. It has two kinds of answer, and it keeps them apart. One is what the
-firmware's source says the processor is connected to. The other is a few joints that could be followed by eye on
-photographs of the board. It is not a schematic. A full schematic needs measurements on the board, and it is not in
-this edition. Everything here about the board's wiring is about {{ board.inside.seen }}, whose main board is marked
+firmware's source says the processor is connected to: this section. The other is a few joints that could be followed by
+eye on photographs of the board: {{ ref("inside/traced", "What can be followed on the photographs") }}. Neither is a
+schematic. A full schematic needs measurements on the board, and it is not in
+this edition. Everything here about the board's wiring is about {{ board.inside.seen }}, whose board is marked
 {{ board.inside.board.revision }}. Another unit, or another board revision, may differ.
 
 Nothing in this part asks you to take measurements. Nothing here is a reason to open the instrument, and none of it
@@ -78,36 +79,3 @@ Only one marking on the board is named by a source:
 DTM0660. The ADC's name, MXT2088, comes from the firmware and the wiki, and nobody has seen it on the board. For every
 other marking, {{ ref("inside/parts", "What is on the board") }} says "not established" unless a source says what the part
 is.
-
-### What can be followed on the photographs
-
-These joints were {{ board.inside.traced.how }}. A copper area that looks joined may not be joined, and a joint that looks
-sound may not carry current: no one checked any of them with a meter. Left and right are as seen with the battery side up
-and the jacks at the bottom. Three joints could be followed:
-
-- The 10A jack: {{ board.inside.traced.a_jack_to_fuse }}.
-- The fuse along the bottom edge: {{ board.inside.traced.fuse_to_bare_wire }}.
-- The mAuA jack: {{ board.inside.traced.ma_jack_to_fuse }}.
-
-{{ photo("inside-jack-end-wire", "Traced on photographs of one board, not measured: the jack end of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", seen from the battery side. Numbers 1 to 5 are explained below the picture.") }}
-
-In this picture, mark 1 is the printed word COM. Mark 2 is the bare wire. Mark 3 is the copper under the left-hand clip of
-the fuse, where the wire is soldered. Mark 4 is the fuse that lies along the bottom edge. Mark 5 is the copper under its
-right-hand clip.
-
-{{ photo("inside-ma-strip", "Traced on photographs of one board, not measured: the same board near the mAuA and 10A jacks. Numbers 1 to 4 are explained below the picture.") }}
-
-In this picture, mark 1 is the hooked tab of the jack marked mAuA. Mark 2 is the strip of bare copper in a row of slots.
-Mark 3 is the lower clip of the fuse that stands at the right edge. Mark 4 is the metal lug that runs from the screw of
-the 10A jack to the copper under the right-hand clip of the fuse that lies along the bottom edge.
-
-Read from these photographs, the fuse that lies along the bottom edge is the one marked
-{{ board.inside.fuses.a_jack.marking }}, and the one that stands at the right edge is marked
-{{ board.inside.fuses.ma_jack.marking }}. The owner has not confirmed which fuse is which, and
-{{ ref("opening/fuse", "Replace a fuse") }} does not depend on it.
-
-What was not followed, and so is in neither the drawing nor the list above:
-
-{% for item in board.inside.traced.not_followed +%}
-- {{ item }}
-{% endfor %}
