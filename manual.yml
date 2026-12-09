@@ -390,12 +390,13 @@ parts:
   # Our teardown of one ZT-706S (board V2.7), December 2026: board.inside in boards/zt706s.yml. The editors' rules for
   # this part, in short: the cell comes out first, a part is what is printed on it, a drawing says how far it was
   # traced, and the reader does the work while we say how. The ZT-703S has no board.inside: its edition prints none of
-  # this part.
+  # this part except the chapter Modifying the hardware, whose sections that rest on the firmware and the project's
+  # pages alone print for both boards (the project lead's ruling, 2026-12-09); those that rest on our board are ZT-706S only.
   - title: Inside the instrument
-    boards: [zt706s]
     chapters:
       - id: opening
         title: Opening the case
+        boards: [zt706s]
         sections:
           - id: before
             title: Before you open it
@@ -435,6 +436,7 @@ parts:
             sources: [board:inside]
       - id: inside
         title: What is inside
+        boards: [zt706s]
         sections:
           - id: parts
             title: What is on the board
@@ -469,10 +471,12 @@ parts:
             brief: "The module is loaded alone, by its own USB socket, before any wire is soldered: the release file for its chip, BOOT and RESET, the command; the README and the wiki disagree on the esptool version, and both are given. The default password. Never the module's own USB socket while it is wired to the instrument."
             sources: [wiki:Mod-ESP32-C3-Wireless-Module, src:src/esp32/README.md, src:src/esp32/partitions.csv]
           - id: wireless-holes
+            boards: [zt706s]
             title: The four holes for the module
             brief: "Where the holes are on our board (a picture of 4167 with marks), the print in two boxes that are not paired, which hole is which (board.inside.measured.ground_hole, else the printed order as print and not checked), what VIN carries (holes_v_on and holes_v_off, else the sources' figures side by side as disagreeing), and how the reader measures their own (opening/live)."
             sources: [board:inside, wiki:Mod-ESP32-C3-Wireless-Module, src:src/esp32/README.md, src:include/openosc/power/battery.hpp]
           - id: wireless-fit
+            boards: [zt706s]
             title: Solder the module in, and check it
             brief: "The cell out before the iron is switched on, and why. Try the module in place with the back on before any solder. The four joints for the ESP32-S3 and for the ESP32-C3. A bridge between VIN and GND, checked on ohms before the cell goes in. Insulation. The first switch-on, Power, and what each status means."
             sources: [board:inside, wiki:Mod-ESP32-C3-Wireless-Module, wiki:Hardware-Mods, src:src/esp32/README.md, src:src/application/companion/menu.cpp, locales/en.json]
