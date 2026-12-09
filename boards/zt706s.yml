@@ -321,6 +321,8 @@ inside:
   # could not be read whole is under `not_read`, never guessed.
   parts:
     - id: processor
+      does: "runs the firmware: it drives the display, reads the keys, the converter and the cell's voltage, sends the control word that sets the relays, and talks to the meter chip and to the generator over two serial links"
+      does_from: "the firmware; the leads table, inside.pins"
       marking: null                              # the top of the package is blank
       # Leads on all four sides. 25 were counted on the top and 25 on the bottom (4086); the other two sides
       # are partly under the display's flat cable. "100 leads" is the firmware's variant (vbt6), not a count.
@@ -349,8 +351,11 @@ inside:
       lead1_not: "a larger, shallower round mark in the face of the package at the opposite corner"
       lead1_agrees: "the can marked 25.000 MHZ lies beside the middle of that first row, where the data sheet has the crystal's leads, 12 and 13"
       lead1_measured: false                      # no lead was tied to a pad or a hole with a meter
-    - {id: crystal-25, marking: "25.000 MHZ", side: display, where: "a small metal can beside the large square part with no marking", what: "a crystal for 25 MHz", known_from: "its shape and its marking", photo: 4086}
+    - {id: crystal-25, leads: "a small metal can on four pads", marking: "25.000 MHZ", side: display, where: "a small metal can beside the large square part with no marking", what: "a crystal for 25 MHz", known_from: "its shape and its marking", photo: 4086, does: "the processor's clock: the firmware counts on a 25 MHz crystal at the processor's oscillator leads, 12 and 13 by ST's table", does_from: "platformio.ini:21 and src/platform/clocks.cpp:24, 28; that this can is joined to those leads is not traced"}
     - id: meter-chip
+      does: "measures for the multimeter: the firmware reads its results over a serial link at 9600 baud and switches its supply on for the meter and off for the oscilloscope"
+      does_from: "src/measurement/dmm/uart_dma.cpp:42 and src/acquisition/frontend.cpp:132, 139; that this part is joined to those leads is not traced"
+      leads: "a flat square body with leads on all four sides, not counted"
       marking: "DTM0660L"
       also: "a maker's logo, V271 and RP52W.B"
       side: battery
@@ -360,11 +365,14 @@ inside:
       known_from: "the firmware's source names the meter's controller DTM0660; this part is marked DTM0660L, and the source does not mention the last letter"
       photo: 4029
     # The can carries the figure alone, no unit: the text does not add one.
-    - {id: crystal-4, marking: "4.000", side: battery, where: "a metal can above the part marked DTM0660L", what: "a crystal", known_from: "its shape and its marking", photo: 4029}
-    - {id: rs3112a, marking: "RS3112A", also: "S686310", side: battery, where: "left of the metal can marked 4.000", photo: 4029}
-    - {id: he24c02, marking: "HE24C02", also: "Y401P", side: battery, where: "above the part marked RS3112A, beside the black screw at the left edge", photo: 4029}
-    - {id: relay, marking: "OMRON G6KU-2F-Y 2.4 VDC", side: battery, where: "between the VΩHz jack and the cell holder", what: "a relay", known_from: "its marking: a maker's name and type", photo: 4028}
+    - {id: crystal-4, leads: "a metal can with two leads", marking: "4.000", side: battery, where: "a metal can above the part marked DTM0660L", what: "a crystal", known_from: "its shape and its marking", photo: 4029}
+    - {id: rs3112a, leads: "eight, four on each long side", marking: "RS3112A", also: "S686310", side: battery, where: "left of the metal can marked 4.000", photo: 4029}
+    - {id: he24c02, leads: "eight, four on each long side", marking: "HE24C02", also: "Y401P", side: battery, where: "above the part marked RS3112A, beside the black screw at the left edge", photo: 4029}
+    - {id: relay, leads: "a rectangular body with pins along its long edges, not counted", marking: "OMRON G6KU-2F-Y 2.4 VDC", side: battery, where: "between the VΩHz jack and the cell holder", what: "a relay", known_from: "its marking: a maker's name and type", photo: 4028, does: "not stated by the firmware: relays are heard to click as the function and the range change, and the firmware sets the range and the function through its control word", does_from: "our note of 2026-12-09 (observed, relays heard clicking while modes change); src/acquisition/frontend.cpp:85-88; which bit, if any, drives this relay is not traced"}
     - id: charger
+      does: "charges the cell from the USB socket: the firmware reads two lines, whether outside power is there and whether the charge has ended"
+      does_from: "include/openosc/power/battery.hpp:62 and src/platform/battery_monitor.cpp:13-14; that this part drives those lines is not traced"
+      leads: "eight, four on each long side"
       marking: "4086B"                           # 8 leads
       also: "a maker's logo and 2503"
       side: battery
@@ -380,25 +388,25 @@ inside:
       # the same wiki page: "The battery indicator already counts 4.20 V as 100 %"
       wiki_indicator_full: "4.20 V"
       photo: 4031
-    - {id: 4r7, marking: "4R7", side: battery, where: "below the part marked 4086B, below the part marked VPT 85BB-02A, and near the USB socket", count: 3, what: "a coil; 4R7 is the usual code for 4.7 µH", known_from: "its shape and its marking", photo: 4031}
-    - {id: ss34, marking: "SS34", side: battery, where: "above and to the left of the part marked 4086B", photo: 4031}
-    - {id: s4, marking: "S4", side: battery, where: "two beside the black screw at the left edge, three beside the part marked VPT 85BB-02A", count: 5, photo: 4031}
-    - {id: s4-display, marking: "S4", side: display, where: "beside the parts marked 226 and 220", count: 2, photo: 4085}
+    - {id: 4r7, leads: "a square body with two terminals", marking: "4R7", side: battery, where: "below the part marked 4086B, below the part marked VPT 85BB-02A, and near the USB socket", count: 3, what: "a coil; 4R7 is the usual code for 4.7 µH", known_from: "its shape and its marking", photo: 4031}
+    - {id: ss34, leads: "two terminals, a flat body with a stripe at one end", marking: "SS34", side: battery, where: "above and to the left of the part marked 4086B", photo: 4031}
+    - {id: s4, leads: "two terminals, a flat body with a stripe at one end", marking: "S4", side: battery, where: "two beside the black screw at the left edge, three beside the part marked VPT 85BB-02A", count: 5, photo: 4031}
+    - {id: s4-display, leads: "two terminals, a flat body", marking: "S4", side: display, where: "beside the parts marked 226 and 220", count: 2, photo: 4085}
     # 220 on a square part with a round core: a coil's value code, like 4R7. 226 is not a value a coil of
     # this size has, so that part stays not established.
-    - {id: "220", marking: "220", side: display, where: "bottom middle, near the pad marked NRST", what: "a coil; 220 is the usual code for 22 µH", known_from: "its shape and its marking", photo: 4089}
+    - {id: "220", leads: "a square body with two terminals", marking: "220", side: display, where: "bottom middle, near the pad marked NRST", what: "a coil; 220 is the usual code for 22 µH", known_from: "its shape and its marking", photo: 4089}
     - {id: "226", marking: "226", side: display, where: "below the display's connector", photo: 4085}
-    - {id: a2shb, marking: "A2SHB", side: battery, where: "one left of the part marked 4086B, two right of the part marked R050", count: 3, more: "one more, above the part marked 431, was read as A2SH with its last letter not seen", photo: 4030}
-    - {id: a5shb, marking: "A5SHB", side: battery, where: "three left of the part marked 4086B, one right of the part marked R050, printed the other way up", count: 4, more: "a fifth part beside them carries a marking that was read only in part", photo: 4030}
-    - {id: "431", marking: "431", side: battery, where: "above and to the right of the part marked 4086B", photo: 4031}
-    - {id: y1, marking: "Y1", side: battery, where: "one above the buzzer, and at least two near the VΩHz jack", more: "the group near the VΩHz jack was not counted to the end", photo: 4044}
-    - {id: y2, marking: "Y2", side: battery, where: "near the VΩHz jack, above and to the left of it", count: 2, photo: 4186}
+    - {id: a2shb, leads: "three, a small flat body", marking: "A2SHB", side: battery, where: "one left of the part marked 4086B, two right of the part marked R050", count: 3, more: "one more, above the part marked 431, was read as A2SH with its last letter not seen", photo: 4030}
+    - {id: a5shb, leads: "three, a small flat body", marking: "A5SHB", side: battery, where: "three left of the part marked 4086B, one right of the part marked R050, printed the other way up", count: 4, more: "a fifth part beside them carries a marking that was read only in part", photo: 4030}
+    - {id: "431", leads: "three, a small flat body", marking: "431", side: battery, where: "above and to the right of the part marked 4086B", photo: 4031}
+    - {id: y1, leads: "three, a small flat body", marking: "Y1", side: battery, where: "one above the buzzer, and at least two near the VΩHz jack", more: "the group near the VΩHz jack was not counted to the end", photo: 4044}
+    - {id: y2, leads: "three, a small flat body", marking: "Y2", side: battery, where: "near the VΩHz jack, above and to the left of it", count: 2, photo: 4186}
     - {id: 6v8c, marking: "6V8C", leads: "two terminals, a flat dark body", side: battery, where: "at the bottom edge of the board, below and between the VΩHz and COM jacks", photo: 4192}
-    - {id: dk-06l, marking: "DK-06L", side: battery, where: "right of the cell, left of the 8-lead part that sits left of VPT 85BB-02A", photo: 4211}
+    - {id: dk-06l, leads: "three, a small flat body", marking: "DK-06L", side: battery, where: "right of the cell, left of the 8-lead part that sits left of VPT 85BB-02A", photo: 4211}
     - {id: b628, marking: "B628", leads: "six", side: battery, where: "beside the part marked 4R7 that is below VPT 85BB-02A", photo: 4211}
     - {id: sl6tj, marking: "SL6TJ", leads: "six", side: battery, where: "at the top right corner of the board, beside the unmarked 8-lead part", count: 2, photo: 4206}
-    - {id: a2shb-display, marking: "A2SHB", side: display, where: "lower right, beside the shield", photo: 4160}
-    - {id: buzzer, marking: null, side: battery, where: "right of the cell, above the fuse that stands at the right edge; round and black, with a + printed on the board beside it", also: "embossed letters round its rim, not read whole", what: "a buzzer", known_from: "its shape", photo: 4044}
+    - {id: a2shb-display, leads: "three, a small flat body", marking: "A2SHB", side: display, where: "lower right, beside the shield", photo: 4160}
+    - {id: buzzer, leads: "round, two terminals", marking: null, side: battery, where: "right of the cell, above the fuse that stands at the right edge; round and black, with a + printed on the board beside it", also: "embossed letters round its rim, not read whole", what: "a buzzer", known_from: "its shape", photo: 4044}
     - {id: vpt, marking: "VPT 85BB-02A", also: "2545L", leads: "six, three on each side", side: battery, where: "right of the cell, at the edge of the board", photo: 4043}
     - id: chip-by-tx-rx
       marking: "AG32VF303KCU6"
@@ -407,9 +415,9 @@ inside:
       side: display
       where: "beside a small metal can marked 8.000 MHZ and four pads marked NRST, BOOT, TX and RX"
       photo: 4089
-    - {id: crystal-8, marking: "8.000 MHZ", side: display, where: "a small metal can beside the part marked AG32VF303KCU6", what: "a crystal for 8 MHz", known_from: "its shape and its marking", photo: 4089}
-    - {id: networks, marking: "202, 102 and 0", side: display, where: "six small parts with four terminals on each long side, in two rows below the part marked AG32VF303KCU6", count: 6, what: "resistor networks; 202 is the usual code for 2 kΩ, 102 for 1 kΩ, and 0 for a plain link", known_from: "their shape and their marking", photo: 4089}
-    - {id: display-cable, marking: "XX035009SBI0 V2", side: display, where: "on the display's flat cable", photo: 4096}
+    - {id: crystal-8, leads: "a small metal can with two leads", marking: "8.000 MHZ", side: display, where: "a small metal can beside the part marked AG32VF303KCU6", what: "a crystal for 8 MHz", known_from: "its shape and its marking", photo: 4089}
+    - {id: networks, leads: "four terminals on each long side", marking: "202, 102 and 0", side: display, where: "six small parts with four terminals on each long side, in two rows below the part marked AG32VF303KCU6", count: 6, what: "resistor networks; 202 is the usual code for 2 kΩ, 102 for 1 kΩ, and 0 for a plain link", known_from: "their shape and their marking", photo: 4089}
+    - {id: display-cable, leads: "a flexible flat cable", marking: "XX035009SBI0 V2", side: display, where: "on the display's flat cable", photo: 4096, does: "carries the picture from the processor's display controller to the display", does_from: "src/display/panel.cpp:28-32 (the display's leads); the cable is seen on our photographs"}
   not_read:                                      # a marking is there and could not be read whole on any photograph
     - {leads: 8, side: battery, where: "left of the part marked VPT 85BB-02A", read: "a first character that is not clear, then C122U31, over 2433TC and WA591, with a maker's logo (a circle with a cross)", photo: 4211}
     - {leads: 6, side: battery, where: "left of that 8-lead part", photo: 4042}
@@ -438,6 +446,15 @@ inside:
   named_by_wiki_not_seen: ["MXT2088", "a 16 MiB SPI NOR flash chip"]
   # What could be followed by eye on the photographs 4046, 4047 and 4077, and more exactly on 4167 and 4192
   # to 4196 of the second set, with the screws out (senior editor, checked by the lead editor). A drawing shows these and nothing else (R28).
+  # The connectors and the cell holder, from editor-3's bill-of-materials rows (job 8): by their form (R25b names a
+  # socket, a connector and a holder as what they are). "print" is what the board has printed beside them.
+  connectors:
+    - {id: usb-c, side: battery, look: "a USB-C socket with a metal shell", where: "at the top left edge", photo: 4167}
+    - {id: usb-socket-2, side: battery, look: "a rectangular metal socket", where: "below the USB-C socket", what_known: false, photo: 4167}
+    - {id: gen-tabs, side: battery, look: "two ring-shaped tabs", where: "at the left edge, one above the other", what_known: false, photo: 4167}
+    - {id: jack-tabs, side: battery, look: "four fork-shaped tabs, one under the screw of each meter jack", where: "along the bottom edge", print: "VΩHz, COM, mAuA and 10A beside them", photo: 4167}
+    - {id: display-connector, side: display, look: "a cream connector for the display's flat cable, with a dark bar along its top", where: "below the processor", print: "1 at one end, 54 at the other", photo: 4097}
+    - {id: cell-holder, side: battery, look: "a plastic holder with a metal spring at the end toward the meter jacks", where: "along the battery side, between the top and the meter jacks", photo: 4169}
   traced:
     how: "traced by eye on photographs of one board; nothing was measured"
     a_jack_to_fuse: "the 10A jack's own tab, the fork that lies under its screw, is soldered to the copper under the right-hand clip of the fuse that lies along the bottom edge"
