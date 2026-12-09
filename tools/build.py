@@ -36,6 +36,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blocks  # noqa: E402
+import package  # noqa: E402
 import circuits  # noqa: E402
 import edition as editions  # noqa: E402
 import front  # noqa: E402
@@ -275,7 +276,7 @@ class Book:
             "year": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).year,
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
             "place": self.place, "front": self.front, "photo": self.photo,
-            "blocks": self.blocks, "blocks_table": self.blocks_table,
+            "blocks": self.blocks, "blocks_table": self.blocks_table, "package": self.package,
             "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite, "the_book": self.book,
             # How many circuits there are to build: one per section (the serial section has three drawings).
             "circuit_count": len({entry.get("section", name) for name, entry in self.circuits.items()
@@ -394,6 +395,14 @@ class Book:
         blocks.check(diagram, openosc.root(), openosc.wiki())
         drawing = described(blocks.svg(self.board), blocks.alt(self.board))
         caption = caption.replace("{files}", ", ".join(blocks.source_files(diagram)))
+        return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
+                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+
+    def package(self, caption):
+        """Our own drawing of the processor's package, to find lead 1 and count the leads (tools/package.py), from
+        the lead 1 marks of the part `processor` and the can `crystal-25` in the board file. Only for a board with
+        those marks: {% if board.inside is defined %}."""
+        drawing = described(package.svg(self.board), package.alt(self.board))
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
                 f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
 
