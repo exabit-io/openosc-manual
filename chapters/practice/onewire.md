@@ -31,7 +31,7 @@ first, and run the instrument on its battery, with its USB cable out, for every 
    until it has cooled. The sensor is the wrong way round.
 3. Put **R1** between the row of the data leg and the 5V row.
 4. Plug the board back into the computer, and set the Serial Monitor to {{ c.monitor_baud }} baud. It prints a
-   temperature. The text "No sensor found" means the wiring is wrong.
+   temperature. The text "No sensor found" means the sensor did not answer the first reset: check the wiring.
 5. Unplug the board from the computer, as in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 6. Clip the channel 1 probe to the data row, and its ground clip to the GND pin.
 7. Connect the USB power bank to the board with its cable. The sketch runs from the bank.
@@ -62,12 +62,13 @@ first, and run the instrument on its battery, with its USB cable out, for every 
 
 **When it goes wrong.**
 
-- **"No sensor found. Check the wiring." in the Serial Monitor.** The first reset got no answer, or the sensor stopped
-  answering between the conversion and the read. Before you touch a leg or R1, disconnect every supply the drawing shows, as in
+- **"No sensor found. Check the wiring." in the Serial Monitor.** The library's reset found no answer on the data wire. A wire
+  held low, a leg against the ground row, or a sensor that stops answering before the read all give this message. Before you
+  touch a leg or R1, disconnect every supply the drawing shows, as in
   {{ ref("practice/building#safe", "Stay safe while you build") }}. Then check the legs against the drawing and R1.
-- **"Read error" in the Serial Monitor.** The check byte failed, which points to a loose leg or a missing R1. If every byte is
-  zero, the data wire is held low, as with a short to ground: disconnect the supplies as above, and check that the data row is
-  not joined to the ground row.
+- **"Read error" in the Serial Monitor.** The check byte failed, which points to a loose leg or a missing R1. Nine zero bytes
+  after the sensor has answered give this message too. A data wire held low gives "No sensor found" instead. Disconnect the
+  supplies as above, then check the legs and R1.
 - **No rows in the decoder.** The data wire is not on channel 1, or the reset is not on the screen. Check the
   pretrigger.
 

@@ -72,8 +72,8 @@ stay visible. A 9-bit value shows three hex digits. A character too narrow for a
 - **Every byte is wrong.** The speed or the format does not match. Try {{ says("Detect baud") }}.
 - **Everything is inverted.** Set {{ says("Idle level") }} to {{ says("Low (inverted)") }}.
 - **Nothing at all.** Check the line row. The threshold, the voltage that separates low from high, starts
-  at 1.65 V. If your signal never crosses it, change the threshold row in the decoder panel, labelled
-  {{ says("RX thr CH1") }} for channel 1.
+  at 1.65 V. If your signal never crosses it, change the threshold row in the decoder panel. It is on the
+  second page: press {{ key("↓") }} at the foot of the first page, and look for the row labelled {{ says("RX thr CH1") }} for channel 1.
 
 ::: {.callout .try}
 Make your board send the same word over and over, stop on it with {{ key("HOLD") }}, open the details

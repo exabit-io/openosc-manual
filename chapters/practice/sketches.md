@@ -23,7 +23,7 @@ does not show their signals, and the 1-Wire sketch was not tried with a sensor.
 
 Every build of this manual also compiles the sketches on a computer, against stand-ins for the Arduino core and the three
 libraries, with warnings as errors. The 1-Wire sketch is run there against a simulated sensor: no sensor, a wire held low,
-and a sensor that goes away.
+a sensor that goes away, and nine zero bytes after the sensor answered.
 
 ::: {.callout .jargon}
 To **upload** a sketch is to copy it from the computer into the board. The board keeps it, and runs it every time
@@ -50,7 +50,8 @@ either: keep its own cable unplugged while you measure. See
    name, and open the .ino file in the Arduino program. If your PDF program hides attachments, use the listing instead, as
    below.]{.print-only} Open a new sketch with **File**, then **New Sketch**. Delete what it holds, and paste in
    one of the sketches below.
-7. Press **Upload**, the arrow button at the top. Wait until the program says that the upload is done.
+7. For the 1-Wire sketch, first install the library, as in {{ ref("practice/sketches", "Add the OneWire library") }}. Then press
+   **Upload**, the arrow button at the top. Wait until the program says that the upload is done.
 8. Unplug the board from the computer, as in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}. Do not
    put the probes on yet: each circuit's section says when to put them on and when to connect the power bank.
 
@@ -117,10 +118,11 @@ Monitor** shows the temperature while the board is on the computer, with the pro
 - **No port appears.** The cable may only charge, or the computer may need a driver for the board's USB chip. Ask
   the seller of the board which chip it has.
 - **The upload fails.** Check that the board chosen under **Tools** is the one you have, and that the port is right.
-  With a Nano made by others than Arduino, also try **Tools**, then **Processor**, then **ATmega328P (Old Bootloader)**.
+  With an original Nano sold before 2018, or a Nano made by others than Arduino, also try **Tools**, then **Processor**, then **ATmega328P (Old Bootloader)**.
 - **The program says it cannot find `OneWire.h`.** The OneWire library is not installed.
 - **The board does nothing on the power bank.** Some banks switch themselves off when the load is as small as this.
-  Before you touch the cable or the board, unplug the USB cable from the bank. Then look at the board's power light.
+  While the bank is connected, look at the board's power light and see whether it goes out. Then disconnect the power bank
+  before you handle the board.
 
 ::: {.callout .try}
 With the probes off, change the word in the `MESSAGE` line of serial_uart and upload it again. Then unplug the

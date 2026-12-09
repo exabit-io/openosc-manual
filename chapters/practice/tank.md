@@ -22,9 +22,9 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 has two wire leads, one at each end. Before you fit a part, follow {{ ref("practice/building#safe", "Stay safe while you build") }}:
 no supply connected and the generator's signal lead unclipped.
 
-1. Measure the coil's resistance with the multimeter, as in {{ ref("dmm-functions/resistance", "Resistance") }}. Select
-   {{ says("Resistance") }}, and check the three things: the top left names resistance, the unit beside the number is Ω, and
-   the hint at the top reads {{ says("COM+V") }}. The black lead is in COM and the red lead in the VΩHz jack. Note the reading. A small kit coil is about
+1. Measure the coil's resistance with the multimeter, as in {{ ref("dmm-functions/resistance", "Resistance") }}. Lift both meter
+   leads, then select {{ says("Resistance") }}, and check the three things: the top left names resistance, the unit beside the number is Ω, and
+   the hint at the top reads {{ says("COM+V") }}. Connect black to COM first, then red to the VΩHz jack. Note the reading, then lift both leads again. A small kit coil is about
    {{ c.coil_resistance }}, and the figures below are for one. Small coils vary, so yours is the one that counts.
    A coil with less resistance rings longer and peaks higher.
 2. Push **R1** into the breadboard with its two legs in two different rows. Call the row of its left leg
@@ -32,9 +32,9 @@ no supply connected and the generator's signal lead unclipped.
 3. Push one lead of **L1** into the middle row and the other into the ground row.
 4. Push the two legs of **C1** the same way: one into the middle row, one into the ground row. **C1** is a
    ceramic capacitor, so either way round is right.
-5. Connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
-6. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
-7. Clip **both** ground clips to the ground row.
+5. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
+6. Clip **both** ground clips to the ground row. Check all the wiring against the drawing.
+7. Last, connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The generator's signal lead goes on last, after everything else is in place.
 
 ### Measure it
 
@@ -110,7 +110,8 @@ Before you check any lead or part, disconnect every supply the drawing shows, as
 Before each swap, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect every supply the drawing
 shows, and check with DC volts that the points you touch read close to 0 V. Swap R1 for a bigger resistor from the same pack.
 The signal gets much smaller, and the peak only a little sharper. Then do the same before you swap in a smaller one, and
-compare the heights again.
+compare the heights again. When you put R1 back, do the same, then check the wiring against the drawing and connect
+the generator last, as in step 7.
 :::
 
 **Read more.** {{ book("tank") }}.
