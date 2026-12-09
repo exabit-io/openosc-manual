@@ -150,6 +150,9 @@ Continuity
 Common point
 :   The point in a circuit that voltages are counted from, and the one the black lead stays on. It is also called ground or 0 V. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
 
+Continuity
+:   A path of low resistance between two points. The meter beeps when the resistance between its tips is below a threshold, so a beep means a path, and silence means a break or a resistance too high to beep. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
+
 CRC32
 :   A checksum: a short number computed from a file, so that a copy which differs from the original shows up. Recovery uses it to see that the file is complete. {{ ref("install/firmware", "Step 2: install the firmware") }}
 
@@ -361,6 +364,9 @@ Marking
 MiB
 :   A mebibyte: 1024 × 1024 bytes. Memory sizes are given in MiB. {{ ref("mods/flash", "A larger storage chip") }}
 {% endif %}
+Micro
+:   The prefix µ, a millionth: 1 µF is a millionth of a farad. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
+
 Milli
 :   One thousandth: 1 V is 1000 mV, and 0.1234 V is 123.4 mV. {{ ref("dmm-functions/millivolts", "Millivolts") }}
 
@@ -379,6 +385,9 @@ NOR flash
 
 NRST
 :   The processor's reset lead. A low level on it restarts the processor. {{ ref("mods/wireless-programmer", "The module's other wires") }}
+Nano
+:   The prefix n, 10⁻⁹, a thousandth of a micro: 1000 nF is 1 µF. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
+
 Node
 :   A point of a circuit, with everything joined to it by wire. It carries one voltage. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
 
@@ -439,12 +448,20 @@ Plated hole
 {% endif %}
 Polarity
 :   The direction of a difference: which of two points is the higher. Reverse the leads of a voltage reading and the size stays the same while the sign changes. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+Pico
+:   The prefix p, 10⁻¹², a millionth of a millionth: 1 pF is a millionth of a millionth of a farad. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
 PNG
 :   A picture format that keeps every pixel exactly, so a screenshot is never blurred by saving. {{ ref("files/screenshots", "Screenshots") }}
 
 Polarised
 :   Having a plus side and a minus side that matter: a polarised part works only one way round. {{ ref("parts/capacitor", "The capacitor") }}
+
+Polarity
+:   The direction of a difference: which of two points is the higher. Reverse the leads of a voltage reading and the size stays the same while the sign changes. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+
+Power of ten
+:   A ten multiplied by itself a number of times: 10³ is a thousand. A negative power divides instead: 10⁻³ is one over 10³, a thousandth. Each prefix names one power of ten. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
 ppm
 :   Parts per million: 1 ppm of 1 MHz is 1 Hz. {{ ref("scope-measure/counter", "The frequency counter") }}
@@ -624,6 +641,9 @@ Symbol
 
 Time constant
 :   The resistance times the capacitance, τ = R × C, in seconds. A capacitor charged or emptied through that resistor covers about 63 % of the way in one time constant, and is full or empty for practical purposes after five. {{ ref("parts/capacitor-time", "A capacitor and time") }}
+
+Tolerance
+:   The allowed distance of a part from its marked value, written as a percentage. A reading inside the band that the tolerance gives is within tolerance. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
 Trend
 :   Direction over time. A trend chart is a picture of how a value has moved, so a slow drop or a sudden step shows at a glance. {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}
