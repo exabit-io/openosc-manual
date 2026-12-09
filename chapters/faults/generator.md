@@ -6,10 +6,10 @@ The terminals are on the side of the case, under the rubber cover marked {{ boar
 ### No square wave on the terminal, with the reference on and the output off
 
 1. Switch on the 1 kHz reference, as in {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}. Make sure the generator output is off.
-2. On the good oscilloscope, set its probe to the switch position it uses for this kind of reading. Connect the probe tip to the signal terminal, and the ground clip to the ground terminal.
+2. On the good oscilloscope, set the probe's switch and the channel's probe setting to match, X10 and 10:1 for instance. Connect the probe tip to the signal terminal, and the ground clip to the ground terminal.
 3. Read the picture. It should be a square wave at 1 kHz, with half of each cycle high, at 3.0 V peak to peak.
 
-The known-good value is the firmware's reference: 1 kHz and 3.0 V at the module's factory setting. On one ZT-706S that we read, the square wave read {{ board.observed.probe_reference.peak_to_peak }} peak to peak and {{ board.observed.probe_reference.frequency }}, with the probe switch at {{ board.observed.probe_reference.probe_switch }} and the channel at {{ board.observed.probe_reference.channel_setting }}. That voltage figure is one we have not yet checked against the instrument's own readout (see the oscilloscope section). If there is no square wave at all, the generator module, its link or the processor is the suspect. Checking those needs the back off, as in {{ ref("faults/board", "On the open board") }}.
+The known-good value is the firmware's reference: 1 kHz and 3.0 V at the module's factory setting. On one ZT-706S that we read, the square wave read {{ board.observed.probe_reference.peak_to_peak }} peak to peak and {{ board.observed.probe_reference.frequency }}, with the probe switch at {{ board.observed.probe_reference.probe_switch }} and the channel at {{ board.observed.probe_reference.channel_setting }}. How that reading was taken, and why a peak-to-peak readout shows a little more, is in {{ ref("faults/scope", "The oscilloscope") }}. If there is no square wave at all, the generator module, its link or the processor is the suspect. Checking those needs the back off, as in {{ ref("faults/board", "On the open board") }}.
 
 ### No sine wave with the output on
 

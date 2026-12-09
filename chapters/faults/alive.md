@@ -1,16 +1,17 @@
-{#! sources: src:src/main.cpp (lines 24-25: holding F2 as the instrument switches on starts Recovery, and so does a fault on the last start); src:src/recovery/controller.cpp:60 (USB DISK AVAILABLE, or USB DISK START FAILED); src:locales/en.json (USB Remote: hold MENU to exit; Bad settings archived; defaults written; Bad settings archived; backup copy restored); src:include/openosc/generator/waveform.hpp (the 1 kHz reference: half of each cycle high, 3.0 V at the module's factory setting); board:observed.storage_page (read once on one ZT-706S); board:generator_terminals (signal and ground) !#}
+{#! sources: src:src/main.cpp (lines 21-25: holding F2 as the instrument switches on starts Recovery); src:src/recovery/controller.cpp:56-63 (USB DISK AVAILABLE or USB DISK START FAILED when the storage is ready, STORAGE NOT AVAILABLE or the storage's own error when it is not; the drive starts as the main menu appears); src:locales/en.json (USB Remote: hold MENU to exit; Bad settings archived; defaults written; Bad settings archived; backup copy restored); src:include/openosc/generator/waveform.hpp (the 1 kHz reference: half of each cycle high, 3.0 V at the module's factory setting); board:observed.storage_page (read once on one ZT-706S); board:generator_terminals (signal and ground) !#}
 This section answers one question: is the processor running? The processor is the chip that runs the instrument's programs. Each part starts from a symptom and gives one check with the case closed.
 
 "The good instrument" is a second meter or oscilloscope that you know works. The order of work is in {{ ref("faults/order", "Two instruments, and the order of work") }}.
 
 ### The first check: Recovery
 
-Recovery is a small program in the instrument for installing firmware. It starts when you hold {{ key("F2") }} as the instrument switches on, or when the firmware faulted on its last start. If Recovery starts, the processor is running.
+Recovery is a small program in the instrument for installing firmware. It starts when you hold {{ key("F2") }} as the instrument switches on. If Recovery starts, the processor is running: Recovery runs on the same processor, but it does not depend on the installed firmware or its settings.
 
 1. Switch the instrument off. Hold {{ key("F2") }} and switch it on. Keep the key held until the Recovery screen appears.
 2. Read the status line at the bottom of the screen.
-   - {{ says("USB DISK AVAILABLE") }} means Recovery started, the storage can be read, and the USB drive works.
-   - {{ says("USB DISK START FAILED") }} means Recovery started, but the USB drive did not start. The processor runs; the fault is in the storage or the USB part of the firmware.
+   - {{ says("USB DISK AVAILABLE") }} means Recovery started, read the storage, and started the USB drive.
+   - {{ says("USB DISK START FAILED") }} means Recovery started and read the storage, but the USB drive did not start.
+   - {{ says("STORAGE NOT AVAILABLE") }}, or another message about the storage in that place, means Recovery started but could not read the storage, the flash chip that holds the instrument's files.
 3. Switch off again.
 
 ### The picture is dark or garbled, but the backlight is on
@@ -24,14 +25,20 @@ The known-good value is the picture that Recovery draws. It comes from the firmw
 
 ### The screen is dark, but the instrument seems to run
 
-Press {{ key("MODE") }}. You hear small clicks inside the case. A relay is a small switch that a coil moves with an electric current. The clicks are relays changing over, which means the instrument is running its program.
+Press {{ key("MODE") }}. On our instrument small clicks come from inside the case as the function changes. A relay is a
+small switch that a coil moves with an electric current, and the clicks are relays changing over: a sign that the
+instrument is running its program. The check that needs no screen at all is Recovery's USB drive:
 
-1. Switch on the 1 kHz reference, as in {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}.
-2. Connect the good oscilloscope's probe to the instrument's signal terminal, the flat terminal with an opening beside the USB socket. Connect its ground clip to the ground terminal, the round terminal with a hole, on the other side of the signal terminal.
-3. Read the scope. A square wave is high for half of each cycle and low for the other half. The reference is a square wave at 1 kHz, at 3.0 V peak to peak with the module at its factory setting. The firmware makes it.
-4. If the scope shows the square wave, the processor and the generator run, and the fault is in the screen or its backlight. Checking the backlight needs the back off, as in {{ ref("faults/board", "On the open board") }}.
+1. Connect the instrument to a computer with a USB cable that carries data.
+2. Switch the instrument off. Hold {{ key("F2") }} and switch it on, and keep the key held for a few seconds.
+3. Watch the computer. Recovery starts its USB drive as soon as its menu is ready, whether or not the screen shows it.
+   If a new drive appears on the computer, the processor runs and has read the storage, and the fault is in the screen,
+   its flat cable or its backlight. Checking those needs the back off, as in {{ ref("faults/board", "On the open board") }}.
+4. If no drive appears, try the cable and the port on another device first. Then the processor, its supply or the
+   storage is the suspect: go on with {{ ref("faults/power", "Power, start and charging") }}.
 
-The known-good values are the firmware's: 1 kHz, half of each cycle high, and 3.0 V. The reference is also the check for this row: a square wave on the terminal shows that the path from the processor to the terminal works.
+The known-good value is the firmware's: Recovery starts the drive whenever it has read the storage. The check of the
+check is the cable: a cable and a port that show another USB drive on the same computer.
 
 ### One key does nothing, and the others work
 

@@ -1,5 +1,5 @@
 {#! sources: src:src/acquisition/frontend.cpp (the functions multimeter and multimeterOff: the meter's supply is on only on the meter screen); src:include/openosc/measurement/dmm/link_watchdog.hpp (5 s of silence cuts the supply for 1 s; the silence then doubles up to 80 s); src:include/openosc/ui/format/meter.hpp and src:src/ui/screens/meter_screen.cpp (the status words); src:locales/en.json; board:inside.fuses (markings, places, and the two resistances, each read once on a second meter); board:inside.parts (the meter chip and its crystal) !#}
-The multimeter part of the instrument has its own chip, the meter chip. It measures volts, ohms and current. It sends its readings to the processor over a serial link, a pair of wires that carry messages one bit at a time. The meter chip has its own supply: the electricity that feeds it, which the processor switches on for the meter screen and off for the oscilloscope screen. {% set meter = board.inside.parts | selectattr("id", "equalto", "meter-chip") | first %}{% set crystal = board.inside.parts | selectattr("id", "equalto", "crystal-4") | first %}Our meter chip is marked {{ meter.marking }}. The metal can marked {{ crystal.marking }} is {{ crystal.where }}. We call it a crystal from its shape and its marking. A crystal keeps the chip's time.
+The multimeter part of the instrument has its own chip, the meter chip. It measures volts, ohms and current. It sends its readings to the processor over a serial link, a pair of wires that carry messages one bit at a time. The meter chip has its own supply: the electricity that feeds it, which the processor switches on for the meter screen and off for the oscilloscope screen. {% set meter = board.inside.parts | selectattr("id", "equalto", "meter-chip") | first %}{% set crystal = board.inside.parts | selectattr("id", "equalto", "crystal-4") | first %}Our meter chip is marked {{ meter.marking }}. The metal can marked {{ crystal.marking }} is {{ crystal.where }}: by its shape and its marking a crystal, a part that keeps time for a chip. Whether it is the meter chip's, nothing we have traced shows.
 
 Each row names the place, the good instrument's result, and what the result means.
 
@@ -24,12 +24,12 @@ The known-good values are the firmware's: the status words, five seconds of sile
 Each current jack has a fuse behind it. The fuse marked {{ board.inside.fuses.a_jack.marking }} is {{ board.inside.fuses.a_jack.place }}. The fuse marked {{ board.inside.fuses.ma_jack.marking }} is {{ board.inside.fuses.ma_jack.place }}. Each sits in a pair of clips, the two spring holders that grip its ends. You reach them with the back off and the cell out, as in {{ ref("opening/fuse", "Replace a fuse") }}.
 
 1. Switch the instrument off. Take out the USB cable and the leads. Open the back and take the cell out, as the fuse section says.
-2. Set the good meter to ohms. Ohms measure resistance: how hard a part makes a current pass. First check the meter: touch its two leads together. It should read next to nothing, which is the resistance of the leads. If it reads no ohms at all, the meter or its leads are at fault, and the fuses cannot be judged yet. Then touch its two leads to the two end caps of one fuse, the metal ends of its {{ board.inside.fuses.a_jack.body }} body, one lead on each end. Read the number.
+2. Set the good meter to ohms. Ohms measure resistance: how hard a part makes a current pass. First check the meter: touch its two leads together. It should read next to nothing, which is the resistance of the leads. If it shows no reading, the meter or its leads are at fault, and the fuses cannot be judged yet. Then touch its two leads to the two end caps of one fuse, the metal ends of its {{ board.inside.fuses.a_jack.body }} body, one lead on each end. Read the number.
 3. Do the same for the other fuse.
 
-We read both fuses once each, on a second meter. The first fuse read about {{ board.inside.fuses.a_jack.resistance_seen }}, and the second about {{ board.inside.fuses.ma_jack.resistance_seen }}. Those figures are small but not zero, because the leads and the clips add a little resistance.
+We read both fuses once each, on a second meter. The first fuse read about {{ board.inside.fuses.a_jack.resistance_seen }}, and the second about {{ board.inside.fuses.ma_jack.resistance_seen }}. Those figures include the second meter's own leads, which we did not read on their own, so they are not the fuses' resistance alone.
 
-What matters is the difference between next to nothing and no reading at all. A fuse that is whole reads next to nothing. A fuse that has blown reads no ohms at all: the meter shows no steady number, or {{ says("OVERLOAD") }}. A fuse that reads no ohms is open, and it must be changed.
+What matters is the difference between next to nothing and no reading at all. A fuse that is whole reads next to nothing. A fuse that has blown gives no reading: the meter shows that the resistance is beyond its range, which this instrument's meter screen shows as OL, and another meter as OL or a lone 1. A fuse that reads no ohms is open, and it must be changed.
 
 We have not measured how far two good fuses differ from each other, so a reading a little above ours is not, on its own, a fault.
 
@@ -37,8 +37,8 @@ We have not measured how far two good fuses differ from each other, so a reading
 
 Connect both meters to the same source, and read each function on both.
 
-1. For DC volts, use the instrument's own cell. Measure it with the good meter and with this meter. Both should agree on the same range.
-2. For frequency, use the instrument's 1 kHz reference, which is on its signal terminal when the reference is on. Measure it with both meters.
+1. For DC volts, use a battery you have, such as a 1.5 V cell or a 9 V battery. Measure it with the good meter and with this meter, one after the other. Both should agree.
+2. For frequency, switch on the good instrument's 1 kHz reference ({{ ref("settings/device/power/generator-reference", "1 kHz reference") }}): it is on that instrument's signal terminal while its oscilloscope is the instrument in use. Read it on this meter's frequency function. It should read close to 1 kHz, the firmware's figure.
 3. For ohms, use one resistor whose marked value you can read. Measure it with both meters. Both should read within its tolerance: the percentage printed on it, either side of the marked value.
 
 The good meter's reading is the known-good value for each row. If this meter disagrees with it, and the good meter agrees with what you expect, this meter's function is the suspect. We have not measured how far two good meters differ, so we cannot say how large a difference is too large. Compare the two readings by eye, on the same range.
