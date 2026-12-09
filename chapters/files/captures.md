@@ -1,4 +1,4 @@
-{#! sources: wiki:Screenshots-and-Captures; wiki:Third-Party-Applications; src:src/data/recorders.cpp; src:src/data/csv.cpp; src:include/openosc/data/csv.hpp; src:src/application/captures.cpp; src:src/application/instruments/scope_keys.cpp; locales/en.json; src:src/data/fat_file.cpp; src:src/application/instruments/service.cpp !#}
+{#! sources: wiki:Screenshots-and-Captures; wiki:Third-Party-Applications; src:src/data/recorders.cpp; src:src/data/csv.cpp; src:include/openosc/data/csv.hpp; src:src/application/captures.cpp; src:src/application/instruments/scope_keys.cpp; locales/en.json; src:src/data/fat_file.cpp; src:src/application/instruments/service.cpp; src:src/storage/fat_time.cpp !#}
 A **saved waveform** is a file holding a copy of the oscilloscope's record: the numbers behind the picture on the screen, not the
 picture itself. Use one when you want to measure a trace on a computer, compare two saved waveforms, or keep a signal for later.
 The instrument saves it in a compressed form.
@@ -27,6 +27,9 @@ The file goes into the **CAPTURES** folder, `/openosc/CAPTURES`. Its name has a 
 | --- | --- |
 | Save waveform CSV.gz | `CAPnnnnn.CSV.GZ` |
 | Save waveform RAW.gz | `CAPnnnnn.RAW.GZ` |
+
+The file's date and time are set as a screenshot's are, only when the instrument has had the time from a
+{{ ref("settings/wireless-module", "Wireless Module") }} since it was switched on.
 
 Both are compressed. A file that ends in `.GZ` is a gzip archive: you must decompress it on a computer before you can
 read the data. A long record needs room on the storage.

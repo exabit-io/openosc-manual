@@ -1,4 +1,4 @@
-{#! sources: wiki:Screenshots-and-Captures; wiki:Files-on-the-Device; wiki:Controls; src:src/application/screenshot.cpp; src:src/screenshot/writer.cpp; src:src/application/images.cpp; src:src/application/controller.cpp; screenshots dmm-vdc !#}
+{#! sources: wiki:Screenshots-and-Captures; wiki:Files-on-the-Device; wiki:Controls; src:src/application/screenshot.cpp; src:src/screenshot/writer.cpp; src:src/application/images.cpp; src:src/application/controller.cpp; src:src/storage/fat_time.cpp; src:include/openosc/companion/time_zone.hpp; screenshots dmm-vdc !#}
 A **screenshot** is a picture of the screen, saved as a file. Use one to keep a reading, a trace or a panel that you want
 to show someone, or to remember a setting you will need again. The instrument saves the picture in its own storage, and
 you copy it to a computer when you want to share it.
@@ -34,6 +34,10 @@ Screenshots are kept in the **SCREENSHOTS** folder of the storage, `/openosc/SCR
 checksum of its picture in its name, for example `SCR00001-644DF03C.PNG`. The number moves on with each screenshot, and
 the checksum tells two screenshots apart even when a number is used again after the folder has been cleared. An existing
 file is never overwritten.
+
+A new file carries a date and time only after the instrument has had them from a
+{{ ref("settings/wireless-module", "Wireless Module") }} since it was switched on. They are then local time, by the
+time zone set there. Without them the file has no date set.
 
 While a screenshot is being written, its file has a temporary name ending in `.TMP`. It takes its final name only when it is
 complete, so an unfinished picture never looks like a finished one.

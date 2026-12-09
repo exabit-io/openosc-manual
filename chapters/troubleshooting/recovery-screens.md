@@ -1,4 +1,4 @@
-{#! sources: wiki:Recovery; src:src/recovery/catalog.cpp; src:src/recovery/screens.cpp; src:src/recovery/controller.cpp; src:src/recovery/actions.cpp; src:src/recovery/volume.cpp; src:src/recovery/backup.cpp; src:src/recovery/fat_actions.cpp; src:src/recovery/fat_screens.cpp; src:src/recovery/format.cpp; src:src/recovery/disconnect.cpp; src:src/update/image.cpp; src:include/openosc/recovery/action.hpp; README.md (Recovery); src:include/openosc/storage/block_journal.hpp; src:src/storage/block_journal.cpp; release:v0.23.16 !#}
+{#! sources: wiki:Recovery; src:src/recovery/catalog.cpp; src:src/recovery/screens.cpp; src:src/recovery/controller.cpp; src:src/recovery/actions.cpp; src:src/recovery/volume.cpp; src:src/recovery/backup.cpp; src:src/recovery/fat_actions.cpp; src:src/recovery/fat_screens.cpp; src:src/recovery/format.cpp; src:src/recovery/disconnect.cpp; src:src/update/image.cpp; src:include/openosc/recovery/action.hpp; README.md (Recovery); src:include/openosc/storage/block_journal.hpp; src:src/storage/block_journal.cpp; src:vendor/usb/Class/MSC/Src/usbd_msc_bot.c; release:v0.23.16; release:v0.23.20 !#}
 Recovery installs firmware, shows you the drive and repairs the storage. It opens by itself when no firmware
 is installed, or when you hold {{ key("F2") }} while the instrument starts. For how to install with it, see
 {{ ref("install/recovery", "Step 1: install Recovery") }}.
@@ -110,3 +110,8 @@ You **eject** on the computer; the instrument **disconnects**.
 | {{ says("DISCONNECT USB DISK?") }} | The computer still has the drive, and Recovery must release it first. | Copy what you want to keep, close the files, eject the drive and wait until the computer says you can remove it. Then press {{ key("F3") }}; {{ key("F2") }} cancels. The drive reconnects when you return to the menu. |
 | {{ says("USB DISCONNECT FAILED") }}, {{ says("FINISH COPYING FILES AND RETRY.") }} | The drive could not be released. | Finish copying, eject the drive on the computer, then try again. |
 | {{ says("USB ERROR") }}, {{ says("CANNOT RELEASE THE DISK") }} | As above. | Eject the drive on the computer, then try again. |
+
+**The computer says that a copy to the drive failed.** Do not install or use the file you were copying. First
+{{ ref("install/empty-drive#save", "Save your files first") }}, then run {{ says("CHECK / REPAIR FAT") }}, whose check
+only reads. Since version 0.23.20, Recovery ends a write cleanly and reports the failure when the storage returns an
+error partway; an older Recovery gets that only from a new `.ZTK`: {{ ref("install/updating", "Updating later") }}.
