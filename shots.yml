@@ -199,3 +199,29 @@ shots:
     tool: screens
     screen: bode-table
     alt: The first of three pages of the Bode table, with columns for the point number, frequency, gain in dB and phase in degrees. Rows 1 to 9 run from 10 Hz to 398 Hz. Row 1 is marked B, and row 8 at 251 Hz is highlighted as cursor A.
+  # The part on electronics: computed signals on channel 1 alone (patch 0008), each four periods across the grid at
+  # 500 mV and 200 µs per division, the readouts empty.
+  scope-sine:
+    tool: screens
+    screen: scope-sine
+    alt: The oscilloscope screen with channel 1 alone, a yellow sine wave, four periods across the grid, centred on the channel's zero line and about one and a half divisions high. The scale card reads 500mV 200us; the readouts at the top show dashes.
+  scope-square:
+    tool: screens
+    screen: scope-square
+    alt: The oscilloscope screen with channel 1 alone, a yellow square wave, four periods across the grid, jumping between a level above the zero line and one below it and staying on each for half of each period. The readouts at the top show dashes.
+  scope-triangle:
+    tool: screens
+    screen: scope-triangle
+    alt: The oscilloscope screen with channel 1 alone, a yellow triangle wave, four periods across the grid, rising and falling in straight lines about the zero line. The readouts at the top show dashes.
+  scope-pulses:
+    tool: screens
+    screen: scope-pulses
+    alt: The oscilloscope screen with channel 1 alone, a train of four short yellow pulses across the grid, each high for a quarter of its period and low for the rest. The readouts at the top show dashes.
+  scope-noise:
+    tool: screens
+    screen: scope-noise
+    alt: The oscilloscope screen with channel 1 alone, a thick ragged yellow band along the zero line, about a third of a division high, with no shape that repeats. The readouts at the top show dashes.
+  scope-step:
+    tool: screens
+    screen: scope-step
+    alt: The oscilloscope screen with channel 1 alone, four periods of a wave that rises along a curve towards a level above the zero line, flattens, then falls along a curve towards a level below it and flattens again, as a capacitor charges and empties through a resistor. The readouts at the top show dashes.
