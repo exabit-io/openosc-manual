@@ -36,10 +36,10 @@ are connected to each other inside the instrument.
    as in {{ ref("safety/limits", "What the inputs can take") }}, and check that this is within the rating of the probe and of
    the input at the frequency in use. If you cannot establish those limits, stop. A meter cannot establish them for you: DC
    volts shows a steady level, not a spike or a peak, and V/div is a scale of the picture, not a limit. Once the limits are
-   established, select DC volts and check the three things: the top left reads **DC**, the unit beside the number is **V**,
+   established, lift both meter leads, select DC volts and check the three things: the top left reads **DC**, the unit beside the number is **V**,
    and the hint at the top reads **COM+V**. If one differs, check that the red lead is in the V jack, then press
-   {{ key("F1") }} until all three are right. Measure Data+ and Data− against that common, one line at a time: the COM lead
-   stays on the common, and the V lead goes to one line. Each reading checks that line's steady level. Then choose V/div for
+   {{ key("F1") }} until all three are right. Connect the COM lead to that common first, then measure Data+ and Data− one line at a
+   time, with the V lead on that line. Lift both leads again after each reading. Each reading checks that line's steady level. Then choose V/div for
    a readable trace.
 4. Lift the meter leads and press {{ key("MODE") }} to go back to the scope. Then connect **both ground clips** to that reference. Never clip a ground lead to Data+ or Data−. The clip
    would short that line to the instrument's ground.

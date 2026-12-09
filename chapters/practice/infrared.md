@@ -29,7 +29,7 @@ the computer and from the power bank.
    and one for the supply.
 3. Put the board in place, as {{ ref("practice/building#board", "How to build a circuit") }} describes. Join its 5V pin to the
    supply row and its GND pin to the ground row.
-4. Select {{ says("DC voltage") }} and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Check that
+4. Lift both meter leads. Select {{ says("DC voltage") }}, and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Check that
    the supply row and the ground row read close to 0 V. Then put **C1** between the supply row and the ground row, close to the receiver.
 5. If the board is plugged into a computer, unplug it now. No probe goes on while a computer is connected.
 6. Clip the channel 1 probe to the output row. Clip the ground clip to the ground row.
@@ -58,7 +58,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    at the receiver, press one key and hold it for about half a second. The scope catches the first
    frame, and the first repeat is in the same record. Zoom in on the captured record to read each frame, as in
    {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}. Each whole frame starts with a leader: a low burst
-   of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. A repeat has a shorter space. Each bit starts with a burst of about
+   of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. A short repeat has a shorter space. A remote that sends the whole frame again keeps the ordinary leader. Each bit starts with a burst of about
    {{ c.bit_low }}. Use two cursors on the leader, as in {{ ref("scope-measure/cursors", "Cursors") }}, to read it.
 4. Decode the frame. Open the decoder, set the protocol to {{ says("IR remote") }}, and set the channel to channel 1: see
    {{ ref("scope-decode/what-decoding", "Open the decoder") }} and {{ ref("scope-decode/others", "The other decoders") }}.

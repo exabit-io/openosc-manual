@@ -151,7 +151,8 @@ the GND pin. Check all of them against the drawing, then connect the USB power b
 
 **When it goes wrong.**
 
-- **The three bytes merge into one row.** The Pause row is set longer than the sketch's pause of
+- **The three bytes merge into one row.** The Pause row, on the second page of the decoder panel (press {{ key("↓") }} at the foot of
+  the first page), is set longer than the sketch's pause of
   {{ s.spi_pause }}. Set it back to its starting value, as in the worked example.
 - **No rows.** The data and clock wires are the other way round for the decoder. Change the {{ says("SCLK / data") }} row.
 - **The top line reads {{ says("WAIT") }} and nothing appears.** The board has no power (the power bank is not

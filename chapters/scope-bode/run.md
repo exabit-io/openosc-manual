@@ -22,21 +22,21 @@ The analyzer refuses to start, and says why, if the record on the screen does no
 
 ### Wiring
 
+1. Clip the channel 1 probe to the circuit's input, so that CH1 sees the signal that goes into the circuit.
+2. Connect the circuit's output to CH2, and clip both probe ground clips to the same point of the circuit: its one common.
+3. Last, connect the generator. The generator's signal lead goes on last, after everything else is in place.
 {% if board.generator_terminals is defined %}
-1. Put a lead with a small hook clip on each generator terminal: one on the signal terminal, {{ board.generator_terminals.signal }},
+   Put a lead with a small hook clip on each generator terminal: one on the signal terminal, {{ board.generator_terminals.signal }},
    and one on the ground terminal, {{ board.generator_terminals.ground }}. The terminals are shown in
-   {{ ref("tour/jacks", "Jacks and connectors") }}. Connect the signal lead to the circuit's input, and the ground lead to
-   the circuit's ground.
+   {{ ref("tour/jacks", "Jacks and connectors") }}. Connect the ground lead to the circuit's ground first, and the signal
+   lead to the circuit's input last.
    {% if not board.generator_terminals_checked %}
    Nobody on this project has checked these terminals on a ZT-703S. Compare the drawing in
    {{ ref("tour/jacks", "Jacks and connectors") }} with your instrument before you rely on it.
    {% endif %}
-2. Clip the channel 1 probe to the circuit's input, so that CH1 sees the signal that goes into the circuit.
 {% else %}
-1. Connect the generator output to the circuit's input.
-2. Connect the generator output to CH1 as well. CH1 then sees the signal that goes into the circuit.
+   Connect the generator's ground to the circuit's common first, and its output to the circuit's input last.
 {% endif %}
-3. Connect the circuit's output to CH2.
 
 ::: {.callout .safety}
 Do not apply any external voltage to the signal generator output port.
@@ -94,7 +94,8 @@ On the ZT-703S, the other choices of Drive are Dedicated, Low, High and Custom. 
    file only if you save it, as in {{ ref("scope-bode/run#save", "Save the sweep") }} below.
 
 When the sweep ends, the plot is on the screen. To reach the rows {{ says("Show plot") }},
-{{ says("Results") }} and {{ says("Save CSV") }}, press {{ key("F2") }}. Those rows appear only after a sweep.
+{{ says("Results") }} and {{ says("Save CSV") }}, press {{ key("F2") }}. They are the last three rows of the setup list, below
+{{ says("Run sweep") }}: press {{ key("↓") }} past the rows above them, and look for {{ says("More ↓") }} at the foot of a page. Those rows appear only after a sweep.
 
 ### Read the plot
 
@@ -160,7 +161,7 @@ The firmware's screen test calculates this sweep for an ideal RC low-pass: 1 kΩ
 
 ### Save the sweep
 
-{{ place("save") }}Press {{ key("F2") }} to open the setup rows. Choose {{ says("Save CSV") }} and press {{ key("MENU") }}. The file
+{{ place("save") }}Press {{ key("F2") }} to open the setup rows. Press {{ key("↓") }} down the list, past {{ says("Run sweep") }}, to {{ says("Save CSV") }}, and press {{ key("MENU") }}. The file
 goes to `/openosc/FRA`, one row for each point measured, named FRA with five digits and ending in .CSV. It holds the
 points of the last sweep, whether it finished or was stopped early. Save before you start another sweep: a new sweep
 clears the points on the screen.
