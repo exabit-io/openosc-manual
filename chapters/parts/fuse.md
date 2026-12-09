@@ -25,11 +25,11 @@ In a circuit drawing a fuse is a narrow rectangle with the line running through 
 
 ### How it is specified, and what may replace it
 
-A fuse has five ratings: current, voltage, speed, size and breaking capacity. The replacement must match the old fuse in all five. The steps are in {{ ref("opening/fuse-choice", "Choose a fuse") }}; here is what each rating means.
+A fuse has five ratings: current, voltage, speed, size and breaking capacity. The replacement must match the old fuse in all five. The steps are in {% if board.inside is defined %}{{ ref("opening/fuse-choice", "Choose a fuse") }}{% else %}{{ ref("safety/current-jacks", "If a fuse has blown") }}{% endif %}; here is what each rating means.
 
 - **Current.** The largest current the fuse carries for a long time without opening. The replacement is the same value, or the next lower one, never higher. A higher rating lets more current pass before the fuse opens, so the wire, the lead or the instrument can heat before anything gives way.
 - **Voltage.** The highest voltage at which the fuse can open the circuit without an arc carrying on across it. The replacement is the same or higher.
-- **Speed.** A quick-acting fuse, marked F, opens soon after its current is passed. A time-delay fuse, marked T, tolerates a short surge, such as a motor starting. Our fuses print no letter, so choose quick acting (F), as {{ ref("opening/fuse-choice", "Choose a fuse") }} says; it opens sooner on an overload.
+- **Speed.** A quick-acting fuse, marked F, opens soon after its current is passed. A time-delay fuse, marked T, tolerates a short surge, such as a motor starting. {% if board.inside is defined %}Our fuses print no letter, so choose quick acting (F), as {{ ref("opening/fuse-choice", "Choose a fuse") }} says; it opens sooner on an overload.{% else %}Read the letter on your own fuse, and choose the same speed.{% endif %}
 - **Size.** The same 5 × 20 mm, so that it fits its clips.
 - **Breaking capacity.** The largest fault current the fuse can switch off without failing. Catalogues mark a high one H and a low one L. A fault can draw far more than the rating, and a fuse with a low breaking capacity can burst when a strong source feeds it. Choose H.
 

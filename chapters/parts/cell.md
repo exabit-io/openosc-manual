@@ -30,7 +30,7 @@ A cell is specified by its chemistry and nominal voltage, its size, and its capa
 | Lithium-ion (an 18650) | yes | 3.6 V | Panasonic NCR18650BF, p1 |
 | Lithium coin (CR2032) | no | 3 V | Panasonic CR2032, p1 |
 
-A lithium iron phosphate cell has a lower voltage than a lithium-ion cell ({{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}). The **nominal voltage** is the voltage the maker names the cell by; the real voltage moves with charge and load.
+A lithium iron phosphate cell has a lower voltage than a lithium-ion cell{% if board.inside is defined %} ({{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}){% endif %}. The **nominal voltage** is the voltage the maker names the cell by; the real voltage moves with charge and load.
 
 The **capacity**, in milliamp-hours (mAh), says how much charge the cell delivers: 1000 mAh is 1000 mA for an hour, or 100 mA for ten, down to a stated end voltage. It depends on the load, so a sheet says under what: the NCR18650BF is rated 3200 mAh at 20 °C, the CR2032 225 mAh. The meter's charge counter counts in the same unit ({{ ref("dmm-functions/current", "Current") }}).
 
@@ -39,7 +39,7 @@ A replacement needs the same chemistry and nominal voltage, the same size and th
 ### How it fails, and how the instrument shows it
 
 - **Flat.** Its voltage sags under load, and its inner resistance rises. On DC volts a flat cell reads low, and lower again under a load.
-- **Leaking or swollen.** Take the cell out and deal with it as {{ ref("opening/cell-damaged", "A damaged cell") }} says.
+- **Leaking or swollen.** Take the cell out and deal with it as {% if board.inside is defined %}{{ ref("opening/cell-damaged", "A damaged cell") }}{% else %}{{ ref("safety/battery", "Battery and charging") }}{% endif %} says.
 - **Shorted.** Loose cells jumbled together can short each other, which heats them (Panasonic PNH-PSDS-17E1, p1).
 
 ### Inner resistance
@@ -50,7 +50,7 @@ A cell has resistance of its own, which the current into a short passes through 
 
 {% if board.inside is defined %}One 18650 lithium-ion cell sits in a holder on the battery side of the board, printed {{ board.inside.cell.marking }}, with its nominal voltage given as {{ board.inside.cell.nominal_marking }}.
 {{ photo("inside-cell-holder", "The cell in its holder on one ZT-706S, board " ~ board.inside.board.revision ~ ", with the print on its sleeve.") }}
-We read {{ board.inside.cell.rest_v_seen }} across it once, with a second meter: {{ board.inside.cell.rest_v_seen_state }}. {% endif %}{{ ref("opening/cell", "Replace the cell") }}, {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }} and {{ ref("opening/cell-damaged", "A damaged cell") }} say how it is changed, chosen and got rid of; {{ ref("safety/battery", "Battery and charging") }} says how it is charged.
+We read {{ board.inside.cell.rest_v_seen }} across it once, with a second meter: {{ board.inside.cell.rest_v_seen_state }}. {{ ref("opening/cell", "Replace the cell") }}, {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }} and {{ ref("opening/cell-damaged", "A damaged cell") }} say how it is changed, chosen and got rid of. {% endif %}{{ ref("safety/battery", "Battery and charging") }} says how it is charged.
 
 ### Measure it
 

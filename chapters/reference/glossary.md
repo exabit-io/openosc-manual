@@ -50,6 +50,9 @@ analog
 Anode
 :   The lead of a diode at the end without the stripe. The name stays with the lead whichever way the diode is connected. Current flows through the diode from the anode to the cathode, when the anode is the more positive. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
 
+Armature
+:   The movable iron part of a relay. The coil pulls it, and it moves the contacts. {{ ref("parts/relay", "The relay") }}
+
 Auto Setup
 :   The oscilloscope's one-press setting that fits the picture to the signal. {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}
 
@@ -89,6 +92,9 @@ Bus
 Button top
 :   An 18650 cell with a raised button on its plus end, like the one in our instrument. A flat top has no button and is shorter. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
 {% endif %}
+
+Buzzer
+:   A part that makes a tone from an electrical signal. An active buzzer has its own oscillator and needs a steady voltage; a passive one needs a signal that pulses or oscillates. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
 
 Capacitance
 :   How much charge a capacitor holds for each volt across it, measured in farads. {{ ref("parts/capacitor", "The capacitor") }}
@@ -158,6 +164,9 @@ Continuity
 
 Common point
 :   The point in a circuit that voltages are counted from, and the one the black lead stays on. It is also called ground or 0 V. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+
+Contact bounce
+:   The open and close of a switch's contacts several times when they are pressed or released, before they settle. {{ ref("parts/switch", "Switches and push buttons") }}
 
 Continuity
 :   A path of low resistance between two points. The meter beeps when the resistance between its tips is below a threshold, so a beep means a path, and silence means a break or a resistance too high to beep. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
@@ -327,6 +336,9 @@ HSE
 hysteresis
 :   A margin built into a comparison: the level must move past a second, different level before the output changes, so a value near the edge does not flicker. {{ ref("faults/power", "Power, start and charging") }}
 {% endif %}
+Impedance
+:   The opposition a part gives to a signal that changes, measured in ohms. A speaker's impedance is written in ohms. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
+
 Inductance
 :   How strongly a coil opposes a change in its current, measured in henries. {{ ref("parts/coil", "The coil") }}
 
@@ -361,6 +373,9 @@ lead
 Joint
 :   A dot in a circuit drawing where lines meet: the lines are joined there. Lines that cross with no dot are not joined. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
 
+Latching
+:   Said of a relay that stays in its last position after its coil current stops. A set signal sets it and a reset signal resets it. {{ ref("parts/relay", "The relay") }}
+
 Lithium-ion
 :   The chemistry of the rechargeable cell in the instrument and of most rechargeable cells in portable equipment, with a nominal voltage of 3.6 V or 3.7 V. It must be charged to the voltage its maker states. {{ ref("parts/cell", "Cells and batteries") }}
 
@@ -391,8 +406,14 @@ MiB
 Micro
 :   The prefix µ, a millionth: 1 µF is a millionth of a farad. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
+Microphone
+:   A part that turns sound into a small voltage. The electret kind needs a small supply. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
+
 Milli
 :   One thousandth: 1 V is 1000 mV, and 0.1234 V is 123.4 mV. {{ ref("dmm-functions/millivolts", "Millivolts") }}
+
+Momentary
+:   Said of a switch that returns to its open position when it is released. {{ ref("parts/switch", "Switches and push buttons") }}
 
 MS/s
 :   Millions of samples per second. {{ ref("scope-controls/performance", "Performance profiles") }}
@@ -417,6 +438,12 @@ Node
 
 Nominal voltage
 :   The voltage a maker names a cell by, such as 1.5 V for an alkaline cell. The real voltage moves with charge and load. {{ ref("parts/cell", "Cells and batteries") }}
+
+Normally closed
+:   Said of contacts that are closed when the coil of a relay is off. {{ ref("parts/relay", "The relay") }}
+
+Normally open
+:   Said of contacts that are open when the coil of a relay is off. {{ ref("parts/relay", "The relay") }}
 
 Null
 :   The point where a value is zero. {{ ref("dmm-tools/analog", "The analog dial") }}
@@ -481,6 +508,9 @@ Polarity
 Pico
 :   The prefix p, 10⁻¹², a millionth of a millionth: 1 pF is a millionth of a millionth of a farad. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
+Piezo
+:   Short for piezoelectric: a material that bends when a voltage is applied, and makes a voltage when it is bent. A piezo buzzer uses that bending. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
+
 PNG
 :   A picture format that keeps every pixel exactly, so a screenshot is never blurred by saving. {{ ref("files/screenshots", "Screenshots") }}
 
@@ -489,6 +519,9 @@ Polarised
 
 Polarity
 :   The direction of a difference: which of two points is the higher. Reverse the leads of a voltage reading and the size stays the same while the sign changes. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+
+Pole
+:   One separate circuit that a switch opens and closes. {{ ref("parts/switch", "Switches and push buttons") }}
 
 Power of ten
 :   A ten multiplied by itself a number of times: 10³ is a thousand. A negative power divides instead: 10⁻³ is one over 10³, a thousandth. Each prefix names one power of ten. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
@@ -522,6 +555,9 @@ pull-up
 push-pull
 :   An output that drives its pin both high and low, rather than only pulling it low. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
+Push button
+:   A switch that is closed while it is pressed and opens when released: a momentary switch. {{ ref("parts/switch", "Switches and push buttons") }}
+
 PWM
 :   Pulse-width modulation: a train of pulses whose on-time is set by a number. Filtered, it gives a steady voltage. Here the offsets and the backlight are set this way. {{ ref("settings/device/scope-calibration/hardware-zero-pwm", "Hardware zero (PWM)") }}
 
@@ -552,6 +588,9 @@ regulator
 {% endif %}
 REL
 :   Short for relative: the reading on the screen becomes the zero point, and the meter then shows how each new reading differs from it. Press {{ key("REL") }} again to clear it. {{ ref("tour/keys", "The keys") }}
+
+Relay
+:   A switch worked by an electromagnet: a small current in a coil opens or closes separate contacts. {{ ref("parts/relay", "The relay") }}
 
 Repetition frequency
 :   The sample rate of the generator divided by the number of points: the shape repeats that many times a second. {{ ref("generator/awg", "Your own waveforms") }}
@@ -625,6 +664,9 @@ shift clock
 Short
 :   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }} {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
 
+Speaker
+:   A part that turns a signal into sound by moving a cone in the field of a magnet. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
+
 {% if board.inside is defined %}
 
 {% if board.inside is defined %}
@@ -672,8 +714,14 @@ timer
 Track
 :   A thin strip of copper on a board, which carries a signal or a current from one point to another. {{ ref("mods/wireless-holes", "Where they are") }}
 {% endif %}
+Switch
+:   A part that opens and closes a path for current by hand. {{ ref("parts/switch", "Switches and push buttons") }}
+
 Symbol
 :   The short picture of a part that every circuit drawing shares. It shows the kind of part, not its size or make. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
+Throw
+:   One position that a pole of a switch can connect to. {{ ref("parts/switch", "Switches and push buttons") }}
 
 Time constant
 :   The resistance times the capacitance, τ = R × C, in seconds. A capacitor charged or emptied through that resistor covers about 63 % of the way in one time constant, and is full or empty for practical purposes after five. {{ ref("parts/capacitor-time", "A capacitor and time") }}

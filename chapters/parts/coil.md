@@ -39,7 +39,7 @@ A coil fails open, when its wire breaks: on resistance the meter shows {{ says("
 {{ photo("part-charger", "The part printed " ~ onboard("charger").marking ~ ", with a part printed " ~ onboard("ss34").marking ~ " and a coil printed " ~ a.marking ~ " beside it, on one ZT-706S, board " ~ board.inside.board.revision ~ ". A part is named by what is printed on it.") }}
 On the display side there is one printed {{ b.marking }}, {{ b.where }}: {{ b.what }}.
 {{ photo("part-coil-220", "The part printed " ~ b.marking ~ ", on one ZT-706S, board " ~ board.inside.board.revision ~ ".") }}
-We know them from their shape and their marking. What each coil does in the instrument we have not established.{% else %}We have not examined the board of a ZT-703S.{% endif %}
+We know them from their shape and their marking. What each coil does in the instrument we have not established.{% else %}We have not examined the board of a ZT-703S.{% endif +%}
 
 ### Measure it
 
