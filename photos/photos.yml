@@ -287,3 +287,121 @@ wireless-holes:
     - {n: 2, at: [95.2, 58.9]}
     - {n: 3, at: [95.2, 67.8]}
     - {n: 4, at: [95.2, 76.5]}
+# Close views of parts on the board, for the sections that explain each kind of part and for the parts list.
+# Each shows the board and its parts only. A part's own print, with its maker's name or mark, is what the picture
+# is for (R25): that is not the instrument maker's logo of R27.
+part-relay:
+  file: inside/part-relay.jpg
+  board: zt706s
+  kind: photograph
+  width: 70
+  alt: >-
+    A cream-coloured rectangular part lying on the board beside a meter jack, printed OMRON, G6KU-2F-Y, 2.4 VDC
+    and CHINA, with approval marks. Small black parts with three and six leads are to its right.
+  source: "our photograph 4028, crop 0.18,0.52,0.60,0.78"
+  cleared: "project lead, 2026-12-09: the board and its parts only; the fingertip at the top of 4028 is outside"
+part-banded:
+  file: inside/part-banded.jpg
+  board: zt706s
+  kind: photograph
+  width: 70
+  alt: >-
+    Two small tube-shaped parts with pale blue bodies and coloured bands, each soldered between two pads, at the
+    top of the picture. Below them the print of the VΩHz jack, turned on its side, the jack's metal tab at the
+    left, and a dull green round part with two leads at the right.
+  source: "our photograph 4028, crop 0.28,0.19,0.64,0.47"
+  cleared: "project lead, 2026-12-09: the board and its parts only; the fingertip at the top of 4028 is outside"
+part-meter-chip:
+  file: inside/part-meter-chip.jpg
+  board: zt706s
+  kind: photograph
+  width: 70
+  alt: >-
+    A square part with leads on all four sides, printed DTM0660L, RP52W.B and V271 beside a maker's mark; its
+    print is upside down in the picture. Above it an oval metal can printed 4.000. At the upper left an
+    eight-lead part printed RS3112A, also upside down. A column of small two-terminal parts runs down the right.
+  source: "our photograph 4029, crop 0.21,0.24,0.80,0.62"
+  cleared: "project lead, 2026-12-09: the board and its parts only; the fingers at the left of 4029 are outside"
+part-charger:
+  file: inside/part-charger.jpg
+  board: zt706s
+  kind: photograph
+  width: 65
+  alt: >-
+    An eight-lead part printed 4086B and 2503 beside a maker's mark. To its upper left a two-terminal part printed
+    SS34. Below it a dark square part printed 4R7, upside down in the picture. Around them small three-lead parts
+    printed A5SHB, A2SHB and S4.
+  source: "our photograph 4031, crop 0.285,0.36,0.80,0.78"
+  cleared: "project lead, 2026-12-09: the board and its parts only; the fingers at the left of 4031 are outside"
+part-processor:
+  file: inside/part-processor.jpg
+  board: zt706s
+  kind: photograph
+  width: 65
+  alt: >-
+    A large square part with a blank top and leads on all four sides. A white dot is printed on the board just
+    outside its upper right corner, and a small round dent is in its face inside the same corner. Above its upper
+    row of leads sits a small metal can printed 25.000 MHZ, upside down in the picture. The display's orange flat
+    cable covers the lower left corner, and the edge of a metal shield shows at the right.
+  source: "our photograph 4086, crop 0.28,0.25,0.585,0.72"
+  cleared: "project lead, 2026-12-09: the board, its parts and the display's cable only"
+part-crystal-chip:
+  file: inside/part-crystal-chip.jpg
+  board: zt706s
+  kind: photograph
+  width: 65
+  alt: >-
+    A square part with leads on all four sides, printed AG32VF303KCU6 and 2606. To its left a small metal can
+    printed 8.000 MHZ, upside down in the picture. The letters RX are printed on the board at the upper right.
+  source: "our photograph 4089, crop 0.33,0.46,0.60,0.73"
+  cleared: "project lead, 2026-12-09: the board and its parts only"
+part-networks:
+  file: inside/part-networks.jpg
+  board: zt706s
+  kind: photograph
+  width: 70
+  alt: >-
+    Six small black parts in two rows of three, each with four terminals on each long side. The upper row is
+    printed 202, 202 and 0, the first of them upside down; the lower row 102, 102 and 0.
+  source: "our photograph 4089, crop 0.36,0.72,0.67,0.94"
+  cleared: "project lead, 2026-12-09: the board and its parts only"
+part-coil-220:
+  file: inside/part-coil-220.jpg
+  board: zt706s
+  kind: photograph
+  width: 50
+  alt: >-
+    A dark square part with a rounded top, printed 220, turned on its side in the picture. Beside it at the left
+    a small part printed S4.
+  source: "our photograph 4089, crop 0.20,0.20,0.40,0.42"
+  cleared: "project lead, 2026-12-09: the board and its parts only"
+part-buzzer:
+  file: inside/part-buzzer.jpg
+  board: zt706s
+  kind: photograph
+  width: 50
+  alt: >-
+    A round black part with a hole in its middle, a small mark of a cross in a circle on its top and letters
+    moulded around its rim. A plus sign is printed on the board beside it. The top of a fuse shows below it.
+  source: "our photograph 4044, crop 0.455,0.42,0.90,0.80"
+  cleared: "project lead, 2026-12-09: the board and its parts only; the board maker's mark beside the buzzer is outside"
+part-display-cable:
+  file: inside/part-display-cable.jpg
+  board: zt706s
+  kind: photograph
+  width: 70
+  alt: >-
+    The display's flat orange cable, with fine lines along it, bending down into a long cream connector with a dark
+    bar along its edge. At the left, part of the large square part with leads on all four sides.
+  source: "our photograph 4097, crop 0.26,0.08,0.80,0.52"
+  cleared: "project lead, 2026-12-09: the board, its parts and the display's cable only; the table at the left of 4097 is outside"
+part-vpt:
+  file: inside/part-vpt.jpg
+  board: zt706s
+  kind: photograph
+  width: 70
+  alt: >-
+    A six-lead part, three leads on each side, printed VPT, 85BB-02A and 2545L, its print turned on its side. To
+    its left an eight-lead part whose print is upside down, and a small six-lead part above that.
+  source: "our photograph 4043, crop 0.36,0.05,0.95,0.34"
+  cleared: "project lead, 2026-12-09: the board and its parts only"
