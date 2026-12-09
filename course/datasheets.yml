@@ -85,6 +85,14 @@ datasheets:
       thres_15v: {text: "10 V typical (8.8 V to 11.2 V)", page: 5, condition: "a 15 V supply, 25 °C"}
       thres_share: {text: "about two thirds of the supply", page: 1, condition: "the threshold level, as the sheet's description gives it"}  # read by the course senior
       trig_share: {text: "about one third of the supply", page: 1, condition: "the trigger level, as the sheet's description gives it"}  # read by the course senior
+      astable_th: {text: "tH ≅ 0.693 (RA + RB) C", page: 12, condition: "equation 1, the output high time"}  # read by course writer 2
+      astable_tl: {text: "tL ≅ 0.693 RB C", page: 12, condition: "equation 2, the output low time"}
+      astable_t: {text: "T ≅ 0.693 (RA + 2RB) C", page: 12, condition: "equation 3, the period"}
+      astable_f: {text: "f ≅ 1.44 / ((RA + 2RB) C)", page: 12, condition: "equation 4, the frequency"}
+      monostable_tw: {text: "tw ≅ 1.1 RA C", page: 11, condition: "monostable operation, the output pulse"}
+      thres_5v_range: {text: "2.4 V to 4.2 V", page: 5, condition: "the threshold level, a 5 V supply, 25 °C"}
+      thres_15v_range: {text: "8.8 V to 11.2 V", page: 5, condition: "the threshold level, a 15 V supply, 25 °C"}
+      trig_5v_range: {text: "1.1 V to 2.2 V", page: 5, condition: "the trigger level, a 5 V supply, 25 °C"}
       monostable: {text: "the sequence ends only if the trigger is high for at least 10 µs before the end of the timing interval", page: 11, condition: "monostable operation"}  # read by the course senior
       voh_5v:    {text: "3.3 V typical, 2.75 V at least", page: 6, condition: "a 5 V supply, 100 mA out of the output"}  # read by the course senior
       voh_15v:   {text: "13.3 V typical, 12.75 V at least", page: 6, condition: "a 15 V supply, 100 mA out of the output"}

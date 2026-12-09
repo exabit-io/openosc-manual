@@ -20,6 +20,7 @@ examples:
   tol-104:      {kind: tolerance, parts: {X: c-100n}, tolerance: 0.2, unit: F}
   tol-1u:       {kind: tolerance, parts: {X: c-1u}, tolerance: 0.2, unit: F}
   tol-10u:      {kind: tolerance, parts: {X: c-10u}, tolerance: 0.2, unit: F}
+  tol-100k:     {kind: tolerance, parts: {X: r-100k}, tolerance: 0.01, unit: Ω}
 
   coil-kit:     {kind: part, parts: {X: l-1m}, unit: H}
   pot-kit:      {kind: part, parts: {X: rv-10k}, unit: Ω}
@@ -144,3 +145,12 @@ examples:
   # switching/attenuator: probe_x10 is the probe's input resistance at X10 (its leaflet: board.probe.input_resistance,
   # "1 MΩ / 10 MΩ"); scope_in the oscilloscope's input resistance (the maker's manual: board.manual.scope_impedance).
   probe-split:     {kind: probe_split, probe_x10: 1.0e+7, scope_in: 1.0e+6}
+  # time/timer: practice/timer-astable's parts by the sheet's equations; the resistors 1 %, the 10 nF ceramic 20 %.
+  timer-spread:    {kind: astable_spread, parts: {A: r-10k, B: r-47k, C: c-10n}, tol_r: 0.01, tol_c: 0.2}
+  # time/rc-clock: practice/relaxation's oscillator, with the same tolerances.
+  rc-clock:        {kind: rc_clock, parts: {BT1: bt-9v, U1: u-opamp, R1: r-100k, R2: r-100k, R3: r-100k, R4: r-100k, C1: c-10n}, tol_r: 0.01, tol_c: 0.2}
+  # time/counting: the firmware's gate window (counter_window.hpp: 20 ms to 200 ms, aimed at 2000 edges) for a 1 kHz
+  # signal; and reciprocal counting at the default run mode's 200 MHz clock (run_mode.hpp, instrument_preferences.hpp)
+  # over a 250 ms window, for a 500 Hz signal (read by course writer 1).
+  gate-count:      {kind: gate_count, frequency: 1000, minimum: 0.02, maximum: 0.2, target: 2000}
+  reciprocal:      {kind: reciprocal, clock: 2.0e+8, window: 0.25, signal: 500}

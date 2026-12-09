@@ -383,12 +383,75 @@ def probe_split(v, entry):
             "ratio": f"{entry['probe_x10'] / entry['scope_in']:g}"}
 
 
+def astable_spread(v, entry):
+    """time/timer: the 555 astable's frequency and duty by its sheet's equations (ds-ne555 astable_f), and the band
+    the parts' tolerances give: the resistors at tol_r, the capacitor at tol_c."""
+    a, b, c, tr, tc = v["A"], v["B"], v["C"], entry["tol_r"], entry["tol_c"]
+    f = lambda a_, b_, c_: 1.44 / ((a_ + 2 * b_) * c_)
+    d = lambda a_, b_: (a_ + b_) / (a_ + 2 * b_)
+    corners = [(a * (1 + sa * tr), b * (1 + sb * tr), c * (1 + sc * tc)) for sa in (-1, 1) for sb in (-1, 1) for sc in (-1, 1)]
+    fs, ds = [f(*k) for k in corners], [d(k[0], k[1]) for k in corners]
+    return {"frequency": eng(f(a, b, c), "Hz"), "duty": f"{100 * d(a, b):.1f} %", "f_low": eng(min(fs), "Hz"), "f_high": eng(max(fs), "Hz"),
+            "duty_low": f"{100 * min(ds):.1f} %", "duty_high": f"{100 * max(ds):.1f} %"}
+
+
+def rc_clock(v, entry):
+    """time/rc-clock: practice/relaxation's oscillator. R1, R2, R3 set the two levels (to the supply, to the common,
+    to the output); R4 and C1 the timing. The output's high level stops short of the supply (parts.yml high_drop,
+    typical). The band tries every corner of the four resistors at tol_r and C1 at tol_c."""
+    vs, top = v["BT1"], v["BT1"] - v["U1_high_drop"]
+    def run(r1, r2, r3, r4, c1):
+        g = 1 / r1 + 1 / r2 + 1 / r3
+        upper, lower = (vs / r1 + top / r3) / g, (vs / r1) / g
+        rise = r4 * c1 * math.log((top - lower) / (top - upper))
+        fall = r4 * c1 * math.log(upper / lower)
+        return rise, fall
+    nom = run(v["R1"], v["R2"], v["R3"], v["R4"], v["C1"])
+    tr, tc = entry["tol_r"], entry["tol_c"]
+    import itertools
+    fs = []
+    for s in itertools.product((-1, 1), repeat=5):
+        r = [v[k] * (1 + s[i] * tr) for i, k in enumerate(("R1", "R2", "R3", "R4"))]
+        rise, fall = run(*r, v["C1"] * (1 + s[4] * tc))
+        fs.append(1 / (rise + fall))
+    return {"resistor": eng(v["R4"], "Ω"), "capacitor": eng(v["C1"], "F"), "tau": eng(v["R4"] * v["C1"], "s"),
+            "rise": eng(nom[0], "s"), "fall": eng(nom[1], "s"), "period": eng(sum(nom), "s"),
+            # two figures, as practice/relaxation prints the same circuit's frequency
+            "frequency": eng(1 / sum(nom), "Hz", 2), "low": eng(min(fs), "Hz", 2), "high": eng(max(fs), "Hz", 2)}
+
+
+def gate_count(v, entry):
+    """time/counting: a counter that counts a signal's edges for a gate time: the firmware's window between its least
+    and its most, aimed at a target number of edges (src/acquisition/counter_window.hpp, read by course writer 1)."""
+    f = entry["frequency"]
+    gate = min(entry["maximum"], max(entry["minimum"], entry["target"] / f))
+    return {"frequency": eng(f, "Hz"), "minimum": eng(entry["minimum"], "s"), "maximum": eng(entry["maximum"], "s"),
+            "target": f"{entry['target']:g}", "gate": eng(gate, "s"), "edges": f"{f * gate:g}", "step": eng(1 / gate, "Hz"),
+            "relative": f"{100 / (f * gate):g} %"}
+
+
+def reciprocal(v, entry):
+    """time/counting: reciprocal counting, timing whole periods of the signal against the timer's clock over a window
+    (the firmware's run-mode clock and window, read by course writer 1 from its source)."""
+    clock, window, sig = entry["clock"], entry["window"], entry["signal"]
+    ticks = clock * window
+    return {"clock": eng(clock, "Hz"), "window": eng(window, "s"), "signal": eng(sig, "Hz"), "periods": f"{sig * window:g}",
+            "ticks": f"{ticks / 1e6:g} million", "tick": eng(1 / clock, "s"), "tick_share": _power_of_ten(1 / ticks)}
+
+
+def _power_of_ten(x):
+    """2e-08 as "2 × 10⁻⁸", with the exponent in superscript digits."""
+    mantissa, exponent = f"{x:.0e}".split("e")
+    sup = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
+    return f"{mantissa} × 10{str(int(exponent)).translate(sup)}"
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
          "sketch_time": sketch_time, "datasheet": datasheet,
-         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step, "feedback": feedback, "divider_out": divider_out, "probe_split": probe_split}
+         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step, "feedback": feedback, "divider_out": divider_out, "probe_split": probe_split, "astable_spread": astable_spread, "rc_clock": rc_clock, "gate_count": gate_count, "reciprocal": reciprocal}
 
 
 def load(parts):
@@ -404,7 +467,7 @@ def load(parts):
                 raise SystemExit(f"course: {ident}: {letter} is {name!r}, which is not in circuits/parts.yml")
             if "value" in parts[name]:
                 values[letter] = parts[name]["value"]
-            for extra in ("resistance", "forward", "forward_low", "saturation", "forward_current", "name"):
+            for extra in ("resistance", "forward", "forward_low", "saturation", "forward_current", "name", "high_drop"):
                 if extra in parts[name]:
                     values[f"{letter}_{extra}"] = parts[name][extra]
         found[ident] = KINDS[entry["kind"]](values, entry)
