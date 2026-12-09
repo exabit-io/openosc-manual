@@ -1,0 +1,46 @@
+{#! sources: board:inside, src:include/openosc/board/capabilities.hpp, src:src/ui/settings/information.cpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices !#}
+These are the parts whose marking was read on the photographs of one ZT-706S, taken apart in December 2026. That is one instrument: other units may differ. The board carries {{ board.inside.board.printed }} and is marked {{ board.inside.board.revision }}.
+
+Left, right, above and below are as you see the battery side with the back cover off, the oscilloscope sockets at the top and the meter jacks at the bottom; for the display side, as you see it from the front with the sockets at the top.
+
+Each row gives the marking as it is printed. What a part is, is given only where the firmware's source, the wiki, or the part's shape together with its marking says so; otherwise the table reads "not established". The large square part with no marking is the processor.
+
+| Marking as printed | Leads | Side | Where | Count | What it is |
+| --- | --- | --- | --- | --- | --- |
+{% for p in board.inside.parts %}| {{ p.marking or "not printed" }}{% if p.also is defined %} (also {{ p.also }}){% endif %} | {{ p.leads | default("") }} | {{ p.side }} | {{ p.where }} | {{ p.count | default(1) }} | {% if p.what is defined %}{{ p.what }}{% if p.known_from is defined %} ({{ p.known_from }}){% endif %}{% else %}not established{% endif %} |
+{% endfor +%}
+
+Notes on the counts. {% for p in board.inside.parts if p.more is defined %}For {{ p.marking }}: {{ p.more }}. {% endfor +%}
+
+{% if board.inside.not_read %}
+These markings could not be read whole on any photograph, so they are not guessed.
+
+| Leads | Side | Where | Read |
+| --- | --- | --- | --- |
+{% for n in board.inside.not_read %}| {{ n.leads | default("") }} | {{ n.side }} | {{ n.where }} | {{ n.read | default("not read") }} |
+{% endfor +%}
+{% endif +%}
+
+{% if board.inside.no_marking %}
+These parts have nothing printed on them. The photographs do not identify them, so they are not named here.
+
+| Side | Where | What it looks like |
+| --- | --- | --- |
+{% for n in board.inside.no_marking %}| {{ n.side }} | {{ n.where }} | {{ n.look }} |
+{% endfor +%}
+{% endif +%}
+
+Besides the large square part with no marking, {{ board.inside.unmarked | length }} more chips have no marking on their top side. Each is listed with its leads and where it sits.
+
+| Leads | Side | Where |
+| --- | --- | --- |
+{% for u in board.inside.unmarked %}| {{ u.leads }} | {{ u.side }} | {{ u.where }} |
+{% endfor +%}
+
+The external storage chip, on the processor's SPI4 bus, has a JEDEC ID, shown on the {{ row_page("settings/device/storage") }} page of Device and, after "NOR:", in Recovery's main menu (see {{ ref("settings/device/storage", "Storage") }}). That names the chip, not the package on the board that holds it, so the unmarked chips above stay unmarked.
+
+There are {{ board.inside.shields }} shields, one on each side of the board. Nobody has looked under them, and this manual does not send you under a shield. The pads on the battery side are {{ board.inside.pads.battery_side | join(", ") }}. The pads on the display side are {{ board.inside.pads.display_side | join(", ") }}. This manual does not use a probe on any pad.
+
+The wiki names two parts that this board may carry. Neither was seen by its marking: {{ board.inside.named_by_wiki_not_seen | join(", ") }}. Their presence on this board is not established.
+
+Many small resistors and capacitors carry only a value code, and these photographs do not allow a full list of them.
