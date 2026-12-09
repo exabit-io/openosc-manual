@@ -59,6 +59,8 @@ datasheets:
       sec_app:   {text: "the application section", page: 27, condition: "section 8"}
       sec_package: {text: "the mechanical information", page: 32, condition: "section 11, the package drawings"}
       vcm_rec:   {text: "from V− up to V+ minus 2 V", page: 5, condition: "recommended, the LM358, common-mode voltage"}
+      vout_high_max: {text: "1.5 V below V+ at most", page: 10, condition: "a 5 V supply, a load of 2 kΩ or more"}  # read by course writer 1
+      vout_low_max: {text: "20 mV at most", page: 10, condition: "a 5 V supply, a load of 10 kΩ or less, 0 to 70 °C"}
   ne555:
     document: "Texas Instruments, NE555 and family, SLFS022K, revised March 2026"
     url: https://www.ti.com/lit/ds/symlink/ne555.pdf
@@ -134,6 +136,7 @@ datasheets:
       ifsm:      {text: "25 A", page: 2, condition: "for one cycle"}
       case:      {text: "axial leads, the cathode marked by a band", page: 1, condition: "the package"}
       use:       {text: "rectifiers in low-voltage, high-frequency inverters, freewheeling and polarity protection", page: 1, condition: "what the maker says the part is for"}
+      ir_25:     {text: "1.0 mA at most", page: 2, condition: "the rated 20 V in reverse, 25 °C"}  # read by course writer 1
   1n4001:
     document: "onsemi, Axial-Lead Glass Passivated Standard Recovery Rectifiers, 1N4001 to 1N4007, 1N4001/D, Rev. 18, June 2024"
     url: https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf

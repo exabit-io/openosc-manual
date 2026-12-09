@@ -291,12 +291,46 @@ def led_loop(v, entry):
     return {"volts": eng(entry["volts"], "V"), "ohms": eng(v["R"], "Ω"), "current": eng(i, "A"), "power": eng(i * i * v["R"], "W")}
 
 
+def coil_switch(v, entry):
+    """switching/transistor-switch: the 2N7000, driven by the 555 of practice/timer-astable, switching the battery
+    through R and the kit's coil, the 1N5817 across the coil. rds_on is the 2N7000's maximum at 10 V on the gate,
+    vf the 1N5817's maximum at 0.1 A (the bound for the diode's drop), rating the resistor's quarter watt. The 555's
+    duty and low time come from its timing parts A, B, C (the astable's own formulas)."""
+    vs, r, l, rc = v["V"], v["R"], v["L"], v["L_resistance"]
+    on = vs / (r + rc + entry["rds_on"])
+    duty = (v["A"] + v["B"]) / (v["A"] + 2 * v["B"])
+    off_time = 0.693 * v["B"] * v["C"]
+    tau_off = l / rc
+    return {"r_series": eng(r, "Ω"), "coil_l": eng(l, "H"), "coil_r": eng(rc, "Ω"), "on_current": eng(on, "A"),
+            "duty": f"{100 * duty:.1f} %", "heat": eng(on * on * r * duty, "W"), "heat_rating": eng(entry["rating"], "W"),
+            "drain_on": eng(on * entry["rds_on"], "V"), "tau_on": eng(l / (r + rc), "s"), "tau_off": eng(tau_off, "s"),
+            "five_tau_off": eng(5 * tau_off, "s"), "off_time": eng(off_time, "s"), "margin": f"{off_time / (5 * tau_off):.1f}",
+            "min_coil_r": eng(5 * l / off_time, "Ω"), "no_resistor_current": eng(vs / rc, "A"),
+            "clamp": eng(vs + entry["vf"], "V"), "reversed_current": eng(vs / r, "A"),
+            "average_low": eng((1 - duty) * vs, "V"), "average_high": eng((1 - duty) * (vs + entry["vf"]), "V")}
+
+
+def comparator_levels(v, entry):
+    """switching/comparator on a 5 V supply: the pot P with a series resistor S above it sets one input; a divider T
+    over U ∥ W sets the reference, and F feeds the output back to it. The levels follow V = (Vref·F + Vout·Rth) /
+    (Rth + F), with the output's high and low bounded by the sheet's swing rows at 5 V (vout_high_max, vout_low_max)."""
+    vs = entry["supply"]
+    bottom = v["U"] * v["W"] / (v["U"] + v["W"])
+    ref, rth = vs * bottom / (v["T"] + bottom), v["T"] * bottom / (v["T"] + bottom)
+    level = lambda vout: (ref * v["F"] + vout * rth) / (rth + v["F"])
+    vh_lo, vh_hi, vl_lo, vl_hi = level(vs - entry["drop_max"]), level(vs), level(0.0), level(entry["vol_max"])
+    return {"supply": eng(vs, "V"), "r_top": eng(v["S"], "Ω"), "r_fb": eng(v["F"], "Ω"), "r_th": eng(rth, "Ω"),
+            "span_lo": eng(0.0, "V"), "span_hi": eng(vs * v["P"] / (v["S"] + v["P"]), "V"), "vcm_hi": eng(vs - entry["vcm_drop"], "V"),
+            "ref": eng(ref, "V"), "vh": f"{vh_lo:.2f} V to {vh_hi:.2f} V", "vl": eng(vl_hi, "V") if abs(vl_hi - vl_lo) < 0.005 else f"{vl_lo:.2f} V to {vl_hi:.2f} V",
+            "gap": f"{vh_lo - vl_hi:.2f} V to {vh_hi - vl_lo:.2f} V"}
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
          "sketch_time": sketch_time, "datasheet": datasheet,
-         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop}
+         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels}
 
 
 def load(parts):

@@ -116,3 +116,12 @@ examples:
   led-5v:          {kind: led_loop, parts: {D: led-red, R: r-220}, volts: 5.0}
   ds-mc78l05a:     {kind: datasheet, datasheet: mc78l05a}
   ds-ua78l:        {kind: datasheet, datasheet: ua78l}
+  # switching/transistor-switch: the coil switched by the 2N7000 from the 555 of practice/timer-astable (its timing
+  # parts A, B, C). rds_on: ds-2n7000 at 10 V on the gate, at most; vf: ds-1n5817 vf_01 at 0.1 A, at most; rating:
+  # the kit's resistors are a quarter watt (parts.yml).
+  coil-switch:     {kind: coil_switch, parts: {V: bt-9v, R: r-1k, L: l-1m, A: r-10k, B: r-47k, C: c-10n}, rds_on: 5.0, vf: 0.32, rating: 0.25}
+  # practice/rc-highpass: what flows through the output, per volt of the generator's level (no data gives it), over R1.
+  gen-r1:          {kind: ohm, parts: {R: r-1k}, given: {V: 1.0}}
+  # switching/comparator on the 78L05's 5 V (ds-mc78l05a vo typical): the output's swing from ds-lm358 vout_high_max
+  # (1.5 V below V+) and vout_low_max (20 mV); the input range from vcm_rec (V+ less 2 V).
+  comparator-levels: {kind: comparator_levels, parts: {S: r-10k, P: rv-10k, T: r-10k, U: r-10k, W: r-10k, F: r-100k}, supply: 5.0, drop_max: 1.5, vol_max: 0.02, vcm_drop: 2.0}
