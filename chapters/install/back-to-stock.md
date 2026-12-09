@@ -14,7 +14,7 @@ The people who wrote this manual found no report of anyone going back on a {{ bo
 {% if board.factory.firmware_listed %}
    When it was checked, that row held a file ending in `.ZTK`.
 {% else %}
-   The people who wrote this manual saw that row but did not open it, so they cannot say that the file is there.
+   The people who wrote this manual saw that row but did not open it, so they cannot say whether the file is there.
 {% endif %}
 2. Switch the instrument off. Hold {{ key("F1") }} while switching it on, and release it when the
    screen shows {{ says("USB: Disk Driver") }}, as in
