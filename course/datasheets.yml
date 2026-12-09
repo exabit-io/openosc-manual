@@ -44,6 +44,11 @@ datasheets:
       vol:       {text: "0.9 V at most", page: 323, condition: "20 mA into the pin, a 5 V supply, 85 °C"}
       voh:       {text: "4.2 V at least", page: 323, condition: "20 mA out of the pin, a 5 V supply, 85 °C"}
       pin_current_max: {text: "40.0 mA", page: 322, condition: "absolute maximum, per pin"}
+      xtal_kinds: {text: "either a quartz crystal or a ceramic resonator may be used", page: 38, condition: "the crystal oscillator"}  # read by the course senior
+      xtal_caps: {text: "C1 and C2 should always be equal for both crystals and resonators", page: 38, condition: "the crystal oscillator"}
+      rc_factory: {text: "±10 %", page: 313, condition: "the internal RC oscillator at 8.0 MHz, 3 V, 25 °C, factory calibration"}
+      rc_user: {text: "±1 %", page: 313, condition: "7.3 MHz to 8.1 MHz, 1.8 V to 5.5 V, −40 °C to 85 °C, user calibration"}
+      timer_ctc: {text: "the output frequency is the timer's clock over 2 times the prescaler times (1 plus the compare value)", page: 132, condition: "Timer/Counter1 in CTC mode with the output toggled on each compare match"}
   lm358:
     document: "Texas Instruments, LM358 and family, SLOS068AB, revised October 2024"
     url: https://www.ti.com/lit/ds/symlink/lm358.pdf

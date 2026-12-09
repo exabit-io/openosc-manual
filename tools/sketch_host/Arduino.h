@@ -31,6 +31,18 @@ inline void digitalWrite(uint8_t, uint8_t) {}
 inline void noInterrupts() {}
 inline uint8_t PORTD = 0;
 
+// Timer1's registers and bit names, for sketches that set the timer directly (clock_toggle): plain variables here,
+// written and never read back by the host check.
+#ifndef _BV
+#define _BV(bit) (1 << (bit))
+#endif
+inline uint8_t TCCR1A = 0;
+inline uint8_t TCCR1B = 0;
+inline uint16_t OCR1A = 0;
+#define COM1A0 6
+#define WGM12 3
+#define CS10 0
+
 struct HostSerial {
     void begin(long) {}
     void println(const char *text) { std::printf("%s\n", text); }

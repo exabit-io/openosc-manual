@@ -446,12 +446,22 @@ def _power_of_ten(x):
     return f"{mantissa} × 10{str(int(exponent)).translate(sup)}"
 
 
+def ppm_scale(v, entry):
+    """time/oscillator: the square wave a sketch sets (its constant `name`, against the clock `nominal` its software
+    assumes), and what 1, 100 and 1000 parts per million of it are in hertz."""
+    import circuits
+    num = lambda s: float(str(s).rstrip("UuLl"))
+    f, clock = num(circuits.constant(entry["sketch"], entry["name"])), num(circuits.constant(entry["sketch"], entry["nominal"]))
+    return {"set": eng(f, "Hz"), "nominal": eng(clock, "Hz"), "pin": entry["pin"],
+            "one": eng(f * 1e-6, "Hz"), "hundred": eng(f * 1e-4, "Hz"), "thousand": eng(f * 1e-3, "Hz")}
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
          "sketch_time": sketch_time, "datasheet": datasheet,
-         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step, "feedback": feedback, "divider_out": divider_out, "probe_split": probe_split, "astable_spread": astable_spread, "rc_clock": rc_clock, "gate_count": gate_count, "reciprocal": reciprocal}
+         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step, "feedback": feedback, "divider_out": divider_out, "probe_split": probe_split, "astable_spread": astable_spread, "rc_clock": rc_clock, "gate_count": gate_count, "reciprocal": reciprocal, "ppm_scale": ppm_scale}
 
 
 def load(parts):

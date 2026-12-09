@@ -1696,6 +1696,26 @@ def ne555_block(ex):
     return frame(w, h + 6, body)
 
 
+def crystal_oscillator(ex):
+    """time/oscillator: a chip's oscillator as its sheet draws it in words: an inverting amplifier between XTAL1 and
+    XTAL2, the crystal (or resonator) across the two pins, and two equal capacitors from the pins to the common."""
+    import schemdraw.logic as logic
+
+    def build(d, elm, c):
+        d += (a := elm.Dot().label("XTAL1", "left"))
+        d += logic.Not().right().at(a.center).label("inside the chip", "top", ofst=0.3)
+        d += elm.Line().right().length(0.5)
+        d += (b := elm.Dot().label("XTAL2", "right"))
+        d += elm.Line().at(a.center).up().length(1.6)
+        d += elm.Crystal().right().tox(b.center).label("crystal or resonator", "top")
+        d += elm.Line().toy(b.center)
+        d += elm.Capacitor().at(a.center).down().length(2).label("C1", "top")
+        d += elm.Ground()
+        d += elm.Capacitor().at(b.center).down().length(2).label("C2", "bottom")
+        d += elm.Ground()
+    return _schematic(build)[0]
+
+
 def chip_cutaway(ex):
     w, h = 600, 230
     body = [f'<rect x="150" y="50" width="300" height="130" rx="8" fill="#2b2b2b" stroke="{INK}" stroke-width="1.2"/>',
@@ -1838,7 +1858,7 @@ DRAWINGS.update({
     "cc-cv": cc_cv, "gain-waves": gain_waves, "coil-step": coil_step, "coil-step-trace": coil_step_trace,
     "converter-buck": converter_buck, "converter-boost": converter_boost, "rail-load": rail_load, "reverse-diode": reverse_diode,
     "comparator-levels": comparator_levels, "feedback-loop": feedback_loop, "attenuator": attenuator,
-    "rc-clock": rc_clock, "timer-astable-wave": timer_astable_wave, "gate-count": gate_count, "ne555-block": ne555_block, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
+    "rc-clock": rc_clock, "crystal-oscillator": crystal_oscillator, "timer-astable-wave": timer_astable_wave, "gate-count": gate_count, "ne555-block": ne555_block, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
 })
 
 

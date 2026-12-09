@@ -154,3 +154,7 @@ examples:
   # over a 250 ms window, for a 500 Hz signal (read by course writer 1).
   gate-count:      {kind: gate_count, frequency: 1000, minimum: 0.02, maximum: 0.2, target: 2000}
   reciprocal:      {kind: reciprocal, clock: 2.0e+8, window: 0.25, signal: 500}
+  # time/oscillator: the ATmega328P's own RC oscillator, ±10 % as it leaves the factory (ds-atmega328p rc_factory),
+  # and the square wave the sketch clock_toggle sets, with what 1, 100 and 1000 ppm of it are.
+  rc-factory:      {kind: ppm, frequency: 8.0e+6, ppm: 100000}
+  clock-scale:     {kind: ppm_scale, sketch: clock_toggle, name: OUT_HZ, nominal: CLOCK_HZ, pin: D9}
