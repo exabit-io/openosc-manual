@@ -51,11 +51,11 @@ comes out first, as {{ ref("safety/battery", "Replacing the battery") }} says, a
 switched off.{% endif %} With the cell in, a bridge of solder across two pads can short the cell's supply, and a
 shorted lithium cell can catch fire.
 
-Copy the files you want to keep off the chip. The format that follows erases all of them, including the settings and
-the calibration files. The folders to copy are `SETTINGS`, `CALIBRATION` (your calibration files), `BACKUP`,
-`SCREENSHOTS` and `CAPTURES` (`wiki:Mod-Larger-NOR-Flash`, "Before you replace the chip"). Copy them the way
-{{ ref("files/screenshots", "Copying them to a computer") }} describes for the screenshots folder: the others are on the
-same drive and are copied the same way. Check the copy on the computer before you change anything.
+Copy the whole `/openosc` folder off the chip, with everything in it: your settings, your calibration files, and whatever
+else the instrument has written there (`wiki:Mod-Larger-NOR-Flash`, "Before you replace the chip"). Copy it the way
+{{ ref("files/screenshots", "Copying them to a computer") }} describes for the screenshots folder. Check the copy on the
+computer before you change anything. The files are lost because the chip is changed, not because of the format: they stay
+on the old chip, which goes out with them, and the new chip starts empty.
 
 ### After the replacement
 

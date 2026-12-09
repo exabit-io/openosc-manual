@@ -5,7 +5,7 @@ These readings are made as {{ ref("faults/board", "On the open board") }} says: 
 {% if m.leads_shorted_ohms is defined and m.leads_shorted_ohms %}
 ### What the current path read
 
-On ours, the readings in ohms were taken with the cell out, the meter's own leads reading {{ m.leads_shorted_ohms }} touched together. The three joints that read a fifth of an ohm or less, next to nothing beside the leads' own reading, are joined. {% if m.ma_fuse_to_com_ohms %}The standing fuse's upper clip read {{ m.ma_fuse_to_com_ohms }} to the COM tab, about an ohm more than the leads: something of about one ohm lies between that clip and COM. We do not know what, and we name no part for it. {% endif %}A hand-held meter's tips on solder add a few hundredths of an ohm of their own, so nothing is read into a difference as small as the one between these joints. With a good fuse, a current range that reads nothing points at one of these joints: read each against the same pair on the good instrument. {% endif +%}
+On ours, the readings in ohms were taken with the cell out, and the meter's own leads read {{ m.leads_shorted_ohms }} touched together. All three joints beeped, so they are joined. The 10 A joint read {{ m.a_tab_to_fuse_clip_ohms }}, close to the leads' own reading. The mA joint read {{ m.ma_tab_to_fuse_clip_ohms }}, and the bare wire's end read {{ m.wire_end_to_com_tab_ohms }}: more than the leads' own reading. We do not know how much of that is the tips' contact and how much is the path. {% if m.ma_fuse_to_com_ohms %}The standing fuse's upper clip read {{ m.ma_fuse_to_com_ohms }} to the COM tab, also more than the leads' own reading. Something lies between that clip and COM. We do not know what, and we name no part for it. {% endif %}With a good fuse, a current range that reads nothing points at one of these joints: read each against the same pair on the good instrument. {% endif +%}
 
 ### The fuses
 
@@ -16,7 +16,7 @@ recognized-component mark.
 
 What matters on ohms is whether a fuse reads a small figure or no reading at all. A small figure says that the fuse
 carries current. No reading, with the meter showing that it has no value, says that the fuse is open. Ours were read
-{{ board.inside.fuses.resistance_read }}; nobody noted whether that was the same meter and leads. So our two figures
+{{ board.inside.fuses.resistance_read }}; we did not note whether that was the same meter and leads. So our two figures
 tell you little on their own: on the 10 A fuse {{ board.inside.fuses.a_jack.resistance_seen }}, and on
 the 600 mA fuse {{ board.inside.fuses.ma_jack.resistance_seen }}. Read your own two fuses against the good instrument's,
 and say which reading you made. Before you read the joints, read across each fuse's own two clips. An intact fuse reads a

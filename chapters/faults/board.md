@@ -10,11 +10,9 @@ With the cell out, nothing on the board is powered.
 **Before each reading.** Keep the USB cable out, and nothing plugged into any jack or socket. The probe tips touch the
 metal tabs of the jacks inside the case, and the clips and the pads on the board. They do not go into the jacks.
 
-Set the meter as {{ ref("dmm-functions/resistance", "Resistance") }} describes. Lift both leads, select ohms, and check
-the symbol and the unit on the screen before you touch the board. Then put the black tip on the first point and the red
-tip on the second. Lift both again when the reading is taken.
+Set the meter to continuity, the beeper, as {{ ref("dmm-functions/continuity-diode", "Continuity") }} describes, for the beep rows. Set it to ohms, as {{ ref("dmm-functions/resistance", "Resistance") }} describes, for the row that gives a figure. In either, lift both leads, check the symbol and the unit on the screen before you touch the board, put the black tip on the first point and the red tip on the second, and lift both again when the reading is taken.
 
-Before the first reading, touch the two tips together. The meter then shows the leads' own resistance, the floor that every
+Before the first reading, touch the two tips together. On continuity the meter beeps; on ohms it shows the leads' own resistance, the floor that every
 reading below must rise above. If it does not show a near-zero figure, the leads or the function are wrong, and no reading
 after it is trustworthy yet. A capacitor on the board can keep a little charge for a while after the cell comes out, and that upsets an ohms
 reading: if a figure drifts while the tips are still, wait a minute and read again.
@@ -24,10 +22,7 @@ reading: if a figure drifts while the tips are still, wait a minute and read aga
 Each current jack has its own fuse. The 10 A jack's tab is soldered to the right-hand clip of the fuse that lies along
 the bottom edge of the board, and the mA jack's tab is joined by a track to the lower clip of the fuse that stands at the
 right edge. The fuse that lies along the bottom edge has a bare wire at its left-hand clip, and that wire's upper end
-stands between the printed words COM and mAuA. The joints were traced by eye on photographs of one board, and nothing in
-them was measured
-({{ ref("inside/traced", "What can be followed on the photographs") }}). The upper clip of the standing fuse is not
-followed past its pad, so the ohms reading across it shows what the path is and nothing about where it goes.
+stands between the printed words COM and mAuA. The joints were first traced by eye on photographs of one board ({{ ref("inside/traced", "What can be followed on the photographs") }}). Then each was read with a meter, and the table below gives the readings. The upper clip of the standing fuse was not followed past its pad on the photographs. {% if board.inside.measured.ma_fuse_to_com_ohms is not none %}By the meter it reaches the COM tab through {{ board.inside.measured.ma_fuse_to_com_ohms }}, which is more than the leads' own reading: the meter shows a path, not where it runs.{% else %}We have not read that clip to the COM tab with a meter yet.{% endif +%}
 
 {{ photo("board-points", "The jack end of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", seen from the back with the cell out. Numbers 1 to 8 are explained below the picture.") }}
 

@@ -1,4 +1,4 @@
-{#! sources: wiki:Mod-ESP32-C3-Wireless-Module (step 4 of the C3 steps; the module may sleep until the instrument wakes it); src:src/esp32/README.md (Use from the instrument, lines 74 to 80; Build and install, line 59); src:src/esp32/main/main.cpp (app_main, lines 510 to 530: when the module sleeps at start-up); src:include/openosc/companion/protocol.hpp (the default password); src:src/esp32/main/network_identity.cpp (the password rule) !#}
+{#! sources: wiki:Mod-ESP32-C3-Wireless-Module (step 4 of the C3 steps; the module may sleep until the instrument wakes it); src:src/esp32/README.md (Use from the instrument, lines 74 to 80; Build and install, line 59); src:src/esp32/main/main.cpp (app_main, lines 520 to 525: when the module sleeps at start-up; recoveryRequested, line 52 to 58); src:include/openosc/companion/protocol.hpp (the default password); src:src/esp32/main/network_identity.cpp (the password rule) !#}
 This is the module's first start, with nothing else connected to it. You have written the file. The module is still
 alone, with no wire to the instrument, so the instrument cannot wake it yet. Check the load with what the computer
 tells you, as below.
@@ -10,7 +10,7 @@ The sources give a rule for the module's USB socket and not the reason for it:
 > Never plug a USB cable into the SuperMini while it is connected to the instrument.
 > (`wiki:Mod-ESP32-C3-Wireless-Module`, Wiring)
 
-Our reading of the wiring is this. The module's power pin (3V3 on the C3, B+ on the S3) and its GND pin are wired to
+Our reading of the wiring is this. The module's power pin (3V3 on the C3, and B+ on the S3 board the wiki shows) and its GND pin are wired to
 the instrument's own supply and ground, and the instrument's USB port is not isolated from its measurement inputs
 (`wiki:USB-and-Remote-Mode`; {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}). So a computer plugged
 into the module's socket would tie its own supply and ground to the instrument through the module's wires. We have not
@@ -25,19 +25,20 @@ step 4). The chip named must be the one your file is for. If esptool names the o
 module: take the file for your chip from the same release, which the README says each module accepts only
 (`src/esp32/README.md`, line 10).
 
-On its own, the module does not start its network. The firmware's start-up sends it back to sleep when no instrument has
-woken it and no network was saved (`src/esp32/main/main.cpp`, lines 510 to 530). So a missing network after the load is
+On its own, the module does not start its network. The firmware's start-up sends it back to sleep unless the instrument woke
+it, Development Mode was saved, a browser update is being resumed, or GPIO5 is held to ground at reset (`src/esp32/main/main.cpp`,
+lines 520 to 525). So a missing network after the load is
 what the firmware does, and it is not a failed load. The network is checked later, when the instrument can wake the
-module. {% if board.inside is defined %}That is in {{ ref("mods/wireless-fit", "Solder the module in, and check it") }}, after
+module. {% if board.inside is defined %}That is in {{ ref("mods/wireless-switch-on", "Switch on with the module fitted") }}, after
 the module is wired.{% else %}We have not wired a module to a ZT-703S, so we give no step for that check on that
 instrument.{% endif +%}
 
-When the instrument is awake and the module is wired, the check is this. Open {{ menu("Settings", "Wireless Module") }} and
+{% if board.inside is defined %}When the instrument is awake and the module is wired, the check is this. Open {{ menu("Settings", "Wireless Module") }} and
 choose {{ says("Power") }}. Then choose {{ says("Wi-Fi mode") }}, then {{ says("Access point") }}. In access-point mode the {{ says("Network") }} row shows the
 name, which is `OpenOSC-` followed by six hexadecimal digits (`src/esp32/README.md`, lines 74 and 75;
 `src/esp32/main/main.cpp`, line 335). Those six digits are the last six
 of the module's own Wi-Fi address, so the name tells you which module answered. Open `http://openosc.local/` in a
-browser. If the name does not resolve, use `http://192.168.4.1/` (lines 75 and 80).
+browser. If the name does not resolve, use `http://192.168.4.1/` (lines 75 and 80).{% endif +%}
 
 ### Change the password at once
 
@@ -60,11 +61,11 @@ project's wiki says the same: the module may go to sleep and disappear from USB 
 
 ### When nothing appears
 
-1. The computer shows no serial port after the BOOT and RESET steps. Check that the cable carries data, not power only
-   (`wiki:Mod-ESP32-C3-Wireless-Module`, What you need). Then repeat the BOOT and RESET steps and run esptool again.
-2. esptool names a chip other than your file's. Stop, and take the file for your chip from the release. The module refuses
-   a file built for the other chip (`src/esp32/README.md`, line 10).
-3. The instrument is awake, but the Network row shows no name. Check that {{ says("Power") }} is on in the Wireless Module panel, and that
-   {{ says("Wi-Fi mode") }} is set to {{ says("Access point") }} (`src/esp32/README.md`, lines 74 and 75).
-4. Nothing appears on the computer, with the module alone and the USB cable in. That is most likely the sleep described
-   above, and not a fault: the module wakes from the instrument, once it is wired.
+- The computer shows no serial port after the BOOT and RESET steps. Check that the cable carries data, not power only
+  (`wiki:Mod-ESP32-C3-Wireless-Module`, What you need). Then repeat the BOOT and RESET steps and run esptool again.
+- esptool names a chip other than your file's. Stop, and take the file for your chip from the release. The module refuses
+  a file built for the other chip (`src/esp32/README.md`, line 10).
+{% if board.inside is defined %}- The instrument is awake, but the Network row shows no name. Check that {{ says("Power") }} is on in the Wireless Module panel,
+  and that {{ says("Wi-Fi mode") }} is set to {{ says("Access point") }} (`src/esp32/README.md`, lines 74 and 75).
+{% endif +%}- Nothing appears on the computer, with the module alone and the USB cable in. That is most likely the sleep described
+  above, and not a fault: the module wakes from the instrument, once it is wired.

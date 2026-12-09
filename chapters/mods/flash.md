@@ -12,10 +12,11 @@ that keeps what is written in it when the power is off. It is written and erased
 is a **sector** of 4 KiB. The instrument reaches the chip over a **SPI** bus, a serial link of a few wires that the
 firmware uses for this chip (`wiki:Mod-Larger-NOR-Flash`; `src/storage/nor_probe.cpp`).
 
-Every OpenOSC file on that chip lives under one folder, `/openosc`. The folders under it are these: the update files
-(`UPDATE`), the backup of the factory boot (`BACKUP`), the settings (`SETTINGS`), the screen's theme (`UI`), the
-calibration files (`CALIBRATION`), the screenshots (`SCREENSHOTS`), the saved waveforms (`CAPTURES`) and the logs
-(`LOGS`) (`include/openosc/storage/layout.hpp`). The files are kept in a **file system**, which is the table that says
+Every OpenOSC file on that chip lives under one folder, `/openosc`. Twelve folders sit under it: the update files
+(`UPDATE`), the backup of the factory boot (`BACKUP`), the settings (`SETTINGS`), the settings copy (`SETCOPY`), the
+screen's theme (`UI`), the calibration files (`CALIBRATION`), the screenshots (`SCREENSHOTS`), the saved waveforms
+(`CAPTURES`), the decoded events (`DECODE`), the frequency response runs (`FRA`), the arbitrary waveforms for the
+ZT-703S generator (`AWG`) and the logs (`LOGS`) (`include/openosc/storage/layout.hpp`). The files are kept in a **file system**, which is the table that says
 where each file is on the chip. The one the instrument uses is FAT.
 
 What does not live on that chip is the firmware, Recovery and the built-in calibration. They stay in the processor's

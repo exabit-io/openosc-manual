@@ -13,7 +13,7 @@ module to the instrument, the module's USB socket must stay unplugged. The reaso
 - A computer, and a USB data cable for the module (the wiki's words). A cable that carries power only does not show the
   module to the computer.
 - Python 3.10 or newer, and the program **esptool**. It writes a file into the flash memory of the module's chip
-  (`wiki:Mod-ESP32-C3-Wireless-Module`, "What you need").
+  (`wiki:Mod-ESP32-C3-Wireless-Module`, step 3 of the first-time installation).
 - The release file for your module's chip. Each release has two ZIP files, one per chip:
   `OpenOSC-ESP32-S3-v{{ version }}.zip` for the ESP32-S3 SuperMini, and `OpenOSC-ESP32-C3-v{{ version }}.zip` for the
   ESP32-C3 SuperMini (`src/esp32/README.md`, lines 5 to 8). Take the ZIP from the project's release page for
@@ -24,6 +24,10 @@ module to the instrument, the module's USB socket must stay unplugged. The reaso
   updates, and you do not use them now (lines 56 and 57).
 
 A module accepts only the application and Recovery files built for its own chip (`src/esp32/README.md`, line 10).
+
+The instrument's own firmware file, the `.OSC` for your instrument, comes from the same release as the module's ZIP. The
+wiki says so in its list of what you need, and the README says to update both firmwares together
+(`wiki:Mod-ESP32-C3-Wireless-Module`, What you need; `src/esp32/README.md`, line 29).
 
 ### Enter the bootloader and write the file
 
