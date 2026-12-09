@@ -256,6 +256,9 @@ inside:
       place: "lying along the bottom edge of the board, below the mA jack"
     ma_jack:
       marking: "600mA 250V"
+      # 4196 (second set): the letters FC of a maker's marking, the rest under the clip, and the same approval mark.
+      maker_marking_part: "FC"
+      approval_mark: "the UL recognized-component mark for Canada and the US"
       body: "white ceramic"
       place: "standing along the right edge of the board, above the 10A jack"
     place_checked: true                          # the owner, 2026-12-09: "The bottom edge fuse is 10 A."
@@ -336,8 +339,14 @@ inside:
     - {id: a2shb, marking: "A2SHB", side: battery, where: "one left of the part marked 4086B, two right of the part marked R050", count: 3, more: "one more, above the part marked 431, was read as A2SH with its last letter not seen", photo: 4030}
     - {id: a5shb, marking: "A5SHB", side: battery, where: "three left of the part marked 4086B, one right of the part marked R050, printed the other way up", count: 4, more: "a fifth part beside them carries a marking that was read only in part", photo: 4030}
     - {id: "431", marking: "431", side: battery, where: "above and to the right of the part marked 4086B", photo: 4031}
-    - {id: y1, marking: "Y1", side: battery, where: "above the buzzer", photo: 4044}
-    - {id: buzzer, marking: null, side: battery, where: "right of the cell, above the fuse that stands at the right edge; round and black, with a + printed on the board beside it", what: "a buzzer", known_from: "its shape", photo: 4044}
+    - {id: y1, marking: "Y1", side: battery, where: "one above the buzzer, and at least two near the VΩHz jack", more: "the group near the VΩHz jack was not counted to the end", photo: 4044}
+    - {id: y2, marking: "Y2", side: battery, where: "near the VΩHz jack, above and to the left of it", count: 2, photo: 4186}
+    - {id: 6v8c, marking: "6V8C", leads: "two terminals, a flat dark body", side: battery, where: "at the bottom edge of the board, below and between the VΩHz and COM jacks", photo: 4192}
+    - {id: dk-06l, marking: "DK-06L", side: battery, where: "right of the cell, left of the 8-lead part that sits left of VPT 85BB-02A", photo: 4211}
+    - {id: b628, marking: "B628", leads: "six", side: battery, where: "beside the part marked 4R7 that is below VPT 85BB-02A", photo: 4211}
+    - {id: sl6tj, marking: "SL6TJ", leads: "six", side: battery, where: "at the top right corner of the board, beside the unmarked 8-lead part", count: 2, photo: 4206}
+    - {id: a2shb-display, marking: "A2SHB", side: display, where: "lower right, beside the shield", photo: 4160}
+    - {id: buzzer, marking: null, side: battery, where: "right of the cell, above the fuse that stands at the right edge; round and black, with a + printed on the board beside it", also: "embossed letters round its rim, not read whole", what: "a buzzer", known_from: "its shape", photo: 4044}
     - {id: vpt, marking: "VPT 85BB-02A", also: "2545L", leads: "six, three on each side", side: battery, where: "right of the cell, at the edge of the board", photo: 4043}
     - id: chip-by-tx-rx
       marking: "AG32VF303KCU6"
@@ -350,7 +359,7 @@ inside:
     - {id: networks, marking: "202, 102 and 0", side: display, where: "six small parts with four terminals on each long side, in two rows below the part marked AG32VF303KCU6", count: 6, what: "resistor networks; 202 is the usual code for 2 kΩ, 102 for 1 kΩ, and 0 for a plain link", known_from: "their shape and their marking", photo: 4089}
     - {id: display-cable, marking: "XX035009SBI0 V2", side: display, where: "on the display's flat cable", photo: 4096}
   not_read:                                      # a marking is there and could not be read whole on any photograph
-    - {leads: 8, side: battery, where: "left of the part marked VPT 85BB-02A", read: "ends in 122U31, over 2433TC and WA591, with a maker's logo (a circle with a cross)", photo: 4042}
+    - {leads: 8, side: battery, where: "left of the part marked VPT 85BB-02A", read: "a first character that is not clear, then C122U31, over 2433TC and WA591, with a maker's logo (a circle with a cross)", photo: 4211}
     - {leads: 6, side: battery, where: "left of that 8-lead part", photo: 4042}
     - {leads: 6, side: battery, where: "right of that 8-lead part", photo: 4043}
     - {leads: 3, side: battery, where: "above the buzzer, beside the part marked Y1", photo: 4043}
