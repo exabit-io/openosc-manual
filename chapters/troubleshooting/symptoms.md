@@ -1,4 +1,4 @@
-{#! sources: wiki:Troubleshooting; wiki:FAQ; zoyi:baseline-calibration (ZT-703S manual, PDF p23); src:src/recovery/controller.cpp; src:include/openosc/ui/format/meter.hpp; src:include/openosc/generator/waveform.hpp; src:include/openosc/generator/capabilities.hpp; wiki:Calibration; src:src/application/controller.cpp; src:src/application/data_actions.cpp; src:src/instrument/data_access.cpp !#}
+{#! sources: wiki:Troubleshooting; wiki:FAQ; zoyi:baseline-calibration (ZT-703S manual, PDF p23); src:src/recovery/controller.cpp; src:include/openosc/ui/format/meter.hpp; src:src/measurement/dmm/uart_dma.cpp; src:src/measurement/dmm/link_watchdog.cpp; release:v0.23.20; src:include/openosc/generator/waveform.hpp; src:include/openosc/generator/capabilities.hpp; wiki:Calibration; src:src/application/controller.cpp; src:src/application/data_actions.cpp; src:src/instrument/data_access.cpp !#}
 Find what you see in the first column of the table for your instrument. The second column gives the cause. The
 third column gives the fix, with a link to the section that explains it. The Recovery screens are listed in
 {{ ref("troubleshooting/recovery-screens", "Recovery") }}.
@@ -16,7 +16,7 @@ from the converters to memory without the processor doing each copy.
 | The reading shows {{ says("NO VALUE") }}. | The meter has no number yet: its display shows blanks or dashes. {{ says("NO VALUE") }} during a range change is normal. | Wait for the range change to finish. Auto and manual range are explained in {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
 | The reading shows OL and the {{ says("OVERLOAD") }} badge. | The input is above the range you are on. | In AUTO the meter moves up by itself. In MANUAL, lift both probes, step up one range, check the unit on the screen, then connect black first and red second. If OL stays on the top range, leave the probes off and check {{ ref("safety/limits", "What the inputs can take") }}. See {{ ref("dmm-tools/ranges", "Auto and manual range") }}. |
 | Continuity or diode test shows OL. | These have no range to step up. OL is what to expect with no path between the probes, or with a diode the wrong way round. | If the part is in a circuit, disconnect every supply first: {{ ref("practice/building#safe", "Stay safe while you build") }}. Then see {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}. |
-| The reading shows {{ says("INVALID") }}. | A reading that cannot be interpreted. | Report it: {{ ref("troubleshooting/symptoms#report", "Reporting a problem") }}. |
+| The reading shows {{ says("INVALID") }}. | A reading that cannot be interpreted. Just after the multimeter starts, it can also be an error on the link to the meter's chip, which the instrument then restarts by itself. | Just after a start, wait a few seconds. If it stays, report it: {{ ref("troubleshooting/symptoms#report", "Reporting a problem") }}. |
 
 ### Oscilloscope
 
