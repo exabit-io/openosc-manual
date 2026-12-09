@@ -142,17 +142,17 @@ inside-fuse-places:
   kind: photograph
   width: 80
   alt: >-
-    The jack end of the circuit board, seen from the back. Four meter jacks stand in a row, each with a
-    screw through a metal tab; the board is printed VCΩHz, COM, mAuA and 10A beside them. One white fuse
-    lies in two clips along the bottom edge. A second white fuse stands in two clips at the right edge,
-    above the jack printed 10A.
-  source: "the owner's photograph 4015, crop 0.18,0.60,0.51,0.81"
-  cleared: "project lead, 2026-12-09: board and case only, no label"
+    The jack end of the circuit board, out of the case and seen from the back, with the cell holder empty.
+    Four forked metal tabs stand at four round openings; the board is printed VCΩHz at the left one and 10A
+    at the right one. One white fuse lies in two clips along the bottom edge. A second white fuse stands in
+    two clips at the right edge, above the tab printed 10A.
+  source: "the owner's photograph 4167, crop 0.20,0.62,0.76,0.92"
+  cleared: "project lead, 2026-12-09: board and white paper only; the tape and the ruler are outside"
   marks:
-    - {n: 1, at: [52.0, 85.0]}     # the fuse lying along the bottom edge
-    - {n: 2, at: [85.0, 29.0]}     # the fuse standing at the right edge
-    - {n: 3, at: [54.0, 69.0]}     # the jack the board prints mAuA
-    - {n: 4, at: [81.0, 66.0]}     # the jack the board prints 10A
+    - {n: 1, at: [64.0, 83.0]}     # the fuse lying along the bottom edge
+    - {n: 2, at: [91.0, 21.0]}     # the fuse standing at the right edge
+    - {n: 3, at: [62.0, 63.0]}     # the tab of the jack the board prints mAuA
+    - {n: 4, at: [84.0, 64.0]}     # the 10A jack's own forked tab
 inside-jack-end-wire:
   file: inside/jack-end-wire.jpg
   board: zt706s
@@ -231,3 +231,26 @@ inside-cell-holder-empty:
     - {n: 1, at: [60.7, 78.5]}     # the coil spring at the jack end
     - {n: 2, at: [65.3, 5.8]}      # the round contact at the other end
     - {n: 3, at: [63.2, 45.5]}     # the flat metal strip on the holder's floor
+inside-parts-laid-out:
+  file: inside/parts-laid-out.jpg
+  board: zt706s
+  kind: photograph
+  alt: >-
+    The parts of a ZT-706S laid out on white paper. From the left: the circuit board seen from its battery
+    side with the cell holder empty; the back half of the case, inside up; a black frame and the clear
+    window; the tilt stand; and to the right of them the rubber cover, a flat black part with slots, the
+    frame of the two oscilloscope sockets, the screws in groups with four washers, a red plastic pick, a
+    screwdriver and two bits.
+  source: "the owner's photograph 4214, crop 0.00,0.40,0.96,0.945"
+  cleared: "project lead, 2026-12-09: parts, tools and white paper only; the front half with the maker's logo is outside, no tape, no label"
+  marks:
+    - {n: 1, at: [14.0, 49.0]}     # the board, battery side
+    - {n: 2, at: [34.0, 52.0]}     # the back half, inside up
+    - {n: 3, at: [55.0, 16.0]}     # one of the two black frames
+    - {n: 4, at: [58.0, 54.0]}     # the clear window
+    - {n: 5, at: [78.0, 23.0]}     # the tilt stand
+    - {n: 6, at: [76.0, 50.0]}     # the rubber cover
+    - {n: 7, at: [85.0, 52.0]}     # the six black board screws
+    - {n: 8, at: [70.0, 91.0]}     # the socket frame
+    - {n: 9, at: [79.0, 68.0]}     # the four terminal screws and their washers
+    - {n: 10, at: [70.0, 65.0]}    # the flat slotted part
