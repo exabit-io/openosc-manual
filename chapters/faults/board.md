@@ -78,6 +78,20 @@ new one, look for what blew it. A new fuse that blows again at once shows a faul
 {{ ref("opening/fuse", "Replace a fuse") }} says how to replace a fuse, with the cell out, and
 {{ ref("opening/fuse-choice", "Choose a fuse") }} says what the new one has to match.
 
+{% set m = board.inside.measured %}
+{% if m.ss34_diode_test is defined and m.ss34_diode_test is not none %}
+### A diode on the board
+
+The meter's diode test ({{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}) sends a small
+current through a part and shows the voltage across it. A diode lets that current through one way only. On ours, the
+part printed SS34, above and to the left of the part printed 4086B (pictured in
+{{ ref("mods/charger", "A charger that stops at 4.2 V") }}), read {{ m.ss34_diode_test }} with
+{{ m.ss34_diode_test_leads }}, and {{ m.ss34_diode_test_reversed }} with the leads the other way round. That is the
+known-good value for that part, read once, in the board, with the cell out. A diode that reads near zero both ways
+is shorted, and one that gives no reading either way is open. Other parts on the board are joined to it, so a reading
+a little different from ours is not, on its own, a fault: compare with the good instrument's same part.
+
+{% endif %}
 ### What is not measured yet
 
 A row that says "not measured" has no reading on our instrument yet. When a reading is in, it prints in place of those words.
