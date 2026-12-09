@@ -73,3 +73,51 @@ inside-opened:
     - {n: 3, at: [64.0, 80.0]}
     - {n: 4, at: [90.5, 80.0]}
     - {n: 5, at: [24.5, 55.0]}     # on the cell
+inside-tools-and-halves:
+  file: inside/tools-and-halves.jpg
+  board: zt706s
+  kind: photograph
+  alt: >-
+    An opened ZT-706S on a gray surface. On the left is the back half, inside up. In the middle are the
+    rubber cover of the USB socket, a red triangular plastic pick and two small screwdrivers. On the right
+    is the front half with the circuit board, the blue cell down its middle and the four meter jacks at
+    the bottom.
+  source: "the owner's photograph 4052, crop 0.10,0.12,0.90,0.90"
+  cleared: "project lead, 2026-12-09: instrument, tools and plain surface only, no hand, no label"
+  marks:
+    - {n: 1, at: [51.0, 39.5]}     # on the red pick
+    - {n: 2, at: [49.5, 60.0]}     # between the two screwdrivers
+inside-board-in-place:
+  file: inside/board-in-place.jpg
+  board: zt706s
+  kind: photograph
+  width: 62
+  alt: >-
+    The front half of a ZT-706S with its circuit board in place, seen from the back. A metal shield covers
+    the top of the board, with the USB socket to its left. The blue cell lies in its holder down the middle.
+    At the bottom are the four meter jacks, each with a screw through a metal tab, and two white fuses: one
+    lying along the bottom edge, one standing at the right edge.
+  source: "the owner's photograph 4015, crop 0.13,0.27,0.53,0.85"
+  cleared: "project lead, 2026-12-09: instrument and plain surface only, no label, no serial number"
+  marks:
+    - {n: 1, at: [6.0, 44.2]}      # 1 to 4: beside the four black board screws that this picture shows
+    - {n: 2, at: [93.5, 44.0]}     #   (the top pair is behind the shield's top corners: inside-top-screw)
+    - {n: 3, at: [23.0, 67.8]}
+    - {n: 4, at: [74.2, 67.8]}
+    - {n: 5, at: [6.5, 79.7]}      # 5 to 8: beside the screw in each jack's tab
+    - {n: 6, at: [36.2, 87.5]}
+    - {n: 7, at: [56.8, 76.5]}
+    - {n: 8, at: [89.0, 79.5]}
+inside-top-screw:
+  file: inside/top-screw.jpg
+  board: zt706s
+  kind: photograph
+  width: 55
+  alt: >-
+    A top corner of the circuit board, close up. A black screw sits at the corner of the metal shield, and
+    beside it, in the case, is a brass threaded insert.
+  source: "the owner's photograph 4035, crop 0.30,0.03,0.97,0.33"
+  cleared: "project lead, 2026-12-09: board and case only, no hand"
+  marks:
+    - {n: 1, at: [24.5, 22.0]}     # left of the black screw
+    - {n: 2, at: [66.5, 22.0]}     # right of the brass insert

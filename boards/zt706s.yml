@@ -129,7 +129,7 @@ observed:
   # The owner, 2026-12-09, one ZT-706S that its About page gives as OpenOSC 0.23.19: screenshots that the
   # instrument saved itself (hold HOLD), read off its drive. Seen once each.
   on_firmware: "0.23.19"                         # Settings > Device > About, first line: "OpenOSC 0.23.19"
-  about_board_line: "ZT706S / STM32H7B0"         # the same page, second line
+  about_board_line: "ZT706S / STM32H7B0"         # the same page, second line: a text of the build, not read from the chip
   generator_screen:
     card_lit_when_opened: "Frequency"            # the card above F2, after switching on and holding MODE; nothing else pressed
     preview_line: "Amplitude 3.0 V, module nominal"
@@ -186,8 +186,10 @@ probe:                                           # leaflet "P2000 1X&10X Oscillo
 # (2026-12-08, 92 photographs) and the owner's account of taking it apart (2026-12-09). ONE instrument, main
 # board marked V2.7: another unit, or another board revision, may differ, and the text says so. A marking
 # is written as it is printed on the part. What a part IS, beyond its marking, is in `known_from`. Nothing
-# here was measured, and nothing inside was powered or probed. The originals stay with the owner (they
-# carry the place they were taken); the manual prints only pictures made from them by tools/photos.py.
+# here was measured. Whether the instrument was switched on while it was open is not recorded: the cell is
+# in its holder in several photographs, and the owner has not said. The text speaks only of its own steps.
+# The originals stay with the owner (they carry the place they were taken); the manual prints only
+# pictures made from them by tools/photos.py.
 inside:
   seen: "one ZT-706S that its owner took apart in December 2026"
   board:
@@ -199,6 +201,13 @@ inside:
     clips: 2                                     # the owner: two plastic clips at mid-length hold the halves together
     clip_tool: "a plastic opening pick"          # the owner used a triangular plastic pick (in the photographs)
     board_screws: 6                              # black, in three pairs: top, middle and bottom of the board
+    board_screw_pairs: ["top", "middle", "bottom"]   # the owner: "three sets of two black screws ... top, middle, and bottom"
+    # Where each pair sits, read on the photographs (4015 straight on; 4034 and 4035 for the top pair):
+    board_screw_places:
+      top: "at the two top corners of the metal shield, each beside a brass insert of the case"
+      middle: "at the left and right edges of the board, level with the middle of the cell"
+      bottom: "just above the meter jacks: one beside the VΩHz jack, one between the mA and 10A jacks"
+    top_pair_hidden_straight_on: true            # in 4015 the shield's corners hide the top pair
     terminal_screws: 4                           # one through the metal tab of each meter jack
     screw_head: "Phillips (cross-head)"          # the owner, 2026-12-09: "The screws are all Philips"
     loose_parts:                                 # what comes free when the board is lifted out of the front half
@@ -250,9 +259,11 @@ inside:
       side: display
       where: "beside the display's connector, next to a small metal can marked 25.000 MHZ"
       what: "the processor, an STM32H7B0"
-      # openosc/boards/zt706s.json: "mcu": "stm32h7b0vbt6"; platformio.ini: -DSTM32H7B0xx, -DHSE_VALUE=25000000U.
-      # The owner's instrument, Settings > Device > About (its own screenshot, 2026-12-09): "ZT706S / STM32H7B0".
-      known_from: "the firmware is built for an STM32H7B0 with a 25 MHz crystal, and the About page of this instrument reads ZT706S / STM32H7B0"
+      # openosc/boards/zt706s.json:5 "mcu": "stm32h7b0vbt6"; platformio.ini:19,21 -DSTM32H7B0xx, -DHSE_VALUE=25000000U.
+      # The About page's line "ZT706S / STM32H7B0" is a text of the build (scripts/generate_board_config.py:21,
+      # AboutText): the firmware does not read the chip's own identity, so that line is NOT a second ground.
+      # The ground is that this firmware runs on the board at all. The json names the 100-lead variant.
+      known_from: "the firmware that runs on this board is built for an STM32H7B0 with a 25 MHz crystal; the instrument does not read out what the chip is"
       photo: 4086
     - {id: crystal-25, marking: "25.000 MHZ", side: display, where: "a small metal can beside the unmarked 100-lead part", what: "a crystal for 25 MHz", known_from: "its shape and its marking", photo: 4086}
     - id: meter-chip
