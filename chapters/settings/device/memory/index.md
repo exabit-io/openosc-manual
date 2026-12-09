@@ -22,10 +22,9 @@ When the pool's bank is known, a last line says how much stack room is free, and
 Use the page to see how much room the firmware has: the stack room in DTCM, the room left in Flash, and how much of the
 screen's pool is in use now and at its highest. Nothing on the page can be changed.
 
-If the GUI heap row shows dashes, the screen's memory could not be read, and the peak line is missing. The source gives
-this only while the screen library is not running, such as with no display.
+If the GUI heap row shows dashes, the firmware could not read the pool, and the peak line is missing.
 
 The page is on both models, with the same rows, and the Flash area ends at the same address on both. The figures in the
 Used column come from the program on your instrument, so they can differ between builds. Read them on your own instrument.
-{{ says("MEMORY") }} is the title of the page. MENU goes back to the {{ says("Device") }} page, as on
+{{ says("MEMORY") }} is the title of the page. {{ key("MENU") }} goes back to the {{ says("Device") }} page, as on
 {{ ref("settings/device/about", "About") }} and {{ ref("settings/device/storage", "Storage") }}.
