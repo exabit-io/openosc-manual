@@ -1528,6 +1528,57 @@ def comparator_levels(ex):
     return frame(w, h, body)
 
 
+def feedback_loop(ex):
+    """switching/opamp: the non-inverting stage: the signal to the plus input; R2 from the output back to the minus
+    input; R1 from the minus input to the common."""
+    parts = _parts_values()
+
+    def build(d, elm, c):
+        t = {"R1": parts["r-10k"]["text"], "R2": parts["r-100k"]["text"]}
+        d += (o := elm.Opamp(leads=True).flip())  # plus input on top, minus below
+        d += elm.Line().at(o.in2).left().length(1.2)
+        d += elm.Dot(open=True).label("signal in", "left")
+        d += elm.Line().at(o.in1).left().length(0.6)
+        d += (m := elm.Dot())
+        d += elm.Line().at(m.center).down().length(1.6)
+        d += elm.Resistor().right().tox(o.out).label(c.label(t, "R2"), "bottom")
+        d += elm.Line().toy(o.out)
+        d += elm.Line().at(o.out).right().length(1)
+        d += elm.Dot(open=True).label("out", "right")
+        d += elm.Line().at(m.center).left().length(1.2)
+        d += elm.Resistor().down().length(2.2).label(c.label(t, "R1"), "bottom")
+        d += elm.Ground()
+    return _schematic(build)[0]
+
+
+def attenuator(ex):
+    """switching/attenuator: a divider from the battery, and the probe at X10 with the input it feeds drawn as a divider
+    of ratio ten, with no values (no source of ours gives the resistances inside the probe or the input)."""
+    parts = _parts_values()
+
+    def build(d, elm, c):
+        t = {"BT1": parts["bt-9v"]["text"], "R1": parts["r-1m"]["text"], "R2": parts["r-100k"]["text"]}
+        source = c.cell(d, elm, t, "up", 5, plus="end")
+        d += elm.Line().right().length(2)
+        d += elm.Resistor().down().length(2.2).label(c.label(t, "R1"), "bottom")
+        d += (n := elm.Dot())
+        d += elm.Resistor().down().toy(source.start).label(c.label(t, "R2"), "bottom")
+        d += elm.Line().tox(source.start)
+        d += elm.Line().at(n.center).right().length(1.5)
+        d += elm.Dot(open=True).label("out", "right")
+        # the probe and the input, a divider of ratio ten
+        x0 = n.center[0] + 6
+        top = (x0, source.end[1])
+        d += elm.Dot(open=True).at(top).label("probe tip", "top")
+        d += elm.Resistor().at(top).down().length(2.2).label("in the probe", "bottom")
+        d += (m := elm.Dot())
+        d += elm.Resistor().down().toy(source.start).label("the input", "bottom")
+        d += elm.Ground()
+        d += elm.Line().at(m.center).right().length(1.5)
+        d += elm.Dot(open=True).label("what the input\nsees: a tenth", "right")
+    return _schematic(build)[0]
+
+
 def chip_cutaway(ex):
     w, h = 600, 230
     body = [f'<rect x="150" y="50" width="300" height="130" rx="8" fill="#2b2b2b" stroke="{INK}" stroke-width="1.2"/>',
@@ -1669,7 +1720,7 @@ DRAWINGS.update({
     "pin-count": pin_count, "clip-lead-tip": clip_lead_tip, "coil-switch": coil_switch, "coil-switch-trace": coil_switch_trace,
     "cc-cv": cc_cv, "gain-waves": gain_waves, "coil-step": coil_step, "coil-step-trace": coil_step_trace,
     "converter-buck": converter_buck, "converter-boost": converter_boost, "rail-load": rail_load, "reverse-diode": reverse_diode,
-    "comparator-levels": comparator_levels, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
+    "comparator-levels": comparator_levels, "feedback-loop": feedback_loop, "attenuator": attenuator, "bjt-switch": bjt_switch, "regulator-pair": regulator_pair, "regulator-loop": regulator_loop, "io-kinds": io_kinds, "datasheet-anatomy": datasheet_anatomy,
 })
 
 

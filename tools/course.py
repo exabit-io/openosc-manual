@@ -352,12 +352,35 @@ def coil_step(v, entry):
             "average": rng(duty * lo * v["R"], duty * hi * v["R"], "V")}
 
 
+def feedback(v, entry):
+    """switching/opamp: a non-inverting stage, gain 1 + B/A. The op-amp's own least gain (aol_min) sets the error;
+    the resistors' tolerance sets the band; the gain-bandwidth figures (parts.yml's two, typical) set the corner and
+    the gain at f_high; the slew rate (typical) the largest output there. ch1_pp is practice/opamp's input height."""
+    a, b, tol = v["A"], v["B"], entry["tol"]
+    g = 1 + b / a
+    lo, hi = 1 + b * (1 - tol) / (a * (1 + tol)), 1 + b * (1 + tol) / (a * (1 - tol))
+    f = entry["f_high"]
+    slew = entry["sr"] / (2 * math.pi * f)
+    ghf, ghf_b = entry["gbw"] / f, entry["gbw_b"] / f
+    return {"gain": f"{g:g}", "error_min": f"{100 * g / entry['aol_min']:.3f} %", "gain_low": f"{lo:.1f}", "gain_high": f"{hi:.1f}",
+            "corner": eng(entry["gbw"] / g, "Hz"), "corner_b": eng(entry["gbw_b"] / g, "Hz"), "f_high": eng(f, "Hz"),
+            "slew_peak": eng(slew, "V"), "slew_pp": eng(2 * slew, "V"), "gain_hi_freq": f"{ghf:.1f}", "gain_hi_freq_b": f"{ghf_b:.1f}",
+            "out_high": eng(ghf * entry["ch1_pp"], "V"), "out_high_b": eng(ghf_b * entry["ch1_pp"], "V"), "ch1_pp": eng(entry["ch1_pp"], "V")}
+
+
+def divider_out(v, entry):
+    """A source across two resistors, T on top and B below: the output, the ratio and the current."""
+    s = v["T"] + v["B"]
+    return {"volts": eng(v["V"], "V"), "top_ohms": eng(v["T"], "Ω"), "bottom_ohms": eng(v["B"], "Ω"),
+            "out_volts": eng(v["V"] * v["B"] / s, "V"), "ratio": f"{s / v['B']:g}", "current": eng(v["V"] / s, "A")}
+
+
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
          "sketch_time": sketch_time, "datasheet": datasheet,
-         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step}
+         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step, "feedback": feedback, "divider_out": divider_out}
 
 
 def load(parts):

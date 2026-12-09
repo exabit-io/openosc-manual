@@ -77,4 +77,6 @@ figures:
   rail-load: {alt: "A source with its own resistance in series, feeding a point marked the rail, with a load from the rail back to the source."}
   reverse-diode: {alt: "One series loop: the 9 V battery, a 1N5817 with its anode towards the battery's plus and its band towards the resistor, and a 1 kΩ resistor back to the battery's minus."}
   comparator-levels: {alt: "The output against the wiper's voltage, 0 V to 2.5 V: high below the falling level of about 1.61 V, low above the rising level of 1.73 V to 1.77 V, keeping what it had in the gap between; a dashed line marks the reference at 1.67 V."}
+  feedback-loop: {alt: "An op-amp: the signal goes to its plus input; a 100 kΩ resistor joins its output back to its minus input, and a 10 kΩ resistor joins the minus input to the common."}
+  attenuator: {alt: "Two drawings. Left: the 9 V battery across a 1 MΩ resistor over a 100 kΩ resistor, the output taken where they meet. Right: the probe tip through a resistor inside the probe to the instrument's input, which goes to the common through its own resistance, so that the input sees a tenth; no values."}
 

@@ -133,3 +133,8 @@ examples:
   # drop: the output's high level below the supply, 1.7 V typical at 100 mA (ds-ne555 voh_5v, voh_15v), the most it
   # can be at the loop's smaller current; the 555's timing parts of practice/timer-astable for the duty.
   coil-step:       {kind: coil_step, parts: {V: bt-9v, L: l-1m, R: r-1k, A: r-10k, B: r-47k, C: c-10n}, drop: 1.7, rating: 0.25}
+  # switching/opamp: practice/opamp's stage. gbw, gbw_b: parts.yml u-opamp (typical); aol_min: ds-lm358 aol (25 V/mV
+  # at least); sr: ds-lm358 sr (0.3 V/µs typical); ch1_pp: practice/opamp's input height; tol: the kit's 1 % resistors.
+  feedback:        {kind: feedback, parts: {A: r-10k, B: r-100k}, gbw: 7.0e+5, gbw_b: 1.2e+6, aol_min: 25000, sr: 3.0e+5, ch1_pp: 0.05, f_high: 3.0e+5, tol: 0.01}
+  # switching/attenuator: a 1 MΩ over 100 kΩ divider across the battery.
+  attenuator-divider: {kind: divider_out, parts: {V: bt-9v, T: r-1m, B: r-100k}}
