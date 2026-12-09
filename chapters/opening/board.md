@@ -59,20 +59,19 @@ On the instrument photographed for this manual, the clear window and its frame f
 
 ### Put it back
 
-Put the parts back in the reverse order.
+The photographs show where each loose part sits, not the order in which they go back. The steps below give the keypad
+and the window first because they lie in the front half under the board; for the other parts, see above.
 
 1. Put the rubber keypad in the front half, below the window opening, the same way round as it came out.
 2. Put the clear window and its frame into the top opening of the front half. The orientation holes point towards {{ case.window_frame_holes_toward }}. The frame lies flat.
-3. Put the two frames that hold the display back in position. Their order is not settled (see above).
-4. Put the frame around the two sockets back over the sockets at the top end.
-5. Put the rubber cover back where it came from.
-6. Lay the board in place, with the display joined to it by its flat cable. Check that the flat cable is in its connector on the board.
-7. Put back the {{ case.terminal_screws }} terminal screws, one through the tab of each meter jack.
-8. Put back the {{ case.board_screws }} black screws, in their {{ case.board_screw_pairs | length }} pairs: {{ case.board_screw_pairs | join(", ") }}. Do not force a screw.
-9. Check before the back goes on:
+3. Put the two frames that hold the display, the frame around the two sockets and the rubber cover back where they came from. If the board will not sit flat in the next step, lift it out again and look at these parts before you go on.
+4. Lay the board in place, with the display joined to it by its flat cable. Check that the flat cable is in its connector on the board.
+5. Put back the {{ case.terminal_screws }} terminal screws, one through the tab of each meter jack.
+6. Put back the {{ case.board_screws }} black screws, in their {{ case.board_screw_pairs | length }} pairs: {{ case.board_screw_pairs | join(", ") }}. Do not force a screw.
+7. Check before the back goes on:
    - every key moves;
    - the window and both frames lie flat;
    - the rubber cover of the USB socket and the generator terminals is in place;
    - no screw is left over. All {{ case.board_screws }} black screws and all {{ case.terminal_screws }} terminal screws are back in place.
-10. Fit the cell last, just before the back goes on, as in {{ ref("opening/cell", "Replace the cell") }}.
-11. Close the back, as in {{ ref("opening/back", "Open the back, and close it again") }}.
+8. Fit the cell last, just before the back goes on, as in {{ ref("opening/cell", "Replace the cell") }}.
+9. Close the back, as in {{ ref("opening/back", "Open the back, and close it again") }}.
