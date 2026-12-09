@@ -318,10 +318,16 @@ Diode
 :   A part that passes current in one direction only. Current goes in at its anode and out at its cathode. {{ ref("semiconductors/diode", "The diode") }}
 
 DIP
-:   Dual in-line package: a chip with two rows of leads, one along each long side, that fits a breadboard. {{ ref("chips/pins", "How the leads of a chip are counted") }}
+:   A dual in-line package: a chip with two rows of leads, one along each long side, that fits a breadboard. The DIP-8 has eight leads. {{ ref("chips/pins", "How the leads of a chip are counted") }}, {{ ref("chips/packages", "Packages") }}
 
 Discharge
 :   Letting the charge a capacitor holds leave it, so it is no longer charged. {{ ref("dmm-functions/capacitance", "Capacitance") }}
+
+Doping
+:   Adding a trace of another element to silicon, so that it carries current by electrons (n-type) or by holes (p-type). {{ ref("semiconductors/what", "What a semiconductor is") }}
+
+Drain
+:   The leg of an N-channel field-effect transistor that the current enters, through the channel to the source. {{ ref("semiconductors/fet", "The field-effect transistor") }}
 
 Duty
 :   The width of a pulse as a share of its period: width ÷ period. {{ ref("signals/pulses", "A pulse and its four numbers") }}
@@ -355,6 +361,9 @@ FAT
 
 FFT
 :   The calculation that finds the frequencies in a waveform. {{ ref("scope-measure/math-fft", "MATH and FFT") }}
+
+Field-effect transistor
+:   A transistor with an insulated gate: a voltage on the gate relative to the source makes a channel between the drain and the source conduct. {{ ref("semiconductors/fet", "The field-effect transistor") }}
 
 File system
 :   The bookkeeping on a drive that says which files are where. {{ ref("install/empty-drive", "If the drive looks empty") }}
@@ -414,6 +423,9 @@ GPIO
 {% endif %}
 Gain (transistor)
 :   The ratio of a bipolar transistor's collector current to its base current. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
+Gate
+:   The control leg of a field-effect transistor. A voltage on it, measured from the source, opens or closes the channel between the drain and the source. {{ ref("semiconductors/fet", "The field-effect transistor") }} Also the control leg of a thyristor or a triac, where a small voltage or pulse switches the part on. {{ ref("semiconductors/older", "Older switching parts") }}
 
 Ground
 :   The point that voltages in a circuit are measured from. On this instrument it is the ground clip of each probe and the generator's ground terminal, all joined inside. It is not the same as earth, the protective wire of a building's mains wiring. {{ ref("safety/mains", "Mains electricity") }}
@@ -497,6 +509,9 @@ Kirchhoff's second law
 Latching
 :   Said of a relay that stays in its last position after its coil current stops. A set signal sets it and a reset signal resets it. {{ ref("parts/relay", "The relay") }}
 
+Lead
+:   A metal wire on a package or a part, which carries the signal to or from the part. {{ ref("chips/packages", "Packages") }}
+
 Lead 1
 :   The first lead of a chip, found from its mark. The other leads are numbered from it, anticlockwise seen from above. {{ ref("chips/pins", "How the leads of a chip are counted") }}
 
@@ -554,6 +569,9 @@ Milli
 Momentary
 :   Said of a switch that returns to its open position when it is released. {{ ref("parts/switch", "Switches and push buttons") }}
 
+MOSFET
+:   The common kind of field-effect transistor, with an insulating oxide layer under its gate. {{ ref("semiconductors/fet", "The field-effect transistor") }}
+
 MS/s
 :   Millions of samples per second. {{ ref("scope-controls/performance", "Performance profiles") }}
 
@@ -569,6 +587,9 @@ NOR flash
 
 NRST
 :   The processor's reset lead. A low level on it restarts the processor. {{ ref("mods/wireless-programmer", "The module's other wires") }}
+N-channel
+:   Said of a field-effect transistor whose channel carries current by electrons; it conducts when its gate is more positive than its source, above its threshold. {{ ref("semiconductors/fet", "The field-effect transistor") }}
+
 n-type
 :   Silicon doped to carry current by spare electrons. {{ ref("semiconductors/what", "What a semiconductor is") }}
 
@@ -625,8 +646,14 @@ Oscillator
 Output
 :   A pin the chip sets and drives, high or low. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
 
+p-n junction
+:   The place where p-type silicon meets n-type in one crystal. It passes current from p to n once its forward voltage is reached, and almost none the other way. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
+p-type
+:   Silicon doped to carry current by holes. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
 Package
-:   The case that encloses a chip, with its leads. {{ ref("chips/inside", "What is inside a chip") }}
+:   The case a chip or a part comes in, with its leads. Its leads and their pitch decide how it is put on a board. {{ ref("chips/inside", "What is inside a chip") }}, {{ ref("chips/packages", "Packages") }}
 
 {% if board.inside is defined %}
 
@@ -682,6 +709,9 @@ Pico
 
 Piezo
 :   Short for piezoelectric: a material that bends when a voltage is applied, and makes a voltage when it is bent. A piezo buzzer uses that bending. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
+
+Pitch
+:   The distance from one lead of a package to the next. {{ ref("chips/packages", "Packages") }}
 
 PNG
 :   A picture format that keeps every pixel exactly, so a screenshot is never blurred by saving. {{ ref("files/screenshots", "Screenshots") }}
@@ -791,6 +821,9 @@ regulation voltage
 regulator
 :   A circuit that holds an output voltage at a set level while the input or the load changes. {{ ref("mods/wireless-supply", "Check the reading a second way") }}
 {% endif %}
+Rectifier
+:   A diode made to pass current one way, for turning alternating current into direct current. {{ ref("semiconductors/diode-kinds", "Kinds of diode") }}
+
 REL
 :   Short for relative: the reading on the screen becomes the zero point, and the meter then shows how each new reading differs from it. Press {{ key("REL") }} again to clear it. {{ ref("tour/keys", "The keys") }}
 
@@ -840,6 +873,9 @@ Sample rate (generator)
 Saturation
 :   The point at which a coil's core can hold no more magnetic field, so that the coil's inductance falls away. {{ ref("parts/coil", "The coil") }}
 
+Schottky diode
+:   A diode with a low forward voltage at a given current, such as the kit's 1N5817. {{ ref("semiconductors/diode-kinds", "Kinds of diode") }}
+
 SCPI
 :   The command language that a computer uses to send commands to the instrument over USB. {{ ref("computer/remote", "Remote control") }}
 
@@ -880,6 +916,9 @@ shift clock
 {% endif %}
 Short
 :   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }} {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
+
+Source (transistor)
+:   The leg of an N-channel field-effect transistor that the current leaves; the gate voltage is measured from it. {{ ref("semiconductors/fet", "The field-effect transistor") }}
 
 Speaker
 :   A part that turns a signal into sound by moving a cone in the field of a magnet. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
@@ -934,14 +973,29 @@ Track
 Stranded
 :   Said of a wire made of many fine strands twisted together, which bends more easily than a solid one. {{ ref("parts/wire", "Wire, cable and connectors") }}
 
+Suppressor diode
+:   A diode made to clamp a short, large voltage spike. {{ ref("semiconductors/diode-kinds", "Kinds of diode") }}
+
+Surface-mounted
+:   Soldered to the surface of a board, with no hole for its leads. {{ ref("chips/packages", "Packages") }}
+
 Switch
 :   A part that opens and closes a path for current by hand. {{ ref("parts/switch", "Switches and push buttons") }}
 
 Symbol
 :   The short picture of a part that every circuit drawing shares. It shows the kind of part, not its size or make. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
 
+Threshold voltage
+:   The gate voltage, measured from the source, at which a field-effect transistor starts to conduct. {{ ref("semiconductors/fet", "The field-effect transistor") }}
+
+Through-hole
+:   Leads that go through holes in the board and are soldered on the other side. {{ ref("chips/packages", "Packages") }}
+
 Throw
 :   One position that a pole of a switch can connect to. {{ ref("parts/switch", "Switches and push buttons") }}
+
+Thyristor
+:   A switch for current with a gate. A short pulse on the gate turns it on, and it stays on until the current through it falls almost to nothing. {{ ref("semiconductors/older", "Older switching parts") }}
 
 Thévenin equivalent
 :   The one voltage source and one resistance in series that a network of sources and resistors behaves as, seen from two points. {{ ref("analysis/thevenin", "One source and one resistance in place of a network") }}
@@ -963,6 +1017,9 @@ Transformer
 
 Trend
 :   Direction over time. A trend chart is a picture of how a value has moved, so a slow drop or a sudden step shows at a glance. {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}
+
+Triac
+:   A switch for alternating current in both directions, with a gate. {{ ref("semiconductors/older", "Older switching parts") }}
 
 Trigger
 :   The rule that picks the moment each picture is lined up on. Where that moment sits in the picture is set by the pretrigger. {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}
@@ -1013,6 +1070,9 @@ USB OTG HS
 Value code
 :   The digits and the letter or multiplier printed on a part to give its value, such as 202 for 2 kΩ on a chip resistor. {{ ref("parts/resistor-codes", "Reading a resistor's value") }}
 
+Valve
+:   An older electronic part: a glass tube with a hot cathode in a vacuum, which passes current one way. {{ ref("semiconductors/older", "Older switching parts") }}
+
 Volt
 :   The unit of voltage. {{ ref("dmm-functions/millivolts", "Millivolts") }}
 
@@ -1038,3 +1098,6 @@ Wiper
 
 X1 and X10
 :   The two positions of the probe's switch. In X1 the probe passes the signal as it is. In X10 it makes the signal one tenth as large before it reaches the input. {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}
+
+Zener diode
+:   A diode that holds a steady voltage when it is reverse-biased past its breakdown. {{ ref("semiconductors/diode-kinds", "Kinds of diode") }}

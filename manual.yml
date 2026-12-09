@@ -403,18 +403,23 @@ parts:
         brief: "Chapter text: what a semiconductor is; the diode and its kinds; the transistors."
         sources: [.team/METHOD.md]
         sections:
+          - {id: what, title: "What a semiconductor is", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "1.6.1", "title": "Diodes", "page": "31"}, {"book": "mims", "title": "Silicon", "page": "42"}]}
           - {id: diode, title: "The diode", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "1.6.1", "title": "Diodes", "page": "31"}, {"book": "mims", "title": "The diode", "page": "44"}]}
-          - {id: bipolar, title: "The bipolar transistor", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "2.1.1", "title": "First transistor model: current amplifier", "page": "72"}, {"section": "2.2.1", "title": "Transistor switch", "page": "73"}, {"book": "mims", "title": "Bipolar transistors", "page": "48"}]}
+          - {id: diode-kinds, title: "Kinds of diode", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "1.2.6", "title": "Small-signal resistance", "page": "12"}, {"section": "1.6.1", "title": "Diodes", "page": "31"}, {"book": "mims", "title": "The diode", "page": "46"}]}
           - {id: led, title: "The light-emitting diode", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "12.5.1", "title": "Indicators and LEDs", "page": "829"}, {"book": "mims", "title": "Light emitting diodes", "page": "66"}]}
           - {id: light-sensing, title: "Diodes that answer to light", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "12.6.1", "title": "Photodiodes and phototransistors", "page": "841"}, {"book": "mims", "title": "PN junction light detectors", "page": "72"}]}
+          - {id: bipolar, title: "The bipolar transistor", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "2.1.1", "title": "First transistor model: current amplifier", "page": "72"}, {"section": "2.2.1", "title": "Transistor switch", "page": "73"}, {"book": "mims", "title": "Bipolar transistors", "page": "48"}]}
+          - {id: fet, title: "The field-effect transistor", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "3.1.1", "title": "FET characteristics", "page": "131"}, {"section": "3.4.4", "title": "MOSFET logic switches", "page": "184"}, {"book": "mims", "title": "Field-effect transistors", "page": "54"}]}
+          - {id: older, title: "Older switching parts", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "12.7.6", "title": "VI: Solid-state relays (triac/SCR output)", "page": "849"}, {"book": "mims", "title": "The thyristor", "page": "58"}]}
       - id: chips
         title: Chips as parts
         brief: "Chapter text: chips as parts: inside, packages, leads, inputs and outputs, data sheets."
         sources: [.team/METHOD.md]
         sections:
-          - {id: inputs-outputs, title: "Inputs and outputs of a chip", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "1.3.4", "title": "Logic levels", "page": "17"}, {"section": "10.2.4", "title": "Three-state and open-collector devices", "page": "720"}, {"section": "12.1.2", "title": "Input and output characteristics", "page": "794"}, {"book": "mims", "title": "Gate symbols", "page": "85"}]}
-          - {id: pins, title: "How the leads of a chip are counted", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "4.1.2", "title": "Operational amplifiers", "page": "225"}, {"book": "mims", "title": "Integrated circuits", "page": "79"}]}
           - {id: inside, title: "What is inside a chip", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "7.1.3", "title": "The classic oscillator–timer chip: the 555", "page": "428"}, {"book": "mims", "title": "Integrated circuits", "page": "78"}]}
+          - {id: packages, title: "Packages", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "1.10.1", "title": "Surface-mount technology: the joy and the pain", "page": "65"}, {"book": "mims", "title": "Integrated circuits", "page": "79"}]}
+          - {id: pins, title: "How the leads of a chip are counted", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "4.1.2", "title": "Operational amplifiers", "page": "225"}, {"book": "mims", "title": "Integrated circuits", "page": "79"}]}
+          - {id: inputs-outputs, title: "Inputs and outputs of a chip", brief: "Brief: job9/BRIEFS-C.md.", sources: [.team/METHOD.md], read: [{"section": "1.3.4", "title": "Logic levels", "page": "17"}, {"section": "10.2.4", "title": "Three-state and open-collector devices", "page": "720"}, {"section": "12.1.2", "title": "Input and output characteristics", "page": "794"}, {"book": "mims", "title": "Gate symbols", "page": "85"}]}
       - id: practice
         title: Practice circuits
         brief: "Why build circuits to learn an instrument, what this chapter needs, and the order to take the circuits in. Every circuit runs from a 9 V battery or from the instrument's own generator."
