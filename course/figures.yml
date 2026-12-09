@@ -51,7 +51,7 @@ figures:
   diode-pair: {alt: "A diode with two leads and a band near one end, the cathode, the other end the anode, beside the diode's symbol with anode and cathode named."}
   diode-curve: {alt: "A graph of a diode's current against its voltage: almost no current for the first few tenths of a volt, then a steep rise. A round mark shows the kit's typical figure for the 1N4148; a square mark shows the maker's maximum, 1 V at 10 mA, to the right of the curve. The curve is the shape of the diode equation through the typical figure."}
   diode-kinds: {alt: "The symbols of a signal or rectifier diode, a Schottky diode, a Zener diode, an LED and a photodiode, each named."}
-  led-pair: {alt: "A 5 mm LED with a longer leg for plus and a flat side on its rim for minus, beside the LED's symbol."}
+  led-pair: {alt: "An LED as it usually comes: the anode is the longer leg, the cathode the shorter leg, on the side where the rim is flat; beside it, the LED's symbol."}
   light-sensing-pair: {alt: "A photodiode and a three-leg infrared receiver, drawn, beside the symbols of a photodiode and a phototransistor."}
   bjt-pair: {alt: "A transistor in a TO-92 case, flat face towards you, its legs named E, B and C as for the 2N3904, beside the symbols of an NPN and a PNP transistor."}
   bjt-junctions: {alt: "An NPN transistor drawn as two diodes: from the base, one diode points to the collector and one to the emitter."}

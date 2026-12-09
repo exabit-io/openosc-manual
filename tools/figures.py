@@ -1070,11 +1070,14 @@ def diode_kinds(ex):
 
 def led_pair(ex):
     def look(x, y):
-        return [f'<path d="M{x + 30},{y + 70} v-40 a20,20 0 0 1 40,0 v40 z" fill="#e53935" fill-opacity="0.8" stroke="{INK}"/>',
-                f'<rect x="{x + 26}" y="{y + 66}" width="48" height="6" fill="#e53935" stroke="{INK}"/>',
-                line(x + 40, y + 72, x + 40, y + 140, MUTED, 2.5), line(x + 60, y + 72, x + 60, y + 125, MUTED, 2.5),
-                text(x + 40, y + 154, "longer: +", size=9), text(x + 72, y + 140, "flat side: −", size=9, anchor="start")]
-    return _pair([(look, 130, "a 5 mm LED")], [(lambda d, elm, c: d.add(elm.LED().right()), "LED")])
+        bx = x + 115  # the body's left edge; labels sit left and right of it
+        return [f'<path d="M{bx},{y + 70} v-40 a20,20 0 0 1 40,0 v40 z" fill="#e53935" fill-opacity="0.8" stroke="{INK}"/>',
+                f'<rect x="{bx - 4}" y="{y + 66}" width="44" height="6" fill="#e53935" stroke="{INK}"/>',  # flush on the right: the flat
+                line(bx + 10, y + 72, bx + 10, y + 120, MUTED, 2.5), line(bx + 30, y + 72, bx + 30, y + 102, MUTED, 2.5),
+                text(bx + 4, y + 118, "anode: the longer leg", size=10, anchor="end"),
+                text(bx + 36, y + 100, "cathode: the shorter leg", size=10, anchor="start"),
+                text(bx + 46, y + 73, "the flat of the rim", size=10, anchor="start")]
+    return _pair([(look, 290, "an LED, as it usually comes")], [(lambda d, elm, c: d.add(elm.LED().right()), "LED")])
 
 
 def light_sensing_pair(ex):
