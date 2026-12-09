@@ -1,4 +1,4 @@
-{#! open: MAVLink, SBUS, CRSF, DShot, RC-5 and RC-6: not decoded on an instrument by this manual's authors. Written from the decoders' source (include/openosc/decode/protocols/*.hpp, src/decode/table_text.cpp, src/ui/editors/decoder_properties.cpp, src/decode/machine.cpp); no picture shows them. !#}
+{#! open: MAVLink, SBUS, CRSF, DShot, RC-5 and RC-6: not decoded on an instrument by us. Written from the decoders' source (include/openosc/decode/protocols/*.hpp, src/decode/table_text.cpp, src/ui/editors/decoder_properties.cpp, src/decode/machine.cpp); no picture shows them. !#}
 {#! open: MAVLink, SBUS and CRSF: from the source, the channel row and the threshold rows carry no word before "line" and "thr" (lineRole has no case for them), and the second line of the details names the SBUS polarity and the DShot bidirectional mode from the UART's Idle level setting, not from their own row. The text names none of these labels and promises nothing about them. Not seen on an instrument. !#}
 {#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; src:include/openosc/decode/protocols/onewire.hpp; src:include/openosc/decode/protocols/ws2812.hpp; src:include/openosc/decode/protocols/ir.hpp; src:include/openosc/decode/protocols/mavlink.hpp; src:include/openosc/decode/protocols/sbus.hpp; src:include/openosc/decode/protocols/crsf.hpp; src:include/openosc/decode/protocols/dshot.hpp; src:src/decode/protocols/mavlink.cpp; src:src/decode/protocols/crsf.cpp; src:src/decode/machine.cpp; src:src/decode/job.cpp; docs/DECODER_RS485_DMX512.md; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/decode/table_text.cpp; locales/en.json; release:v0.23.20 !#}
 Choose any of these as {{ says("Protocol") }} in the decoder panel. See
@@ -95,7 +95,7 @@ an RC-5 or RC-6 remote.
 {{ says("MDC line") }} row picks the channel for MDC, and MDIO goes on the other; MDC starts on CH1. The
 table shows the chip address, read or write, the register and the data word.
 
-The next four are the signals of radio-controlled models and drones. This manual's authors have not decoded any of them on an
+The next four are the signals of radio-controlled models and drones. We have not decoded any of them on an
 instrument, and there is no practice circuit for them: what follows is read from the decoders' source. Each listens to
 one line. Put the probe tip on the signal pin of the connector and the ground clips on the ground pin of the same
 connector, and put no probe tip or ground clip on a battery lead or a motor wire. Before the probe goes on, find the

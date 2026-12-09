@@ -55,9 +55,9 @@ output port.
 {% endif %}
 {% if board.id == "zt706s" %}
 {% if board.generator_terminals is defined %}
-On the ZT-706S this is the firmware's reference square wave, sent out of the signal terminal under the GEN cover, {{ board.generator_terminals.signal }}, as described in the first-signal section. The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on a ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off.
+On the ZT-706S this is the firmware's reference square wave, sent out of the signal terminal under the GEN cover, {{ board.generator_terminals.signal }}, as described in the first-signal section. The OpenOSC maintainer tested this on a ZT-703S. We have seen it on a ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off.
 {% else %}
-On the ZT-706S this is the firmware's reference square wave, sent out of the signal generator output port (marked **{{ board.markings.generator }}**), as described in the first-signal section. The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on a ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off.
+On the ZT-706S this is the firmware's reference square wave, sent out of the signal generator output port (marked **{{ board.markings.generator }}**), as described in the first-signal section. The OpenOSC maintainer tested this on a ZT-703S. We have seen it on a ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off.
 {% endif %}
 {% endif %}
 

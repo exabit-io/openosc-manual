@@ -47,7 +47,7 @@ output port, which is under the rubber cover on the right side of the instrument
 while the generator output is {{ says("Off") }} and the oscilloscope is the screen in use, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. It is a 1 kHz, 50 % square wave.
 {% endif %}
 The firmware's source gives its amplitude as nominally 3.0 V.
-The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on one ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off. The probe's switch was at {{ board.observed.probe_reference.probe_switch }} and the channel was set to {{ board.observed.probe_reference.channel_setting }}, so the screen read {{ board.observed.probe_reference.screen_read }}, a tenth of it.
+The OpenOSC maintainer tested this on a ZT-703S. We have seen it on one ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off. The probe's switch was at {{ board.observed.probe_reference.probe_switch }} and the channel was set to {{ board.observed.probe_reference.channel_setting }}, so the screen read {{ board.observed.probe_reference.screen_read }}, a tenth of it.
 
 1. Hold {{ key("MODE") }} for about one second to open the generator screen. Check that the output reads {{ says("Off") }},
    and leave it off.

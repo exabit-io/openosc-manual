@@ -31,8 +31,8 @@ cannot, do not measure current. Use the **10A** jack when that current is more t
 it stays below the marking beside the **10A** jack. See {{ ref("safety/current-jacks", "The current jacks") }}.
 {% else %}
 ::: {.callout .safety}
-Check these against your own instrument before you rely on them. The authors of this manual have not
-had a {{ board.label }} in their hands, and on the ZT-706S the drawing in the manufacturer's manual
+Check these against your own instrument before you rely on them. We have not
+had a {{ board.label }} in our hands, and on the ZT-706S the drawing in the manufacturer's manual
 does not match the case. What is printed beside the jack on **your** instrument is the limit. Never exceed it.
 :::
 

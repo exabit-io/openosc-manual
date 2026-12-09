@@ -82,10 +82,10 @@ the top of the square wave is flat.
 {% if board.generator_terminals is defined %}
 On this model the 1 kHz square wave comes from the signal terminal, {{ board.generator_terminals.signal }}, one of two
 bare terminals under the rubber cover marked **{{ board.markings.generator }}** and USB, while the generator output is off, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off,
-as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on one ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off, read through a probe at {{ board.observed.probe_reference.probe_switch }}.
+as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The OpenOSC maintainer tested this on a ZT-703S. We have seen it on one ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off, read through a probe at {{ board.observed.probe_reference.probe_switch }}.
 {% else %}
 On this model the 1 kHz square wave comes from the signal generator output port (marked **{{ board.markings.generator }}**, under the rubber cover on the right side) while the generator output is off, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off,
-as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The OpenOSC maintainer tested this on a ZT-703S. The authors of this manual have seen it on one ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off, read through a probe at {{ board.observed.probe_reference.probe_switch }}.
+as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The OpenOSC maintainer tested this on a ZT-703S. We have seen it on one ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off, read through a probe at {{ board.observed.probe_reference.probe_switch }}.
 {% endif %}
 {% endif %}
 
