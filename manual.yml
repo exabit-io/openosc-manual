@@ -466,6 +466,10 @@ parts:
             title: "The Wireless Module: what it takes"
             brief: "First paragraph: we have not fitted one, and which steps rest on the wiki alone. One firmware for two boards (ESP32-S3 and ESP32-C3 SuperMini). The four connections. What you need. What it gives (settings/wireless-module) and what it costs (no wired SWD programmer on those pads while it is fitted)."
             sources: [board:inside, wiki:Mod-ESP32-C3-Wireless-Module, wiki:Hardware-Mods, wiki:Supported-Devices, src:src/esp32/README.md, src:include/openosc/board/zt706s.hpp, release:v0.23.19]
+          - id: wireless-wires
+            title: The four connections, and what you need
+            brief: "The four wires as the project's two tables give them, for each chip and each instrument; what you need (the module, a USB data cable, soldering, a second meter); what soldering and flux are."
+            sources: [wiki:Mod-ESP32-C3-Wireless-Module, wiki:Hardware-Mods, src:src/esp32/README.md, src:include/openosc/board/capabilities.hpp]
           - id: wireless-load
             title: Load the module before it is wired
             brief: "The module is loaded alone, by its own USB socket, before any wire is soldered: the release file for its chip, BOOT and RESET, the command; the README and the wiki disagree on the esptool version, and both are given. The default password. Never the module's own USB socket while it is wired to the instrument."
@@ -479,6 +483,11 @@ parts:
             title: The four holes for the module
             brief: "Where the holes are on our board (a picture of 4167 with marks), the print in two boxes that are not paired, which hole is which (board.inside.measured.ground_hole, else the printed order as print and not checked), what VIN carries (holes_v_on and holes_v_off, else the sources' figures side by side as disagreeing), and how the reader measures their own (opening/live)."
             sources: [board:inside, wiki:Mod-ESP32-C3-Wireless-Module, src:src/esp32/README.md, src:include/openosc/power/battery.hpp]
+          - id: wireless-supply
+            boards: [zt706s]
+            title: What the supply hole carries
+            brief: "What the sources say VIN carries (three figures that disagree), how the reader measures it on theirs, the check against the cell's own voltage, and the arithmetic of the ESP32-C3's 3.0 V to 3.6 V range against 3.4 V to 4.2 V."
+            sources: [board:inside, wiki:Mod-ESP32-C3-Wireless-Module, src:src/esp32/README.md, src:include/openosc/power/battery.hpp]
           - id: wireless-fit
             boards: [zt706s]
             title: Solder the module in, and check it
@@ -488,6 +497,10 @@ parts:
             title: What the module does with the two leads
             brief: "The two pins as a link (every module) and as a programmer (readout protection level 0 only). The panel's second row as the test (board.inside.measured.wireless_swd_row). The programmer can rewrite the unit's own calibration block, and why that matters. How to get the pads back."
             sources: [board:inside, src:src/esp32/README.md, src:src/application/companion/uart.cpp, src:src/application/companion/menu.cpp, src:src/application/companion/link.cpp, wiki:Installation, wiki:Memory-and-Flash-Layout, locales/en.json]
+          - id: wireless-programmer
+            title: Using the wireless programmer, and what it costs
+            brief: "What a reader needs to run the programmer and the project's read-only check; the unit's own calibration, the open port and the wired programmer's conflict, each with its reason and how to proceed; the module's other wires (GPIO5, GPIO6, GPIO7) and the recovery route."
+            sources: [wiki:Mod-ESP32-C3-Wireless-Module, wiki:Installation, wiki:Memory-and-Flash-Layout, src:src/esp32/README.md, src:src/esp32/main/main.cpp, board:inside]
           - id: charger
             title: A charger that stops at 4.2 V
             brief: "From wiki:Mod-Battery-Charger, in our words and complete enough to work from (R33): why (a cell specified for 4.20 V needs a charger that stops there), the two versions of the charger and how they differ, where the part marked 4086B sits on our board (by photograph), how the reader finds out which kind their board charges to (opening/cell-choice), the change as the source gives it and the work the source leaves open, and the check afterwards. The project calls it work in progress; we have not done it."
