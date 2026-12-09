@@ -191,7 +191,8 @@ def superposition_node(v, entry):
     vpp = entry["vpp"] * gain
     return {"steady": eng(steady, "V"), "gain": f"{gain:.3f}", "vpp_gen": eng(entry["vpp"], "V"),
             "vpp_node": eng(vpp, "V"), "top": eng(steady + vpp / 2, "V"), "bottom": eng(steady - vpp / 2, "V"),
-            "freq": eng(f, "Hz"), "x_c": eng(abs(z_c), "Ω"), "r_parallel": eng(rp, "Ω")}
+            "freq": eng(f, "Hz"), "x_c": eng(abs(z_c), "Ω"), "r_parallel": eng(rp, "Ω"),
+            "volts": eng(v["V"], "V"), "ohms": eng(r1, "Ω"), "farads": eng(c, "F")}
 
 
 KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
