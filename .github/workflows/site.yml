@@ -1,0 +1,67 @@
+name: Publish the web edition
+
+# The repository's website (GitHub Pages) shows the newest edition of the manuals as web pages, and nothing
+# older: the manual follows OpenOSC release by release, and only its newest edition is kept up. The site is
+# rebuilt when main moves. Main only ever moves to a finished edition (DESIGN.md, "Publishing an edition");
+# an edition that has no date in editions.yml is not published, so it is not put on the site either.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libx11-dev pandoc fonts-dejavu-core fonts-droid-fallback
+          python -m pip install jinja2==3.1.6 pyyaml==6.0.2 weasyprint==70.0 schemdraw==0.19
+
+      - name: Is this a published edition?
+        id: edition
+        run: python tools/site.py --published >> "$GITHUB_OUTPUT"
+
+      - name: Build the web page of every board
+        if: steps.edition.outputs.published == 'true'
+        run: python tools/build.py --all --release --formats html
+
+      - name: Put the site together
+        if: steps.edition.outputs.published == 'true'
+        run: python tools/site.py site
+
+      - name: Set up Pages
+        if: steps.edition.outputs.published == 'true'
+        uses: actions/configure-pages@v6
+
+      - name: Upload the site
+        if: steps.edition.outputs.published == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Deploy
+        if: steps.edition.outputs.published == 'true'
+        id: deploy
+        uses: actions/deploy-pages@v5

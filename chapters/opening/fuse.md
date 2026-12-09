@@ -30,7 +30,7 @@ differ: go by the marking on the fuse you take out.
 
 {{ photo("inside-fuse-places", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", the jack end of the board seen from the back, taken with the board out of the case and the cell out. Numbers 1 to 4 are explained below the picture.") }}
 
-This picture shows the board out of the case and the cell out. When you change a fuse, the board stays in the case and only the cell is out. In this picture, mark 1 is the fuse that lies along the bottom edge, and mark 2 is the fuse that stands along the right edge. Mark 3 is the tab of the third jack from the left, the one the board prints mAuA (the case says mA); that print does not show in this picture. Mark 4 is the forked tab of the jack that the board prints 10A. The marking on each fuse cannot be read at this size.
+This picture shows the board out of the case and the cell out. When you change a fuse, the board stays in the case and only the cell is out. In this picture, mark 1 is the fuse that lies along the bottom edge, and mark 2 is the fuse that stands along the right edge. Mark 3 is the tab of the third jack from the left, the one the board prints mAuA (the case says mA); that print does not show in this picture. Mark 4 is the forked tab of the jack that the board prints 10A. In this picture the marking on each fuse is too small to read.
 
 ### Take a fuse out and fit the new one
 
@@ -43,15 +43,15 @@ Do one fuse at a time. Finish the first before you touch the second, so that the
 4. Open the back as in {{ ref("opening/back", "Open the back, and close it again") }}.
 5. Take the cell out, from the step "Look at the cell" on, in {{ ref("opening/cell", "Take the cell out") }}.
 6. Slide {{ board.inside.case.lever_tool }} under one end cap of the fuse and lift it out of its clip, then the other end.
-   We lifted ours with the tip of a screwdriver. With the cell out that does no electrical harm, but a metal tip can
-   bend a clip or chip the ceramic.
+   We lifted ours with the tip of a screwdriver. A metal tip can bend a clip or chip the ceramic, so use the spudger.
 7. Read the marking on the fuse that came out. Ours read {{ board.inside.fuses.a_jack.marking }} and
    {{ board.inside.fuses.ma_jack.marking }}. If yours reads otherwise, what is printed on yours counts.
 8. Hold the new fuse next to the old one, and check it against the five points of
    {{ ref("opening/fuse-choice", "Choose a fuse") }}.
 9. Press the new fuse into the same clips until both end caps snap in. Each clip must grip its cap firmly: a loose clip
    makes a poor contact, which heats up at high current. If a clip has opened, press its two sides together a little
-   with the fuse out.
+   with the fuse out. If it still does not grip, look at it for a crack or a bent leg, and go on only when the fuse
+   snaps in.
 10. If the other fuse is to be changed too, do it now, from step 6.
 11. Look at both fuses: each lies in its own clips, and nothing loose is left in the case.
 12. Put the cell back, last, with its minus end against the spring:
@@ -72,4 +72,4 @@ To learn whether the fuse you took out had blown, test it as in {{ ref("dmm-firs
 that blew did so for a reason. Find out what the jack was connected to before you measure there again:
 {{ ref("safety/current-jacks", "Measuring current, step by step") }}.
 
-A blown fuse holds nothing dangerous. It goes with small electrical waste.
+Put the blown fuse with small electrical waste, where your area collects it.

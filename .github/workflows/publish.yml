@@ -65,8 +65,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mv dist/NOTES.md notes.md
-          flags=""
-          if python tools/edition.py --prerelease; then flags="--prerelease"; fi
+          # An edition is a finished publication of ours, also when the firmware it describes is a pre-release
+          # (its notes and its notice page say so). The newest edition carries GitHub's "Latest" label.
+          flags="--latest"
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" dist/* --clobber
             gh release edit "$GITHUB_REF_NAME" --title "$(python tools/edition.py --title)" --notes-file notes.md $flags

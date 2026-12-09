@@ -1,4 +1,4 @@
-{#! sources: board:inside (cell, the charger part; one ZT-706S with its board marked V2.7); wiki:Mod-Battery-Charger; wiki:Settings-Menu (Battery display); src:include/openosc/power/battery.hpp (FullMv 4200, LowMv 3400); zoyi:battery storage and replacement (ZT-706S manual, page 30, PDF p34); general: the kinds of 18650 cell that makers' data sheets describe (nominal voltage, charge voltage, button top and flat top, protected cells) !#}
+{#! sources: board:inside (cell, the charger part; one ZT-706S with its board marked V2.7); wiki:Mod-Battery-Charger; wiki:Settings-Menu (Battery display); src:include/openosc/power/battery.hpp (FullMv 4200, LowMv 3400, TopMv 4120: 100 %); src:src/ui/components/battery_indicator.cpp (the indicator shows charging until the charger's own status line says full; in Percent it reads CHG until the level is 100 %); zoyi:battery storage and replacement (ZT-706S manual, page 30, PDF p34); general: the kinds of 18650 cell that makers' data sheets describe (nominal voltage, charge voltage, button top and flat top, protected cells) !#}
 {#! open: Choose a cell: the voltage that our board charges its cell to is not measured yet (inside.cell.full_charge_v). The wiki gives 4.35 V for the part that the marking on ours matches, and says to confirm the fitted part. Whether the fitted cell has a protection circuit, and whether the board has one of its own, is not known. We have fitted no other cell. !#}
 {% set charger = board.inside.parts | selectattr("id", "equalto", "charger") | first %}
 The manufacturer's manual says to replace the battery with "the same model of 18650 lithium battery" (page 30), and it
@@ -20,18 +20,18 @@ instrument does is the thing to find out: see the two subsections below.
 
 **The size and the ends.** An 18650 with a raised button on its plus end, about {{ board.inside.cell.length_mm }} mm long
 like ours. Sellers call that a button top. A flat top has no button and is {{ board.inside.cell.name_length_mm }} mm long.
-The spring takes up some difference in length. We have fitted no other cell, so we cannot say how much: measure the cell
-you take out, and stay close to it.
+The spring may take up some difference in length. We have fitted no other cell, so we cannot say how much: measure the
+cell you take out, and stay close to it.
 
 **Protection.** Some cells carry a small circuit under the sleeve that cuts the cell off when it is shorted, overcharged
-or run flat. Sellers call them protected cells, and they are a few millimetres longer than a bare cell. We do not know
-whether ours has one: its length would fit either. We do not know either whether the board has such a circuit of its
-own. The firmware switches the instrument off when the cell runs low, but that is a program, and it does nothing
+or run flat. Sellers call them protected cells, and they are usually a little longer than a bare cell of the same size
+code. Ours is {{ board.inside.cell.length_mm }} mm long, and its length does not tell us whether it has one. We do not
+know either whether the board has such a circuit of its own. The firmware switches the instrument off when the cell runs low, but that is a program, and it does nothing
 about a short circuit or a charger that does not stop. A protected cell of the right length is the careful choice.
 
 **The capacity.** It sets how long a charge lasts, and nothing else. Ours is printed 3400 mAh, which we have not
-measured. Any capacity will do. An 18650 printed with 5000 mAh or more is not what it says: the best cells of this size
-hold between 3500 and 4000 mAh.
+measured. Any capacity will do. A capacity far above what the known makers print on cells of this size is a reason to
+choose another seller.
 
 **The seller.** Buy from a seller that names the maker of the cell and has its data sheet. The charge voltage, the
 protection and the true capacity are in it.
@@ -58,18 +58,29 @@ the first full charge of a new cell.
 
 1. Charge the instrument until the indicator no longer shows charging.
 2. Take out the USB cable and switch the instrument off.
-3. Within a few minutes, take the cell out as in {{ ref("opening/cell", "Take the cell out") }}.
-4. Set the second meter to DC volts. Hold its red lead on the button of the cell and its black lead on the flat end.
-5. Read the voltage. A cell that was charged to 4.20 V reads a little under 4.20 V. A reading above 4.25 V says that
-   the charger is the 4.35 V kind.
+3. Soon after, take the cell out as in {{ ref("opening/cell", "Take the cell out") }}, and lay it on the table.
+4. Lift both leads of the second meter. Set it to DC volts, and check what its screen shows.
+5. Hold the black lead on the flat end of the cell first, then the red lead on the flat top of the button. Keep both
+   tips away from the rim around the button: the rim is the minus side.
+6. Read the voltage. A cell that was charged to {{ charger.wiki_other_charge_voltage }} reads a little under that. A
+   reading above {{ board.inside.cell.charger_kind_threshold }} says that the charger is the {{ charger.wiki_charge_voltage }} kind.
 
 Without a second meter, the instrument's own **Volts** display gives a first idea, read just after you take the cable
 out ({{ ref("safety/battery", "Reading the indicator") }}). It is an estimate, not a measurement.
 
-**If your charger is the 4.20 V kind**, nearly every cell of the right kind is made for it.
+**If your charger is the {{ charger.wiki_other_charge_voltage }} kind**, choose a cell whose data sheet gives that charge voltage. It is the
+usual one for this kind of cell.
 
-**If it is the 4.35 V kind**, the match is a cell whose data sheet allows 4.35 V. A cell made for 4.20 V would be
-charged above its rating at every charge. That wears it out quickly, and overcharging is one of the things that make a
-lithium cell swell, leak or catch fire. The other way out is the wiki's change of the charger part. Until you have done
-one of the two, take the cable out when the indicator shows full, and do not leave the instrument charging where
-nobody is.
+**If it is the {{ charger.wiki_charge_voltage }} kind**, a cell made for {{ charger.wiki_other_charge_voltage }} would be charged above its rating at every
+charge. That wears it out quickly, and overcharging is one of the things that make a lithium cell swell, leak or catch
+fire. The indicator does not help here: it shows charging until the charger itself says full, and a charger of this
+kind says so only at its own voltage. There are three ways out:
+
+- Fit a cell whose data sheet allows {{ charger.wiki_charge_voltage }}.
+- Charge the cell outside the instrument, in a charger made for {{ charger.wiki_other_charge_voltage }} cells. This needs no soldering.
+- Change the charger part, as the wiki's page describes. That is soldering work on a small part.
+
+If you must charge a {{ charger.wiki_other_charge_voltage }} cell in the instrument before one of these is done, set the battery display to
+**Percent** ({{ ref("safety/battery", "Reading the indicator") }}). It reads {{ says("CHG") }} until the firmware's estimate
+of the cell reaches 100 %, which it puts at 4.12 V, and then shows the figure. Take the cable out then. The estimate
+can be off, so check it once against the second meter, and stay with the instrument while it charges.

@@ -62,17 +62,18 @@ nothing is asking much of it.
 
 1. Stop charging it and stop using the instrument: take out the USB cable and switch off.
 2. If it is hot, smoking or hissing now, carry the instrument outdoors to a place where nothing can burn, keep away from
-   it and from its smoke, and wait until it has stayed cold for an hour. If it burns, call the fire service.
+   it and from its smoke, and wait until it is cold, and then a good while longer. If it burns, call the fire service.
 3. Take the battery out.{% if board.inside is defined %} {{ ref("opening/cell-damaged", "A damaged cell") }} says how, and what to have ready.{% else %} Wear safety glasses and gloves. Open the back as for a fuse
    ({{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}), and lift the battery out with a plastic tool. Never
-   pierce it, bend it or squeeze it.{% endif +%}
+   pierce it, bend it or squeeze it: a pierced or crushed lithium cell can catch fire at once.{% endif +%}
 4. Put tape over both of its ends, put it into a plastic bag by itself, and keep it in a plastic container of dry sand
    or cat litter, away from anything that burns.
 5. Take it to a household hazardous waste site, or to a collection point that accepts damaged lithium batteries. Ask
    before you go. It never goes into household waste or a recycling bin.
 
-The manufacturer's manual says that such a battery should be removed at once and disposed of (page 30). The steps
-follow the advice of the US Environmental Protection Agency for damaged lithium batteries.
+The manufacturer's manual says that such a battery should be removed at once and disposed of (page 30). If it is hot
+now, the steps above wait first. The tape, the bag, the sand and the place to take it follow the advice of the US
+Environmental Protection Agency for damaged lithium batteries.
 :::
 
 ### Replacing the battery
@@ -82,17 +83,25 @@ A lithium battery wears out. If the time it lasts has dropped noticeably, replac
 same model of 18650 lithium battery (page 30) and names no model. On the {{ board.label }},
 {{ ref("opening/cell", "Replace the cell") }} shows how the cell comes out and goes in, and
 {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }} says what the new one has to match. Both say
-what to do with the old one. Do not use the instrument with the front or back cover open.
+what to do with the old one. Do not use the instrument with the front or back cover open: the board and the cell are
+then open to a tool or a loose wire, which can short the cell.
 {% else %}
 A lithium battery wears out. If the time it lasts has dropped noticeably, the manufacturer says to
-replace it with the same model of 18650 lithium battery (page 30). First switch the instrument off and remove the
-USB cable, the test leads, the probes and the generator leads. Then open the back as for a fuse
-({{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}), and fit the new one the right way round.
+replace it with the same model of 18650 lithium battery (page 30), and names no model. We have not opened a
+{{ board.label }}, so what follows is the general way.
 
-Put tape over both ends of the old battery and take it to a battery collection point. It never goes into household
-waste.
+1. Switch the instrument off and remove the USB cable, the test leads, the probes and the generator leads.
+2. Open the back as for a fuse ({{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}).
+3. See which way round the old battery lies, and read what is printed on it. Lift it out with a plastic tool: a metal
+   tool that slips at the plus end can short it.
+4. Choose the new one by the old one: a rechargeable lithium-ion cell of the same size, with the same kind of plus end,
+   the same nominal voltage, and a charge voltage in its data sheet that is not below what the instrument charges to.
+5. Fit it the same way round as the old one lay, and close the back.
+6. Put tape over both ends of the old battery and take it to a battery collection point. It never goes into household
+   waste, where it can be crushed and start a fire.
 
-Do not use the instrument with the front or back cover open.
+Do not use the instrument with the front or back cover open: the board and the battery are then open to a tool or a
+loose wire, which can short the battery.
 {% endif %}
 
 ::: {.callout .try}

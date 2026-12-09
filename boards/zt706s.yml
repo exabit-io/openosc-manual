@@ -249,13 +249,16 @@ inside:
     positive_mark: "two + marks printed on the board at the other end of the holder"   # read on 4075 and 4020
     # Measured 2026-12-09 with a tape measure in inches, read off photographs of the tape held against the cell.
     length_mm: 68                                # 2 11/16 in, the button included
-    length_read: "2 11/16 in on a tape measure, read to about a sixteenth of an inch"
+    length_read: "2 11/16 in, read off our photographs of the cell held against a tape measure, to about a sixteenth of an inch"
     diameter_mm: 18                              # about 11/16 in across
     name_length_mm: 65                           # what the name 18650 stands for: 18 mm across, 65 mm long
     data_sheet_found: false                      # no data sheet or seller found for the marking YANNAI YN26F01
     capacity_measured: false                     # 3400 mAh is the print on the sleeve; we have not measured it
     protection_known: false                      # whether a protection circuit sits under the sleeve: not known
     full_charge_v: null                          # the cell's voltage straight after a full charge: not measured yet
+    # Between the wiki's two nominal charge voltages (4.20 V and 4.35 V): a cell just off a 4.20 V charger reads a
+    # little under 4.20 V, so a reading above this says the other kind. Our choice of a dividing line, not a source's.
+    charger_kind_threshold: "4.25 V"
   # The two fuses, each in a pair of clips on the battery side of the board, beside the meter jacks.
   # Where each one sits was traced on the photographs from the copper between the jacks and the clips.
   fuses:

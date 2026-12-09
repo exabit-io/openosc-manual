@@ -99,14 +99,20 @@ git tag v0.23.19-3 && git push origin v0.23.19-3
 The tag starts the workflow `Publish an edition`. It refuses a tag that is not the edition the tree builds,
 or that is not on `main`; it runs the checks and the build with `--release` and `tools/release.py --strict`,
 so nothing is missing, stale, open or unaccepted; then it makes a release on GitHub whose files are every
-board's A4 and Letter PDF, the sketches of the practice part, and `SHA256SUMS`. The release is marked a
-pre-release when the firmware release is one, as OpenOSC marks its own.
+board's A4 and Letter PDF, the sketches of the practice part, and `SHA256SUMS`. The release carries GitHub's
+"Latest" label: an edition is a finished publication of ours, also when the firmware it describes is a
+pre-release (the release notes and the notice page say that it is one).
+
+The manual follows OpenOSC release by release, and only its newest edition is kept up: the notice page says so.
+The repository's website (GitHub Pages) shows that edition and nothing older. The workflow `Publish the web
+edition` rebuilds it when `main` moves: `tools/site.py` puts each board's web page behind a small front page.
+An edition without a date in `editions.yml` is not deployed.
 
 - **The same OpenOSC release again** (corrections, new pictures): add the next revision on top of
   `editions.yml` with its changes, merge, tag `v0.23.19-4`. An entry that has been published is never edited.
 - **A new OpenOSC release**: `0.24.0-1`, after the steps of "When OpenOSC publishes a release".
-- **An older release, corrected later**: a branch `edition/0.23.19` from that edition's tag, the next revision
-  for that release in its `editions.yml`, and the tag on that branch.
+- **An older OpenOSC release** is not corrected any more. (The workflow would still accept a tag on a branch
+  `edition/0.23.19` made from that edition's tag, should that ever be wanted.)
 
 A tree pinned to a release with no entry yet builds an unpublished `<release>-1`, so the daily watch needs no
 entry. While `publication.public` in `manual.yml` is false the manual prints no address (`downloads` is empty):
@@ -166,7 +172,7 @@ releases of a private repository open only for its members.
    composed status words are not texts of the firmware; they need their own helper before the warning
    can become an error.
 5. **Recovery screens.** Recovery draws with its own text renderer; it needs its own small host harness.
-6. **Releases.** Done for the PDFs and the sketches ("Publishing an edition"); the web page is not
-   published yet: it is one HTML file with its pictures and fonts beside it. Offer the finished ZT706S manual to OpenOSC.
+6. **Releases.** Done for the PDFs and the sketches, and for the web pages ("Publishing an edition": the
+   repository's website shows the newest edition).
    The workflow `Watch for a new OpenOSC release` builds against a new tag by itself and files the list
    of what it changes as an issue; moving the lock is still a person's or the agent's commit.

@@ -55,9 +55,9 @@ screws inside and a {{ board.inside.case.driver_case }} for the case screws. We 
 4. Open the back.
 5. Take the cell out before you change any part.
 
-The cell goes back in last, just before the back goes on. The reason is the cell: with it out, nothing on the board is
-live, and a tool that slips does no harm. With it in, a metal tool that touches two points at once can short a lithium
-cell, which heats the tool, the board and the cell within seconds.
+The cell goes back in last, just before the back goes on. The reason is the cell: with it out, it cannot be shorted.
+With it in, a metal tool that touches two points at once can short a lithium cell, and the tool, the board and the cell
+heat up.
 
 Nothing is connected to the meter jacks or the oscilloscope sockets while a cover is off. The case is what keeps your
 fingers away from whatever a jack is connected to.

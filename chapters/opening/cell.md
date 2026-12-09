@@ -14,8 +14,8 @@ The instrument takes one {{ board.inside.cell.size }} lithium-ion cell (the manu
 battery, page 30). Ours has a blue sleeve printed **{{ board.inside.cell.marking }}**, with
 {{ board.inside.cell.maker_marking }} beside it.
 
-We measured it: about {{ board.inside.cell.length_mm }} mm long and {{ board.inside.cell.diameter_mm }} mm across
-({{ board.inside.cell.length_read }}). The name 18650 stands for {{ board.inside.cell.diameter_mm }} mm across and
+We held it against a tape measure: it is about {{ board.inside.cell.length_mm }} mm long with its button, and
+{{ board.inside.cell.diameter_mm }} mm across ({{ board.inside.cell.length_read }}). The name 18650 stands for {{ board.inside.cell.diameter_mm }} mm across and
 {{ board.inside.cell.name_length_mm }} mm long, so this cell is about {{ board.inside.cell.length_mm - board.inside.cell.name_length_mm }} mm
 longer than its name. Its plus end has {{ board.inside.cell.plus_cap }}; its minus end is {{ board.inside.cell.minus_end_look }}.
 
@@ -30,8 +30,8 @@ button, is {{ board.inside.cell.plus_end }}, the top of the instrument. The boar
 {{ board.inside.cell.positive_mark }}. The manufacturer's manual says to pay attention to the correct polarity when you
 install the battery (page 30).
 
-Fit the new cell the same way round: the button toward the + marks. We do not know what a cell fitted the wrong way
-round does to this board, so look twice before the cell touches both contacts.
+Fit the new cell the same way round. We do not know what a cell fitted the wrong way round does to this board, so
+check the two ends before the cell goes in: the flat minus end toward the spring, the button toward the + marks.
 
 {{ photo("inside-cell-holder-empty", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", taken with the board out of the case: the cell holder with the cell out, the meter jacks below it. Numbers 1 to 3 are explained below the picture.") }}
 
@@ -45,8 +45,8 @@ In this picture, mark 1 is the coil spring at the end of the holder nearest the 
 2. Take the USB cable out of the instrument.
 3. Take off the test leads, the probes and the generator's leads.
 4. Open the back as in {{ ref("opening/back", "Open the back, and close it again") }}.
-5. Look at the cell before you touch it. If it is swollen, leaking or rusty, go on in
-   {{ ref("opening/cell-damaged", "A damaged cell") }}.
+5. Look at the cell before you touch it. If it is swollen, leaking, rusty or hot, go on in
+   {{ ref("opening/cell-damaged", "A damaged cell") }}. If it is hot now, that page says to wait first.
 6. Read the print on the sleeve, and see which end lies against the spring.
 7. Push the cell a little toward the spring with a thumb. Slide {{ board.inside.case.lever_tool }} under the plus end and
    lift that end out of the holder. Then take the cell out with your fingers.
@@ -66,7 +66,8 @@ The cell goes in last, just before the back goes on.
    charge voltage, the length and the button.
 2. Turn it the right way round: the flat minus end toward the spring, the button toward the + marks.
 3. Set the minus end against the spring, push the cell toward the spring, and lower the plus end onto its contact. It
-   goes in without force. A cell that has to be forced in is too long for the holder: take it out and use another.
+   goes in without force. A cell that has to be forced in is too long for the holder: take it out, and check its length
+   and kind against {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}.
 4. Check that the cell lies flat in the holder and that each end touches its contact.
 5. Close the back as in {{ ref("opening/back", "Open the back, and close it again") }}.
 
@@ -77,8 +78,9 @@ With the back closed and the screws in:
 1. With no cable connected, hold {{ key("POWER") }} for two seconds to switch on
    ({{ ref("tour/power", "Switching on and off") }}).
 2. If it does not switch on, do not connect the USB cable yet. Open the back in the order of the steps above and check
-   which way round the cell lies. If it lies the right way round, close the back again: a new cell may simply be empty,
-   so connect the USB cable, charge it, and switch on again.
+   which way round the cell lies. If it lies the right way round, close the back again: a new cell may simply be empty.
+   You checked its charge voltage against your charger before you fitted it (step 1 of "Fit the cell"), so connect the
+   USB cable, charge it, and switch on again.
 3. If it does switch on, connect the USB cable, and check that the indicator shows charging
    ({{ ref("safety/battery", "Battery and charging") }}).
 4. After the first full charge, measure what the cell was charged to, once:
