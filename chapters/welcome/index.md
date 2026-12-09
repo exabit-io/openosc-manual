@@ -11,8 +11,8 @@ and when you would reach for it before it says which keys to press.
 It assumes nothing because we cannot know who will read it, or what other help that reader will have. It is not
 a manual for beginners only, and it does not stop where the first steps end.{% if board.inside %} The parts about the
 inside of the instrument, {{ ref("opening", "Opening the case") }} and {{ ref("inside", "What is inside") }}, go as
-deep as we can take them. They are for the reader who repairs an instrument, and for the reader who wants to work on
-OpenOSC itself and needs to know the hardware first.{% endif %}
+deep as we can take them. They are for the reader who repairs or modifies an instrument, and for the reader who
+wants to contribute to OpenOSC: knowing the hardware that it runs on is the first step.{% endif %}
 
 You do not need to read it in order. If you only want to check a battery, go to
 {{ ref("dmm-first/battery", "Measure a battery") }}. If you want the square wave the instrument puts out to check a probe, go to

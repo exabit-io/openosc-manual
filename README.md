@@ -5,8 +5,9 @@ the open-source firmware by bve. One manual per instrument, as a web page and as
 
 The manuals assume no earlier knowledge: they start at the first key press, because we cannot know who will read
 them or what other help that reader will have. They are not for beginners only. The ZT-706S manual goes on to the
-inside of the instrument, as deep as we can take it, for people who repair one and for people who want to work on
-OpenOSC and need to know the hardware first.
+inside of the instrument, as deep as we can take it, for people who repair or modify one and for people who want to
+contribute to OpenOSC: knowing the hardware that it runs on is the first step. The manuals are about that hardware and
+about using the instrument, not about the firmware's source code.
 
 **To read a manual, you do not need anything in this repository.** Read the newest edition online at
 [exabit-io.github.io/openosc-manual](https://exabit-io.github.io/openosc-manual/), or download the PDF for your
