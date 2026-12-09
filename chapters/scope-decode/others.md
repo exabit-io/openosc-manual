@@ -1,4 +1,6 @@
-{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; src:include/openosc/decode/protocols/onewire.hpp; src:include/openosc/decode/protocols/ws2812.hpp; src:src/decode/job.cpp; docs/DECODER_RS485_DMX512.md; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/decode/table_text.cpp; locales/en.json !#}
+{#! open: MAVLink, SBUS, CRSF, DShot, RC-5 and RC-6: not decoded on an instrument by this manual's authors. Written from the decoders' source (include/openosc/decode/protocols/*.hpp, src/decode/table_text.cpp, src/ui/editors/decoder_properties.cpp, src/decode/machine.cpp); no picture shows them. !#}
+{#! open: MAVLink, SBUS and CRSF: from the source, the channel row and the threshold rows carry no word before "line" and "thr" (lineRole has no case for them), and the second line of the details names the SBUS polarity and the DShot bidirectional mode from the UART's Idle level setting, not from their own row. The text names none of these labels and promises nothing about them. Not seen on an instrument. !#}
+{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; src:include/openosc/decode/protocols/onewire.hpp; src:include/openosc/decode/protocols/ws2812.hpp; src:include/openosc/decode/protocols/ir.hpp; src:include/openosc/decode/protocols/mavlink.hpp; src:include/openosc/decode/protocols/sbus.hpp; src:include/openosc/decode/protocols/crsf.hpp; src:include/openosc/decode/protocols/dshot.hpp; src:src/decode/protocols/mavlink.cpp; src:src/decode/protocols/crsf.cpp; src:src/decode/machine.cpp; src:src/decode/job.cpp; docs/DECODER_RS485_DMX512.md; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/decode/table_text.cpp; locales/en.json; release:v0.23.20 !#}
 Choose any of these as {{ says("Protocol") }} in the decoder panel. See
 {{ ref("scope-decode/what-decoding", "What a decoder does") }} for the views and keys. Each paragraph
 says what the bus is and which settings matter.
@@ -77,12 +79,73 @@ ends one refresh cycle. A WS2812B-V5 strip latches only after 280 µs of low, so
 inside a refresh cycle starts a new count in the decoder while the LEDs keep shifting. Rows after that low may not match
 the LEDs.
 
-**IR remote** decodes the signal of an infrared receiver wired to a channel, in the NEC format. Each row
-shows the address and command, or a repeat.
+**IR remote** decodes the signal of an infrared receiver wired to a channel. It reads three formats, NEC, RC-5
+and RC-6, and tells them apart by the first burst after the line has been idle: NEC's long leader, RC-6's shorter
+leader, or the short pulses of RC-5. Each row shows an address and a command, or, in NEC, a repeat. The details name the
+format. For RC-5 they show the toggle bit, and they say "(extended)" for extended RC-5, which uses a spare bit of the
+frame as a seventh command bit. An RC-6 frame of mode 0 has an 8-bit address and an 8-bit command. A frame of another
+mode is shown by position, as bytes, and marked as not mode 0. The RC-5 and RC-6 decoders report a frame only
+when every pulse fits their timing and the frame is whole: anything else is a {{ says("fragment") }}, never a frame
+with an error. At a low sample rate a receiver module that stretches its bursts can push a pulse past what the decoder
+accepts, so give the signal a fast time per division. The exercise in
+{{ ref("practice/infrared", "Signals from a remote control") }} sends NEC, and this manual's authors have not decoded
+an RC-5 or RC-6 remote.
 
 **MDIO** is the management wire of network chips. It uses two channels: MDC (clock) and MDIO (data). The
 {{ says("MDC line") }} row picks the channel for MDC, and MDIO goes on the other; MDC starts on CH1. The
 table shows the chip address, read or write, the register and the data word.
+
+The next four are the signals of radio-controlled models and drones. This manual's authors have not decoded any of them on an
+instrument, and there is no practice circuit for them: what follows is read from the decoders' source. Each listens to
+one line. Put the probe tip on the signal pin of the connector and the ground clips on the ground pin of the same
+connector, and put no probe tip or ground clip on a battery lead or a motor wire. Before the probe goes on, find the
+signal's voltage against that ground, spikes included, in the equipment's documents, as in step 3 of the RS-485 box; if
+you cannot, stop. The row below {{ says("Update") }} chooses the channel, and the threshold starts at 1.65 V, as for UART.
+
+**MAVLink** is the language in which a drone's flight controller talks to a ground station, over a serial port or a
+telemetry radio. The decoder reads 8N1 characters (eight data bits, no parity, one stop bit, least significant bit
+first) and finds the frames in them. A version 1 frame starts with the byte 0xFE and a version 2 frame with 0xFD, and the
+frame's own length byte says where it ends, so a start byte inside the data is data. The settings are {{ says("Baud") }},
+the UART's own row, which starts at the UART's value and keeps what you set there, and {{ says("Idle level") }}, either
+{{ says("High") }} or {{ says("Low (inverted)") }}. There is no {{ says("Detect baud") }} for MAVLink. The identifier
+column shows the message number. The data column shows the message's name, for the common messages such as HEARTBEAT, then
+its payload bytes; any other message shows as "msg" and its number. The details give the version, the system and
+component numbers and the sequence number, then whether the frame's check value (CRC) matched. The check can be made only
+for the messages the decoder knows; for any other the status reads {{ says("N/C") }}, which is not an error. A wrong check
+value reads {{ says("CRC") }}, and {{ says("INC") }} marks a version 2 frame with a flag the decoder does not handle, so its
+fields may be wrong; the details say "incompat!" for such a frame.
+
+**SBUS** carries the stick positions of a hobby radio-control receiver to a flight controller. It is a serial line at
+100000 baud with eight data bits, even parity and two stop bits, and it idles low, the opposite of an ordinary serial
+line: the signal is inverted. A frame is 25 bytes: a start byte, 16 channels of 11 bits (values from 0 to 2047), a flags byte and an end byte.
+The data column shows the first four channels in decimal, and the details show eight. The flags are channel 17, channel
+18, frame lost and failsafe. {{ says("FS") }} marks a frame with the failsafe flag, which the decoder does not count as an
+error of the line. A parity error reads {{ says("PE") }} and a framing error {{ says("FE") }}. The speed is fixed, so
+there is no {{ says("Baud") }} row. {{ says("Idle level") }} starts on {{ says("Inverted (idle low)") }}, the standard
+signal; choose {{ says("Normal (idle high)") }} for a tap where the signal is not inverted.
+
+**CRSF** is the link between a Crossfire or ExpressLRS radio receiver and a flight controller. It is a serial line at
+420000 baud, 8N1, idling high. A frame is an address byte, a length byte, a type byte, the payload and a check byte (CRC).
+The identifier column shows the type in hex. The data column shows the type's name, for the common types such as
+RC_CHANNELS, LINK_STATS and BATTERY, and any other as "t" and its number. For an RC_CHANNELS frame the first four channel
+values follow. The details name the address: FC, TX, handset, RX, VTX, voltage/current sensor or broadcast. A wrong check
+value reads {{ says("CRC") }}, and a frame that the record cuts off reads {{ says("CUT") }}. The speed is fixed, so there
+is no {{ says("Baud") }} row. {{ says("Idle level") }} starts on {{ says("High") }}; choose {{ says("Low (inverted)") }} for
+a tap where the line is inverted.
+
+**DShot** is the digital throttle signal from a flight controller to the speed controller (ESC) of a motor. It has no
+clock and no characters: each bit is a pulse whose length says 0 or 1, and a frame is 16 bits, an 11-bit throttle value,
+a telemetry-request bit and a 4-bit check value. The decoder finds the bit rate itself, so there is no
+{{ says("Baud") }} row. The identifier column shows the throttle value. The data column reads "disarm" for 0, "cmd" and a
+number for 1 to 47, and from 48 up the throttle value with a percentage; "TLM" means the controller is asked to answer.
+The details show the check result and the bit rate that was found. A wrong check value reads {{ says("CRC") }}, and
+{{ says("Fs?") }} marks a signal sampled too slowly to tell the two pulse lengths apart: use a faster time per division.
+The {{ says("Mode") }} row has two choices, {{ says("Unidirectional") }}, the starting choice, and
+{{ says("Bidirectional") }}. In bidirectional DShot the line idles high, and after each command the speed controller
+answers on the same wire. The decoder shows each answer as a row of its own: the motor's speed in eRPM (electrical
+revolutions per minute) and the period behind it, or an extended-telemetry quantity such as a temperature, a voltage or a
+current, or "stopped". Choose {{ says("Bidirectional") }} only for a controller whose telemetry is on, and
+{{ says("Unidirectional") }} for plain DShot.
 
 ### If the table stays empty
 

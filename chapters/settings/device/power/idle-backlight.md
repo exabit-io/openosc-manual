@@ -13,7 +13,7 @@ is set to a time.
 The choices are {{ says("Off") }} (the default), 5%, 10%, 15%, 20% and 25%.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Power", "Idle backlight") }} and press {{ key("MENU") }}. The choices open
+2. Choose {{ menu("Device", "Power", "Idle backlight") }} (Power is on the second page of Device) and press {{ key("MENU") }}. The choices open
    as a list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the level you want.
 4. Press {{ key("MENU") }} to choose it.

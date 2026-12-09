@@ -9,7 +9,7 @@ until you switch it off yourself.
 The choices are {{ says("Off") }} (the default), 15 min, 30 min and 60 min.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Power", "Auto power off") }} and press {{ key("MENU") }}. The choices open as
+2. Choose {{ menu("Device", "Power", "Auto power off") }} (Power is on the second page of Device) and press {{ key("MENU") }}. The choices open as
    a list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the time you want.
 4. Press {{ key("MENU") }} to choose it.

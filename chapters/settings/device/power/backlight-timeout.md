@@ -9,7 +9,7 @@ screen does not need to stay bright. Leave it Off if the screen should always st
 The choices are {{ says("Off") }} (the default), 30 s, 60 s and 120 s.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Power", "Backlight timeout") }} and press {{ key("MENU") }}. The choices
+2. Choose {{ menu("Device", "Power", "Backlight timeout") }} (Power is on the second page of Device) and press {{ key("MENU") }}. The choices
    open as a list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the time you want.
 4. Press {{ key("MENU") }} to choose it.
