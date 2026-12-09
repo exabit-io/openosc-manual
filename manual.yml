@@ -430,6 +430,10 @@ parts:
             title: Measure on the open board while it runs
             brief: "The one method for every reading taken on the running board with the back off, used by the Wireless Module sections and by Finding a fault: nothing in the jacks or the sockets, no USB cable, one sleeved probe tip, where the black lead goes (board.inside.measured, or that we have not established it), the cell in last and out first. Each hazard with its reason (R24 revised, R30)."
             sources: [board:inside, src:include/openosc/power/battery.hpp]
+          - id: live-check
+            title: Check that a reading is right
+            brief: "The checks that need only the instrument and what is at hand (M11), for every reading on the open board and after every modification: the second instrument's own leads, the probe on its 1 kHz reference and what a wrong setup looks like, the clip, the same cell read two ways, the same point read two ways. Our readings as seen once, or that we have not tried it."
+            sources: [board:inside, board:observed, src:include/openosc/power/battery.hpp]
           - id: board
             title: Take the board out
             brief: "For a reader who needs the display side: the six black screws in three pairs, the four terminal screws, the loose parts, the window frame's locating holes toward the jacks. Putting it back, in order, and what to check before the back goes on: every key moves, the window and both frames sit flat, the rubber cover is in, no screw is left over."
@@ -446,6 +450,10 @@ parts:
             title: How the parts work together
             brief: "A block diagram of our own, built by tools/blocks.py, as detailed as the firmware and the traces allow (R32): for each block the processor's peripheral and leads (the display, the converter's bus and clocks, the meter chip's link, the generator's link, the backlight, the cell's voltage, the charger's two status lines, the keys, the control word and its relays), each line saying whether the firmware states it, a photograph traces it, or a meter measured it (R28). The table under it with every lead and its source."
             sources: [board:inside, src:include/openosc/board/zt706s.hpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices]
+          - id: blocks-leads
+            title: The leads of each block
+            brief: "Every processor lead that the block diagram names, once, under its block and its peripheral, with its number in ST's 100-lead package and the firmware's files; the caption keeps the three statements (names are the firmware's, numbers are ST's, nothing tied by a meter). Then what else the drawing shows (the processor, the ADC, the control word, the external flash, charging) and how far the firmware's statement goes."
+            sources: [board:inside, board:observed.storage_page, src:include/openosc/board/zt706s.hpp, src:include/openosc/board/capabilities.hpp, src:include/openosc/settings/run_mode.hpp, openosc/boards/zt706s.json, platformio.ini, src:src/storage/nor_probe.cpp, src:src/ui/settings/information.cpp, src:src/recovery/screens.cpp, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices]
           - id: traced
             title: What can be followed on the photographs
             brief: "The joints followed by eye on photographs of one board (board.inside.traced): the meter's current path at the jack end, with the two pictures, which fuse is which as far as the photographs show, and what was not followed. Traced, not measured (R28)."
