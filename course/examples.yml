@@ -8,8 +8,9 @@
 examples:
   ohm-loop:     {kind: ohm, parts: {V: bt-9v, R: r-1k}}
   ohm-loop-10k: {kind: ohm, parts: {V: bt-9v, R: r-10k}}
-  # practice/pwm: what flows through the output, the pin's high level (the board's 5 V supply, nominal) over R1.
-  pwm-load:     {kind: ohm, parts: {R: r-10k}, given: {V: 5.0}}
+  # practice/pwm: what flows through the output. No data of ours gives the generator's highest level, so the bound is
+  # per volt of the high level the reader reads in step 2: R1 passes this current for each volt.
+  pwm-load:     {kind: ohm, parts: {R: r-10k}, given: {V: 1.0}}
   # A short of one ohm across the 9 V battery, worked as if the battery kept its voltage: an illustration of why a
   # short is dangerous, never a thing to measure (electricity/short-open).
   short-1ohm:   {kind: ohm, parts: {V: bt-9v}, given: {R: 1.0}}
