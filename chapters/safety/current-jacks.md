@@ -44,7 +44,8 @@ jack, {{ says("COM+mA") }} for the small one, and {{ says("COM+V") }} for everyt
 2. Take the probes off anything they are touching.
 3. Plug the black lead into **COM** and the red lead into **10A**, or into **mA** only if the largest current you
    worked out above is well below the marking beside the **mA** jack.
-4. Press {{ key("F3") }} for current. For the **mA** jack, press {{ key("F4") }} after that.
+4. If the oscilloscope is showing, press {{ key("MODE") }} for the meter. Press {{ key("F3") }} for current. For the
+   **mA** jack, press {{ key("F4") }} after that.
    Pressing the same key again switches between DC and AC. Check that the screen names the same jacks
    as the ones you plugged into.
 5. Open the circuit: disconnect one wire where you want to measure.
