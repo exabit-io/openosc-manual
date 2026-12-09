@@ -53,6 +53,12 @@ datasheets:
       gbw:       {text: "0.7 MHz typical", page: 10, condition: "25 °C"}
       sr:        {text: "0.3 V/µs typical", page: 10, condition: "25 °C"}
       iq:        {text: "350 µA typical, 600 µA at most", page: 10, condition: "per amplifier, 5 V supply"}
+      sec_first: {text: "the first page", page: 1, condition: "the parts the sheet covers"}
+      sec_curves: {text: "the typical curves", page: 22, condition: "section 5.12, the LM358 and its family"}
+      sec_desc:  {text: "the detailed description", page: 25, condition: "section 7"}
+      sec_app:   {text: "the application section", page: 27, condition: "section 8"}
+      sec_package: {text: "the mechanical information", page: 32, condition: "section 11, the package drawings"}
+      vcm_rec:   {text: "from V− up to V+ minus 2 V", page: 5, condition: "recommended, the LM358, common-mode voltage"}
   ne555:
     document: "Texas Instruments, NE555 and family, SLFS022K, revised March 2026"
     url: https://www.ti.com/lit/ds/symlink/ne555.pdf
@@ -66,6 +72,11 @@ datasheets:
       disch_on:  {text: "0.15 V typical, 0.4 V at most", page: 5, condition: "a 5 V supply, 8 mA"}
       vi_max:    {text: "the supply voltage", page: 4, condition: "absolute maximum, the input pins CONT, RESET, THRES and TRIG"}
       block:     {text: "a resistor divider, trigger logic, threshold logic, a latch and an output stage", page: 10, condition: "the functional block diagram, as course writer 2 read it"}
+      sec_first: {text: "the first page", page: 1, condition: "the parts the sheet covers"}
+      sec_curves: {text: "the typical curves", page: 8, condition: "section 5.7"}
+      sec_app:   {text: "the typical applications", page: 14, condition: "section 7.2"}
+      sec_package: {text: "the mechanical information", page: 20, condition: "section 10"}
+      thres_15v: {text: "10 V typical (8.8 V to 11.2 V)", page: 5, condition: "a 15 V supply, 25 °C"}
   # From course writer 2, 2026-12-09, each fetched from the maker's own site.
   tlhg540:
     document: "Vishay Semiconductors, TLHR540., TLHY540., TLHG540., High Efficiency LED, 5 mm Tinted Diffused Package, document 83012, Rev. 2.6, 09-Sep-2022"
