@@ -1,4 +1,4 @@
-{#! sources: zoyi:battery charging, storage and replacement, fuse replacement (ZT-703S manual, PDF p33-34; ZT-706S manual, PDF p33-34), safety instructions (both manuals, PDF p6), specifications (both manuals, PDF p35); wiki:Settings-Menu (Battery display); wiki:FAQ (CHG); src:include/openosc/power/battery.hpp; src:src/application/power_policy.cpp; src:src/ui/components/battery_indicator.cpp; web:US EPA, "Used Lithium-Ion Batteries", https://www.epa.gov/recycle/used-lithium-ion-batteries !#}
+{#! sources: zoyi:battery charging, storage and replacement, fuse replacement (ZT-703S manual, PDF p33-34; ZT-706S manual, PDF p33-34), safety instructions (both manuals, PDF p6), specifications (both manuals, PDF p35); wiki:Settings-Menu (Battery display); wiki:FAQ (CHG); src:include/openosc/power/battery.hpp; src:src/application/power_policy.cpp; src:src/ui/components/battery_indicator.cpp; web:US EPA, "Used Lithium-Ion Batteries", https://www.epa.gov/recycle/used-lithium-ion-batteries; web:US EPA, "Tip Sheet: End-of-Life Household Small Format Damaged and Defective Batteries" (EPA 530-F-26-004, June 2026), https://www.epa.gov/system/files/documents/2026-05/collecting_household_small_format_damaged_and_defective_batteries.pdf !#}
 The instrument runs on a rechargeable lithium battery. Charge it before your first session, look at
 the indicator now and then, and read this page before you put the instrument away for months.
 
@@ -57,29 +57,40 @@ If you will not use it for a long time, such as more than six months:
    manual, pages 30 and 31).
 
 ::: {.callout .safety}
-{% if board.inside is defined %}{{ place("damaged") }}{% endif %}If the lithium battery shows rust, leaks, swells or gets hot:
+{% if board.inside is defined %}{{ place("damaged") }}{% endif %}**A damaged battery comes out.** That is a battery that is swollen, leaks, shows rust, smells, or gets hot when
+nothing is asking much of it.
 
-1. Stop using the instrument, and stop charging it: unplug the USB cable.
-2. Do not handle a cell that is hot or leaking, and do not force a swollen cell out of the case.
-3. Ask the manufacturer, or a local service that accepts damaged lithium batteries, what to do.
-4. The battery goes to a battery collection point, never into household waste.
+1. Stop charging it and stop using the instrument: take out the USB cable and switch off.
+2. If it is hot, smoking or hissing now, carry the instrument outdoors to a place where nothing can burn, keep away from
+   it and from its smoke, and wait until it has stayed cold for an hour. If it burns, call the fire service.
+3. Take the battery out.{% if board.inside is defined %} {{ ref("opening/cell-damaged", "A damaged cell") }} says how, and what to have ready.{% else %} Wear safety glasses and gloves. Open the back as for a fuse
+   ({{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}), and lift the battery out with a plastic tool. Never
+   pierce it, bend it or squeeze it.{% endif +%}
+4. Put tape over both of its ends, put it into a plastic bag by itself, and keep it in a plastic container of dry sand
+   or cat litter, away from anything that burns.
+5. Take it to a household hazardous waste site, or to a collection point that accepts damaged lithium batteries. Ask
+   before you go. It never goes into household waste or a recycling bin.
 
-The manufacturer's manual says that such a battery should be removed at once and disposed of (page 30). Do that only
-in the way the manufacturer or the battery service tells you.
+The manufacturer's manual says that such a battery should be removed at once and disposed of (page 30). The steps
+follow the advice of the US Environmental Protection Agency for damaged lithium batteries.
 :::
 
 ### Replacing the battery
 
 {% if board.inside is defined %}
-A lithium battery wears out. If the time it lasts has dropped noticeably, the manufacturer says to
-replace it with the same model of 18650 lithium battery (page 30). {{ ref("opening/cell", "Replace the cell") }} says how
-to do it on the {{ board.label }}, and when the cell is not to be taken out at all. Do not use the instrument with the
-front or back cover open.
+A lithium battery wears out. If the time it lasts has dropped noticeably, replace it. The manufacturer says to use the
+same model of 18650 lithium battery (page 30) and names no model. On the {{ board.label }},
+{{ ref("opening/cell", "Replace the cell") }} shows how the cell comes out and goes in, and
+{{ ref("opening/cell-choice", "Choose a cell, and check the charger") }} says what the new one has to match. Both say
+what to do with the old one. Do not use the instrument with the front or back cover open.
 {% else %}
 A lithium battery wears out. If the time it lasts has dropped noticeably, the manufacturer says to
 replace it with the same model of 18650 lithium battery (page 30). First switch the instrument off and remove the
 USB cable, the test leads, the probes and the generator leads. Then open the back as for a fuse
 ({{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}), and fit the new one the right way round.
+
+Put tape over both ends of the old battery and take it to a battery collection point. It never goes into household
+waste.
 
 Do not use the instrument with the front or back cover open.
 {% endif %}

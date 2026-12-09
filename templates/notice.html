@@ -1,7 +1,8 @@
 {# The page after the cover, in every edition and every format: what this manual is, what was checked, whose
    risk the work is, and the two legal paragraphs. The paragraphs in capital letters are the publisher's
    disclaimer (additional terms under section 7(a) of the GPL-3.0). They are in capitals and in a frame on
-   purpose: a disclaimer has to be conspicuous to count. Do not reword them without the owner. Everything that
+   purpose: a disclaimer has to be conspicuous to count. Do not reword them, or anything else on this page,
+   without a decision of Exabit's (the wording here was decided on 2026-12-09). Everything that
    differs between editions comes from the build: the board file (label, manual_tested), the pinned release
    (version, prerelease) and the build date (year). #}
 <section class="notice">
@@ -15,12 +16,21 @@
   <p><strong>What was checked.</strong> This is edition {{ edition }} of the manual: revision {{ revision }} for
   OpenOSC {{ version }}{% if prerelease %}, which
   its author published as a pre-release, not as a stable release{% endif %}. The text was checked against the
-  source code of that firmware. The pictures of the screen were made on a computer, not photographed from an
-  instrument. {{ board.manual_tested }}</p>
+  source code of that firmware. The pictures of the screen were made on a computer, except where a caption says
+  that an instrument saved the picture. The photographs of the inside show one instrument; yours may differ.
+  {{ board.manual_tested }}</p>
+{% if downloads %}
+  <p><strong>Use the newest edition.</strong> This manual follows OpenOSC release by release, and only its newest
+  edition is kept up. A newer edition replaces this one from the day it is published. An edition for an earlier
+  release of OpenOSC is no longer corrected. The newest edition and the list of what changed are at
+  {{ downloads }}: check there before you rely on a page of this one.</p>
+{% endif %}
 
   <p><strong>Your work is your own responsibility.</strong> Electricity can injure or kill, start a fire and
-  destroy equipment. Replacing the firmware of an instrument can leave it unusable and can end the
-  manufacturer's warranty. You decide what you connect, measure and install, and you carry the risk of it. If
+  destroy equipment. Replacing the firmware of an instrument may leave it unusable and can end the
+  manufacturer's warranty. Opening an instrument exposes its lithium cell and parts that the case keeps you away
+  from. A cell or a fuse of the wrong kind, or a case put back together wrongly, can make the instrument
+  dangerous to use. You decide what you connect, measure and install, and you carry the risk of it. If
   you are not sure that a step is within the ratings of your instrument, do not take it.</p>
 
   <div class="notice-legal">
@@ -33,11 +43,33 @@
     DEATH, LOSS OR DAMAGE THAT COMES FROM USING THIS MANUAL OR RELYING ON IT, INCLUDING DAMAGE TO AN INSTRUMENT
     OR TO ANYTHING CONNECTED TO IT, AND LOSS OF DATA. THIS APPLIES EVEN IF THE INJURY, LOSS OR DAMAGE RESULTS
     FROM THEIR NEGLIGENCE, AND EVEN IF THEY WERE TOLD THAT IT COULD HAPPEN.</p>
+
+    <p>NOTHING IN THIS NOTICE LIMITS OR EXCLUDES LIABILITY THAT THE LAW DOES NOT ALLOW TO BE LIMITED OR EXCLUDED.
+    WHERE THE LAW FORBIDS IT, THIS INCLUDES LIABILITY FOR DEATH OR PERSONAL INJURY CAUSED BY NEGLIGENCE, FOR GROSS
+    NEGLIGENCE OR INTENTIONAL MISCONDUCT, AND FOR FRAUD. IF PART OF THIS NOTICE CANNOT BE ENFORCED, THE REST STILL
+    APPLIES.</p>
   </div>
 
+  <p><strong>For instructors and for learners under 18.</strong> The practice circuits are written for a 9 V
+  battery, a USB power bank and the instrument's own generator. A learner under 18 needs an adult who supervises
+  the work. If you choose this manual for a class or a group, you decide which activities suit your learners, and
+  you supervise them. This manual does not replace the manufacturer's safety information or your own safety
+  rules.</p>
+
+  <p><strong>If you give this manual to others.</strong> Please give the whole manual, in its current edition,
+  and include the chapter &ldquo;{{ safety_title }}&rdquo; with any part you give out. Keep this notice with every
+  copy and every part of it. If you change the manual, say on its front page that you changed it and when, and do
+  not present your version as Exabit's edition. The last two sentences are additional terms under sections 7(b)
+  and 7(c) of the licence.</p>
+
+  <p><strong>Printed and PDF copies.</strong> As an additional permission under section 7 of the licence, you
+  may give others printed or PDF copies of this manual without its source files, if each copy keeps this notice
+  and states where the source is:
+  <a href="https://github.com/exabit-io/openosc-manual">github.com/exabit-io/openosc-manual</a>.</p>
+
   <p class="notice-small"><strong>Copyright and licence.</strong> Copyright &copy; {{ year }} Exabit, Inc. You
-  may copy, change and share this manual under the GNU General Public License, version 3 (GPL-3.0):
-  <a href="https://www.gnu.org/licenses/gpl-3.0.html">gnu.org/licenses/gpl-3.0.html</a>. The two paragraphs in
+  may copy, change and share this manual under the GNU General Public License, version 3 only (GPL-3.0-only):
+  <a href="https://www.gnu.org/licenses/gpl-3.0.html">gnu.org/licenses/gpl-3.0.html</a>. The paragraphs in
   capital letters are additional terms under section 7(a) of that licence, which has its own disclaimer in
   sections 15 and 16. Product names and trademarks belong to their owners and are used here only to name the
   products. More is in &ldquo;{{ licence_title }}&rdquo; at the end of this manual.</p>

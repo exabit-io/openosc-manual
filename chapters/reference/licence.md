@@ -1,11 +1,12 @@
 {#! sources: LICENSE and README.md of the manual; tools/shots.py (how the screen pictures are made); openosc/LICENSE; openosc/README.md; openosc/CONTRIBUTING.md; templates/notice.html (the notice page) !#}
 This manual and the OpenOSC firmware are both licensed under the GNU General Public License, version 3
-(GPL-3.0). The licence text comes with the firmware source. The notice at the front of this manual says what was
+(GPL-3.0). The licence text comes with the firmware source and with the manual's source. The notice at the front of this manual says what was
 checked and whose risk the work is, and carries the disclaimer of warranty and the limitation of liability: they
 apply to the whole manual.
 
-**The manual.** This manual is Copyright Exabit, Inc., licensed under GPL-3.0, the same licence as OpenOSC, so
-that any part of it can be contributed to the project.
+**The manual.** This manual is Copyright Exabit, Inc., licensed under version 3 of that licence only (GPL-3.0-only),
+the licence of OpenOSC, so that any part of it can be contributed to the project. The notice at the front adds a
+permission to hand out printed and PDF copies, and says what to keep when you give the manual to others.
 
 **The firmware.** OpenOSC is the open-source firmware by bve, its author and maintainer. It is licensed under
 GPL-3.0. Anyone who gets a copy can get its source, under the same licence.
@@ -22,12 +23,16 @@ SIL Open Font License 1.1.
 are STM32CubeH7 (ST), CMSIS-DSP (Arm, Apache-2.0), zlib (zlib licence), FatFs (ChaN), LVGL 9.6.0 (MIT) and
 ArduinoJson 6.21.5 (MIT).
 
-**The pictures.** Every picture of a screen in this edition was drawn by the screen code of OpenOSC
-{{ version }}, built for the {{ board.label }} and run on a computer. None of them is a photograph of an instrument,
-and the readings in them are test values or calculated.
+**The pictures.** The pictures of a screen in this edition were drawn by the screen code of OpenOSC
+{{ version }}, built for the {{ board.label }} and run on a computer, and the readings in them are test values or
+calculated.{% if board.inside is defined %} The exceptions say so in their captions: four screenshots that an instrument saved itself, and the
+photographs of the inside of one instrument, which we took. The photographs are Copyright Exabit, Inc., under the same
+licence as the text.{% else %} None of them is a photograph of an instrument.{% endif +%}
 
 **This edition.** This is edition {{ edition }} of the manual: it describes OpenOSC {{ version }}, and it is the
-manual's revision {{ revision }} for that release.{% if downloads %} The newest edition, the sketches and the list of
+manual's revision {{ revision }} for that release.{% if downloads %} The manual follows OpenOSC release by release, and only
+its newest edition is kept up: a newer edition replaces this one, and an edition for an earlier release of OpenOSC is no
+longer corrected. The newest edition, the sketches and the list of
 what changed in each edition are published at {{ downloads }}. Look there for corrections before you rely on a page.{% endif %}
 {%- if corrections %} If you find a mistake in this manual, report it at {{ corrections }}, with the edition ({{ edition }}) and
 the page. Do not report it to the OpenOSC project: its author did not write this manual.{% endif +%}

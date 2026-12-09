@@ -67,7 +67,7 @@ Writing or changing a section: [AUTHORING.md](AUTHORING.md). How the automation 
 
 ## Licence
 
-Copyright Exabit, Inc. Licensed under the GNU General Public License v3.0, the licence of OpenOSC,
+Copyright Exabit, Inc. Licensed under the GNU General Public License, version 3 only (GPL-3.0-only), the licence of OpenOSC,
 so that any part can be contributed to it: see [LICENSE](LICENSE).
 
 The fonts, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono (Braille Institute of America), are

@@ -387,8 +387,9 @@ parts:
               - "ZT-706S, Interleave offset: the wiki says the page that sets it by hand has not been tested on a ZT-706S. Start measurement was run once on one ZT-706S by the owner (boards/zt706s.yml, observed); no other report of it on this model is known."
               - "Gain: that the probe's ground clip stays on the source's return while only the tip moves is ordinary practice built on the ground clip's role, not a step the wiki spells out."
 
-  # The owner's teardown of one ZT-706S (board V2.7), December 2026: board.inside in boards/zt706s.yml. Rules R24 to
-  # R29 in .team/DECISIONS.md. The ZT-703S has no board.inside: its edition prints none of this part.
+  # Our teardown of one ZT-706S (board V2.7), December 2026: board.inside in boards/zt706s.yml. Rules R24 to R31 in
+  # .team/DECISIONS.md (R30: the reader does the work, and we say how). The ZT-703S has no board.inside: its edition
+  # prints none of this part.
   - title: Inside the instrument
     boards: [zt706s]
     chapters:
@@ -397,19 +398,31 @@ parts:
         sections:
           - id: before
             title: Before you open it
-            brief: "What this part is for, and who should stop here. What you need: a cross-head screwdriver that fits, a plastic opening pick, a tray for the screws. The rule every procedure starts with (R24). What the manual did: one instrument, one board revision, nothing powered or probed while it was open."
-            sources: [board:inside, "zoyi:battery and fuse replacement (ZT-706S manual, PDF p33-34)", "zoyi:safety instructions (PDF p6)"]
+            brief: "What this part is for and whom it is written for: the people who do this work. A damaged cell comes out too: where to read first. What you need: two cross-head screwdrivers that fit, a plastic opening pick, a plastic spudger, a tray for the screws. The rule every procedure starts with, and its reason (R24). What the part rests on: one instrument, one board revision, switched off the whole time."
+            sources: [board:inside, "zoyi:battery and fuse replacement (ZT-706S manual, PDF p33-34)"]
           - id: back
             title: Open the back, and close it again
             brief: "The four screws that stay in the back half, the two clips at mid-length and the pick. Closing: the halves seat all round before the screws go in, and nothing is forced."
             sources: [board:inside, "zoyi:fuse replacement (ZT-706S manual, PDF p34)"]
           - id: cell
             title: Replace the cell
-            brief: "A swollen, hot or leaking cell is not taken out by the reader: said first. Which cell is fitted, as marked, and which way round it goes (the spring, the + on the board). What the manufacturer's manual says ('the same model', by page). The charger, exactly as the brief gives it: marked 4086B, what the wiki says, what the cell's sleeve says, what the reader looks up. The procedure moves here from safety/battery."
-            sources: [board:inside, wiki:Mod-Battery-Charger, src:include/openosc/power/battery.hpp, "zoyi:battery charging, storage and replacement (ZT-706S manual, PDF p33-34)"]
+            brief: "Which cell is fitted, as marked and as measured, and which way round it goes (the spring, the + on the board). How it comes out (a plastic spudger under the plus end, and why plastic), how the new one goes in, the check afterwards, and where the old cell goes."
+            sources: [board:inside, src:include/openosc/power/battery.hpp, "zoyi:battery charging, storage and replacement (ZT-706S manual, PDF p33-34)", "web:US EPA, Used Lithium-Ion Batteries"]
+          - id: cell-choice
+            title: Choose a cell, and check the charger
+            brief: "A replacement by its specification (R30c): the kind, the charge voltage, the size and the button, protection, capacity, the seller. The charger part as marked (4086B) and what the wiki says of its two versions. How the reader measures what their own charger charges to, with a second meter, and what follows from each answer."
+            sources: [board:inside, wiki:Mod-Battery-Charger, src:include/openosc/power/battery.hpp, "zoyi:battery storage and replacement (ZT-706S manual, PDF p34)"]
+          - id: cell-damaged
+            title: A damaged cell
+            brief: "A swollen, leaking, rusty or overheated cell is taken out by the reader (R30b). The one wait: a cell that is hot now. What to have ready, how it comes out, cleaning up a leak, where it is kept and where it goes, and what to check before the new cell is charged."
+            sources: [board:inside, "web:US EPA, Used Lithium-Ion Batteries", "web:US EPA, Tip Sheet on damaged and defective batteries (EPA 530-F-26-004)", "zoyi:battery storage and replacement (ZT-706S manual, PDF p34)"]
           - id: fuse
             title: Replace a fuse
-            brief: "The two fuses as marked, and what we could not read (size, breaking capacity, a letter for the speed): unknown. One fuse at a time, the same part in the same clips (R26). The back of the case says quick acting. A reader who cannot establish an equal part does not use that jack. The procedure moves here from safety/current-jacks."
+            brief: "The two fuses as marked and where each sits. One fuse at a time, lifted with the spudger, the new one pressed in and the clips checked. The check afterwards, why a fuse blew, and where the old one goes."
+            sources: [board:inside, board:markings, "zoyi:fuse replacement (ZT-706S manual, PDF p34)"]
+          - id: fuse-choice
+            title: Choose a fuse
+            brief: "What a new fuse has to match (R30c): the current, the voltage, quick acting (the back of the case), the size, a ceramic body with a high breaking capacity, and how a catalogue writes that. What to do while the right fuse is not at hand."
             sources: [board:inside, board:markings, "zoyi:fuse replacement (ZT-706S manual, PDF p34)"]
           - id: board
             title: Take the board out

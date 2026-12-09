@@ -12,17 +12,21 @@
 - version: 0.23.20-2
   date:
   changes:
-    - "New for the ZT-706S: a part about the inside of the instrument. How the case opens, how the cell and a fuse are replaced, what is on the circuit board and how its parts work together. It rests on photographs of one instrument that its owner took apart."
-    - The manual now prints photographs, and four screenshots that an instrument saved itself. Each caption says so.
-- version: 0.23.20-1
-  date:
-  changes:
     - For OpenOSC 0.23.20, which its author published as a pre-release of the firmware.
+    - "New for the ZT-706S: a part about the inside of the instrument. How the case opens; how the cell and a fuse are replaced, what a new cell and a new fuse have to match, how to deal with a damaged cell and where the old one goes; what is on the circuit board and how its parts work together. We took one instrument apart for it."
+    - The manual now prints photographs, and four screenshots that an instrument saved itself. Each caption says so.
     - "New in the firmware and in the manual: four more decoders (MAVLink, SBUS, CRSF and DShot), RC-5 and RC-6 in the infrared decoder, the messages of Detect baud, the page Settings, Device, Memory, the Wireless Module's time zone and on-screen keyboard, and a Recovery fix that needs the matching Recovery file."
+    - "The notice on page 2 has four additions: what the law does not allow anyone to exclude, a paragraph for instructors and for learners under 18, what to keep when you give the manual to others, and a permission to hand out printed and PDF copies."
     - "Corrected: the explanation of a wave's DC offset in the generator chapter was right for the sine it showed and wrong as a rule. The DC part of a wave is its average over a whole cycle."
     - "Corrected: in several practice sections a source was connected before the wiring was finished, or the meter's function was changed with the leads still on the circuit."
     - References that name a subsection now lead to it, not to the page before. Web addresses are links. Where the text sends you to a row deep in a list, it says which row.
     - Three things were seen on a ZT-706S running OpenOSC 0.23.19 and are written as seen there (the generator screen as it opens, interleave on Auto, AC volts with the leads open).
+# 0.23.20-1 was built and checked on 9 December 2026 and never published: it has no tag and no release. All of
+# its changes are in 0.23.20-2, whose list above is written for a reader of 0.23.19-3.
+- version: 0.23.20-1
+  date:
+  changes:
+    - Built and checked. Not published.
 # No 0.23.19-4: the corrections that an outside review of 0.23.19-3 asked for are in 0.23.20-1.
 - version: 0.23.19-3
   date: 2026-12-09
