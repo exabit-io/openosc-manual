@@ -92,20 +92,27 @@ page 30):
 {% if board.markings.back is defined %}
 The back of the case says: "{{ board.markings.back }}".
 {% endif %}
-The manufacturer's manual does not state the ratings of the fuses, so read them off the old fuse: they are printed on
-its end caps or its body. A fuse is described by five things, and the new one matches the old one in all five:
+We have not opened a ZT-703S. If its battery sits in a holder on the board, take it out before you touch a fuse, and
+put it back last: a metal tool that slips on a board with its battery in can short the battery.
 
-- the current: the same, never a higher one;
+The manufacturer's manual says "the same model" and does not state the ratings of the fuses, so read them off the old
+fuse: they are printed on its end caps or its body. A fuse is described by five things, and the new one matches the old
+one in all five:
+
+- the current: the same; if the same is not to be had, the next lower value that catalogues carry, never a higher one;
 - the voltage: the same or more;
-- the speed: the same; catalogues mark a quick-acting fuse F and a slow one T;
-- the size: the same, measured on the old fuse;
-- the breaking capacity, the largest fault current it can still switch off: the same or more; catalogues mark a high
-  one H, which a ceramic fuse filled with sand is built for, and a low one L, as on a glass fuse.
+- the speed: the same; catalogues mark a quick-acting fuse F and a slow one T. If the old fuse gives no speed, choose
+  quick acting, which opens sooner on an overload;
+- the size: the same; measure the old fuse's length and its diameter;
+- the breaking capacity, the largest fault current it can still switch off: the same or more. Catalogues mark a high
+  one H and a low one L. A ceramic fuse is usually filled with sand and built for a high one; a glass fuse has a low
+  one. If the old fuse gives none, choose a ceramic fuse marked H, never a glass one.
 
 The size shows none of the other four, so a fuse that fits the clips is not yet the right one. If the print on the old
-fuse cannot be read, ask the seller or the manufacturer which fuse it is. A blown fuse goes with small electrical waste.
-The manufacturer's manual itself covers only the battery and the fuses:
-for any other repair, it asks for a qualified person with the calibration, testing and maintenance instructions.
+fuse cannot be read, ask the seller or the manufacturer which fuse it is: the manufacturer's manual gives no ratings,
+so only the print or the maker can settle the current and the voltage. Put the blown fuse with small electrical waste,
+where your area collects it. The manufacturer's manual itself covers only the battery and the fuses: for any other
+repair, it asks for a qualified person with the calibration, testing and maintenance instructions.
 {% endif %}
 
 ::: {.callout .try}
