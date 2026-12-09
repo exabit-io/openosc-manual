@@ -100,3 +100,4 @@ examples:
   q-base:          {kind: base_current, ic: 0.01, hfe: 100}
   q-vih:           {kind: logic_level, supply: 5.0, share: 0.6}
   q-pullup:        {kind: pullup_current, supply: 5.0, r_min: 2.0e+4, r_max: 5.0e+4}
+  ds-packages:     {kind: datasheet, datasheet: packages}

@@ -132,4 +132,14 @@ datasheets:
       vz:        {text: "5.1 V typical (4.845 V to 5.355 V)", page: 2, condition: "at its test current of 49 mA, the 1N4733A"}
       pd:        {text: "1.0 W", page: 1, condition: "leads at 50 °C or less, 3/8 in long"}
       case:      {text: "axial leads", page: 1, condition: "the package"}
+  # The lead pitches of the packages, from the makers' package drawings, read by course writer 1, 2026-12-09.
+  packages:
+    document: "the makers' package drawings named in each figure's condition"
+    url: https://www.onsemi.com/
+    figures:
+      dip8:      {text: "2.54 mm", page: 1, condition: "DIP-8, onsemi drawing 98ASB42420B"}
+      to92:      {text: "1.27 mm", page: 1, condition: "TO-92, onsemi drawing 98AON13880G"}
+      soic8:     {text: "1.27 mm", page: 1, condition: "SOIC-8, onsemi drawing 98AON34918E"}
+      sot23:     {text: "0.95 mm", page: 1, condition: "SOT-23, onsemi drawing 98ASB42226B, its footprint"}
+      tqfp32:    {text: "0.80 mm", page: 2, condition: "32-lead TQFP, Microchip drawing C04-074 Rev C"}
 
