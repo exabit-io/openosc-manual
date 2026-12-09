@@ -131,7 +131,11 @@ NOT_PANELS = {
 def dump_panels(model, out, dumper=None):
     """Compile panels_dump.cpp for a board and run it. The panels need most of the firmware's user interface,
     so it is linked with the objects of the firmware's own screen test (scripts/test_ui_screens.py), built
-    with that script's flags and its cache: after tools/shots.py has run, only the dumper is compiled."""
+    with that script's flags and its cache: after tools/shots.py has run, only the dumper is compiled.
+
+    The objects are compiled with exactly the screen test's command. Its cache rebuilds an object whenever the
+    command differs, so a command of our own made every checker run and every build recompile the whole user
+    interface in turn, and two of them at once in one checkout overwrote each other's objects in mid link."""
     root = openosc.root()
     sys.path.insert(0, str(root / "scripts"))
     import cmsis_dsp  # noqa: E402  (the firmware's own build lists)
@@ -139,11 +143,12 @@ def dump_panels(model, out, dumper=None):
     import ui_sources  # noqa: E402
     build = screens.BUILD if model == "703" else screens.BUILD.with_name(f"{screens.BUILD.name}-{model}")
     cc, cxx = ["gcc", "-std=c99", *screens.flags(model)], ["g++", "-std=c++17", *screens.flags(model)]
+    test_cxx = ["g++", "-std=c++17", "-Wall", "-Wextra", "-Werror", *screens.flags(model)]  # main() of the screen test
     c_sources = ui_sources.lvgl(root) + list(cmsis_dsp.SOURCES)
     cpp_sources = ui_sources.ui(root) + ui_sources.COMMON + ui_sources.RESULTS + screens.BOARDS[model]
     with ThreadPoolExecutor(int(os.environ.get("EMULATOR_JOBS", "0")) or None) as pool:
         objects = list(pool.map(lambda source: screens.compile_one(build, cc, source), c_sources))
-        objects += list(pool.map(lambda source: screens.compile_one(build, cxx, source), cpp_sources))
+        objects += list(pool.map(lambda source: screens.compile_one(build, test_cxx, source), cpp_sources))
     binary = out / "panels_dump"
     out.mkdir(parents=True, exist_ok=True)
     subprocess.run([*cxx, str(dumper or REPO / "tools/inventory/panels_dump.cpp"), *map(str, objects), "-lm", "-o", str(binary)],
