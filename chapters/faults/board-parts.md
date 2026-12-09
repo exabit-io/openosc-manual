@@ -2,6 +2,11 @@
 These readings are made as {{ ref("faults/board", "On the open board") }} says: the back off, the cell out, the instrument switched off, and the second meter checked first by touching its two leads together.
 
 {% set m = board.inside.measured %}
+{% if m.leads_shorted_ohms is defined and m.leads_shorted_ohms %}
+### What the current path read
+
+On ours, the readings in ohms were taken with the cell out, the meter's own leads reading {{ m.leads_shorted_ohms }} touched together. The three joints that read a few hundredths of an ohm, next to nothing beside the leads' own reading, are joined. {% if m.ma_fuse_to_com_ohms %}The standing fuse's upper clip read {{ m.ma_fuse_to_com_ohms }} to the COM tab, about an ohm more than the leads: something of about one ohm lies between that clip and COM. We do not know what, and we name no part for it. {% endif %}A hand-held meter's tips on solder add a few hundredths of an ohm of their own, so nothing is read into a difference as small as the one between these joints. With a good fuse, a current range that reads nothing points at one of these joints: read each against the same pair on the good instrument. {% endif +%}
+
 ### The fuses
 
 The two fuses are in clips on the battery side, beside the meter jacks. The fuse that lies along the bottom edge is
@@ -11,8 +16,8 @@ recognized-component mark.
 
 What matters on ohms is whether a fuse reads a small figure or no reading at all. A small figure says that the fuse
 carries current. No reading, with the meter showing that it has no value, says that the fuse is open. Ours were read
-once each with a second meter, and we did not note what that meter's own leads read when they touched each other. So
-our two figures tell you little on their own: on the 10 A fuse {{ board.inside.fuses.a_jack.resistance_seen }}, and on
+{{ board.inside.fuses.resistance_read }}; nobody noted whether that was the same meter and leads. So our two figures
+tell you little on their own: on the 10 A fuse {{ board.inside.fuses.a_jack.resistance_seen }}, and on
 the 600 mA fuse {{ board.inside.fuses.ma_jack.resistance_seen }}. Read your own two fuses against the good instrument's,
 and say which reading you made. Before you read the joints, read across each fuse's own two clips. An intact fuse reads a
 small figure there, so that reading shows whether the meter and the method work on this board.

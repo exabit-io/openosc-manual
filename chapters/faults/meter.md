@@ -27,7 +27,7 @@ Each current jack has a fuse behind it. The fuse marked {{ board.inside.fuses.a_
 2. Set the good meter to ohms. Ohms measure resistance: how hard a part makes a current pass. First check the meter: touch its two leads together. It should read next to nothing, which is the resistance of the leads. If it shows no reading, the meter or its leads are at fault, and the fuses cannot be judged yet. Then touch its two leads to the two end caps of one fuse, the metal ends of its {{ board.inside.fuses.a_jack.body }} body, one lead on each end. Read the number.
 3. Do the same for the other fuse.
 
-We read both fuses once each, on a second meter. The first fuse read about {{ board.inside.fuses.a_jack.resistance_seen }}, and the second about {{ board.inside.fuses.ma_jack.resistance_seen }}. Those figures include the second meter's own leads, which we did not read on their own, so they are not the fuses' resistance alone.
+We read both fuses {{ board.inside.fuses.resistance_read }}. The first fuse read {{ board.inside.fuses.a_jack.resistance_seen }}, and the second {{ board.inside.fuses.ma_jack.resistance_seen }}. Those figures include the meter's own leads, so they are not the fuses' resistance alone.
 
 What matters is the difference between next to nothing and no reading at all. A fuse that is whole reads next to nothing. A fuse that has blown gives no reading: the meter shows that the resistance is beyond its range, which this instrument's meter screen shows as OL, and another meter as OL or a lone 1. A fuse that reads no ohms is open, and it must be changed.
 
