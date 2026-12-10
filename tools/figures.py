@@ -1716,7 +1716,8 @@ def crystal_oscillator(ex):
     return _schematic(build)[0]
 
 
-def _two_traces(w, h, left, pw, top1, ph1, top2, ph2, span, f1, lo1, hi1, f2, lo2, hi2, c1, c2, name1, name2, xunit_step, note, ticks1=True):
+def _two_traces(w, h, left, pw, top1, ph1, top2, ph2, span, f1, lo1, hi1, f2, lo2, hi2, c1, c2, name1, name2, xunit_step, note, ticks1=True,
+                name2_x=None):
     """Two channels on one time axis, each on its own scale, as the oscilloscope shows them."""
     body = _plot_axes(left, top2, pw, ph2, span, lo2, hi2, xunit_step, (hi2 - lo2) / 2, "s", "V")
     body += [line(left, top1 + ph1, left + pw, top1 + ph1, RULE, 1), line(left, top1, left, top1 + ph1)]
@@ -1726,7 +1727,7 @@ def _two_traces(w, h, left, pw, top1, ph1, top2, ph2, span, f1, lo1, hi1, f2, lo
     for f, lo, hi, top, ph, col in ((f1, lo1, hi1, top1, ph1, c1), (f2, lo2, hi2, top2, ph2, c2)):
         pts = [(left + pw * k / 600, top + ph * (1 - (f(span * k / 600) - lo) / (hi - lo))) for k in range(601)]
         body.append(path(pts, col, 2))
-    body += [text(left + 8, top1 + 12, name1, size=10, anchor="start", fill=c1), text(left + 8, top2 + 12, name2, size=10, anchor="start", fill=c2),
+    body += [text(left + 8, top1 + 12, name1, size=10, anchor="start", fill=c1), text(left + 8 if name2_x is None else name2_x, top2 + 12, name2, size=10, anchor="start", fill=c2),
              text(w / 2, 16, note, size=10, fill=MUTED)]
     return body
 
@@ -1773,7 +1774,7 @@ def rectifier_trace(ex):
     body.append(path([(left + pw * k / 600, Y(inp(span * k / 600))) for k in range(601)], BLUE, 2))
     body.append(path([(left + pw * k / 600, Y(out(span * k / 600))) for k in range(601)], RED, 2.2))
     body += [text(left + 6, top + 10, "after R3 and C2", size=10, anchor="start", fill=BLUE),
-             text(left + pw - 6, Y(1 - shift - 0.25) - 8, "the output, with its ripple", size=10, anchor="end", fill=RED),
+             text(left + pw - 6, top + 10, "the output, with its ripple", size=10, anchor="end", fill=RED),
              text(left - 6, mid + 4, "0", size=9.5, anchor="end"),
              text(w / 2, 16, "the shape, expected: the ripple worked from R1 and C1, no heights", size=10, fill=MUTED),
              text(left + pw / 2, h - 6, "time", size=10.5)]
@@ -1828,10 +1829,11 @@ def oneshot_trace(ex):
     cap = lambda tt: 0.0 if tt < t0 or tt > t0 + tw else vs * (1 - math.exp(-(tt - t0) / (r * c)))
     outp = lambda tt: vs - 1.7 if t0 <= tt <= t0 + tw else 0.0
     w, h = 600, 330
+    x0 = 70 + 500 * t0 / span
+    # The button's dashed line stands at x0: the capacitor's name sits to its right, clear of it.
     body = _two_traces(w, h, 70, 500, 30, 100, 160, 130, span, outp, 0, 9, cap, 0, 9, RED, BLUE,
                        "the output (no scale)", "the capacitor, up to two thirds", 0.1,
-                       "expected, from the kit's values, not measured", ticks1=False)
-    x0 = 70 + 500 * t0 / span
+                       "expected, from the kit's values, not measured", ticks1=False, name2_x=x0 + 8)
     body += [line(x0, 30, x0, 290, MUTED, 1, "3 3"), text(x0 + 4, 148, "the button", size=9.5, anchor="start", fill=MUTED)]
     return frame(w, h + 14, body)
 
