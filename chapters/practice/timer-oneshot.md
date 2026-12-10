@@ -83,7 +83,7 @@ Count the chip's leads as {{ ref("chips/pins", "How the leads of a chip are coun
    top line. If it reads {{ says("SGL WAIT") }}, tap the button. If it reads {{ says("SINGLE") }} or {{ says("STOP") }},
    press {{ key("HOLD") }}, and tap the button only when the top line reads {{ says("SGL WAIT") }}. The voltage climbs
    during the pulse and reaches {{ c.two_thirds }}, and then the output goes low. Zoom in on the rising edge of the
-   captured picture to see the climb: {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. Zoom and pan are refused in
+   captured picture to see the climb: {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. The capture is already still, so skip the first step of that section: HOLD would run the scope again and release the capture at once. Zoom and pan are refused in
    Roll, so keep Roll off for this step.
 {{ figure("oneshot-trace", "Expected, the capture of step 5 after the tap on the button (dashed): the output on channel 1 high for one pulse, and the capacitor on channel 2 climbing along a curve to the threshold level, then emptied as the pulse ends. Drawn from the kit's values, not measured.") }}
 

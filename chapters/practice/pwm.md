@@ -88,7 +88,7 @@ guide, and check them against your own parts.
    Check: read the duty on channel 1's duty readout, as {{ ref("scope-measure/readouts", "Choose the readouts") }} explains, and use that duty in the sum:
    the reading lies within the ripple of the low level plus that duty times the difference between the high and the low level,
    from step 2. Only if it does not, look for a fault.
-6. Lift the meter leads, if they are still connected, and press {{ key("MODE") }} to go back to the scope. The climb is captured, and the top line reads {{ says("SINGLE") }}.
+6. Lift the meter leads, if they are still connected, and press {{ key("MODE") }} to go back to the scope. The climb is captured, and the top line reads {{ says("SINGLE") }}. Measure it now if you need it: a change in the trigger panel arms the scope again and releases the captured climb.
    The wobble repeats, so set the trigger for a repeating signal: in the trigger panel, set the type to {{ says("Edge") }}
    and the mode to {{ says("Auto") }}. The top line reads {{ says("TRIG'D") }} when the scope runs and triggers, or
    {{ says("AUTO") }} when it runs without a trigger. If it reads {{ says("STOP") }}, press {{ key("HOLD") }}. Then the steady
