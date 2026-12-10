@@ -62,7 +62,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    or {{ says("STOP") }}, press {{ key("HOLD") }} to arm it, and wait until the top line reads {{ says("SGL WAIT") }}. Then point the remote
    at the receiver, press one key and hold it until the repeats show. The scope catches the first
    frame, and the first repeat is in the same record. Zoom in on the captured record to read each frame, as in
-   {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}, but skip its first step. The record is already still, and HOLD would arm the scope again, so that the next repeat would replace the capture. Each whole frame starts with a leader: a low burst
+   {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}, but skip its first step. The record is already still, and a press of HOLD would run the scope again and release the captured record at once. Each whole frame starts with a leader: a low burst
    of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. These leader and repeat times are NEC's. A short repeat has a shorter space. A remote that sends the whole frame again keeps the ordinary leader. Each bit starts with a burst of about
    {{ c.bit_low }}. Use two cursors on the leader, as in {{ ref("scope-measure/cursors", "Cursors") }}, to read it. Check:
    the leader you measure is close to {{ c.leader_low }} low and {{ c.leader_high }} high. The leader is in the first figure below.
@@ -80,12 +80,9 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
 
 ### When it goes wrong
 
-- **The output never drops low.** The line stays high. Check, in this order: the receiver's supply, that the supply
-  row is at {{ c.supply }} and the ground row at zero, and its pins, against the receiver's data sheet; before you
-  touch a leg, disconnect every supply the drawing shows, as in {{ ref("bench/safe", "Stay safe while you build") }}.
-  Then the line of sight: point a known working NEC remote straight at the receiver from close by, and look for low
-  pulses on channel 1. Then the remote: try a second known working one. A line that stays high can have any of these
-  causes, and the checks take them one at a time.
+- **The output never drops low.** The receiver is not powered: check that the supply row is at {{ c.supply }} and the ground
+  row at zero. Or the legs are in the wrong order. Before you touch a leg, disconnect every supply the drawing shows, as in
+  {{ ref("bench/safe", "Stay safe while you build") }}, and check the leg order against the receiver's data sheet.
 - **The decoder shows nothing, although the bursts are on the screen.** Check that the protocol is the infrared one and that
   its channel is channel 1. The decoder reads NEC, RC-5 (and extended RC-5), and RC-6 of mode 0. A remote in another format
   shows only fragment rows, with no address or command, and an RC-6 frame of another mode shows its data as bytes. This

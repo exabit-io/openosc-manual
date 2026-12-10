@@ -48,7 +48,7 @@ capacitor is added in the second part, after the first part is built and measure
    catches the press. If it reads {{ says("SINGLE") }} or {{ says("STOP") }}, press {{ key("HOLD") }} to arm it, and press the
    button only when the top line reads {{ says("SGL WAIT") }}. Make the time per division faster, as in
    {{ ref("scope-controls/horizontal", "Time per division") }}, until the bounces separate, and zoom in on the edge, as in
-   {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. The time per division does not arm the scope, so before the next press
+   {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. The capture is already still: skip the first step of that section, because HOLD would run the scope again and release the capture at once. The time per division does not arm the scope, so before the next press
    read the top line again, and arm it as above, as in {{ ref("scope-first/run-stop", "Freeze and look") }}.
 4. Measure the time from the first bounce to the last with two cursors, as in {{ ref("scope-measure/cursors", "Cursors") }}.
 5. Use persistence to see many presses at once. Set the mode to {{ says("Normal") }}, because {{ says("Single") }} needs

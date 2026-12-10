@@ -65,7 +65,7 @@ on its battery, with its USB cable out, for every measurement here.
    {{ c.read }}, and {{ c.scratchpad }} bytes come back, about {{ c.read_time }}). It starts the next conversion at once, with no wait on the wire.
    These times are computed from the library's code, not measured. A capture can therefore show a read followed straight by a
    conversion. Look at one exchange at a time, starting at a reset.
-6. Zoom in on one reset and the sensor's answer, as in {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}.
+6. Stop the picture if it is running: press {{ key("HOLD") }} when the top line reads {{ says("RUN") }}, {{ says("TRIG'D") }}, {{ says("AUTO") }} or {{ says("WAIT") }}, and leave {{ key("HOLD") }} alone if it already reads {{ says("STOP") }}, since a press would run the scope again. Then zoom in on one reset and the sensor's answer, as in {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}, skipping that section's first step, because the picture is still.
 7. Save one exchange as a waveform, as in {{ ref("files/captures", "Saving a waveform") }}, to look at later on
    a computer.
 
