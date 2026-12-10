@@ -1,12 +1,13 @@
 {#! sources: physics: superposition (in a network of resistors with several sources, the voltage at any point is the sum of the voltages that each source would make alone, the others replaced by their own resistance; it holds for parts that follow Ohm's law and does not hold for power); this manual: analysis/kirchhoff, analysis/thevenin, electricity/resistance ("The voltage across one part"), numbers/levels (the board's 5V pin read with the meter), safety/usb-not-isolated (R12: one common); course/examples.yml (superposition-node); figure superposition; the 5V pin's own resistance and rating are not in our data, so the section gives the current the circuit asks of it and no rating !#}
 {% set x = ex("superposition-node") %}
+{% set u = ex("ds-usb20") %}
 Some circuits have more than one source. **Superposition** says how to work them out: find what each source does to a point on its own, with the other sources replaced by their own resistance, and then add the effects. It holds for parts that follow Ohm's law. It does not hold for power, which goes as the square of the voltage and so does not add.
 
 ### One circuit, two sources
 
 {{ figure("superposition", "A 9 V battery through R1 to a node N, R3 from N to ground, and the small board's 5V pin through R2 to N. The meter's red lead is on N; its black lead and the board's GND are on ground.") }}
 
-The battery's plus reaches the node N through R1, and the small board's 5V pin reaches it through R2. R3 goes from N to ground. R1, R2 and R3 are {{ x.ohms }} each. The battery's minus and the board's GND are on the ground row, the circuit's common. Each source pushes N up towards its own voltage, and R3 pulls it down.
+The battery's plus reaches the node N through R1, and the small board's 5V pin reaches it through R2. R3 goes from N to ground. R1 is {{ x.r1 }}, and R2 and R3 are {{ x.ohms }} each. The battery's minus and the board's GND are on the ground row, the circuit's common. Each source pushes N up towards its own voltage, and R3 pulls it down.
 
 ### Each source alone
 
@@ -16,13 +17,13 @@ The battery's plus reaches the node N through R1, and the small board's 5V pin r
 
 **Both.** Join both sources again and add: N sits at {{ x.both }}, which is {{ x.battery_alone }} plus {{ x.pin_alone }}. Neither source's own resistance is counted. The pin's is not established, and a resistance comparable to R1 or R2 would change every figure here.
 
-**What the pin gives.** With both sources on, the pin gives out {{ x.pin_out_both }} through R2, and with the pin alone {{ x.pin_out_alone }}. N never rises above {{ x.highest }}, which is below the pin's {{ x.pin_volts }}, so the current runs out of the pin and none runs in. We have no figure for how much the 5V pin may give or take; these are what this circuit asks of it.
+**What the pin gives.** With both sources on, the pin gives out {{ x.pin_out_both }} through R2, and with the pin alone {{ x.pin_out_alone }}. N never rises above {{ x.highest }}, below the pin's {{ x.pin_volts }}, so the current runs out of the pin. It stays below {{ x.pin_low }}, the lowest voltage the USB specification allows at a port ({{ u.vbus_low_power_port }}, page {{ u.vbus_low_power_port_page }}), for a battery up to {{ x.battery_limit }}, and none runs in. A board may sit lower than its port: its schematic puts a fuse, and a switch or a diode, between the port and the pin, and we hold no figure for their drops. We have no figure for how much the 5V pin may give or take; these are what this circuit asks of it.
 
 The same holds when one source is steady and the other changes, a battery and a sine for example: the steady source makes the steady part of the voltage at N, the changing source makes the changing part, and the voltage at N is the two added. We do not build that case here.
 
 ### Measure it
 
-You need the test leads, the 9 V battery with its clip, three resistors of {{ x.ohms }}, the small board with its USB cable, a USB power bank, a jumper wire and a breadboard ({{ ref("bench/kit", "What to buy") }}).
+You need the test leads, the 9 V battery with its clip, a {{ x.r1 }} resistor and two of {{ x.ohms }}, the small board with its USB cable, a USB power bank, a jumper wire and a breadboard ({{ ref("bench/kit", "What to buy") }}).
 
 1. Plug the board into the power bank, not into a computer ({{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}). Its sketch plays no part. With the battery clip off the battery, build the circuit of the figure, and put the battery's minus wire and the board's GND on the ground row. Check every wire against the figure.
 2. With both leads lifted, select DC volts, check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}, and put the black lead on the ground row first, then the red lead on the board's 5V pin, as in {{ ref("numbers/levels", "High and low") }}. Write the reading down, and lift both leads.

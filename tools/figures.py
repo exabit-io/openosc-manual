@@ -961,7 +961,7 @@ def superposition_fig(ex):
     """The senior's circuit: the battery through R1 to node N, R3 from N to ground; the small board's 5V pin through
     R2 to N; the meter's red lead on N, its black lead and the board's GND on ground."""
     def build(d, elm, c):
-        t = _kit_texts(BT1="bt-9v", R1="r-10k", R2="r-10k", R3="r-10k")
+        t = _kit_texts(BT1="bt-9v", R1="r-47k", R2="r-10k", R3="r-10k")
         source = c.cell(d, elm, t, "up", 6, plus="end")
         d += elm.Line().right().length(1)
         d += elm.Resistor().right().label(c.label(t, "R1"))

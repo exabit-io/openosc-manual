@@ -189,19 +189,23 @@ def superposition_node(v, entry):
     """Two steady sources at one node N: the 9 V battery through R1, the small board's 5 V pin through R2, and R3 from
     N to ground. Each source by itself has the other's resistor taken from its source to ground (a wire stands for
     that source's own resistance, which is small beside the resistors and not established); both together are the
-    sum. `pin` is the pin's nominal voltage, given. The pin's currents are the most this circuit asks of it: the
-    pin's own resistance and rating are not established, so none is counted."""
+    sum. `pin` is the pin's nominal voltage and `pin_low` the lowest it may be (both given); the pin's currents
+    are the most this circuit asks of it: the pin's own resistance and rating are not established, so none is
+    counted. N stays below the pin while the battery is under pin * (1 + R1 / R3): `battery_limit` is that, at the
+    pin's lowest, and the kind refuses a design whose limit is under twice the battery's nominal voltage."""
     r1, r2, r3, vb, vp = v["R1"], v["R2"], v["R3"], v["V"], entry["pin"]
     par = lambda a, b: a * b / (a + b)
     battery = vb * par(r2, r3) / (r1 + par(r2, r3))
     pin = vp * par(r1, r3) / (r2 + par(r1, r3))
     both = (vb / r1 + vp / r2) / (1 / r1 + 1 / r2 + 1 / r3)
     assert abs(battery + pin - both) < 1e-9 * both
-    assert max(battery, pin, both) < vp, "N would rise above the pin: current would run into it"
-    return {"volts": eng(vb, "V"), "pin_volts": eng(vp, "V"), "ohms": eng(r1, "Ω"),
+    limit = entry["pin_low"] * (1 + r1 / r3)
+    assert limit >= 2 * vb, "a fresh battery could lift N above the pin: current would run into it"
+    return {"volts": eng(vb, "V"), "pin_volts": eng(vp, "V"), "r1": eng(r1, "Ω"), "ohms": eng(r2, "Ω"),
             "battery_alone": eng(battery, "V"), "pin_alone": eng(pin, "V"), "both": eng(both, "V"),
             "pin_out_alone": eng((vp - pin) / r2, "A"), "pin_out_both": eng((vp - both) / r2, "A"),
-            "highest": eng(max(battery, pin, both), "V")}
+            "highest": eng(max(battery, pin, both), "V"), "pin_low": eng(entry["pin_low"], "V"),
+            "battery_limit": eng(limit, "V", 2)}
 
 
 def sketch_time(v, entry):

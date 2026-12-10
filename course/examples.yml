@@ -65,7 +65,9 @@ examples:
   ladder-two-node: {kind: ladder2, parts: {V: bt-9v, R1: r-1k, R2: r-10k, R3: r-10k, R4: r-10k}}
   # The senior's circuit for analysis/superposition (job 11, the owner's ruling): two steady sources, no generator. The
   # board's 5 V pin is the USB's nominal 5 V; the reader reads their own, as in numbers/levels step 2.
-  superposition-node: {kind: superposition_node, parts: {V: bt-9v, R1: r-10k, R2: r-10k, R3: r-10k}, pin: 5.0}
+  # R1 is the kit's 47 kOhm so that N stays below the pin for a battery up to pin_low * (1 + R1 / R3); pin_low is the
+  # lowest VBUS the USB 2.0 specification allows at a port (ds-usb20 vbus_low_power_port, 4.40 V, page 178).
+  superposition-node: {kind: superposition_node, parts: {V: bt-9v, R1: r-47k, R2: r-10k, R3: r-10k}, pin: 5.0, pin_low: 4.4}
   # The questions of electricity/try, analysis/try and signals/try; answers/* print the same entries.
   q-current-4k7:   {kind: ohm, parts: {V: bt-9v, R: r-4k7}}
   q-power-4k7:     {kind: resistor_power, parts: {V: bt-9v, R: r-4k7}, rating: 0.25}
