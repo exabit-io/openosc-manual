@@ -105,10 +105,9 @@ examples:
   q-base:          {kind: base_current, ic: 0.01, hfe: 100}
   q-vih:           {kind: logic_level, supply: 5.0, share: 0.6}
   # numbers/levels: the ATmega328P's low limit, 0.3 of its supply (ds-atmega328p vil; its high limit is q-vih). The
-  # sketch levels holds the pin high, then low, then toggles it: its times come from the file.
+  # sketch levels holds the pin high, then low, in turn: its hold comes from the file.
   levels-vil:      {kind: logic_level, supply: 5.0, share: 0.3}
   levels-hold:     {kind: sketch_time, sketch: levels, name: HOLD_MS}
-  levels-toggle:   {kind: sketch_time, sketch: levels, name: TOGGLE_MS}
   # numbers/logic: the four rows of the 74HC00 gate are each held this long (the sketch logic_inputs).
   logic-row:       {kind: sketch_time, sketch: logic_inputs, name: ROW_MS}
   q-pullup:        {kind: pullup_current, supply: 5.0, r_min: 2.0e+4, r_max: 5.0e+4}
