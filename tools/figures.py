@@ -3206,6 +3206,31 @@ def moving_lanes(ex):
 DRAWINGS.update({"moving-lanes": moving_lanes})
 
 
+def faults_shares(ex):
+    """building/faults: the supply of the divider shared between its two parts, as two stacked bars: both resistors 10 kΩ, and
+    the top one a 1 MΩ (fault-ok, fault-top). A bar is the whole supply; each part's share is its resistance over the two, and
+    its label is the volts worked from the parts (divider_out)."""
+    w, h, bar, top, ph = 600, 290, 120, 40, 190
+    cases = [(ex["fault-ok"], 130), (ex["fault-top"], 340)]
+    body = []
+    for case, x in cases:
+        bottom_share = 1 / float(case["ratio"])
+        cut = top + ph * (1 - bottom_share)  # the boundary between the top part (R1) and the bottom part (R2)
+        body.append(f'<rect x="{x}" y="{top}" width="{bar}" height="{cut - top:.1f}" fill="{WASH}" stroke="{BLUE}" stroke-width="1.6"/>')
+        body.append(f'<rect x="{x}" y="{cut:.1f}" width="{bar}" height="{top + ph - cut:.1f}" fill="{WASH}" stroke="{RED}" stroke-width="1.6"/>')
+        body.append(text(x + bar / 2, min(top + 20, (top + cut) / 2 + 4), f"R1, {case['top_ohms']}: {case['top_volts']}", size=TEXT, fill=BLUE))
+        if bottom_share > 0.1:
+            body.append(text(x + bar / 2, (cut + top + ph) / 2 + 4, f"R2, {case['bottom_ohms']}: {case['out_volts']}", size=TEXT, fill=RED))
+        else:  # a sliver: the label stands beside the bar
+            body.append(text(x + bar + 10, top + ph - 2, f"R2, {case['bottom_ohms']}: {case['out_volts']}", size=TEXT, anchor="start", fill=RED))
+        body.append(text(x + bar / 2, top + ph + 24, f"the {case['volts']} supply, shared", size=TEXT, fill=MUTED))
+    body.append(text(w / 2, 22, "the supply is the sum of the parts' voltages; a larger resistance takes a larger share", size=TEXT, fill=MUTED))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"faults-shares": faults_shares})
+
+
 if __name__ == "__main__":
     parts = yaml.safe_load((REPO / "circuits/parts.yml").read_text())["parts"]
     examples = course.load(parts)

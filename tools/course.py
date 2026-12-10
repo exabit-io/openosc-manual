@@ -373,7 +373,8 @@ def divider_out(v, entry):
     """A source across two resistors, T on top and B below: the output, the ratio and the current."""
     s = v["T"] + v["B"]
     return {"volts": eng(v["V"], "V"), "top_ohms": eng(v["T"], "Ω"), "bottom_ohms": eng(v["B"], "Ω"),
-            "out_volts": eng(v["V"] * v["B"] / s, "V"), "ratio": f"{s / v['B']:g}", "current": eng(v["V"] / s, "A")}
+            "out_volts": eng(v["V"] * v["B"] / s, "V"), "top_volts": eng(v["V"] * v["T"] / s, "V"),
+            "ratio": f"{s / v['B']:g}", "current": eng(v["V"] / s, "A")}
 
 
 def probe_split(v, entry):

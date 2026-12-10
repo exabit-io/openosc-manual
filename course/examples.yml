@@ -217,3 +217,9 @@ examples:
   # the Roll measurement runs at roll_time per division, a step at which Roll starts (the build stops otherwise), with the
   # ZT-706S generator's least frequency, so that a period is one division of it.
   dma-plan: {kind: dma_plan, clock: {fw: run_mode_0}, divider: {fw: adc_divider_0}, lanes: {fw: capture_lanes}, segment: {fw: capture_block_most}, roll_points: {fw: roll_ring_points}, publish_ms: {fw: roll_publish_ms}, roll_from_ns: {fw: roll_from_ns}, roll_time: 1.0, least_hz: {fw: gen_module_least_hz}, columns: {fw: scope_columns}, plot: {fw: scope_plot_width}, baud: {fw: meter_baud}, meter_dma: {fw: meter_dma_block}, meter_ring: {fw: meter_ring_bytes}}
+  # edition F, course senior (building/faults): the divider of practice/divider as built, and with the pack's 1 MΩ in place of R1
+  # (fault-top: R1 on top) or of R2 (fault-bottom); the volts across each part, worked from the parts. And the 1 MΩ's bands.
+  fault-ok:        {kind: divider_out, parts: {V: bt-9v, T: r-10k, B: r-10k}}
+  fault-top:       {kind: divider_out, parts: {V: bt-9v, T: r-1m, B: r-10k}}
+  fault-bottom:    {kind: divider_out, parts: {V: bt-9v, T: r-10k, B: r-1m}}
+  bands-1m:        {kind: colour_code, parts: {R: r-1m}}
