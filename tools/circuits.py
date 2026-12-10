@@ -562,6 +562,7 @@ def infrared_facts(v):
 
 BOARD_CLOCK = 16_000_000  # the ATmega328P board's crystal
 UART_IDLE_LIMIT = 100e-6  # "high for longer than": more than any high inside the burst, so only the idle line passes
+UART_DIVISION = 100e-6    # the time per division that holds one burst, as the serial section sets it
 
 
 def serial_uart_facts(v):
@@ -580,7 +581,8 @@ def serial_uart_facts(v):
             "uart_high": eng(longest_high, "s", 2), "uart_idle_limit": eng(UART_IDLE_LIMIT, "s", 2),
             "uart_baud": f"{baud}", "uart_real": f"{round(real, -2):.0f}",
             "uart_line": eng(number("serial_uart", "LINE_MS") / 1000, "s", 2),
-            "uart_text": text, "uart_bytes": " ".join(f"{byte:02X}" for byte in sent)}
+            "uart_text": text, "uart_bytes": " ".join(f"{byte:02X}" for byte in sent),
+            "uart_division": eng(UART_DIVISION, "s", 2), "uart_pretrigger": percent(BURST_PRETRIGGER)}
 
 
 # A clocked bus: a pulse-width trigger, "more than" the idle limit at the clock's idle level, so that only the

@@ -13,7 +13,7 @@ off the computer.
 
 ### What you need
 
-The board with its USB cable, and a USB power bank giving 5 V. The Arduino software and the sketches are
+The board with its USB cable, and a USB power bank. The Arduino software and the sketches are
 prerequisites: see {{ ref("practice/sketches", "Before you start: what must be on the computer") }}. They must be on the
 computer before the day you need them; the manual cannot carry them.
 
@@ -54,13 +54,15 @@ Check both against the drawing, then connect the USB power bank to the board wit
    after the long idle: the start of the first byte. Use the {{ says("Normal") }} mode, as in
    {{ ref("scope-trigger/modes", "The trigger modes") }}.
 3. Set the volts per division so that the whole swing fills the screen, with the trigger level in the
-   middle. Set the time per division to 100 µs. Set the pretrigger to 25 %, as in
-   {{ ref("scope-trigger/pretrigger", "Move the trigger point") }}: a quarter of the picture is idle line before the trigger,
-   longer than the limit, and the seven bytes, {{ u.uart_burst }} in all, fit in the rest. Do not rely on {{ ref("scope-first/auto-setup", "Auto Setup") }} for a burst this rare.
+   middle. Set the time per division to {{ u.uart_division }}. Set the pretrigger to {{ u.uart_pretrigger }}, as in
+   {{ ref("scope-trigger/pretrigger", "Move the trigger point") }}: that share of the picture is idle line before the trigger,
+   longer than the limit, and the bytes of the word and its line endings, {{ u.uart_burst }} in all, fit in the rest. Do not rely on {{ ref("scope-first/auto-setup", "Auto Setup") }} for a burst this rare.
 4. Read the table. The word {{ u.uart_text }} comes out as {{ u.uart_bytes }} in hex, and each line repeats
    once every {{ u.uart_line }}. For the wave view, set {{ says("View") }} to
-   {{ says("Wave + annotations") }}: {{ ref("scope-decode/uart", "See each byte on the wave") }}.
-5. The board really sends at about {{ u.uart_real }} baud, and the decoder copes. For nonsense rows, press
+   {{ says("Wave + annotations") }}: {{ ref("scope-decode/uart", "See each byte on the wave") }}. The wave of one burst is
+   drawn in {{ figure("serial-uart-wave", "Expected: the TX line on channel 1 for one burst of the sketch's word, each byte's start bit, eight data bits and stop bit marked, the first byte labelled. Expected, drawn from the sketch's message and the baud rate, not measured.") }}.
+   Check: the decoded word is the word the sketch sends, in step 4 of its section.
+5. The board really sends at about {{ u.uart_real }} baud, and the decoder copes: its word still reads as in step 4. For nonsense rows, press
    {{ says("Detect baud") }}, as in {{ ref("scope-decode/uart", "Let it find the speed") }}.
 
 **When it goes wrong.**
@@ -80,7 +82,7 @@ again, and build as above, the power bank last: the new letters appear in the ta
 **What it is.** I2C uses two wires: a clock, and a data line that both ends share. The sketch calls two
 addresses, and no device is fitted at either. Its clock runs at {{ i.i2c_clock }}.
 
-{{ circuit("serial-i2c", "The board, powered from a USB power bank. Its data pin goes to channel 1 and its clock pin to channel 2. Two resistors hold both lines at the board's 5 volt pin. The ground clips go to the board's ground pin.") }}
+{{ circuit("serial-i2c", "The board, powered from a USB power bank. Its data pin goes to channel 1 and its clock pin to channel 2. Two resistors hold both lines at the board's 5V pin. The ground clips go to the board's ground pin.") }}
 
 {{ bom("serial-i2c") }}
 
@@ -113,7 +115,8 @@ The devices on an I2C line can only pull it low. The two resistors raise it agai
    {{ ref("scope-decode/i2c-spi", "Worked example 1: an I2C sensor") }}.
 4. Read the table. Each row is one call: the address in hex, then W for a write. The first row reads
    {{ i.i2c_first }}W, and the second {{ i.i2c_second }}W. Each shows {{ says("NAK") }}: no device answered. A NAK after a read's last byte is normal; the decoder flags one only when
-another byte follows.
+another byte follows. Check: both rows show NAK, as nothing is fitted at either address. One call is drawn in
+{{ figure("i2c-calls", "Expected: the data and clock lines for one call, the address bits and the acknowledge bit marked, with a NAK in place of the acknowledge. Expected, drawn from the sketch's calls, not measured.") }}.
 
 **When it goes wrong.**
 
@@ -150,7 +153,8 @@ the GND pin. Check all of them against the drawing, then connect the USB power b
    {{ s.spi_history }} of idle clock comes before the trigger, longer than the limit, and the three bytes follow it. The
    clock runs at {{ s.spi_clock }}.
 4. Read the table. Each byte is one row, in hex: {{ s.spi_message }}. The rows come apart because the sketch
-   pauses {{ s.spi_pause }} after each byte.
+   pauses {{ s.spi_pause }} after each byte. Check: the three rows match that message, byte for byte. The three bytes are drawn in
+   {{ figure("spi-bytes", "Expected: the data and clock lines for the three bytes, with the pause between them marked. Expected, drawn from the sketch's message and clock, not measured.") }}.
 
 **When it goes wrong.**
 
