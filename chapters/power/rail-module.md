@@ -17,6 +17,6 @@ You need the module, wired and set as that section says, the kit's 9 V battery w
 
 The {{ lo.ohms }} load is the light one. The sheet's minimum load is {{ d.least_load }} ({{ d.least_load_condition }}, page {{ d.least_load_page }}). Note whether the reading at this load holds steady, and write that down: the sheet gives no figure for it.
 
-What only the module's own parts decide, such as the ripple, the warmth and the trimmer's range, is listed in {{ ref("power/step-down#what-only-the-module-decides", "What only the module decides") }}. This section adds nothing to that list.
+What only the module's own parts decide, such as the ripple, the warmth and the trimmer's range, is listed in {{ ref("power/step-down", "What only the module decides") }}. This section adds nothing to that list.
 
 A short across the output is not part of this section. The chip's peak switch current limit is {{ d.current_limit }} (page {{ d.current_limit_page }}).
