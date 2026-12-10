@@ -176,3 +176,4 @@ constants:
   meter_dma_block: {file: src/measurement/dmm/uart_dma.cpp, pattern: 'DMA1_Stream4->NDTR = (\d+);'}
   meter_ring_bytes: {file: src/measurement/dmm/uart_dma.cpp, pattern: 'receiveBuffer\[(\d+)\]'}
   gen_module_least_hz: {file: include/openosc/generator/capabilities.hpp, pattern: 'static constexpr uint64_t MinimumMillihertz = (\d+);', unit: Hz, scale: 0.001}
+  gen_dac_least_hz: {file: include/openosc/generator/waveform.hpp, pattern: 'static constexpr uint64_t MinimumMillihertz = (\d+);', unit: Hz, scale: 0.001}

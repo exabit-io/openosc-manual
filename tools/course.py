@@ -578,14 +578,17 @@ def dma_plan(v, entry):
     if time * 1e9 < entry["roll_from_ns"]:
         raise SystemExit("course: dma_plan: Roll does not start at that time per division")
     rate, byte = clock / divider, 10 / entry["baud"]  # a byte on the link: start, eight data bits, stop
-    least, columns = entry["least_hz"], entry["columns"]
+    hz, columns = entry["hz"], entry["columns"]  # the generator's square wave: above both boards' least frequency
+    if hz < max(entry["least_hz"], entry["least_hz_dac"]):
+        raise SystemExit("course: dma_plan: the generator's frequency is below one of the boards' least")
     return {"clock": eng(clock, "Hz"), "rate": eng(rate, "S/s"), "ticks": f"{divider:g}", "lanes": f"{lanes}",
             "lane_rate": eng(rate / lanes, "S/s"), "lane_gap": eng(lanes / rate, "s"),
             "segment": f"{segment}", "block_points": f"{lanes * segment}", "block_time": eng(lanes * segment / rate, "s", 3),
             "roll_points": f"{entry['roll_points']:g}", "roll_lane": f"{entry['roll_points'] / lanes:g}",
             "publish": eng(entry["publish_ms"] * 1e-3, "s"), "publish_count": f"{1000 / entry['publish_ms']:g}",
             "roll_from": eng(entry["roll_from_ns"] * 1e-9, "s"), "roll_time": eng(time, "s"),
-            "least_hz": eng(least, "Hz"), "period": eng(1 / least, "s"), "periods": f"{columns * time * least:g}",
+            "hz": eng(hz, "Hz"), "least_hz": eng(entry["least_hz"], "Hz"), "least_hz_dac": eng(entry["least_hz_dac"], "Hz"),
+            "period": eng(1 / hz, "s"), "periods": f"{columns * time * hz:g}",
             "pixel": eng(time * columns / entry["plot"], "s", 2),
             "baud": f"{entry['baud']:g}", "bit": eng(1 / entry["baud"], "s", 3), "byte": eng(byte, "s", 3),
             "meter_bytes": f"{entry['meter_dma']:g}", "meter_time": eng(entry["meter_dma"] * byte, "s", 3)}
