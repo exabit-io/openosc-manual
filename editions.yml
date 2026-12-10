@@ -14,12 +14,21 @@
   changes:
     - "New for both instruments: a part that teaches electronics from the beginning, with each idea measured on the instrument and a check at the end of each measurement. Its chapters: Your bench; Electricity; Working a circuit out, with Kirchhoff's two laws, the divider, a source with its own resistance, and how to work out a circuit of sources and resistors step by step; Signals; Parts one kind at a time; Semiconductors; Chips as parts; Power; Switching and amplifying; Time. Each chapter ends with things to try and to work out, and the answers are in the book."
     - "Still to come in that part: numbers and logic, the converters between voltages and numbers, soldering, and what to do when a circuit you built does not work."
-    - "The practice circuits are now the last chapter of that part, and all 24 were read again. The battery is connected last; a caution says what happens and then how the work is done; no step needs a second person; each circuit says what it may put on the generator's output. Eight of them show the trace to expect, drawn from the circuit's own numbers, and the order of a part's legs now comes from its maker's data sheet. Six circuit drawings were redrawn larger."
+    - "The practice circuits are now the last chapter of that part, and all 24 were read again. The battery is connected last; a caution says what happens and then how the work is done; no step needs a second person; each circuit says what it may put on the generator's output. Thirteen of them show the trace to expect, drawn from the circuit's own numbers, and the order of a part's legs now comes from its maker's data sheet. Six circuit drawings were redrawn larger."
     - "The list of parts to buy has grown: two short leads with a crocodile clip at each end, a 2N7000 transistor, a 78L05 regulator, a 330 nF capacitor and two more resistors (100 Ω and 220 Ω). The rectifier circuit has one more resistor."
     - "Two new sketches, clock_toggle and pin_pullup. We compiled them on a computer and have not yet run them on a board; their sections say so."
     - "Read more now names a second book beside The Art of Electronics: Forrest M. Mims III, Getting Started in Electronics, by title and page."
     - "The glossary has about 170 new words. Nine words that the new part and the part about the inside both use have one entry each."
     - "What is on the board: the part printed A5SHB now names a part that a maker's data sheet gives that marking for, in the column for parts not confirmed on our board."
+    - "No step needs a second person: the current measurement, the zero and match in calibration, the statistics try box and the two-scope check hold the meter or the probes with clip leads or wound jumper wire, and parts lie on the bench while the probes touch them."
+    - "A new section in the faults chapter, The voltage across one part, with the cell in, says how to read the voltage across the diode printed SS34 with the instrument running: no lead goes on the diode, and the voltage is the difference between two readings from the same ground point; nobody has made this reading yet, so no figure is printed."
+    - "New: the control word, bit by bit: three tables built from the firmware, under the block diagram (How the parts work together: the leads)."
+    - "New: a drawing of the current path at the jack end, from our readings (The current path at the jack end)."
+    - "New: a drawing of the LED circuit with the meter's leads across R1 (The voltage across one part)."
+    - "The front drawing is redrawn larger; no word is smaller than 7 pt on A4."
+    - "Three sections are split for length: Current, Find a broken wire, and Take the board out each give part of their text to a new section."
+    - "Corrected: Finding a fault: one diode-test reading of ours is no longer called a known-good value; a whole fuse reads a low resistance near the leads' own reading, not 'next to nothing'."
+    - "Corrected: How the parts work together: the control-word card says the word is 16 bits, not the register; the two bits the firmware names (MeterPower, the power hold) are named and not explained; bit 10 is set in every scope word and cleared once the generator's output is confirmed off."
 - version: 0.23.20-4
   date: 2026-12-10
   changes:
