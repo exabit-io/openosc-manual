@@ -473,6 +473,8 @@ parts:
           - {id: buses, title: "Bits one after another, or side by side", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "14.6", "title": "Parallel buses and data links", "page": "1028"}, {"section": "14.7", "title": "Serial buses and data links", "page": "1032"}, {"section": "14.7.8", "title": "Asynchronous serial (RS-232, RS-485)", "page": "1038"}, {"book": "mims", "title": "The binary connection", "page": "81"}]}
           - {id: program, title: "A program is numbers too", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "14.1", "title": "Computer architecture: CPU and data bus", "page": "990"}]}
           - {id: moving, title: "Moving data without the processor", brief: "Brief: job9/BRIEFS-F.md.", sources: [.team/METHOD.md], read: [{"section": "14.3.10", "title": "Direct memory access", "page": "1010"}]}
+          - {id: starting, title: "A program that starts another", brief: "Brief: job9/BRIEFS-F.md.", sources: [.team/METHOD.md], read: [{"section": "15.9.3", "title": "Hardware", "page": "1089"}, {"section": "15.9.4", "title": "The Arduino Project", "page": "1092"}]}
+          - {id: usb-roles, title: "One socket, two roles", brief: "Brief: job9/BRIEFS-F.md.", sources: [.team/METHOD.md], read: [{"section": "14.7.13", "title": "USB", "page": "1042"}]}
           - {id: try, title: "Things to try and to work out", brief: "Questions on the chapter, worked from data; the answers are in the chapter Answers.", sources: [course/examples.yml]}
       - id: between
         title: Between voltages and numbers

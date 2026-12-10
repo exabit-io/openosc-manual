@@ -3231,6 +3231,80 @@ def faults_shares(ex):
 DRAWINGS.update({"faults-shares": faults_shares})
 
 
+# ---- edition F, writer 2: numbers/starting (one block) ----
+
+def numbers_starting_timeline(ex):
+    """numbers/starting: the Uno's loader's wait from the release of the reset, on one time line: the chip's start-up delay,
+    the loader's start flashes (the LED starts low and changes at each of its toggles, one timer period apart), the
+    watchdog's time-out in which the loader waits for a host, the watchdog reset and its delay, and the sketch's first edge
+    (ex["loader-wait"]: the delays and the times the sheets give, worked from the loader's source)."""
+    w = ex["loader-wait"]
+    delay, flash = float(w["raw_delay"]), float(w["raw_flash"])
+    watchdog, total = float(w["raw_watchdog"]), float(w["raw_total"])
+    W, H, left, pw = 600, 290, 150, 420
+    tmin, tmax = -0.12, total * 1.04
+
+    def x(t):
+        return left + pw * (t - tmin) / (tmax - tmin)
+
+    loader_start = delay
+    flashes_end = delay + 6 * flash
+    reset_at = flashes_end + watchdog
+    body = [text(left, 22, "from the release of the reset", size=TEXT, anchor="start", fill=MUTED)]
+    rows = {"reset": 62, "chip delay": 100, "LED": 138, "waits for a host": 176, "sketch": 230}
+    for name, y in rows.items():
+        body.append(text(left - 12, y + 4, name, size=TEXT, anchor="end", fill=INK))
+    body.append(path([(x(tmin), 70), (x(0), 70), (x(0), 54), (x(tmax), 54)], colour=BLUE, width=2.0))
+    body.append(line(x(0), 100, x(delay), 100, colour=MUTED, width=5))
+    body.append(line(x(reset_at), 100, x(total), 100, colour=MUTED, width=5))
+    levels = [(loader_start, 146)]
+    for k in range(1, 7):
+        levels.append((loader_start + k * flash, 128 if k % 2 == 1 else 146))
+    pts = [(x(tmin), 146), (x(loader_start), 146)]
+    for k in range(1, 7):
+        t_k = loader_start + k * flash
+        y_prev = pts[-1][1]
+        y_new = 128 if k % 2 == 1 else 146
+        pts += [(x(t_k), y_prev), (x(t_k), y_new)]
+    pts.append((x(tmax), pts[-1][1]))
+    body.append(path(pts, colour=BLUE, width=2.0))
+    body.append(line(x(flashes_end), 176, x(reset_at), 176, colour=BLUE, width=5))
+    body.append(text((x(flashes_end) + x(reset_at)) / 2, 166, "watchdog, " + w["watchdog"], size=TEXT, fill=INK))
+    body.append(path([(x(total), 240), (x(total), 224), (x(tmax), 224)], colour=BLUE, width=2.0))
+    for t, label, y in ((0, "release", 34), (loader_start, w["delay"], 268), (flashes_end, f"{flashes_end * 1000:.0f} ms", 268), (total, w["total"], 268)):
+        body.append(line(x(t), 40, x(t), 252, colour=RULE, width=0.8, dash="4 3"))
+        body.append(text(x(t), y, label, size=TEXT, fill=INK))
+    return frame(W, H, body)
+
+
+def numbers_usb_roles(ex):
+    """numbers/usb-roles: one socket, two roles. A host (the computer) supplies the power on the cable and starts every
+    transfer; a device answers. A power bank puts power on the cable and starts nothing. No figures: the drawing says what
+    each line carries, and the sections give the numbers."""
+    w, h = 640, 260
+    body = [text(w / 2, 22, "the host starts every transfer; the device answers", size=TEXT, fill=MUTED)]
+    body.append(frame_box(40, 60, 170, 70, "host: the computer"))
+    body.append(frame_box(390, 60, 170, 70, "device: board or instrument"))
+    body.append(frame_box(390, 170, 170, 52, "power bank: power only"))
+    body.append(line(210, 80, 390, 80, colour=BLUE, width=2.4))
+    body.append(text(300, 72, "power (VBUS)", size=TEXT, fill=INK))
+    body.append(line(210, 102, 390, 102, colour=INK, width=1.4))
+    body.append(text(300, 118, "transfer request, from the host", size=TEXT, fill=INK))
+    body.append(line(390, 130, 210, 130, colour=INK, width=1.4, dash="5 3"))
+    body.append(text(300, 146, "answer, from the device", size=TEXT, fill=MUTED))
+    body.append(line(475, 170, 475, 130, colour=BLUE, width=2.4))
+    body.append(text(483, 152, "power only: no transfer", size=TEXT, anchor="start", fill=MUTED))
+    body.append(text(w / 2, 246, "the data lines carry the request and the answer",
+                     size=TEXT, fill=MUTED))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({  # edition F, writer 2
+    "numbers-starting-timeline": numbers_starting_timeline,
+    "numbers-usb-roles": numbers_usb_roles,
+})
+
+
 if __name__ == "__main__":
     parts = yaml.safe_load((REPO / "circuits/parts.yml").read_text())["parts"]
     examples = course.load(parts)
