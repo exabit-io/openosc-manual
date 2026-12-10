@@ -33,10 +33,19 @@ REPO = Path(__file__).resolve().parents[1]
 CALL = r'%s\(\s*((?:"[^"]*"\s*,?\s*)+)\)'
 STRINGS = re.compile(r'"([^"]*)"')
 MARKERS = re.compile(r"\b(TODO|TBD|FIXME|XXX|lorem ipsum)\b", re.I)
+# The length of a section, in words: the method, its closing checks where the writer has marked them, and the whole.
+METHOD_WORDS, CHECKS_WORDS, WHOLE_WORDS = 950, 350, 1300
+CHECKS = re.compile(r"^### [^\n]*\{[^}\n]*\.checks\b[^}\n]*\}[ \t]*$", re.M)
+# A formula is written as mathematics, between dollar signs, and the build sets it (tools/maths.py; the owner's order
+# of 10 December 2026: "it should look like it was written with LaTeX"). A division sign in a section's text is a
+# formula still written in plain characters. Code, the template's own lines and the sources line are left out.
+DIVISION = re.compile(r"÷")
+CODE = re.compile(r"```.*?```|`[^`\n]*`|\{#!.*?!#\}|\{%.*?%\}|\{\{.*?\}\}", re.S)
 # A block tag at the end of a line of text takes that line's break with it (trim_blocks), so a list item or a step on
 # the next line is glued to the sentence: "...on an overload.- Size." (found in print, December 2026). `+%}` keeps
-# the break. The build's own guard (tools/build.py, mark_blocks) sees a block after a blank line; this one sees the
-# list item, the step and the table row that follow with no blank line between.
+# the break. The build's own guard (tools/build.py, mark_blocks) sees a block after a blank line, and so does this
+# one; it also sees the list item, the step and the table row that follow with no blank line between, and two words
+# that the lost break joins into one.
 ENDS_IN_TAG = re.compile(r"\{%[^%]*%\}$")
 STARTS_ITEM = re.compile(r"\s*(?:[-*+] |\d+\. |\|)")
 # A box is opened by a line of colons with its classes and closed by a line of colons alone. Text after the closing
@@ -155,6 +164,16 @@ class Checker:
             elif feature["fingerprint"] not in recorded.group(1).split():
                 error(f"fingerprint {recorded.group(1)} does not include this board's {feature['fingerprint']}: "
                       "the firmware changed or the boards differ; check the text, then update or add to the line")
+        # A link into the middle of a section, ref("chapter/section#name", ...), needs {{ place("name") }} in that
+        # section. The build stops on a missing one; so does this, without a build (five such links reached a
+        # preview build on 10 December 2026).
+        for target, place in dict.fromkeys(re.findall(r'ref\(\s*"([a-z0-9/-]+)#([a-z0-9-]+)"', text)):
+            aimed = [REPO / "chapters" / f"{target}.md", REPO / "chapters" / target / "index.md"]
+            aimed = [candidate for candidate in aimed if candidate.exists()]
+            if aimed and not any(re.search(r'place\(\s*"' + re.escape(place) + r'"\s*\)', candidate.read_text())
+                                 for candidate in aimed):
+                error(f'ref("{target}#{place}", ...): {aimed[0].relative_to(REPO)} marks no place("{place}"): mark the '
+                      "place there, or drop the name and link the section")
         for arguments in calls(text, "key"):
             for key in arguments:
                 if key not in self.keys:
@@ -174,6 +193,11 @@ class Checker:
         for match in DEFINITION_MARKER.finditer(text):
             error(f"line {text.count(chr(10), 0, match.start()) + 1}: the definition begins with a number in brackets or "
                   "with a full stop, which the converter reads as a numbered list: escape the first bracket or reword")
+        plain = CODE.sub(lambda found: re.sub(r"[^\n]", " ", found.group(0)), text)
+        for match in DIVISION.finditer(plain):
+            # A warning while both teams convert their lists (job 11); an error once the last one is converted.
+            warn(f"line {plain.count(chr(10), 0, match.start()) + 1}: a division sign in the text: write the formula as "
+                 "mathematics, between dollar signs, with the division as a fraction")
         for match in VALUE_THEN_BRACKET.finditer(text):
             error(f"line {text.count(chr(10), 0, match.start()) + 1}: the line begins with a value and a closing bracket; if "
                   "the value is a number the converter starts a numbered list there: rewrap so the bracket opens on this line")
@@ -183,10 +207,24 @@ class Checker:
         lines = text.split("\n")
         for number, line in enumerate(lines[:-1], 1):
             line = line.rstrip()
-            if (ENDS_IN_TAG.search(line) and not line.endswith("+%}") and re.sub(r"\{%.*?%\}", "", line).strip()
-                    and STARTS_ITEM.match(lines[number])):
+            if not (ENDS_IN_TAG.search(line) and not line.endswith("+%}") and re.sub(r"\{%.*?%\}", "", line).strip()):
+                continue
+            below = lines[number]
+            if STARTS_ITEM.match(below):
                 error(f"line {number}: the block tag at the end of the line takes the line break with it, and the item "
                       f"on line {number + 1} is glued to this sentence: close the tag with +%}}")
+            elif not below.strip():
+                # The build's guard finds this too, but only in a build; a commit made after the check alone did not
+                # build (10 December 2026).
+                if any(later.strip() for later in lines[number:]):
+                    error(f"line {number}: the block tag at the end of the line takes the line break with it, so the "
+                          "blank line below no longer parts two paragraphs and the text after it runs on: close the "
+                          "tag with +%}")
+            elif (not below[:1].isspace() and not below.startswith("{%")
+                  and not re.sub(r"(\{%[^%]*%\})+$", "", line)[-1:].isspace()):
+                error(f"line {number}: the block tag at the end of the line takes the line break with it, and the first "
+                      f"word of line {number + 1} is glued to the last word here: put a space before the tag, or close "
+                      "it with +%}")
         for arguments in calls(text, "says"):
             for said in arguments:
                 if said not in self.screen:
@@ -200,7 +238,21 @@ class Checker:
         count = words(body)
         if count < 120 and path.stem != "index":
             warn(f"{count} words: is everything a beginner needs here?")
-        if count > 950:
+        # A way of measuring ends with its check (M11), so a method is not split away from its checks to meet the
+        # length. The writer marks the closing subsection, `### The checks {.checks}`; the method before it and the
+        # checks are then counted apart, with a ceiling for the whole. The lead editor's proposal, December 2026.
+        marks = list(CHECKS.finditer(body))
+        if marks and not re.search(r"^### ", body[marks[-1].end():], re.M):
+            method, checks = words(body[:marks[-1].start()]), words(body[marks[-1].start():])
+            if method > METHOD_WORDS:
+                warn(f"{method} words before its checks: split the section")
+            if checks > CHECKS_WORDS:
+                warn(f"its checks are {checks} words: shorten them, or move what is not a check out of them")
+            if count > WHOLE_WORDS:
+                warn(f"{count} words with its checks: split the section")
+        elif marks:
+            error("{.checks} marks a subsection that is not the last: a method ends with its check (M11)")
+        elif count > METHOD_WORDS:
             warn(f"{count} words: split the section")
 
 
