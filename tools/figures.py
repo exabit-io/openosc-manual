@@ -78,7 +78,12 @@ def curve(ex, charging):
     body.append(line(left, y1, x1, y1, MUTED, 1, "4 3"))
     body.append(line(x1, y1, x1, top + ph, MUTED, 1, "4 3"))
     share = tau["share_one"] if charging else tau["left_one"]
-    body.append(text(x1 - 8, y1 - 8, f"{share} after one time constant", size=10, anchor="end", fill=MUTED))
+    # Left of the dashed line the label is longer than the room between it and the axis; when the capacitor empties
+    # the curve is below the line to its right, and the label stands there.
+    if charging:
+        body.append(text(x1 - 8, y1 - 8, f"{share} after one time constant", size=10, anchor="end", fill=MUTED))
+    else:
+        body.append(text(x1 + 8, y1 - 8, f"{share} after one time constant", size=10, anchor="start", fill=MUTED))
     # The time constant is a formula, so it is set as mathematics (maths.placed), under the axis' name.
     body.append(text(left + pw / 2, h - 28, "time, in time constants", size=10.5))
     formula = (r"\tau = RC = " + maths.tex(tau["ohms"]) + r" \cdot " + maths.tex(tau["farads"]) + " = " + maths.tex(tau["tau"]))
@@ -110,7 +115,7 @@ def ohm_line(ex):
         else:
             body.append(text(left + pw * end + 8, top + 14, entry["ohms"], size=11, anchor="start", fill=colour))
     body.append(f'<circle cx="{left + pw:.1f}" cy="{top:.1f}" r="4" fill="{BLUE}"/>')
-    body.append(text(left + pw - 8, top + ph * 0.30, f"{a['current']} through {a['ohms']}: {a['volts']}", size=10,
+    body.append(text(left + pw - 8, top + ph * 0.74, f"{a['current']} through {a['ohms']}: {a['volts']}", size=10,
                      anchor="end", fill=MUTED))
     body.append(text(left + pw / 2, h - 8, "current through the resistor", size=10.5))
     body.append(vertical(18, top + ph / 2, "voltage across it"))
@@ -135,7 +140,7 @@ def tolerance_band(ex):
     body.append(text(x(val), y - 24, f"marked {t['value']}, {t['tolerance']}", size=11))
     reading = val + 0.45 * (hi - val)
     body.append(f'<path d="M{x(reading):.1f},{y - 4:.1f} l-6,-12 h12 z" fill="{RED}"/>')
-    body.append(text(x(reading) + 10, y - 10, "a reading", size=10, anchor="start", fill=RED))
+    body.append(text(x(hi) + 8, y - 8, "a reading", size=10, anchor="start", fill=RED))
     body.append(text(left + pw / 2, h - 6, "a reading inside the band agrees with the marking", size=10.5, fill=MUTED))
     return frame(w, h, body)
 
@@ -378,7 +383,7 @@ def _pair(pictures, symbols, width=600):
     """Parts as they look on the left, their symbols on the right, each with its name below it."""
     import circuits as c
     body, x = [], 10
-    height = 170
+    height = 188  # the names stand at height - 8; a picture's legs and its own note end at 164 at most
     for draw, w, name in pictures:
         body += draw(x, 20)
         body.append(text(x + w / 2, height - 8, name, size=10.5))
@@ -973,7 +978,7 @@ def superposition_fig(ex):
         source = c.cell(d, elm, t, "up", 6, plus="end")
         d += elm.Line().right().length(1)
         d += elm.Resistor().right().label(c.label(t, "R1"))
-        d += (n := elm.Dot().label("N", "top"))
+        d += (n := elm.Dot().label("N", "top", ofst=(-0.3, 0.12)))
         d += elm.Resistor().down().length(6).label(c.label(t, "R3"), "bottom")
         d += (g := elm.Dot())
         d += elm.Line().left().tox(source.start)
@@ -1060,7 +1065,7 @@ def diode_curve(ex):
     body.append(text(left + pw * 0.68, my + 40, sheet["vf_condition"], size=10, anchor="start", fill=RED))
     body.append(text(left + pw / 2, h - 8, "voltage from anode to cathode", size=10.5))
     body.append(vertical(18, top + ph / 2, "current"))
-    body.append(text(left + 10, top + 12, "the shape of the diode equation through the typical figure", size=10,
+    body.append(text(left + 10, top + 12, ["the shape of the diode equation", "through the typical figure"], size=10,
                      anchor="start", fill=MUTED))
     return frame(w, h, body)
 
@@ -1173,14 +1178,14 @@ def bjt_switch(ex):
         d += elm.Line().right().length(4)
         d += elm.Resistor().down().length(2.5).label(c.label(t, "R1"))
         d += elm.LED().down().length(2.5).label(c.label(t, "D1"))
-        d += (q := elm.BjtNpn(circle=True, anchor="collector").theta(0).reverse().label("Q1\n2N3904", "left"))  # upright, base right
-        d += elm.Dot(open=True).at(q.collector).label("red lead: C", "right")
+        d += (q := elm.BjtNpn(circle=True, anchor="collector").theta(0).reverse().label("Q1\n2N3904", "left", ofst=0.5))  # upright, base right
+        d += elm.Dot(open=True).at(q.collector).label("red lead: C", "right", ofst=0.3)
         d += elm.Line().at(q.emitter).down().length(1)
         d += elm.Dot(open=True).label("black lead: E", "right")
         d += elm.Line().toy(source.start)
         d += elm.Line().tox(source.start)
         d += elm.Line().at(q.base).right().length(1.5)
-        d += elm.Dot(open=True).label("red lead: B", "bottom")
+        d += elm.Dot(open=True).label("red lead: B", "bottom", ofst=0.3)
         d += elm.Resistor().right().length(2.5).label(c.label(t, "R2"), "top")
         d += elm.Dot(open=True).label("drive: to + (on)\nor to − (off)", "right")
     return _schematic(build)[0]
@@ -1445,15 +1450,15 @@ def converter_buck(ex):
         d += elm.Dot(open=True).label("in", "left")
         d += elm.Switch().right().label("switch")
         d += (n := elm.Dot())
-        d += elm.Inductor2().right().label("coil")
+        d += elm.Inductor2().right().label("coil", ofst=0.35)
         d += (o := elm.Dot())
         d += elm.Line().right().length(1.5)
         d += (o2 := elm.Dot())
         d += elm.Line().right().length(1.5)
         d += elm.Dot(open=True).label("out", "right")
-        d += (cap := elm.Capacitor().at(o.center).down().label("capacitor", "left"))
-        d += elm.Resistor().at(o2.center).down().toy(cap.end).label("load", "right")
-        d += (dd := elm.Diode().at((n.center[0], cap.end[1])).up().toy(n.center).label("diode", "left"))
+        d += (cap := elm.Capacitor().at(o.center).down().label("capacitor"))
+        d += elm.Resistor().at(o2.center).down().toy(cap.end).label("load", "bottom")
+        d += (dd := elm.Diode().at((n.center[0], cap.end[1])).up().toy(n.center).label("diode"))
         d += elm.Line().at((n.center[0], cap.end[1])).to((o2.center[0], cap.end[1]))
         d += elm.Ground().at((n.center[0], cap.end[1]))
     return _schematic(build)[0]
@@ -1464,17 +1469,17 @@ def converter_boost(ex):
     node to the common, the diode on to the output, the capacitor and the load on the output."""
     def build(d, elm, c):
         d += elm.Dot(open=True).label("in", "left")
-        d += elm.Inductor2().right().label("coil")
+        d += elm.Inductor2().right().label("coil", ofst=0.35)
         d += (n := elm.Dot())
-        d += elm.Diode().right().label("diode")
+        d += elm.Diode().right().label("diode", ofst=0.3)
         d += (o := elm.Dot())
         d += elm.Line().right().length(1.5)
         d += (o2 := elm.Dot())
         d += elm.Line().right().length(1.5)
         d += elm.Dot(open=True).label("out", "right")
-        d += (sw := elm.Switch().at(n.center).down().label("switch", "left"))
-        d += elm.Capacitor().at(o.center).down().toy(sw.end).label("capacitor", "left")
-        d += elm.Resistor().at(o2.center).down().toy(sw.end).label("load", "right")
+        d += (sw := elm.Switch().at(n.center).down().label("switch"))
+        d += elm.Capacitor().at(o.center).down().toy(sw.end).label("capacitor")
+        d += elm.Resistor().at(o2.center).down().toy(sw.end).label("load", "bottom")
         d += elm.Line().at(sw.end).tox(o2.center)
         d += elm.Ground().at(sw.end)
     return _schematic(build)[0]
@@ -1553,7 +1558,7 @@ def feedback_loop(ex):
         d += elm.Line().at(o.out).right().length(1)
         d += elm.Dot(open=True).label("out", "right")
         d += elm.Line().at(m.center).left().length(1.2)
-        d += elm.Resistor().down().length(2.2).label(c.label(t, "R1"), "bottom")
+        d += elm.Resistor().down().length(2.2).label(c.label(t, "R1"))
         d += elm.Ground()
     return _schematic(build)[0]
 
@@ -2027,10 +2032,10 @@ def datasheet_anatomy(ex):
             ("Absolute maximum ratings: never exceed", "#f6dcd8"), ("Recommended operating conditions: work here", "#fdf1d6"),
             ("Electrical characteristics: min, typical, max, under stated conditions", "#dbe7f5"),
             ("Typical curves", "#ece3f3"), ("Package drawing, dimensions", "#e8e8e8")]
-    body = [f'<rect x="120" y="20" width="320" height="280" rx="4" fill="#ffffff" stroke="{INK}"/>']
+    body = [f'<rect x="88" y="20" width="384" height="280" rx="4" fill="#ffffff" stroke="{INK}"/>']
     for k, (name, colour) in enumerate(rows):
         y = 32 + k * 38
-        body.append(f'<rect x="132" y="{y}" width="296" height="30" fill="{colour}" stroke="{RULE}"/>')
+        body.append(f'<rect x="100" y="{y}" width="360" height="30" fill="{colour}" stroke="{RULE}"/>')
         body.append(text(280, y + 19, name, size=9.5))
     body.append(text(w / 2, 314, "the parts of a data sheet, in the order most makers print them (our layout)", size=10, fill=MUTED))
     return frame(w, h, body)
@@ -2155,7 +2160,7 @@ def slow_rc_trace(ex):
     body = _yaxis(left, pt, ph, 0, vmax, [(0, "0 V"), (vb, cs.volts(vb))])
     body.append(path([(left + pw * k / 600, pt + ph * (1 - cap(span * k / 600) / vmax)) for k in range(601)], BLUE, 2.2))
     body += [line(x1, pt, x1, pt + ph, MUTED, 1, "4 3"), line(left, y1p, x1, y1p, MUTED, 1, "4 3"),
-             text(x1 + 6, y1p - 6, "one time constant: " + cs.volts(y1), size=PS, anchor="start", fill=MUTED)]
+             text(x1 + 6, y1p + 14, "one time constant: " + cs.volts(y1), size=PS, anchor="start", fill=MUTED)]
     body += [text(left + pw * press / span + 6, pt + 14, "press", size=PS, anchor="start"), text(left + pw * release / span + 6, pt + 30, "release", size=PS, anchor="start")]
     body += _xaxis(left, pt + ph, pw, span, [(k * 10.0, eng(k * 10.0, "s")) for k in range(6)])
     body += [line(left + pw * m / span, pt + ph, left + pw * m / span, pt + ph + 6, INK, 1.2) for m in (press, release)]

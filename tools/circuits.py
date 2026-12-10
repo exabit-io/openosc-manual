@@ -738,6 +738,24 @@ def _elements():
     import schemdraw.backends.svg as backend
     backend.ziamath = None
     schemdraw.svgconfig.text = "text"
+    # A chip's pin numbers stand clear of the leads they number, and a polarised capacitor's plus sign stands above
+    # the wire beside the plate: the library's own places for both put the sign on the line once the lettering is
+    # real text in the page's face (found by the owner in two figures of 0.23.20-7, then in every drawing that
+    # has one).
+    elm.Ic.defaults["plblofst"] = 0.13
+    for kind in (elm.Capacitor, elm.Capacitor2):
+        if getattr(kind, "_plus_moved", False):
+            continue
+        original = kind.__init__
+
+        def moved(self, *args, _original=original, **kwargs):
+            _original(self, *args, **kwargs)
+            if self.params.get("polar"):
+                plus = self.segments[-1]
+                plus.xy = (-0.34, 0.40)
+                plus.fontsize = 12
+        kind.__init__ = moved
+        kind._plus_moved = True
     # A chip's pin numbers print at the drawing's own size, not schemdraw's 11: a drawing scaled to the width of an A4
     # page would take them under 8 pt (the project lead's finding of 2026-12-10).
     elm.Ic.defaults["plblsize"] = 12.5
