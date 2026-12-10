@@ -21,5 +21,6 @@ Work these out first, then try the ones that need the instrument. The answers ar
 
 6. Load the sketch levels and read pin D7 with the meter while it is held high, then while it is held low. Is each
    reading on the right side of the processor's limits? ({{ ref("numbers/levels", "High and low") }})
-7. Load the sketch program_loop and read the period on channel 1. Change HALF_US to {{ pp.to_us }}, load it again and
-   read the period again. By how much did it move? ({{ ref("numbers/program", "A program is numbers too") }})
+7. Load the sketch program_loop, unplug the board from the computer and power it from the power bank before the probe
+   goes on, and read the period on channel 1. Change HALF_US to {{ pp.to_us }}: take the probe off, load the sketch
+   again the same way, put the board back on the bank, and read the period again. By how much did it move? ({{ ref("numbers/program", "A program is numbers too") }})

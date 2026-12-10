@@ -21,6 +21,6 @@ Work these out first, then try the ones that need the instrument. The answers ar
 ### Try it
 
 6. Read a 1.5 V cell, an AA or an AAA (none is in the kit), on the meter's two lowest DC ranges, choosing each by
-   hand. How many places after the point does each show? ({{ ref("between/meter", "The meter's counts") }}, {{ ref("dmm-tools/ranges", "Auto and manual range") }})
+   hand and lifting the leads before each change of range. How many places after the point does each show? ({{ ref("between/meter", "The meter's counts") }}, {{ ref("dmm-tools/ranges", "Auto and manual range") }})
 7. Set the generator to a sine of {{ a.signal }} and read the frequency readout at {{ a.fast }} and at {{ a.time }}
    per division. ({{ ref("between/limits", "What steps and rates do to a reading") }})

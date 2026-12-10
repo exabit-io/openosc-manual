@@ -37,7 +37,9 @@ chapter has explained, and the section to read again is named beside it.
     pressed. ({{ ref("parts/switch", "Switches and push buttons") }})
 13. Measure the kit's coil on resistance, after taking the leads' own resistance away with {{ key("REL") }}. Is the
     reading closer to zero or to {{ says("OL") }}, and why? ({{ ref("parts/coil", "The coil") }})
-14. Measure a capacitor of the kit on capacitance, then on resistance, then on DC volts, and empty it through a resistor.
+14. Take a capacitor of the kit and check that it is empty, as {{ ref("parts/capacitor", "The capacitor") }} says before its
+    first reading. Then measure it on capacitance, on resistance and on DC volts, the black lead on an electrolytic's
+    minus leg, and empty it through a resistor.
     What does each function show, and why? ({{ ref("parts/capacitor", "The capacitor") }})
 
 Before you change a part on a circuit that has been powered, follow
