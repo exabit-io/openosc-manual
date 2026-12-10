@@ -59,14 +59,19 @@ RECORD = REPO / "openosc.scpi.json"
 BOARDS = ("zt703s", "zt706s")
 LABELS = {"zt703s": "ZT-703S", "zt706s": "ZT-706S"}
 QUOTE_WORDS = 25
-# A source comment line that holds a C escape (`\n`) is never quoted: a quotation in quotation marks has the source's own
-# characters, and a quote with the escape taken out is not that. The lines around it are quoted as they stand, and a line
-# with an escape is described in the manual's own words instead, from this table (the line as the source has it, and what it
-# lays out). A comment line with an escape that is not here stops the build: describe it here, or quote around it.
+# A source comment line that holds a C escape (a backslash and the character after it: `\n`, `\"` and the like) is never
+# quoted: a quotation in quotation marks has the source's own characters, and a quote with the escape taken out, or with its
+# quotation mark turned, is not that. The lines around it are quoted as they stand, and a line with an escape is described in
+# the manual's own words instead, from this table: the line as the source has it, then what it lays out, and a piece of code
+# that the branch must hold below that line. The description's words for what the code writes are the code's, and {at} in it
+# becomes the line that holds that piece, found on every build. A comment line with an escape that is not here stops the
+# build: describe it here, or quote around it.
+ESCAPE = r"\\."
 ESCAPE_NOTES = {
     'One block: "seq,channels\\n", "CHANn,<exact preamble>\\n" per displayed channel, then their points.':
-        "a header line with the sequence number and the channel count, then one line for each displayed channel with its "
-        "preamble, then their points",
+        ("a header line, `seq,channels`, which the branch writes as the record's sequence number and the number of channels "
+         "shown (`m.sequence`, `shown`; `{at}`), then one line for each displayed channel with its preamble, then their points",
+         "(unsigned long)m.sequence, shown"),
 }
 
 # ---- the order of the chain: what engine.cpp's dispatch says, re-read on every build -----------------------------------
@@ -904,18 +909,19 @@ def sayings(row, text, where):
     """The sentences that give a source comment: "The source says: “…” (`file:line`)", the comment as it stands. A comment that
     has a C escape in one of its lines is read line by line (`comment_pieces`): the lines without one are quoted, each run of
     them with the line it starts at, and a line with one is described from ESCAPE_NOTES, with its own line."""
-    if not re.search(r"\\[nt]", text):
+    if not re.search(ESCAPE, text):
         return [f"The source says: “{quote(text)}” (`{where}`)"]
     source = row["_source"]
     base, number = where.rsplit(":", 1)
     place = row["file"] if Path(row["file"]).name == base else next(
         str(path.relative_to(source.firmware)) for path in sorted((source.firmware / "include/openosc/scpi").glob(base)))
-    pieces = comment_pieces(source.lines(place), int(number))
+    lines = source.lines(place)
+    pieces = comment_pieces(lines, int(number))
     if " ".join(t for t, _ in pieces).strip() != text.strip():
         raise SystemExit(f"scpi: {where} has a C escape in a comment this tool cannot read line by line; describe it in ESCAPE_NOTES")
     out, run = [], []
     for words, line in pieces + [(None, None)]:
-        if words is not None and not re.search(r"\\[nt]", words):
+        if words is not None and not re.search(ESCAPE, words):
             run.append((words, line))
             continue
         if run:
@@ -925,7 +931,12 @@ def sayings(row, text, where):
             if words not in ESCAPE_NOTES:
                 raise SystemExit(f"scpi: the comment at {base}:{line} has a C escape and no description in ESCAPE_NOTES "
                                  f"(tools/scpi.py): {words!r}. Describe it there; it is not quoted with the escape taken out.")
-            out.append(f"The comment at `{base}:{line}` lays the data out as {ESCAPE_NOTES[words]}")
+            note, needle = ESCAPE_NOTES[words]
+            found = next((n for n in range(line, len(lines) + 1) if needle in lines[n - 1]), None)
+            if found is None:
+                raise SystemExit(f"scpi: ESCAPE_NOTES (tools/scpi.py): {needle!r} is no longer below {base}:{line}; read the "
+                                 "branch again and correct the description")
+            out.append(f"The comment at `{base}:{line}` lays the data out as {note.format(at=f'{base}:{found}')}")
     return out
 
 
