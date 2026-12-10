@@ -23,7 +23,7 @@ and check that the points you will touch read close to 0 V, and only then select
    capacitor, press {{ key("F2") }} again: the key moves through continuity, diode and capacitance in turn,
    and then back to resistance. Check the three things before you touch the part: the resistor symbol at the top left, the
    unit (Ω, kΩ or MΩ) and the hint, {{ says("COM+V") }}.
-4. Touch the red probe to one end of the resistor and the black probe to the other end. A resistor has no
+4. Lay the resistor on the bench. Touch the red probe to one end and the black probe to the other end, so that both hands are on the probes and none is needed for the resistor. A resistor has no
    polarity, so either way round gives the same number.
 5. Read the large number. Its unit is at the top right: Ω, kΩ or MΩ.
 

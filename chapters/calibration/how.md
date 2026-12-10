@@ -26,11 +26,11 @@ A **code** is one step of the number the instrument's converter makes from a vol
 {{ place("hardware-zero") }}Hardware zero moves the analog offset of both channels, with a signal called PWM, until a grounded input reads
 exactly zero. Use it in most cases.
 
-1. Take both probes off any circuit. Ground both inputs: connect each probe tip to its ground clip.
+1. Take both probes off any circuit. Ground both inputs: join each probe tip to its ground clip with a short wire or a clip lead, so that the inputs stay grounded without a hand on them.
 2. Open {{ ref("settings/device/scope-calibration/hardware-zero-pwm", "Hardware zero (PWM)") }} and press
    {{ key("MENU") }}.
 3. The screen asks {{ says("GROUND BOTH SCOPE INPUTS?") }}. Press {{ key("↓") }}, then {{ key("MENU") }}.
-4. Keep both inputs grounded until the progress screen finishes.
+4. Leave both inputs grounded, through the wires of step 1, until the progress screen finishes.
 
 If an input is not really grounded, the run fails or stores a wrong zero, so run it again with both inputs
 grounded. Corrections do not add up.
@@ -108,7 +108,7 @@ the voltage on the tip do not agree.
 1. Use one steady square wave. {% if board.id == "zt703s" %}The oscilloscope's probe
    calibration output is one.{% else %}The probe calibration square wave has been seen at the GEN port of a
    ZT-706S, but its use for this match has not been tested.{% endif %} Join both probe ground clips to the source's
-   ground, one and the same point, and then both probe tips to its signal. With a source of your own, you must know which point that is and that the source
+   ground, one and the same point, and then fix both probe tips to its signal with clip leads, so that no hand is needed on them while the keys are pressed. With a source of your own, you must know which point that is and that the source
    is separated from mains, or leave it unconnected: see
    {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 2. Turn both channels on, set DC coupling and RUN, and set the same probe ratio on both channels.

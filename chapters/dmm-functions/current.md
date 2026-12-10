@@ -41,10 +41,13 @@ push; current tells you the flow, and the flow is what drains a battery.
 6. For the milliamp jack, press {{ key("F4") }} while the current group is shown. Check the three things again: the top left reads
    {{ says("DC") }}, the unit is mA, and the hint reads COM+mA. Press {{ key("F4") }} again for AC milliamps. To go back to amps, press {{ key("F3") }}: that gives DC
    amps, and a further press gives AC amps.
-7. With the battery still off, connect the black probe to one side of the gap first, then touch the red probe to the other, so that
-   the current has to pass through the meter.
-8. Reconnect the battery. Read the number. The unit at the top right is the one the meter is using.
-9. Disconnect the battery again, then lift both probes before you move them or change the jack.
+7. With the battery still off, fix the meter across the gap, so that the current has to pass through it. Connect the black
+   lead to one side of the gap first, then the red lead to the other. Use a clip lead from each probe tip to its side of the gap,
+   or wind the bare end of a jumper wire tightly round each tip and push the wire's other end into that side's breadboard row.
+   Lay the meter on the bench; the clip leads or the wires hold the connection, and no hand has to hold them.
+8. Reconnect the battery last, when both leads are fixed. Read the number. The unit at the top right is the one the meter
+   is using.
+9. Disconnect the battery again, then lift both leads off the gap before you move them or change the jack.
 
 {{ shot("safety-current-a", "DC amps: the hint reads COM+10A, and the reading is 1.2342 A on this picture. The function is in the current group at the bottom.") }}
 

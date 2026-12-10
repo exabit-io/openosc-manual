@@ -26,7 +26,7 @@ prohibited to apply voltage in the continuity and diode modes.
    - touch the two tips together: it beeps;
    - hold them apart in the air: the screen shows {{ says("OL") }} and the beeper is silent;
    - test one loose wire that you know is good: it beeps;
-   - test a known high-value resistor from the pack, such as 10 kΩ: it stays silent. Lift both tips. Before you switch to the
+   - lay a known high-value resistor from the pack, such as 10 kΩ, on the bench and touch the two tips to its two ends, one after the other: it stays silent. Lift both tips. Before you switch to the
      resistance function, read the note at {{ ref("dmm-first/resistor#supply", "Measure a resistor") }}. Then switch as in step 3, and check
      the resistor symbol at the top left, the unit and the hint {{ says("COM+V") }} before you read its value in ohms.
    Lift both tips. Press {{ key("F2") }} until the speaker symbol shows again. Check the speaker symbol at the top left, the

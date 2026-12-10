@@ -82,7 +82,7 @@ and the window in first, because both sit in the front half itself; for the othe
 1. Put the rubber keypad in the front half, below the window opening, the same way round as it came out.
 2. Put the clear window into its frame, and the frame into the top opening of the front half. The orientation holes point towards {{ case.window_frame_holes_toward }}. The frame lies flat.
 3. Put the frame that holds the display, the frame around the two sockets and the rubber cover back where they came from. If the board will not sit flat in the next step, lift it out again and look at these parts before you go on.
-4. Lay the board in place, with the display joined to it by its flat cable. Check that the flat cable lies without a sharp fold and that nothing pulls on it.
+4. Lay the front half on the bench, face up. Lower the board into it with both hands, keeping the flat cable clear of the edge of the front half. Then look at the cable, without holding it, and check that it lies without a sharp fold and that nothing pulls on it.
 5. Put back the {{ case.terminal_screws }} terminal screws, each with its washer, one through the tab of each meter jack. That is {{ case.terminal_washers }} washers in all.
 6. Put back the {{ case.board_screws }} black screws, in their {{ case.board_screw_pairs | length }} pairs: {{ case.board_screw_pairs | join(", ") }}. Start each one by turning it backwards until you feel it drop into its thread, then tighten it until it is snug. If a screw does not turn easily, take it out and start it again, straight: a screw forced in at an angle cuts a new thread and no longer holds.
 7. Check before the back goes on:

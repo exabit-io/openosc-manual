@@ -19,7 +19,7 @@ An instrument is trusted when it has agreed with something you already know. Thi
 
 ### 2. The meter on a resistor
 
-1. Measure the 1 kΩ and the 10 kΩ resistor as {{ ref("dmm-first/resistor", "Measure a resistor") }} says. Hold each resistor by its body: fingers on both metal ends add a path of their own and pull a large value down.
+1. Measure the 1 kΩ and the 10 kΩ resistor as {{ ref("dmm-first/resistor", "Measure a resistor") }} says. Lay each resistor on the bench, so that no hand holds it, and touch the probes to its two metal ends, one after the other: fingers on the ends add a path of their own and pull a large value down.
 2. A reading within a hundredth of the marked value is normal for these resistors. A reading far outside it is a setup fault again, or a poor contact.
 
 {% if board.observed is defined %}We have not measured a resistor with the instrument's own meter.{% else %}We have read none on a {{ board.label }}.{% endif +%}
