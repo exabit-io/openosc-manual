@@ -18,8 +18,7 @@ is a 9 V block, which snaps into a clip with two wires.
 {{ figure("battery-clip", "The 9 V block on the breadboard. The clip's red wire goes to the rail you use as +9 V, its black wire to the ground rail.") }}
 
 The clip's red wire is the block's plus side and the black wire its minus side. Its two wire ends go into the same
-two rails, the red one into +9 V and the black one into ground. Whichever form you use, use the same two rails every
-time.
+two rails, the red one into +9 V and the black one into ground. Use the same two rails every time, with either form.
 
 A battery is rarely exactly 9 V. A new one reads a little more, and the reading falls as it is used. Measure it
 before you build, as in {{ ref("dmm-first/battery", "Measure a battery") }}, and again when a circuit behaves
