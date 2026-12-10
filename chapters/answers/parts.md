@@ -8,7 +8,8 @@ The questions are in {{ ref("parts/try", "Things to try and to work out") }}.
 
 1. **{{ q1.ohms }}.** The first three bands are the digits: {{ q1.first }}, {{ q1.second }} and {{ q1.third }}. The
    fourth, {{ q1.multiplier }}, says how many zeros follow. The fifth, {{ q1.tolerance_band }}, is a tolerance of 1 %.
-   So it is within its tolerance anywhere from {{ q1.low }} to {{ q1.high }}.
+   So it is within its tolerance anywhere from {{ q1.low }} to {{ q1.high }}. The meter's own accuracy widens the
+   band of readings a little more.
 2. **{{ q2.raw }}, which is {{ q2.value }}.** The first two digits are {{ q2.digits }}, and the third says how many
    zeros follow: {{ q2.zeros }}. A ceramic capacitor's code counts in picofarads.
 3. **{{ q3.value }}.** The digits {{ q3.digits }}, then {{ q3.zeros }} zeros: {{ q3.raw }}. A printed code on a
@@ -32,7 +33,8 @@ The questions are in {{ ref("parts/try", "Things to try and to work out") }}.
 These are what the parts' figures and the instrument's data lead us to expect, not readings of ours, unless an
 answer says we read it.
 
-11. Each resistor should read inside the band of its tolerance, a hundredth either side of its marking. If one does
+11. Each resistor should read inside the band of its tolerance, a hundredth either side of its marking, widened by the
+    meter's own accuracy for its range ({{ ref("reference/specifications", "Reading an accuracy figure") }}). If one does
     not, read its bands again from the other end: the tolerance band is the one set a little apart from the others.
 12. One pair of pins should beep whether the button is pressed or not: they are joined inside. Across the diagonal,
     there should be a beep only while the button is pressed.
