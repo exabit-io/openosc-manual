@@ -35,6 +35,8 @@ own message, when the storage cannot be read. The red line {{ says("UPDATE FOLDE
 means `/openosc/UPDATE/` is not ready.
 {{ ref("install/empty-drive#save", "Save your files first") }} before you let it repair anything.
 
+Above the status line the menu shows {{ says("NOR:") }} with the storage chip's ID in hex, and its size in {{ says("MIB") }}. They are the two figures that {{ menu("Settings", "Device", "Storage") }} shows.
+
 ### Firmware messages
 
 | Message | What it means | What to do |

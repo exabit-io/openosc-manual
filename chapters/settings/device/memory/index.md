@@ -11,15 +11,18 @@ them gives the unit.
 - **Used** is the memory the program takes when it is linked: its data, its buffers, and the part of an area that lies
   outside the program's own room. It does not change while the instrument runs.
 - **Free** is the room left above the program in that area. In DTCM, the area that holds the main stack, this is the room
-  the stack can still use. In Flash it is the room a larger program could use.
+  that the linker leaves for the stack above the program's data. It is fixed when the program is linked. It is not how deep
+  the stack has gone, or how much of it is left now: the page does not measure the stack. In Flash it is the room a larger
+  program could use.
 - **Size** is the size of the area.
 
 Below the areas, the row {{ says("GUI heap") }} shows the pool in which the screen's own memory is taken, with its used,
-free and total figures in KiB. These change while the instrument runs. Under it, the line "Peak {peak}, largest free block
-{block}" gives the most the pool has held since the instrument started, and the largest single piece that is still free.
-When the pool's bank is known, a last line says how much stack room is free, and in which area the GUI heap lies.
+free and total figures in KiB. These change while the instrument runs. Under it, the line that begins "Peak" gives the most
+the pool has held since the firmware started, and then the largest single piece that is still free.
+When the pool's area is known, a last line names two areas: the one whose Free is the stack's room, and the one in which
+the GUI heap's pool lies. It gives no figure. The pool's bytes are already in that area's Used.
 
-Use the page to see how much room the firmware has: the stack room in DTCM, the room left in Flash, and how much of the
+Use the page to see how much room the firmware has: the room left for the stack in DTCM, the room left in Flash, and how much of the
 screen's pool is in use now and at its highest. Nothing on the page can be changed.
 
 If the GUI heap row shows dashes, the firmware could not read the pool, and the peak line is missing.
