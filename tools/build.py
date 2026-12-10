@@ -1045,6 +1045,7 @@ class Book:
         path = self.out / output
         page, formulas = maths.set_formulas(path.read_text())
         glossary_terms(page, self.board["id"])
+        page_checks(page, self.board["id"], self.release)
         if print_variant:
             page = number_continued_lists(page)
         else:
@@ -1115,6 +1116,48 @@ def glossary_terms(page, board):
     if terms != definitions:
         fail(f"{board}: the glossary has {terms} terms for {definitions} definitions: a term line needs a blank line "
              "above it (chapters/reference/glossary.md), also where a tag line stands between")
+
+
+_NOT_TEXT = re.compile(r"<(script|style|pre|code|svg)\b.*?</\1>", re.S)
+_LEFTOVER = re.compile(r":::|\{\{|\}\}|\{%|%\}|\{#|#\}|\*\*\w|(?:^|(?<=>))\s*#{2,6} \w")
+_GLUED = re.compile(r"[a-z)]\.(?:\d{1,2}\. |[-*] )[A-Z]")
+
+
+def _text(fragment):
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def page_checks(page, board, release):
+    """What used to be found only by reading the print: markup that reached the page as text (a box whose fence did
+    not close, a template tag, emphasis left open), a list item glued to the sentence before it, and a numbered list
+    that the converter made out of running text (a line that begins "5) and"). The first two stop every build. The
+    third is a judgement by rule of thumb: it is printed, and stops a release build."""
+    prose = _NOT_TEXT.sub(" ", page)
+    found = []
+    for node in re.findall(r">([^<>]+)<", prose):
+        node = html.unescape(node)
+        for rule, what in ((_LEFTOVER, "markup printed as text"), (_GLUED, "a list item glued to a sentence")):
+            hit = rule.search(node)
+            if hit:
+                found.append(f"{what}: ...{' '.join(node[max(0, hit.start() - 50):hit.end() + 40].split())}...")
+    if found:
+        fail(f"{board}: the page holds {len(found)} place(s) that print wrong:\n  " + "\n  ".join(found[:12]))
+    suspects = []
+    for match in re.finditer(r"<ol\b[^>]*>", page):
+        item = re.search(r"<li[^>]*>(.*?)</li>", page[match.end():match.end() + 6000], flags=re.S)
+        if not item:
+            continue
+        first = _text(item.group(1))
+        before = _text(page[max(0, match.start() - 400):match.start()])
+        closed = re.search(r"</(h\d|figcaption|div|p|table|section|figure|pre)>\s*$", page[max(0, match.start() - 40):match.start()])
+        if (first and first[0].islower()) or (before and before[-1] not in ".:;!?\u201d\")" and not closed):
+            suspects.append(f"after ...{before[-60:]} | first item: {first[:60]}")
+    if suspects:
+        text = (f"{board}: {len(suspects)} numbered list(s) look like running text that the converter took for a "
+                "list:\n  " + "\n  ".join(suspects[:12]))
+        if release:
+            fail(text)
+        print("manual: " + text)
 
 
 def weasyprint_python():
