@@ -413,12 +413,15 @@ class Book:
     def blocks(self, caption):
         """Our own block diagram of how the firmware connects the processor to the other blocks (tools/blocks.py).
         Every box and line carries the line of the firmware's source that states it, and the build stops when
-        that line no longer says so. {files} in the caption becomes the files the drawing rests on. Only for a
-        board whose pins were read from the firmware: {% if board.inside is defined %}."""
+        that line no longer says so. A caption names the kind of source in words and never its files (the project
+        lead's rule): "{files}" in a caption stops the build. Only for a board whose pins were read from the firmware:
+        {% if board.inside is defined %}."""
         diagram = blocks.facts(self.board)
         blocks.check(diagram, openosc.root(), openosc.wiki())
         drawing = described(blocks.svg(self.board), blocks.alt(self.board))
-        caption = caption.replace("{files}", ", ".join(blocks.source_files(diagram)))
+        if "{files}" in caption:
+            fail("blocks(): a caption names the kind of source in words, never its files; the files belong in the "
+                 "section's sources line")
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
                 f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
 
