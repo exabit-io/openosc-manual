@@ -3223,7 +3223,7 @@ def numbers_usb_roles(ex):
     """numbers/usb-roles: one socket, two roles. A host (the computer) supplies the power on the cable and starts every
     transfer; a device answers. A power bank puts power on the cable and starts nothing. No figures: the drawing says what
     each line carries, and the sections give the numbers."""
-    w, h = 600, 260
+    w, h = 640, 260
     body = [text(w / 2, 22, "the host starts every transfer; the device answers", size=TEXT, fill=MUTED)]
     body.append(frame_box(40, 60, 170, 70, "host: the computer"))
     body.append(frame_box(390, 60, 170, 70, "device: board or instrument"))
@@ -3235,7 +3235,7 @@ def numbers_usb_roles(ex):
     body.append(line(390, 130, 210, 130, colour=INK, width=1.4, dash="5 3"))
     body.append(text(300, 146, "answer, from the device", size=TEXT, fill=MUTED))
     body.append(line(475, 170, 475, 130, colour=BLUE, width=2.4))
-    body.append(text(468, 152, "power only: no transfer", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(483, 152, "power only: no transfer", size=TEXT, anchor="start", fill=MUTED))
     body.append(text(w / 2, 246, "the data lines carry the request and the answer",
                      size=TEXT, fill=MUTED))
     return frame(w, h, body)
