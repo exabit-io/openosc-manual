@@ -10,7 +10,7 @@
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
 - version: 0.23.20-5
-  date:
+  date: 2026-12-10
   changes:
     - "New for both instruments: a part that teaches electronics from the beginning, with each idea measured on the instrument and a check at the end of each measurement. Its chapters: Your bench; Electricity; Working a circuit out, with Kirchhoff's two laws, the divider, a source with its own resistance, and how to work out a circuit of sources and resistors step by step; Signals; Parts one kind at a time; Semiconductors; Chips as parts; Power; Switching and amplifying; Time. Each chapter ends with things to try and to work out, and the answers are in the book."
     - "Still to come in that part: numbers and logic, the converters between voltages and numbers, soldering, and what to do when a circuit you built does not work."
