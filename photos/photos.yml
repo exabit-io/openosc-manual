@@ -254,7 +254,7 @@ inside-parts-laid-out:
     - {n: 8, at: [70.0, 91.0]}     # the socket frame
     - {n: 9, at: [79.0, 68.0]}     # the four terminal screws and their washers
     - {n: 10, at: [70.0, 65.0]}    # the flat slotted part
-    - {n: 11, at: [82.0, 77.5]}    # the four back screws, longer, below the washers
+    - {n: 11, at: [82.0, 83.5]}    # the four back screws, longer, below the washers: on them, as 7 and 9 sit on theirs
 # Where the four holes for the Wireless Module are, battery side, right edge (job 8). The scale rule that lies
 # beside the board in 4167 carries its maker's name and is outside both crops.
 wireless-holes-place:

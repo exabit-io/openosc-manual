@@ -159,7 +159,10 @@ def figure(name, found, caption):
         f'<span class="mark" style="left: {float(mark["at"][0]):.1f}%; top: {float(mark["at"][1]):.1f}%">'
         f'{int(mark["n"])}</span>' for mark in found.get("marks") or [])
     width = float(found.get("width", 100))
-    return (f'\n\n```{{=html}}\n<figure class="photo">\n<div class="frame" style="width: {width:.0f}%">'
+    # A photograph with marks takes the whole width on a narrow screen (assets/manual.css, "frame marked"), so that
+    # its marks do not overlap there; one without marks keeps the width it is given.
+    frame = "frame marked" if marks else "frame"
+    return (f'\n\n```{{=html}}\n<figure class="photo">\n<div class="{frame}" style="width: {width:.0f}%">'
             f'<img src="photos/{html.escape(found["file"], quote=True)}" alt="{html.escape(alt, quote=True)}">'
             f'{marks}</div>\n<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
 
