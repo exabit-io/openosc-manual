@@ -10,7 +10,7 @@
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
 - version: 0.23.20-4
-  date:
+  date: 2026-12-10
   changes:
     - "New for the ZT-706S: whose fuses came in the instrument. The 10 A fuse is of Reomax Electronics' BFC series, known from the series' name and the maker's trade mark on its cap; the 600 mA fuse shows the end of the same name and the same approval mark, and we take it to be of the same series. With it, what the maker's data sheet gives for the series, each figure with its page, none of them measured on ours."
     - "New in Choose a fuse: what to do about the 600 mA fuse. Catalogues of fuses made to the international standard list 500 mA and 630 mA, and no 600 mA. Fit a ceramic quick-acting 600 mA fuse if you can get one, otherwise 500 mA; never 630 mA and never a glass fuse. With a 500 mA fuse fitted, measure no more than 500 mA through that jack."
