@@ -110,7 +110,7 @@ On the ZT-703S there is no anti-interference position on {{ key("F1") }}: the ma
 and AC only (page 23).
 {% endif %}
 
-### What can go wrong
+### What can go wrong {.checks}
 
 - **The reading is much lower than the label says.** Check the source's label, then check the probes are on the
   two points you meant.

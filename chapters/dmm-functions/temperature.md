@@ -78,7 +78,7 @@ convert it and shows a note with the window. The windows are:
 The types are not interchangeable. A reading with the wrong type is wrong, and the meter cannot tell which probe is
 connected.
 
-### What can go wrong
+### What can go wrong {.checks}
 
 - **The reading is far from what you expect.** The type in the panel does not match the probe, or the junction value is
   not the temperature at the instrument's terminals. Check both.

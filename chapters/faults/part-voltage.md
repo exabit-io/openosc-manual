@@ -53,7 +53,7 @@ A forward-conducting diode, with the end nearer the oscilloscope sockets at the 
 difference means the diode is reverse-biased in its circuit, or the difference was taken the other way round. A positive difference does not
 by itself show conduction. We have not established the states this diode can be in.
 
-### The checks
+### The checks {.checks}
 
 - **The good instrument.** Read the same two ends, with the same two readings to ground, on the good instrument, set up the same way, one
   instrument after the other, with the first one's leads off and the cell out between. The good instrument is the meter that read the unit,
