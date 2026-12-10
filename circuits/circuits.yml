@@ -202,3 +202,13 @@ circuits:
     book: []
     exercises: [scope-decode/what-decoding, scope-decode/others, scope-trigger/modes, scope-trigger/advanced, scope-controls/horizontal, files/screenshots]
 
+  # The first team's, for dmm-functions/across: the LED circuit with the multimeter's two leads across R1, the loop closed by a jumper wire.
+  # It shares the led circuit's section and parts and exercises nothing of its own, so no count, pack or table of the practice chapter changes.
+  led-across:
+    title: An LED and its resistor, with the leads across the resistor
+    section: led
+    drawing: led-across
+    alt: A {BT1} battery, a {R1} resistor and a red LED in one closed loop, with a jumper wire between the resistor and the LED. The multimeter's red lead, from the VΩHz jack, is on the end of the resistor toward the battery, and its black lead, from the COM jack, on the end toward the LED. The meter reads the voltage across the resistor.
+    parts: {BT1: bt-9v, R1: r-1k, D1: led-red}
+    book: []
+    exercises: []

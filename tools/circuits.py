@@ -1209,6 +1209,30 @@ def svg(circuit, parts):
     return text
 
 
+# ---- The first team's, for dmm-functions/across -----------------------------------------------------------------------
+# The LED circuit with the multimeter's two leads across R1, the loop closed by a jumper wire. New, in front of main() so that it is
+# registered before the command line runs; nothing above it is changed, and it shares only the helpers that every drawing uses.
+
+def draw_led_across(d, elm, t):
+    source = cell(d, elm, t, "up", 4, plus="end")
+    d += elm.Line().right().length(1)
+    d += (battery_end := elm.Dot())  # the end of R1 toward the battery, where the red lead goes
+    d += elm.Resistor().right().label(label(t, "R1"))
+    d += (led_end := elm.Dot())  # the end of R1 toward the LED, where the black lead goes
+    d += elm.Line().right().length(3.4).label("jumper wire", "bottom", color=MUTED)
+    d += elm.Line().right().length(1.2)
+    d += (light := elm.LED().down().length(4).label(label(t, "D1"), "bottom"))
+    _long_leg(d, elm, light.start, -1.2, -1.3)
+    d += elm.Line().left().tox(source.start)
+    d += elm.Line().at(battery_end.center).up().length(1.4)
+    tap(d, elm, "red lead\n(V\u03a9Hz jack)", "top", RED)
+    d += elm.Line().at(led_end.center).up().length(1.4)
+    tap(d, elm, "black lead\n(COM jack)", "top")
+
+
+DRAWINGS["led-across"] = draw_led_across
+
+
 def main(argv):
     circuits, parts, kits, book = load()
     out = REPO / "build/circuits"
