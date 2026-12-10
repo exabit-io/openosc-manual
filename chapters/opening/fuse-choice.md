@@ -43,7 +43,7 @@ from 1 A up: it has no 600 mA.{% set iec = f.catalogues_read | selectattr("stand
 Our own 600 mA fuse, which we take to be of this series, is a rating the maker's table does not list; we do not know
 why, and we have not asked the maker. So if a ceramic, quick-acting 600 mA fuse of this size can be had, fit it: it matches ours. If not, fit 500 mA, the
 next lower value. It opens on a smaller overload than a 600 mA fuse would. With a 500 mA fuse fitted,
-measure no more than 500 mA through that jack: the fuse's rating is then the jack's limit, not the print on the case. 630 mA is the nearer value, but it is higher than 600 mA: never fit it. 10 A is in the maker's
+measure no more than 500 mA through that jack: the fuse's rating is then the jack's limit, not the print on the case. 630 mA is the nearer value, but it is higher than 600 mA: never fit it. Know what this choice rests on. The manufacturer's manual asks for a fuse of the same model and gives no rating for it (page 30), and the maker's sheet gives the breaking capacity at 250 V AC only, with no figure for DC ({{ f.breaking_capacity_from }}).{% if board.manual.ma_drawing %} The case beside the mA jack is printed {{ board.markings.ma_jack }}. The manufacturer's manual draws that jack as {{ board.manual.ma_drawing }} and lists it as up to {{ board.manual.ma_table }} (page 24). Our fuse and the case agree on 600 mA; the manual's two figures do not.{% endif %} 10 A is in the maker's
 table, so the other fuse can be had as it is.
 {% set glass = f.catalogues_read | selectattr("has_600ma", "sameas", true) | selectattr("body", "equalto", "glass") | list %}{% for c in glass %}
 
