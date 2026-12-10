@@ -182,6 +182,8 @@ examples:
   # building/soldering (writer 1, edition F): the two solder makers' own sheets, read from their PDFs (page 2 of each).
   ds-sn63pb37:     {kind: datasheet, datasheet: kester_sn63pb37}
   ds-sac305:       {kind: datasheet, datasheet: kester_sac305}
+  # numbers/keeping (writer 1, edition F): the sketch's blink, on and off, from its own constant (keeping.ino).
+  keeping-blink:   {kind: sketch_time, sketch: keeping, name: BLINK_MS}
   # time/oscillator: a 16 MHz ceramic resonator's ±0.5 % (ds-resonator-16 tolerance) in ppm and hertz.
   resonator-ppm:   {kind: ppm, frequency: 1.6e+7, ppm: 5000}
   # power/try: the 1N5817's reverse current at most (ds-1n5817 ir_25, 1.0 mA) through the kit's 1 kΩ: the bound on the
