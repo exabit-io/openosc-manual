@@ -7,7 +7,11 @@ A step-down module is a small board with a converter chip, a coil, a diode, capa
 
 **This subsection is NOT RUN.** We hold no module, so every reading here is an expectation from the chip's data sheet, not a measurement. Until someone measures one, nothing below is a result.
 
-The chip takes {{ lm.supply_range }} (page {{ lm.supply_range_page }}), so the kit's 9 V battery is inside its range. The chip's output is set by two resistors on the module, by the formula {{ lm.formula }} (page {{ lm.formula_page }}). Its output runs from {{ lm.output_range }} (page {{ lm.output_range_page }}).
+The chip takes {{ lm.supply_range }} (page {{ lm.supply_range_page }}), so the kit's 9 V battery is inside its range. The chip's output is set by two resistors on the module, by the formula (page {{ lm.formula_page }}):
+
+$$V_{\mathrm{OUT}} = V_{\mathrm{REF}} \left(1 + \frac{R_2}{R_1}\right)$$
+
+with $V_{\mathrm{REF}} = {{ lm.vref | tex }}$. Its output runs from {{ lm.output_range }} (page {{ lm.output_range_page }}).
 
 ### The output is set before anything else touches it
 
@@ -25,9 +29,9 @@ A module can arrive set to a voltage we do not know. The chip's output reaches {
 
 **Input and output current.** With the battery off, open its plus wire and put the meter in the gap in the mA jack, as {{ ref("dmm-functions/current", "How to measure") }} says. Check the jack's marking first: it reads {{ board.markings.ma_jack }}. Read the input current. For the output current, connect a kit resistor of 1 kΩ from the output to the ground row. At a set output of 5 V it draws about 5 mA. Open the output-to-resistor wire and put the meter in that gap, the same way.
 
-**Power in against power out.** Input power is the battery's voltage times the input current. Output power is the output voltage times the output current. We expect the output power to be less than the input power, and the difference is the module's loss and its own draw. At these currents the module's own draw is a larger share than at a full load. The chip's data sheet gives an efficiency only at 3 A ({{ lm.efficiency }}, page {{ lm.efficiency_page }}, {{ lm.efficiency_condition }}), so we give no efficiency for these currents. The input reading includes the module's own draw, which the sheet does not give.
+**Power in against power out.** Input power is the battery's voltage times the input current, that is $P_{\mathrm{in}} = V_{\mathrm{IN}} I_{\mathrm{in}}$. Output power is the output voltage times the output current. We expect the output power to be less than the input power, and the difference is the module's loss and its own draw. At these currents the module's own draw is a larger share than at a full load. The chip's data sheet gives an efficiency only at 3 A ({{ lm.efficiency }}, page {{ lm.efficiency_page }}, {{ lm.efficiency_condition }}), so we give no efficiency for these currents. The input reading includes the module's own draw, which the sheet does not give.
 
-**The switch node, if the module brings it out.** If your module has its switch node on a pad, put channel 1 on that pad and read the frequency and the duty as {{ ref("scope-measure/readouts", "What each one means") }} says. Expect a frequency inside the chip's range: {{ lm.frequency_25c }} at 25 °C, and {{ lm.frequency_range }} over the full temperature range. If your reading is outside it, the module's own coil and parts decide, not the chip. Expect a duty of about the output voltage over the input voltage: 5 V out from 9 V in is about 0.56, a little higher because of losses.
+**The switch node, if the module brings it out.** If your module has its switch node on a pad, put channel 1 on that pad and read the frequency and the duty as {{ ref("scope-measure/readouts", "What each one means") }} says. Expect a frequency inside the chip's range: {{ lm.frequency_25c }} at 25 °C, and {{ lm.frequency_range }} over the full temperature range. If your reading is outside it, the module's own coil and parts decide, not the chip. Expect a duty of about $\frac{V_{\mathrm{OUT}}}{V_{\mathrm{IN}}}$: 5 V out from 9 V in is about 0.56, a little higher because of losses.
 
 ### What only the module decides
 
