@@ -593,7 +593,59 @@ def duty(v, entry):
     period = entry["top"] + 1
     return {"duty": percent(entry["compare"] / period), "counts": f"{period:g}", "compare": f"{entry['compare']:g}"}
 
-KINDS = {"firmware": firmware, "meter_step": meter_step, "duty": duty, "ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
+
+def sketch_byte(v, entry):
+    """numbers/binary: one byte a sketch sends, the byte at `index` of its text constant (circuits.constant): its character,
+    its decimal and hex, its bits most significant first as a number is written, and the same bits as they leave the
+    board, least significant first (a UART sends each byte that way)."""
+    from circuits import constant
+    text = constant(entry["sketch"], entry["name"]).strip('"')
+    byte = text.encode("ascii")[int(entry.get("index", 0))]
+    bits = format(byte, "08b")
+    sent = bits[::-1]
+    return {"char": chr(byte), "dec": f"{byte}", "hex": f"{byte:02X}", "bits": f"{bits[:4]} {bits[4:]}",
+            "sent": f"{sent[:4]} {sent[4:]}", "reversed": f"{int(sent, 2):02X}"}
+
+
+def bit_time(v, entry):
+    """numbers/buses and numbers/binary: the time of one bit at a rate, and of a ten-bit byte (a start bit, eight data bits
+    and a stop bit). The rate is a sketch's constant (circuits.number), the board's real rate (`real`: the Uno's UART
+    divider as serial_uart_facts works it), or a firmware number ({fw: ...} arrives here as a number)."""
+    import circuits
+    if entry.get("real"):
+        rate = float(circuits.serial_uart_facts(None)["uart_real"])
+    else:
+        rate = entry["rate"]
+        if isinstance(rate, dict):
+            rate = circuits.number(rate["sketch"], rate["name"])
+    rate = float(rate)
+    bit = 1.0 / rate
+    return {"rate": f"{rate:g}", "bit": eng(bit, "s", 3), "byte": eng(10 * bit, "s", 3)}
+
+
+def sketch_number(v, entry):
+    """numbers/program: an integer constant a sketch sets (circuits.constant), in decimal, in hexadecimal bytes, and in
+    bits as the program holds it in `bits` places (a 16-bit number is two bytes, the high one first)."""
+    from circuits import constant
+    value = int(str(constant(entry["sketch"], entry["name"])).rstrip("UuLl"))
+    width = int(entry.get("bits", 16))
+    bits, hexes = format(value, f"0{width}b"), format(value, f"0{width // 4}X")
+    return {"dec": f"{value}", "hex": " ".join(hexes[i:i + 2] for i in range(0, len(hexes), 2)),
+            "bits": " ".join(bits[i:i + 8] for i in range(0, width, 8))}
+
+
+def sketch_period(v, entry):
+    """numbers/program: the period of the square wave a loop makes when its wait at each level is a sketch's constant (in
+    microseconds), and the period once that constant is `to` (the same unit). Two waits make a period, so the period moves by
+    twice the change; the loop's own time is in neither."""
+    from circuits import constant
+    half = int(str(constant(entry["sketch"], entry["name"])).rstrip("UuLl"))
+    period, after = 2 * half * 1e-6, 2 * int(entry["to"]) * 1e-6
+    return {"half": eng(half * 1e-6, "s", 3), "period": eng(period, "s", 3), "freq": eng(1 / period, "Hz", 3),
+            "to": eng(int(entry["to"]) * 1e-6, "s", 3), "after": eng(after, "s", 3), "moved": eng(after - period, "s", 3)}
+
+
+KINDS = {"sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
