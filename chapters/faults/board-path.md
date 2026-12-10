@@ -1,4 +1,6 @@
 {#! sources: board:inside (measured, fuses, traced, cell); the readings are ours, seen once each, and each says so !#}
+This is work on the board: read {{ ref("opening/before#when", "When the board is worth opening") }} first.
+
 These readings are made as {{ ref("faults/board", "On the open board") }} says: the back off, the cell out, the instrument switched off, and the second meter checked first.
 
 Each current jack has its own fuse. The 10 A jack's tab is soldered to the right-hand clip of the fuse that lies along

@@ -1,4 +1,6 @@
 {#! sources: board:inside (measured, fuses, traced, cell); the readings are ours, seen once each, and each says so !#}
+This is work on the board: read {{ ref("opening/before#when", "When the board is worth opening") }} first.
+
 Every reading on this page is made with the back off, the cell out and the instrument switched off: nothing on the board is powered. A reading on the board while it runs is a different job, with its own rules, in {{ ref("opening/live", "Measure on the open board while it runs") }}: nothing in the jacks or the sockets, no USB cable, one sleeved probe tip, and the cell in last.
 
 **What you need.** A second meter, set to ohms, and the good instrument to compare with. Open the back as

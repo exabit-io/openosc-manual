@@ -1,5 +1,7 @@
 {#! sources: board:inside (parts: the diode printed SS34, its place and its ends; measured.ss34_diode_test_leads, the two ends by their printed words, and the diode test, which is a reading with the cell out and not of this kind); opening/live (the method, the one place); opening/live-ground (where the black lead goes); dmm-functions/across (a voltage is taken across one part, between its two ends); faults/order (the good instrument is the second instrument); opening/live rule 1 (nothing in the jacks while the back is off); faults/meter, One function reads wrong (the DC volts row, the agreement a meter is checked by) !#}
 {#! open: Nobody has made this reading on our board: the voltage across the SS34 diode with the cell in, by two readings to ground, as this section sets out. No figure is printed, and the circuit the diode sits in is not established, so the reading does not yet say which state the diode is in. !#}
+This is work on the board: read {{ ref("opening/before#when", "When the board is worth opening") }} first.
+
 A voltage is a difference between two points, and the voltage across one part is the difference between its two ends. The part here
 is the diode printed **SS34**, above and to the left of the part printed 4086B
 ({{ ref("mods/charger", "A charger that stops at 4.2 V") }}). It has a flat body with a stripe at one end: a group of lines printed across that end, as the picture in that section shows.

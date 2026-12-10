@@ -1,4 +1,6 @@
 {#! sources: board:inside (measured, fuses, traced, cell); the readings are ours, seen once each, and each says so !#}
+This is work on the board: read {{ ref("opening/before#when", "When the board is worth opening") }} first.
+
 These readings are made as {{ ref("faults/board", "On the open board") }} says: the back off, the cell out, the instrument switched off, and the second meter checked first by touching its two leads together.
 
 {% set m = board.inside.measured %}

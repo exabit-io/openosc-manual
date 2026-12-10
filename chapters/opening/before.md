@@ -5,6 +5,8 @@ replace a fuse, and to see the board. The cell sits in a holder and the fuses si
 changed, and the manufacturer's manual gives steps for both (page 30). It names no cell and gives no ratings for the
 fuses. This part does: each job has its own section, with what the new part has to match and what to do with the old one.
 
+{{ place("when") }}**When the board is worth opening.** Changing the cell or a fuse is work the manufacturer expects the owner to do, and its manual gives the steps (page 30). Working on the board is something else. It is for an instrument that does not work, when the seller, the warranty and anyone who knows these instruments have been tried, or you do not want them. It is also for a change you have decided to make, such as fitting the Wireless Module. It is not for an instrument that works. Taking readings inside a working meter out of curiosity can upset its calibration, and a slip can add a fault that was not there. The manufacturer's manual says not to use the instrument with a cover open (page 2): the sections that run the board open say how they keep that risk small, and why they break that advice.
+
 It is written for the people who do this work: someone who owns the instrument, studies electronics, teaches it, or
 looks after instruments for others. This section says what you need and the rule that every procedure follows.
 

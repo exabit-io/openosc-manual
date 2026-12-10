@@ -1,4 +1,6 @@
 {#! sources: wiki:Mod-ESP32-C3-Wireless-Module (the rule to measure first; "Switch off the instrument before making the connections"; "Never plug a USB cable into the SuperMini while it is connected to the instrument"; "short insulated wires, clean solder joints and covered component leads"; the page's first block on running on battery with every USB cable unplugged); src:src/esp32/README.md (wiring); src:src/application/companion/link.cpp (the notices at start, read to the end of the function that sets each); src:src/application/companion/uart.cpp (Uart::open, the three ways it can refuse); src:src/application/companion/menu.cpp (the Power row and its states); locales/en.json; board:inside (case, cell, measured); board:observed.probe_reference !#}
+This is work on the board: read {{ ref("opening/before#when", "When the board is worth opening") }} first.
+
 This follows {{ ref("mods/wireless-fit", "Solder the module in, and check it") }}: the four joints are made and checked, and the cell is still out. We have not done it.
 
 ### First switch-on
