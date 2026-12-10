@@ -9,7 +9,7 @@ A linear regulator burns the difference between its input and its output as heat
 
 ### A coil's current cannot change at once
 
-A coil's voltage is its inductance times how fast its current changes: V = L × di/dt. The current rises at the voltage across the coil divided by its inductance: with the supply across the kit's {{ x.coil_l }} coil that is {{ x.volts }} over {{ x.coil_l }}. While the switch is closed the current rises. When the switch opens, the coil keeps the current going, and its voltage reverses until a diode carries it. {{ ref("parts/coil", "The coil") }} promised this explanation.
+A coil's voltage is its inductance times how fast its current changes: $V = L\,\frac{\mathrm{d}i}{\mathrm{d}t}$. The current rises at the voltage across the coil divided by its inductance: with the supply across the kit's {{ x.coil_l }} coil that is {{ x.volts }} over {{ x.coil_l }}. While the switch is closed the current rises. When the switch opens, the coil keeps the current going, and its voltage reverses until a diode carries it. {{ ref("parts/coil", "The coil") }} promised this explanation.
 
 ### Two arrangements
 
