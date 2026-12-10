@@ -9,6 +9,11 @@
 # `date` is empty until the edition is published: the tag v<version> publishes it (DESIGN.md, "Publishing an
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
+- version: 0.23.20-8
+  date: 2026-12-10
+  changes:
+    - "Corrected: lettering that stood on other lettering, or on a line, in twenty drawings of the ZT-706S edition (the same ones in the ZT-703S edition where it has them). Among them: the potentiometer beside its symbol, where a note was printed over the name; the capacitors beside their symbols, where a leg ran through a name; the two converter drawings, where the names stood on the parts; a chip's pin numbers on its leads, in the two timer circuits and the two sensor circuits; and the plus sign of every capacitor that has a plus side, which sat on the wire."
+    - "Every drawing is now checked for such collisions each time the manual is built for release, so that one cannot be published again without being seen."
 - version: 0.23.20-7
   date: 2026-12-10
   changes:
