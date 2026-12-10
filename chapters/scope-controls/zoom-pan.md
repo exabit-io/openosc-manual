@@ -15,7 +15,7 @@ and pan moves the window along the record.
 
 ### Open Zoom & Pan
 
-1. Press {{ key("HOLD") }} to stop the picture, so the record stays still.
+1. If the top line reads {{ says("RUN") }}, {{ says("TRIG'D") }}, {{ says("AUTO") }} or {{ says("WAIT") }}, press {{ key("HOLD") }} once to stop the picture, so the record stays still. If it reads {{ says("STOP") }}, or {{ says("SINGLE") }} after a single capture, leave {{ key("HOLD") }} alone: a press runs the scope again, and the captured picture is released.
 2. Hold {{ key("AUTO") }} for two seconds. This opens Zoom & Pan when the {{ says("AUTO key") }} setting is {{ says("Quick: tap setup") }}, which is
    the default. The setting is at {{ menu("Settings", "Display", "Scope shortcuts", "AUTO key") }}.
 3. Read the card at the bottom right. Its title is {{ says("Back") }}. Under it, the card shows the word Zoom and
@@ -60,8 +60,8 @@ enough to fill the view, the picture shows the whole record.
 
 ### When it goes wrong
 
-- **Zoom & Pan does not open.** It needs a captured record on the Y-T view. Stop the picture with
-  {{ key("HOLD") }} first. In Roll, it does not open, and the note says {{ says("Zoom & Pan: not in Roll") }}. See
+- **Zoom & Pan does not open.** It needs a captured picture on the Y-T view that is not rolling. Stopping
+  the picture first keeps the record still while you look at it. In Roll, it does not open, and the note says {{ says("Zoom & Pan: not in Roll") }}. See
   {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}.
 - **The arrows stop at a limit.** The instrument has reached the largest or the smallest zoom. It shows
   {{ says("Maximum zoom") }} or {{ says("Minimum zoom") }}.

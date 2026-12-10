@@ -44,7 +44,7 @@ To freeze a rolling picture, press {{ key("HOLD") }}. The word at the top left t
 
 Roll has its own controls, so some of the usual ones are not there. The instrument tells you when you try one:
 
-- Holding {{ key("AUTO") }} to open {{ ref("scope-controls/zoom-pan", "Zoom & Pan") }} gives the note {{ says("Zoom & Pan: not in Roll") }}.
+- Under {{ says("Quick: tap setup") }}, which is the default, holding {{ key("AUTO") }} gives the note {{ says("Zoom & Pan: not in Roll") }}. Under {{ says("Classic: hold setup") }}, holding {{ key("AUTO") }} starts {{ ref("scope-first/auto-setup", "Auto Setup") }} instead.
 - Changing the pretrigger, as in {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}, gives the note
   {{ says("Pretrigger: not in Roll") }}.
 

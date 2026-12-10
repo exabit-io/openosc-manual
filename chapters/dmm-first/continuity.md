@@ -34,7 +34,7 @@ prohibited to apply voltage in the continuity and diode modes.
 5. Touch the red probe to one end of the cable and the black probe to the other end.
 6. Listen and look. If the resistance between the tips is below the threshold, the beeper sounds and the screen
    shows a small number in ohms. Above the beeper's threshold the meter stays silent. Use the resistance function if you
-   need the value. An open path shows {{ says("OL") }}, as the picture above does; that has not been checked on an
+   need the value. An open path shows {{ says("OL") }}, as the picture below does; that has not been checked on an
    instrument yet.
 
 {{ shot("dmm-continuity", "Continuity mode with its speaker symbol at the top left. The reading shown is 12.298 Ω; yours will show a value for your cable.") }}

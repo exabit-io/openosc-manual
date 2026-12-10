@@ -99,8 +99,8 @@ When the sweep ends, the plot is on the screen. To reach the rows {{ says("Show 
 
 ### Read the plot
 
-After a sweep the plot is already on the screen. If you are on the setup rows, press {{ key("F2") }} and
-choose {{ says("Show plot") }}. On the Bode screen the keys do this:
+After a sweep the plot is already on the screen. On the setup rows, choose {{ says("Show plot") }} and press
+{{ key("MENU") }}. On the Bode screen the keys do this:
 
 | Key | What it does |
 | --- | --- |
@@ -153,7 +153,7 @@ again.
 
 ### A finished example
 
-The firmware's screen test calculates this sweep for an ideal RC low-pass: 1 kΩ and 100 nF, the circuit of {{ ref("practice/rc-lowpass", "the low-pass practice circuit") }}. It is calculated, not measured. Your own sweep of that circuit should show the same shape: the gain falls to about minus 3 dB at the cutoff, {{ c.cutoff }}, where the phase lags by about {{ c.lag_cutoff }}.
+The firmware's screen test calculates this sweep for an ideal RC low-pass: 1 kΩ and 100 nF, the circuit of {{ ref("practice/rc-lowpass", "the low-pass practice circuit") }}. It is calculated, not measured. Your own sweep of that circuit should show the same shape: the gain falls to about minus 3 dB at the cutoff, {{ c.cutoff }}, where the phase lags by about {{ c.lag_cutoff }}. A low-pass has no second crossing, so the Results bandwidth stays blank. Its usual bandwidth is the cutoff, from DC to about {{ c.cutoff }}; the cutoff is worked out in {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}.
 
 {{ shot("bode-lowpass", "A finished sweep calculated by the firmware's screen test for the low-pass filter of the practice circuit, 1 kΩ and 100 nF. It is calculated, not measured.") }}
 

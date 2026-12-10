@@ -12,7 +12,7 @@ Display, then Brightness.
 **Text on the screen** is quoted the way the screen shows it, like {{ says("HOLD") }}.
 
 **Pictures of the screen** were drawn by the screen code of OpenOSC {{ version }} itself, built for the
-{{ board.label }} and run on a computer. None of them is a photograph of an instrument. The readings and
+{{ board.label }} and run on a computer.{% if board.inside is defined %} Four of them are the exception: the instrument saved those four screenshots itself, and their captions say so.{% endif %} None of them is a photograph of an instrument. The readings and
 waveforms in them are test values: yours will differ.
 
 Coloured boxes mark things worth stopping for:

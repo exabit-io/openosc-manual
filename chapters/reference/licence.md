@@ -34,8 +34,7 @@ manual's revision {{ revision }} for that release.{% if downloads %} The manual 
 its newest edition is kept up: a newer edition replaces this one, and an edition for an earlier release of OpenOSC is no
 longer corrected. The newest edition, the sketches and the list of
 what changed in each edition are published at {{ downloads }}. Look there for corrections before you rely on a page.{% endif %}
-{%- if corrections %} If you find a mistake in this manual, report it at {{ corrections }}, with the edition ({{ edition }}) and
-the page. Do not report it to the OpenOSC project: its author did not write this manual.{% endif +%}
+{%- if corrections %} If you find a mistake in this manual, report it at {{ corrections }}, with the edition ({{ edition }}), the section number (the number before its heading) and, in the HTML, the link to the section, or the page in the PDF. Do not report it to the OpenOSC project: its author did not write this manual.{% endif +%}
 
 **Trademarks.** ZT-703S and ZT-706S are products of ZOYI. OpenOSC is not affiliated with or endorsed by ZOYI.
 
