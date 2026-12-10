@@ -3173,6 +3173,44 @@ DRAWINGS.update({  # edition E, writer 2
 })
 
 
+# ---- edition F, writer 2: numbers/starting (one block) ----
+
+def numbers_starting_timeline(ex):
+    """numbers/starting: the Uno's loader's wait on one time line from the release of the reset: the start flashes of the
+    LED (six half-flashes), the watchdog's second, in which the loader waits for a host, and the sketch's first edge
+    (ex["loader-wait"], worked from the loader's source)."""
+    w = ex["loader-wait"]
+    flash, start, total = float(w["raw_flash"]), float(w["raw_start"]), float(w["raw_total"])
+    W, H, left, pw = 600, 260, 150, 420
+    tmin, tmax = -0.15, total * 1.05
+
+    def x(t):
+        return left + pw * (t - tmin) / (tmax - tmin)
+
+    body = [text(left, 22, "from the release of the reset", size=TEXT, anchor="start", fill=MUTED)]
+    for name, y in {"reset": 60, "LED flashes": 104, "waits for a host": 150, "sketch": 196}.items():
+        body.append(text(left - 12, y + 4, name, size=TEXT, anchor="end", fill=INK))
+    body.append(path([(x(tmin), 68), (x(0), 68), (x(0), 52), (x(tmax), 52)], colour=BLUE, width=2.0))
+    flashes = []
+    for k in range(6):
+        y = 92 if k % 2 == 0 else 116
+        flashes += [(x(k * flash), y), (x((k + 1) * flash), y)]
+    body.append(path(flashes, colour=BLUE, width=2.0))
+    body.append(line(x(start), 150, x(total), 150, colour=BLUE, width=5))
+    body.append(text((x(start) + x(total)) / 2, 138, "watchdog", size=TEXT, fill=INK))
+    body.append(path([(x(total), 206), (x(total), 186), (x(tmax), 186)], colour=BLUE, width=2.0))
+    for t, label in ((0, "release"), (start, w["start"]), (total, w["total"])):
+        body.append(line(x(t), 40, x(t), 214, colour=RULE, width=0.8, dash="4 3"))
+        body.append(text(x(t), 232, label, size=TEXT, fill=INK))
+    body.append(text(x(0) + 6, 242, "", size=TEXT, fill=MUTED))
+    return frame(W, H, body)
+
+
+DRAWINGS.update({  # edition F, writer 2
+    "numbers-starting-timeline": numbers_starting_timeline,
+})
+
+
 if __name__ == "__main__":
     parts = yaml.safe_load((REPO / "circuits/parts.yml").read_text())["parts"]
     examples = course.load(parts)

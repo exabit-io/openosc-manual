@@ -48,6 +48,7 @@ datasheets:
       xtal_caps: {text: "equal values, for a crystal and for a resonator alike", page: 38, condition: "the crystal oscillator"}
       rc_factory: {text: "±10 %", page: 313, condition: "the internal RC oscillator at 8.0 MHz, 3 V, 25 °C, factory calibration"}
       rc_user: {text: "±1 %", page: 313, condition: "7.3 MHz to 8.1 MHz, 1.8 V to 5.5 V, −40 °C to 85 °C, user calibration"}
+      watchdog_1s: {text: "1.0 s", page: 48, condition: "typical at VCC 5.0 V, WDP3..0 = 0110 (WDP2 and WDP1 set), Table 10-3"}
       timer_ctc: {text: "the output frequency is the timer's clock over 2 times the prescaler times (1 plus the compare value)", page: 132, condition: "Timer/Counter1 in CTC mode with the output toggled on each compare match"}
   lm358:
     document: "Texas Instruments, LM358 and family, SLOS068AB, revised October 2024"
@@ -328,3 +329,15 @@ datasheets:
       unused_inputs: {text: "tied to the supply or to ground, never left floating", page: 9, condition: "what the sheet asks of every unused input (section 8.4, standard CMOS inputs)"}
       pull_r:      {text: "10 kΩ", page: 9, condition: "the pull-up or pull-down resistor the sheet recommends on an input that is not always driven, which it says will typically meet its requirements (section 8.4)"}
       icc_6v:      {text: "20 µA at most", page: 5, condition: "supply current, a 6 V supply, inputs at the supply or at 0 V, −40 °C to 85 °C (2 µA at 25 °C); the sheet gives it at 6 V only"}
+  optiboot:
+    document: "Arduino AVR Boards 1.8.8, bootloaders/optiboot: optiboot.c, Makefile and the shipped images (the loader's own source, not a maker's data sheet)"
+    figures:
+      led_start_flashes: {text: "3", page: "Makefile, line 221", condition: "the atmega328 target: -DLED_START_FLASHES=3; the shipped optiboot_atmega328.lst has the flash code"}
+      avr_freq: {text: "16000000 Hz", page: "Makefile, line 222", condition: "the atmega328 target"}
+      timer_prescaler: {text: "1024", page: "optiboot.c, line 294", condition: "Timer 1 for the flash timing: TCCR1B set to CS12 and CS10"}
+      half_flash_ticks: {text: "F_CPU divided by 1024 times 16, in whole ticks", page: "optiboot.c, line 633", condition: "one flash: TCNT1 set to minus that, then Timer 1 overflows"}
+      flashes_per_start: {text: "2 times LED_START_FLASHES", page: "optiboot.c, line 323", condition: "the start flashes, before the loader waits for a host"}
+      watchdog_setting: {text: "WATCHDOG_1S", page: "optiboot.c, line 311", condition: "the setting that runs; its comment on line 310 says 500 ms and is out of date"}
+      start_when_not_external: {text: "appStart at once", page: "optiboot.c, line 290", condition: "a reset whose EXTRF flag is clear, as a watchdog reset is, not a button press"}
+      watchdog_reset_on_character: {text: "reset", page: "optiboot.c, line 580", condition: "when a valid character arrives (no framing error)"}
+      watchdog_reset_per_flash: {text: "reset", page: "optiboot.c, line 641", condition: "after each start flash"}

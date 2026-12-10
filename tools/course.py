@@ -846,7 +846,36 @@ def dac_points(v, entry):
             "pixel": eng(fit * entry["columns"] / entry["plot"], "s", 2),
             "period_fit": eng(min(base for base in _firmware_time_bases() if base >= (1 / hz) / 10 * (1 - 1e-9)), "s", 3)}
 
-KINDS = {"module_steps": module_steps, "dac_points": dac_points, "sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
+def loader_wait(v, entry):
+    """numbers/starting: the Uno's loader wait, worked from the figures of course/datasheets.yml. `boot` is the loader's
+    own source and Makefile (optiboot.c, the atmega328 target): its clock, its Timer 1 prescaler, the start flashes and the
+    ticks of each (TCNT1 = -(F_CPU/(1024*16)), in whole numbers). With no host, the watchdog armed at its setting runs out
+    after its own time-out, which `chip` gives (the ATmega328P sheet, typical at 5.0 V, Table 10-3). The loader hands over at
+    once after a watchdog reset, as the source's external-reset test shows. Nothing here is typed: the figures are the sheets'."""
+    import re
+    from circuits import _firmware_time_bases
+    sheets = yaml.safe_load((REPO / "course/datasheets.yml").read_text())["datasheets"]
+    boot = sheets[entry["boot"]]["figures"]
+    chip = sheets[entry["chip"]]["figures"]
+
+    def number(text):
+        return float(re.match(r"\s*([0-9.]+)", text).group(1))
+
+    f_cpu = number(boot["avr_freq"]["text"])
+    prescaler = int(number(boot["timer_prescaler"]["text"]))
+    ticks = int(f_cpu) // (prescaler * 16)
+    flash = ticks * prescaler / f_cpu
+    flashes = 2 * int(number(boot["led_start_flashes"]["text"]))
+    start = flashes * flash
+    watchdog = number(chip[entry["watchdog"]]["text"])
+    total = start + watchdog
+    span = min(base for base in _firmware_time_bases() if 10 * base >= 1.5 * total * (1 - 1e-9))
+    return {"ticks": f"{ticks}", "flashes": f"{flashes}", "flash": eng(flash, "s", 3), "start": eng(start, "s", 3),
+            "watchdog": eng(watchdog, "s", 2), "total": eng(total, "s", 3), "span": eng(span, "s", 3),
+            "raw_flash": f"{flash:.6f}", "raw_start": f"{start:.6f}", "raw_total": f"{total:.6f}"}
+
+
+KINDS = {"loader_wait": loader_wait, "module_steps": module_steps, "dac_points": dac_points, "sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
