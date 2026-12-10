@@ -376,3 +376,12 @@ datasheets:
     url: https://www.kester.com/DesktopModules/Bring2mind/DMX/API/Entries/Download?Command=Core_Download&EntryId=61810&language=en-US&PortalId=0&TabId=96
     figures:
       melting: {text: "217 to 219 °C (423 to 426 °F)", page: 2, condition: "SAC305, the table of technical data, melting point (issue 23 June 2023)"}
+  # job 11 (course senior): the official Uno R3 schematic, read from Arduino's own PDF (A000066-schematics.pdf, two sheets); the
+  # drawn parts are named as printed. The ATmega328P is the chip whose Timer1 makes D9; the schematic prints no designator
+  # beside the resonator.
+  uno_r3_schematic:
+    document: "Arduino, Arduino UNO Rev3 schematic, A000066 (Arduino's own PDF)"
+    url: https://docs.arduino.cc/resources/schematics/A000066-schematics.pdf
+    figures:
+      clock_328p: {text: "a three-terminal ceramic resonator printed CSTCE16M0V53-R0 16MHZ", page: 1, condition: "drawn on the ATmega328P's clock pins; the sheet prints no designator beside it"}
+      clock_16u2: {text: "a crystal, Y1, 16 MHz", page: 1, condition: "drawn on the clock pins of the ATmega16U2, the USB chip"}

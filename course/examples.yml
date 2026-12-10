@@ -233,3 +233,4 @@ examples:
   loader-wait:     {kind: loader_wait, boot: optiboot, chip: atmega328p, watchdog: watchdog_1s, delay: reset_delay_crystal}
   # edition F, writer 2 (numbers/usb-roles): the USB 2.0 specification's figures, from course/datasheets.yml (usb20).
   ds-usb20: {kind: datasheet, datasheet: usb20}
+  ds-uno-r3-schematic: {kind: datasheet, datasheet: uno_r3_schematic}
