@@ -464,10 +464,11 @@ def reciprocal(v, entry):
 
 
 def _power_of_ten(x):
-    """2e-08 as "2 × 10⁻⁸", with the exponent in superscript digits."""
+    """2e-08 as the inline formula "$2 \\times 10^{-8}$" (MATH.md: a power of ten in running text is a short inline
+    formula; a tool that prints a formula into a section's text prints the notation). The section prints it as it is,
+    in a sentence, never inside another formula."""
     mantissa, exponent = f"{x:.0e}".split("e")
-    sup = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
-    return f"{mantissa} × 10{str(int(exponent)).translate(sup)}"
+    return f"${mantissa} \\times 10^{{{int(exponent)}}}$"
 
 
 def ppm_scale(v, entry):
