@@ -69,4 +69,5 @@ kits:
   mosfets: {name: "2N7000 MOSFETs", search: "2N7000 TO-92 N-channel MOSFET", note: "A few. Used in the section on the field-effect transistor.", always: true}
   regulators: {name: "78L05 voltage regulators", search: "78L05 TO-92 5V voltage regulator", note: "A few. Used in the section on the linear regulator.", always: true}
   nands: {name: "74HC00 NAND gates", search: "74HC00 DIP-14 quad NAND gate", note: "A few. Used in the section on deciding with two levels; the HC family runs from the board's 5 V pin.", always: true}
+  soldering: {name: "Soldering tools (optional)", search: "temperature controlled soldering iron, rosin core solder wire, flux, practice soldering board, desoldering braid or pump", note: "Optional: no chapter before Building for real needs them. An iron with a set temperature, solder, flux, a board to practise on, and braid or a pump to take solder off.", always: true}
   irreceivers: {name: "Infrared receivers", search: "38kHz IR receiver TSOP38238 VS1838B", note: "Check the data sheet for the order of the legs: some types differ."}

@@ -37,6 +37,8 @@ datasheets:
     document: "Microchip, ATmega48A/PA/88A/PA/168A/PA/328/328P Data Sheet Complete, DS40002061A, 2018"
     url: https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061A.pdf
     figures:
+      eeprom_size:  {text: "1 KBytes", page: 16, condition: "the ATmega328P in table 2-1, memory size summary; the EEPROM is addressed from 0 to 1023 (page 31)"}
+      eeprom_endurance: {text: "at least 100,000 write/erase cycles", page: 29, condition: "the EEPROM, section 8.4; the sheet gives no temperature for this figure (the features list, page 1, says the same; its flash figure is 10,000 cycles)"}
       vil:       {text: "0.3 × the supply at most", page: 322, condition: "a supply of 2.4 V to 5.5 V"}
       vih:       {text: "0.6 × the supply at least", page: 322, condition: "a supply of 2.4 V to 5.5 V"}
       input_current: {text: "1 µA at most", page: 323, condition: "a supply of 5.5 V, the pin high or low"}
@@ -102,6 +104,7 @@ datasheets:
       reset_low: {text: "the output held low and the discharge pin pulled low", page: 3, condition: "RESET (pin 4) low, the pin functions table; the sheet adds that RESET can override TRIG, which can override THRES (page 10)"}
       trig_low:  {text: "the output set high and the discharge pin left open", page: 3, condition: "TRIG (pin 2) below half the voltage on CONT, the pin functions table"}
       thres_high: {text: "the output set low and the discharge pin pulled low", page: 3, condition: "THRES (pin 6) above the voltage on CONT, the pin functions table"}
+      lead_temp_jg: {text: "300 °C", page: 4, condition: "lead temperature 1.6 mm (1/16 inch) from the case for 60 seconds, the JG package only (the ceramic one); the sheet gives no such row for another package; absolute maximum ratings, revised March 2026"}
       monostable_tw: {text: "tw ≅ 1.1 RA C", page: 11, condition: "monostable operation, the output pulse"}
       thres_5v_range: {text: "2.4 V to 4.2 V", page: 5, condition: "the threshold level, a 5 V supply, 25 °C"}
       thres_15v_range: {text: "8.8 V to 11.2 V", page: 5, condition: "the threshold level, a 15 V supply, 25 °C"}
@@ -272,19 +275,28 @@ datasheets:
     # our fuses stay in board.inside.fuses.
     figures:
       speed:         {text: "fast-acting", page: 1, condition: "the whole series, by the sheet's title"}
-      table_range:   {text: "100 mA to 31.5 A", page: 3, condition: "the table of ratings, rows BFC0100A to BFC2300A, which runs on to page 4"}
+      table_range:   {text: "100 mA to 31.5 A", page: 3, condition: "the table of ratings, rows BFC0100A to BFC2300A, which runs on to page 4"}
+      table_smallest: {text: "100 mA", page: 3, condition: "the first row of the table of ratings, BFC0100A: the smallest rating the table gives"}
       cert_range:    {text: "200 mA to 10 A", page: 3, condition: "the range the agencies' certification covers (UR and C-UR recognised, the others pending), not the series' range"}
-      voltage:       {text: "250 V/125 V", page: 4, condition: "the rated voltage of every row"}
+      voltage:       {text: "250 V/125 V", page: 4, condition: "the rated voltage of every row"}
       drop_500:      {text: "1800 mV", page: 4, condition: "maximum voltage drop, the row BFC0500A (500 mA); the sheet does not state the current it is measured at"}
       i2t_500:       {text: "0.2 A²s", page: 4, condition: "melting integral (I²t), the row BFC0500A (500 mA)"}
       drop_630:      {text: "1500 mV", page: 4, condition: "maximum voltage drop, the row BFC0630A (630 mA); the sheet does not state the current it is measured at, and it has no 600 mA row"}
       i2t_630:       {text: "0.3 A²s", page: 4, condition: "melting integral (I²t), the row BFC0630A (630 mA); the sheet has no 600 mA row"}
-      open_210:      {text: "30 minutes at most", page: 7, condition: "210 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
-      open_275:      {text: "10 ms to 2 s", page: 7, condition: "275 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
-      open_400:      {text: "3 ms to 300 ms", page: 7, condition: "400 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
-      open_1000:     {text: "20 ms at most", page: 7, condition: "1000 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
-      breaking:      {text: "1500 A at 250 V AC", page: 7, condition: "the breaking capacity; the insulation resistance above 0.1 MΩ after the test; ambient 25 °C ± 5 °C"}
-      curves:        {text: "one curve per rating, 200 mA to 10 A", page: 8, condition: "average time-current curves, not limits; none for 600 mA, and none is read for it from the 630 mA curve"}
+      open_210:      {text: "30 minutes at most", page: 7, condition: "210 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_275:      {text: "10 ms to 2 s", page: 7, condition: "275 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_400:      {text: "3 ms to 300 ms", page: 7, condition: "400 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_1000:     {text: "20 ms at most", page: 7, condition: "1000 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_275_large: {text: "10 ms to 3 s", page: 7, condition: "the column headed blowing time (4A ~ 6.3A), at 275 %; its other rows are the same as in the column for 500 mA to 3.15 A"}
+      open_ratings:  {text: "500 mA to 3.15 A", page: 7, condition: "the column of table 8.4 headed blowing time (500mA ~ 3.15A), the ratings of the first column of its operating characteristics"}
+      open_ratings_large: {text: "4 A to 6.3 A", page: 7, condition: "the column of table 8.4 headed blowing time (4A ~ 6.3A), the ratings of the second column"}
+      open_ambient:  {text: "25 °C ± 5 °C", page: 7, condition: "the ambient of all the electrical tests, section 8.1 (test condition), which the table of operating characteristics is part of"}
+      multiple_210:  {text: "210 %", page: 7, condition: "the row headed 210%* In in table 8.4, operating characteristics; the sheet's asterisk is not explained on this page"}
+      multiple_275:  {text: "275 %", page: 7, condition: "the row headed 275%* In in table 8.4, operating characteristics"}
+      multiple_400:  {text: "400 %", page: 7, condition: "the row headed 400%* In in table 8.4, operating characteristics"}
+      multiple_1000: {text: "1000 %", page: 7, condition: "the row headed 1000%* In in table 8.4, operating characteristics"}
+      breaking:      {text: "1500 A at 250 V AC", page: 7, condition: "the breaking capacity; the insulation resistance above 0.1 MΩ after the test; ambient 25 °C ± 5 °C"}
+      curves:        {text: "one curve per rating, 200 mA to 10 A", page: 8, condition: "average time-current curves, not limits; none for 600 mA, and none is read for it from the 630 mA curve"}
       mark_speed:    {text: "F, fast-acting", page: 5, condition: "mark 3 of the series' marking scheme"}
       mark_current:  {text: "the rated current, in A or mA", page: 5, condition: "mark 4 of the series' marking scheme"}
       mark_breaking: {text: "H, high breaking capacity", page: 5, condition: "mark 5 of the series' marking scheme; the sheet's own drawing on the same page prints L, so no sentence about what a cap shows rests on this key"}
@@ -354,3 +366,13 @@ datasheets:
       low_power_function_min: {text: "4.40 V", page: 173, condition: "Section 7.2.1.3, a low-power function drawing up to one unit load, measured at the plug end of the cable"}
       high_power_function_min: {text: "4.75 V", page: 174, condition: "Section 7.2.1.4, a high-power function at full power (up to five unit loads), measured at the upstream plug end"}
       low_power_function_in: {text: "100 mA at most", page: 178, condition: "Table 7-7, low-power function (in), Section 7.2.1"}
+  kester_sn63pb37:
+    document: "Kester, Leaded Solid Solder Wire for High Reliability Soldering, technical data sheet, issue 18 May 2021"
+    url: https://www.kester.com/downloads?Command=Core_Download&EntryId=1143
+    figures:
+      melting: {text: "183 °C (361 °F)", page: 2, condition: "Sn63Pb37, the table of melting points (issue 18 May 2021)"}
+  kester_sac305:
+    document: "Kester, SAC305 Technical Data Sheet, issue 23 June 2023"
+    url: https://www.kester.com/DesktopModules/Bring2mind/DMX/API/Entries/Download?Command=Core_Download&EntryId=61810&language=en-US&PortalId=0&TabId=96
+    figures:
+      melting: {text: "217 to 219 °C (423 to 426 °F)", page: 2, condition: "SAC305, the table of technical data, melting point (issue 23 June 2023)"}

@@ -136,6 +136,11 @@ constants:
   gen_pwm_compare:   {file: include/openosc/generator/waveform.hpp, pattern: 'ARR (\d+),\s*// CCR (\d+);', group: 2}
   # The generator's 1 kHz reference, as the firmware sets it (practice/pwm; writer 2's reading).
   reference_hz: {file: include/openosc/generator/waveform.hpp, pattern: 'frequencyHz = \{(\d+), 1\};', unit: Hz}
+  # Bits kept with the power off (numbers/keeping): the page the firmware checks the external NOR flash by, one page at a time
+  # (src/storage/fat/metadata.cpp, Checker::erasedTail: NOR programs pages in ascending order).
+  nor_page_bytes: {file: src/storage/fat/metadata.cpp, pattern: 'constexpr uint32_t NorPageBytes = (\d+);'}
+  # The sector of the processor's own flash in the update layout (include/openosc/update/layout.hpp): not the NOR flash.
+  update_sector_bytes: {file: include/openosc/update/layout.hpp, pattern: 'constexpr uint32_t SectorBytes = (\d+);'}
   # The meter's DC volts ranges and their decimals, per board (between/meter): src/measurement/dmm/ranges.cpp, the
   # row voltsDc of each model's namespace: each range's decimals, then its full scale in volts.
   dc_decimals_706s_1: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt706s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 1}

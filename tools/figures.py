@@ -3021,6 +3021,118 @@ def pulses_duties(ex):
 DRAWINGS.update({"meter-counts": meter_counts, "pulses-duties": pulses_duties})  # between/meter, between/pulses
 
 
+def fuse_speed(ex):
+    """parts/fuse-speed: the series' opening times against the multiple of the rating, the sheet's points only (table 8.4,
+    the 500 mA to 3.15 A column), read from the data's own words. A range is a bar with its words above it; a limit is a
+    tick with its words beside it, on the side with room. Time runs on a logarithmic scale from one millisecond to ten
+    thousand seconds. The four multiples are spaced evenly: the sheet gives four points, not a curve, so their spacing is
+    not a scale. Every label is 10.5 or larger."""
+    import re
+    sheet = ex["ds-reomax-bfc"]
+    seconds = {"ms": 0.001, "s": 1.0, "minutes": 60.0, "minute": 60.0}
+    w, h, left, right, top, bottom = 600, 330, 120, 560, 30, 270
+
+    def y(t):
+        return top + (bottom - top) * (4 - math.log10(t)) / 7
+
+    def x(k):  # the k-th of the four multiples, evenly spaced
+        return left + (right - left) * (k + 0.5) / 4
+
+    body = []
+    for t, label in ((0.001, "1 ms"), (0.01, "10 ms"), (0.1, "100 ms"), (1.0, "1 s"), (10.0, "10 s"), (100.0, "100 s"),
+                     (1000.0, "1000 s"), (10000.0, "10000 s")):
+        body.append(line(left, y(t), right, y(t), RULE, 0.8))
+        body.append(text(left - 8, y(t) + 4, label, size=PS, anchor="end", fill=MUTED))
+    body += [line(left, top, left, bottom, INK, 1.0), line(left, bottom, right, bottom, INK, 1.0)]
+    for k, key in enumerate(("210", "275", "400", "1000")):
+        words = sheet[f"open_{key}"]
+        label = sheet[f"multiple_{key}"]
+        values = [float(n) * seconds[u] for n, u in re.findall(r"(\d+(?:\.\d+)?)\s*(ms|s|minutes?)\b", words)]
+        xk = x(k)
+        body += [line(xk, bottom, xk, bottom + 5, INK, 1.0), text(xk, bottom + 18, label, size=PS, fill=MUTED)]
+        if " to " in words:
+            low, high = min(values), max(values)
+            body += [line(xk, y(high), xk, y(low), BLUE, 6), text(xk, y(high) - 9, words, size=PS, fill=BLUE)]
+        else:
+            t = values[0]
+            side, anchor = (10, "start") if k < 2 else (-10, "end")
+            body += [line(xk - 7, y(t), xk + 7, y(t), INK, 2.2),
+                     text(xk + side, y(t) + 4, words, size=PS, anchor=anchor)]
+    body += [text(left + (right - left) / 2, h - 8, "the current as a multiple of the rating", size=PS, fill=MUTED),
+             vertical(22, (top + bottom) / 2, "opening time, log scale", size=PS)]
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"fuse-speed": fuse_speed})  # parts/fuse-speed
+
+
+def keeping_pages(ex):
+    """numbers/keeping: one page of the NOR flash, written a byte at a time (the written bytes marked, the rest erased, all ones),
+    beside the update layout's sector of the processor's flash, one block erased all at once to all ones. The sizes are the
+    firmware's keys (nor_page_bytes, update_sector_bytes); the sector is not divided, since the data gives no write unit for it.
+    The NOR part's own erase block is not in the firmware, and it is not drawn. Drawn, not seen."""
+    fw = ex["firmware"]
+    page, sector = int(fw["nor_page_bytes"]), int(fw["update_sector_bytes"])
+    w, h, cells, cell, gap, left, top = 600, 372, 16, 11, 2, 40, 60
+    grid = cells * (cell + gap)
+    written = 96  # a shape: how far the page has been written, not a measure
+    body = []
+    for k in range(page):
+        r, c = divmod(k, cells)
+        x, y = left + c * (cell + gap), top + r * (cell + gap)
+        fill = INK if k < written else WASH
+        body.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{fill}" stroke="{RULE}" stroke-width="0.6"/>')
+    body += [
+        text(left + grid / 2, top - 14, f"one NOR page: {page} bytes", size=PS, fill=INK),
+        text(left + grid / 2, top + grid + 16, "written bytes dark; erased bytes are all ones", size=PS, fill=MUTED),
+    ]
+    sx, sw = 380, 70
+    body.append(f'<rect x="{sx}" y="{top}" width="{sw}" height="{grid}" fill="{WASH}" stroke="{RULE}" stroke-width="0.6"/>')
+    body += [
+        text(sx + sw / 2, top - 14, f"update sector: {sector} bytes", size=PS, fill=INK),
+        text(sx + sw / 2, top + grid + 16, "erased at once,", size=PS, fill=MUTED),
+        text(sx + sw / 2, top + grid + 32, "to all ones", size=PS, fill=MUTED),
+        text(w / 2, h - 34, "The NOR part's own erase block is not in the firmware, so it is not drawn;", size=PS, fill=MUTED),
+        text(w / 2, h - 18, "the sector on the right is the processor's flash, in the update layout.", size=PS, fill=MUTED),
+    ]
+    return frame(w, h, body)
+
+
+def solder_joint(ex):
+    """building/soldering: a through-hole joint in section: the lead through its hole in a copper pad on the board, and the solder
+    wetting both as a fillet. The two alloys' melting points are printed from the makers' sheets (ds-sn63pb37, ds-sac305).
+    Drawn, not seen; the drawing is a shape, not a measure."""
+    tin = ex["ds-sn63pb37"]["melting"]
+    lead_free = ex["ds-sac305"]["melting"]
+    w, h = 600, 340
+    copper, solder, lead_metal, board = "#b87333", "#c9ced6", "#7d8794", "#dfe6ec"
+    body = [
+        text(40, 24, f"Sn63Pb37 melts at {tin}", size=PS, anchor="start", fill=INK),
+        text(40, 42, f"SAC305 melts at {lead_free}", size=PS, anchor="start", fill=INK),
+        f'<rect x="90" y="236" width="420" height="40" fill="{board}" stroke="{RULE}"/>',
+        f'<rect x="150" y="222" width="300" height="14" fill="{copper}" stroke="{INK}" stroke-width="0.8"/>',
+        f'<rect x="292" y="60" width="16" height="216" fill="{lead_metal}"/>',
+    ]
+    # the fillet: from the pad's edge up to the lead on each side, with concave sides (a wetted joint's surface curves inward)
+    fillet = "M232,222 Q270,222 292,170 L308,170 Q330,222 368,222 Z"
+    body.append(f'<path d="{fillet}" fill="{solder}" stroke="{INK}" stroke-width="1.0"/>')
+    body += [
+        line(252, 114, 292, 118, INK, 0.8),
+        text(248, 110, "the lead", size=PS, anchor="end", fill=INK),
+        line(146, 220, 150, 226, INK, 0.8),
+        text(140, 214, "copper pad", size=PS, anchor="end", fill=INK),
+        line(372, 196, 352, 200, INK, 0.8),
+        text(378, 192, "solder, wetting both", size=PS, anchor="start", fill=INK),
+        text(516, 262, "board", size=PS, anchor="start", fill=MUTED),
+        text(w / 2, h - 34, "Drawn, not seen: a joint in section as it should look once the solder has wetted", size=PS, fill=MUTED),
+        text(w / 2, h - 18, "both the lead and the pad. Not a photograph.", size=PS, fill=MUTED),
+    ]
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"keeping-pages": keeping_pages, "solder-joint": solder_joint})  # numbers/keeping, building/soldering
+
+
 # ---- edition E, writer 2: numbers/binary, numbers/buses, numbers/program, between/to-voltage (one block) ----
 
 def numbers_binary_byte(ex):
