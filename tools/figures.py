@@ -2327,6 +2327,93 @@ DRAWINGS.update({  # practice second pass, writer 1
 
 
 
+def levels_bands(ex):
+    """numbers/levels: the ATmega328P's inputs at its supply, on one voltage scale: below the low limit a pin reads low,
+    above the high limit it reads high, and between the two the chip may read either way. The limits are the sheet's
+    shares of the supply (examples levels-vil and q-vih); the scale runs from zero to the supply itself."""
+    low, high = ex["levels-vil"], ex["q-vih"]
+    supply = low["supply_value"]
+    w, h, left, top, pw, bar = 600, 200, 60, 60, 480, 40
+    x = lambda volts: left + pw * volts / supply
+    lo_x, hi_x = x(low["level_value"]), x(high["level_value"])
+    base = top + bar
+    body = [
+        f'<rect x="{left:.1f}" y="{top}" width="{lo_x - left:.1f}" height="{bar}" fill="{BLUE}" fill-opacity="0.22"/>',
+        f'<rect x="{lo_x:.1f}" y="{top}" width="{hi_x - lo_x:.1f}" height="{bar}" fill="{WASH}" stroke="{RULE}"/>',
+        f'<rect x="{hi_x:.1f}" y="{top}" width="{left + pw - hi_x:.1f}" height="{bar}" fill="{RED}" fill-opacity="0.22"/>',
+        line(left, base + 8, left + pw, base + 8),
+    ]
+    for volts in (0.0, low["level_value"], high["level_value"], supply):
+        body.append(line(x(volts), base + 8, x(volts), base + 14))
+    body += [
+        text((left + lo_x) / 2, top - 14, "reads low", size=PS, fill=BLUE),
+        text((lo_x + hi_x) / 2, top - 14, "either way", size=PS, fill=MUTED),
+        text((hi_x + left + pw) / 2, top - 14, "reads high", size=PS, fill=RED),
+        text(left, base + 28, eng(0.0, "V"), size=PS),
+        text(lo_x, base + 28, low["level"], size=PS),
+        text(hi_x, base + 28, high["level"], size=PS),
+        text(left + pw, base + 28, low["supply"], size=PS),
+        text(w / 2, h - 8, "expected: the sheet's limits as shares of the supply, not measured", size=PS, fill=MUTED),
+    ]
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"levels-bands": levels_bands})  # numbers/levels
+
+
+def nand_gate(ex):
+    """numbers/logic: one gate of the 74HC00 as the sheet gives it: its symbol, its place among the chip's fourteen pins
+    (the sheet's pin table, ds-hc00 pins, read as written), and its function table (the sheet's words on page 10)."""
+    sheet = ex["ds-hc00"]
+    pins = {name: int(number) for number, name in (item.split(" ", 1) for item in sheet["pins"].split(", "))}
+    w, h, top, pitch = 600, 300, 36, 27
+    left, right = 230, 370
+    body = []
+    # the chip: a fourteen-pin package, pin 1 at the top left and the count going down the left and up the right
+    body.append(f'<rect x="{left}" y="{top}" width="{right - left}" height="{7 * pitch}" fill="{WASH}" stroke="{INK}" stroke-width="1.2"/>')
+    body.append(f'<circle cx="{left + 6}" cy="{top + 6}" r="2.5" fill="{INK}"/>')
+    gate = {"1A", "1B", "1Y", "VCC", "GND"}
+    for k in range(7):
+        y = top + pitch * k + pitch / 2
+        left_pin, right_pin = k + 1, 14 - k
+        body.append(line(left - 14, y, left, y, INK, 1.2))
+        body.append(line(right, y, right + 14, y, INK, 1.2))
+        ln = [n for n, num in pins.items() if num == left_pin][0]
+        rn = [n for n, num in pins.items() if num == right_pin][0]
+        body.append(text(left - 18, y + 4, str(left_pin), size=PS, anchor="end", fill=MUTED))
+        body.append(text(right + 18, y + 4, str(right_pin), size=PS, anchor="start", fill=MUTED))
+        body.append(text(left + 6, y + 4, ln, size=PS, anchor="start", fill=BLUE if ln in gate else INK, weight=600 if ln in gate else 400))
+        body.append(text(right - 6, y + 4, rn, size=PS, anchor="end", fill=BLUE if rn in gate else INK, weight=600 if rn in gate else 400))
+    body.append(text((left + right) / 2, top + 7 * pitch + 22, "the 74HC00: gate 1 and the power pins in blue", size=PS, fill=MUTED))
+    # the symbol: a NAND gate, drawn from inputs A and B to the output Y with the inversion bubble
+    x0, t, hgt = 60, 120, 60
+    r, xc = hgt / 2, x0 + 30
+    body.append(f'<path d="M {x0} {t} L {xc} {t} A {r} {r} 0 0 1 {xc} {t + hgt} L {x0} {t + hgt} Z" fill="none" stroke="{INK}" stroke-width="1.6"/>')
+    body.append(f'<circle cx="{xc + r + 5}" cy="{t + r}" r="5" fill="none" stroke="{INK}" stroke-width="1.4"/>')
+    body.append(line(x0 - 26, t + r / 2, x0, t + r / 2, INK, 1.4))
+    body.append(line(x0 - 26, t + 3 * r / 2, x0, t + 3 * r / 2, INK, 1.4))
+    body.append(line(xc + r + 10, t + r, xc + r + 34, t + r, INK, 1.4))
+    body.append(text(x0 - 30, t + r / 2 + 4, "A", size=PS, anchor="end"))
+    body.append(text(x0 - 30, t + 3 * r / 2 + 4, "B", size=PS, anchor="end"))
+    body.append(text(xc + r + 38, t + r + 4, "Y", size=PS, anchor="start"))
+    body.append(text(x0 + 30, t + hgt + 26, "one gate, NAND", size=PS, fill=MUTED))
+    # the function table, as the sheet's words give it
+    tx, ty = 430, top + 16
+    body.append(text(tx + 22, ty, "A", size=PS, weight=600))
+    body.append(text(tx + 66, ty, "B", size=PS, weight=600))
+    body.append(text(tx + 110, ty, "Y", size=PS, weight=600))
+    body.append(line(tx, ty + 8, tx + 130, ty + 8, RULE, 1))
+    for k, (a, b, y) in enumerate([("L", "L", "H"), ("L", "H", "H"), ("H", "L", "H"), ("H", "H", "L")]):
+        yy = ty + 30 + 26 * k
+        body += [text(tx + 22, yy, a, size=PS), text(tx + 66, yy, b, size=PS), text(tx + 110, yy, y, size=PS, weight=600)]
+    body.append(text(tx + 65, ty + 30 + 26 * 4 + 10, "from the sheet's function table", size=PS, fill=MUTED))
+    body.append(text(w / 2, h - 8, "drawn from the sheet's pin table and function table, not measured", size=PS, fill=MUTED))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"nand-gate": nand_gate})  # numbers/logic
+
+
 def placeholder(ident):
     w, h = 560, 120
     body = [f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="{WASH}" stroke="{RED}" stroke-width="1.5" '
@@ -2881,6 +2968,57 @@ DRAWINGS.update({
     "glitch-short": glitch_short, "ir-leader": ir_leader, "ir-rows": ir_rows, "onewire-sensor": onewire_sensor,
     "onewire-reset": onewire_reset,
 })
+
+
+def meter_counts(ex):
+    """between/meter: one range as a bar from zero to its full scale, the counts running across it, and beneath it ten
+    counts magnified, the first marked as one step of the last digit. No number is drawn: the figure is the same on
+    both boards, and the sizes are in the text (examples meter-706s and meter-703s)."""
+    w, h, left, pw, bar_top = 600, 216, 40, 520, 50
+    body = [f'<rect x="{left}" y="{bar_top}" width="{pw}" height="26" fill="{WASH}" stroke="{RULE}"/>']
+    body += [  # a plain bar, not divided: the counts are too many to draw, so the bar is not to scale
+        text(left, bar_top - 10, "zero", size=PS, anchor="start", fill=MUTED),
+        text(left + pw, bar_top - 10, "full scale of the range", size=PS, anchor="end", fill=MUTED),
+        text(left + pw / 2, bar_top + 46, "not to scale: the counts run across the whole range, too many to draw", size=PS, fill=MUTED),
+    ]
+    cell, zx, zy = 26, left + 10, 132
+    for k in range(10):
+        body.append(f'<rect x="{zx + k * cell:.1f}" y="{zy}" width="{cell}" height="28" fill="{BLUE if k == 0 else WASH}"'
+                    f' fill-opacity="{0.22 if k == 0 else 1}" stroke="{RULE}"/>')
+    body += [
+        line(zx, zy - 8, zx + cell, zy - 8, BLUE, 1.6),
+        text(zx + cell / 2, zy - 14, "one step", size=PS, fill=BLUE),
+        text(zx, zy + 48, "ten counts, magnified: one count is one step of the last digit", size=PS, anchor="start", fill=INK),
+        text(w / 2, h - 8, "expected: the steps as the counts make them, drawn, not measured", size=PS, fill=MUTED),
+    ]
+    return frame(w, h, body)
+
+
+def pulses_duties(ex):
+    """between/pulses: two square waves, each with three cycles, a short high part above and a long one below, and a
+    dashed line at each one's average: the low level plus the duty times the gap. The two shares are the section's
+    example, a shape, not a reading; the averages are the shares of the gap."""
+    w, h, left, period, cycles = 600, 260, 70, 120, 3
+    body = []
+    for row, (share, label, colour) in enumerate(((0.25, "a short high part", BLUE), (0.75, "a long high part", RED))):
+        hi, lo = 40 + row * 110, 100 + row * 110
+        pts = []
+        for k in range(cycles):
+            x0 = left + k * period
+            pts += [(x0, lo), (x0, hi), (x0 + share * period, hi), (x0 + share * period, lo)]
+        pts.append((left + cycles * period, lo))
+        avg = lo - share * (lo - hi)
+        body += [
+            text(left, hi - 10, label, size=PS, anchor="start", fill=colour),
+            path(pts, colour, 1.8),
+            line(left, avg, left + cycles * period, avg, INK, 1.0, dash="4 3"),
+            text(left + cycles * period + 8, avg + 4, "average", size=PS, anchor="start", fill=MUTED),
+        ]
+    body.append(text(w / 2, h - 8, "expected: a shape, drawn, not measured; each average is the low level plus the duty times the gap", size=PS, fill=MUTED))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"meter-counts": meter_counts, "pulses-duties": pulses_duties})  # between/meter, between/pulses
 
 
 # ---- edition E, writer 2: numbers/binary, numbers/buses, numbers/program, between/to-voltage (one block) ----

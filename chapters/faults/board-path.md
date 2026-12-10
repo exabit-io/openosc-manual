@@ -6,6 +6,8 @@ the bottom edge of the board, and the mA jack's tab is joined by a track to the 
 right edge. The fuse that lies along the bottom edge has a bare wire at its left-hand clip, and that wire's upper end
 stands between the printed words COM and mAuA. The joints were first traced by eye on photographs of one board ({{ ref("inside/traced", "What can be followed on the photographs") }}). Then the 10 A jack's tab to its fuse clip, the mA jack's tab to its fuse clip and the bare wire's upper end to the COM jack's tab were read with a meter, and the table below gives the readings. The bare wire itself, from the lying fuse's left-hand clip to that upper end, was not read. The upper clip of the standing fuse was not followed past its pad on the photographs. {% if board.inside.measured.ma_fuse_to_com_ohms is not none %}By the meter it reaches the COM tab through {{ board.inside.measured.ma_fuse_to_com_ohms }}, which is more than the leads' own reading: the meter shows a path, not where it runs.{% else %}We have not read that clip to the COM tab with a meter yet.{% endif +%}
 
+{{ current_path("The meter's current path at the jack end of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", as far as it was followed on photographs and read with a second meter on ohms. It is not a schematic: it shows only what the readings and the photographs tie together.") }}
+
 {{ photo("board-points", "The jack end of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", seen from the back with the cell out. Numbers 1 to 8 are explained below the picture.") }}
 
 Mark 1 is beside the cell holder's coil spring, the cell's minus end. Marks 2, 3 and 4 are beside the tabs of the

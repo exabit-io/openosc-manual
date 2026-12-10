@@ -188,11 +188,15 @@ parts:
             sources: [wiki:Multimeter]
           - id: continuity
             title: Find a broken wire
-            brief: Continuity with the beeper on a cable or fuse. What "open" looks like on screen. The most used multimeter function in practice.
+            brief: Continuity with the beeper on a cable. What "open" looks like on screen. The most used multimeter function in practice.
             sources: [wiki:Multimeter]
             open:
               - "The resistance at which the buzzer sounds is not in the sources; the text does not give one."
               - "No source says what an open path reads in continuity. The text says OL from the overload rule; a picture of a real open loop is missing."
+          - id: continuity-tests
+            title: Testing a fuse and the leads
+            brief: "Split from Find a broken wire (job 10, length): a fuse tested out of its holder; the leads tested by touching the tips, and the small number that remains, which Relative measurement takes away."
+            sources: [wiki:Multimeter, zoyi:continuity]
           - id: which-jack
             title: Which jack, which function
             brief: One table mapping every function to its key and jacks, and the on-screen jack hint. Close with the habit of returning the red lead to V.
@@ -217,7 +221,8 @@ parts:
           - {id: resistance, title: Resistance, brief: "Ranges, lead resistance and REL to subtract it, in-circuit readings and why they mislead.", sources: [wiki:Multimeter], open: ["Where the REL reference value appears on the screen: the emulator has no REL key, so there is no picture.", "ZT-703S: the manual on page 33 prints the 25 MΩ range top as 25.00 MΩ with a 0.01 MΩ resolution, while the firmware range table uses 25.000 MΩ (25000 counts). resistance prints the manual's 25.00 MΩ with its page; specifications notes the firmware's 25.000 MΩ."]}
           - {id: continuity-diode, title: Continuity and diode test, brief: "The beeper threshold, testing a diode and an LED both ways, what the diode reading means.", sources: [wiki:Multimeter], open: ["A diode with its leads reversed shows OL, per page 27 of the ZT-706S manual (PDF page 31); there is no picture, because the emulator cannot reverse the leads.", "Beeper threshold in ohms: not in the sources.", "The Diode + Beep screen: no picture. The name and symbol are from src/ui/components/function_symbols.cpp and the catalogue."]}
           - {id: capacitance, title: Capacitance, brief: "Discharge first. Slow readings on large capacitors. Units from pF to mF.", sources: [wiki:Multimeter], open: ["How to discharge a capacitor: the manufacturer's manual says to discharge it and gives no method.", "How long a reading takes to settle: not in the sources."]}
-          - {id: current, title: Current, brief: "The meter goes in series, not across. Step by step with a battery, a resistor and an LED. The jack, the fuse, the charge counter in mAh.", sources: [wiki:Multimeter, zoyi:current], open: ["The milliamp screen and its COM+mA hint: no picture, because the emulator's F4 selects millivolts.", "The charge counter: no picture. Described from the wiki and src/measurement/dmm/charge.hpp."]}
+          - {id: current, title: Current, brief: "The meter goes in series, not across. Step by step with a battery, a resistor and an LED, the meter held in the loop by clip leads or wound jumper wire. The jack and the fuse.", sources: [wiki:Multimeter, zoyi:current], open: ["The milliamp screen and its COM+mA hint: no picture, because the emulator's F4 selects millivolts."]}
+          - {id: current-reading, title: "Reading the current, and what can go wrong", brief: "Split from Current (job 10, length): what the reading shows, its sign, DC and AC; the charge counter in mAh and Ah; what can go wrong and what to do.", sources: [wiki:Multimeter, zoyi:current], open: ["The charge counter: no picture. Described from the wiki and src/measurement/dmm/charge.hpp."]}
           - {id: temperature, title: Temperature, brief: "Thermocouple types and choosing the right one, the cold junction in one paragraph, what accuracy to expect.", sources: [wiki:Multimeter], open: ["Accuracy of the thermocouple readings: no source gives it.", "The temperature reading screen (the thermometer symbol and the °C value): no picture. The screen test draws the Measurement panel rows, not a temperature reading.", "How to identify a probe's type from its markings: not in the sources.", "Neither manufacturer's manual describes a thermocouple: the connection (COM and the V jack) and the junction setting come from the firmware only."]}
       - id: dmm-tools
         title: Getting more from a reading
@@ -456,6 +461,17 @@ parts:
           - {id: oscillator, title: "A clock from a crystal", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "7.1.6", "title": "Quartz-crystal oscillators", "page": "443"}, {"section": "13.13", "title": "Phase-locked loops", "page": "955"}]}
           - {id: counting, title: "Counting and dividing", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "10.4.2", "title": "Clocked flip-flops", "page": "734"}, {"section": "10.5.2", "title": "Counters", "page": "741"}, {"book": "mims", "title": "Sequential logic circuits", "page": "88"}]}
           - {id: try, title: "Things to try and to work out", brief: "Questions on the chapter, worked from data; the answers are in the chapter Answers.", sources: [course/examples.yml]}
+      - id: numbers
+        title: Numbers
+        brief: "Chapter text: high and low, base two, gates, holding a bit, buses, a program as numbers."
+        sources: [.team/METHOD.md]
+        sections:
+          - {id: levels, title: "High and low", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "10.1.2", "title": "Logic states", "page": "704"}, {"section": "12.1.2", "title": "Input and output characteristics", "page": "794"}, {"book": "mims", "title": "Digital integrated circuits", "page": "80"}]}
+          - {id: binary, title: "Counting with two digits", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "10.1.3", "title": "Number codes", "page": "705"}, {"book": "mims", "title": "The binary connection", "page": "81"}]}
+          - {id: logic, title: "Deciding with two levels", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "10.1.4", "title": "Gates and truth tables", "page": "708"}, {"book": "mims", "title": "Digital integrated circuits", "page": "80"}]}
+          - {id: memory, title: "Holding a bit", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "10.4.1", "title": "Devices with memory: flip-flops", "page": "728"}, {"book": "mims", "title": "Sequential logic circuits", "page": "88"}]}
+          - {id: buses, title: "Bits one after another, or side by side", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "14.6", "title": "Parallel buses and data links", "page": "1028"}, {"section": "14.7", "title": "Serial buses and data links", "page": "1032"}, {"section": "14.7.8", "title": "Asynchronous serial (RS-232, RS-485)", "page": "1038"}, {"book": "mims", "title": "The binary connection", "page": "81"}]}
+          - {id: program, title: "A program is numbers too", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "14.1", "title": "Computer architecture: CPU and data bus", "page": "990"}]}
       - id: between
         title: Between voltages and numbers
         brief: "Chapter text: sampling, codes, the meter's counts, numbers made into voltages, pulses, the limits."
@@ -463,6 +479,9 @@ parts:
         sections:
           - {id: sampling, title: "Taking a voltage at moments", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.5.1", "title": "Digitizing: aliasing, sampling rate, and sampling depth", "page": "900"}]}
           - {id: to-number, title: "A voltage becomes a number", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.1.1", "title": "The basic performance parameters", "page": "879"}, {"section": "13.5.1", "title": "Digitizing: aliasing, sampling rate, and sampling depth", "page": "900"}]}
+          - {id: meter, title: "The meter's counts", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.8", "title": "ADCs III: integrating", "page": "912"}]}
+          - {id: to-voltage, title: "A number becomes a voltage", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.2", "title": "Digital-to-analog converters", "page": "881"}]}
+          - {id: pulses, title: "Pulses as a voltage", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.2.8", "title": "PWM as digital-to-analog converter", "page": "888"}]}
           - {id: limits, title: "What steps and rates do to a reading", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.5.1", "title": "Digitizing: aliasing, sampling rate, and sampling depth", "page": "900-901"}]}
       - id: practice
         title: Practice circuits
@@ -603,7 +622,11 @@ parts:
             sources: [board:inside, board:observed, src:include/openosc/power/battery.hpp]
           - id: board
             title: Take the board out
-            brief: "For a reader who needs the display side: the six black screws in three pairs, the four terminal screws, the loose parts, the window frame's locating holes toward the jacks. Putting it back, in order, and what to check before the back goes on: every key moves, the window and both frames sit flat, the rubber cover is in, no screw is left over."
+            brief: "For a reader who needs the display side: the six black screws in three pairs, the four terminal screws, the loose parts, the window frame's locating holes toward the jacks."
+            sources: [board:inside]
+          - id: board-back
+            title: Put the board back
+            brief: "Split from Take the board out (job 10, length): where each loose part sits; putting the board back, in order; what to check before the back goes on (every key moves, the window and both frames sit flat, the rubber cover is in, no screw is left over); the checks afterwards."
             sources: [board:inside]
       - id: inside
         title: What is inside
@@ -758,6 +781,10 @@ parts:
           - id: board-parts
             title: "The fuses and a diode, on the open board"
             brief: "The fuses by ohms with the cell out, with our two readings as seen once and what matters; the diode test across the part printed SS34 as a known-good value."
+            sources: [board:inside]
+          - id: part-voltage
+            title: "The voltage across one part, with the cell in"
+            brief: "The voltage across the diode printed SS34 on the battery side, with the cell in and the instrument running, by the method of opening/live: no lead on the diode; the black lead stays on the ground point of opening/live-ground, and the voltage is the difference between two readings from the sleeved tip to that ground, the end nearer the oscilloscope sockets less the end with the printed lines. No figure is printed: nobody has made the reading, and the diode test with the cell out is a different reading. The checks are the good instrument read the same way, the two ends read in the other order, and the cell's own figure."
             sources: [board:inside]
 
   - title: Reference

@@ -240,7 +240,8 @@ def base_current(v, entry):
 def logic_level(v, entry):
     """The input level a chip is sure to read as high, or low: a share of its supply, from its sheet."""
     return {"supply": eng(entry["supply"], "V"), "share": f"{entry['share']:g}",
-            "level": eng(entry["supply"] * entry["share"], "V")}
+            "level": eng(entry["supply"] * entry["share"], "V"),
+            "supply_value": entry["supply"], "level_value": entry["supply"] * entry["share"]}
 
 
 def pullup_current(v, entry):
@@ -553,7 +554,7 @@ def alias(v, entry):
         raise SystemExit("course: alias: the alias lies outside the band in which the readout states a frequency")
     rate_fast, _ = _plan(entry, entry["fast"])
     return {"fast": eng(entry["fast"], "s"), "rate_fast": eng(rate_fast, "S/s"),
-            "time": eng(entry["slow"], "s"), "rate": eng(rate, "S/s"), "half": eng(rate / 2, "Hz"), "signal": eng(f, "Hz"),
+            "time": eng(entry["slow"], "s"), "rate": eng(rate, "S/s", 4), "half": eng(rate / 2, "Hz"), "signal": eng(f, "Hz"),  # 4 digits, so that 160 less 131.1 is the 28.9 printed
             "multiple": f"{multiple:g}", "alias": eng(shown, "Hz"), "per_cycle": f"{rate / shown:.1f}",
             "edges_below": eng(entry["lowest"] * rate, "Hz", 2), "edge_points": f"{1 / entry['lowest']:g}", "shows_up_to": eng(entry["highest"] * rate, "Hz", 2),
             "points": f"{entry['points']:g}"}
