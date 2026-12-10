@@ -192,7 +192,8 @@ def superposition_node(v, entry):
     sum. `pin` is the pin's nominal voltage and `pin_low` the lowest it may be (both given); the pin's currents
     are the most this circuit asks of it: the pin's own resistance and rating are not established, so none is
     counted. N stays below the pin while the battery is under pin * (1 + R1 / R3): `battery_limit` is that, at the
-    pin's lowest, and the kind refuses a design whose limit is under twice the battery's nominal voltage."""
+    pin's lowest, and the kind refuses a design whose limit is under twice the battery's nominal voltage; the same for a module
+    set to `module_least` or more, at its output's tolerance `module_tolerance` below the setting."""
     r1, r2, r3, vb, vp = v["R1"], v["R2"], v["R3"], v["V"], entry["pin"]
     par = lambda a, b: a * b / (a + b)
     battery = vb * par(r2, r3) / (r1 + par(r2, r3))
@@ -201,11 +202,16 @@ def superposition_node(v, entry):
     assert abs(battery + pin - both) < 1e-9 * both
     limit = entry["pin_low"] * (1 + r1 / r3)
     assert limit >= 2 * vb, "a fresh battery could lift N above the pin: current would run into it"
+    # The step-down module in the pin's place, set to `module_least` volts or more, its output at the sheet's tolerance
+    # below the setting (ds-lm2596 output_range): the same guard.
+    module = entry["module_least"] * (1 - entry["module_tolerance"]) * (1 + r1 / r3)
+    assert module >= 2 * vb, "a fresh battery could lift N above the module's output: current would run into it"
     return {"volts": eng(vb, "V"), "pin_volts": eng(vp, "V"), "r1": eng(r1, "Ω"), "ohms": eng(r2, "Ω"),
             "battery_alone": eng(battery, "V"), "pin_alone": eng(pin, "V"), "both": eng(both, "V"),
             "pin_out_alone": eng((vp - pin) / r2, "A"), "pin_out_both": eng((vp - both) / r2, "A"),
             "highest": eng(max(battery, pin, both), "V"), "pin_low": eng(entry["pin_low"], "V"),
-            "battery_limit": eng(limit, "V", 2)}
+            "battery_limit": eng(limit, "V", 2), "module_least": eng(entry["module_least"], "V", 2),
+            "module_limit": eng(module, "V", 2)}
 
 
 def sketch_time(v, entry):
