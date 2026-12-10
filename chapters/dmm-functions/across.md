@@ -34,7 +34,7 @@ The parts in one loop share the source's voltage between them, and the same curr
 
 ### The check: the drops add up
 
-Go round the loop and read each part in turn. The drops add up to the source's voltage: R1's {{ c.resistor_drop }} and the LED's {{ c.forward }} make {{ c.battery }}, which the battery reads across its own two wires. If your sum differs from the source by more than the meter's accuracy ({{ ref("reference/specifications", "Specifications") }}), a probe was not on clean metal, or a part you did not count is in the loop. Read again before you decide that a part is faulty.
+Go round the loop and read each part in turn. The drops add up to the source's voltage: R1's {{ c.resistor_drop }} and the LED's {{ c.forward }} make {{ c.battery }}, which the battery reads across its own two wires. If your sum differs from the source by more than the three allowances added together, check the set-up first: a probe was not on clean metal, or a part you did not count is in the loop. Each allowance is the accuracy figure for the range that reading was taken on, from {{ ref("reference/specifications", "Specifications") }}, which gives a percentage of the reading and a count of display steps. Allow a little more if the battery's voltage changes while you read, or if the meter's own current loads a weak source (see above). Read again before you decide that a part is faulty.
 
 ### Before the leads touch, and the limit
 

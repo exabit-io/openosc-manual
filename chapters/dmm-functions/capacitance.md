@@ -31,7 +31,7 @@ is the value the design needs, or to see whether an old electrolytic capacitor h
    {{ says("COM+V") }} at the top.
    Before you select capacitance, select DC volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}, and connect the black probe to one of the capacitor's leads first, then
-   touch the red probe to the other. If a voltage shows, the capacitor is still charged. Do not go on until the voltage reads zero.
+   touch the red probe to the other. If a voltage shows, the capacitor is still charged. Do not go on until the voltage reads close to 0 V.
    Then lift both probes off the capacitor.
 3. Press {{ key("F2") }} until the top left shows the capacitor symbol: two short parallel plates. From voltage, that
    is the fourth press of {{ key("F2") }}: resistance, continuity, diode, then capacitance. Check the three things: the unit beside
@@ -63,12 +63,11 @@ For the range label and how the meter chooses, see {{ ref("dmm-tools/ranges", "A
 
 - **The reading settles slowly or keeps moving.** Wait longer, and keep the probes still. The manufacturer's manual
   asks you to read the value once it is steady.
-- **{{ says("OL") }} on the screen.** The capacitor is larger than the top range. Check the
+- **{{ says("OL") }} on the screen.** The capacitor is larger than the range you are on. In AUTO the meter climbs by itself, and the largest range is 99.99 mF (manufacturer's manual, page 34). In MANUAL step up as in {{ ref("dmm-tools/ranges", "When the range is overloaded") }}. Check the
   leads and the capacitor's connection before you change anything else.
 - **A reading of a live circuit.** Do not measure a capacitor in a circuit that has power. Disconnect it, discharge it,
   then measure.
-- **A reading that is too low.** Another part is in parallel with the capacitor, and it changes the reading. With the circuit's supply still
-  off, lift one lead of the capacitor, then measure again.
+- **A reading that is too high, or wrong.** Another capacitor across the same two leads adds its capacitance, so the reading is too high. A leakage or semiconductor path can move the reading either way. With the circuit's supply still off, lift one lead of the capacitor, then measure again.
 
 ::: {.callout .try}
 Measure two capacitors from a kit, a small one and a larger one if you have both. Write both values with their units.

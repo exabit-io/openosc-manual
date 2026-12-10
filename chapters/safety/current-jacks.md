@@ -21,7 +21,7 @@ always stays in **COM**. What each is rated for is in
 Before you use either current jack, work out the largest current the circuit could draw, from its voltage and its
 resistance. A motor, a lamp, or a circuit with large capacitors draws more for a moment when it is switched on than
 while it runs: count that moment too. If you cannot work it out from the circuit, read the label of the device or of its
-power supply: it gives the current, or the power, and the power divided by the voltage is the current. If the current
+power supply: it gives the current, or the power. For a DC load, the power divided by the voltage is the current. For an AC load the label's power divided by the voltage can come out lower than the real current. A label gives the running current, not the surge at switch-on: for the surge, start on the **10A** jack, as set out below. If the current
 could reach the marking beside the **10A** jack{% if board.markings_seen == "instrument" %} (on the {{ board.label }} we
 photographed for this manual: {{ board.markings.a_jack }}){% else %} ({{ board.markings.a_jack }}){% endif %}, it is more
 than this jack is made to carry: measure it with an instrument made for that current, such as a clamp meter, which

@@ -34,7 +34,7 @@ push; current tells you the flow, and the flow is what drains a battery.
 4. Plug the black lead into **COM**. Plug the red lead into the jack the screen will name: **10A** for amps. For a small
    loop you may use the **mA** jack. Choose the jack from the largest current the loop could carry, including the surge when it is first connected, not from
    the first value you see. Check that number against the rating marked on the meter's mA jack, as in
-   {{ ref("safety/current-jacks", "The current jacks") }}. With a 9 V battery and a 1 kΩ resistor, the current is under 10 mA.
+   {{ ref("safety/current-jacks", "The current jacks") }}. With a 9 V battery and a 1 kΩ resistor, the current is at most about 9 mA at nominal values: 9 V across 1 kΩ, with the LED's forward drop left out, which only lowers it. A battery or a resistor above its nominal figure gives a little more, and we have no figure of our own for either. Either way it is far below the mA jack's marking, {{ board.markings.ma_jack }}.
 5. Press {{ key("F3") }}, and check the three things before the probes touch anything: the top left reads {{ says("DC") }}, the unit at the
    top right is A, and the hint reads {{ says("COM+10A") }}. DC alone is not enough: the voltage functions show it too. The current
    group at the bottom is highlighted.
