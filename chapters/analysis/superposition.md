@@ -30,10 +30,10 @@ You need the test leads, the 9 V battery, a {{ x.r1 }} resistor and two of {{ x.
 
 1. Plug the board into the power bank, not into a computer ({{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}). With the battery off, build the circuit of the figure, and put the battery's minus wire and the board's GND on the ground row. Check every wire against the figure.
 2. With both leads lifted, select DC volts, check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}, and put the black lead on the ground row first, then the red lead on the board's 5V pin, as in {{ ref("numbers/levels", "High and low") }}. Write the reading down, and lift both leads.
-3. **Both.** Clip the battery on last. Put the black lead on the ground row first, then the red lead on the row where R1 meets the battery's plus, and write down the battery's voltage. Then put the red lead on N, and write that down. Lift both leads.
-4. **The battery alone.** Clip the battery off. Move R2's free leg from the 5V pin to the ground row, clip the battery on last, and read N as in step 3. Lift both leads, and clip the battery off.
+3. **Both.** Connect the battery last. Put the black lead on the ground row first, then the red lead on the row where R1 meets the battery's plus, and write down the battery's voltage. Then put the red lead on N, and write that down. Lift both leads.
+4. **The battery alone.** Disconnect the battery. Move R2's free leg from the 5V pin to the ground row, connect the battery last, and read N as in step 3. Lift both leads, and disconnect the battery.
 5. **The pin alone.** Put R2 back on the pin. Move R1's free leg from the battery's plus to the ground row. With the battery off, read N the same way, and lift both leads.
-6. Clip the battery off, if it is not already, and only then unplug the power bank.
+6. Disconnect the battery, if it is not already, and only then unplug the power bank.
 
 **Check.** The reading of step 3 is the sum of steps 4 and 5, within the readings' accuracy and the resistors' tolerance ({{ ref("reference/specifications", "Reading an accuracy figure") }}). With a 9 V battery and a 5 V pin that sum is {{ x.battery_alone }} plus {{ x.pin_alone }}; use your readings of steps 2 and 3 for the sources, and expect the figures to move with them. If the two do not agree, check the wiring against the figure first.
 
