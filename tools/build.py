@@ -38,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import blocks  # noqa: E402
 import package  # noqa: E402
 import circuits  # noqa: E402
+import collisions  # noqa: E402
 import course  # noqa: E402
 import edition as editions  # noqa: E402
 import figures  # noqa: E402
@@ -1058,6 +1059,19 @@ class Book:
         else:
             print(f"manual: {self.board['id']}: {formulas} formula(s) set")
         path.write_text(page)
+        if self.release and not print_variant:
+            # Lettering on lettering, or on a line, in any drawing (tools/collisions.py). The fonts are beside the
+            # page by now, so the drawings are rendered as the page shows them.
+            found = collisions.check(path, [weasyprint_python(), "-m", "weasyprint"])
+            if found is None:
+                print(f"manual: {self.board['id']}: the drawings were NOT checked for colliding lettering "
+                      "(numpy, Pillow or pdftoppm is missing)")
+            elif found:
+                fail(f"{self.board['id']}: lettering collides in {len(found)} drawing(s) (python3 tools/collisions.py "
+                     f"{path} --pictures <folder> marks them):\n  " + "\n  ".join(
+                         f"drawing {number}: {caption[:100]}" for number, caption, _, _ in found[:20]))
+            else:
+                print(f"manual: {self.board['id']}: no lettering collides in the drawings")
 
     def pdf(self, page):
         label, size = PAGES[page]
