@@ -21,7 +21,9 @@ steps of its last digit.
 :::
 
 For example, on DC voltage the figure is ±(0.05%+3). On the {% if board.id == "zt706s" %}66.000{% else %}25.000{% endif %} V range, a reading of 12.000 V can
-be off by 0.05 % of 12 V, which is 0.006 V, plus 3 steps of 0.001 V: ±0.009 V in all. When you compare two
+be off by 0.05 % of 12 V, which is 0.006 V, plus 3 steps of 0.001 V: ±0.009 V in all. On resistance the figure is ±(0.2%+3) on the
+{% if board.id == "zt706s" %}6.6000{% else %}2.5000{% endif %} kΩ range: a reading of 1.0000 kΩ can be off by 0.2 % of 1 kΩ, which is 0.0020 kΩ, plus 3 steps of
+0.0001 kΩ: ±0.0023 kΩ in all. Added to the ±1 % of a 1 kΩ part, a reading can lie anywhere from about 988 Ω to 1012 Ω. When you compare two
 readings, allow for the error of each of them.
 
 ### Multimeter (manufacturer)

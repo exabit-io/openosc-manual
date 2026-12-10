@@ -29,9 +29,10 @@ code. Ours is {{ board.inside.cell.length_mm }} mm long, and its length does not
 know either whether the board has such a circuit of its own. The firmware switches the instrument off when the cell runs low, but that is a program, and it does nothing
 about a short circuit or a charger that does not stop. A protected cell of the right length is the careful choice.
 
-**The capacity.** It sets how long a charge lasts, and nothing else. Ours is printed 3400 mAh, which we have not
-measured. Any capacity will do. A capacity far above what the known makers print on cells of this size is a reason to
-choose another seller.
+**The capacity.** It sets how long a charge lasts. Ours is printed 3400 mAh, which we have not measured. The data sheet of
+a cell also gives the highest current to charge it with, and we do not know what our charger gives: we have not measured
+it, and have not found the resistor that sets it. Compare the two figures when you can. A capacity far above what the
+known makers print on cells of this size is a reason to choose another seller.
 
 **The seller.** Buy from a seller that names the maker of the cell and has its data sheet. The charge voltage, the
 protection and the true capacity are in it.
@@ -47,7 +48,11 @@ versions and gives each a nominal charge voltage: {{ charger.wiki_part }}, {{ ch
 {{ charger.wiki_other_charge_voltage }} requires a charger with a matching regulation voltage, that the fitted part is to
 be confirmed on your board, and how the one part is changed for the other, which is soldering work.
 
-The marking on ours ends in B, like the first of the two.{% if board.inside.cell.full_charge_v %} We measured the cell straight after a full charge: {{ board.inside.cell.full_charge_v }}.{% else %} We have not yet
+The marking on ours ends in B, like the first of the two. Micro One's sheet for the part ("ME4086", version V03,
+a distributor's copy reached through the wiki's link, read on 10 December 2026) gives the B version 4.35 V, within
+4.307 V to 4.393 V (pages 3 and 6). So the marking 4086B, if it is that ME4086B, means
+the {{ charger.wiki_charge_voltage }} kind. We have not confirmed that it is, and no reading of ours shows a
+{{ charger.wiki_other_charge_voltage }} part.{% if board.inside.cell.full_charge_v %} We measured the cell straight after a full charge: {{ board.inside.cell.full_charge_v }}.{% else %} We have not yet
 measured what our board charges its cell to. The cell that came in it gives only its nominal voltage on the sleeve, so
 we do not know its charge voltage either.{% endif +%}
 
@@ -63,24 +68,28 @@ the first full charge of a new cell.
    you connect it.
 5. Hold the black lead on the flat end of the cell first, then the red lead on the flat top of the button. Keep both
    tips away from the rim around the button: the rim is the minus side.
-6. Read the voltage. A cell that was charged to {{ charger.wiki_other_charge_voltage }} reads a little under that. We take a
-   reading above {{ board.inside.cell.charger_kind_threshold }} to mean the {{ charger.wiki_charge_voltage }} kind.
+6. Read the voltage. We take a reading above {{ board.inside.cell.charger_kind_threshold }} to mean the
+   {{ charger.wiki_charge_voltage }} kind: that line is ours, between the two versions' ranges in the sheet (page 6). A reading
+   at or below it does not show a {{ charger.wiki_other_charge_voltage }} charger: the sheet has the charger's status line high on a
+   temperature fault and in sleep as well as at the end of a charge (page 12, Table 1), so the charge may have ended early,
+   and a cell that rested or carried a load reads lower.
 
 Without a second meter, the instrument's own **Volts** display gives a first idea, read just after you take the cable
 out ({{ ref("safety/battery", "Reading the indicator") }}). It is an estimate, not a measurement.
 
-**If your charger is the {{ charger.wiki_other_charge_voltage }} kind**, choose a cell whose data sheet gives that charge voltage. It is the
-usual one for this kind of cell.
+**If your charger is known to be the {{ charger.wiki_other_charge_voltage }} kind**, choose a cell whose data sheet gives that
+charge voltage. It is the usual one for this kind of cell. We cannot say that ours is, as above.
 
 **If it is the {{ charger.wiki_charge_voltage }} kind**, a cell made for {{ charger.wiki_other_charge_voltage }} would be charged above its rating at every
 charge. That wears it out quickly, and overcharging is one of the things that make a lithium cell swell, leak or catch
-fire. The indicator does not help here: it shows charging until the charger itself says full, and a charger of this
+fire. The indicator does not help here: it shows charging until the charger's status line goes high, and a charger of this
 kind ends its charge at its own voltage. There are three ways out:
 
-- Fit a cell whose data sheet allows {{ charger.wiki_charge_voltage }}.
+- Fit a cell whose data sheet allows {{ charger.wiki_charge_voltage }} and the charger part's tolerance on it, up to 4.393 V (page 6
+  of its sheet).
 - Charge the cell outside the instrument, in a charger made for {{ charger.wiki_other_charge_voltage }} cells. This needs no soldering.
 - Change the charger part, as {{ ref("mods/charger", "A charger that stops at 4.2 V") }} describes. That is soldering work on a small part.
 
 In the instrument nothing shows when to stop before the charger's own end. While the cable is in, the battery display reads {{ says("CHG") }} in
-Volts and in Percent, and the icon shows no bars, until the charger itself says full. So until one of the three is
+Volts and in Percent, and the icon shows no bars, until the charger's status line goes high. So until one of the three is
 done, charge a {{ charger.wiki_other_charge_voltage }} cell outside the instrument.

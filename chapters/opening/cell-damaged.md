@@ -55,9 +55,11 @@ Work outdoors or at an open window, on a surface that does not burn.
 ### Before the new cell goes in
 
 Something damaged the cell: a charger that charges too high, a long time left empty, heat, a hard knock, or age.
-The charger is the one you can check. Before the new cell is charged, read the marking on the charger part: the wiki
-lists two versions of it, with different charge voltages, and the marking tells them apart (ours ends in B, like the
-version for the higher voltage)
-({{ ref("opening/cell-choice", "What our charger part is") }}). Stay with the instrument during the first full charge,
-so that you notice at once if the cell gets hot, and then measure what it was charged to:
-{{ ref("opening/cell-choice", "Measure what your charger does") }}.
+The charger is the one you can check, but only in part. Before the new cell is charged in the instrument, its data sheet
+has to give a charge voltage that suits the charger. The wiki lists two versions of the charger part, with different charge
+voltages, and the marking on ours ends in B, like the version for the higher voltage, 4.35 V. We have not confirmed that it
+is that part, and no reading of ours shows the other one ({{ ref("opening/cell-choice", "What our charger part is") }}). A
+cell made for 4.20 V is charged outside the instrument, and so is any cell whose data sheet you cannot match to the
+charger: {{ ref("opening/cell-choice", "Measure what your charger does") }} gives the three ways out. Stay with the
+instrument during the first full charge, so that you notice at once if the cell gets hot. What the cell was charged to,
+measured afterwards, is a later check and not the first one.

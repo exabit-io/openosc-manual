@@ -2,7 +2,7 @@
 A battery is the best first thing to measure, and you
 already know roughly what the answer should be.
 
-**You need:** the {{ board.label }}, the red and the black test lead, and any small battery (AA, AAA
+**You need:** the {{ board.label }}, the red and the black test lead, and any small battery (an alkaline AA or AAA,
 or a 9 V block).
 
 1. Switch the instrument on. If the screen shows a grid with waveforms, you are looking at the
@@ -19,7 +19,8 @@ or a 9 V block).
 
 {{ shot("dmm-vdc", "The multimeter measuring DC volts. Your reading will be your battery's voltage.") }}
 
-A fresh alkaline AA or AAA battery reads a little over 1.5 V. A reading with nothing
+A fresh alkaline AA or AAA battery reads a little over 1.5 V; another kind of cell, a rechargeable one for example, reads
+differently. A reading with nothing
 connected does not show how much charge is left under load. A 9 V block reads a little over 9 V when new.
 
 ::: {.callout .try}

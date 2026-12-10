@@ -92,10 +92,12 @@ replace it with the same model of 18650 lithium battery (page 30), and names no 
 
 The data sheet of a cell gives the voltage it may be charged to, and the instrument's charger must not charge higher
 than that. We do not know what the charger of a {{ board.label }} charges to; the OpenOSC wiki's page "Mod Battery
-Charger" names charger parts for 4.20 V and for 4.35 V. A cell whose data sheet allows 4.35 V is not overcharged by
-either. If you want a cell made for 4.20 V, find out first what your charger does: charge the old battery until the
+Charger" names charger parts for 4.20 V and for 4.35 V. A cell whose data sheet allows up to 4.393 V is not charged above its
+rating by either part: that is the top of the 4.35 V part's range at 25 °C (the charger part's sheet, Micro One's "ME4086", version V03, page 6). If you want a cell made for 4.20 V, find out first what your charger does: charge the old battery until the
 instrument no longer shows charging, then go through steps 1 to 3 at once, and measure the old battery with a meter
-set to DC volts as soon as it is out. We take a reading above 4.25 V to mean that the charger is the 4.35 V kind.
+set to DC volts as soon as it is out. We take a reading above 4.25 V to mean that the charger is the 4.35 V kind. A reading at or below it does not show the 4.20 V
+kind: the charge may have ended early, or the cell may have rested. Until you know, charge a cell made for 4.20 V outside the
+instrument.
 
 1. Switch the instrument off and remove the USB cable, the test leads, the probes and the generator leads.
 2. Open the back as for a fuse ({{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}).

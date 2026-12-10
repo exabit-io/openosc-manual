@@ -79,8 +79,8 @@ With the back closed and the screws in:
    ({{ ref("tour/power", "Switching on and off") }}).
 2. If it does not switch on, do not connect the USB cable yet. Open the back in the order of the steps above and check
    which way round the cell lies. If it lies the right way round, close the back again: a new cell may simply be empty.
-   You checked its charge voltage against your charger before you fitted it (step 1 of "Fit the cell"), so connect the
-   USB cable, charge it, and switch on again.
+   You checked its data sheet's charge voltage against your charger before you fitted it (step 1 of "Fit the cell"). If it
+   suits the charger, connect the USB cable, charge it and switch on again; if not, charge it outside the instrument.
 3. If it does switch on, connect the USB cable, and check that the indicator shows charging
    ({{ ref("safety/battery", "Battery and charging") }}).
 4. After the first full charge, measure what the cell was charged to, once:

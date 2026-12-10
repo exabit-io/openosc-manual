@@ -4,23 +4,23 @@ An instrument is trusted when it has agreed with something you already know. Thi
 
 **When would I use it.** The first time you use it; after a repair; whenever a reading looks strange; and before a calibration ({{ ref("calibration/when", "When to calibrate") }}), because a calibration treats its source as the truth.
 
-**You need:** the {{ board.label }}, two probes, the test leads, a fresh AA or AAA battery, and a 1 kΩ and a 10 kΩ resistor from {{ ref("bench/kit", "What to buy") }}.
+**You need:** the {{ board.label }}, two probes, the test leads, a fresh alkaline AA or AAA battery, and a 1 kΩ and a 10 kΩ resistor from {{ ref("bench/kit", "What to buy") }}.
 
 ::: {.callout .jargon}
-**Tolerance** is how far a part may be from the value printed on it. A 1 % resistor marked 1 kΩ is anything from 990 Ω to 1010 Ω, and a reading agrees with it when it falls in that band.
+**Tolerance** is how far a part may be from the value printed on it. A 1 % resistor marked 1 kΩ is anything from 990 Ω to 1010 Ω. The meter adds its own allowance of ±(0.2 % of the reading + 3 steps of its last digit) ({{ ref("reference/specifications", "Reading an accuracy figure") }}). So the 1 kΩ resistor reads normally from about 988 Ω to 1012 Ω, and a 1 % 10 kΩ one from about 9877 Ω to 10123 Ω.
 :::
 
 ### 1. The meter on a fresh battery
 
 1. Read the battery as {{ ref("dmm-first/battery", "Measure a battery") }} says.
-2. It should read a little over 1.5 V, and that is as exact as we can say. A reading far from that is a setup fault. Check the function and the jack before the leads touch, as {{ ref("dmm-first/battery", "Measure a battery") }} says: a red lead in a current jack across a battery is a short through the fuse.
+2. It should read a little over 1.5 V, and that is as exact as we can say. A reading far from that is a setup fault, if the battery is a fresh alkaline one: another kind of cell reads differently, and this check does not apply to it. Check the function and the jack before the leads touch, as {{ ref("dmm-first/battery", "Measure a battery") }} says: a red lead in a current jack across a battery is a short through the fuse.
 
 {% if board.observed is defined %}We have not read a fresh battery with the instrument's own meter.{% else %}We have read none on a {{ board.label }}.{% endif +%}
 
 ### 2. The meter on a resistor
 
 1. Measure the 1 kΩ and the 10 kΩ resistor as {{ ref("dmm-first/resistor", "Measure a resistor") }} says. Lay each resistor on the bench, so that no hand holds it, and touch the probes to its two metal ends, one after the other: fingers on the ends add a path of their own and pull a large value down.
-2. A reading within a hundredth of the marked value is normal for these resistors. A reading far outside it is a setup fault again, or a poor contact.
+2. A reading inside the band above is normal for these resistors. A reading far outside it is a setup fault again, or a poor contact. This is a check for gross faults: it does not show that the meter is accurate, because a kit resistor is not a standard.
 
 {% if board.observed is defined %}We have not measured a resistor with the instrument's own meter.{% else %}We have read none on a {{ board.label }}.{% endif +%}
 
@@ -48,7 +48,7 @@ The height of the reference is not a check: {% if board.id == "zt703s" %}the fir
 
 ### 4. One channel against the other on one point
 
-Put the probe of channel 1 and the probe of channel 2 on the same point, the reference or a battery, with both ground clips on the same ground. Set both channels to the same volts per division, the same ratio and DC coupling. The two traces should lie on one line, with the same height and the same shape. If one is higher, the channels' gains differ, and {{ ref("calibration/how", "Running the calibrations") }} has the match of the two channels. We have not measured how close two good channels lie, and we have not compared our own two on one point.
+Put the probe of channel 1 and the probe of channel 2 on the same point, with both ground clips on the same ground. Use the 1 kHz reference or a generator square: it has two levels, and a battery has one, which cannot show a difference of gain. Set both channels to the same volts per division, the same ratio and DC coupling, and put the two zero markers (the numbers 1 and 2 at the left edge) at one height. Read the height of the wave on each channel, from the Vpp readouts or with the cursors. Equal heights say the gains agree. A trace that sits higher with the same height is a difference of zero or position: ground both tips, read them, and run Hardware zero if they are off the zero line ({{ ref("calibration/how#hardware-zero", "Running the calibrations, Hardware zero") }}). Heights that differ say that the gains differ, or the probes do: swap the probes, and if the difference stays with the channel, {{ ref("calibration/how", "Running the calibrations") }} has the match of the two channels. We have not measured how close two good channels lie, and we have not compared our own two on one point.
 
 ### 5. The meter against the oscilloscope on one battery
 

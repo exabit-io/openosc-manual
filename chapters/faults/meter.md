@@ -39,6 +39,6 @@ Connect both meters to the same source, and read each function on both.
 
 1. For DC volts, use a battery you have, such as a 1.5 V cell or a 9 V battery. Measure it with the good meter and with this meter, one after the other. Both should agree.
 2. For frequency, switch on the good instrument's 1 kHz reference ({{ ref("settings/device/power/generator-reference", "1 kHz reference") }}): it is on that instrument's signal terminal while its oscilloscope is the instrument in use. Read it on this meter's frequency function. It should read close to 1 kHz, the firmware's figure.
-3. For ohms, use one resistor whose marked value you can read. Measure it with both meters. Both should read within its tolerance: the percentage printed on it, either side of the marked value.
+3. For ohms, use one resistor whose marked value you can read. Measure it with both meters. Both should read within its tolerance plus the meter's own allowance, about 1.2 % in all for a 1 % resistor ({{ ref("calibration/check", "Check the instrument against what you know") }}).
 
 The good meter's reading is the known-good value for each row. If this meter disagrees with it, and the good meter agrees with what you expect, this meter's function is the suspect. We have not measured how far two good meters differ, so we cannot say how large a difference is too large. Compare the two readings by eye, on the same range.

@@ -103,7 +103,7 @@ the voltage on the tip do not agree.
 
 ### Match the two channels
 
-{{ place("match") }}Match to other channel corrects the gain of one channel so that it reads the same as the other one.
+{{ place("match") }}Match to other channel corrects the gain of one channel so that it reads the same as the other one. It does not check either channel against a known voltage; for that, use {{ ref("calibration/how#gain", "Gain") }}.
 
 1. Use one steady square wave. {% if board.id == "zt703s" %}The oscilloscope's probe
    calibration output is one.{% else %}The probe calibration square wave has been seen at the GEN port of a

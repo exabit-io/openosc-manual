@@ -13,8 +13,9 @@ That bus uses four of the processor's leads, and their numbers in ST's table for
 - {{ pin.name }}, lead {{ pin.lead }}: {{ pin.used_for }}.
 {% endfor +%}
 
-The firmware does not say which of PE2, PE5 and PE6 carries the clock, which the data out and which the data in. PE4 is
-the select line, which the firmware sets itself: high at start, low during a transfer, high after. Lead 1 and the rest of
+The firmware names none of them, but the setting it chooses (alternate function 5) fixes which of PE2, PE5 and PE6 carries
+the clock, which the data in and which the data out: ST's table gives them (DS13196 Rev 7, Table 12, page 57). PE4 is the chip select, which the firmware sets itself, by software: high at start, low during
+a transfer, high after. Lead 1 and the rest of
 the processor's leads are found by the marks in {{ ref("inside/lead1", "Find lead 1 of the processor") }}, and
 {{ ref("inside/leads", "The processor's leads") }} gives the others.
 
@@ -22,7 +23,7 @@ the processor's leads are found by the marks in {{ ref("inside/lead1", "Find lea
 
 
 A reader can find the chip by continuity, with the cell out and the instrument switched off. Set the second meter to
-ohms, and check the continuity from each of those four leads to each lead of an eight-lead part on the board. A part
+ohms, and check the continuity from each of those four leads to each lead of a part on the board. A part
 whose leads join those four processor leads is the chip, or the candidate for it. That is the method. We have not done
 it, and we have not measured any of these connections. Check the meter and its leads first on a pair you know is joined: the two clips of an intact fuse, as
 {{ ref("faults/board-parts", "The fuses and a diode, on the open board") }} describes. A reading of next to nothing there shows that the meter, its
