@@ -69,7 +69,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
 
 Three points show a peak. A Bode plot measures many frequencies in turn and draws the whole curve.
 
-1. Leave the circuit as it is and run the analyzer, as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The peak is
+1. Leave the circuit as it is and run the analyzer, as in {{ ref("scope-bode/run", "Running a sweep") }}. The peak is
    narrow, so set {{ says("Points/decade") }} to its largest choice, and Start and Stop close around the peak, for example
    {{ c.sweep_start }} and {{ c.sweep_stop }}. Use {{ c.sweep_wide }} as the stop if the two 3 dB points are not both inside. With few points the two 3 dB
    points are found less exactly.
