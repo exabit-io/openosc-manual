@@ -2156,26 +2156,37 @@ def slow_rc_trace(ex):
 
 def rc_step_charge(ex):
     """practice/rc-step: channel 2, the capacitor charging through R1 after the square's step, with one time constant
-    (63 %) and the rise from a tenth to nine tenths of its height marked. The heights are shares of the square's own
-    height, since the generator's level differs from board to board."""
+    (63 %) marked, and the rise from a tenth to nine tenths of its height: a short dashed line from the axis to each
+    crossing, a mark dropped from each crossing to the time axis, and a bracket between the two marks labelled with the
+    rise (2.2 tau, the rc_facts' rise). The heights are shares of the square's own height, since the generator's level
+    differs from board to board."""
     import circuits as cs
     v = _values("rc-step")
     tau = v["R1"] * v["C1"]
     span = 5 * tau
-    w, h, left, pt, pw, ph = 600, 320, 84, 30, 490, 220
-    body = _yaxis(left, pt, ph, 0, 1.1, [(0, _pct(0)), (1, _pct(1))])
-    body.append(path([(left + pw * k / 600, pt + ph * (1 - (1 - math.exp(-span * k / 600 / tau)) / 1.1)) for k in range(601)], RED, 2.2))
-    x1, y1 = left + pw * tau / span, pt + ph * (1 - (1 - math.exp(-1)) / 1.1)
-    ta, tb = -tau * math.log(0.9), -tau * math.log(0.1)
-    xa, xb = left + pw * ta / span, left + pw * tb / span
-    body += [line(x1, pt, x1, pt + ph, MUTED, 1, "4 3"), line(left, y1, x1, y1, MUTED, 1, "4 3"),
-             text(x1 + 10, y1 + 16, "one time constant: " + _pct(1 - math.exp(-1)), size=PS, anchor="start", fill=MUTED)]
-    for x, label in ((xa, "a tenth"), (xb, "nine tenths")):
-        y = pt + ph * (1 - (1 - math.exp(-(x - left) * span / (pw * tau))) / 1.1)
-        body += [line(x, pt + ph, x, pt + ph - 0, MUTED, 1, "2 3"), text(x + 14 if label == "a tenth" else x + 8, y + 12 if label == "a tenth" else y + 22, label, size=PS, anchor="start", fill=MUTED)]
+    w, h, left, pt, pw, ph = 600, 340, 84, 30, 490, 220
+    vmax = 1.1
+    Y = lambda share: pt + ph * (1 - share / vmax)
+    X = lambda t: left + pw * t / span
+    body = _yaxis(left, pt, ph, 0, vmax, [(0, _pct(0)), (1, _pct(1))])
+    body.append(path([(left + pw * k / 600, Y(1 - math.exp(-span * k / 600 / tau))) for k in range(601)], RED, 2.2))
+    # one time constant: 63 %
+    share63, x1 = 1 - math.exp(-1), X(tau)
+    body += [line(left, Y(share63), x1, Y(share63), MUTED, 1, "4 3"), line(x1, pt, x1, pt + ph, MUTED, 1, "4 3"),
+             text(x1 + 10, Y(share63) + 16, "one time constant: " + _pct(share63), size=PS, anchor="start", fill=MUTED)]
+    # the rise: where the charge reaches a tenth and nine tenths, a mark from each down to the time axis
+    xa, xb = X(-tau * math.log(0.9)), X(-tau * math.log(0.1))
+    for share, x_mark in ((0.1, xa), (0.9, xb)):
+        body += [line(left, Y(share), x_mark, Y(share), MUTED, 1, "2 3"), line(x_mark, Y(share), x_mark, pt + ph, MUTED, 1, "2 3")]
+    body += [text(xa + 8, pt + ph - 8, "a tenth", size=PS, anchor="start", fill=MUTED),
+             text(left + 8, Y(0.9) - 8, "nine tenths", size=PS, anchor="start", fill=MUTED)]
+    # the bracket between the two marks, under the time axis, labelled with the rise (2.2 tau)
+    by = pt + ph + 34
+    body += [line(xa, by, xb, by, INK, 1), line(xa, by - 6, xa, by, INK, 1), line(xb, by - 6, xb, by, INK, 1),
+             text((xa + xb) / 2, by + 16, "rise, " + eng(2.2 * tau, "s", 2), size=PS)]
     body += _xaxis(left, pt + ph, pw, span, [(k * tau, eng(k * tau, "s")) for k in range(6)])
-    body += [text(left + pw / 2, pt + ph + 44, "time after the step", size=PS),
-             text(w / 2, h - 10, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
+    body += [text(left + pw / 2, pt + ph + 68, "time after the step", size=PS),
+             text(w / 2, h - 8, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
     return frame(w, h, body)
 
 
