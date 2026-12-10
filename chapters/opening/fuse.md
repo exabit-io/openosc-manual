@@ -68,7 +68,7 @@ The instrument stays off, and nothing is connected to it, until the back is on a
 ### Afterwards
 
 With the back closed and the screws in, check the jack you worked on with the walk-through in
-{{ ref("dmm-functions/current", "Current") }}: a small circuit of a 9 V battery, a resistor and an LED. Build it and follow
+{{ ref("dmm-functions/current", "Current") }}: a small circuit of a 9 V battery or six AA or AAA cells in series, a resistor and an LED. Build it and follow
 its steps from the first, with the red lead in the jack you worked on, and read the current. If there is no
 reading, look at the list "What can go wrong" on that page, and then at the fuse again: is it the one you meant to
 change, and does it sit in both clips?

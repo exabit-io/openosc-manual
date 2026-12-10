@@ -1,10 +1,10 @@
-{#! sources: wiki:Multimeter; src:include/openosc/measurement/dmm/terminals.hpp; src:src/application/instruments/meter_keys.cpp; zoyi:current (ZT-706S manual, PDF pp29-30; ZT-703S manual, PDF pp29-30); screenshot safety-current-a !#}
+{#! sources: wiki:Multimeter; src:include/openosc/measurement/dmm/terminals.hpp; src:src/application/instruments/meter_keys.cpp; zoyi:current (ZT-706S manual, PDF pp29-30; ZT-703S manual, PDF pp29-30); screenshot safety-current-a; this manual: bench/supply (the battery of either kind: six AA or AAA cells in series in holders, or a 9 V block) !#}
 **Current** is the flow of electricity through a circuit, measured in amps (A) or, for small currents, in
 milliamps (mA). A thousand milliamps make one amp. To measure current you do not touch the probes across a part,
 as you do for voltage. You put the meter **in series**: the current must go through the meter, the way water in a
 pipe must go through a meter on the pipe.
 
-**You need:** the {{ board.label }}, the red and the black test lead, a 9 V battery, a 1 kΩ resistor, and an LED. The
+**You need:** the {{ board.label }}, the red and the black test lead, a 9 V battery, or six AA or AAA cells in series ({{ ref("bench/supply", "Power for a circuit") }}), a 1 kΩ resistor, and an LED. The
 circuit is a loop: the battery, the resistor and the LED, joined in one line.
 
 ::: {.callout .safety}
@@ -34,7 +34,7 @@ push; current tells you the flow, and the flow is what drains a battery.
 4. Plug the black lead into **COM**. Plug the red lead into the jack the screen will name: **10A** for amps. For a small
    loop you may use the **mA** jack. Choose the jack from the largest current the loop could carry, including the surge when it is first connected, not from
    the first value you see. Check that number against the rating marked on the meter's mA jack, as in
-   {{ ref("safety/current-jacks", "The current jacks") }}. With a 9 V battery and a 1 kΩ resistor, the current is at most about 9 mA at nominal values: 9 V across 1 kΩ, with the LED's forward drop left out, which only lowers it. A battery or a resistor above its nominal figure gives a little more, and we have no figure of our own for either. Either way it is far below the mA jack's marking, {{ board.markings.ma_jack }}.
+   {{ ref("safety/current-jacks", "The current jacks") }}. With either kind of 9 V battery and a 1 kΩ resistor, the current is at most about 9 mA at nominal values: 9 V across 1 kΩ, with the LED's forward drop left out, which only lowers it. A battery or a resistor above its nominal figure gives a little more, and we have no figure of our own for either. Either way it is far below the mA jack's marking, {{ board.markings.ma_jack }}.
 5. Press {{ key("F3") }}, and check the three things before the probes touch anything: the top left reads {{ says("DC") }}, the unit at the
    top right is A, and the hint reads {{ says("COM+10A") }}. DC alone is not enough: the voltage functions show it too. The current
    group at the bottom is highlighted.
@@ -64,8 +64,8 @@ What the reading shows, the charge counter and what to do when something goes wr
 {{ ref("dmm-functions/current-reading", "Reading the current, and what can go wrong") }}.
 
 ::: {.callout .try}
-Make the loop with a 9 V battery, a 1 kΩ resistor and an LED. Measure the current in the loop. Then take the battery's
-clip off, change the resistor for a larger one, clip the battery on again, measure again, and compare the two readings. A larger resistor should let less current flow.
+Make the loop with a 9 V battery or six AA or AAA cells in series, a 1 kΩ resistor and an LED. Measure the current in the
+loop. Then disconnect the battery, change the resistor for a larger one, connect the battery again, measure again, and compare the two readings. A larger resistor should let less current flow.
 :::
 
 For the connections that make up a measurement, see {{ ref("dmm-first/which-jack", "Which jack, which function") }}.

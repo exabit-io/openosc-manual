@@ -45,8 +45,8 @@ apart. With the back closed and the screws in, check the instrument before you r
 2. Measure a battery you know, as in {{ ref("dmm-first/battery", "Measure a battery") }}.
 3. Touch the two test leads together on the continuity function, as in
    {{ ref("dmm-first/continuity", "Find a broken wire") }}.
-4. Check each current jack with the walk-through in {{ ref("dmm-functions/current", "Current") }}: a 9 V battery, a
-   resistor and an LED.
+4. Check each current jack with the walk-through in {{ ref("dmm-functions/current", "Current") }}: a 9 V battery or six
+   AA or AAA cells in series, a resistor and an LED.
 
 If a reading is missing, or jumps when you move a lead in its jack, its readings cannot be relied on until that is put
 right. Open it again in the order of {{ ref("opening/board", "Take the board out") }} and look at the {{ case.terminal_screws }} terminal screws, each tight
