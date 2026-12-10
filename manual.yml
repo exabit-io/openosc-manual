@@ -619,7 +619,7 @@ parts:
             sources: [board:inside]
           - id: part-voltage
             title: "The voltage across one part, with the cell in"
-            brief: "The voltage across the diode printed SS34 on the battery side, with the cell in and the instrument running, by the method of opening/live: the second instrument's black lead clipped on the stripe end, the red lead as one sleeved tip on the other end. No figure is printed, because the diode test with the cell out is a different reading. The checks are the good instrument on the same two ends, the sign on a swap of clip and tip, and the cell's own figure."
+            brief: "The voltage across the diode printed SS34 on the battery side, with the cell in and the instrument running, by the method of opening/live: no lead on the diode; the black lead stays on the ground point of opening/live-ground, and the voltage is the difference between two readings from the sleeved tip to that ground, the end nearer the oscilloscope sockets less the end with the printed lines. No figure is printed: nobody has made the reading, and the diode test with the cell out is a different reading. The checks are the good instrument read the same way, the two ends read in the other order, and the cell's own figure."
             sources: [board:inside]
 
   - title: Reference
