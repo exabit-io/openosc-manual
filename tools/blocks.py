@@ -31,7 +31,7 @@ built"; the ADC is named in a comment and in the wiki and was not seen; a block 
 does (the front end, the generator module, the power hold, the control word) has a dashed outline.
 
 Like tools/front.py this writes the SVG into the page itself ({{ blocks("caption") }}), where it takes the page's
-typeface. The caption may say {files}: it is replaced by the source files the drawing rests on.
+typeface. A caption names the kind of source in words, never its files (the project lead's rule): the files are in the section's sources line, and `source_files` lists them for a reader of this tool.
 """
 import html
 from pathlib import Path
