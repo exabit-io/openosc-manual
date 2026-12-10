@@ -3,7 +3,11 @@
 
 A wire is a conductor, a metal thread that carries current from one point to another. Its insulation, a plastic or rubber sheath, keeps the current on its way. A cable is several wires in one sheath. A connector joins wires to a circuit or to another wire, and parts them again.
 
-A wire is never perfect. Its resistance is set by its material, its length and its cross-section (physics: R = ρL/A). A short, thick wire has very little resistance, but not none. That small resistance is what the test leads add to every reading, and what the resistance function takes away with REL: see {{ ref("dmm-functions/resistance", "Resistance") }}.
+A wire is never perfect. Its resistance is set by its material, its length and its cross-section. Physics writes it as:
+
+$$R = \frac{\rho L}{A}$$
+
+A short, thick wire has very little resistance, but not none. That small resistance is what the test leads add to every reading, and what the resistance function takes away with REL: see {{ ref("dmm-functions/resistance", "Resistance") }}.
 
 ### What it looks like
 

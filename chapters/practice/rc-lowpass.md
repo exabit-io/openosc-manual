@@ -36,7 +36,9 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 Look at channel 1 first, before you compare anything: it shows what the generator really gives. Its
 level depends on the generator's settings.{% if board.observed is defined and board.observed.generator_sine is defined %} One ZT-706S set to a sine of {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on another instrument; the amplitude on the screen is the module's nominal figure ({{ ref("generator/level-module", "Output level") }}), so use channel 1's own reading below.{% endif +%}
 
-The cutoff frequency of these two parts is 1 ÷ (2π × R × C), which is {{ c.cutoff }}.
+The cutoff frequency of these two parts is:
+
+$$f = \frac{1}{2\pi R_1 C_1} = {{ c.cutoff | tex }}$$
 
 1. Set the generator to a sine wave of {{ c.tenth }}, as in
    {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on.
@@ -65,7 +67,7 @@ ceramic capacitor can be {{ tc.tolerance }} away from the value printed on it, a
 Three frequencies give three points. The Bode plot measures many frequencies one after the other and
 draws the whole curve.
 
-1. Leave the circuit as it is and run the analyzer as in {{ ref("scope-bode/run", "Run a Bode plot") }}.
+1. Leave the circuit as it is and run the analyzer as in {{ ref("scope-bode/run", "Running a sweep") }}.
 2. Read the curve from left to right, as in {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}. It runs
    level, bends, and then falls steadily.
 3. Find the frequency where the curve has fallen by 3 dB from its level part. That is the cutoff: about

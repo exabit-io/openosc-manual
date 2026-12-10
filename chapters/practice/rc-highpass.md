@@ -36,7 +36,11 @@ The generator's level over R1 is {{ g.current }} for each volt of it.
 
 ### Measure it at three frequencies
 
-The cutoff frequency of these two parts is 1 ÷ (2π × R × C), which is {{ c.cutoff }}. Below it, the
+The cutoff frequency of these two parts is:
+
+$$f = \frac{1}{2\pi R_1 C_1} = {{ c.cutoff | tex }}$$
+
+Below it, the
 filter holds the signal back. Above it, the signal passes.
 
 1. Set the generator to a sine wave of {{ c.tenth }}, as in
@@ -58,7 +62,7 @@ filter holds the signal back. Above it, the signal passes.
 ### Measure it in one sweep
 
 1. Run the analyzer, as in
-   {{ ref("scope-bode/run", "Run a Bode plot") }}.
+   {{ ref("scope-bode/run", "Running a sweep") }}.
 2. Read the curve from left to right. It starts low, rises past the cutoff and stays level. Points marked
    {{ says("low CH2") }} at the left are what the curve should show.
 
