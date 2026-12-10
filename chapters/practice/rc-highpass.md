@@ -47,7 +47,7 @@ filter holds the signal back. Above it, the signal passes.
    {% if board.id == "zt703s" %}The ZT-703S makes its wave from a level profile, and the manufacturer gives no
    voltage for it. Use Dedicated, not Low, which gives less swing. See
    {{ ref("generator/level-dac", "Output level") }}. On the ZT-703S we have no voltage to compare channel 1 with, so keep what it shows here for step 4.
-   {% else %}The ZT-706S amplitude is set in volts, and it is nominal. If channel 2 stays small, set it higher. One ZT-706S set to {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} on another instrument; the amplitude on the screen is the module's nominal figure ({{ ref("generator/level-module", "Output level") }}), so use channel 1's own reading below.
+   {% else %}The ZT-706S amplitude is set in volts, and it is nominal. If channel 2 stays small, set it higher. One ZT-706S set to a sine of {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on another instrument; the amplitude on the screen is the module's nominal figure ({{ ref("generator/level-module", "Output level") }}), so use channel 1's own reading below.
    See {{ ref("generator/level-module", "Output level") }}.
    {% endif %}
 4. Compare the two traces. At {{ c.tenth }}, channel 2 is about {{ c.share_tenth }} as high as channel 1.
@@ -138,7 +138,7 @@ last, and press {{ key("MODE") }} to go back to the scope. The steps are in {{ r
 
 ::: {.callout .try}
 Set the generator to a square wave of {{ c.ten_times }}, and look at channel 2 against channel 1. The edges
-stay sharp, and the flat tops slope a little toward zero. If your picture differs, check the generator's setting and the probe's ratio first.
+stay sharp, and the flat tops slope toward zero, each falling by about {{ c.droop }} of the step between one edge and the next, at a duty of 50 %. If your picture differs, check the generator's setting and the probe's ratio first.
 :::
 
 {{ figure("rc-highpass-try", "An expected trace of the square through the filter at the try setting: the edges sharp, and the flat tops sloping a little toward zero. Drawn, not captured.") }}

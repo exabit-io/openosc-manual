@@ -34,7 +34,7 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 ### Measure it at three frequencies
 
 Look at channel 1 first, before you compare anything: it shows what the generator really gives. Its
-level depends on the generator's settings.{% if board.observed is defined and board.observed.generator_sine is defined %} One ZT-706S set to {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} on another instrument; the amplitude on the screen is the module's nominal figure ({{ ref("generator/level-module", "Output level") }}), so use channel 1's own reading below.{% endif %}
+level depends on the generator's settings.{% if board.observed is defined and board.observed.generator_sine is defined %} One ZT-706S set to a sine of {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on another instrument; the amplitude on the screen is the module's nominal figure ({{ ref("generator/level-module", "Output level") }}), so use channel 1's own reading below.{% endif %}
 
 The cutoff frequency of these two parts is 1 ÷ (2π × R × C), which is {{ c.cutoff }}.
 
@@ -84,7 +84,6 @@ draws the whole curve.
 {{ figure("rc-lowpass-xy", "Expected XY traces, channel 1 across and channel 2 up: a slanted line at a tenth of the cutoff, and an open ellipse at the cutoff. Drawn, not captured.") }}
 
 4. Switch back to the {{ says("Y-T") }} view.
-
 
 ### A square wave through the filter
 

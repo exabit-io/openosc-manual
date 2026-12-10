@@ -2112,9 +2112,9 @@ def pot_roll_trace(ex):
     body = _yaxis(left, pt, ph, 0, vmax, [(0, "0 V"), (top, cs.volts(top))])
     body.append(line(left, y_top, left + pw, y_top, MUTED, 1, "4 3"))
     body.append(path([(left + pw * k / 600, pt + ph * (1 - sweep(span * k / 600) / vmax)) for k in range(601)], BLUE, 2.2))
-    body += _xaxis(left, pt + ph, pw, span, [(k * 4.0, eng(k * 4.0, "s")) for k in range(5)])
+    body += [line(left, pt + ph, left + pw, pt + ph)] + [line(left + pw * k * 4.0 / span, pt + ph, left + pw * k * 4.0 / span, pt + ph + 5) for k in range(5)]
     body += [text(left + 8, y_top - 8, "the top reading, knob at the top", size=PS, anchor="start", fill=MUTED),
-             text(left + pw / 2, pt + ph + 44, "time, in Roll mode", size=PS),
+             text(left + pw / 2, pt + ph + 44, "time, knob turned slowly", size=PS),
              text(w / 2, h - 10, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
     return frame(w, h, body)
 
@@ -2147,7 +2147,7 @@ def slow_rc_trace(ex):
     body.append(path([(left + pw * k / 600, pt + ph * (1 - cap(span * k / 600) / vmax)) for k in range(601)], BLUE, 2.2))
     body += [line(x1, pt, x1, pt + ph, MUTED, 1, "4 3"), line(left, y1p, x1, y1p, MUTED, 1, "4 3"),
              text(x1 + 6, y1p - 6, "one time constant: " + cs.volts(y1), size=PS, anchor="start", fill=MUTED)]
-    body += [text(left + pw * press / span - 6, pt + 14, "press", size=PS, anchor="end"), text(left + pw * release / span + 6, pt + 14, "release", size=PS, anchor="start")]
+    body += [text(left + pw * press / span + 6, pt + 14, "press", size=PS, anchor="start"), text(left + pw * release / span + 6, pt + 30, "release", size=PS, anchor="start")]
     body += _xaxis(left, pt + ph, pw, span, [(k * 10.0, eng(k * 10.0, "s")) for k in range(6)])
     body += [text(left + pw / 2, pt + ph + 44, "time, in Roll mode", size=PS),
              text(w / 2, h - 10, "expected, from the circuit's numbers; the press is a shape, not measured", size=PS, fill=MUTED)]
@@ -2216,8 +2216,9 @@ def rc_lowpass_square(ex):
     """practice/rc-lowpass: one square wave through the filter at the frequency the section sets (rc_facts' square), channel 1
     the wave going in and channel 2 the capacitor's voltage: the corners rounded, worked exactly from R1 and C1."""
     v = _values("rc-lowpass")
+    import circuits as cs
     tau = v["R1"] * v["C1"]
-    f = 1 / (20 * tau)  # rc_facts' square: the frequency the section sets
+    f = cs.rc_facts(v)["square_hz"]  # the frequency the section sets, from rc_facts
     half = 1 / (2 * f)
     span = 4 * half
     times = [span * k / 600 for k in range(601)]
@@ -2246,7 +2247,7 @@ def rc_highpass_bode(ex):
     w, h, left, pt, pw, ph = 600, 320, 84, 28, 480, 220
     X = lambda f: left + pw * (math.log10(f) - math.log10(f0)) / (math.log10(f1) - math.log10(f0))
     Y = lambda share: pt + ph * (1 - share)
-    body = [line(left, pt + ph, left + pw, pt + ph), line(left, pt, left, pt + ph)]
+    body = [line(left, pt + ph, left + pw, pt + ph), line(left, pt, left, pt + ph), vertical(30, pt + ph / 2, "channel 2 as a share of channel 1")]
     for share in (0.0, 0.5, 1.0):
         body += [line(left - 5, Y(share), left, Y(share)), text(left - 8, Y(share) + 4, _pct(share), size=PS, anchor="end")]
     for f in (fc / 10, fc, fc * 10):
@@ -2263,12 +2264,11 @@ def rc_highpass_spike(ex):
     """practice/rc-highpass: channel 1 the square wave at a tenth of the cutoff, at the duty the section sets, and channel 2
     across the resistor: a spike at each edge that dies away in one time constant. The frequency is highpass_facts' (the
     cutoff's tenth to two figures); the span is the wide view the section's facts choose (time_per_division); the
-    trigger point is at EDGES_PRETRIGGER of the span."""
+    trigger point is at EDGES_PRETRIGGER of the span. Both panels have the same scale per volt: channel 2's is twice as tall."""
     import circuits as cs
     v = _values("rc-highpass")
     tau = v["R1"] * v["C1"]
-    fc = 1 / (2 * math.pi * tau)
-    square = float(f"{fc / 10:.2g}")  # highpass_facts' square wave, to two figures
+    square = cs.highpass_facts(v)["square_hz"]  # highpass_facts' square wave, to two figures
     half = 1 / (2 * square)
     apart = cs.EDGES_DUTY / square
     after = (1 - cs.EDGES_PRETRIGGER) * cs.SCREEN_DIVISIONS
@@ -2277,42 +2277,44 @@ def rc_highpass_spike(ex):
     t_ref = cs.EDGES_PRETRIGGER * span
     times = [span * k / 600 for k in range(601)]
     samples = _rc_square(times, t_ref, half, tau)
-    w, h, left, pw, ph = 600, 360, 84, 490, 100
+    w, h, left, pw, ph, ph2 = 600, 470, 84, 490, 100, 200
     top1, top2 = 44, 190
     body = _yaxis(left, top1, ph, 0, 1.2, [(0, "low"), (1, "high")])
-    body += _yaxis(left, top2, ph, -1.2, 1.2, [(0, "0")])
+    body += _yaxis(left, top2, ph2, -1.2, 1.2, [(0, "0")])
     body.append(path([(left + pw * k / 600, top1 + ph * (1 - x / 1.2)) for k, (x, _) in enumerate(samples)], BLUE, 2.2))
-    body.append(path([(left + pw * k / 600, top2 + ph * (1 - ((x - y) + 1.2) / 2.4)) for k, (x, y) in enumerate(samples)], RED, 2.2))
+    body.append(path([(left + pw * k / 600, top2 + ph2 * (1 - ((x - y) + 1.2) / 2.4)) for k, (x, y) in enumerate(samples)], RED, 2.2))
     body += [text(left + 6, top1 - 10, "channel 1: the square wave", size=PS, anchor="start", fill=BLUE),
              text(left + 6, top2 - 10, "channel 2: across the resistor", size=PS, anchor="start", fill=RED)]
-    body += _xaxis(left, top2 + ph, pw, span, [(k * wide, eng(k * wide, "s", 2)) for k in range(0, cs.SCREEN_DIVISIONS + 1, 2)])
-    body += [text(left + pw / 2, top2 + ph + 44, "time", size=PS),
-             text(w / 2, h - 10, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
+    body += _xaxis(left, top2 + ph2, pw, span, [(k * wide, eng(k * wide, "s", 2)) for k in range(0, cs.SCREEN_DIVISIONS + 1, 2)])
+    body += [text(left + pw / 2, top2 + ph2 + 44, "time", size=PS),
+             text(w / 2, h - 8, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
     return frame(w, h, body)
 
 
 def rc_highpass_try(ex):
     """practice/rc-highpass: the try setting, a square at ten times the cutoff through the same filter: the edges sharp and
-    the flat tops sloping toward zero, worked exactly from R1 and C1 (the frequency is highpass_facts' ten_times)."""
+    the flat tops sloping toward zero, worked exactly from R1 and C1 (the frequency is highpass_facts' ten_times_hz). The
+    time ticks fall on whole cycles, three figures each; both panels share one scale per volt."""
+    import circuits as cs
     v = _values("rc-highpass")
     tau = v["R1"] * v["C1"]
-    fc = 1 / (2 * math.pi * tau)
-    f = 10 * fc
+    f = cs.highpass_facts(v)["ten_times_hz"]
     half = 1 / (2 * f)
-    span = 3 / f
+    period = 1 / f
+    span = 3 * period
     times = [span * k / 600 for k in range(601)]
     samples = _rc_square(times, 0.0, half, tau)
-    w, h, left, pw, ph = 600, 360, 84, 490, 100
+    w, h, left, pw, ph, ph2 = 600, 470, 84, 490, 100, 200
     top1, top2 = 44, 190
     body = _yaxis(left, top1, ph, 0, 1.2, [(0, "low"), (1, "high")])
-    body += _yaxis(left, top2, ph, -1.2, 1.2, [(0, "0")])
+    body += _yaxis(left, top2, ph2, -1.2, 1.2, [(0, "0")])
     body.append(path([(left + pw * k / 600, top1 + ph * (1 - x / 1.2)) for k, (x, _) in enumerate(samples)], BLUE, 2.2))
-    body.append(path([(left + pw * k / 600, top2 + ph * (1 - ((x - y) + 1.2) / 2.4)) for k, (x, y) in enumerate(samples)], RED, 2.2))
+    body.append(path([(left + pw * k / 600, top2 + ph2 * (1 - ((x - y) + 1.2) / 2.4)) for k, (x, y) in enumerate(samples)], RED, 2.2))
     body += [text(left + 6, top1 - 10, "channel 1: the square wave", size=PS, anchor="start", fill=BLUE),
              text(left + 6, top2 - 10, "channel 2: across the resistor", size=PS, anchor="start", fill=RED)]
-    body += _xaxis(left, top2 + ph, pw, span, [(k * half, eng(k * half, "s", 2)) for k in range(7)])
-    body += [text(left + pw / 2, top2 + ph + 44, "time", size=PS),
-             text(w / 2, h - 10, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
+    body += _xaxis(left, top2 + ph2, pw, span, [(k * period, eng(k * period, "s", 3)) for k in range(4)])
+    body += [text(left + pw / 2, top2 + ph2 + 44, "time", size=PS),
+             text(w / 2, h - 8, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
     return frame(w, h, body)
 
 

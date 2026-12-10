@@ -156,7 +156,7 @@ def rc_facts(v):
         return percent(1 / math.sqrt(1 + ratio ** 2))
 
     return {"tau": eng(tau, "s"), "five_tau": eng(5 * tau, "s"), "rise": eng(2.2 * tau, "s", 2),
-            "cutoff": eng(cutoff, "Hz"), "cutoff_hz": cutoff,
+            "cutoff": eng(cutoff, "Hz"), "cutoff_hz": cutoff, "square_hz": 1 / (20 * tau),
             "tenth": eng(cutoff / 10, "Hz", 2), "ten_times": eng(cutoff * 10, "Hz", 2),
             "share_tenth": share(0.1), "share_cutoff": share(1), "share_ten_times": share(10),
             "lag_cutoff": "45°", "bigger_r_cutoff": eng(cutoff / 10, "Hz"),
@@ -195,7 +195,8 @@ def highpass_facts(v):
     if not (min(apart, rest) > 5 * tau and apart + 5 * tau <= after * wide and 5 * tau <= after * close and close < wide):
         raise SystemExit("circuits: rc-highpass: the two views no longer show the spikes of these parts at this frequency")
 
-    return {"tau": eng(tau, "s"), "five_tau": eng(5 * tau, "s"), "cutoff": eng(cutoff, "Hz"), "cutoff_hz": cutoff,
+    return {"tau": eng(tau, "s"), "five_tau": eng(5 * tau, "s"), "cutoff": eng(cutoff, "Hz"), "cutoff_hz": cutoff, "square_hz": square, "ten_times_hz": 10 * cutoff,
+            "droop": percent(math.tanh(math.pi * cutoff / (2 * 10 * cutoff))),  # a square at ten times the cutoff, 50 % duty
             "tenth": eng(cutoff / 10, "Hz", 2), "ten_times": eng(cutoff * 10, "Hz", 2),
             "share_tenth": share(0.1), "share_cutoff": share(1), "share_ten_times": share(10),
             "lead_cutoff": "45°", "bigger_r_cutoff": eng(cutoff / 10, "Hz"),

@@ -70,8 +70,7 @@ To measure the drop, first close the gap with a jumper wire between rows B and C
 Then reconnect the battery's red wire to row A, with the red lead in VΩHz. The LED lights. With both leads lifted, set DC volts as in
 {{ ref("dmm-first/battery#check", "Measure a battery") }} (the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, the hint reads
 {{ says("COM+V") }}), and touch the black test lead to row D, the cathode, then the red test lead to row C, the anode. The reading is the LED's
-forward drop. Compare it with {{ c.forward }} in the table below: at this current it should be close to that figure. A
-reading that differs from it by more than a lower or higher current would explain points to an LED of another kind or a different current. Lift both leads, then disconnect the battery and take the jumper wire out. The diode test puts its own voltage on the points it touches. On a circuit with its battery connected, that is a second
+forward drop. Compare it with {{ c.forward }} in the table below: at this current it should be close to that figure. A reading far from that figure points to an LED of another kind. Lift both leads, then disconnect the battery and take the jumper wire out. The diode test puts its own voltage on the points it touches. On a circuit with its battery connected, that is a second
 voltage added to the battery's, so take the battery off before you test anything with it ({{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}). Use it on the LED alone, with the battery disconnected and checked as in
 {{ ref("bench/safe", "Stay safe while you build") }}. For the test, see
 {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
