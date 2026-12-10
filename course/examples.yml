@@ -116,9 +116,8 @@ examples:
   ds-packages:     {kind: datasheet, datasheet: packages}
   # semiconductors/bipolar: the senior's switch. vbe is the low end of the 2N3904's VBE(sat), 0.65 V (ds-2n3904 vbe_sat).
   bjt-switch:      {kind: bjt_switch, parts: {V: bt-9v, Q: q-npn, A: r-10k, B: r-1k, D: led-red}, vbe: 0.65}
-  # semiconductors/fet: the senior's switch. rds_on is the 2N7000's maximum with 10 V on the gate, and igss its gate
-  # leakage at most at 15 V (ds-2n7000 rds_on, igss).
-  fet-switch:      {kind: fet_switch, parts: {V: bt-9v, A: r-1k, G: r-100k, D: led-red}, rds_on: 5.0, igss: 1.0e-7, igss_volts: 15}
+  # semiconductors/fet: the senior's switch. rds_on is the 2N7000's maximum with 10 V on the gate (ds-2n7000 rds_on).
+  fet-switch:      {kind: fet_switch, parts: {V: bt-9v, A: r-1k, G: r-100k, D: led-red}, rds_on: 5.0}
   # power/regulator: the 78L05 from the battery; vo is the sheet's typical output, iq its typical bias current, rthja
   # its TO-92 figure (ds-mc78l05a vo, iib, rthja).
   regulator-loop:  {kind: regulator_loop, parts: {V: bt-9v, L: r-4k7, H: r-220}, vo: 5.0, iq: 3.8e-3, rthja: 200}
