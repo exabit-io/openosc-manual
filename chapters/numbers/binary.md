@@ -1,4 +1,4 @@
-{#! sources: course/examples.yml (uart-byte: the first byte of the UART sketch's text, by circuits.constant, with its decimal, hexadecimal and bits; uart-bit-set and uart-bit-real: one bit's time at the sketch's rate and at the board's real rate, serial_uart_facts); circuits/sketches/serial_uart (MESSAGE, BAUD, and the comment on the rate the board really sends); src/platform/control_latch.cpp (the control word: sixteen bits shifted out, most significant first, then one latch pulse); the arithmetic of binary and hexadecimal (standard; no figure copied); this manual: practice/serial (the wiring and the sketch), scope-decode/uart (the decoder), inside/blocks (the drawing of the blocks) !#}
+{#! sources: course/examples.yml (uart-byte: the first byte of the UART sketch's text, by circuits.constant, with its decimal, hexadecimal and bits; uart-bit-set and uart-bit-real: one bit's time at the sketch's rate and at the board's real rate, and the smallest time per division that holds a frame in ten divisions, serial_uart_facts and the timebases of the firmware); circuits/sketches/serial_uart (MESSAGE, BAUD, and the comment on the rate the board really sends); src/platform/control_latch.cpp (the control word: sixteen bits shifted out on one pin, most significant first, clocked on a second, then one pulse on a third pin; an unchanged word is not sent again); the arithmetic of binary and hexadecimal (standard; no figure copied); this manual: practice/serial (the wiring and the sketch), scope-decode/uart (the decoder), inside/blocks (the drawing of the blocks) !#}
 {% set x = ex("uart-byte") %}
 {% set t = ex("uart-bit-set") %}
 {% set r = ex("uart-bit-real") %}
@@ -17,18 +17,18 @@ The board does not send at that rate exactly. Its divider gives about {{ r.rate 
 
 ### The same numbers inside the instrument
 
-{% if board.inside is defined %}The instrument sets its range, its channel, its meter's supply and its generator with a number too. The processor shifts a **control word** of sixteen bits out, most significant bit first, and then makes one pulse on its latch pin, so the register's outputs change together. Some of its bits choose the front end's range and channel, one is the meter's supply and another is the generator's ({{ ref("inside/blocks", "What the drawing shows") }}). A bit of the control word is a level on a pin of the register, as a bit of the byte is a level on the line.{% else %}We have not examined the inside of the ZT-703S.{% endif +%}
+{% if board.inside is defined %}The instrument's own settings are a number too. The processor shifts a **control word** of sixteen bits out, most significant bit first, on one pin, clocked on a second. It then makes one pulse on a third pin, the latch. An unchanged word is not sent again, because each shift disturbs the instrument's supply. The bits set the range and the channels in the front end, switch the meter's supply and hold the power on ({{ ref("inside/blocks", "How the parts work together") }}).{% else %}We have not examined the inside of the ZT-703S.{% endif +%}
 
 ### Measure it
 
 You need the kit's board with the serial_uart sketch loaded and its wiring from {{ ref("practice/serial", "The serial line") }}: the probe on D1, the ground clip on GND. Set the decoder as {{ ref("scope-decode/uart", "Set up the decoder") }} says.
 
-1. Set the time per division to {{ c.uart_division }}, which holds one burst of the line. Set the decoder to {{ t.rate }} bits a second, and let it show the bytes in hexadecimal. It still decodes at the board's {{ r.rate }}.
-2. Find the first byte, the one the decoder shows as {{ x.hex }}. Move the cursors to the middle of its eight bits, and read each level as 1 or 0, in the order the bits leave the board. The first reading is the least significant bit.
-3. Write the eight readings in a row, first reading on the right, as a number is written, and work out the value.
+1. Set the time per division to {{ t.fit }}, the smallest setting that holds one frame of ten bits, {{ t.byte }}, in ten divisions. Set the decoder to {{ t.rate }} bits a second. It still decodes at the board's {{ r.rate }}.
+2. Put one cursor on the start bit's falling edge, where the frame begins. Then read the eight data bits in the order they leave the board, by eye against the high and low lines of the figure: a level on the high line is a 1, and on the low line a 0. A cursor gives the time, not the level.
+3. Write the eight readings in a row, the first reading on the right, as a number is written, and work out the value.
 
 We have not yet read these bits on the instrument for this section. The figure is worked from the sketch's byte.
 
-**Check.** The eight readings, written most significant first, must be {{ x.bits }}, and the value {{ x.dec }}, which is the decoder's {{ x.hex }}. If you read them in the order they leave the board and write them as a number without reversing, you get {{ x.reversed }} in hexadecimal instead. That is the wrong setup, and it is the one to look for.
+**Check.** The eight readings, written most significant first, must be {{ x.bits }}, and the value {{ x.dec }}, which is the decoder's {{ x.hex }}. If you have written the readings in the order they left the board, without turning them round, you get {{ x.reversed }} in hexadecimal. That is a reading mistake, and the decoder's {{ x.hex }} is the answer to check against.
 
 **Read more.** {{ book() }}.

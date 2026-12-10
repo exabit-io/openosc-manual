@@ -726,7 +726,13 @@ def bit_time(v, entry):
             rate = circuits.number(rate["sketch"], rate["name"])
     rate = float(rate)
     bit = 1.0 / rate
-    return {"rate": f"{rate:g}", "bit": eng(bit, "s", 3), "four": eng(4 * bit, "s", 3), "byte": eng(10 * bit, "s", 3)}
+    from circuits import _firmware_time_bases  # the scope's settings: the smallest that holds the frame in ten divisions
+    fit = min(base for base in _firmware_time_bases() if base >= bit * (1 - 1e-9))
+    out = {"rate": f"{rate:g}", "bit": eng(bit, "s", 3), "four": eng(4 * bit, "s", 3), "byte": eng(10 * bit, "s", 3),
+           "fit": eng(fit, "s", 3), "pixel": eng(fit / 30, "s", 2)}  # 300 plot pixels over ten divisions (plot_frame.hpp)
+    if entry.get("real"):  # how far the board's real rate is above the sketch's rate
+        out["fast"] = percent(rate / circuits.number("serial_uart", "BAUD") - 1)
+    return out
 
 
 def sketch_number(v, entry):
