@@ -63,9 +63,9 @@ examples:
   wave-sine:       {kind: wave, peak: 1.0, frequency: 1.0e+3}
   wave-square:     {kind: wave, peak: 1.0, duty: 0.25, frequency: 1.0e+3}
   ladder-two-node: {kind: ladder2, parts: {V: bt-9v, R1: r-1k, R2: r-10k, R3: r-10k, R4: r-10k}}
-  # The senior's circuit for analysis/superposition. The generator's level is not ours: a sine of 2 V peak to peak at
-  # 1 kHz is an illustration, and the reader's own figure is their channel 1 reading times .gain.
-  superposition-node: {kind: superposition_node, parts: {V: bt-9v, R1: r-10k, R2: r-10k, R3: r-10k, C: c-100n}, vpp: 2.0, frequency: 1.0e+3}
+  # The senior's circuit for analysis/superposition (job 11, the owner's ruling): two steady sources, no generator. The
+  # board's 5 V pin is the USB's nominal 5 V; the reader reads their own, as in numbers/levels step 2.
+  superposition-node: {kind: superposition_node, parts: {V: bt-9v, R1: r-10k, R2: r-10k, R3: r-10k}, pin: 5.0}
   # The questions of electricity/try, analysis/try and signals/try; answers/* print the same entries.
   q-current-4k7:   {kind: ohm, parts: {V: bt-9v, R: r-4k7}}
   q-power-4k7:     {kind: resistor_power, parts: {V: bt-9v, R: r-4k7}, rating: 0.25}
