@@ -6,7 +6,7 @@ After a reset the processor starts at the bottom of its memory. On the Uno that 
 
 ### The loader's wait
 
-The Uno's bootloader is Optiboot, as the Arduino AVR Boards package 1.8.8 ships it for the Uno. Its image is optiboot_atmega328.hex, which the package's boards.txt names for the Uno. The image's listing shows the flash code and the timer count that the flags of its Makefile give: a Timer 1 prescaler of {{ w.prescaler }}, and {{ w.flashes }} flashes.
+The Uno's bootloader is Optiboot, the loader that the Arduino AVR Boards package, version 1.8.8, puts on the Uno. The image the package ships for the Uno shows, in its listing, the flash code and the timer count that the package's build settings give: a Timer 1 prescaler of {{ w.prescaler }}, and {{ w.flashes }} flashes.
 
 The wait from the release of the reset runs in four steps. The chip waits its start-up delay, {{ w.delay }}, which the sheet gives for the crystal setting the Uno's fuses select. The loader then toggles the board's LED {{ w.toggles }} times, {{ w.flash }} apart: {{ w.flashes }} flashes, {{ w.start }} in all, so the flashes end {{ w.flashes_end }} after the release. The loader waits for a host with its watchdog set to {{ w.watchdog }}. No character arrives, so the watchdog resets the chip at {{ w.reset_at }}. The chip waits its delay again, because a watchdog reset is followed by the same delay, and the loader hands over at once, since a watchdog reset is not a button press. The sketch's first edge comes {{ w.total }} after the release.
 

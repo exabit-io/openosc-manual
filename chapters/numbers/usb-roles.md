@@ -6,7 +6,7 @@ The specification says that {{ u.host_supplies }} (Section 4.3.1, Power Distribu
 
 {{ figure("numbers-usb-roles", "The host and the device joined by the cable: the host's power on the cable, the host's request, the device's answer. A power bank below, which gives power only. Drawn from the specification's roles, not measured.") }}
 
-A socket that can take either role chooses it by its ID lead, as the USB On-The-Go supplement describes, which this section does not read. The instrument's running firmware presents itself as a device: the name of its configuration, "USBTMC + SCPI serial", is in src/usb/instrument/descriptors.cpp.
+A socket that can take either role chooses it by its ID lead, as the USB On-The-Go supplement describes, which this section does not read. The instrument's running firmware presents itself as a device: the name of its configuration, "USBTMC + SCPI serial", is in the firmware's source.
 
 ### A charger's port and a host's port
 
