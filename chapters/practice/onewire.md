@@ -37,7 +37,7 @@ on its battery, with its USB cable out, for every measurement here.
 3. Put **R1** between the row of the data leg and the 5V row.
 4. Check the sensor and R1 against the drawing. Then plug the board into the computer, with the probes off, and set the
    Serial Monitor to {{ c.monitor_baud }} baud. It prints a temperature. The text "No sensor found" means the sensor did
-   not answer the first reset: check the wiring, unplug the board, and repeat this step.
+   not answer a reset: the first one, or the second one, just before the temperature is read. Check the wiring, unplug the board, and repeat this step.
 5. Unplug the board from the computer. Clip the channel 1 probe to the data row, and its ground clip to the GND pin.
 6. Check the wiring against the drawing. Then connect the USB power bank to the board with its cable, last. The sketch
    runs from the bank, and the line is the one to look at, as in the measurement below.
