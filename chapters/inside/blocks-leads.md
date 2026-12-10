@@ -7,7 +7,7 @@ Table: The processor's leads that the drawing names. The names are the firmware'
 
 ### The control word, bit by bit
 
-The processor loads the control word into a register through three of its leads, one bit after another, bit 15 first (control_latch.cpp:31 and :40-50). While a word is shifted in, the register's outputs, including the power-hold bits, ripple (control_latch.cpp:9-10); the source keeps a shift short for that reason, and because every shift disturbs the instrument's supply, a word that has not changed is never sent again. After the sixteenth bit the code sets lead PE3 and clears it. The firmware writes the words of the first table below.
+The processor loads the control word into a register through three of its leads, one bit after another, bit 15 first. While a word is shifted in, the register's outputs, including the power-hold bits, ripple; the source keeps a shift short for that reason, and because every shift disturbs the instrument's supply, a word that has not changed is never sent again. After the sixteenth bit the code sets lead PE3 and clears it. The firmware writes the words of the first table below.
 
 {{ blocks_word("words") }}
 
@@ -23,7 +23,7 @@ Bits 0 to 2 (CH1) and 3 to 5 (CH2) hold the channel's range code, three bits, on
 
 {{ blocks_word("codes") }}
 
-Table: The range codes of the control word, for each range of the firmware's table, in volts per division, as the source gives them. A bit set for a range is written as 1. In the interleave, with the range boost on, the range the firmware writes for CH1 is one step above the one set, up to the highest range (physicalRange in frontend.hpp); the boost exists only within the interleave.
+Table: The range codes of the control word, for each range of the firmware's table, in volts per division, as the source gives them. A bit set for a range is written as 1. In the interleave, with the range boost on, the range the firmware writes for CH1 is one step above the one set, up to the highest range; the boost exists only within the interleave.
 
 ### What else the drawing shows
 

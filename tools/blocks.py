@@ -1249,6 +1249,9 @@ def path_model(board):
         rating_ma = fuses["ma_jack"]["marking"].split(" ")[0]     # "600mA"
     except (KeyError, AttributeError, IndexError):
         raise SystemExit("blocks: board.inside.fuses.a_jack.marking and ma_jack.marking name the fuses of the current-path drawing")
+    # The manual writes a quantity with a space ("10 A fuse", as the block diagram does); the form without one is for
+    # quoting the print on a cap (the project lead, job 10).
+    rating10, rating_ma = (re.sub(r"^(\d+(?:\.\d+)?)\s*([A-Za-z]+)$", r"\1 \2", r) for r in (rating10, rating_ma))
     parts = {}
 
     def part(name, title, sub, middle):
