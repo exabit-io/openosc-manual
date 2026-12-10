@@ -85,7 +85,7 @@ Three points show a peak. A Bode plot measures many frequencies in turn and draw
 ### See the ringing
 
 1. Set the generator to a square wave, as in {{ ref("generator/waveforms", "Waveform and frequency") }}.
-   Set {{ says("Duty") }} to 50 %, as in {{ ref("generator/waveforms", "Set the duty of a square wave") }}: the instrument keeps a duty you set for another circuit, and with another duty the edges you need may not be there.
+   Set {{ says("Duty") }} to 50 %, as in {{ ref("generator/waveforms", "Set the duty of a square wave") }}: the instrument keeps a duty you set for another circuit, and with another duty the edges you need may not be there.
    Set its frequency to {{ c.tenth }}, so that each edge has time to ring out. Look at channel 1 first.
 2. Hold the picture still with the edge trigger on channel 1, as in
    {{ ref("scope-trigger/edge", "The edge trigger") }}.
