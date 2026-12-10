@@ -6,9 +6,13 @@
 
 ### Power in a resistor
 
-{{ figure("power-curve", "The heat in one resistor against the current through it, computed from P = I² × R. The curve rises with the square of the current.") }}
+{{ figure("power-curve", "The heat in one resistor against the current through it, computed from $P = I^2 R$. The curve rises with the square of the current.") }}
 
-A resistor turns electrical power into heat. Its power is the voltage across it times the current through it: **P = V × I**. Ohm's law (V = I × R) gives the same power as I² × R, or as V² ÷ R. The figure draws the first form for one resistor, so the heat rises faster than the current does.
+A resistor turns electrical power into heat. Its power is the voltage across it times the current through it: **$P = VI$**. Ohm's law ($V = IR$) gives the same power as $I^2 R$, or as this:
+
+$$\frac{V^2}{R}$$
+
+The figure draws the first form for one resistor, so the heat rises faster than the current does.
 
 ### Worked with the kit
 
@@ -16,7 +20,11 @@ The loop of {{ ref("electricity/current", "Charge and current") }} has a battery
 
 A resistor is rated for the power it can take as heat without overheating ({{ ref("parts/resistor", "How it is specified, and what may replace it") }}). The kit's resistors each may take {{ heat.rating }}, as the kit's parts list says. The loop's {{ heat.power }} is {{ heat.share }} of that. The {{ heat.ohms }} resistor is well within its rating.
 
-The {{ hot.ohms }} resistor is in the kit too. Across the same battery it takes {{ hot.power }}, which is {{ hot.times }} times its rating. A resistor that takes more heat than its rating gets hot, and it can burn out. Across the battery it is above its rating. Instead, lower the voltage across it: the power falls with the square of the voltage (V² ÷ R), so a lower voltage gives much less heat. Or use the {{ heat.ohms }} resistor, which is within its rating across this battery.
+The {{ hot.ohms }} resistor is in the kit too. Across the same battery it takes {{ hot.power }}, which is {{ hot.times }} times its rating. A resistor that takes more heat than its rating gets hot, and it can burn out. Across the battery it is above its rating. Instead, lower the voltage across it, because the power falls with the square of the voltage:
+
+$$P = \frac{V^2}{R}$$
+
+So a lower voltage gives much less heat. Or use the {{ heat.ohms }} resistor, which is within its rating across this battery.
 
 A part that is hotter than its neighbours may be taking more power than its rating, or it may be fed by a short. Take the supply off ({{ ref("bench/safe", "Stay safe while you build") }}) and find the cause before the part is powered again.
 
