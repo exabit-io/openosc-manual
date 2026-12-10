@@ -133,6 +133,9 @@ examples:
   # switching/comparator on the 78L05's 5 V (ds-mc78l05a vo typical): the output's swing from ds-lm358 vout_high_max
   # (1.5 V below V+) and vout_low_max (20 mV); the input range from vcm_rec (V+ less 2 V).
   comparator-levels: {kind: comparator_levels, parts: {S: r-10k, P: rv-10k, T: r-10k, U: r-10k, W: r-10k, F: r-100k}, supply: 5.0, drop_max: 1.5, vol_max: 0.02, vcm_drop: 2.0}
+  # the same circuit at the lower limit of the 78L05's output, 4.75 V (ds-mc78l05a vo_all, page 3, the whole temperature range);
+  # the swing and the input rows are as above, worked at the lower rail.
+  comparator-levels-low: {kind: comparator_levels, parts: {S: r-10k, P: rv-10k, T: r-10k, U: r-10k, W: r-10k, F: r-100k}, supply: 4.75, drop_max: 1.5, vol_max: 0.02, vcm_drop: 2.0}
   # power/charging: a kit resistor on a 5 V supply (a USB power bank's printed output, nominal).
   load-220:        {kind: ohm, parts: {R: r-220}, given: {V: 5.0}}
   # switching/amplifier: the gain the two resistors set, with the band of their 1 % tolerance (parts.yml's pack note).
