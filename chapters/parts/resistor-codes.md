@@ -13,18 +13,18 @@ Each band is a colour, and each colour stands for one entry of this table. The c
 
 | Colour | Digit | Multiplier | Tolerance |
 | --- | --- | --- | --- |
-| Black | 0 | 10⁰ | |
-| Brown | 1 | 10¹ | ±1 % |
-| Red | 2 | 10² | ±2 % |
-| Orange | 3 | 10³ | |
-| Yellow | 4 | 10⁴ | |
-| Green | 5 | 10⁵ | ±0.5 % |
-| Blue | 6 | 10⁶ | ±0.25 % |
-| Violet | 7 | 10⁷ | ±0.1 % |
-| Grey | 8 | 10⁸ | ±0.05 % |
-| White | 9 | 10⁹ | |
-| Gold | | 10⁻¹ | ±5 % |
-| Silver | | 10⁻² | ±10 % |
+| Black | 0 | $10^0$ | |
+| Brown | 1 | $10^1$ | ±1 % |
+| Red | 2 | $10^2$ | ±2 % |
+| Orange | 3 | $10^3$ | |
+| Yellow | 4 | $10^4$ | |
+| Green | 5 | $10^5$ | ±0.5 % |
+| Blue | 6 | $10^6$ | ±0.25 % |
+| Violet | 7 | $10^7$ | ±0.1 % |
+| Grey | 8 | $10^8$ | ±0.05 % |
+| White | 9 | $10^9$ | |
+| Gold | | $10^{-1}$ | ±5 % |
+| Silver | | $10^{-2}$ | ±10 % |
 
 The rules that the table does not show are these. No tolerance band means ±20 %. A four-band resistor has two digits, a multiplier and a tolerance; a five-band resistor, such as the kit's 1 % resistors, has three digits, a multiplier and a tolerance, so the kit's tolerance band is brown. A gold or silver band at the end is the tolerance; in the multiplier place it is a tenth or a hundredth. Read from the end where the bands stand close together: the tolerance band stands apart from the others, or is wider. When in doubt, measure the resistor and see which reading fits the bands.
 
