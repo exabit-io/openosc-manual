@@ -1,6 +1,7 @@
 {#! sources: physics: the sine wave as the height of a point going round a circle at a steady speed; period T and frequency f = 1 ÷ T; peak, peak to peak, average and RMS of a sine (RMS = peak ÷ √2) and of a pulse train (average = high level × duty); this manual: scope-first/what-it-shows (the grid, peak to peak, period, frequency), scope-measure/readouts (f, T, Vpp, Avg, RMS, AC RMS, Duty), dmm-functions/ac-voltage (RMS), generator/waveforms, generator/background (the 1 kHz reference), scope-first/first-signal; board:observed.generator_sine and board:observed.probe_reference (each seen once on one ZT-706S); course/examples.yml (wave-sine, wave-square); figure wave-numbers; screens scope-sine, scope-square, scope-triangle !#}
 {% set w = ex("wave-sine") %}
 {% set q = ex("wave-square") %}
+{% if board.observed is defined %}{% set z = ex("wave-seen") %}{% endif %}
 A **wave** is a voltage that rises and falls and repeats. Its shape says how it moves, and a handful of numbers say how big and how fast.
 
 ### The shapes
@@ -36,6 +37,6 @@ You need the instrument and one probe.
 
 ### In the instrument
 
-The readout list is in {{ ref("scope-measure/readouts", "Automatic measurements") }}: frequency, period, peak to peak, the average, the RMS with the average included, and the AC RMS with it taken out.{% if board.observed is defined %} On one ZT-706S the reference read {{ board.observed.probe_reference.frequency }}, and a sine set to {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at {{ board.observed.generator_sine.frequency }}, standing on the zero line. We saw each once, with no standard to compare them with. That sine stood on a level: its lowest point was {{ board.observed.generator_sine.lowest }}, so its middle sat near half its height, {{ '%.2f'|format(board.observed.generator_sine.peak_to_peak.split()[0]|float / 2) }} V, its AC RMS was about {{ '%.2f'|format(board.observed.generator_sine.peak_to_peak.split()[0]|float / 2 / 1.41421) }} V and its RMS with the level included about {{ '%.2f'|format((1.5 * (board.observed.generator_sine.peak_to_peak.split()[0]|float / 2) ** 2) ** 0.5) }} V, worked from that one reading.{% endif +%}
+The readout list is in {{ ref("scope-measure/readouts", "Automatic measurements") }}: frequency, period, peak to peak, the average, the RMS with the average included, and the AC RMS with it taken out.{% if board.observed is defined %} On one ZT-706S the reference read {{ board.observed.probe_reference.frequency }}, and a sine set to {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at {{ board.observed.generator_sine.frequency }}, standing on the zero line. We saw each once, with no standard to compare them with. That sine stood on a level: its lowest point was {{ board.observed.generator_sine.lowest }}, so its middle sat near {{ z.level }}, its AC RMS was about {{ z.ac_rms }} and its RMS with the level included about {{ z.total_rms }}, worked from that one reading.{% endif +%}
 
 **Read more.** {{ book() }}.

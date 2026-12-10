@@ -9,6 +9,7 @@ from here is typed: change a part, and the question and its answer change togeth
 """
 import math
 from pathlib import Path
+import re
 import sys
 
 import yaml
@@ -171,6 +172,25 @@ def wave(v, entry):
     if "frequency" in entry:
         out.update({"frequency": eng(entry["frequency"], "Hz"), "period": eng(1 / entry["frequency"], "s")})
     return out
+
+
+def wave_seen(v, entry):
+    """A sine as one instrument gave it, from boards/<board>.yml (observed: <name>): its peak to peak and its lowest
+    point, both read as volts from the figure's first number. A sine's middle is its lowest point plus its peak; the
+    AC RMS is the peak over the square root of two with the middle taken out; the RMS with the middle in is the
+    square root of the middle squared plus half the peak squared."""
+    seen = yaml.safe_load((REPO / "boards" / f"{entry['board']}.yml").read_text())["observed"][entry["observed"]]
+
+    def volts(key):
+        found = re.search(r"-?\d+(?:\.\d+)?", str(seen[key]))
+        if found is None:
+            raise SystemExit(f"course: boards/{entry['board']}.yml observed.{entry['observed']}.{key} holds no figure")
+        return float(found.group())
+
+    peak = volts("peak_to_peak") / 2
+    level = volts("lowest") + peak
+    return {"peak_to_peak": eng(2 * peak, "V"), "level": eng(level, "V"), "ac_rms": eng(peak / 2 ** 0.5, "V"),
+            "total_rms": eng((level ** 2 + peak ** 2 / 2) ** 0.5, "V")}
 
 
 def ladder2(v, entry):
@@ -919,7 +939,7 @@ def loader_wait(v, entry):
 
 KINDS = {"loader_wait": loader_wait, "dma_plan": dma_plan, "module_steps": module_steps, "dac_points": dac_points, "sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
-         "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
+         "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave, "wave_seen": wave_seen,
          "ladder2": ladder2, "superposition_node": superposition_node,
          "sketch_time": sketch_time, "datasheet": datasheet,
          "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step, "feedback": feedback, "divider_out": divider_out, "probe_split": probe_split, "astable_spread": astable_spread, "rc_clock": rc_clock, "gate_count": gate_count, "reciprocal": reciprocal, "ppm_scale": ppm_scale, "ir_drop": ir_drop, "sample_plan": sample_plan, "converter_codes": converter_codes, "alias": alias}
