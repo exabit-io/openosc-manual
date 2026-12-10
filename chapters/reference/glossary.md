@@ -356,7 +356,7 @@ Drop-out
 :   The least that a linear regulator's input must stay above its output for the output to be held. {{ ref("power/regulator", "The linear regulator") }}
 
 Duty
-:   The width of a pulse as a share of its period: width ÷ period. {{ ref("signals/pulses", "A pulse and its four numbers") }}
+:   The width of a pulse as a share of its period: the width divided by the period. {{ ref("signals/pulses", "A pulse and its four numbers") }}
 
 E series
 :   The standard series of values in which resistors are made: E12 has twelve values in each power of ten, E24 has twenty-four, E96 ninety-six. {{ ref("parts/resistor-codes", "Reading a resistor's value") }}
@@ -629,7 +629,7 @@ n-type
 :   Silicon doped to carry current by spare electrons. {{ ref("semiconductors/what", "What a semiconductor is") }}
 
 Nano
-:   The prefix n, 10⁻⁹, a thousandth of a micro: 1000 nF is 1 µF. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
+:   The prefix n, $10^{-9}$, a thousandth of a micro: 1000 nF is 1 µF. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
 Network
 :   Several resistors in one body, with four terminals on each long side on our board. {{ ref("parts/resistor", "The resistor") }}
@@ -667,7 +667,7 @@ Ohm
 :   The unit of resistance, written Ω (the Greek letter omega). {{ ref("dmm-first/resistor", "Measure a resistor") }}
 
 Ohm's law
-:   For a resistor, the voltage across it is the current through it times its resistance: V = I × R, which also reads I = V ÷ R and R = V ÷ I. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
+:   For a resistor, the voltage across it is the current through it times its resistance: $V = IR$, which also reads $I = \frac{V}{R}$ and $R = \frac{V}{I}$. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
 
 Open
 :   A break: no path for the current to follow. An open circuit is a circuit with a break in it. {{ ref("dmm-first/continuity", "Find a broken wire") }} {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
@@ -751,7 +751,7 @@ Phototransistor
 :   A transistor with a light-sensitive junction, which gives a collector current set by the light. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
 
 Pico
-:   The prefix p, 10⁻¹², a millionth of a millionth: 1 pF is a millionth of a millionth of a farad. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
+:   The prefix p, $10^{-12}$, a millionth of a millionth: 1 pF is a millionth of a millionth of a farad. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
 Piezo
 :   Short for piezoelectric: a material that bends when a voltage is applied, and makes a voltage when it is bent. A piezo buzzer uses that bending. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
@@ -778,7 +778,7 @@ Power
 :   How fast energy is used, or turned into another form, written P. Its unit is the watt. {{ ref("electricity/power", "Power in a resistor") }}
 
 Power of ten
-:   A ten multiplied by itself a number of times: 10³ is a thousand. A negative power divides instead: 10⁻³ is one over 10³, a thousandth. Each prefix names one power of ten. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
+:   A ten multiplied by itself a number of times: $10^3$ is a thousand. A negative power divides instead: $10^{-3}$ is one over $10^3$, a thousandth. Each prefix names one power of ten. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
 Power rating
 :   The most heat, in watts, that a resistor can take without harm. The kit's resistors are rated for a quarter watt. {{ ref("parts/resistor", "The resistor") }}
@@ -1066,7 +1066,7 @@ Thévenin equivalent
 :   The one voltage source and one resistance in series that a network of sources and resistors behaves as, seen from two points. {{ ref("analysis/thevenin", "One source and one resistance in place of a network") }}
 
 Time constant
-:   The resistance times the capacitance, τ = R × C, in seconds. A capacitor charged or emptied through that resistor covers about 63 % of the way in one time constant, and is full or empty for practical purposes after five. {{ ref("parts/capacitor-time", "A capacitor and time") }}
+:   The resistance times the capacitance, $\tau = RC$, in seconds. A capacitor charged or emptied through that resistor covers about 63 % of the way in one time constant, and is full or empty for practical purposes after five. {{ ref("parts/capacitor-time", "A capacitor and time") }}
 
 Time delay
 :   A fuse that tolerates a short surge, such as a motor starting, before it opens. Catalogues mark its speed T. {{ ref("parts/fuse", "The fuse") }}
