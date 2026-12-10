@@ -70,15 +70,17 @@ CARDS = {
                                                     S("src/acquisition/frontend.cpp", 95, "coupling[1]")])]),
     "control": dict(
         kind="function", title=["control word"], sub=[],
-        rows=[("a 16-bit register outside the processor, loaded one bit at a time,\nmost significant bit first",
+        rows=[("a register loaded with a 16-bit word, one bit at a\ntime, most significant bit first",
                [S("src/platform/control_latch.cpp", 9, "external shift clock"),
+                S("src/platform/control_latch.cpp", 31, "GPIO_PIN_1 | GPIO_PIN_3 | GPIO_PIN_7"),
                 S("src/platform/control_latch.cpp", 40, "bit >= 0")]),
               ("GPIOE, driven by software: {PE1} data, {PE7} shift clock,\n{PE3} one pulse after the sixteenth bit",
                [S("src/platform/control_latch.cpp", 31, "GPIO_PIN_1 | GPIO_PIN_3 | GPIO_PIN_7"),
                 S("src/platform/control_latch.cpp", 42, "GPIO_PIN_1"), S("src/platform/control_latch.cpp", 44, "GPIO_PIN_7"),
                 S("src/platform/control_latch.cpp", 48, "GPIO_PIN_3")]),
               ("bit 12 holds the power on: set at start, cleared at power-off",
-               [S("include/openosc/board/zt706s.hpp", 18, "0x1000"), S("src/platform/power.cpp", 53, "ControlLatch::write(0)")])]),
+               [S("include/openosc/board/zt706s.hpp", 17, "power hold"), S("include/openosc/board/zt706s.hpp", 18, "0x1000"),
+                S("src/platform/control_latch.cpp", 17, "holdPowerAtBoot"), S("src/platform/power.cpp", 53, "ControlLatch::write(0)")])]),
     "frontend": dict(
         kind="function", title=["front end"], sub=[],
         rows=[("relays and coupling, set by the control word", [S("include/openosc/acquisition/frontend.hpp", 42, "relays, coupling"),
@@ -118,7 +120,9 @@ CARDS = {
                                                                               S("src/generator/module_output.cpp", 28, "BaudRate = 9600")]),
               ("one 512-byte frame for each setting; the\nmodule answers with a checksum byte", [S("include/openosc/generator/frame_codec.hpp", 9, "Bytes = 512"),
                                                                                               S("include/openosc/generator/module_link.hpp", 10, "checksum byte")]),
-              ("control word bit 10 kept set; its electrical\nrole is not established", [S("include/openosc/board/zt706s.hpp", 21, "1u << 10"),
+              ("control word bit 10: in every scope word, and in\nthe meter word until the output is confirmed off", [S("include/openosc/board/zt706s.hpp", 21, "1u << 10"),
+                                                                                         S("src/acquisition/frontend.cpp", 81, "word = 0x1600"),
+                                                                                         S("include/openosc/generator/control_bits.hpp", 10, "offConfirmed ? 0"),
                                                                                          S("include/openosc/board/zt706s.hpp", 20, "Electrical role not established")]),
               ("{PE10} low, with a pull-up, while it runs;\nwhat it joins is not known", [S("src/platform/board.cpp", 79, "Factory main drives PE10 high"),
                                                                                          S("src/platform/board.cpp", 80, "The external circuit is unknown")])]),
@@ -897,7 +901,7 @@ def alt(board):
     if band["notes"]:
         jack.append(" ".join(band["notes"]))
     text = (f"A block diagram of how the processor of the {board['label']} is joined to the other blocks, in four parts. "
-            "In the middle is the processor, as the firmware is built. At the top is the control word, a register outside the processor. "
+            "In the middle is the processor, as the firmware is built. At the top is the control word, a register that the firmware loads through three of the processor's leads. "
             "On the left are the CH1 and CH2 inputs, the front end, the ADC, the display, the backlight and the keys. "
             "On the right are the meter chip, the generator module, the cell's voltage, the charger and supply status, USB and the external flash. "
             "Each line below is stated by the firmware's source. " + " ".join(sentences))
@@ -946,8 +950,16 @@ def source_files(diagram):
 
 def check(diagram, firmware, wiki):
     """Each cited line must say what it is cited for. A mismatch stops the build: the source changed."""
+    problems = cite_problems(cites(diagram), firmware, wiki)
+    if problems:
+        raise SystemExit("blocks: the source no longer says what tools/blocks.py cites it for; read it again, move the "
+                         "cite, and check the table and the labels:\n  " + "\n  ".join(problems))
+
+
+def cite_problems(found, firmware, wiki):
+    """The cites in `found` that their line no longer bears out, as sentences; an empty list when all hold."""
     problems, lines = [], {}
-    for path, number, words in cites(diagram):
+    for path, number, words in found:
         place = (wiki / path.removeprefix("wiki:")) if path.startswith("wiki:") else (firmware / path)
         if place not in lines:
             lines[place] = place.read_text(errors="replace").split("\n") if place.exists() else None
@@ -961,9 +973,7 @@ def check(diagram, firmware, wiki):
         missing = [piece for piece in pieces if piece not in lines[place][number - 1]]
         if missing:
             problems.append(f"{path}:{number}: no longer reads {missing!r}; it reads: {lines[place][number - 1].strip()[:90]!r}")
-    if problems:
-        raise SystemExit("blocks: the source no longer says what tools/blocks.py cites it for; read it again, move the "
-                         "cite, and check the table and the labels:\n  " + "\n  ".join(problems))
+    return problems
 
 
 def table(board):
@@ -977,6 +987,426 @@ def table(board):
         shown = ", ".join(lead_words(token, leads) for token in tokens)
         rows.append(f"| {block} | {peripheral} | {shown} | " + ", ".join(f"`{name}`" for name in names) + " |")
     return "\n".join(rows)
+
+
+# ---- the control word, bit by bit ----------------------------------------------------------------------------------
+
+# The numbers of the word are read from the firmware's source, each from the line that is cited for it: (file, line, a regular
+# expression with the number in its first group). A line that moved or reads otherwise stops the build, with the file and the
+# line, and so does a bit that the rows below say one thing about and the numbers say another about.
+WORD_PLACES = {
+    "boot": ("include/openosc/board/zt706s.hpp", 18, r"BootPowerControlWord = (0x[0-9A-Fa-f]+);"),
+    "generator": ("include/openosc/board/zt706s.hpp", 21, r"GeneratorControlBits = 1u << (\d+);"),
+    "meter_power": ("src/acquisition/frontend.cpp", 10, r"MeterPower = 1U << (\d+);"),
+    "codes": ("src/acquisition/frontend.cpp", 11, r"codes\[2\]\[11\] = \{\{([\d, ]+)\}, \{([\d, ]+)\}\};"),
+    "scope": ("src/acquisition/frontend.cpp", 81, r"word = (0x[0-9A-Fa-f]+) \| \(settings\.selector\(\) \? InterleaveBits : 0\);"),
+    "code_shift": ("src/acquisition/frontend.cpp", 85, r"codes\[c\]\[range\]\) << \(c \* (\d+)\);"),
+    "range_limit": ("src/acquisition/frontend.cpp", 86, r"if \(range < (\d+)\)"),
+    "range_bit": ("src/acquisition/frontend.cpp", 87, r"word \|= 1U << \((\d+) \+ c\);"),
+    "enable_bit": ("src/acquisition/frontend.cpp", 88, r"word \|= 1U << \((\d+) \+ c\);"),
+    "interleave": ("include/openosc/acquisition/frontend.hpp", 46, r"InterleaveBits = (0x[0-9A-Fa-f]+);"),
+    "scope_off": ("src/acquisition/frontend.cpp", 132, r"ControlLatch::write\((0x[0-9A-Fa-f]+)\);"),
+    "meter": ("src/acquisition/frontend.cpp", 139, r"ControlLatch::write\((0x[0-9A-Fa-f]+) \| MeterPower \| generatorBits\);"),
+    "scope_meter": ("src/acquisition/frontend.cpp", 91, r"(scopeWord_) \| \(scopeMeterPowered_ \? MeterPower : 0\)"),
+    "generator_gate": ("include/openosc/generator/control_bits.hpp", 10, r"(offConfirmed \? 0 : board::Current::GeneratorControlBits)"),
+    "off": ("src/platform/power.cpp", 53, r"ControlLatch::write\((0)\);"),
+    "order": ("src/platform/control_latch.cpp", 40, r"for \(int bit = (15); bit >= 0; --bit\)"),
+    "values": ("include/openosc/acquisition/ranges.hpp", 7, r"Values\[\] = \{([\d, ]+)\};"),
+}
+
+
+def word_numbers(firmware):
+    """The numbers of the control word, read from the source; stops when a cited line no longer holds them."""
+    problems, found, lines = [], {}, {}
+    for name, (path, number, pattern) in WORD_PLACES.items():
+        place = firmware / path
+        if place not in lines:
+            lines[place] = place.read_text(errors="replace").split("\n") if place.exists() else None
+        if lines[place] is None or not 1 <= number <= len(lines[place]):
+            problems.append(f"{path}:{number}: not in the checkout")
+            continue
+        match = re.search(pattern, lines[place][number - 1])
+        if not match:
+            problems.append(f"{path}:{number}: no longer matches /{pattern}/; it reads: {lines[place][number - 1].strip()[:90]!r}")
+            continue
+        found[name] = match.groups()
+    if problems:
+        raise SystemExit("blocks: the control word's numbers are not where tools/blocks.py reads them; read the source again:\n  "
+                         + "\n  ".join(problems))
+    number = lambda key: int(found[key][0], 0)
+    codes = [[int(x) for x in group.split(",")] for group in found["codes"]]
+    values = [int(x) for x in found["values"][0].split(",")]
+    numbers = dict(
+        boot=number("boot"), scope=number("scope"), scope_off=number("scope_off"), meter=number("meter"), off=number("off"),
+        generator=1 << number("generator"), meter_power=1 << number("meter_power"), interleave=number("interleave"),
+        enable_bit=number("enable_bit"), range_bit=number("range_bit"), range_limit=number("range_limit"),
+        code_shift=number("code_shift"), codes=codes, values=values)
+    if len(codes) != 2 or any(len(row) != len(values) for row in codes) or any(not 0 <= c <= 7 for row in codes for c in row):
+        raise SystemExit("blocks: the range-code table of frontend.cpp:11 is no longer two rows of three-bit codes, one for each "
+                         "range of ranges.hpp:7")
+    return numbers
+
+
+def S_(name, line, words):
+    return S({"zt706s.hpp": "include/openosc/board/zt706s.hpp", "frontend.cpp": "src/acquisition/frontend.cpp",
+              "frontend.hpp": "include/openosc/acquisition/frontend.hpp", "control_bits.hpp": "include/openosc/generator/control_bits.hpp",
+              "power.cpp": "src/platform/power.cpp", "bode.cpp": "src/application/bode.cpp",
+              "control_latch.cpp": "src/platform/control_latch.cpp", "ranges.hpp": "include/openosc/acquisition/ranges.hpp",
+              "poll.cpp": "src/instrument/poll.cpp", "data_access.cpp": "src/instrument/data_access.cpp"}[name],
+             line, words)
+
+
+# One row for each bit or run of bits, from bit 15 down (the order the firmware shifts them out). `kinds` says which of the words'
+# parts hold the bit; the numbers of the source must agree, or the build stops. Words are the firmware's: what a bit switches on the
+# board is not said where the source does not say it.
+WORD_ROWS = [
+    ((15,), {"enable"}, "While channel 2 is on.", [S_("frontend.cpp", 88, "1U << (14 + c)")]),
+    ((14,), {"enable"}, "While channel 1 is on.", [S_("frontend.cpp", 88, "1U << (14 + c)")]),
+    ((13,), {"meter_power"}, "The source calls it MeterPower, and calls the function that changes it a change of “the meter's supply”. "
+     "Always in the meter word; in the scope word only while the scope path keeps the meter powered.",
+     [S_("frontend.cpp", 10, "MeterPower"), S_("frontend.cpp", 91, "scopeMeterPowered_ ? MeterPower"), S_("frontend.cpp", 139, "MeterPower"),
+      S_("frontend.hpp", 50, "meter's supply")]),
+    ((12,), {"boot", "scope", "meter"}, "In the boot word, which the source says matches the factory bootloader's power hold, and in every "
+     "scope word and meter word. The power-off word is zero: the source says that write clears “both power-enable bits” and does not "
+     "say which two bits they are.",
+     [S_("zt706s.hpp", 17, "power hold"), S_("zt706s.hpp", 18, "BootPowerControlWord"), S_("frontend.cpp", 81, "word = 0x1600"),
+      S_("frontend.cpp", 139, "0x1200"), S_("power.cpp", 53, "both power-enable bits")]),
+    ((11,), {"interleave"}, "With bit 8, while the interleave is on or, in a build for the interleave probe, while the probe's shared "
+     "input is used. The source calls the two the interleave selector.",
+     [S_("frontend.cpp", 80, "interleave selector"), S_("frontend.hpp", 46, "InterleaveBits"), S_("frontend.hpp", 34, "OPENOSC_INTERLEAVE_PROBE"),
+      S_("frontend.hpp", 37, "return interleave")]),
+    ((10,), {"scope", "generator"}, "In every scope word. In the meter word only while the generator's output is not confirmed off: "
+     "the source says that without it the generator module's output disappeared under the meter. It also says the bit's electrical role "
+     "is not established.",
+     [S_("zt706s.hpp", 20, "Electrical role not established"), S_("zt706s.hpp", 21, "GeneratorControlBits"),
+      S_("frontend.cpp", 81, "word = 0x1600"), S_("control_bits.hpp", 9, "module's output disappeared"),
+      S_("control_bits.hpp", 10, "offConfirmed ? 0"), S_("bode.cpp", 13, "bit 10 is in every Scope word")]),
+    ((9,), {"scope", "meter"}, "In every scope word and in the meter word. The source gives this bit no name.",
+     [S_("frontend.cpp", 79, "Common power/control bits"), S_("frontend.cpp", 81, "word = 0x1600"), S_("frontend.cpp", 139, "0x1200")]),
+    ((8,), {"interleave"}, "With bit 11, as above.", [S_("frontend.hpp", 46, "InterleaveBits")]),
+    ((7,), {"range_flag"}, "While channel 2 is on and its range, as the firmware writes it, is one of the first {low} rows of the range table.",
+     [S_("frontend.cpp", 86, "range < 5"), S_("frontend.cpp", 87, "1U << (6 + c)")]),
+    ((6,), {"range_flag"}, "While channel 1 is on and its range, as the firmware writes it, is one of the first {low} rows of the range table.",
+     [S_("frontend.cpp", 86, "range < 5"), S_("frontend.cpp", 87, "1U << (6 + c)")]),
+    ((5, 4, 3), {"code"}, "Channel 2's range code, three bits, while channel 2 is on.",
+     [S_("frontend.cpp", 11, "codes[2][11]"), S_("frontend.cpp", 85, "codes[c][range]")]),
+    ((2, 1, 0), {"code"}, "Channel 1's range code, three bits, while channel 1 is on.",
+     [S_("frontend.cpp", 11, "codes[2][11]"), S_("frontend.cpp", 85, "codes[c][range]")]),
+]
+
+
+def word_parts(numbers):
+    """Bit -> the parts of the word that hold it, from the numbers of the source."""
+    parts = {}
+    for bit in range(16):
+        mask = 1 << bit
+        held = set()
+        for key in ("boot", "scope", "meter"):
+            if numbers[key] & mask:
+                held.add(key)
+        if numbers["meter_power"] & mask:
+            held.add("meter_power")
+        if numbers["generator"] & mask:
+            held.add("generator")
+        if numbers["interleave"] & mask:
+            held.add("interleave")
+        if bit in (numbers["enable_bit"], numbers["enable_bit"] + 1):
+            held.add("enable")
+        if bit in (numbers["range_bit"], numbers["range_bit"] + 1):
+            held.add("range_flag")
+        if any(numbers["code_shift"] * channel <= bit < numbers["code_shift"] * channel + 3 for channel in (0, 1)):
+            held.add("code")
+        parts[bit] = held
+    return parts
+
+
+def word_problems(numbers):
+    """What the rows say that the numbers of the source do not bear out, and the bits no row speaks of."""
+    parts, problems, spoken = word_parts(numbers), [], set()
+    for bits, kinds, words, _ in WORD_ROWS:
+        for bit in bits:
+            spoken.add(bit)
+            if parts[bit] != kinds:
+                problems.append(f"bit {bit}: the row says it is held by {sorted(kinds)}; the source's numbers say {sorted(parts[bit])}")
+    for bit in range(16):
+        if bit not in spoken and parts[bit]:
+            problems.append(f"bit {bit} is held by {sorted(parts[bit])} and no row speaks of it")
+    return problems
+
+
+def word_cites():
+    found = []
+    for *_, row_cites in WORD_ROWS:
+        found += row_cites
+    return list(dict.fromkeys(found))
+
+
+def source_cell(found):
+    """`file:line`, one for each cite, in the order of the files."""
+    return ", ".join(f"`{Path(path).name}:{number}`" for path, number, _ in found)
+
+
+def word_check(firmware):
+    """The numbers and the cites of the control word table: the source is read each time."""
+    numbers = word_numbers(firmware)
+    problems = word_problems(numbers) + cite_problems(word_cites(), firmware, None)
+    if problems:
+        raise SystemExit("blocks: the control word table no longer agrees with the source:\n  " + "\n  ".join(problems))
+    return numbers
+
+
+def hex16(value):
+    return f"0x{value:04X}"
+
+
+def word_tables(board, firmware):
+    """Three tables, as markdown, built from the source: the words the firmware writes, the bits, and the range codes. Nothing in
+    them is typed in the page: the numbers are read from the lines that the tables cite, and a row that the numbers contradict, or
+    a line that changed, stops the build."""
+    if board.get("id", "zt706s") != "zt706s":
+        raise SystemExit("blocks: the control word table is read from the ZT-706S's source and has no other board")
+    n = word_check(firmware)
+    low = n["range_limit"]
+    scope_notes = (f"{hex16(n['scope'])} with the channel, range and interleave bits, and bit {n['meter_power'].bit_length() - 1} while "
+                   "the scope path keeps the meter powered")
+    words = [
+        ("The boot word", "at boot, to hold the power", hex16(n["boot"]),
+         [S_("zt706s.hpp", 18, "BootPowerControlWord"), S_("control_latch.cpp", 17, "holdPowerAtBoot")]),
+        ("The scope word", "when the scope applies its settings", scope_notes,
+         [S_("frontend.cpp", 81, "word = 0x1600"), S_("frontend.cpp", 85, "codes[c][range]"), S_("frontend.cpp", 88, "1U << (14 + c)"),
+          S_("frontend.cpp", 91, "scopeMeterPowered_ ? MeterPower")]),
+        ("The scope word, both channels off", "when the meter chip is switched off", hex16(n["scope_off"]),
+         [S_("frontend.cpp", 132, "ControlLatch::write(0x1600)"), S_("frontend.hpp", 52, "DMM chip unpowered")]),
+        ("The meter word, the source's DMM word", "when the meter is switched on, and again when the generator's output is confirmed on or off "
+         "while the meter is on",
+         f"{hex16(n['meter'])} with bit {n['meter_power'].bit_length() - 1}, and bit {n['generator'].bit_length() - 1} while the "
+         "generator's output is not confirmed off",
+         [S_("frontend.cpp", 139, "0x1200 | MeterPower | generatorBits"), S_("control_bits.hpp", 10, "offConfirmed ? 0"),
+          S_("data_access.cpp", 130, "meterGeneratorBits_ = generator::controlBits"), S_("data_access.cpp", 131, "frontend_.multimeter("),
+          S_("poll.cpp", 7, "followMeterGenerator"), S_("poll.cpp", 12, "frontend_.multimeter(bits)")]),
+        ("The power-off word", "at power-off", str(n["off"]), [S_("power.cpp", 53, "ControlLatch::write(0)")]),
+    ]
+    problems = cite_problems([c for *_, found in words for c in found], firmware, None)
+    if problems:
+        raise SystemExit("blocks: the control word table no longer agrees with the source:\n  " + "\n  ".join(problems))
+    one = ["| Word | Written | Value | Source |", "|------------|------------|--------------------|----------------------|"]
+    for name, when, value, found in words:
+        one.append(f"| {name} | {when} | {value} | {source_cell(found)} |")
+    two = ["| Bit | When the code sets it | Source |", "|----|--------------------------------|--------------|"]
+    number_words = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
+    for bits, _, text, found in WORD_ROWS:
+        label = str(bits[0]) if len(bits) == 1 else f"{bits[0]} to {bits[-1]}"
+        text = text.replace("{low}", number_words.get(low, str(low)))
+        two.append(f"| {label} | {text} | {source_cell(found)} |")
+    three = ["| Range | Bit 6 (CH1) and bit 7 (CH2) | CH1, bits 2 to 0 | CH2, bits 5 to 3 |", "|----------|----------|----------|----------|"]
+    for index, millivolts in enumerate(n["values"]):
+        shown = f"{millivolts / 1000:g} V/div" if millivolts >= 1000 else f"{millivolts} mV/div"
+        flag = "1" if index < low else "0"
+        three.append(f"| {shown} | {flag} | {n['codes'][0][index]:03b} | {n['codes'][1][index]:03b} |")
+    return "\n".join(one), "\n".join(two), "\n".join(three)
+
+
+# ---- the current path at the jack end, alone ------------------------------------------------------------------------
+# D1. The same joints as the foot of the block diagram, drawn alone and larger: the jacks, the two fuses, the pad at the bare
+# wire's upper end and the COM jack, with what each joint read. Nothing is drawn that board.inside.measured and
+# board.inside.traced do not hold: a joint nobody read is dashed where a photograph traced it and absent where nothing did.
+# The drawing has few words, so its type is larger than the block diagram's: on an A4 page the smallest line of it is about 7 pt.
+
+P_TITLE, P_SUB, P_NOTE = 19.0, 15.5, 15.5      # the sizes of type, in drawing units
+P_TITLE_STEP, P_SUB_STEP = 23.0, 20.0
+# The drawing's right is the board's right, seen from the back with the jacks along the bottom (the view the board file's words use):
+# the 10A jack stands at the right, its fuse's right-hand clip next to it, the bare wire leaves the fuse's left-hand clip to the pad,
+# and the COM jack is at the left. Where the boxes stand, and the words of position under a rating ("along the bottom edge"), are
+# the layout of this drawing, as in the block diagram; the ratings of the fuses and every figure come from the board file.
+PATH_BOXES = dict(jackcom=(14, 116), pad=(190, 210), fuse10=(495, 230), jack10=(860, 120), fuse600=(495, 230), jackma=(860, 120))
+PATH_ROWS = (46, 194)          # the middle line of the 10 A row and of the mA row
+PATH_COM_X = 72                # where the lines to the COM jack come in
+
+
+def path_card(card, x, y, w, h):
+    out = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6" fill="{WASH}" stroke="{INK}" stroke-width="1.5"/>']
+    base = y + PAD + P_TITLE * 0.9
+    for words in card["title"]:
+        out.append(f'<text x="{x + PAD:.1f}" y="{base:.1f}" font-size="{P_TITLE}" font-weight="700" fill="{INK}">{html.escape(words)}</text>')
+        base += P_TITLE_STEP
+    for words in card["sub"]:
+        out.append(f'<text x="{x + PAD:.1f}" y="{base - 2:.1f}" font-size="{P_SUB}" fill="{MUTED}">{html.escape(words)}</text>')
+        base += P_SUB_STEP
+    return "".join(out)
+
+
+def path_model(board):
+    inside = board.get("inside") or {}
+    traced, measured = inside.get("traced") or {}, inside.get("measured") or {}
+    for key in ("a_tab_to_fuse_clip", "ma_tab_to_fuse_clip", "wire_end_to_com_tab", "ma_fuse_to_com_ohms"):
+        value = measured.get(key)
+        if value not in (None, True) and not (isinstance(value, str) and key in TEXT_OHMS):
+            raise SystemExit(f"blocks: board.inside.measured.{key} reads {value!r}; the current-path drawing draws a joint read "
+                             "as joined on ohms (true, with its ohms), or the ohms as text. Tell senior-b what the key holds.")
+    fuses = inside.get("fuses") or {}
+    try:
+        rating10 = fuses["a_jack"]["marking"].split(" ")[0]       # "10A", as printed on the cap
+        rating_ma = fuses["ma_jack"]["marking"].split(" ")[0]     # "600mA"
+    except (KeyError, AttributeError, IndexError):
+        raise SystemExit("blocks: board.inside.fuses.a_jack.marking and ma_jack.marking name the fuses of the current-path drawing")
+    parts = {}
+
+    def part(name, title, sub, middle):
+        x, w = PATH_BOXES[name]
+        h = 2 * PAD + len(title) * P_TITLE_STEP + len(sub) * P_SUB_STEP - (3 if sub else 0)
+        parts[name] = dict(card=dict(title=title, sub=sub), x=x, y=middle - h / 2, w=w, h=h)
+
+    middle = sum(PATH_ROWS) / 2
+    part("jackcom", ["COM jack"], [], middle)
+    part("pad", ["pad between COM", "and mAuA"], [], PATH_ROWS[0])
+    part("fuse10", [f"{rating10} fuse"], ["along the bottom edge"], PATH_ROWS[0])
+    part("jack10", ["10A jack"], [], PATH_ROWS[0])
+    part("fuse600", [f"{rating_ma} fuse"], ["standing at the right edge"], PATH_ROWS[1])
+    part("jackma", ["mAuA jack"], [], PATH_ROWS[1])
+
+    def side(name, which):
+        p = parts[name]
+        return {"left": (p["x"], p["y"] + p["h"] / 2), "right": (p["x"] + p["w"], p["y"] + p["h"] / 2),
+                "top": (p["x"] + p["w"] / 2, p["y"]), "bottom": (p["x"] + p["w"] / 2, p["y"] + p["h"])}[which]
+
+    lines, labels = [], []
+
+    def joint(key, ends, points, words, above, below, traced_key=None):
+        value = measured.get(key)
+        if value is not None:
+            ohms = value if isinstance(value, str) else measured.get(BEEP_OHMS.get(key, ""))
+            lines.append(dict(points=points, basis="measured", words=words, ohms=ohms, a=ends[0], b=ends[1]))
+            if ohms:
+                labels.append((above[0], above[1], ohms, "middle"))
+        elif traced_key and traced.get(traced_key):
+            lines.append(dict(points=points, basis="traced", words=words, ohms=None, a=ends[0], b=ends[1]))
+        else:
+            return
+        labels.append((below[0], below[1], below[2], "middle"))
+
+    a = (side("jack10", "left"), side("fuse10", "right"))
+    mid = (a[0][0] + a[1][0]) / 2
+    joint("a_tab_to_fuse_clip", ("jack10", "fuse10"), list(a), f"the 10A jack's tab and the right-hand clip of the {rating10} fuse",
+          (mid, PATH_ROWS[0] - 9), (mid, PATH_ROWS[0] + 21, ["tab to the", "right-hand clip"]), "a_jack_to_fuse")
+    a = (side("jackma", "left"), side("fuse600", "right"))
+    mid = (a[0][0] + a[1][0]) / 2
+    joint("ma_tab_to_fuse_clip", ("jackma", "fuse600"), list(a), f"the mAuA jack's tab and the lower clip of the {rating_ma} fuse",
+          (mid, PATH_ROWS[1] - 9), (mid, PATH_ROWS[1] + 21, ["tab to the", "lower clip"]), "ma_jack_to_fuse")
+    # the bare wire, from the left-hand clip of the lying fuse to the pad: traced, never read
+    if traced.get("fuse_to_bare_wire"):
+        a = (side("fuse10", "left"), side("pad", "right"))
+        lines.append(dict(points=list(a), basis="traced", words=f"the left-hand clip of the {rating10} fuse, by a bare wire, and the pad between COM and mAuA",
+                          ohms=None, a="fuse10", b="pad"))
+        labels.append(((a[0][0] + a[1][0]) / 2, PATH_ROWS[0] - 9, "bare wire", "middle"))
+    top_com, bottom_com = side("jackcom", "top")[1], side("jackcom", "bottom")[1]
+    start = side("pad", "left")
+    joint("wire_end_to_com_tab", ("pad", "jackcom"), [start, (PATH_COM_X, start[1]), (PATH_COM_X, top_com)],
+          "the pad between COM and mAuA and the COM jack's tab",
+          ((start[0] + PATH_COM_X) / 2, start[1] - 9), ((start[0] + PATH_COM_X) / 2, start[1] + 21, ["to the", "COM jack's tab"]))
+    start = side("fuse600", "left")
+    joint("ma_fuse_to_com_ohms", ("fuse600", "jackcom"), [start, (PATH_COM_X, start[1]), (PATH_COM_X, bottom_com)],
+          f"the {rating_ma} fuse's upper clip and the COM jack's tab",
+          ((start[0] + PATH_COM_X) / 2, start[1] - 9), ((start[0] + PATH_COM_X) / 2, start[1] + 21, ["upper clip to the COM jack's tab"]))
+    how = measured.get("current_paths_how")
+    notes = " ".join(piece for piece in (
+        f"Read with {how}." if how else "", ohms_note(measured),
+        "The bare wire itself was traced on photographs and not read." if traced.get("fuse_to_bare_wire") else "") if piece)
+    note_lines = wrap(notes, 104)
+    bottom = max(p["y"] + p["h"] for p in parts.values())
+    note_top = bottom + 56
+    legend_top = note_top + len(note_lines) * P_NOTE * 1.3 + 14
+    items = [("traced", "traced by eye on photographs; nothing measured"),
+             ("measured", "read with a second meter on ohms; the figure is beside the line"),
+             ("solid-box", "a part that we saw on the board")]
+    return dict(parts=parts, lines=lines, labels=labels, notes=note_lines, note_top=note_top, legend=(items, legend_top),
+                height=legend_top + 8 + len(items) * 26, ratings=(rating10, rating_ma))
+
+
+def path_legend(items, top):
+    out = [f'<line x1="14" y1="{top - 12:.1f}" x2="{WIDTH - 14}" y2="{top - 12:.1f}" stroke="{RULE}" stroke-width="1"/>']
+    y = top + 14
+    for kind, words in items:
+        if kind in ("traced", "measured"):
+            out.append(line([(14, y), (74, y)], kind))
+        else:
+            out.append(f'<rect x="14" y="{y - 8:.1f}" width="60" height="16" rx="3" fill="{WASH}" stroke="{INK}" stroke-width="1.5"/>')
+        out.append(words_at(92, y + 5, words, size=P_NOTE, fill=INK))
+        y += 26
+    return "".join(out)
+
+
+def path_svg(board):
+    model = path_model(board)
+    # font-family on the root, as in svg(): WeasyPrint does not read the stylesheet's variable for an SVG.
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" font-family="Atkinson Hyperlegible Next, sans-serif" '
+           f'viewBox="0 0 {WIDTH} {model["height"]:.0f}" width="{WIDTH}" height="{model["height"]:.0f}">']
+    for item in model["lines"]:
+        out.append(line(item["points"], item["basis"]))
+    for part in model["parts"].values():
+        out.append(path_card(part["card"], part["x"], part["y"], part["w"], part["h"]))
+    for x, y, words, anchor in model["labels"]:
+        out.append(words_at(x, y, words, anchor=anchor, size=P_NOTE, fill=MUTED))
+    if model["notes"]:
+        out.append(words_at(14, model["note_top"], model["notes"], size=P_NOTE, fill=MUTED))
+    items, top = model["legend"]
+    out.append(path_legend(items, top))
+    out.append("</svg>")
+    return "".join(out)
+
+
+def path_alt(board):
+    model = path_model(board)
+    sentences = []
+    for item in model["lines"]:
+        style = {"traced": "traced on photographs, not measured", "measured": "read with a second meter on ohms"}[item["basis"]]
+        extra = f", {item['ohms']}" if item.get("ohms") else ""
+        sentences.append(f"{item['words'][0].upper()}{item['words'][1:]} ({style}{extra}).")
+    rating10, rating_ma = model["ratings"]
+    text = (f"A drawing of the meter's current path at the jack end of one {board['label']}, from photographs and measurements. "
+            f"In the top row, from the left, are the pad between COM and mAuA, the {rating10} fuse, which lies along the bottom edge of "
+            f"the board, and the 10A jack. In the bottom row are the {rating_ma} fuse, which stands at the right edge, and the mAuA jack. "
+            "The COM jack stands at the left, between the rows. The drawing's right is the board's right, seen from the back with the "
+            f"jacks along the bottom. The {rating_ma} fuse is drawn lying: its upper clip on the board is at the left of its box and its "
+            "lower clip at the right. " + " ".join(sentences))
+    if model["notes"]:
+        text += " " + " ".join(model["notes"])
+    return text
+
+
+def path_fit(board):
+    """The same check as fit(), for the current-path drawing: every word against its box or its gap, in Atkinson."""
+    try:
+        from PIL import ImageFont
+    except ImportError:
+        raise SystemExit("blocks --fit: Pillow is not installed")
+    fonts = REPO / "build" / "fonts"
+    regular = ImageFont.truetype(str(fonts / "AtkinsonHyperlegibleNext-Regular.ttf"), 100)
+    bold = ImageFont.truetype(str(fonts / "AtkinsonHyperlegibleNext-Bold.ttf"), 100)
+    model, problems = path_model(board), []
+    width = lambda font, words, size: font.getlength(words) * size / 100
+    for name, part in model["parts"].items():
+        for words in part["card"]["title"]:
+            if width(bold, words, P_TITLE) > part["w"] - 2 * PAD - 6:
+                problems.append(f"{name}: {words!r} too wide")
+        for words in part["card"]["sub"]:
+            if width(regular, words, P_SUB) > part["w"] - 2 * PAD - 6:
+                problems.append(f"{name}: {words!r} too wide")
+    for x, y, words, anchor in model["labels"]:
+        for piece in (words if isinstance(words, list) else [words]):
+            half = width(regular, piece, P_NOTE) / 2
+            # a label is centred on its line, in the gap between the boxes of its row: neither end may reach a box
+            for p in model["parts"].values():
+                if p["y"] - 4 <= y <= p["y"] + p["h"] + 40 and x - half < p["x"] + p["w"] and x + half > p["x"]:
+                    problems.append(f"label {piece!r} at {x:.0f},{y:.0f} touches the box at {p['x']:.0f}")
+            if x - half < 10 or x + half > WIDTH - 10:
+                problems.append(f"label {piece!r} runs off the drawing")
+    for words in model["notes"]:
+        if width(regular, words, P_NOTE) > WIDTH - 28:
+            problems.append(f"note too long: {words!r}")
+    for _, words in model["legend"][0]:
+        if width(regular, words, P_NOTE) > WIDTH - 92 - 14:
+            problems.append(f"legend too long: {words!r}")
+    return problems
 
 
 # ---- a check that the words fit their boxes, in the page's own type ----------------------------------------------
@@ -1041,7 +1471,15 @@ if __name__ == "__main__":
     print(alt(board))
     print(table(board))
     print(", ".join(source_files(diagram)))
+    if "--path" in args:
+        out = REPO / "build" / f"current-path-{name}.svg"
+        out.write_text(path_svg(board))
+        print(out)
+        print(path_alt(board))
+    if "--word" in args:
+        for piece in word_tables(board, openosc.root()):
+            print(piece + "\n")
     if "--fit" in args:
-        problems = fit(board)
+        problems = fit(board) + [f"current path: {p}" for p in path_fit(board)]
         print("fit:", "all words fit" if not problems else "\n  " + "\n  ".join(problems))
     print("height", model_of(board)["height"])

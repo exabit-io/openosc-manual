@@ -1,9 +1,29 @@
-{#! sources: board:inside; board:observed.storage_page; src:include/openosc/board/zt706s.hpp; src:include/openosc/board/capabilities.hpp; src:include/openosc/settings/run_mode.hpp; src:boards/zt706s.json; src:platformio.ini; src:src/platform/control_latch.cpp; src:src/platform/power.cpp; src:src/platform/board.cpp; src:src/platform/clocks.cpp; src:src/acquisition/frontend.cpp; src:include/openosc/acquisition/frontend.hpp; src:src/acquisition/capture.cpp; src:src/acquisition/adc_clock.cpp; src:src/acquisition/trigger_gate.cpp; src:src/measurement/dmm/uart_dma.cpp; src:include/openosc/measurement/dmm/packet.hpp; src:include/openosc/measurement/dmm/meter_commands.hpp; src:src/generator/module_output.cpp; src:include/openosc/generator/control_bits.hpp; src:include/openosc/generator/frame_codec.hpp; src:include/openosc/generator/module_link.hpp; src:docs/AWG.md; src:src/display/panel.cpp; src:include/openosc/display/display.hpp; src:src/platform/input.cpp; src:src/storage/spi_bus.cpp; src:src/storage/nor_probe.cpp; src:src/ui/settings/information.cpp; src:src/recovery/screens.cpp; src:src/platform/battery_monitor.cpp; src:include/openosc/power/battery.hpp; src:src/usb/pcd_init.cpp; wiki:Mod-FPGA-and-Fast-ADC; wiki:Mod-Larger-NOR-Flash; wiki:Supported-Devices !#}
+{#! sources: board:inside; board:observed.storage_page; src:include/openosc/board/zt706s.hpp; src:include/openosc/board/capabilities.hpp; src:include/openosc/settings/run_mode.hpp; src:boards/zt706s.json; src:platformio.ini; src:src/platform/control_latch.cpp; src:src/platform/power.cpp; src:src/platform/board.cpp; src:src/platform/clocks.cpp; src:src/acquisition/frontend.cpp; src:include/openosc/acquisition/frontend.hpp; src:include/openosc/acquisition/ranges.hpp; src:src/application/bode.cpp; src:src/instrument/poll.cpp; src:src/instrument/data_access.cpp; src:src/acquisition/capture.cpp; src:src/acquisition/adc_clock.cpp; src:src/acquisition/trigger_gate.cpp; src:src/measurement/dmm/uart_dma.cpp; src:include/openosc/measurement/dmm/packet.hpp; src:include/openosc/measurement/dmm/meter_commands.hpp; src:src/generator/module_output.cpp; src:include/openosc/generator/control_bits.hpp; src:include/openosc/generator/frame_codec.hpp; src:include/openosc/generator/module_link.hpp; src:docs/AWG.md; src:src/display/panel.cpp; src:include/openosc/display/display.hpp; src:src/platform/input.cpp; src:src/storage/spi_bus.cpp; src:src/storage/nor_probe.cpp; src:src/ui/settings/information.cpp; src:src/recovery/screens.cpp; src:src/platform/battery_monitor.cpp; src:include/openosc/power/battery.hpp; src:src/usb/pcd_init.cpp; wiki:Mod-FPGA-and-Fast-ADC; wiki:Mod-Larger-NOR-Flash; wiki:Supported-Devices !#}
 The drawing in {{ ref("inside/blocks", "How the parts work together") }} names the processor's leads block by block. The table lists every lead it names once, under the block and the peripheral that use it.
 
 {{ blocks_table() }}
 
 Table: The processor's leads that the drawing names. The names are the firmware's. The numbers are ST's for the 100-lead package (data sheet DS13196 Rev 7, Table 7): we did not check any of them against our board, and no lead was tied to anything with a meter. The source column names the firmware's files.
+
+### The control word, bit by bit
+
+The processor loads the control word into a register through three of its leads, one bit after another, bit 15 first (control_latch.cpp:31 and :40-50). While a word is shifted in, the register's outputs, including the power-hold bits, ripple (control_latch.cpp:9-10); the source keeps a shift short for that reason, and because every shift disturbs the instrument's supply, a word that has not changed is never sent again. After the sixteenth bit the code sets lead PE3 and clears it. The firmware writes the words of the first table below.
+
+{{ blocks_word("words") }}
+
+Table: The words the firmware writes to the control word. The values are read from the firmware's source each time this manual is built, and the lines are in the last column.
+
+The second table gives each bit as the code sets it. It names a bit where the source names it and quotes what the source says of it; it does not say what a bit does on the board. For bit 10 the source says its electrical role is not established, and for bit 9 it gives no name.
+
+{{ blocks_word("bits") }}
+
+Table: The control word, bit by bit, bit 15 first. Each row names the lines of the firmware's source that it rests on.
+
+Bits 0 to 2 (CH1) and 3 to 5 (CH2) hold the channel's range code, three bits, one code for each range of the firmware's table. Bit 6 (CH1) or bit 7 (CH2) is set, while that channel is on, for the ranges marked 1 below.
+
+{{ blocks_word("codes") }}
+
+Table: The range codes of the control word, for each range of the firmware's table, in volts per division, as the source gives them. A bit set for a range is written as 1. In the interleave, with the range boost on, the range the firmware writes for CH1 is one step above the one set, up to the highest range (physicalRange in frontend.hpp); the boost exists only within the interleave.
 
 ### What else the drawing shows
 
@@ -11,7 +31,7 @@ The processor. Its top is blank, so the drawing names it as the firmware is buil
 
 The ADC. The firmware speaks of "the ADCs" and the wiki of one dual-channel ADC, and we did not read its marking on the board, so the drawing says neither one nor two: it shows two lanes of eight bits, CH1 and CH2, and two clock lines. The sample clock is the core clock divided by two or four, depending on the performance setting.
 
-The control word. Its bits set the range and the channels in the front end, switch the meter's supply, carry the generator bit and hold the power on. The firmware sets bit 12 at start and clears "both power-enable bits" at power-off without saying which the second is. The firmware keeps bit 10 set for the generator module because without it the module's output disappeared while the multimeter was in use; the source's note says the bit's electrical role is not established.
+The control word. Its bits are in the tables above, with what the source says of each: the front end's range and channel bits, bit 13 (MeterPower), the power hold and the generator's bit 10.
 
 The external flash. The firmware reads the chip's identity when it starts, and you can read it:
 {{ menu("Settings", "Device", "Storage") }}, on the {{ row_page("settings/device/storage") }} page of the Device list, shows it

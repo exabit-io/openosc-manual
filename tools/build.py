@@ -290,7 +290,7 @@ class Book:
             "year": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).year,
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
             "place": self.place, "front": self.front, "photo": self.photo,
-            "blocks": self.blocks, "blocks_table": self.blocks_table, "package": self.package,
+            "blocks": self.blocks, "blocks_table": self.blocks_table, "blocks_word": self.blocks_word, "current_path": self.current_path, "package": self.package,
             "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite, "the_book": self.book,
             # How many circuits there are to build: one per section (the serial section has three drawings).
             "circuit_count": len({entry.get("section", name) for name, entry in self.circuits.items()
@@ -425,6 +425,24 @@ class Book:
         """The table under the block diagram: how the firmware connects the processor to each block, with the pins
         and the lines of source that set them."""
         return "\n\n" + blocks.table(self.board) + "\n\n"
+
+    def current_path(self, caption):
+        """Our own drawing of the meter's current path at the jack end of the board, alone (tools/blocks.py path_svg): the jacks, the
+        two fuses, the pad at the bare wire's upper end and the COM jack, with what each joint read on ohms, from board.inside.measured
+        and board.inside.traced. A joint nobody read is dashed where a photograph traced it and absent where nothing did. Only for the
+        ZT-706S: {% if board.inside is defined %}."""
+        drawing = described(blocks.path_svg(self.board), blocks.path_alt(self.board))
+        return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
+                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+
+    def blocks_word(self, which):
+        """One of the three tables of the control word, bit by bit (tools/blocks.py): "words" (what the firmware writes), "bits"
+        (each bit, with the line of source) or "codes" (the range codes). Read from the firmware's source on every build, which
+        stops when a cited line or a number no longer agrees with the rows. Only for the ZT-706S: {% if board.inside is defined %}."""
+        tables = dict(zip(("words", "bits", "codes"), blocks.word_tables(self.board, openosc.root())))
+        if which not in tables:
+            fail(f"blocks_word({which!r}): one of words, bits, codes")
+        return "\n\n" + tables[which] + "\n\n"
 
     # ---- practice circuits (circuits/*.yml, tools/circuits.py) ------------------------------------
 
