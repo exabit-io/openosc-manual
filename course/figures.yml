@@ -138,3 +138,5 @@ figures:
   between-to-voltage-steps: {alt: "A zoomed stretch of a sine as twelve steps, six either side of the middle of its range, where the wave is steepest. Each step is a flat stair; the stairs follow a smooth grey curve, the sine they approximate, and the step heights are small against the scale shown."}
   # numbers/keeping (writer 1, edition F): a NOR page written a byte at a time, and the update layout's sector erased at once
   keeping-pages: {alt: "A grid of 256 small squares, one NOR page, with the written bytes dark and the rest erased, all ones. Beside it a tall bar of the processor's flash sector in the update layout, 32 pages stacked, erased all at once. Drawn, not seen."}
+  # building/soldering (writer 1, edition F): a through-hole joint in section, the solder wetting the lead and the pad
+  solder-joint: {alt: "A through-hole joint in section: a metal lead through a hole in a copper pad on the board, with solder wetting both the lead and the pad in a fillet. The two solder alloys' melting points are printed at the top. Drawn, not seen; not a photograph."}

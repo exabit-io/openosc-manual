@@ -3101,7 +3101,39 @@ def keeping_pages(ex):
     return frame(w, h, body)
 
 
-DRAWINGS.update({"keeping-pages": keeping_pages})  # numbers/keeping
+def solder_joint(ex):
+    """building/soldering: a through-hole joint in section: the lead through its hole in a copper pad on the board, and the solder
+    wetting both as a fillet. The two alloys' melting points are printed from the makers' sheets (ds-sn63pb37, ds-sac305).
+    Drawn, not seen; the drawing is a shape, not a measure."""
+    tin = ex["ds-sn63pb37"]["melting"]
+    lead_free = ex["ds-sac305"]["melting"]
+    w, h = 600, 340
+    copper, solder, lead_metal, board = "#b87333", "#c9ced6", "#7d8794", "#dfe6ec"
+    body = [
+        text(40, 24, f"Sn63Pb37 melts at {tin}", size=PS, anchor="start", fill=INK),
+        text(40, 42, f"SAC305 melts at {lead_free}", size=PS, anchor="start", fill=INK),
+        f'<rect x="90" y="236" width="420" height="40" fill="{board}" stroke="{RULE}"/>',
+        f'<rect x="150" y="222" width="300" height="14" fill="{copper}" stroke="{INK}" stroke-width="0.8"/>',
+        f'<rect x="292" y="60" width="16" height="216" fill="{lead_metal}"/>',
+    ]
+    fillet = [(232, 222), (258, 196), (292, 172), (308, 172), (342, 196), (368, 222)]
+    pts = " ".join(f"{x},{y}" for x, y in fillet)
+    body.append(f'<polygon points="{pts}" fill="{solder}" stroke="{INK}" stroke-width="1.0"/>')
+    body += [
+        line(252, 114, 292, 118, INK, 0.8),
+        text(248, 110, "the lead", size=PS, anchor="end", fill=INK),
+        line(146, 220, 150, 226, INK, 0.8),
+        text(140, 214, "copper pad", size=PS, anchor="end", fill=INK),
+        line(372, 196, 352, 200, INK, 0.8),
+        text(378, 192, "solder, wetting both", size=PS, anchor="start", fill=INK),
+        text(516, 262, "board", size=PS, anchor="start", fill=MUTED),
+        text(w / 2, h - 34, "Drawn, not seen: a joint in section as it should look once the solder has wetted", size=PS, fill=MUTED),
+        text(w / 2, h - 18, "both the lead and the pad. Not a photograph.", size=PS, fill=MUTED),
+    ]
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"keeping-pages": keeping_pages, "solder-joint": solder_joint})  # numbers/keeping, building/soldering
 
 
 # ---- edition E, writer 2: numbers/binary, numbers/buses, numbers/program, between/to-voltage (one block) ----
