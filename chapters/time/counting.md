@@ -2,7 +2,6 @@
 {% set g = ex("gate-count") %}
 {% set rec = ex("reciprocal") %}
 {% set astable = circuits["timer-astable"].facts %}
-
 A counter counts events. Pointed at a repeating signal, it counts the edges, and the frequency is the number of edges
 in each second. So there are two ways to find it: count the edges in a set time, or time a set number of edges. Your
 oscilloscope's counter uses both, one in each mode. A divider is a counter that gives one output edge for every N input edges, so a counter can take a fast clock down to a slow one.

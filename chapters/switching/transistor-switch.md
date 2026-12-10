@@ -3,17 +3,14 @@
 {% set f = ex("ds-2n7000") %}
 {% set dd = ex("ds-1n5817") %}
 {% set t = circuits["timer-astable"].facts %}
-A transistor that is driven hard on is almost a closed switch, and one that is off passes almost no current. The
-bipolar transistor and the field-effect transistor do this in the same two states: {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
-and {{ ref("semiconductors/fet", "The field-effect transistor") }} measured them on and off. This section switches
-something that is not a resistor: a coil.
+A transistor driven hard on is almost a closed switch, and one that is off passes almost no current. The bipolar
+and field-effect transistors do this ({{ ref("semiconductors/bipolar", "The bipolar transistor") }};
+{{ ref("semiconductors/fet", "The field-effect transistor") }}). Here the load is a coil.
 
 ### Why a coil needs a diode
 
-A coil stores energy in its field. While its current flows, the coil holds that energy. When the current is cut, the
-coil's voltage rises, as the rate at which its current falls times its inductance, until something carries the current
-on. The coil section warns that this voltage can damage the part that cuts the current. A diode across the coil
-carries the current on, and it is the usual way to prevent that damage, as the coil section promised.
+When a coil's current is cut, the coil's voltage rises until something carries the current on, and that voltage can
+damage the part that cuts the current. A diode across the coil carries the current on, as {{ ref("parts/coil", "What it looks like") }} promised.
 
 ### The circuit
 
@@ -51,9 +48,6 @@ lower than that, so the true figure is higher; we have not measured it. The diod
 no higher than {{ dd.vf_01 }} (page {{ dd.vf_01_page }} of its sheet: the maximum at 0.1 A; the coil's current is lower,
 so its drop is lower). The plateau is therefore no higher than {{ x.clamp }}.
 
-We do not run the coil without the diode. The drain would then rise, at each turn-off, until the 2N7000 breaks down at
-its limit of {{ f.vds_max }} (page {{ f.vds_max_page }} of its sheet). The diode prevents that.
-
 ### Measure it
 
 You need the 555 circuit of {{ ref("practice/timer-astable", "A 555 timer that runs by itself") }}, the 2N7000, the 1N5817,
@@ -63,10 +57,11 @@ the kit's coil and resistor, the battery, the meter and the probe. Measure the c
 1. Measure the coil with the ohms function, as {{ ref("dmm-functions/resistance", "Resistance") }} explains, and write
    down its resistance. It is the coil's own part of the time constant.
 2. With the battery off, build the 555 of its section, with its output left free for the next step.
-3. Check the diode's band against the drawing, and then build the coil branch: the resistor, the coil and the drain,
-   with the 1N5817 across the coil. A diode the wrong way round conducts across the coil while the 2N7000 is on, so the
-   coil is bypassed, and the resistor bounds the current through it at {{ x.reversed_current }}, the battery's voltage
-   over the resistor.
+3. Check the diode's band against the drawing before the battery is connected, then build the coil branch with the
+   1N5817 across the coil. The band matters at turn-off. A diode the wrong way round is reverse-biased when the coil drives
+   the drain up, so it catches nothing: the drain rises as if there were no diode, past the 2N7000's limit of
+   {{ f.vds_max }} (page {{ f.vds_max_page }} of its sheet). While the 2N7000 is on, the reversed diode would also bypass
+   the coil, and the resistor bounds the current through it at {{ x.reversed_current }}.
 4. Connect the 2N7000's source to the common point, and its gate to the 555's output, with no resistor between them.
 5. Clip the probe to the drain, and its ground clip to the common point. Set the probe to X10 and the channel's probe
    row to 10:1, as {{ ref("practice/rectifier", "A rectifier and its smoothing capacitor") }} does, and set the volts per

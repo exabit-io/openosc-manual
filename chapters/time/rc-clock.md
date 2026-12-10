@@ -3,7 +3,6 @@
 {% set rc = ex("rc-clock") %}
 {% set tc = ex("tol-103") %}
 {% set tr = ex("tol-100k") %}
-
 A capacitor charging through a resistor does not reach its final voltage at once. In each time constant, RC, it covers
 about 63 % of the gap that is left, and {{ ref("parts/capacitor-time", "The time constant") }} and {{ ref("practice/rc-step", "Watch the capacitor charge") }} show the charge. Now let a circuit watch the capacitor's voltage, switch the charge's direction when the voltage reaches one level, and switch it back when the voltage reaches a second level. The voltage then swings between the two levels, over and over, for as long as the power lasts. That is a clock.
 

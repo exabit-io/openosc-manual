@@ -433,6 +433,7 @@ parts:
           - {id: switching, title: "The switching converter", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "1.6.7", "title": "Inductive loads and diode protection", "page": "38"}, {"section": "9.6.4", "title": "Converters with inductors: the basic non-isolated topologies", "page": "641"}, {"book": "mims", "title": "Coils", "page": "39"}]}
           - {id: charging, title: "Charging a lithium cell", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "9.12.1", "title": "Battery characteristics", "page": "687"}]}
           - {id: protection, title: "Protecting a circuit", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "1.6.6", "title": "Circuit applications of diodes", "page": "35"}]}
+          - {id: try, title: "Things to try and to work out", brief: "Questions on the chapter, worked from data; the answers are in the chapter Answers.", sources: [course/examples.yml]}
       - id: switching
         title: Switching and amplifying
         brief: "Chapter text: switching a coil, gain, feedback, the comparator, the attenuator."
@@ -443,6 +444,18 @@ parts:
           - {id: opamp, title: "Feedback", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "4.1.1", "title": "Feedback and op-amps", "page": "223"}, {"section": "4.2.2", "title": "Noninverting amplifier", "page": "226"}, {"section": "4.4.1", "title": "Departure from ideal op-amp performance", "page": "243"}, {"book": "mims", "title": "Operational amplifiers", "page": "93"}]}
           - {id: comparator, title: "Switching levels, and hysteresis", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "4.3.2", "title": "Nonlinear circuits", "page": "236"}, {"book": "mims", "title": "Comparator circuits", "page": "124"}]}
           - {id: attenuator, title: "Bringing a large voltage down", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "1.2.3", "title": "Voltage dividers", "page": "7"}, {"section": "Appendix O", "title": "The Oscilloscope", "page": "1158"}, {"book": "mims", "title": "Resistors", "page": "31"}]}
+          - {id: try, title: "Things to try and to work out", brief: "Questions on the chapter, worked from data; the answers are in the chapter Answers.", sources: [course/examples.yml]}
+      - id: time
+        title: Time
+        brief: "Chapter text: an RC clock, the 555, the crystal oscillator, counting."
+        sources: [.team/METHOD.md]
+        sections:
+          - {id: rc-clock, title: "A resistor and a capacitor as a clock", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "1.4.2", "title": "RC circuits: V and I versus time", "page": "21"}, {"section": "7.1.2", "title": "Relaxation oscillators", "page": "425"}, {"book": "mims", "title": "Resistor and capacitor applications", "page": "36"}]}
+          - {id: timer, title: "The 555 timer", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "7.1.3", "title": "The classic oscillator-timer chip: the 555", "page": "428"}, {"section": "7.2.1", "title": "Step-triggered pulses", "page": "458"}, {"book": "mims", "title": "Timers", "page": "94"}, {"book": "mims", "title": "Timer circuits", "page": "126"}]}
+          - {id: crystal, title: "The crystal and the ceramic resonator", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "7.1.6", "title": "Quartz-crystal oscillators", "page": "443"}, {"section": "7.1.6", "title": "Quartz-crystal oscillators, part G: ceramic resonators", "page": "450"}]}
+          - {id: oscillator, title: "A clock from a crystal", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "7.1.6", "title": "Quartz-crystal oscillators", "page": "443"}, {"section": "13.13", "title": "Phase-locked loops", "page": "955"}]}
+          - {id: counting, title: "Counting and dividing", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "10.4.2", "title": "Clocked flip-flops", "page": "734"}, {"section": "10.5.2", "title": "Counters", "page": "741"}, {"book": "mims", "title": "Sequential logic circuits", "page": "88"}]}
+          - {id: try, title: "Things to try and to work out", brief: "Questions on the chapter, worked from data; the answers are in the chapter Answers.", sources: [course/examples.yml]}
       - id: practice
         title: Practice circuits
         brief: "Why build circuits to learn an instrument, what this chapter needs, and the order to take the circuits in. Every circuit runs from a 9 V battery or from the instrument's own generator."
@@ -484,6 +497,9 @@ parts:
           - {id: parts, title: "Answers: Parts one kind at a time", brief: "The answers to parts/try, worked from data.", sources: [course/examples.yml], read: []}
           - {id: semiconductors, title: "Answers: Semiconductors", brief: "The answers to semiconductors/try, worked from data.", sources: [course/examples.yml], read: []}
           - {id: chips, title: "Answers: Chips as parts", brief: "The answers to chips/try, worked from data.", sources: [course/examples.yml], read: []}
+          - {id: power, title: "Answers: Power", brief: "The answers to power/try, worked from data.", sources: [course/examples.yml], read: []}
+          - {id: switching, title: "Answers: Switching and amplifying", brief: "The answers to switching/try, worked from data.", sources: [course/examples.yml], read: []}
+          - {id: time, title: "Answers: Time", brief: "The answers to time/try, worked from data.", sources: [course/examples.yml], read: []}
 
   - title: Files, computers and settings
     chapters:

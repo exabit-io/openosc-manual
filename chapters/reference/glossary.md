@@ -50,6 +50,7 @@ alternate function
 Amplifier
 :   A circuit whose output is a bigger copy of its input, with the extra power taken from its supply. {{ ref("switching/amplifier", "What gain is") }}
 
+{% if board.id == "zt706s" %}
 Amplitude
 :   The height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen is the module's nominal figure.{% if board.observed is defined and board.observed.generator_sine is defined %} A 1 kHz sine from one ZT-706S, set to {{ board.observed.generator_sine.setting }}, read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on a second ZT-706S, with only that instrument's probe as the load: what one instrument showed, not a specification.{% endif %} {{ ref("generator/level-module", "Output level") }}
 {% endif %}
@@ -64,6 +65,9 @@ Anode
 
 Armature
 :   The movable iron part of a relay. The coil pulls it, and it moves the contacts. {{ ref("parts/relay", "The relay") }}
+
+Astable
+:   Said of a circuit that switches back and forth by itself, with no outside trigger, such as the 555's connection that runs freely. {{ ref("time/timer", "The 555 timer") }}
 
 Auto Setup
 :   The oscilloscope's one-press setting that fits the picture to the signal. {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}
@@ -146,6 +150,9 @@ Cell
 :   One electrochemical unit that stores charge. A battery is one cell or several cells in a case. {{ ref("opening/cell", "Replace the cell") }}
 {% endif %}
 
+Ceramic resonator
+:   A part that sets a clock's frequency in the same circuit as a crystal, with a looser tolerance than a crystal's. {{ ref("time/crystal", "The crystal and the ceramic resonator") }}
+
 Charge
 :   A property of matter. Electrons carry negative charge, and atoms that lack electrons carry positive charge. Charges of one sign repel each other. {{ ref("electricity/current", "Charge and current") }}
 
@@ -226,6 +233,9 @@ Continuity
 
 Coulomb
 :   The unit of charge, written C. One coulomb is the charge that one ampere carries past a point in one second. {{ ref("electricity/current", "Charge and current") }}
+
+Counter
+:   A circuit, or a part of a chip, that counts edges. Counted over a known time, the edges give a frequency. {{ ref("time/counting", "Counting and dividing") }}
 
 CRC32
 :   A checksum: a short number computed from a file, so that a copy which differs from the original shows up. Recovery uses it to see that the file is complete. {{ ref("install/firmware", "Step 2: install the firmware") }}
@@ -424,6 +434,9 @@ frame buffer
 Frequency
 :   How many complete waves happen in one second. It is one divided by the period. {{ ref("scope-first/what-it-shows", "What the grid means") }}
 
+Frequency divider
+:   A counter that gives one output edge for every so many input edges, so its output's frequency is the input's divided by that number. {{ ref("time/counting", "Counting and dividing") }}
+
 Fuse
 :   A part that melts and opens the path when too much current flows. {{ ref("safety/current-jacks", "The current jacks") }}
 
@@ -596,6 +609,9 @@ Milli
 Momentary
 :   Said of a switch that returns to its open position when it is released. {{ ref("parts/switch", "Switches and push buttons") }}
 
+Monostable
+:   Said of a circuit that gives one pulse of a set length each time it is triggered, and then waits; also called a one-shot. {{ ref("time/timer", "The 555 timer") }}
+
 MOSFET
 :   The common kind of field-effect transistor, with an insulating oxide layer under its gate. {{ ref("semiconductors/fet", "The field-effect transistor") }}
 
@@ -698,6 +714,9 @@ Panel
 Parallel
 :   Two parts that join the same two points, so that each has the same voltage across it. {{ ref("electricity/series-parallel", "Series and parallel") }}
 
+Parts per million (ppm)
+:   A share of a million, used for how far a frequency may be off: 1 ppm of 1 MHz is 1 Hz. {{ ref("time/crystal", "The crystal and the ceramic resonator") }}
+
 Peak
 :   The highest value in a run of values. {{ ref("dmm-tools/analog", "The analog dial") }}
 
@@ -725,6 +744,9 @@ Plated hole
 {% endif %}
 Polarity
 :   The direction of a difference: which of two points is the higher. Reverse the leads of a voltage reading and the size stays the same while the sign changes. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+Phase-locked loop (PLL)
+:   A circuit that makes a clock at a set multiple of a steady input's frequency, such as a crystal's. The clock is off by the same share as its input. {{ ref("time/oscillator", "A clock from a crystal") }}
+
 Photodiode
 :   A diode whose junction is open to light, so that the light gives it a current which rises with the light. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
 
@@ -1053,6 +1075,9 @@ Time constant
 
 Time delay
 :   A fuse that tolerates a short surge, such as a motor starting, before it opens. Catalogues mark its speed T. {{ ref("parts/fuse", "The fuse") }}
+
+Timer
+:   A chip, or a part of a chip, that marks moments in time: from a resistor and a capacitor, as the 555 does, or by counting a clock. {{ ref("time/timer", "The 555 timer") }}
 
 TO-92
 :   A three-leg package for small transistors and sensors. {{ ref("chips/packages", "Packages") }}
