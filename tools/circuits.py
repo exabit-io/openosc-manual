@@ -662,6 +662,9 @@ def _elements():
     import schemdraw
     import schemdraw.elements as elm
     schemdraw.use("svg")
+    # A chip's pin numbers print at the drawing's own size, not schemdraw's 11: a drawing scaled to the width of an A4
+    # page would take them under 8 pt (the project lead's finding of 2026-12-10).
+    elm.Ic.defaults["plblsize"] = 12.5
     return schemdraw, elm
 
 
@@ -765,7 +768,7 @@ def draw_divider(d, elm, t):
 
 def _long_leg(d, elm, plus_end, dx, dy):
     """Marks which side of an LED is plus: the end its long leg goes to."""
-    d += elm.Label().at((plus_end[0] + dx, plus_end[1] + dy)).label("+ long leg", fontsize=10.5, color=MUTED)
+    d += elm.Label().at((plus_end[0] + dx, plus_end[1] + dy)).label("+ long leg", fontsize=12.5, color=MUTED)
 
 
 def draw_led(d, elm, t):
@@ -901,7 +904,7 @@ def draw_astable(d, elm, t):
     d += (corner := elm.Line().down().length(1.2))
     d += elm.Ground()
     clips(d, elm, corner.end, generator=False)
-    battery(d, elm, t, (capacitor.end[0] - 6.4, rail.center[1] - 1.2), decoupling="C3")
+    battery_below(d, elm, t, decoupling="C3")
 
 
 def draw_oneshot(d, elm, t):
@@ -918,7 +921,7 @@ def draw_oneshot(d, elm, t):
     d += elm.Line().down().length(0.5)
     d += elm.Ground()
     # The button, further left: R1 holds TRG high, SW1 pulls it to ground.
-    d += elm.Line().at(corner.center).left().length(4.4)
+    d += elm.Line().at(corner.center).left().length(3.8)
     d += elm.Resistor().down().toy(timer.TRG).label(label(t, "R1"))
     d += (trigger := elm.Dot())
     d += elm.Line().at(trigger.center).to(timer.TRG)
@@ -936,7 +939,7 @@ def draw_oneshot(d, elm, t):
     _long_leg(d, elm, light.start, -1.25, -0.4)
     d += elm.Ground()
     clips(d, elm, light.end, generator=False)
-    battery(d, elm, t, (trigger.center[0] - 5.2, rail.center[1] - 1.2), decoupling="C2")
+    battery_below(d, elm, t, decoupling="C2")
 
 
 def draw_switch(d, elm, t):
@@ -996,13 +999,20 @@ def _opamp(d, elm):
     """An op-amp with its plus input on top, numbered as the first half of an LM358, and its supply."""
     d += (amp := elm.Opamp(leads=True).flip())
     for anchor, pin, offset in (("in2", "3", (-0.5, 0.35)), ("in1", "2", (-0.5, 0.35)), ("out", "1", (0.45, 0.35))):
-        d += elm.Label().at(getattr(amp, anchor)).label(pin, ofst=offset, fontsize=9.5, color=MUTED)
+        d += elm.Label().at(getattr(amp, anchor)).label(pin, ofst=offset, fontsize=12.5, color=MUTED)
     top, bottom = (amp.vd, amp.vs) if amp.vd[1] > amp.vs[1] else (amp.vs, amp.vd)
     d += elm.Line().at(top).up().length(0.5)
-    d += elm.Vdd().label("+9 V  (pin 8)", fontsize=10.5, ofst=0.25)
+    d += elm.Vdd().label("+9 V  (pin 8)", fontsize=12.5, ofst=0.25)
     d += elm.Line().at(bottom).down().length(0.4)
-    d += elm.Ground().label("pin 4", "right", fontsize=10.5, ofst=(0.25, 0.2))
+    d += elm.Ground().label("pin 4", "right", fontsize=12.5, ofst=(0.25, 0.2))
     return amp
+
+
+def battery_below(d, elm, t, decoupling=None, gap=0.6):
+    """The battery as battery() draws it, set under the circuit at its left edge rather than beside it: a drawing
+    of a chip with the battery beside it is wide, and the page then scales its type under 8 pt."""
+    box = d.get_bbox()
+    battery(d, elm, t, (box.xmin + 0.8, box.ymin - gap - 1.0), decoupling=decoupling)
 
 
 def draw_opamp(d, elm, t):
@@ -1029,7 +1039,7 @@ def draw_opamp(d, elm, t):
     d += elm.Resistor().at(corner.center).down().length(2.4).label(label(t, "R1"))
     d += elm.Capacitor(polar=True).down().length(2.2).label(label(t, "C2"))
     d += elm.Ground()
-    battery(d, elm, t, (coupling.end[0] - 6.6, plus.center[1] + 3), decoupling="C3")
+    battery_below(d, elm, t, decoupling="C3")
 
 
 def draw_relaxation(d, elm, t):
@@ -1061,7 +1071,7 @@ def draw_relaxation(d, elm, t):
     d += elm.Ground()
     d += elm.Line().at(minus.center).left().length(1.6)
     tap(d, elm, "CH2", "left")
-    battery(d, elm, t, (plus.center[0] - 5.6, plus.center[1] + 3), decoupling="C2")
+    battery_below(d, elm, t, decoupling="C2")
 
 
 def _board(d, elm, t, pins, grounds=True, spacing=1.3):
@@ -1069,8 +1079,10 @@ def _board(d, elm, t, pins, grounds=True, spacing=1.3):
     made = [elm.IcPin(name=name, side="right", anchorname=anchor) for anchor, name in pins]
     made.append(elm.IcPin(name="USB", side="left", anchorname="usb"))
     d += (board := elm.Ic(pins=made, pinspacing=spacing, edgepadH=0.7, edgepadW=1.7, leadlen=0.8).label(t["A1"], "top", ofst=0.15))
-    d += elm.Line().at(board.usb).left().length(1.2)
-    d += elm.Dot(open=True).label("USB power bank", "left")
+    # The power bank's lead goes down, under the board: beside it, its label made the drawings wide.
+    d += elm.Line().at(board.usb).left().length(0.6)
+    d += elm.Line().down().length(2.6)
+    d += elm.Dot(open=True).label("USB power bank", "bottom")
     if grounds:
         d += elm.Line().at(board.gnd).right().length(2.2)
         d += elm.Dot(open=True).label("ground clips", "right")
@@ -1186,7 +1198,7 @@ def draw_onewire(d, elm, t):
     pins = [elm.IcPin(name="GND", side="left", anchorname="gnd", pin="1"), elm.IcPin(name="DQ", side="left", anchorname="dq", pin="2"),
             elm.IcPin(name="VDD", side="left", anchorname="vdd", pin="3")]
     d += (sensor := elm.Ic(pins=pins, pinspacing=1.3, edgepadH=0.7, edgepadW=0.9, leadlen=0.8).right()
-          .at((board.d2[0] + 7.4, board.d2[1])).anchor("dq").label(t["U1"], "top", ofst=0.15))
+          .at((board.d2[0] + 6.4, board.d2[1])).anchor("dq").label(t["U1"], "top", ofst=0.15))
     for from_pin, to_pin in (("five", "vdd"), ("d2", "dq"), ("gnd", "gnd")):
         d += elm.Line().at(getattr(board, from_pin)).to(getattr(sensor, to_pin))
     # R1 holds the data wire at 5 V; the board and the sensor only ever pull it low.
@@ -1206,7 +1218,7 @@ def draw_infrared(d, elm, t):
     pins = [elm.IcPin(name="GND", side="left", anchorname="gnd", pin="2"), elm.IcPin(name="OUT", side="left", anchorname="out", pin="1"),
             elm.IcPin(name="VS", side="left", anchorname="vs", pin="3")]
     d += (sensor := elm.Ic(pins=pins, pinspacing=1.3, edgepadH=0.7, edgepadW=0.9, leadlen=0.8).right()
-          .at((board.five[0] + 8.0, (board.five[1] + board.gnd[1]) / 2)).anchor("out").label(t["U1"], "top", ofst=0.15))
+          .at((board.five[0] + 7.0, (board.five[1] + board.gnd[1]) / 2)).anchor("out").label(t["U1"], "top", ofst=0.15))
     d += elm.Line().at(board.five).to(sensor.vs)
     d += elm.Line().at(board.gnd).to(sensor.gnd)
     d += (top := elm.Dot().at((board.five[0] + 2.2, board.five[1])))
