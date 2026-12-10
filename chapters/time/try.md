@@ -15,7 +15,7 @@ Work these out first, then try the ones that need the instrument. The answers ar
 4. A counter counts a {{ g.frequency }} signal for {{ g.gate }}. By how much does one edge change its reading?
    ({{ ref("time/counting", "Counting and dividing") }})
 5. A {{ z.frequency }} resonator is {{ z.ppm }} parts per million off. How many hertz is that?
-   ({{ ref("time/oscillator", "The crystal and its oscillator") }})
+   ({{ ref("time/crystal", "The crystal and the ceramic resonator") }})
 
 ### Try it
 
