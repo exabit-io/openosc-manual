@@ -23,11 +23,11 @@ A **parallel** bus sends a whole word at the same moment, one bit on each wire. 
 
 You need the kit's board with the serial_uart sketch loaded and the wiring from {{ ref("practice/serial", "The serial line") }}: the probe on D1, the ground clip on GND. Set the decoder as {{ ref("scope-decode/uart", "Set up the decoder") }} says.
 
-1. Set the time per division to {{ t.fit }}, the smallest setting that holds one frame in ten divisions. At this setting one pixel is {{ t.pixel }}. Put one cursor on the falling edge that starts the frame: the start bit's first edge.
+1. Set the time per division to {{ t.fit }}, the smallest setting that holds one frame in ten divisions. At this setting one pixel is {{ t.pixel }}. Set the trigger and the pretrigger as in steps 2 and 3 of {{ ref("practice/serial", "The serial line") }}, and keep them when you change the time per division. Put one cursor on the falling edge that starts the frame: the start bit's first edge.
 2. Put the other cursor on the rising edge four bits later: the edge where the data bit of weight 8 begins, after the start bit and the three zero data bits of weights 1, 2 and 4.
 3. Read the time between the cursors.
 
-**Check.** The time must be four bits at the sketch's rate, {{ t.four }}, or at the board's real rate, {{ r.four }}. The board sends {{ r.fast }} fast, which is why the two differ by {{ t.four }} less {{ r.four }}, and that is a few pixels at this setting, so a reading between the two figures is right. A reading near {{ t.byte }} means the second cursor sits on the end of the frame, not on the rising edge four bits in.
+**Check.** The time must be four bits at the sketch's rate, {{ t.four }}, or at the board's real rate, {{ r.four }}. The board sends {{ r.fast }} fast, which is why the two differ by {{ t.four }} less {{ r.four }}, and that is a few pixels at this setting, so a reading between the two figures is right, and so is one within a pixel, {{ t.pixel }}, of either. A reading near {{ t.byte }} means the second cursor sits on the end of the frame, not on the rising edge four bits in.
 
 ### In the instrument
 
