@@ -78,7 +78,7 @@ The most that could flow through the output, with C1 shorted, is the supply's {{
    lead to the base row, to the emitter row and to the collector row. The base is about {{ c.base }}, the emitter about
    {{ c.emitter }}, and the collector about {{ c.collector }}. The emitter's current is about {{ c.current }}. The resistors' {{ ag.tolerance }} alone
    puts the base between {{ c.base_low }} and {{ c.base_high }}, the emitter between {{ c.emitter_low }} and {{ c.emitter_high }}, and the collector between
-   {{ c.collector_low }} and {{ c.collector_high }}. The battery's own voltage and the junction's drop add their spread to that. Lift both leads and press {{ key("MODE") }} to go back to the scope.
+   {{ c.collector_low }} and {{ c.collector_high }}. The battery's own voltage, the junction's drop and the transistor's gain, which loads the divider, add their spread to that. Lift both leads and press {{ key("MODE") }} to go back to the scope.
 6. Run the sweep as in {{ ref("scope-bode/run", "Run a Bode plot") }}, with the level set small first. The flat part of the curve reads about {{ ag.gain_db }}, the gain of step 4 in decibels. The sweep
    {% if board.id == "zt703s" %}has its own Drive row on the ZT-703S{% else %}uses the generator's amplitude on the ZT-706S{% endif %}.
 7. Show the spectrum of channel 2 as in {{ ref("scope-measure/math-fft", "MATH and FFT") }}. With a small input, the
