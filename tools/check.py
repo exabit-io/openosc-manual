@@ -164,6 +164,16 @@ class Checker:
             elif feature["fingerprint"] not in recorded.group(1).split():
                 error(f"fingerprint {recorded.group(1)} does not include this board's {feature['fingerprint']}: "
                       "the firmware changed or the boards differ; check the text, then update or add to the line")
+        # A link into the middle of a section, ref("chapter/section#name", ...), needs {{ place("name") }} in that
+        # section. The build stops on a missing one; so does this, without a build (five such links reached a
+        # preview build on 10 December 2026).
+        for target, place in dict.fromkeys(re.findall(r'ref\(\s*"([a-z0-9/-]+)#([a-z0-9-]+)"', text)):
+            aimed = [REPO / "chapters" / f"{target}.md", REPO / "chapters" / target / "index.md"]
+            aimed = [candidate for candidate in aimed if candidate.exists()]
+            if aimed and not any(re.search(r'place\(\s*"' + re.escape(place) + r'"\s*\)', candidate.read_text())
+                                 for candidate in aimed):
+                error(f'ref("{target}#{place}", ...): {aimed[0].relative_to(REPO)} marks no place("{place}"): mark the '
+                      "place there, or drop the name and link the section")
         for arguments in calls(text, "key"):
             for key in arguments:
                 if key not in self.keys:
