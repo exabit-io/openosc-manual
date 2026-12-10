@@ -43,8 +43,9 @@ DIVISION = re.compile(r"÷")
 CODE = re.compile(r"```.*?```|`[^`\n]*`|\{#!.*?!#\}|\{%.*?%\}|\{\{.*?\}\}", re.S)
 # A block tag at the end of a line of text takes that line's break with it (trim_blocks), so a list item or a step on
 # the next line is glued to the sentence: "...on an overload.- Size." (found in print, December 2026). `+%}` keeps
-# the break. The build's own guard (tools/build.py, mark_blocks) sees a block after a blank line; this one sees the
-# list item, the step and the table row that follow with no blank line between.
+# the break. The build's own guard (tools/build.py, mark_blocks) sees a block after a blank line, and so does this
+# one; it also sees the list item, the step and the table row that follow with no blank line between, and two words
+# that the lost break joins into one.
 ENDS_IN_TAG = re.compile(r"\{%[^%]*%\}$")
 STARTS_ITEM = re.compile(r"\s*(?:[-*+] |\d+\. |\|)")
 # A box is opened by a line of colons with its classes and closed by a line of colons alone. Text after the closing
@@ -196,10 +197,24 @@ class Checker:
         lines = text.split("\n")
         for number, line in enumerate(lines[:-1], 1):
             line = line.rstrip()
-            if (ENDS_IN_TAG.search(line) and not line.endswith("+%}") and re.sub(r"\{%.*?%\}", "", line).strip()
-                    and STARTS_ITEM.match(lines[number])):
+            if not (ENDS_IN_TAG.search(line) and not line.endswith("+%}") and re.sub(r"\{%.*?%\}", "", line).strip()):
+                continue
+            below = lines[number]
+            if STARTS_ITEM.match(below):
                 error(f"line {number}: the block tag at the end of the line takes the line break with it, and the item "
                       f"on line {number + 1} is glued to this sentence: close the tag with +%}}")
+            elif not below.strip():
+                # The build's guard finds this too, but only in a build; a commit made after the check alone did not
+                # build (10 December 2026).
+                if any(later.strip() for later in lines[number:]):
+                    error(f"line {number}: the block tag at the end of the line takes the line break with it, so the "
+                          "blank line below no longer parts two paragraphs and the text after it runs on: close the "
+                          "tag with +%}")
+            elif (not below[:1].isspace() and not below.startswith("{%")
+                  and not re.sub(r"(\{%[^%]*%\})+$", "", line)[-1:].isspace()):
+                error(f"line {number}: the block tag at the end of the line takes the line break with it, and the first "
+                      f"word of line {number + 1} is glued to the last word here: put a space before the tag, or close "
+                      "it with +%}")
         for arguments in calls(text, "says"):
             for said in arguments:
                 if said not in self.screen:
