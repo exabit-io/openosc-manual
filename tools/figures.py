@@ -22,6 +22,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import course  # noqa: E402
+import maths  # noqa: E402
 from circuits import eng  # noqa: E402
 from front import INK, MUTED, RED, RULE, WASH, text  # noqa: E402
 
@@ -55,7 +56,7 @@ def curve(ex, charging):
     """A capacitor charging (1 - e^(-t/τ)) or emptying (e^(-t/τ)) through a resistor, from 0 to five time
     constants, with the time constant marked. τ comes from the example tau-rc."""
     tau = ex["tau-rc"]
-    w, h, left, top, pw, ph = 560, 300, 70, 24, 450, 210
+    w, h, left, top, pw, ph = 560, 322, 70, 24, 450, 210
     body = [line(left, top + ph, left + pw, top + ph), line(left, top, left, top + ph)]
     for k in range(0, 6):
         x = left + pw * k / 5
@@ -78,9 +79,10 @@ def curve(ex, charging):
     body.append(line(x1, y1, x1, top + ph, MUTED, 1, "4 3"))
     share = tau["share_one"] if charging else tau["left_one"]
     body.append(text(x1 - 8, y1 - 8, f"{share} after one time constant", size=10, anchor="end", fill=MUTED))
-    body.append(text(left + pw / 2, h - 6,
-                     f"time, in time constants (τ = R × C; for {tau['ohms']} and {tau['farads']}, τ = {tau['tau']})",
-                     size=10.5))
+    # The time constant is a formula, so it is set as mathematics (maths.placed), under the axis' name.
+    body.append(text(left + pw / 2, h - 28, "time, in time constants", size=10.5))
+    formula = (r"\tau = RC = " + maths.tex(tau["ohms"]) + r" \cdot " + maths.tex(tau["farads"]) + " = " + maths.tex(tau["tau"]))
+    body.append(maths.placed(formula, left + pw / 2, h - 8, 12, "middle", INK)[0])
     body.append(vertical(22, top + ph / 2, "voltage"))
     return frame(w, h, body)
 
