@@ -42,7 +42,7 @@ STARTS_ITEM = re.compile(r"\s*(?:[-*+] |\d+\. |\|)")
 # A box is opened by a line of colons with its classes and closed by a line of colons alone. Text after the closing
 # colons makes the line no fence at all, and the whole box prints with its markup showing (found in print in
 # dmm-functions/dc-voltage, December 2026, in every edition up to 0.23.20-4).
-BAD_FENCE = re.compile(r"^\s*:{3,}(?!\s*$)(?!\s*\{[^}]*\}\s*$)", re.M)
+BAD_FENCE = re.compile(r"^[ \t]*:{3,}(?!:)(?![ \t]*$)(?![ \t]*\{[^}]*\}[ \t]*$)", re.M)
 
 
 def calls(text, name):
