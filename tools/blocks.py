@@ -881,7 +881,7 @@ def alt(board):
     band = model["band"]
     jack = []
     for item in band["lines"]:
-        style = {"traced": "traced on photographs, not measured", "measured": "measured with a second meter on continuity"}[item["basis"]]
+        style = {"traced": "traced on photographs, not measured", "measured": "measured with a second meter"}[item["basis"]]
         reading = item.get("reading")
         if isinstance(reading, str):
             extra = f", reading {reading}"
