@@ -499,7 +499,7 @@ inside:
     - {id: 8091-a, marking: "8091 over CJy66", leads: "five, three on one long side and two on the other, counted on one photograph", side: display, where: "between the resistor networks and the small part with a tan end", photo: [4234, 4236, 4239]}
     - {id: 8091-b, marking: "8091 over CJy66", leads: "five, three along one long side and two along the other", side: display, where: "between the part printed KAE and the part printed DK-06L", photo: [4236, 4239]}
     - {id: kae, marking: "KAE, with a maker's logo", leads: "three", side: display, where: "between the part printed 68X and a part printed 8091", photo: [4236, 4239]}
-    - {id: 68x, marking: "68X", leads: "two", side: display, where: "at the end of the labels 3V GND TMS TCK, beside KAE", photo: [4236, 4248]}  # upside down it reads X89
+    - {id: 68x, marking: "68X", leads: "two", side: display, where: "at the end of the labels 3V GND TMS TCK, beside KAE", what: "a resistor: 68X is the code for 49.9 Ω in the three-character marking of precision resistors", known_from: "its form and its marking, by a maker's code table (Bourns, CRP0603 Series Precision Chip Resistors data sheet, page 3); the code gives the value, and no maker of our part is known", photo: [4236, 4248]}  # upside down it reads X89
     - {id: dk-06l-display, marking: "DK-06L", leads: "five, three along one long side and two along the other", side: display, where: "beside a part printed 8091, and the metal shield", photo: [4234, 4236, 4239]}  # count read on 4236
     - {id: 39x, count: 2, marking: "39X", leads: "two each", side: display, where: "beside the other 39X part, the part printed V05, and a white dot printed beside them", photo: [4237, 4238, 4248]}
     - {id: v05, marking: "V05", leads: "six, three on each long side", side: display, where: "beside the two 39X parts", photo: [4237, 4238, 4248]}
@@ -540,7 +540,11 @@ inside:
   connectors:
     - {id: usb-c, side: battery, look: "a USB-C socket with a metal shell", where: "at the top left edge", photo: 4167}
     - {id: usb-socket-2, side: battery, look: "a rectangular metal socket", where: "below the USB-C socket", what_known: false, photo: 4167}
-    - {id: gen-tabs, side: battery, look: "two ring-shaped tabs", where: "at the left edge, one above the other", what_known: false, photo: 4167}
+    # The generator's two terminals, as generator_terminals has them (seen on an instrument) and as photographs
+    # 4167 (battery side) and 4236, 4238, 4239, 4248 (display side) show them. Placed by their neighbour, the USB
+    # socket: seen from the other side of the board, its edges change places.
+    - {id: gen-signal, side: both, look: "the generator's signal terminal: a flat tab with a square opening", where: "at the board's edge, beside the USB socket", what_known: true, photo: [4167, 4248]}
+    - {id: gen-ground, side: both, look: "the generator's ground terminal: a ring with a round hole", where: "at the board's edge, beyond the signal terminal from the USB socket", what_known: true, photo: [4167, 4248]}
     - {id: jack-tabs, side: battery, look: "four fork-shaped tabs, one under the screw of each meter jack", where: "along the bottom edge", print: "VΩHz, COM, mAuA and 10A beside them", photo: 4167}
     - {id: display-connector, side: display, look: "a cream connector for the display's flat cable, with a dark bar along its top", where: "below the processor", print: "1 at one end, 54 at the other", photo: 4097}
     - {id: cell-holder, side: battery, look: "a plastic holder with a metal spring at the end toward the meter jacks", where: "along the battery side, between the top and the meter jacks", photo: 4169}
