@@ -36,6 +36,11 @@ MARKERS = re.compile(r"\b(TODO|TBD|FIXME|XXX|lorem ipsum)\b", re.I)
 # The length of a section, in words: the method, its closing checks where the writer has marked them, and the whole.
 METHOD_WORDS, CHECKS_WORDS, WHOLE_WORDS = 950, 350, 1300
 CHECKS = re.compile(r"^### [^\n]*\{[^}\n]*\.checks\b[^}\n]*\}[ \t]*$", re.M)
+# A formula is written as mathematics, between dollar signs, and the build sets it (tools/maths.py; the owner's order
+# of 10 December 2026: "it should look like it was written with LaTeX"). A division sign in a section's text is a
+# formula still written in plain characters. Code, the template's own lines and the sources line are left out.
+DIVISION = re.compile(r"÷")
+CODE = re.compile(r"```.*?```|`[^`\n]*`|\{#!.*?!#\}|\{%.*?%\}|\{\{.*?\}\}", re.S)
 # A block tag at the end of a line of text takes that line's break with it (trim_blocks), so a list item or a step on
 # the next line is glued to the sentence: "...on an overload.- Size." (found in print, December 2026). `+%}` keeps
 # the break. The build's own guard (tools/build.py, mark_blocks) sees a block after a blank line; this one sees the
@@ -177,6 +182,11 @@ class Checker:
         for match in DEFINITION_MARKER.finditer(text):
             error(f"line {text.count(chr(10), 0, match.start()) + 1}: the definition begins with a number in brackets or "
                   "with a full stop, which the converter reads as a numbered list: escape the first bracket or reword")
+        plain = CODE.sub(lambda found: re.sub(r"[^\n]", " ", found.group(0)), text)
+        for match in DIVISION.finditer(plain):
+            # A warning while both teams convert their lists (job 11); an error once the last one is converted.
+            warn(f"line {plain.count(chr(10), 0, match.start()) + 1}: a division sign in the text: write the formula as "
+                 "mathematics, between dollar signs, with the division as a fraction")
         for match in VALUE_THEN_BRACKET.finditer(text):
             error(f"line {text.count(chr(10), 0, match.start()) + 1}: the line begins with a value and a closing bracket; if "
                   "the value is a number the converter starts a numbered list there: rewrap so the bracket opens on this line")

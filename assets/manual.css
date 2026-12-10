@@ -29,6 +29,10 @@ strong { font-weight: 700; }
 h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; break-after: avoid; }
 h1 { font-weight: 800; letter-spacing: -0.01em; }
 h3 { font-weight: 600; }
+/* Formulas (tools/maths.py): a drawing sized in em on the line's baseline. One on a line of its own is centred and
+   is not parted from the sentence that leads to it. */
+span.math svg { overflow: visible; }
+span.math.display { display: block; text-align: center; margin: 0.7em 0; break-before: avoid; break-inside: avoid; }
 .header-section-number { color: var(--link); margin-right: 0.5em; font-variant-numeric: tabular-nums; }
 code, kbd, .key { font-family: var(--mono); }
 /* Nothing may leave the page: a token longer than the line breaks (tools/pdf.py checks every page). */
