@@ -1,4 +1,4 @@
-{#! sources: datasheet:Texas Instruments, SNx4HC00 Quadruple 2-Input NAND Gates (SN74HC00, SN54HC00), SCLS181H, December 1982, revised August 2021: p3 (the pins), p4 (the recommended supplies and the input levels, which the sheet gives at 2 V, 4.5 V and 6 V), p9 (unused inputs), p10 (the function table), read through course/datasheets.yml (ds-hc00); circuits/sketches/logic_inputs (compiled on a computer only, not run on a board); this manual: numbers/levels (the levels as numbers), chips/inputs-outputs, scope-decode/i2c-spi (the instrument's SPI decoder, which reads one data line), scope-trigger/edge, scope-measure/cursors, scope-controls/vertical, scope-controls/horizontal, dmm-functions/dc-voltage, practice/sketches, parts/potentiometer, bench/breadboard; book citations are printed by book() from the manual's data !#}
+{#! sources: datasheet:Texas Instruments, SNx4HC00 Quadruple 2-Input NAND Gates (SN74HC00, SN54HC00), SCLS181H, December 1982, revised August 2021: p3 (the pins), p4 (the recommended supplies and the input levels, which the sheet gives at 2 V, 4.5 V and 6 V), p9 (unused inputs), p10 (the function table), read through course/datasheets.yml (ds-hc00); circuits/sketches/logic_inputs (compiled on a computer only, not run on a board); this manual: numbers/levels (the levels as numbers), chips/inputs-outputs, scope-decode/i2c-spi (the instrument's SPI decoder, which reads one data line); the instrument's I2C decoder, from the firmware's include/openosc/decode/protocols/i2c.hpp (START, repeated START and STOP are SDA edges while SCL is high; a bit is SDA at the rising SCL edge), scope-trigger/edge, scope-measure/cursors, scope-controls/vertical, scope-controls/horizontal, dmm-functions/dc-voltage, practice/sketches, parts/potentiometer, bench/breadboard; book citations are printed by book() from the manual's data !#}
 {% set h = ex("ds-hc00") %}
 {% set row = ex("logic-row") %}
 {% set supply = ex("levels-vil") %}
@@ -53,17 +53,18 @@ the meter, and a computer for loading ({{ ref("bench/breadboard", "The breadboar
    where the output changes, and read the voltage at pin 2 with the meter.
 
 **Check.** Each row of your table matches the sheet's table: the output is low only in the row where both inputs are high.
-The switching level of step 6 must lie between the two limits the sheet gives, so inside the gap at our supply. The limits
-rise with the supply, so at {{ supply.supply }} the low limit is no more than the 6 V figure, and the high limit is no less than the 4.5 V
-figure, both quoted above. A switching level between those two figures lies in the gap at our supply, without a row for it.
-If a row is wrong, check the jumpers against step 3 before anything else.
+The sheet gives no row at {{ supply.supply }}, so what follows is an expectation from its two rows, not a figure at our supply.
+Its 6 V row gives the low input as {{ h.vil_6v }}, and its 4.5 V row gives the high input as {{ h.vih_4v5 }}. From those two
+rows we expect the switching level of step 6 to lie between them, in the gap. If a row is wrong, check the jumpers against
+step 3 before anything else.
 
 ### In the instrument
 
 Two decisions the instrument makes are made from levels, and a reader sees both on the screen. The trigger starts a
 capture when the signal crosses a level you set, on the edge you choose ({{ ref("scope-trigger/edge", "The edge trigger") }}).
-The SPI decoder reads one data line, and does not use the chip-select wire at all, so it cannot tell a selected chip
-from one that is not selected ({{ ref("scope-decode/i2c-spi", "Worked example 2: an SPI display") }}). Both decide from the level
-of one line.
+The I2C decoder decides from two lines: a start, a repeated start or a stop is a change of the data line while the clock is
+high, and each bit is the data line at the clock's rising edge ({{ ref("scope-decode/i2c-spi", "Worked example 1: an I2C sensor") }}
+shows it on a sensor). The SPI decoder reads one data line and does not use the chip-select wire, so it cannot tell a
+selected chip from one that is not selected.
 
 **Read more.** {{ book() }}.
