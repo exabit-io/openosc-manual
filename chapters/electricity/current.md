@@ -34,7 +34,7 @@ Before you choose the jack, work out the largest current the loop could carry, a
 {% if board.inside is defined %}
 ### In the instrument
 
-The two current jacks each have a fuse in series with them: the fuse printed {{ board.inside.fuses.ma_jack.marking }} for the mA jack, and the fuse printed {{ board.inside.fuses.a_jack.marking }} for the 10A jack. We traced which fuse serves which jack on photographs, and did not test it with a meter ({{ ref("inside/traced", "What can be followed on the photographs") }}). {{ ref("parts/fuse", "The fuse") }} says what a fuse does and how it is rated.
+The two current jacks each have a fuse in series with them: the fuse printed {{ board.inside.fuses.ma_jack.marking }} for the mA jack, and the fuse printed {{ board.inside.fuses.a_jack.marking }} for the 10A jack. {% if board.inside.measured.a_tab_to_fuse_clip is sameas true and board.inside.measured.ma_tab_to_fuse_clip is sameas true %}Which jack each fuse serves we read on the board ({{ board.inside.measured.current_paths_how }}): each jack's tab is joined to a clip of its fuse ({{ ref("faults/board-path", "The current path at the jack end") }}).{% else %}We traced which fuse serves which jack on photographs, and did not test it with a meter ({{ ref("inside/traced", "What can be followed on the photographs") }}).{% endif %} {{ ref("parts/fuse", "The fuse") }} says what a fuse does and how it is rated.
 {% endif +%}
 
 **Read more.** {{ book() }}.
