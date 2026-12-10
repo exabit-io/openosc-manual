@@ -7,7 +7,7 @@
 
 A **bit** is one digit of a number written in base two. Each place is worth twice the place below it, so the eight places of a **byte** are worth 1, 2, 4, 8, 16, 32, 64 and 128, and a byte is any number from 0 to 255. A digital line is high or low: high is a 1 and low is a 0. Four bits make one **hexadecimal** digit, a count from 0 to 15 written 0 to 9 and then A to F, so a byte is two hexadecimal digits.
 
-The sketch serial_uart sends a line of text once a second ({{ ref("practice/serial", "The serial line") }}). The first letter of its text is {{ x.char }}, and that byte is {{ x.dec }} in decimal, {{ x.hex }} in hexadecimal, and {{ x.bits }} in bits, most significant first, as a number is written. The arithmetic: the high four bits, 0100, make 4, and the low four, 1000, make 8, so the byte is 4 × 16 + 8, which is {{ x.dec }}.
+The sketch serial_uart sends a line of text once a second ({{ ref("practice/serial", "The serial line") }}). The first letter of its text is {{ x.char }}, and that byte is {{ x.dec }} in decimal, {{ x.hex }} in hexadecimal, and {{ x.bits }} in bits, most significant first, as a number is written. The arithmetic: the high four bits, 0100, make 4, and the low four, 1000, make 8, so the byte is $4 \times 16 + 8$, which is {{ x.dec }}.
 
 {{ figure("numbers-binary-byte", "The first byte the sketch sends, as the eight levels of its line in the order they leave the board, each cell with its weight. Beneath, the same byte in bits, decimal and hexadecimal. Worked from the sketch's byte, not read off a screen.") }}
 
