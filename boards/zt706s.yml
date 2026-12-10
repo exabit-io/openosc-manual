@@ -482,9 +482,9 @@ inside:
       also: "2606"
       leads: "on all four sides"
       side: display
-      where: "beside a small metal can marked 8.000 MHZ and four pads marked NRST, BOOT, TX and RX"
+      where: "beside four small two-lead parts in one printed outline, which lie between it and the pads printed BOOT, TX and RX"
       photo: 4089
-    - {id: crystal-8, leads: "a small metal can with two leads", marking: "8.000 MHZ", side: display, where: "a small metal can beside the part marked AG32VF303KCU6", what: "a crystal for 8 MHz", known_from: "its shape and its marking", photo: 4089}
+    - {id: crystal-8, leads: "a small metal can with two leads", marking: "8.000 MHZ", side: display, where: "a small metal can beside three small two-lead parts and two unprinted pads; the pad printed NRST, by the coil printed 220, lies beyond those two pads", what: "a crystal for 8 MHz", known_from: "its shape and its marking", photo: 4089}
     - {id: networks, leads: "four terminals on each long side", marking: "202, 102 and 0", side: display, where: "six small parts with four terminals on each long side, in two rows below the part marked AG32VF303KCU6", count: 6, what: "resistor networks; 202 is the usual code for 2 kΩ, 102 for 1 kΩ, and 0 for a plain link", known_from: "their shape and their marking", photo: 4089}
     # Read on photographs 4234 to 4248 (job 10). A place names the parts beside it only: those photographs are
     # turned in different ways, so no direction is taken from them.
@@ -506,11 +506,11 @@ inside:
     - {leads: "several small parts", side: display, where: "between the resistor networks and the shield", photo: 4088}
     - {leads: 2, side: display, where: "beside JAXA", read: "01X: X and 1 read; the first character squarish, 0 or D, not settled", photo: [4234]}
     - {leads: 2, side: display, where: "beside A2SHB and the shield's edge", read: "01X: X and 1 read; the first character squarish, 0 or D, not settled", photo: [4240, 4243, 4245]}
-    - {leads: "four, two each", side: display, where: "beside the chip printed AG32VF303KCU6 and the pads printed BOOT, TX and RX", read: "no print read at this size", photo: [4234, 4235]}
     - {side: display, where: "on the end of a yellow flat cable at the left edge", read: "JX3515 and more, and 16V", photo: 4092}
   no_marking:                                    # nothing is printed on these (besides the blank chips under `unmarked`)
     - {side: display, where: "bottom middle, below the shield", look: "two oblong metal cans", photo: 4088}
     - {side: display, where: "beside one of the two oval metal pads, about twice the length of the part printed 68X", look: "a body with two leads and a white rectangle outlined on it, no letters", photo: [4236, 4239]}
+    - {side: display, where: "beside the chip printed AG32VF303KCU6 and the pads printed BOOT, TX and RX", look: "four parts with two leads each, in one printed outline; the one nearest the crystal has a tan body, the other three are black; no print visible on our photographs", photo: [4234, 4235]}
     - {side: battery, where: "beside the VΩHz jack", look: "two small tube-shaped parts with coloured bands", photo: 4028}
     - {side: battery, where: "beside the relay", look: "a round green part with two leads", photo: 4028}
     - {side: battery, where: "around the relay", look: "several small three-lead parts", photo: 4028}

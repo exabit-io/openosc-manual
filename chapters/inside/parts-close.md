@@ -23,7 +23,7 @@ the page, or read the caption.
 
 ### On the display side
 
-{{ photo("part-crystal-chip", "The part printed AG32VF303KCU6 and 2606, with leads on all four sides, and the small metal can printed 8.000 MHZ beside it, upside down here. The pads printed NRST, BOOT, TX and RX are beside this part.") }}
+{{ photo("part-crystal-chip", "The part printed AG32VF303KCU6 and 2606, with leads on all four sides, and the small metal can printed 8.000 MHZ beside it, upside down here. Four small two-lead parts in one printed outline stand beside the chip, by the pads printed BOOT, TX and RX; only RX is in this picture.") }}
 
 {{ photo("part-networks", "Six small parts with four terminals on each long side, in two rows: 202, 202 and 0 above, 102, 102 and 0 below. By their shape and code, resistor networks: 202 is the usual code for 2 kΩ, 102 for 1 kΩ, and 0 for a plain link.") }}
 
