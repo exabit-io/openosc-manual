@@ -229,7 +229,7 @@ datasheets:
       plls:      {text: "three phase-locked loops", page: 16, condition: "one of them makes the system clock"}
       hse:       {text: "4 MHz to 50 MHz", page: 91, condition: "the high-speed external clock"}
   uno_r3:
-    document: "Arduino, Arduino UNO R3 datasheet, A000066, modified 07/12/2026"
+    document: "Arduino, Arduino UNO R3 datasheet, A000066, modified 10/12/2026"
     url: https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
     figures:
       clock_part: {text: "Y1, ECS-160-20-4X-DU Oscillator", page: 6, condition: "the board topology table"}
