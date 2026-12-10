@@ -32,7 +32,7 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
    cathode of **D1**.
 
 ::: {.callout .safety}
-A reversed LED can be damaged: the battery's {{ oh.volts }} is above the reverse limit of {{ d.vr_max }}, {{ d.vr_max_condition }} ({{ d.document }}, page {{ d.vr_max_page }}). Check the LED's direction before you connect the battery; a reversed LED does not light.
+A reversed LED can be damaged: the battery's {{ oh.volts }} is above the reverse limit of {{ d.vr_max }}, {{ d.vr_max_condition }} ({{ d.document }}, page {{ d.vr_max_page }}), one maker's figure: the kit's LED names no maker, and another's may differ. Check the LED's direction before you connect the battery; a reversed LED does not light.
 :::
 
 ### Measure the current
