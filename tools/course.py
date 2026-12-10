@@ -747,8 +747,11 @@ def sketch_period(v, entry):
     from circuits import constant
     half = int(str(constant(entry["sketch"], entry["name"])).rstrip("UuLl"))
     period, after = 2 * half * 1e-6, 2 * int(entry["to"]) * 1e-6
+    from circuits import _firmware_time_bases  # the scope's own settings, as timebases.hpp gives them
+    division = max(base for base in _firmware_time_bases() if base <= period / 4 * (1 + 1e-9))  # four divisions a period
     return {"half": eng(half * 1e-6, "s", 3), "period": eng(period, "s", 3), "freq": eng(1 / period, "Hz", 3),
-            "to": eng(int(entry["to"]) * 1e-6, "s", 3), "after": eng(after, "s", 3), "moved": eng(after - period, "s", 3)}
+            "to": eng(int(entry["to"]) * 1e-6, "s", 3), "after": eng(after, "s", 3), "moved": eng(after - period, "s", 3),
+            "division": eng(division, "s", 3)}
 
 
 KINDS = {"sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,

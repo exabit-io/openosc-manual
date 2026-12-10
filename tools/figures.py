@@ -2966,9 +2966,29 @@ def frame_box(x, y, width, height, label):
             + text(x + width / 2, y + height / 2 + 4, label, size=TEXT, fill=INK))
 
 
+def numbers_program_loop(ex):
+    """numbers/program: the loop of program_loop as its steps, and the same loop as the numbers it holds: the two levels as
+    1 and 0, and the wait as the two bytes of its constant (ex["program-half"]), with the period the two waits make."""
+    n, p = ex["program-half"], ex["program-period"]
+    w, h = 600, 280
+    steps = ["1  set pin D9 high", f"2  wait {p['half']}", "3  set pin D9 low", f"4  wait {p['half']}", "then back to step 1"]
+    body = [text(40, 34, "the loop as steps", size=TEXT, anchor="start", fill=MUTED)]
+    for k, label in enumerate(steps):
+        body.append(frame_box(40, 46 + k * 42, 250, 30, label))
+    body.append(text(330, 34, "the same loop as numbers", size=TEXT, anchor="start", fill=MUTED))
+    rows = ["D9 high: 1", f"wait: {n['dec']} = {n['hex']} in hexadecimal", f"  = {n['bits']} in bits (two bytes)",
+            "D9 low: 0", f"wait: {n['dec']} = {n['hex']} in hexadecimal"]
+    for k, label in enumerate(rows):
+        body.append(text(330, 64 + k * 26, label, size=TEXT, anchor="start", fill=INK))
+    body.append(text(w / 2, h - 16, f"the period is two waits: {p['period']}, a frequency of {p['freq']}, plus the loop's own time",
+                     size=TEXT, fill=INK))
+    return frame(w, h, body)
+
+
 DRAWINGS.update({  # edition E, writer 2
     "numbers-binary-byte": numbers_binary_byte,
     "numbers-buses-frame": numbers_buses_frame, "numbers-buses-lines": numbers_buses_lines,
+    "numbers-program-loop": numbers_program_loop,
 })
 
 
