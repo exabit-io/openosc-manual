@@ -22,15 +22,15 @@ Do not connect the leads to anything you have not checked against those pages.
 ### When you would use it
 
 Use DC voltage to check that a battery still has charge, that a power adapter gives the voltage printed on it,
-and that a small board gets power at the point you expect.
+and that a small board gets power at the point you expect. A supply rail is a wire that carries the power to
+the parts of a board; measuring it tells you whether the power is there at all.
 
 ::: {.callout .safety}
 Before a probe touches an adapter's output, check that its case and cable are undamaged. The label says what the
 output is meant to give; it does not show that the output is separated from mains. If you do not know that it is, use a
 battery instead. Put the black lead on the output's negative wire, as the drawing on the label shows. If the label does not
 show which wire is which, do not connect.
-::: A supply rail is a wire that carries the power to
-the parts of a board; measuring it tells you whether the power is there at all.
+:::
 
 ### How to measure
 

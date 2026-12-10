@@ -33,6 +33,16 @@ REPO = Path(__file__).resolve().parents[1]
 CALL = r'%s\(\s*((?:"[^"]*"\s*,?\s*)+)\)'
 STRINGS = re.compile(r'"([^"]*)"')
 MARKERS = re.compile(r"\b(TODO|TBD|FIXME|XXX|lorem ipsum)\b", re.I)
+# A block tag at the end of a line of text takes that line's break with it (trim_blocks), so a list item or a step on
+# the next line is glued to the sentence: "...on an overload.- Size." (found in print, December 2026). `+%}` keeps
+# the break. The build's own guard (tools/build.py, mark_blocks) sees a block after a blank line; this one sees the
+# list item, the step and the table row that follow with no blank line between.
+ENDS_IN_TAG = re.compile(r"\{%[^%]*%\}$")
+STARTS_ITEM = re.compile(r"\s*(?:[-*+] |\d+\. |\|)")
+# A box is opened by a line of colons with its classes and closed by a line of colons alone. Text after the closing
+# colons makes the line no fence at all, and the whole box prints with its markup showing (found in print in
+# dmm-functions/dc-voltage, December 2026, in every edition up to 0.23.20-4).
+BAD_FENCE = re.compile(r"^\s*:{3,}(?!\s*$)(?!\s*\{[^}]*\}\s*$)", re.M)
 
 
 def calls(text, name):
@@ -153,6 +163,16 @@ class Checker:
                 error(f"the sources line cites {cited}, which is not a file of the firmware at {openosc.version()}")
         for twice in doubled(text):
             error(f'"{twice}": the same word twice in a row')
+        for match in BAD_FENCE.finditer(text):
+            error(f"line {text.count(chr(10), 0, match.start()) + 1}: a line of colons opens a box with its classes in "
+                  "braces or closes one alone; with other text on the line the box prints with its markup showing")
+        lines = text.split("\n")
+        for number, line in enumerate(lines[:-1], 1):
+            line = line.rstrip()
+            if (ENDS_IN_TAG.search(line) and not line.endswith("+%}") and re.sub(r"\{%.*?%\}", "", line).strip()
+                    and STARTS_ITEM.match(lines[number])):
+                error(f"line {number}: the block tag at the end of the line takes the line break with it, and the item "
+                      f"on line {number + 1} is glued to this sentence: close the tag with +%}}")
         for arguments in calls(text, "says"):
             for said in arguments:
                 if said not in self.screen:

@@ -29,6 +29,7 @@
     - "Three sections are split for length: Current, Find a broken wire, and Take the board out each give part of their text to a new section."
     - "Corrected: Finding a fault: one diode-test reading of ours is no longer called a known-good value; a whole fuse reads a low resistance near the leads' own reading, not 'next to nothing'."
     - "Corrected: How the parts work together: the control-word card says the word is 16 bits, not the register; the two bits the firmware names (MeterPower, the power hold) are named and not explained; bit 10 is set in every scope word and cleared once the generator's output is confirmed off."
+    - "Corrected: DC voltage: the caution about a power adapter's output printed with its markup showing, and not as a caution box, in every edition up to 0.23.20-4. Its words are unchanged."
 - version: 0.23.20-4
   date: 2026-12-10
   changes:
