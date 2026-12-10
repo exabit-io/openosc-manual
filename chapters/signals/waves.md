@@ -22,7 +22,11 @@ A **square wave** jumps between two levels and stays on each. A **triangle wave*
 - **Period** is the time of one whole wave, and **frequency** is how many waves there are in a second: frequency is one divided by the period. A sine of {{ w.frequency }} has a period of {{ w.period }}.
 - **Peak** is the highest the voltage gets, measured from the middle. **Peak to peak** is from the lowest point to the highest, twice the peak for a sine: {{ w.peak }} and {{ w.peak_to_peak }} in the figure. {% if board.id == "zt706s" %}On the generator's screen the **Amplitude** row sets the whole height, peak to peak, not the peak.{% else %}On the ZT-703S the generator's level is a profile of DAC codes, not a height in volts ({{ ref("generator/level-dac", "Output level") }}).{% endif +%}
 - **Average** is the level the wave sits on, the voltage you would get by smoothing it. A sine centred on zero averages zero; a wave that stands on a steady level, a **DC offset**, averages that level. A square wave from zero to {{ q.high }} at a duty of {{ q.duty }} averages {{ q.average }}: the high level times the share of the time it is high.
-- **RMS** is the steady voltage that would heat a resistor as much as the wave does. For a sine it is the peak divided by the square root of two, about 0.7 of the peak: {{ w.rms }} for {{ w.peak }}. That is the number the meter's AC volts shows ({{ ref("dmm-functions/ac-voltage", "AC voltage") }}).
+- **RMS** is the steady voltage that would heat a resistor as much as the wave does. For a sine of peak $V_{\mathrm{peak}}$ it is
+
+  $$V_{\mathrm{rms}} = \frac{V_{\mathrm{peak}}}{\sqrt{2}}$$
+
+  about 0.7 of the peak: {{ w.rms }} for {{ w.peak }}. That is the number the meter's AC volts shows ({{ ref("dmm-functions/ac-voltage", "AC voltage") }}).
 
 ### Measure it
 
@@ -32,7 +36,11 @@ You need the instrument and one probe.
 2. Show the duty ({{ ref("scope-measure/readouts", "Choose the readouts") }}) and read it.
 3. Set the generator to a sine at the same frequency and switch its output on ({{ ref("generator/waveforms", "Waveform and frequency") }}). Show {{ says("Vpp") }} and {{ says("AC RMS") }} on channel 1, and read both.
 
-**Check.** The frequency readout agrees with one divided by the period you counted. The reference, a square wave, reads a duty of {% if board.observed is defined %}{{ board.observed.probe_reference.readout_duty }} on the one instrument we looked at{% else %}about half{% endif %}. For the sine, the AC RMS divided by the peak to peak is {{ w.rms }} ÷ {{ w.peak_to_peak }}, about 0.35, whatever height the generator gives: a height we know only as nominal. The reference's frequency is the known quantity; its height is not.
+**Check.** The frequency readout agrees with one divided by the period you counted. The reference, a square wave, reads a duty of {% if board.observed is defined %}{{ board.observed.probe_reference.readout_duty }} on the one instrument we looked at{% else %}about half{% endif %}. For the sine, the AC RMS divided by the peak to peak is
+
+$$\frac{ {{ w.rms | tex }} }{ {{ w.peak_to_peak | tex }} }$$
+
+about 0.35, whatever height the generator gives: a height we know only as nominal. The reference's frequency is the known quantity; its height is not.
 
 ### In the instrument
 
