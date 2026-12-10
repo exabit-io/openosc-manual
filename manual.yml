@@ -497,6 +497,7 @@ parts:
         sections:
           - {id: soldering, title: "Joining with solder", brief: "Brief: job9/BRIEFS-F.md.", sources: [.team/METHOD.md], read: [{"book": "mims", "title": "How to solder", "page": "98"}]}
           - {id: faults, title: "When a circuit does not work", brief: "Brief: job9/BRIEFS-F.md.", sources: [.team/METHOD.md], read: [{"book": "mims", "title": "100 electronic circuits", "page": "100"}]}
+          - {id: try, title: "Things to try and to work out", brief: "Questions on the chapter, worked from data; the answers are in the chapter Answers.", sources: [course/examples.yml]}
       - id: practice
         title: Practice circuits
         brief: "Why build circuits to learn an instrument, what this chapter needs, and the order to take the circuits in. Every circuit runs from a 9 V battery or from the instrument's own generator."
@@ -545,6 +546,7 @@ parts:
           - {id: time, title: "Answers: Time", brief: "The answers to time/try, worked from data.", sources: [course/examples.yml], read: []}
           - {id: numbers, title: "Answers: Numbers", brief: "The answers to numbers/try, worked from data.", sources: [course/examples.yml], read: []}
           - {id: between, title: "Answers: Between voltages and numbers", brief: "The answers to between/try, worked from data.", sources: [course/examples.yml], read: []}
+          - {id: building, title: "Answers: Building for real", brief: "The answers to building/try, worked from data.", sources: [course/examples.yml], read: []}
 
   - title: Files, computers and settings
     chapters:
