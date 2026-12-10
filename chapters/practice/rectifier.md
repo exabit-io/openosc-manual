@@ -125,8 +125,7 @@ Check before you go on: C2's plus leg is where step 4 said.
    {{ ref("dmm-functions/ac-voltage", "How to measure") }}, and check that the top left reads {{ says("AC") }}, the unit beside the number is
    {{ says("V") }}, and the hint reads {{ says("COM+V") }}. Connect the black lead to the ground row first, then the red lead to the
    input row: that is the input's RMS, well below its peak. Lift both leads again after the reading.
-   The meter and the probes are on one circuit here, with one common. The two ground clips and the meter's black lead share one common inside the instrument, and joined to two circuits at
-   different potentials they short those circuits together through it. Here everything is on one circuit: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
+   The meter and the probes are on one circuit here, with one common: the ground row. The probes' ground clips are joined inside the instrument, and to the generator's ground. No source says whether the meter's black lead is joined to them too, so connect every return to the ground row and to nothing else: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 
 {{ figure("rectifier-trace", "The shape, expected: the wave after R3 and C2, centred a little below zero, and the output, which follows each top less the diode's drop and then falls slowly until the next top: the ripple. No heights are drawn, because the generator's level differs from board to board.") }}
 
