@@ -878,7 +878,7 @@ Repetition frequency
 
 {% if board.inside is defined %}
 reset
-:   A signal that puts the processor back to its start state. Its pin is labelled NRST on the board's pads. {{ ref("inside/leads", "The processor's leads") }}
+:   A signal that puts the processor back to its start state. The processor's lead for it is NRST. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
 
 {% if board.inside is defined %}
