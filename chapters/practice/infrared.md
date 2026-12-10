@@ -49,8 +49,8 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    pointed at the receiver, the line is flat, and Auto Setup has nothing to fit. Set the volts per division by hand so
    that the {{ c.supply }} level is on the screen, because Auto Setup needs a moving picture to fit. The output stays high,
    near the supply.
-2. Set the time per division to 50 ms, as in {{ ref("scope-controls/horizontal", "Time per division") }}, and the pretrigger
-   to 25 %, so that the leader is a quarter of the way across the screen and the repeats follow it on the right. A frame takes about {{ c.frame }}. A held key sends the next frame
+2. Set the time per division to {{ c.division }}, as in {{ ref("scope-controls/horizontal", "Time per division") }}, and the pretrigger
+   to {{ c.pretrigger }}, so that the leader is a quarter of the way across the screen and the repeats follow it on the right. A frame takes about {{ c.frame }}. A held key sends the next frame
    {{ c.period_early }} to {{ c.period_late }} after the first one starts. A short repeat is over at {{ c.repeat_end_early }} to
    {{ c.repeat_end_late }} from the first leader; a remote that sends the whole code again is over by {{ c.two_frames }}. One record
    must hold both: {{ c.after_trigger }} lie after the leader. Set the mode to {{ says("Single") }}, as in
@@ -60,18 +60,23 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}.
 3. Read the top line before you make the event. If it reads {{ says("SGL WAIT") }}, the scope is armed. If it reads {{ says("SINGLE") }}
    or {{ says("STOP") }}, press {{ key("HOLD") }} to arm it, and wait until the top line reads {{ says("SGL WAIT") }}. Then point the remote
-   at the receiver, press one key and hold it for about half a second. The scope catches the first
+   at the receiver, press one key and hold it until the repeats show. The scope catches the first
    frame, and the first repeat is in the same record. Zoom in on the captured record to read each frame, as in
    {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}. Each whole frame starts with a leader: a low burst
    of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. These leader and repeat times are NEC's. A short repeat has a shorter space. A remote that sends the whole frame again keeps the ordinary leader. Each bit starts with a burst of about
-   {{ c.bit_low }}. Use two cursors on the leader, as in {{ ref("scope-measure/cursors", "Cursors") }}, to read it.
+   {{ c.bit_low }}. Use two cursors on the leader, as in {{ ref("scope-measure/cursors", "Cursors") }}, to read it. Check:
+   the leader you measure is close to {{ c.leader_low }} low and {{ c.leader_high }} high. The leader is in the first figure below.
 4. Decode the frame. Open the decoder, set the protocol to {{ says("IR remote") }}, and set the channel to channel 1. The same
    setting also reads RC-5 and RC-6 frames, and an RC-5 or mode-0 RC-6 row shows its own address and command: see
    {{ ref("scope-decode/what-decoding", "Open the decoder") }} and {{ ref("scope-decode/others", "The other decoders") }}.
-   Each whole frame row shows the address and the command, in hexadecimal. A short repeat shows as a row marked
+   Each whole frame row shows the address and the command, in hexadecimal. The rows of one held key are in the second figure below. A short repeat shows as a row marked
    repeat, with no bytes. A remote that sends the whole code again shows another whole frame, with the same address
    and command.
 5. Save the picture with the decoded rows as a screenshot: {{ ref("files/screenshots", "Screenshots") }}.
+
+{{ figure("ir-leader", "Expected: one frame of a remote's key on channel 1: the leader, a low burst then a high space, then the first bits, with the burst and the space of the first bit marked. Drawn from the NEC timing the section gives, not measured.") }}
+
+{{ figure("ir-rows", "Expected: the decoder's rows for one key held: a whole frame with its address and command in hexadecimal, then repeat rows marked with no bytes. Drawn from the NEC format, not measured.") }}
 
 ### When it goes wrong
 
@@ -83,7 +88,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
   shows only fragment rows, with no address or command, and an RC-6 frame of another mode shows its data as bytes. This
   exercise and its timing are NEC's, so use an NEC remote for it. The decoder's own documentation gives 20 kS/s for RC-6.
 - **Only one frame shows, although the key is held.** The record is too short for the next frame, which starts {{ c.period_early }} to {{ c.period_late }}
-  after the first. Set the time per division to 50 ms, as in step 2.
+  after the first. Set the time per division to {{ c.division }}, as in step 2.
 - **Decoded rows show a check failure, or the frames do not line up.** The light is too strong or too weak, or the remote's
   batteries are low. Point the remote straight at the receiver, and move the receiver away from lamps and sunlight.
 - **The output is noisy even with no remote.** C1 is missing. Before you fit it, disconnect every supply the drawing shows, as in

@@ -187,3 +187,9 @@ examples:
   # between/to-number: the converter's codes, and the two volts per division of the staircase measurement (steps of ranges.hpp: the build
   # stops otherwise); the triangle is the ZT-706S module's smallest amplitude step (nominal).
   converter-codes: {kind: converter_codes, low: {fw: adc_code_low}, high: {fw: adc_code_high}, bits: {fw: adc_bits}, capture_mv: 500, view_mv: 20, amplitude: {fw: gen_module_volts_step}}
+  # between/meter: the last digit's step on each DC range, per board, all from the firmware (ranges.cpp, the counts).
+  meter-706s:       {kind: meter_step, counts: {fw: meter_counts_706s}, range_1: {fw: dc_range_706s_1}, decimals_1: {fw: dc_decimals_706s_1}, range_2: {fw: dc_range_706s_2}, decimals_2: {fw: dc_decimals_706s_2}, range_3: {fw: dc_range_706s_3}, decimals_3: {fw: dc_decimals_706s_3}, range_4: {fw: dc_range_706s_4}, decimals_4: {fw: dc_decimals_706s_4}}
+  meter-703s:       {kind: meter_step, counts: {fw: meter_counts_703s}, range_1: {fw: dc_range_703s_1}, decimals_1: {fw: dc_decimals_703s_1}, range_2: {fw: dc_range_703s_2}, decimals_2: {fw: dc_decimals_703s_2}, range_3: {fw: dc_range_703s_3}, decimals_3: {fw: dc_decimals_703s_3}, range_4: {fw: dc_range_703s_4}, decimals_4: {fw: dc_decimals_703s_4}}
+  # between/pulses: the duty of the front end's offset PWM at its start value, and of the ZT-703S's 1 kHz reference.
+  duty-offset:       {kind: duty, compare: {fw: offset_pwm_start}, top: {fw: offset_pwm_top}}
+  duty-reference:    {kind: duty, compare: {fw: gen_pwm_compare}, top: {fw: gen_pwm_top}}
