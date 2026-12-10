@@ -26,7 +26,7 @@ on its battery, with its USB cable out, for every measurement here.
 ### Build it
 
 1. Load the sketch onewire from a computer, as in {{ ref("practice/sketches", "Load a sketch") }}. The OneWire library
-   must already be on the computer (see {{ ref("practice/sketches#before-you-start-what-must-be-on-the-computer", "Before you start") }}). Then unplug the board from
+   must already be on the computer (see {{ ref("practice/sketches", "Before you start: what must be on the computer") }}). Then unplug the board from
    the computer.
 2. Before you push a part in, follow {{ ref("bench/safe", "Stay safe while you build") }}: the board unplugged from the
    computer and from the power bank. Hold the sensor with its flat face towards you and its legs down. Push it into the
