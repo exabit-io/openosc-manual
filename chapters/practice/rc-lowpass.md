@@ -87,7 +87,7 @@ draws the whole curve.
 
 ### A square wave through the filter
 
-1. Set the generator to a square wave of {{ c.square }}.
+1. Set the generator to a square wave of {{ c.square }}, at a duty of 50 %, as {{ ref("generator/waveforms", "Set the duty of a square wave") }} shows. The duty is kept from the last exercise, and at 100 % there are no edges.
 2. Look at the two channels. Channel 1 shows sharp corners. Channel 2 shows rounded ones: the corners are made of
    high frequencies, and the filter holds those back.
 3. Show the spectrum of channel 1, then of channel 2, as in {{ ref("scope-measure/math-fft", "MATH and FFT") }}.
