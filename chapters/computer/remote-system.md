@@ -13,5 +13,5 @@ Each row has two columns of facts. **How it is used** says whether the command i
 
 {{ scpi_table("system") }}
 
-A command can also answer with an error when the instrument cannot carry it out, or does not offer what it asks. Where the command's own code answers the error with the message Hardware missing (the instrument lacks the hardware) or Execution error (it could not carry the command out), the row says so. The syntax and parameter errors that a wrong argument draws are not in the rows, and neither is a refusal made deeper in the firmware.
+A command can also answer with an error when the instrument cannot carry it out, or does not offer what it asks. Where the command's own code answers the error with the message Hardware missing (the instrument lacks the hardware) or Execution error (it could not carry the command out), the row says so. The syntax and parameter errors that a wrong argument draws are not in the rows, and neither is a refusal that another part of the firmware makes for the command.
 

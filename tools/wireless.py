@@ -25,7 +25,7 @@ The shape of a button-top cell is general knowledge of makers' data sheets and i
 
 Like tools/front.py and tools/blocks.py this writes the SVG into the page itself ({{ wireless("name", "caption") }}),
 with the typeface named on the <svg> root: WeasyPrint does not read a variable in font-family and sets the PDF in
-DejaVu Sans otherwise. The caption may say {files}: it is replaced by the files the drawing rests on.
+DejaVu Sans otherwise. A caption names the kind of source in words, never its files (the project lead's rule): the files are in the section's sources line, and `source_files` lists them for a reader of this tool.
 """
 import html
 from pathlib import Path
