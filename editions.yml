@@ -10,7 +10,7 @@
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
 - version: 0.23.20-3
-  date:
+  date: 2026-12-10
   changes:
     - "New for both instruments: a chapter on modifying the hardware. The Wireless Module (an ESP32-S3 or ESP32-C3 board): what it takes, how the module is loaded before it is wired, the four connections, what the module does with the two leads it uses. A charger that stops at 4.2 V. A larger storage chip. We have done none of these ourselves; the chapter says so, and says what the OpenOSC project states about each and on what date."
     - "New for the ZT-706S: where the four holes for the Wireless Module are on the board, with photographs, and how the module is soldered in and checked."
