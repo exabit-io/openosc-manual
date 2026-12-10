@@ -1,4 +1,6 @@
-{#! sources: circuits/parts.yml (bt-9v, a-nano, hook-leads); DECISIONS.md P2, R7, R22; this manual: practice/building, dmm-first/battery, safety/usb-not-isolated, generator/background !#}
+{#! sources: circuits/parts.yml (bt-9v, a-nano, hook-leads, cellholder); course/examples.yml (aa-short-150m, aa-short-300m from datasheet:Energizer E91, Form E91NA0323, p1, and Energizer's bulletin "Battery Internal Resistance" v1.1.0 for its condition; six-aa-short-900m, six-aa-short-1800m); datasheet:Energizer 522, Form 522GL1019 (no internal resistance or short-circuit figure); course/datasheets.yml uno_r3_usb (Arduino A000066 schematic, UNO-TH_Rev3e) and nano_usb (Arduino A000005 schematic, NanoV3.3); DECISIONS.md P2, R7, R22; this manual: practice/building, dmm-first/battery, safety/usb-not-isolated, generator/background !#}
+{% set a1 = ex("aa-short-150m") %}{% set a2 = ex("aa-short-300m") %}{% set s1 = ex("six-aa-short-900m") %}{% set s2 = ex("six-aa-short-1800m") %}
+{% set u = ex("ds-uno-r3-usb") %}{% set n = ex("ds-nano-usb") %}
 A circuit needs a source of power, and every circuit in this manual uses one of three: a 9 V battery, a USB power bank
 for the small computer board, or the instrument's own generator. None needs mains, and nothing from a wall socket
 belongs on a breadboard. This section says how each one is connected, and how you check the battery before you rely
@@ -12,9 +14,22 @@ The battery snaps into a clip with two wires. The red wire is the battery's plus
 side. Both wire ends go into the long rails at the edge of the breadboard: the red one into the rail you use as
 +9 V, the black one into the rail you use as ground. Use the same two rails every time.
 
+Wherever this part says the 9 V battery, six AA cells in a holder with a 9 V clip do the same: the same voltage, the
+same clip, and cells that a home is more likely to have. Six AAA cells in such a holder do it too.
+
 A battery is rarely exactly 9 V. A new one reads a little more, and the reading falls as it is used. Measure it
 before you build, as in {{ ref("dmm-first/battery", "Measure a battery") }}, and again when a circuit behaves
 strangely: a flat battery is the most common fault of all.
+
+What a short can draw from the supply is why two rules come first: look for a short before the supply goes on, and
+connect it last ({{ ref("bench/safe", "Stay safe while you build") }}). Energizer's sheet for its AA cell gives a
+nominal internal resistance of {{ a1.ohms }} to {{ a2.ohms }} for a fresh cell (E91, page 1); Energizer's own bulletin
+takes that figure with a short pulse and calls it "a general guideline and not a precise value". Six such cells in
+series are {{ s1.volts }} behind {{ s1.ohms }} to {{ s2.ohms }}, so a dead short across the holder could draw something
+like {{ s2.current }} to {{ s1.current }} and turn {{ s2.power }} to {{ s1.power }} into heat in the wires and the cells.
+Take those as an order of size: a dead short loads the cells far harder than the pulse the figure was taken with.
+Energizer's sheet for its 9 V block gives no such figure, so we do not compare the two. The rules are the same for
+both.
 
 ### The USB power bank
 
@@ -23,6 +38,13 @@ port is not isolated from its inputs, and neither is a computer's: read
 {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} before a computer is connected to anything on
 the breadboard. {{ ref("practice/building", "The small computer board") }} says how the board sits beside or in the
 breadboard.
+
+The power bank runs the small computer board through the board's USB socket; it does not feed the breadboard's rails.
+Between that socket and the board's 5 V rail, each of Arduino's own two boards carries a resettable fuse. On the Uno
+R3 its schematic shows a fuse, {{ u.fuse }}, on the USB supply, and then a transistor switch, {{ u.switch }}, to the
+5 V rail. On the Nano its schematic shows a fuse, {{ n.fuse }}, and then a diode, {{ n.diode }}. Neither schematic
+gives a limit for what the board's 5V pin may give or take. A compatible board is another design: its own
+schematic says what it carries.
 
 ### The instrument's generator
 

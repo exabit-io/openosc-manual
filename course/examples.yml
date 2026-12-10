@@ -38,6 +38,11 @@ examples:
   # 2023, p1: 150 to 300 milliohms). Illustrations, never a thing to measure. block-9v: six cells of a nominal 1.5 V.
   aa-short-150m: {kind: ohm, given: {V: 1.5, R: 0.15}}
   aa-short-300m: {kind: ohm, given: {V: 1.5, R: 0.3}}
+  # bench/supply: six of those cells in series, the 9 V holder: six times the voltage behind six times the resistance.
+  six-aa-short-900m: {kind: ohm, given: {V: 9.0, R: 0.9}}
+  six-aa-short-1800m: {kind: ohm, given: {V: 9.0, R: 1.8}}
+  ds-uno-r3-usb:   {kind: datasheet, datasheet: uno_r3_usb}
+  ds-nano-usb:     {kind: datasheet, datasheet: nano_usb}
   block-9v:     {kind: cells, count: 6, each: 1.5}
   # The questions of parts/try; the answers are printed from the same entries in answers/parts.
   q-bands-47k:  {kind: colour_code, parts: {R: r-47k}}

@@ -376,3 +376,17 @@ datasheets:
     url: https://www.kester.com/DesktopModules/Bring2mind/DMX/API/Entries/Download?Command=Core_Download&EntryId=61810&language=en-US&PortalId=0&TabId=96
     figures:
       melting: {text: "217 to 219 °C (423 to 426 °F)", page: 2, condition: "SAC305, the table of technical data, melting point (issue 23 June 2023)"}
+  # The course lead, job 11 (2026-12-10), from the senior's reading of Arduino's own schematics (job9/job11/SUPPLY-facts.md).
+  uno_r3_usb:
+    document: "Arduino, UNO R3 schematic, A000066, title block UNO-TH_Rev3e (06/03/19)"
+    url: https://docs.arduino.cc/resources/schematics/A000066-schematics.pdf
+    figures:
+      fuse: {text: "F1, MF-MSMF050-2, printed 500 mA", page: 1, condition: "a resettable fuse on the USB socket's VBUS, before the USBVCC net"}
+      switch: {text: "T1, FDN340P", page: 1, condition: "a P-MOSFET switch from USBVCC to the board's 5 V rail, driven by an LMV358 comparator"}
+  nano_usb:
+    document: "Arduino, Nano schematic, A000005, title block NanoV3.3 (23/01/19)"
+    url: https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf
+    figures:
+      fuse: {text: "F1, MFFSMF050, no rating printed", page: 1, condition: "a resettable fuse on the mini-USB socket's VBUS, before VUSB"}
+      diode: {text: "D1, SS1P3L", page: 1, condition: "a diode from VUSB to the board's 5 V rail, under the label +5V AUTO SELECTOR"}
+
