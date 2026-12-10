@@ -15,7 +15,7 @@ A tolerance letter follows the value. J means ±5 %, K means ±10 % and M means 
 
 {{ figure("ceramic-code", "A ceramic capacitor printed 104, with the value its code gives. Drawn, not measured.") }}
 
-A ceramic capacitor can be a fifth away from its marking. The kit's {{ u.value }} ceramic is therefore within {{ u.tolerance }}, and its band runs from {{ u.low }} to {{ u.high }}, as {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }} explains.
+A ceramic capacitor can be a fifth away from its marking. The kit's {{ u.value }} ceramic is therefore within {{ u.tolerance }}, and its band runs from {{ u.low }} to {{ u.high }}, as {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }} explains. A reading is checked against that band widened by the meter's own figure for its range, as in {{ ref("reference/specifications", "Reading an accuracy figure") }}.
 
 ### Voltage and the rest
 
@@ -43,7 +43,7 @@ You need the kit's ceramics, printed {{ c3.code }} and {{ c4.code }}, and the me
 1. Lift both leads. Plug the black lead into COM and the red lead into VΩHz. Select capacitance as in {{ ref("dmm-functions/capacitance", "Capacitance") }}, and check the three things: the capacitor symbol at the top left, the unit beside the number, which is a farad unit (pF, nF or µF), and the hint, which reads {{ says("COM+V") }}.
 2. Touch the black lead to one leg of the 104, then the red lead to the other. The way round does not matter for a ceramic. Wait until the reading settles, and read the number. Lift both leads.
 3. Repeat step 2 for the 103, black lead first and then the red. Lift both leads after the reading.
-4. Check the readings against the bands. The 104 must read inside the band from {{ u.low }} to {{ u.high }}. The 103 must read inside the band from {{ v.low }} to {{ v.high }}, which is the same tolerance of a fifth for a ceramic capacitor of its kind. Each band is the check: a part whose marked value lies within its tolerance, measured with a meter whose error you know, as {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }} explains.
+4. Check the readings against the bands. The 104 must read inside the band from {{ u.low }} to {{ u.high }}, widened by the meter's own figure for its range, as in {{ ref("reference/specifications", "Reading an accuracy figure") }}. The 103 must read inside the band from {{ v.low }} to {{ v.high }}, widened in the same way, which is the same tolerance of a fifth for a ceramic capacitor of its kind. Each band is the check: a part whose marked value lies within its tolerance, measured with a meter whose error you know, as {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }} explains.
 
 A capacitor taken out of a circuit must be discharged before you measure it, as {{ ref("bench/safe", "Stay safe while you build") }} says. The kit's new ceramics hold no charge, so these steps do not need it.
 
