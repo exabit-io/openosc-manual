@@ -2989,33 +2989,41 @@ def numbers_program_loop(ex):
 
 
 def between_to_voltage_steps(ex):
-    """between/to-voltage: one period of the ZT-706S module's sine as its points: each point held for its share of the
-    period (the staircase), over the smooth sine it approximates. The count and the codes are the module's
-    (ModuleWave::samples, Sine, the top byte 255), and the count is ex["module-sine"]'s."""
+    """between/to-voltage: twelve of the ZT-706S module's points at the middle of its sine's range, where the steps are
+    steepest (the points either side of the middle), each held as a stair over the smooth sine behind them. The count and
+    the codes are the module's (ModuleWave::samples, Sine, the top byte 255); the scale shows the codes around the middle."""
     from math import pi, sin
     s = ex["module-sine"]
     n = int(s["points"])
-    w, h, left, top, pw, ph = 600, 270, 70, 40, 480, 170
+    shown = list(range(-6, 6))  # twelve points, six either side of the middle
+    w, h, left, top, pw, ph = 600, 300, 70, 40, 480, 190
+    lo, hi = 95, 160
 
     def y_of(code):
-        return top + ph * (1 - code / 255)
+        return top + ph * (1 - (code - lo) / (hi - lo))
 
-    def code_of(i, count):
-        return round(255 * (1 + sin(2 * pi * i / count)) / 2)
+    def code_at(theta):
+        return 255 * (1 + sin(theta)) / 2
 
+    cw = pw / len(shown)
     stairs = []
-    for i in range(n):
-        y = y_of(code_of(i, n))
-        stairs += [(left + pw * i / n, y), (left + pw * (i + 1) / n, y)]
-    smooth = [(left + pw * k / 200, y_of(255 * (1 + sin(2 * pi * k / 200)) / 2)) for k in range(201)]
+    for k, i in enumerate(shown):
+        y = y_of(round(code_at(2 * pi * i / n)))
+        stairs += [(left + k * cw, y), (left + (k + 1) * cw, y)]
+    smooth = [(left + pw * t / 120, y_of(code_at(2 * pi * (-6 + 12 * t / 120) / n))) for t in range(121)]
     body = [line(left, top, left + pw, top, colour=RULE, width=0.8, dash="4 3"),
             line(left, top + ph, left + pw, top + ph, colour=RULE, width=0.8, dash="4 3"),
-            path(smooth, colour=RULE, width=5.0), path(stairs, colour=BLUE, width=1.1)]
-    body.append(text(left - 8, top + 4, "255", size=TEXT, anchor="end", fill=MUTED))
-    body.append(text(left - 8, top + ph + 4, "0", size=TEXT, anchor="end", fill=MUTED))
-    body.append(text(left, top + ph + 30, f"one period: {n} points, each held {s['step']}", size=TEXT, anchor="start", fill=INK))
-    body.append(text(left, top + ph + 50, "grey: the smooth sine the points approximate", size=TEXT, anchor="start", fill=MUTED))
-    body.append(text(left + pw / 2, 22, "the module's sine as its table of points", size=TEXT, fill=MUTED))
+            path(smooth, colour=RULE, width=5.0), path(stairs, colour=BLUE, width=1.6)]
+    for k, i in enumerate(shown):
+        body.append(text(left + (k + 0.5) * cw, top + ph + 16, f"{i}", size=TEXT, fill=MUTED))
+    body.append(text(left - 8, top + 4, f"{hi}", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left - 8, top + ph + 4, f"{lo}", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left, top + ph + 44, f"points numbered from the middle (0); each held {s['step']}", size=TEXT,
+                     anchor="start", fill=INK))
+    body.append(text(left, top + ph + 62, "code, on a scale that shows only the middle; grey: the smooth sine", size=TEXT,
+                     anchor="start", fill=MUTED))
+    body.append(text(w / 2, 22, f"twelve of the {n} points, at the middle of the range where the steps are steepest",
+                     size=TEXT, fill=MUTED))
     return frame(w, h, body)
 
 

@@ -196,13 +196,13 @@ examples:
   # edition E, writer 2 (numbers/binary, numbers/buses): the first byte the UART sketch sends, and the bit times at the sketch's rate,
   # at the board's real rate (the Uno divides it), and at the meter link's rate (uart_dma.cpp, firmware).
   uart-byte:       {kind: sketch_byte, sketch: serial_uart, name: MESSAGE, index: 0}
-  uart-bit-set:    {kind: bit_time, rate: {sketch: serial_uart, name: BAUD}}
-  uart-bit-real:   {kind: bit_time, real: true}
-  meter-bit:       {kind: bit_time, rate: {fw: meter_baud}}
+  uart-bit-set:    {kind: bit_time, rate: {sketch: serial_uart, name: BAUD}, plot: {fw: scope_plot_width}, columns: {fw: scope_columns}}
+  uart-bit-real:   {kind: bit_time, real: true, plot: {fw: scope_plot_width}, columns: {fw: scope_columns}}
+  meter-bit:       {kind: bit_time, rate: {fw: meter_baud}, plot: {fw: scope_plot_width}, columns: {fw: scope_columns}}
   # edition E, writer 2 (numbers/program): the wait the program sets at each level, the period it makes, and the same wait changed.
   program-half:    {kind: sketch_number, sketch: program_loop, name: HALF_US, bits: 16}
-  program-period:  {kind: sketch_period, sketch: program_loop, name: HALF_US, to: 1500}
+  program-period:  {kind: sketch_period, sketch: program_loop, name: HALF_US, to: 1500, plot: {fw: scope_plot_width}, columns: {fw: scope_columns}}
   # edition E, writer 2 (between/to-voltage): the ZT-706S module's frame for a 1 kHz sine, and the ZT-703S converter's update rate and steps per period at 10 kHz, in each run mode the firmware gives (200 and 280 MHz).
   module-sine:     {kind: module_steps, hz: 1000, clock: {fw: gen_module_clock}, least: {fw: gen_module_points_least}, most: {fw: gen_module_points_most}}
-  dac-200:         {kind: dac_steps, hz: 10000, clock: {fw: run_mode_0}, ticks: {fw: gen_dac_ticks_slow}, top: {fw: gen_dac_rate_top}, least: {fw: gen_dac_points_least}, most: {fw: gen_dac_points_most}}
-  dac-280:         {kind: dac_steps, hz: 10000, clock: {fw: run_mode_1}, ticks: {fw: gen_dac_ticks_least}, top: {fw: gen_dac_rate_top}, least: {fw: gen_dac_points_least}, most: {fw: gen_dac_points_most}}
+  dac-200: {kind: dac_points, hz: 10000, shape: sine, clock: {fw: run_mode_0}, run_mode0: {fw: run_mode_0}, slow_ticks: {fw: gen_dac_ticks_slow}, least_ticks: {fw: gen_dac_ticks_least}, top: {fw: gen_dac_rate_top}, least: {fw: gen_dac_points_least}, most: {fw: gen_dac_points_most}}
+  dac-280: {kind: dac_points, hz: 10000, shape: sine, clock: {fw: run_mode_1}, run_mode0: {fw: run_mode_0}, slow_ticks: {fw: gen_dac_ticks_slow}, least_ticks: {fw: gen_dac_ticks_least}, top: {fw: gen_dac_rate_top}, least: {fw: gen_dac_points_least}, most: {fw: gen_dac_points_most}}
