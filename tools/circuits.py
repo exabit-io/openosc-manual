@@ -279,7 +279,8 @@ def astable_facts(v):
     high, low = 0.693 * (v["R1"] + v["R2"]) * v["C1"], 0.693 * v["R2"] * v["C1"]
     slow = 0.693 * (v["R1"] + 2 * v["R2"]) * 10e-6
     return {"frequency": eng(1 / (high + low), "Hz"), "period": eng(high + low, "s"), "high": eng(high, "s"),
-            "low": eng(low, "s"), "duty": percent(high / (high + low)), "third": volts(v["BT1"] / 3, 0),
+            "low": eng(low, "s"), "duty": percent(high / (high + low)), "supply": volts(v["BT1"], 0),
+            "third": volts(v["BT1"] / 3, 0),
             "two_thirds": volts(2 * v["BT1"] / 3, 0), "blink": eng(1 / slow, "Hz", 2), "blink_period": eng(slow, "s", 2)}
 
 

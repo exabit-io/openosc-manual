@@ -44,8 +44,8 @@ datasheets:
       vol:       {text: "0.9 V at most", page: 323, condition: "20 mA into the pin, a 5 V supply, 85 °C"}
       voh:       {text: "4.2 V at least", page: 323, condition: "20 mA out of the pin, a 5 V supply, 85 °C"}
       pin_current_max: {text: "40.0 mA", page: 322, condition: "absolute maximum, per pin"}
-      xtal_kinds: {text: "either a quartz crystal or a ceramic resonator may be used", page: 38, condition: "the crystal oscillator"}  # read by the course senior
-      xtal_caps: {text: "C1 and C2 should always be equal for both crystals and resonators", page: 38, condition: "the crystal oscillator"}
+      xtal_kinds: {text: "a quartz crystal or a ceramic resonator", page: 38, condition: "the crystal oscillator"}  # read by the course senior
+      xtal_caps: {text: "equal values, for a crystal and for a resonator alike", page: 38, condition: "the crystal oscillator"}
       rc_factory: {text: "±10 %", page: 313, condition: "the internal RC oscillator at 8.0 MHz, 3 V, 25 °C, factory calibration"}
       rc_user: {text: "±1 %", page: 313, condition: "7.3 MHz to 8.1 MHz, 1.8 V to 5.5 V, −40 °C to 85 °C, user calibration"}
       timer_ctc: {text: "the output frequency is the timer's clock over 2 times the prescaler times (1 plus the compare value)", page: 132, condition: "Timer/Counter1 in CTC mode with the output toggled on each compare match"}
@@ -94,6 +94,7 @@ datasheets:
       astable_tl: {text: "tL ≅ 0.693 RB C", page: 12, condition: "equation 2, the output low time"}
       astable_t: {text: "T ≅ 0.693 (RA + 2RB) C", page: 12, condition: "equation 3, the period"}
       astable_f: {text: "f ≅ 1.44 / ((RA + 2RB) C)", page: 12, condition: "equation 4, the frequency"}
+      freq_max:  {text: "100 kHz or below", page: 12, condition: "the sheet's advice for the astable, against distortion; for higher frequencies it names the TLC555 CMOS timer"}  # writer 2's reading
       monostable_tw: {text: "tw ≅ 1.1 RA C", page: 11, condition: "monostable operation, the output pulse"}
       thres_5v_range: {text: "2.4 V to 4.2 V", page: 5, condition: "the threshold level, a 5 V supply, 25 °C"}
       thres_15v_range: {text: "8.8 V to 11.2 V", page: 5, condition: "the threshold level, a 15 V supply, 25 °C"}
@@ -215,8 +216,8 @@ datasheets:
     document: "STMicroelectronics, STM32H7B0xB Datasheet, DS13196 Rev 7, May 2022"
     url: https://www.st.com/resource/en/datasheet/stm32h7b0vb.pdf   # fetched and read by the course senior, 2026-12-09
     figures:
-      plls:      {text: "three PLLs: one for system clock, two for kernel clocks", page: 16, condition: "the clock controller"}
-      hse:       {text: "a 4 to 50 MHz crystal/ceramic resonator oscillator", page: 91, condition: "the high-speed external clock"}
+      plls:      {text: "three phase-locked loops", page: 16, condition: "one of them makes the system clock"}
+      hse:       {text: "4 MHz to 50 MHz", page: 91, condition: "the high-speed external clock"}
   uno_r3:
     document: "Arduino, Arduino UNO R3 datasheet, A000066, modified 07/12/2026"
     url: https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
@@ -239,5 +240,34 @@ datasheets:
     figures:
       tolerance: {text: "±0.5 %", page: 1, condition: "at +25 °C, 8.00 MHz to 16.00 MHz"}
       terminals: {text: "three pad connections: 1 In/Out, 2 Gnd, 3 Out/In", page: 1, condition: "the pad connections table"}
-      purpose:   {text: "a low cost frequency control solution when absolute frequency accuracy is not important", page: 1, condition: "the sheet's own description"}
+      purpose:   {text: "a cheap way to set a frequency where its exact value is not needed", page: 1, condition: "what the sheet says the part is for"}
 
+  reomax_bfc:
+    document: "Reomax Electronics, BFC series 5 x 20 mm fast-acting ceramic tube fuse, specification, version 2013001, revised 01/25/13"
+    # No url: the owner's copy, git-ignored (.team/sources/datasheets), read by course writer 1 and checked by the course
+    # lead on 2026-12-10. The series' figures by its sheet. Our two fuses carry no speed letter and no breaking-capacity
+    # letter, so none of these is a print on our caps; facts of our fuses stay in board.inside.fuses.
+    figures:
+      ratings:       {text: "200 mA to 10 A", page: 3, condition: "the series' range of rated current"}
+      voltage:       {text: "250 V/125 V", page: 4, condition: "the rated voltage of every row"}
+      drop_500:      {text: "1800 mV", page: 4, condition: "maximum voltage drop, the row BFC0500A (500 mA); the sheet does not state the current it is measured at"}
+      i2t_500:       {text: "0.2 A²s", page: 4, condition: "melting integral (I²t), the row BFC0500A (500 mA)"}
+      drop_630:      {text: "1500 mV", page: 4, condition: "maximum voltage drop, the row BFC0630A (630 mA); the sheet does not state the current it is measured at, and it has no 600 mA row"}
+      i2t_630:       {text: "0.3 A²s", page: 4, condition: "melting integral (I²t), the row BFC0630A (630 mA); the sheet has no 600 mA row"}
+      open_210:      {text: "30 minutes at most", page: 7, condition: "210 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_275:      {text: "10 ms to 2 s", page: 7, condition: "275 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_400:      {text: "3 ms to 300 ms", page: 7, condition: "400 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_1000:     {text: "20 ms at most", page: 7, condition: "1000 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      breaking:      {text: "1500 A at 250 V AC", page: 7, condition: "the breaking capacity; the insulation resistance above 0.1 MΩ after the test; ambient 25 °C ± 5 °C"}
+      curves:        {text: "one curve per rating, 200 mA to 10 A", page: 8, condition: "average time-current curves, not limits; none for 600 mA, and none is read for it from the 630 mA curve"}
+      mark_speed:    {text: "F, fast-acting", page: 5, condition: "mark 3 of the series' marking scheme"}
+      mark_current:  {text: "the rated current, in A or mA", page: 5, condition: "mark 4 of the series' marking scheme"}
+      mark_breaking: {text: "H, high breaking capacity", page: 5, condition: "mark 5 of the series' marking scheme"}
+      mark_voltage:  {text: "125V/250V", page: 5, condition: "mark 6 of the series' marking scheme"}
+      mark_place:    {text: "not specified", page: 5, condition: "the size and the position of the marks"}
+      size:          {text: "5.2 mm ± 0.2 mm across, 20 mm ± 0.5 mm long", page: 5, condition: "the version without leads"}
+      cap:           {text: "nickel-plated brass", page: 6, condition: "the material list"}
+      body:          {text: "a ceramic tube, not transparent", page: 6, condition: "the material list"}
+      element:       {text: "an alloy", page: 6, condition: "the material list"}
+      filler:        {text: "silica", page: 6, condition: "the material list"}
+      leads:         {text: "tin-plated copper", page: 6, condition: "the material list, the leaded version"}
