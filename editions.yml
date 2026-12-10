@@ -9,6 +9,15 @@
 # `date` is empty until the edition is published: the tag v<version> publishes it (DESIGN.md, "Publishing an
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
+- version: 0.23.20-4
+  date:
+  changes:
+    - "New for the ZT-706S: whose fuses came in the instrument. The 10 A fuse is of Reomax Electronics' BFC series, known from the series' name and the maker's trade mark on its cap; the 600 mA fuse shows the end of the same name and the same approval mark, and we take it to be of the same series. With it, what the maker's data sheet gives for the series, each figure with its page, none of them measured on ours."
+    - "New in Choose a fuse: what to do about the 600 mA fuse. Catalogues of fuses made to the international standard list 500 mA and 630 mA, and no 600 mA. Fit a ceramic quick-acting 600 mA fuse if you can get one, otherwise 500 mA; never 630 mA and never a glass fuse. With a 500 mA fuse fitted, measure no more than 500 mA through that jack."
+    - "Changed: which jack each fuse serves is now a reading on the board, where 0.23.20-3 still said in Replace a fuse that it was traced on photographs only."
+    - "Corrected: the three joints of the current path at the jack end (the 10 A jack to its fuse, the mA jack to its fuse, the bare wire to COM) were read with a second meter on ohms, not with its beeper, as 0.23.20-3 said in four sections (On the open board; The current path at the jack end; The fuses and a diode, on the open board; How the parts work together). What was found, that each is joined, stands."
+    - "Corrected: 0.23.20-3 said of every continuity reading that it was tried three times after the beeper had been proved. That holds for the nine readings from the cell holder's spring to the jacks' tabs, the fuse clips and the bare wire. Of the other continuity readings we noted no repeat."
+    - "Corrected: 0.23.20-3 said that test tips held by hand on solder add a few hundredths of an ohm. We did not measure that, and the figure is gone."
 - version: 0.23.20-3
   date: 2026-12-10
   changes:
