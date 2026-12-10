@@ -61,5 +61,6 @@ The first three are next to nothing beside the leads' own reading: those joints 
 also answer two of the places we could not follow: the pad between COM and mAuA leads to the COM jack{% if mm.ma_fuse_to_com_ohms %}, and so does
 the upper clip of the fuse at the right edge, through about an ohm more than the leads read: something of about one ohm
 lies between that clip and COM. We do not know what, and name no part for it{% endif %}. A hand-held meter's tips on
-solder add a few hundredths of an ohm of their own, so nothing is read into the small differences between these figures.
+solder add resistance of their own, which we did not measure, so nothing is read into the small differences between
+these figures.
 {% endif +%}

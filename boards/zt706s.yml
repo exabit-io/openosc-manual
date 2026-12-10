@@ -583,7 +583,8 @@ inside:
     # approx / T2 to 9: 0.20 ohm approx / T3 to 8: 0.20 ohm approx / T2 to 7: 1.16 ohm approx / Test probe lead to lead
     # short: 0.04 ohm approx". The first three are next to nothing beside the leads' own reading: joined. The fourth is
     # about an ohm more than the leads: something of about one ohm lies between that clip and COM. A hand-held meter's
-    # tips on solder add a few hundredths of an ohm of their own, so no more is read into the differences.
+    # tips on solder add resistance of their own, which we did not measure, so no more is read into the differences.
+    # (0.23.20-4: "a few hundredths of an ohm" removed, the project lead's ruling: that figure had no source.)
     current_paths_how: "a second meter on ohms, each once, the cell out; no beeper reading of these was taken"
     # The next three: true is joined, by the reading on ohms beside it (key + _ohms), not a beep.
     a_tab_to_fuse_clip: true                     # the 10A jack's tab to the right-hand clip of the lying fuse

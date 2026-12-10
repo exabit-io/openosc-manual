@@ -42,7 +42,8 @@ international standard for small cartridge fuses (page 3), runs {{ f.sheet_ratin
 from 1 A up: it has no 600 mA.{% set iec = f.catalogues_read | selectattr("standard", "equalto", "IEC 60127") | list %}{% set makers = f.catalogues_read | map(attribute="maker") | unique | list %}{% if iec and makers | length == 1 %} The sheets of another maker for quick-acting fuses of this size made to that standard, which we read on {{ f.catalogues_read_on }}, do the same{% for c in iec %}{% if loop.first %}: the {{ c.body }}{% else %} and the {{ c.body }}{% endif %}{% endfor %} ones list 500 mA and 630 mA, and no 600 mA.{% endif +%}
 Our own 600 mA fuse, which we take to be of this series, is a rating the maker's table does not list; we do not know
 why, and we have not asked the maker. So if a ceramic, quick-acting 600 mA fuse of this size can be had, fit it: it matches ours. If not, fit 500 mA, the
-next lower value. It opens on a smaller overload than a 600 mA fuse would: that is the safe side. 630 mA is the nearer value, but it is higher than 600 mA: never fit it. 10 A is in the maker's
+next lower value. It opens on a smaller overload than a 600 mA fuse would. With a 500 mA fuse fitted,
+measure no more than 500 mA through that jack: the fuse's rating is then the jack's limit, not the print on the case. 630 mA is the nearer value, but it is higher than 600 mA: never fit it. 10 A is in the maker's
 table, so the other fuse can be had as it is.
 {% set glass = f.catalogues_read | selectattr("has_600ma", "sameas", true) | selectattr("body", "equalto", "glass") | list %}{% for c in glass %}
 

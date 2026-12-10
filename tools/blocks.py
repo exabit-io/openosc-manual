@@ -605,7 +605,8 @@ def no_beep_text(measured):
 def ohms_note(measured):
     """What the readings in ohms say, in the words the project lead ruled: the meter's own leads read so much by themselves; the
     standing fuse's upper clip to COM read about an ohm more, so something of about an ohm lies between; no part is named, and nothing
-    is read into the differences between the joined ones, because tips held by hand on solder add a few hundredths of an ohm."""
+    is read into the differences between the joined ones, because tips held by hand on solder add resistance of their own, which we did
+    not measure."""
     leads = measured.get("leads_shorted_ohms")
     fuse = measured.get("ma_fuse_to_com_ohms")
     if not (isinstance(leads, str) and leads) and not (isinstance(fuse, str) and fuse):
@@ -617,7 +618,8 @@ def ohms_note(measured):
                       + ": something of about an ohm lies between them, and we do not say what.")
     elif isinstance(leads, str) and leads:
         parts_.append(f"In ohms, the meter's own leads touched together read {leads}.")
-    parts_.append("We read nothing into the differences between the other readings: tips held by hand on solder add a few hundredths of an ohm.")
+    parts_.append("We read nothing into the differences between the other readings: tips held by hand on solder add resistance of their "
+                  "own, which we did not measure.")
     return " ".join(parts_)
 
 
