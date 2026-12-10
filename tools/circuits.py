@@ -1203,6 +1203,9 @@ def svg(circuit, parts):
     # and a text that carries no face of its own (a label added later) would be set in DejaVu Sans in the PDF.
     if text.startswith("<svg ") and "font-family=" not in text[:text.index(">")]:
         text = f'<svg font-family="{FONT}, sans-serif" ' + text[len("<svg "):]
+    # The face has the Greek mu (U+03BC) and not the micro sign (U+00B5), which the PDF would set in DejaVu Sans, one letter at a
+    # time; the two look the same, so the drawing names the one the face has.
+    text = text.replace("\u00b5", "\u03bc")
     return text
 
 
