@@ -1028,6 +1028,13 @@ class Book:
             "pagetitle": f"{title} · OpenOSC {self.version}, revision {self.edition['revision']}", "lang": "en",
             "toc-title": "Contents"}))
         self.name = f"OpenOSC-Manual-{self.board['name']}-v{self.edition['version']}"
+        # The output of an earlier edition does not stay beside this one: a check that reads "the manual" in this
+        # folder would read the old file and report on it (it happened on 10 December 2026, after a rebase onto a new
+        # edition). Only this board's own manual files of other editions go; everything else in the folder stays.
+        for stale in sorted(self.out.glob(f"OpenOSC-Manual-{self.board['name']}-v*")):
+            if stale.is_file() and not stale.name.startswith(self.name + ".") and not stale.name.startswith(self.name + "-"):
+                stale.unlink()
+                print(f"manual: {self.board['id']}: removed the earlier edition's {stale.name}")
 
     def pandoc(self, paths, output, print_variant):
         command = ["pandoc", *[str(path) for path in paths], "--from", PANDOC_FROM, "--to", "html5", "--standalone",
