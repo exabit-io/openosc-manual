@@ -19,7 +19,7 @@ Every module uses the two wires as a **serial link**: bits sent one after anothe
 
 After each wake the link starts at 500 000 baud, with 8 data bits, no parity and 2 stop bits. Both sides then agree on a speed of up to 4 000 000 baud and step down when replies are missed. The processor has no serial port on these two leads, so the instrument runs the link itself, with two timers and a DMA unit, a part that moves data without the processor's help. While the link is open it drives PA14 low and sets PA13 as an input with a pull-up, a setting that holds a lead high while nothing drives it, so PA13 rests high; when it closes it gives the leads back to the programming interface, PA13 with a pull-up and PA14 with a pull-down. Over the link the module relays remote control, the file manager, the time and the settings.
 
-{{ wireless("link", "The link on the leads PA14 and PA13, drawn from {files}. It shows the link only: the programmer, below, uses the same two leads at other times. We have not fitted a module, so none of this was seen on an instrument of ours.") }}
+{{ wireless("link", "The link on the leads PA14 and PA13, drawn from the firmware's source and the project's README for the module. It shows the link only: the programmer, below, uses the same two leads at other times. We have not fitted a module, so none of this was seen on an instrument of ours.") }}
 
 ### Job two: the programmer
 

@@ -13,22 +13,36 @@ command by asking each of a chain of functions in turn whether the header is its
 kind, choices and limits), `Rows[]` and `Actions[]` (the menus), and the six hold fields of the multimeter. For every
 header the tool records:
 
-  * the header as the firmware writes it, the file and the line, and the function that holds it;
+  * the header as the firmware writes it, the file and the line, and the function that holds it (`--dump` gives them; the
+    manual's tables print none of them: the manual is not a guide to the firmware's source);
   * whether it is a query, a set or both, read from the first test on the query flag in its branch
     (`if (!c.query ...) error(` means a query only, `if (c.query ...) error(` a set only, `if (c.query) reply(` both).
-    A branch the tool cannot read this way, or one that several headers share and then tell apart, says "not described";
-  * what it reaches: the `backend_` functions its branch calls, as the firmware names them, or for a table row the
-    kind, choices and limits in the row;
-  * the firmware's own words about it: a comment on its branch, or a comment that names the header (quoted, with its line);
+    Where that test does not settle it (the header shares its branch, or the function tells it apart first), the tool
+    follows the function's flow for that header (`follow`): the tests that name the header are decided for it, the query flag
+    is tried both ways, a test it cannot decide (an argument, a backend's answer) is followed both ways, and a header is a
+    query if some path with the flag set ends in a reply or the end of the branch, a set if some path with it clear does. A row
+    that neither reading settles says "not described", and gives the forms that the project's page has for it;
+  * the firmware's own words about it: a comment on its branch, or a comment that names the header (quoted, with its line).
+    A table quotes a comment only where the comment says what the command accepts or returns (SOURCE_COMMENTS, each with
+    its reason); `--findings` lists the others;
+  * the errors that the command's own code gives and that tell the reader why it could not do what it was asked: -241
+    "Hardware missing" and -200 "Execution error" (REPORTED_ERRORS), with the message and the line from errors.cpp. They are
+    found by following the flow for the header, and a row that a board refuses is described by the board's sentence instead.
+    The syntax and parameter errors (-1xx, -22x) are not reported: any wrong argument draws them, and they would stand in
+    every row;
   * which profile answers it, from the order of the chain (the cites of CHAIN are re-read on every build);
   * which board answers it, where the source says so: a test of the generator's capabilities in its branch, read for
     each board from the board's header (include/openosc/board/zt703s.hpp, zt706s.hpp);
   * what the project's own pages say: the line of a table in docs/*.md of the firmware or in the wiki's SCPI-Reference,
-    quoted (at most about 25 words), with the document and the line.
+    quoted (at most about 25 words), with the document and the line. A page line that lists several commands under one
+    description is a group: its description is printed as the group's label ("Listed with other commands under ..."), and
+    only the sentences of it that name one command are printed in that command's row.
 
 The source wins. Where a page calls a command a query and the source only sets it (or the other way), the row prints the
 source's fact and says that the page says otherwise; the case is in `--findings`. A command that no page describes keeps
-"not described" in the project's-words column. Every quotation is the project's own text, never a third party's.
+"not described" in the project's-words column. Every quotation is the project's own text, never a third party's, and is
+the source's own characters: the only changes are the double quotation marks inside a quotation turned single, and the
+markup of a wiki link or of bold type dropped (see `quote`).
 
 What is typed, and why. Everything about a command is read from the source except these, which are the tool's own and are
 the places a change of the firmware's layout would show first: CHAIN (the order in which `Engine::dispatch` asks its
@@ -36,13 +50,26 @@ functions, and the words that must still be on its lines; the build stops if the
 chain's functions belongs to which of the four sections, and which function another one calls), PROFILE_WORDS (the plain
 words for who answers), the names of the function and the anchor line that serve each of the four small tables (a
 `for` or an `if` pattern; the class of their commands, query or set, is read from the code there, not typed), DOCS and
-DESCRIPTION_HEADS (which pages are quoted and which of their table headings mean a description), and the fixed sentences the
-tool prints (the form of a block reply, the board sentence and the plain phrase for what `Levels` and `Amplitude` stand for,
-whose words "DAC" and "module" are the tool's names for the two generator drivers, the note on the order of dispatch), and
-ESCAPE_NOTES (a source comment line with a C escape is described in the manual's words, not quoted with the escape taken
-out; one such line exists, the layout of a waveform block, and any other stops the build until it is described).
-The names in the "In the source"
-column are the firmware's own function names, given as a reference for a reader of the source.
+DESCRIPTION_HEADS (which pages are quoted and which of their table headings mean a description), the fixed sentences the
+tool prints (the form of a block reply, the board sentence, the note on parallel mode), and
+  * COLUMN: the name of the column that says how a command is used;
+  * SOURCE_COMMENTS: which source comments are quoted, each with the reason that it tells the reader what the command accepts
+    or returns (the lead rules on the list), and OTHER_COMMENTS, the two quoted under a table (which model, which profile);
+    a listed comment that is not where the list says stops the build;
+  * nothing in the flow reader is typed: the tests, the error calls, the replies and the returns are all read from the
+    function's text. KIND_NOTES: a row that the reader settles but that "Query and set" would mislead (MMEMory:UPLoad:DATA takes
+    a block and never replies, with or without a "?") is described in our words instead, and the build stops if its code replies;
+  * FLAG_WORDS and DRIVER_WORDS: the manual's words for what the generator capabilities `Levels` and `Amplitude` stand for
+    ("level profiles", "volt amplitude"), and for the two drivers ("DAC", "module");
+  * ESCAPE_NOTES: a source comment line with a C escape is described in the manual's words, not quoted with the escape taken
+    out; one such line exists, the layout of a waveform block, and any other stops the build until it is described.
+
+Standing checks, at every build, so that a later change to the reader cannot unsettle or turn a settled row unseen:
+  * the two readings agree on every row that the first settled (138 of the 229 when they were put together; the flow reading
+    settled the other 26 and the 65 rows of the small tables are read apart): a disagreement stops the build and names the row;
+  * verify(): a kind that the record has settled (query, set or both) and that the reading no longer gives stops the build with
+    its own error, naming the row;
+  * --record refuses to write an unsettled kind over a settled one.
 
 The build stops when the source moves: openosc.scpi.json (beside openosc.lock) records, for the pin, every header with its
 class, and a pin that reads differently stops the build with the difference. Recording a new pin (`--record`) is the
@@ -74,6 +101,98 @@ ESCAPE_NOTES = {
          "with its preamble, then their points",
          {"rule": "m.channels[ch].enabled && m.channels[ch].calibrated", "write": "(unsigned long)m.sequence, shown"}),
 }
+
+# The name of the column that says how a command is used. The chapters' "How to read a table" says the same name.
+COLUMN = "How it is used"
+
+# The source comments that a table quotes, each with the reason that it stays: a source comment is quoted only where it tells
+# the reader what the command accepts or what it returns. Every other comment of the source is left out (--findings lists them).
+# The key is the command and the line of the comment as the source has it: a comment that moves, or goes, stops the build.
+SOURCE_COMMENTS = {
+    ("SOURce:ARBitrary:DATA", "arbitrary.cpp:8"): "what it accepts: a block of DAC codes, their range and how many points on each model",
+    ("SOURce:ARBitrary:DATA", "arbitrary.cpp:9"): "what it returns: the loaded waveform as the same block",
+    ("SOURce:ARBitrary:SRATe", "arbitrary.cpp:10"): "what it accepts and returns: the sample rate, and its limits on each model",
+    ("SOURce:ARBitrary:POINts", "arbitrary.cpp:12"): "what it returns: the number of points, and what 0 means",
+    ("SOURce:ARBitrary:SOURce", "arbitrary.cpp:13"): "what it returns: the three sources a waveform can come from",
+    ("SYSTem:MEMory", "common.cpp:104"): "what it returns: the fields of the reply, in order, and what it gives with no display",
+    ("SYSTem:KEY", "common.cpp:121"): "what it accepts: a key name and a time in ms, and the default time",
+    ("SYSTem:BOOT", "common.cpp:148"): "what it returns: the boot stages timed, in order",
+    ("SYSTem:CALibration:FACTory", "common.cpp:153"): "what it returns: the fields of the record, in order",
+    ("SYSTem:CALibration:ZERO", "common.cpp:159"): "what it accepts: HARDware or SOFTware",
+    ("SYSTem:CALibration:GAIN", "common.cpp:165"): "what it accepts: three fields, and what fewer or more do",
+    ("SYSTem:CALibration:INTerleave", "common.cpp:192"): "what it accepts: the three offsets it sets",
+    ("SYSTem:CALibration:STATe", "common.cpp:198"): "what it returns: the fields of the reply, in order",
+    ("SYSTem:CALibration:FACTory:FORMat", "common.cpp:211"): "what it returns: the two fields of the reply",
+    ("OUTPut:STARtup", "generator.cpp:18"): "what it accepts: OFF or RESTore, and which is the default",
+    ("SYSTem:DMM:HOLD:STATe", "meter.cpp:78"): "what it returns: the four fields, and the phases the first can name",
+    ("SYSTem:DMM:PACKet", "meter.cpp:140"): "what it returns: the newest raw packet, in hex",
+    ("SYSTem:DMM:STATistics", "meter.cpp:166"): "what it returns: the six fields, in order, and what it gives with no reading",
+    ("SYSTem:DMM:RANGe:LIST", "meter.cpp:180"): "what it returns: the full scales of the current function, in the order of the range index",
+    ("ACQuire:SETTings", "scope.cpp:30"): "what it returns: the other read-only replies, as one line",
+    ("TIMebase:VERNier", "scope.cpp:102"): "what it accepts and returns: steps only, the query is 0, ON and OFF are taken with no effect",
+    ("ACQuire:MDEPth", "scope.cpp:108"): "what it accepts: a depth per channel, and which record budget it picks",
+    ("ACQuire:INTerleave:STATe", "scope.cpp:124"): "what it returns: the two fields",
+    ("TRIGger:MODE", "scope.cpp:147"): "what it accepts: the five trigger types",
+    ("TRIGger:VIDeo:STANdard", "scope.cpp:152"): "what it accepts: the video standards",
+    ("TRIGger:VIDeo:SYNC", "scope.cpp:160"): "what it accepts: the sync choices, each said in words",
+    ("SYSTem:SET", "settings.cpp:44"): "what it accepts: a settings path and a value, and what a query takes",
+    ("SYSTem:POWer:TIMeout", "backend.hpp:227"): "what it accepts: the Settings menu's idle choices",
+    ("MMEMory:CATalog", "system.cpp:80"): "what it accepts and returns: a folder, and the fields of the reply",
+    ("MMEMory:DATA", "system.cpp:94"): "what it accepts and returns: a path, and the file as a definite block",
+    ("MMEMory:UPLoad:DATA", "upload.cpp:5"): (
+        "what it accepts: a name, an offset and 1 to 512 bytes",
+        ['MMEMory:UPLoad:DATA "<name>",<offset>,<block> 1 to 512 bytes at <offset> of <name>.TMP'],
+        "The block's bytes are taken in as they arrive, and the command writes them to the file"),
+    ("MMEMory:UPLoad:END", "upload.cpp:6"): (
+        "what it returns: the byte count and the checksum", ["MMEMory:UPLoad:END? closes and publishes it: <bytes>,<crc32>"], None),
+    ("SYSTem:MODE", "common.cpp:226"): "what it does: choosing a different measurement reconnects USB (one whole sentence, as it stands)",
+    ("SYSTem:PARallel", "common.cpp:237"): (
+        "what on and off mean (every sentence names internal commands or is longer than a quotation may be: in our words)", [],
+        "Parallel mode is off by default. While it is on, the profile in force stays, with `*IDN?` and the unprefixed commands, until "
+        "it is turned off; once it is off, the profile follows the measurement again, and a different measurement ends the USB "
+        "session, as `SYST:MODE` does"),
+    ("DISPlay:DATA", "backend.hpp:175"): (
+        "what it returns: the copy of the screen is refused when there is no display or its buffer is in use (the comment's words "
+        "are internal: in ours)", [],
+        "The firmware refuses to copy the screen when there is no display, or when the buffer that holds the copy is in use"),
+    ("HCOPy:DATA", "backend.hpp:175"): (
+        "the same command as DISPlay:DATA", [],
+        "The firmware refuses to copy the screen when there is no display, or when the buffer that holds the copy is in use"),
+    ("DECode:DATA", "engine.hpp:190"): (
+        "what it returns: a definite block, measured first (the comment's words are internal: in ours)", [],
+        "The decoded data is measured first, and then sent as a definite block"),
+    ("WAVeform:POINts", "waveform.cpp:359"): "what it accepts: 0 for every point, or a count",
+    ("WAVeform:POINts:MODE", "waveform.cpp:362"): "what it accepts: STRide or PEAK, and what each gives",
+    ("WAVeform:KEY", "waveform.cpp:370"): "what it returns: the record's full key, and what it is matched with",
+    ("WAVeform:MEASure", "waveform.cpp:379"): "what it accepts and returns: SCReen or RECord, and the readouts in order",
+    ("WAVeform:EVENt", "waveform.cpp:420"): "what it returns: the comparator event, in points from the trigger point",
+    ("WAVeform:DATA", "engine.hpp:138"): "what it returns: stride samples, or a min/max pair per bucket",
+    ("WAVeform:FRAMe", "waveform.cpp:458"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
+    ("WAVeform:ENVelope", "waveform.cpp:458"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
+    ("WAVeform:VIEW", "waveform.cpp:458"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
+}
+# The errors that a row reports when its own code gives them (found by following the flow for its header: `follow` records each
+# `error(code` that a path meets). Only the execution errors that tell the reader why the command could not do what it was
+# asked: -241 "Hardware missing" (the instrument lacks the hardware) and -200 "Execution error" (the command's own code
+# answers it when the instrument could not carry the command out). The syntax and parameter errors (-1xx, -22x) are not
+# reported: any wrong argument draws them, and they would stand in every row. The message and its line come from errors.cpp.
+REPORTED_ERRORS = (-200, -241)
+
+# A row whose kind the reader settles but that the reader's words do not fit: said in our own words in place of "Query and set".
+# The build stops if the code of the row replies on any path (`follow` finds a reply), so the note cannot outlive its fact.
+KIND_NOTES = {
+    "MMEMory:UPLoad:DATA": "It takes a block and gives no reply, whether or not it is written with a question mark",
+}
+# Two comments quoted under a table, not in a row, and why: neither says what a command accepts or returns, each says which
+# model or which profile answers which commands.
+OTHER_COMMENTS = {
+    "generator.cpp:27": "which commands belong to which model's generator",
+    "engine.cpp:267": "which commands answer in parallel mode",
+}
+# What a generator capability stands for (and its verb), in the words of generator.cpp:27 ("Level profiles and DAC codes are the ZT703S DAC's;
+# a volt amplitude is the ZT706S module's"), and the two drivers in the words the manual uses.
+FLAG_WORDS = {"Levels": ("level profiles", "belong"), "Amplitude": ("volt amplitude", "belongs")}
+DRIVER_WORDS = {"DacCapabilities": "DAC", "ModuleCapabilities": "module"}
 
 # ---- the order of the chain: what engine.cpp's dispatch says, re-read on every build -----------------------------------
 
@@ -384,6 +503,290 @@ def chain_rows(source):
     return rows
 
 
+# ---- reading a function by following its code ----------------------------------------------------------------------------
+#
+# A header that shares a branch with others, or that a function tells apart before it reaches the test of the query flag, is
+# read by following the function's own flow for that header: the tests that name the header (`match("X")`, a boolean set from it)
+# are decided for it, the query flag is tried both ways, and a test that the tool cannot decide (an argument, a backend's answer)
+# is followed both ways. A header can be a query if some path with the flag set ends in a reply or the end of the branch, and
+# a set if some path with the flag clear does. A path that meets `error(` is refused; `return false` is not the header's.
+
+def _end_of_string(text, i):
+    quote = text[i]
+    i += 1
+    while i < len(text) and text[i] != quote:
+        i += 2 if text[i] == "\\" else 1
+    return i + 1
+
+
+def _match_close(text, i):
+    """The index just past the bracket that opens at `i` (strings skipped)."""
+    closers = {"(": ")", "{": "}", "[": "]"}
+    stack = [closers[text[i]]]
+    i += 1
+    while i < len(text) and stack:
+        ch = text[i]
+        if ch in "\"'":
+            i = _end_of_string(text, i)
+            continue
+        if ch in closers:
+            stack.append(closers[ch])
+        elif ch == stack[-1]:
+            stack.pop()
+        i += 1
+    return i
+
+
+def _end_of_statement(text, i):
+    """The index just past the `;` that ends the statement that starts at `i`."""
+    while i < len(text):
+        ch = text[i]
+        if ch in "\"'":
+            i = _end_of_string(text, i)
+        elif ch in "({[":
+            i = _match_close(text, i)
+        elif ch == ";":
+            return i + 1
+        else:
+            i += 1
+    return i
+
+
+def _parse_one(text, i):
+    """(statement, index after it): ("if", condition, then, else, position), ("block", [..]) or ("simple", text, position)."""
+    while i < len(text) and text[i].isspace():
+        i += 1
+    at = i
+    keyword = re.match(r"(if|for|while)\s*\(", text[i:])
+    if keyword and keyword.group(1) == "if":
+        open_at = i + keyword.end() - 1
+        close = _match_close(text, open_at)
+        then, j = _parse_one(text, close)
+        k = j
+        while k < len(text) and text[k].isspace():
+            k += 1
+        other = None
+        if re.match(r"else\b", text[k:]):
+            other, j = _parse_one(text, k + 4)
+        return ("if", text[open_at + 1:close - 1], then, other, at), j
+    if keyword:   # a loop: its body may run or not, which the tool cannot tell
+        close = _match_close(text, i + keyword.end() - 1)
+        body, j = _parse_one(text, close)
+        return ("if", "?", body, None, at), j
+    if text[i:i + 1] == "{":
+        close = _match_close(text, i)
+        inner, j = [], i + 1
+        while j < close - 1:
+            statement, j = _parse_one(text, j)
+            inner.append(statement)
+            while j < close - 1 and text[j].isspace():
+                j += 1
+        return ("block", inner), close
+    end = _end_of_statement(text, i)
+    return ("simple", text[i:end].strip(), at), end
+
+
+def parse_body(text):
+    statements, i = [], 0
+    while i < len(text):
+        while i < len(text) and text[i].isspace():
+            i += 1
+        if i >= len(text):
+            break
+        statement, i = _parse_one(text, i)
+        statements.append(statement)
+    return statements
+
+
+def _split_top(text, operator):
+    parts, depth, last, i = [], 0, 0, 0
+    while i < len(text):
+        ch = text[i]
+        if ch in "\"'":
+            i = _end_of_string(text, i)
+            continue
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        elif depth == 0 and text.startswith(operator, i):
+            parts.append(text[last:i])
+            last = i + len(operator)
+            i += len(operator)
+            continue
+        i += 1
+    parts.append(text[last:])
+    return parts
+
+
+def evaluate(condition, env, header, query):
+    """A condition of a branch for one header and one value of the query flag: True, False, or None when it depends on something
+    else (an argument, a backend's answer)."""
+    text = condition.strip()
+    parts = _split_top(text, "||")
+    if len(parts) > 1:
+        values = [evaluate(part, env, header, query) for part in parts]
+        return True if any(v is True for v in values) else None if any(v is None for v in values) else False
+    parts = _split_top(text, "&&")
+    if len(parts) > 1:
+        values = [evaluate(part, env, header, query) for part in parts]
+        return False if any(v is False for v in values) else None if any(v is None for v in values) else True
+    if text.startswith("!") and not text.startswith("!="):
+        inner = evaluate(text[1:], env, header, query)
+        return None if inner is None else not inner
+    if text.startswith("(") and _match_close(text, 0) == len(text):
+        return evaluate(text[1:-1], env, header, query)
+    found = re.fullmatch(r'(?:match\(\s*|Header::matches\(\s*\w+\.header\s*,\s*)"([^"]+)"\s*\)', text)
+    if found:
+        return found.group(1) == header
+    if re.fullmatch(r"(?:match|Header::matches\(\s*\w+\.header\s*,)\(?\s*[A-Za-z_][\w.\->]*\s*\)", text):
+        return False    # a header looked up in a table (`match(f.header)`): the rows of the tables are read apart
+    if re.fullmatch(r"\w+\.query", text):
+        return query
+    if text in ("0", "1"):
+        return text == "1"
+    if re.fullmatch(r"\w+", text) and text in env:
+        return env[text]
+    delegate = re.fullmatch(r"(\w+)\(\s*\w+\s*\)", text)
+    if delegate and delegate.group(1) in COMMAND_FUNCTIONS:
+        return delegate.group(1) == env["__function__"]    # another command function takes the headers that it holds
+    return None
+
+
+def _assign(statement, env, header, query):
+    """What a statement that is not a branch does to the facts known so far: a boolean set from the header, or a value that is an
+    error code when the query flag has one value (`int problem = c.query ? -108 : ...`)."""
+    matched = VARIABLE.findall(statement)
+    for var, pattern in matched:
+        env[var] = pattern == header
+    if matched:
+        return
+    found = re.match(r"(?:const\s+)?(?:[\w:]+[\s*&]+)?(\w+)\s*=\s*(.+);$", statement, re.S)
+    if not found:
+        return
+    name, value = found.group(1), found.group(2)
+    if re.search(r"\bquery\b", value) and "?" in value:
+        env["__q__"].add(name)   # a value that comes from the query flag: a test of it is a test of the flag
+    while True:
+        parts = _split_top(value, "?")
+        if len(parts) < 2:
+            break
+        condition, rest = parts[0], "?".join(parts[1:])
+        colon = _split_top(rest, ":")
+        if len(colon) < 2:
+            break
+        decided = evaluate(condition, env, header, query)
+        if decided is None:
+            env[name] = None
+            return
+        value = colon[0] if decided else ":".join(colon[1:])
+    number = re.fullmatch(r"\s*(-?\d+)\s*", value)
+    env[name] = (int(number.group(1)) != 0) if number else None
+
+
+def _run(statements, env, header, query, line_of):
+    """(outcomes, falls): the ways the statements can end for this header and query flag, each with the lines that lead there
+    ({"handled": [line, ...], "refused": [...]}), and whether the flow can go on past them."""
+    outcomes, witness = {}, []
+    for statement in statements:
+        kind = statement[0]
+        if kind == "block":
+            sub, falls = _run(statement[1], _copy(env), header, query, line_of)
+            for key, lines in sub.items():
+                _keep(outcomes, key, witness + lines)
+            if not falls:
+                return outcomes, False
+        elif kind == "if":
+            _, condition, then, other, at = statement
+            decided = evaluate(condition, env, header, query)
+            mentions = re.search(r"\bquery\b|\bblock\b", condition) or any(re.search(r"\b" + re.escape(v) + r"\b", condition) for v in env["__q__"])
+            paths = []
+            if decided is not False:
+                paths.append(_run([then], _copy(env), header, query, line_of))
+            if decided is not True:
+                paths.append(_run([other], _copy(env), header, query, line_of) if other else ({}, True))
+            lead = witness + ([line_of(at)] if mentions and decided is not None else [])
+            falls = False
+            for sub, goes in paths:
+                for key, lines in sub.items():
+                    _keep(outcomes, key, lead + lines)
+                falls = falls or goes
+            if not falls:
+                return outcomes, False
+        else:
+            text = statement[1]
+            if re.match(r"error\(", text):
+                _keep(outcomes, "refused", witness + [line_of(statement[2])])
+                given = re.match(r"error\(\s*(-\d+)", text)
+                if given:
+                    _keep(outcomes, "error" + given.group(1), witness + [line_of(statement[2])])
+                return outcomes, False
+            if re.match(r"return\s+false\b", text):
+                _keep(outcomes, "declined", witness + [line_of(statement[2])])
+                return outcomes, False
+            if re.match(r"return\s+\w+\(", text):
+                _keep(outcomes, "delegated", witness + [line_of(statement[2])])
+                return outcomes, False
+            if re.match(r"(continue|break)\b", text):
+                return outcomes, False
+            if re.match(r"return\b", text) or re.match(r"(reply|number)\(", text):
+                _keep(outcomes, "handled", witness + [line_of(statement[2])])
+                if not re.match(r"return\b", text):
+                    _keep(outcomes, "answered", witness + [line_of(statement[2])])
+                return outcomes, False
+            _assign(text, env, header, query)
+    return outcomes, True
+
+
+COMMAND_FUNCTIONS = {name for name, _, _ in CHAIN} | set(CALLED_BY) | {"common"}
+
+
+def _keep(outcomes, key, lines):
+    """Remember one way a path can end, with the lines that lead there: the one that was decided by the most tests of the query flag."""
+    if key not in outcomes or len(lines) > len(outcomes[key]):
+        outcomes[key] = lines
+
+
+def _copy(env):
+    return {**env, "__q__": set(env["__q__"])}
+
+
+_PARSED = {}
+
+
+def follow(source, name, function, header):
+    """What the code of `function` does with `header`: ("both" | "query" | "set" | None, evidence) where the evidence is the lines
+    (counted in the file) that decide it: for each side, the way it ends and the lines that lead there."""
+    key = (str(source.firmware), name, function)
+    if key not in _PARSED:
+        lines = source.lines(name)
+        first, last = next((a, b) for a, b, f in source.functions(name) if f == function)
+        body = [code_part(line) for line in lines[first:last]]    # the lines after the signature
+        text = "\n".join(body)
+        starts, at = [], 0
+        for line in body:
+            starts.append(at)
+            at += len(line) + 1
+        _PARSED[key] = (first, starts, parse_body(text))
+    first, starts, statements = _PARSED[key]
+
+    def line_of(position):
+        number = 0
+        while number + 1 < len(starts) and starts[number + 1] <= position:
+            number += 1
+        return first + 1 + number
+    result = {}
+    for query in (True, False):
+        outcomes, falls = _run(statements, {"__q__": set(), "__function__": function}, header, query, line_of)
+        ends = dict(outcomes)
+        if falls:
+            ends.setdefault("handled", [])
+        result[query] = ends
+    can_query, can_set = "handled" in result[True], "handled" in result[False]
+    kind = "both" if can_query and can_set else "query" if can_query else "set" if can_set else None
+    return kind, result
+
+
 def indent(line):
     return len(line) - len(line.lstrip())
 
@@ -480,11 +883,10 @@ def enclosing(lines, number):
     return None
 
 
-def constant(source, symbol, depth=0, cites=None):
+def constant(source, symbol, depth=0):
     """An integer named in a table row: a number, or a constant looked up first in decode_settings.cpp and then in the
-    firmware's headers (through one or two aliases, with a leading minus); the symbol itself when it is not found. When `cites`
-    is a list, the line that gives the constant its number is added to it as (name, file name, line): the line itself is
-    read from the source on every build, as the number is."""
+    firmware's headers (through one or two aliases, with a leading minus; `Protocols::MinimumBaud` is the one inside `Protocols`);
+    the symbol itself when it is not found."""
     text = symbol.strip()
     sign = -1 if text.startswith("-") else 1
     scope = text.lstrip("-+").split("::")
@@ -498,33 +900,10 @@ def constant(source, symbol, depth=0, cites=None):
         for number, line in enumerate(lines, 1):
             match = re.search(r"\b" + re.escape(name) + r"\s*=\s*([-\w:']+)\s*[;,]", code_part(line))
             if match and depth < 4 and (qualifier is None or enclosing(lines, number) == qualifier):
-                given = match.group(1).replace("'", "")
-                value = constant(source, given, depth + 1, cites)
+                value = constant(source, match.group(1).replace("'", ""), depth + 1)
                 if isinstance(value, int):
-                    if cites is not None and re.fullmatch(r"-?\d+", given):
-                        cites.append((name, path.name, number))
                     return sign * value
     return symbol
-
-
-def limit_words(cites):
-    """The sentence that names the constants a row's limits come from, each with its file and line: "The limit is the constant
-    `ThresholdLimitMv` (`settings.hpp:139`)". None when both limits are numbers written in the row."""
-    seen = []
-    for cite in cites:
-        if cite not in seen:
-            seen.append(cite)
-    if not seen:
-        return None
-    places = {}
-    for name, file, number in seen:
-        places.setdefault((file, number), []).append(name)
-    parts = []
-    for (file, number), names in places.items():
-        listed = " and ".join(f"`{n}`" for n in names)
-        parts.append(f"{listed} (`{file}:{number}`)")
-    many = len(seen) > 1
-    return f"The limit{'s are' if many else ' is'} the constant{'s' if many else ''} " + " and ".join(parts)
 
 
 def units(source):
@@ -587,11 +966,9 @@ def node_rows(source):
         if not match:
             continue
         header, kind, tokens, low, high = match.groups()
-        cites = []
         info = dict(kind=kind, choices=choices.get(tokens, []) if tokens != "nullptr" else [],
-                    low=constant(source, low.strip(), cites=cites) if kind != "Choice" else None,
-                    high=constant(source, high.strip(), cites=cites) if kind != "Choice" else None, unit=units(source).get(kind))
-        info["limits"] = limit_words(cites)
+                    low=constant(source, low.strip()) if kind != "Choice" else None,
+                    high=constant(source, high.strip()) if kind != "Choice" else None, unit=units(source).get(kind))
         rows.append(dict(header=header, short_form=short_numbered(header), file=name, line=number, function="decodeSettingsCommand",
                          kind=setting_class, calls=[], comment=None, comment_line=None, named=[], table=info, aliases=[]))
     return rows
@@ -734,10 +1111,18 @@ DESCRIPTION_HEADS = {"", "result", "purpose", "description", "meaning", "what it
 
 
 def doc_forms(cell):
-    """The command forms in a cell of backticks: (short form, query?, set?) with relative `:COUP` resolved against the
-    absolute form before it in the same cell."""
-    forms, base = [], None
-    for span in re.findall(r"`([^`]+)`", cell):
+    """The command forms in a cell of backticks: (short form, query?, set?, the span, alias?) with relative `:COUP` resolved
+    against the absolute form before it in the same cell. An alias is a form in brackets after another: the same command. A bare
+    word after "or" or "|" is another value of the command's argument, not a command."""
+    forms, base, ended = [], None, 0
+    for found in re.finditer(r"`([^`]+)`", cell):
+        span = found.group(1)
+        between = cell[ended:found.start()].strip()
+        ended = found.end()
+        bare = ":" not in span and not span.startswith(("*", ":"))
+        if bare and re.search(r"(?:\bor|\|)$", between):
+            continue   # `WAV:MEAS? SCR` or `REC`: a word after "or" is another value of the argument, not another command
+        alias = cell[:found.start()].rstrip().endswith("(")   # `DISP:DATA?` (`HCOP:DATA?`): the same command under another name
         token = re.split(r"\s", span.strip())[0].replace("\\|", "|")
         query = token.endswith("?") or "[?]" in token
         both = "[?]" in token
@@ -760,8 +1145,55 @@ def doc_forms(cell):
             elif not token.startswith(":"):
                 base = ":".join(token.split(":")[:-1])
             forms.append((short(token) if not prefix else short(token.rstrip(":")) + ":", query or both, (not query) or both,
-                          span.strip().replace("\\|", "|")))
+                          span.strip().replace("\\|", "|"), alias))
     return forms
+
+
+def spells(key, header):
+    """Whether a page's form is the header written out in full or in part, as `FETCH` is `FETCh`: each node of the form starts with
+    the node's capitals and is no longer than the node's name (the matching of header.cpp, case apart)."""
+    nodes, patterns = key.split(":"), header.split(":")
+    if len(nodes) != len(patterns):
+        return False
+    for node, pattern in zip(nodes, patterns):
+        capitals = re.match(r"(.*[A-Z0-9#*])", pattern)
+        if not capitals or not node.upper().startswith(capitals.group(1).upper()) or not pattern.upper().startswith(node.upper()):
+            return False
+    return True
+
+
+def numbered(form):
+    """A command's short form with the number of a channel node replaced by `#`: `CHAN1:PROB` and `CHAN#:PROB` are one command,
+    and so are `DEC:THR:CHAN1` and `DEC:THR:CHAN2`."""
+    return re.sub(r"(?<![A-Za-z])CHAN\d+(?=:|$)", "CHAN#", form.rstrip(":"))
+
+
+def sentences_of(text):
+    """The sentences of a page's description: split where a full stop is followed by a space and a capital letter, outside
+    backticks."""
+    spans = []
+    masked = re.sub(r"`[^`]*`", lambda m: spans.append(m.group(0)) or f"\0{len(spans) - 1}\0", text)
+    parts = re.split(r"(?<=\.)\s+(?=[A-Z])", masked)
+    return [re.sub(r"\0(\d+)\0", lambda m: spans[int(m.group(1))], part).strip() for part in parts]
+
+
+def label_and_segments(words):
+    """What a group's description says, taken apart: its label (the first sentence, or for a table of settings each cell under
+    its heading, the heading outside the quotation marks), and the rest as segments [(text, [commands it names])]. A sentence
+    that names no command belongs to the next one that does, as "Probe ratios: 1, 10, ..." belongs to "For example, `CHAN1:PROB
+    10000`". Only the row of a command that a segment names is given the segment."""
+    if isinstance(words, tuple):   # a table of settings: its column headings are not a group's name, so the label has a colon
+        return "; ".join(f"{head}: “{quote(value)}”" for head, value in words), []
+    sentences = sentences_of(words)
+    segments, pending = [], []
+    for sentence in sentences[1:]:
+        pending.append(sentence)
+        named = [re.split(r"\s", span.strip())[0].rstrip("?") for span in re.findall(r"`([^`]+)`", sentence)]
+        named = [short(n) for n in named if re.fullmatch(r"[A-Za-z*][A-Za-z0-9:*]*", n) and ":" in n]
+        if named:
+            segments.append((" ".join(pending), named))
+            pending = []
+    return f"“{quote(sentences[0].rstrip('.'))}”", segments
 
 
 def read_docs(source, wiki):
@@ -792,8 +1224,14 @@ def read_docs(source, wiki):
                 # cells are kept apart: each is quoted on its own, with the table's heading before it and outside the quotation
                 # marks, so that no quotation holds a word the page does not have there.
                 words = tuple((head, value) for head, value in zip(heads[1:], cells[1:]) if value)
-            for form, query, setting, span in doc_forms(cells[0]):
-                found.setdefault(form, []).append(dict(doc=doc, line=number, words=words, query=query, set=setting, cell=cells[0], span=span))
+            forms = doc_forms(cells[0])
+            # A row of the page that lists several different commands under one description is a group: the description is the
+            # group's label, and does not speak of any one of them. The same command as a query and a set, as an alias, or with
+            # another channel number (`DEC:THR:CHAN1`, `DEC:THR:CHAN2`) is one command.
+            group = len({numbered(form) for form, _, _, _, alias in forms if not alias}) > 1
+            for form, query, setting, span, _ in forms:
+                found.setdefault(form, []).append(dict(doc=doc, line=number, words=words, query=query, set=setting, cell=cells[0],
+                                                       span=span, group=group))
     return found
 
 
@@ -811,21 +1249,6 @@ def error_message(source, code):
     return None
 
 
-def refusals(source, row):
-    """The lines of a command's branch that answer error -241, the firmware's "hardware missing", and the test that precedes each:
-    [(file, line, condition)]. A command refused by the generator's capability test is described by the board sentence instead."""
-    found = []
-    if row["table"] or row.get("gate") or not row.get("span"):
-        return found
-    lines = source.lines(row["file"])
-    for number in range(row["span"][0], row["span"][1] + 1):
-        line = code_part(lines[number - 1])
-        if re.search(r"error\(-241", line):
-            test = next((t for t in tests(line) if re.search(r"error\(-241", t[1])), None)
-            found.append((Path(row["file"]).name, number, test[0].strip() if test else None))
-    return found
-
-
 def read(firmware, wiki):
     source = Source(firmware)
     dispatch_check(source)
@@ -835,19 +1258,44 @@ def read(firmware, wiki):
     gates(source, rows, boards)
     docs = read_docs(source, wiki)
     for row in rows:
-        row["refusals"] = refusals(source, row)
-    for row in rows:
         row["short"] = row.get("short_form") or short(row["header"])
+    shorts = {row["short"] for row in rows}   # a page's form that is one row's short form is that row's, whatever else it could spell
+    for row in rows:
         row["group"] = GROUP.get(row["function"], "system")
-        row["docs"] = docs.get(row["short"], []) + [d for key, found in docs.items() if key.endswith(":") and row["short"].startswith(key) for d in found]
+        row["docs"] = (docs.get(row["short"], []) + [d for key, found in docs.items() if key.endswith(":") and row["short"].startswith(key) for d in found]
+                       + [d for key, found in docs.items() if key not in shorts and not key.endswith(":") and "#" not in key
+                          and spells(key, row["header"]) for d in found])
         if row["table"] and row["function"] == "menuCommand":
             row["answers"] = ROUTE_WORDS[row["table"]["profile"]]
         else:
             top = CALLED_BY.get(row["function"], row["function"])
             kind = next((k for f, k, _ in CHAIN if f == top), "both")
             row["answers"] = PROFILE_WORDS.get(kind, "either profile")
+    for row in rows:   # `match("A") || match("B")`: the comment that names A is on B's command too
+        if row.get("span") and not row["comment"] and not row["named"]:
+            row["named"] = next((o["named"] for o in rows if o is not row and o["file"] == row["file"] and o.get("span") == row["span"]
+                                 and o["named"] and o["header"] in row["aliases"]), [])
     for row in rows:
         row["_source"] = source
+        row["ways"] = None
+        row["errors"] = []
+        if row["kind"] is not None and not row["table"]:
+            # the standing check: the two readings agree wherever the first one settled a row (a later change to either must not
+            # unsettle or turn a settled row without the build saying so)
+            followed, flow = follow(source, row["file"], row["function"], row["header"])
+            row["errors"] = [code for code in REPORTED_ERRORS if any(f"error{code}" in flow[query] for query in (True, False))]
+            if followed != row["kind"]:
+                raise SystemExit(f"scpi: the two readings of {row['header']} ({row['file']}:{row['line']}) disagree: the first test of "
+                                 f"the query flag gives {row['kind']}, following the function's flow gives {followed}. A change to the "
+                                 "reader turned or unsettled a row that was settled; read the branch and correct the reader.")
+        if row["kind"] is None and not row["table"]:
+            # the first test of the query flag did not settle it (the header shares its branch, or a function tells it apart
+            # first): follow the function's flow for this header, the query flag both ways
+            row["kind"], row["ways"] = follow(source, row["file"], row["function"], row["header"])
+            row["errors"] = [code for code in REPORTED_ERRORS if any(f"error{code}" in row["ways"][query] for query in (True, False))]
+        if row.get("gate"):
+            row["errors"] = []   # a command that a board refuses is described by the board's sentence
+    check_comments(rows)
     return dict(rows=rows, boards=boards, docs=docs, source=source)
 
 
@@ -867,11 +1315,22 @@ def verify(reading, firmware):
                          "Read what changed in src/scpi, then the project lead records the new pin (tools/scpi.py --record).")
     now = signature(reading)
     old = recorded["commands"]
+    unsettled = unsettling(old, now)
+    if unsettled:
+        raise SystemExit("scpi: the reading no longer settles whether these are queries or sets, which the record (openosc.scpi.json) "
+                         "has settled: " + ", ".join(unsettled) + ". A change to the reader unsettled a row it had settled; "
+                         "correct the reader.")
     added, removed = sorted(set(now) - set(old)), sorted(set(old) - set(now))
     if added or removed:
         raise SystemExit("scpi: the pinned firmware's commands differ from openosc.scpi.json (recorded for the pin). Added: "
                          + (", ".join(added) or "none") + ". Removed or changed: " + (", ".join(removed) or "none")
                          + ". Read src/scpi, check the tables, then the project lead records the pin again (tools/scpi.py --record).")
+
+
+def unsettling(old, now):
+    """The rows of a record that have a settled kind (query, set or both) and whose kind in `now` is not: ["file|function|header"]."""
+    kinds = {entry.rsplit("|", 1)[0]: entry.rsplit("|", 1)[1] for entry in now}
+    return [entry.rsplit("|", 1)[0] for entry in old if entry.rsplit("|", 1)[1] != "-" and kinds.get(entry.rsplit("|", 1)[0], "x") == "-"]
 
 
 def pinned_commit():
@@ -898,7 +1357,7 @@ def cell(text):
         if len(code) > 14 or "|" in code:
             # Markdown reads the inside of the element. A pipe is written as an entity: a pipe-table cell is cut at every bar that
             # is not escaped, and an escaped one keeps its backslash inside a code span (Pandoc 3.1.3), so `\|` would be printed.
-            body = html.escape(code, quote=False)
+            body = html.escape(code, quote=True)   # a quotation mark is an entity: Pandoc turns a typed one into a curly one, even here
             body = re.sub(r"([\\*_\[\]])", r"\\\1", body).replace("|", "&#124;")
             if len(code) > 14:
                 body = re.sub(r"([:,/]|&#124;)", r"\1<wbr>", body)
@@ -946,13 +1405,65 @@ def sayings(row, text, where):
     return out
 
 
-def what(row, board):
-    """The 'In the source' cell: query or set, what it reaches, whether the reply is a block, the firmware's own words."""
+def page_place(name):
+    """A page as the manual names it: "docs/SCPI_DESKTOP.md", or "wiki page SCPI-Reference"."""
+    return f"wiki page {name.removeprefix('wiki:').removesuffix('.md')}" if name.startswith("wiki:") else name
+
+
+def page_forms(row):
+    """The forms that the project's pages give for a command, each with its page and line: "`DEC:STAT?` (docs/SCPI_DESKTOP.md, line
+    481), ..." """
+    seen = []
+    for doc in row["docs"]:
+        item = f"`{doc['span']}` ({page_place(doc['doc'])}, line {doc['line']})"
+        if item not in seen:
+            seen.append(item)
+    return ", ".join(seen[:-1]) + (" and " if len(seen) > 1 else "") + seen[-1]
+
+
+def comments_of(row):
+    """The source comments the reader of the tool has for a command: [(text, "file:line")]."""
+    return [(row["comment"], row["comment_line"])] if row["comment"] else row.get("named", [])
+
+
+def check_comments(rows):
+    """Every comment of SOURCE_COMMENTS is still on its command at its line: or the build stops."""
+    present = {(row["header"], where) for row in rows for _, where in comments_of(row)}
+    gone = sorted(key for key in SOURCE_COMMENTS if key not in present)
+    if gone:
+        raise SystemExit("scpi: SOURCE_COMMENTS (tools/scpi.py) lists comments that the source no longer has where it says: "
+                         + ", ".join(f"{header} at {where}" for header, where in gone) + ". Read the source again and correct the list.")
+
+
+def kept_sayings(row, text, where, entry):
+    """What the manual says of a kept comment. A reason alone: the comment, quoted as it stands (`sayings`). A reason with the
+    whole sentences to quote and, where the comment's own words are internal names, our own words for the rest (no file or
+    line): a sentence to quote must be in the comment, and short enough to be quoted whole."""
+    if isinstance(entry, str):
+        return sayings(row, text, where)
+    take, says = entry[1], entry[2]
+    flat = re.sub(r"\s+", " ", text)
+    out = []
+    for sentence in take:
+        if sentence not in flat:
+            raise SystemExit(f"scpi: SOURCE_COMMENTS (tools/scpi.py) quotes {sentence!r}, which {where} does not hold")
+        if len(sentence.split()) > QUOTE_WORDS:
+            raise SystemExit(f"scpi: SOURCE_COMMENTS quotes {sentence!r}, which is longer than a quotation may be; say it in our words")
+        out.append(f"The source says: “{quote(sentence)}” (`{where}`)")
+    if says:
+        out.append(says)
+    return out
+
+
+def what(row, board, extra=()):
+    """The cell of the column COLUMN: query or set, whether the reply is a block, the comments that say what the command accepts
+    or returns (SOURCE_COMMENTS), the error that the command's own code gives, and the profile that answers it. Nothing that
+    names the firmware's functions or files except where a quotation or an error's text is cited."""
     parts = []
     table = row["table"]
     if table and "menu" in table:
-        parts.append(f"Set only. Runs an action of the `{table['menu']}` menu" if table["action"] else
-                     f"Query and set. Reads or sets a row of the `{table['menu']}` menu; `:OPTions?` lists a row's choices")
+        parts.append("Set only. Runs an action of a menu" if table["action"] else
+                     "Query and set. Reads or sets a row of a menu; `:OPTions?` lists a row's choices")
     elif table and "kind" in table:
         text = f"Query and set. A decoder setting, {table['kind'].lower()}"
         if table["choices"]:
@@ -960,35 +1471,42 @@ def what(row, board):
         elif table["low"] is not None:
             text += f", from {table['low']} to {table['high']}" + (f" ({table['unit']})" if table.get("unit") else "")
         parts.append(text)
-        if table.get("limits"):
-            parts.append(table["limits"])
     elif table and "function" in table:
-        parts.append(f"Set only. Selects the multimeter function `{table['function']}`")
+        parts.append("Set only. Selects a multimeter function")
     elif table:
-        parts.append(f"Query and set. A hold setting, `{table['member']}`")
+        parts.append("Query and set. A hold setting")
+    elif row["header"] in KIND_NOTES:
+        ways = row["ways"] or follow(row["_source"], row["file"], row["function"], row["header"])[1]
+        if any("answered" in ways[query] for query in (True, False)):
+            raise SystemExit(f"scpi: KIND_NOTES (tools/scpi.py) says that {row['header']} gives no reply, but its code replies")
+        parts.append(KIND_NOTES[row["header"]])
+    elif row["kind"] is None and row["docs"]:
+        parts.append("The code does not make plain whether it is a query or a set. The project's page gives " + page_forms(row))
+    elif row["kind"] is None and any((row["header"], where) in SOURCE_COMMENTS for _, where in comments_of(row)):
+        parts.append("The code does not make plain whether it is a query or a set; the firmware's own comment, quoted next, gives the forms")
     else:
-        text = KIND_WORDS[row["kind"]]
-        if row["calls"]:
-            text += ". The code calls " + ", ".join(f"`{c}`" for c in row["calls"][:3])
-        parts.append(text)
+        parts.append(KIND_WORDS[row["kind"]])
     if row.get("block"):
         parts.append("The reply is a block: `#`, a digit for the number of digits in the length, the length, then the data "
                      f"(`{row['block'][0]}:{row['block'][1]}`)")
-    said = [(row["comment"], row["comment_line"])] if row["comment"] else row.get("named", [])
-    for text, where in said:
-        parts.extend(sayings(row, text, where))
-    if row.get("refusals"):
-        message = error_message(row["_source"], -241) if row.get("_source") else None
-        for file, number, condition in row["refusals"]:
-            parts.append("The code answers error −241" + (f" (“{message[0]}”, `errors.cpp:{message[1]}`)" if message else "")
-                         + (f" when `{condition}`" if condition else "") + f" (`{file}:{number}`)")
+    for text, where in comments_of(row):
+        if (row["header"], where) in SOURCE_COMMENTS:
+            parts.extend(kept_sayings(row, text, where, SOURCE_COMMENTS[(row["header"], where)]))
+    for code in row["errors"]:
+        message = error_message(row["_source"], code)
+        parts.append(f"The command's own code answers error {str(code).replace('-', '−')}"
+                     + (f" (“{message[0]}”, `errors.cpp:{message[1]}`)" if message else ""))
+    parts.extend(extra)
     parts.append(f"Answers in {row['answers']}")
     return ". ".join(p.rstrip(".") for p in parts) + "."
 
 
 def words_of(row):
     """The 'project's words' cell: each page line's description, quoted, with the page, the line and the forms it was written
-    for; or 'not described'. Where the page and the source differ on query or set, the page's difference is said."""
+    for; or 'not described'. A page line that lists several commands under one description is a group: its description is
+    given as the group's label ("Listed with other commands under “Capture control”"), and the sentences of it that show one
+    command (an example) only in that command's row. Where the page and the source differ on query or set, the page's
+    difference is said."""
     if not row["docs"]:
         return "not described"
     by_line = {}
@@ -996,8 +1514,17 @@ def words_of(row):
         by_line.setdefault((doc["doc"], doc["line"], doc["words"]), []).append(doc)
     out = []
     for (name, line, words), docs in list(by_line.items())[:3]:
-        place = f"wiki page {name.removeprefix('wiki:').removesuffix('.md')}, line {line}" if name.startswith("wiki:") else f"{name}, line {line}"
+        place = f"{page_place(name)}, line {line}"
         spans = " and ".join(f"`{d['span']}`" for d in docs)
+        if docs[0]["group"]:
+            label, segments = label_and_segments(words)
+            item = (f"Listed with other commands. {label} ({place}, for {spans})." if isinstance(words, tuple)
+                    else f"Listed with other commands under {label} ({place}, for {spans}).")
+            for text, named in segments:
+                if any(numbered(n) == numbered(row["short"]) for n in named):
+                    item += f" The example there: “{quote(text)}” ({place})."
+            out.append(item)
+            continue
         says = ""
         if row["kind"] == "query" and any(d["set"] and not d["query"] for d in docs) and not any(d["query"] for d in docs):
             says = " The page lists it as a set: the page says otherwise."
@@ -1009,35 +1536,27 @@ def words_of(row):
 
 
 def level_names(source):
-    """The generator's level profiles as the firmware names them, with the line: (["Dedicated", "Low", "High", "Custom"], 83).
-    Read from `Names[]` in the class `Levels`."""
+    """The generator's level profiles as the firmware names them: ["Dedicated", "Low", "High", "Custom"]. Read from `Names[]` in
+    the class `Levels`."""
     lines = source.lines("include/openosc/generator/waveform.hpp")
     start = next((n for n, line in enumerate(lines) if re.match(r"(class|struct) Levels\b", line)), None)
     for number in range(start or 0, len(lines)):
         match = re.search(r'static constexpr const char \*Names\[\] = \{([^}]*)\};', code_part(lines[number]))
         if start is not None and match:
-            return re.findall(r'"([^"]+)"', match.group(1)), number + 1
+            return re.findall(r'"([^"]+)"', match.group(1))
     raise SystemExit("scpi: waveform.hpp no longer names the level profiles where this tool reads them (Levels::Names[])")
 
 
 def capability_words(reading, flag, board):
-    """One plain phrase for what a generator capability stands for, said from the board that does not have it: the profiles of
-    the DAC (`Levels`) or the volt amplitude of the module (`Amplitude`), the boards that have it and the ones that do not,
-    each with the line the source gives it on. The firmware's own words for both are quoted after it (generator.cpp:27)."""
+    """Why a board does not answer a generator command, in plain words: the profiles of the DAC (`Levels`) or the volt amplitude
+    of the module (`Amplitude`) belong to the board whose generator has them. Read from the capability flags of the two
+    drivers; FLAG_WORDS and DRIVER_WORDS are the manual's words for them."""
     boards = reading["boards"]
-    has = [LABELS[b] for b in BOARDS if boards[b]["caps"][flag]]
-    lacks = LABELS[board]
     owner = next(b for b in BOARDS if boards[b]["caps"][flag])
-    drivers = {"DacCapabilities": "DAC", "ModuleCapabilities": "module"}
-    own, mine = drivers[boards[owner]["driver"]], drivers[boards[board]["driver"]]
-    file, line = boards[owner]["caps"]["where"]
-    if flag == "Levels":
-        names, number = level_names(reading["source"])
-        what = f"the {has[0]}'s {own} level profiles ({', '.join(names)}; `waveform.hpp:{number}`)"
-    else:
-        what = f"the {has[0]}'s {own} volt amplitude (`{file}:{line}`)"
-    missing_in, missing_at = boards[board]["caps"]["where"]
-    return f"`{flag}` stands for {what}, which the {lacks}, with its {mine}, does not have (`{missing_in}:{missing_at}`)."
+    own, mine = DRIVER_WORDS[boards[owner]["driver"]], DRIVER_WORDS[boards[board]["driver"]]
+    names = f" ({', '.join(level_names(reading['source']))})" if flag == "Levels" else ""
+    words, verb = FLAG_WORDS[flag]
+    return f"the {words}{names} {verb} to the {LABELS[owner]}'s {own}, and the {LABELS[board]} has a {mine} instead"
 
 
 def table(reading, group, board):
@@ -1048,7 +1567,7 @@ def table(reading, group, board):
     other = [r for r in rows if board not in r["boards"]]
     family = [r for r in mine if r["table"] and "function" in r["table"]]
     singles = [r for r in mine if r not in family]
-    out = ["| Command | In the source | The project's words |", "|------------------|---------------------|------------------------|"]
+    out = [f"| Command | {COLUMN} | The project's words |", "|------------------|---------------------|------------------------|"]
     for row in singles:
         out.append(f"| `{row['header']}` | {cell(what(row, board))} | {cell(words_of(row))} |")
     text = "\n".join(out)
@@ -1061,16 +1580,19 @@ def table(reading, group, board):
         text += "\n\nThese commands each select one function of the multimeter. "
         for (name, line, words, listed), _ in described.items():
             listed = listed.replace("\\|", "|")
-            place = f"wiki page {name.removeprefix('wiki:').removesuffix('.md')}, line {line}" if name.startswith("wiki:") else f"{name}, line {line}"
-            text += f"The project's one description of the ones that its page lists, {listed}, is: “{quote(words)}” ({place}). "
+            label, _ = label_and_segments(words)
+            text += f"The project's one description of the ones that its page lists, {listed}, is: {label} ({page_place(name)}, line {line}). "
         if not described:
             text += "No page describes them. "
         if unlisted and described:
             text += "The firmware also has " + ", ".join(f"`{r['header']}`" for r in unlisted) + ", which the page does not list. "
-        text += "Each row below gives what the source shows of it.\n\n"
-        rows_out = ["| Command | In the source |", "|------------------|----------------------------|"]
+        text += "Each row below says what the source shows of it.\n\n"
+        rows_out = [f"| Command | {COLUMN} |", "|------------------|----------------------------|"]
         for row in family:
-            rows_out.append(f"| `{row['header']}` | {cell(what(row, board))} |")
+            extra = [f"The example on the page: “{quote(seg)}” ({page_place(doc['doc'])}, line {doc['line']})"
+                     for doc in row["docs"] if doc["group"] for seg, named in label_and_segments(doc["words"])[1]
+                     if any(numbered(n) == numbered(row["short"]) for n in named)]
+            rows_out.append(f"| `{row['header']}` | {cell(what(row, board, extra))} |")
         text += "\n".join(rows_out)
     if other:
         by_gate = {}
@@ -1080,9 +1602,13 @@ def table(reading, group, board):
             names = ", ".join(f"`{h}`" for h in heads)
             if gate:
                 file, number, flag, code, above = gate
-                text += (f"\n\nOn the {LABELS[board]} the instrument does not answer {names}. The firmware refuses {'it' if len(heads) == 1 else 'them'}"
-                         + (f" with error {code.replace('-', '−')}" if code else "") + f" when the board's generator does not have `{flag}`"
-                         f" (`{Path(file).name}:{number}`). " + capability_words(reading, flag, board)
+                message = error_message(reading["source"], int(code)) if code else None
+                if above and f"{Path(file).name}:{number - 1}" not in OTHER_COMMENTS:
+                    raise SystemExit(f"scpi: the comment above {Path(file).name}:{number} is not where OTHER_COMMENTS (tools/scpi.py) says")
+                text += (f"\n\nOn the {LABELS[board]} the instrument does not answer {names}. The firmware answers {'it' if len(heads) == 1 else 'them'}"
+                         + (f" with error {code.replace('-', '−')}" if code else "")
+                         + (f" (“{message[0]}”, `errors.cpp:{message[1]}`)" if message else "")
+                         + f", because {capability_words(reading, flag, board)}."
                          + (f" The source's own words: “{quote(above)}” (`{Path(file).name}:{number - 1}`)." if above else ""))
             else:
                 text += f"\n\nOn the {LABELS[board]} the instrument does not answer {names}."
@@ -1091,12 +1617,16 @@ def table(reading, group, board):
         lines = source.lines("src/scpi/engine.cpp")
         number = next((n for n, line in enumerate(lines, 1) if "Parallel: SYST:DMM:" in line), None)
         if number:
+            if f"engine.cpp:{number}" not in OTHER_COMMENTS:
+                raise SystemExit(f"scpi: the parallel-mode comment is at engine.cpp:{number}, not where OTHER_COMMENTS (tools/scpi.py) says")
             words = comment_block(lines, number)
             meter = source.lines("src/scpi/meter.cpp")
             prefix = next((n for n, line in enumerate(meter, 1) if 'strncasecmp(header, "DMM:", 4)' in line), None)
-            text += ("\n\nWhich profile answers which command is decided by the order in which the firmware asks its command "
-                     f"functions (`engine.cpp`, `Engine::dispatch`). The firmware's own words on the multimeter's commands in parallel mode: "
-                     f"“{quote(words)}” (`engine.cpp:{number}`). A command with the prefix `DMM:` is the same command, as `DMM:RANGe` (`meter.cpp:{prefix}`).")
+            if prefix is None:
+                raise SystemExit("scpi: meter.cpp no longer matches the prefix `DMM:` where this tool reads it")
+            text += ("\n\nWhich profile answers which command is decided by the order in which the firmware tries them. "
+                     f"The firmware's own words on the multimeter's commands in parallel mode: “{quote(words)}” (`engine.cpp:{number}`). "
+                     "A command with the prefix `DMM:` is the same command, as `DMM:RANGe`.")
     return text
 
 
@@ -1117,6 +1647,28 @@ def findings(reading):
     out += [f"- `{r['header']}` ({Path(r['file']).name}:{r['line']})" for r in undescribed]
     out += ["", f"## In a page, not in the source ({len(unmatched)})", ""]
     out += [f"- `{k}`: " + "; ".join(f"{d['doc']}:{d['line']}" for d in docs[k]) for k in unmatched]
+    groups = {}
+    for r in rows:
+        for d in r["docs"]:
+            if d["group"]:
+                groups.setdefault((d["doc"], d["line"]), (d["cell"], set()))[1].add(r["header"])
+    out += ["", f"## Page lines that list several different commands under one description: groups ({len(groups)}), with the rows each labels", ""]
+    out += [f"- {page_place(doc)}, line {line}: {cell[:90]} -> {len(heads)} rows: " + ", ".join(sorted(heads))
+            for (doc, line), (cell, heads) in sorted(groups.items())]
+    followed = [r for r in rows if r.get("ways")]
+    out += ["", f"## Rows whose query or set was read by following the function's flow ({len(followed)}): the kind, and the lines that settle each side", ""]
+    for r in followed:
+        lines = r["_source"].lines(r["file"])
+        out.append(f"- `{r['header']}` ({Path(r['file']).name}): **{KIND_WORDS[r['kind']] if r['kind'] else 'not settled'}**")
+        for query, side in ((True, "query"), (False, "set")):
+            for way in ("handled", "refused"):
+                witness = r["ways"][query].get(way)
+                if witness is not None:
+                    where = "; ".join(f"{n}: {lines[n - 1].strip()[:110]}" for n in dict.fromkeys(witness)) or "end of the branch"
+                    out.append(f"    - {side} {way}: {where}")
+    skipped = [(r["header"], text, where) for r in rows for text, where in comments_of(r) if (r["header"], where) not in SOURCE_COMMENTS]
+    out += ["", f"## Source comments that the tables do not quote ({len(skipped)}; SOURCE_COMMENTS says which are quoted)", ""]
+    out += [f"- `{header}` ({where}): {text[:160]}" for header, text, where in skipped]
     out += ["", f"## The page and the source differ on query or set ({len(conflicts)})", ""]
     out += [f"- `{r['header']}` is {KIND_WORDS[r['kind']]} in the source ({Path(r['file']).name}:{r['line']}); {d['doc']}:{d['line']} lists `{d['cell']}`"
             for r, d in conflicts]
@@ -1129,6 +1681,11 @@ def main():
     firmware = openosc.root()
     reading = read(firmware, openosc.wiki())
     if "--record" in args:
+        if RECORD.exists():
+            unsettled = unsettling(json.loads(RECORD.read_text())["commands"], signature(reading))
+            if unsettled:
+                raise SystemExit("scpi: --record refused: the reading leaves these unsettled, and the record has them settled: "
+                                 + ", ".join(unsettled))
         RECORD.write_text(json.dumps({"commit": pinned_commit(), "commands": signature(reading)}, indent=1) + "\n")
         print(f"recorded {len(reading['rows'])} commands for {pinned_commit()} in {RECORD}")
         return
