@@ -2,6 +2,7 @@
 {% set c = circuits["transistor-switch"].facts %}
 {% set led = circuits["led"].facts %}
 {% set x = ex("ohm-loop-10k") %}
+{% set q = ex("ds-2n3904") %}
 A transistor can work as a switch. A small current into its base lets a much larger current flow from its collector
 to its emitter, and when the base current is large enough the transistor is fully on. Here the generator's square
 wave drives the base current through R1. While the wave is high, the transistor conducts and the LED lights. While it is low, the
@@ -37,9 +38,9 @@ the LED's forward voltage when current can pass, and {{ says("OL") }} when it ca
 
 ### Build it
 
-Check the transistor's pins before anything is connected to the generator. The 2N3904 has a flat face. With the flat
-face towards you and its legs pointing down, the legs are the emitter, the base and the collector, from left to right.
-Other transistors have a different order, so read the marking on yours before you use this order.
+Check the transistor's pins before anything is connected to the generator. The 2N3904's sheet numbers its legs {{ q.pins }}
+({{ q.pins_condition }}, page {{ q.pins_page }}): with the flat face towards you and its legs pointing down, they run in that order from
+the left. Other transistors have a different order, so read the marking on yours before you use this order.
 
 1. Push **Q1** into the breadboard with its three legs in three different rows. Join the emitter's row to the ground
    row with a wire.
@@ -100,14 +101,17 @@ Other transistors have a different order, so read the marking on yours before yo
   what the diode test showed before you built the circuit.
 - With the transistor on, the base carries about {{ c.base_current }} through R1. That figure assumes the high level of
   about {{ c.drive }} from step 2.
-- The collector's low level depends on your transistor. Write down what yours reads. If it is well above
-  {{ c.collector_on }} while the signal is high, the transistor is not fully on.
+- The collector's low level depends on your transistor. Write down what yours reads. The sheet gives {{ q.vce_sat }}
+  ({{ q.vce_sat_condition }}, page {{ q.vce_sat_page }}). Our base current is smaller for the collector current, {{ c.base_current }} for {{ c.led_current }}, so
+  yours can read above that. If it is far above {{ c.collector_on }} while the signal is high, the transistor is not fully on.
 - The collector does not reach the full supply when the transistor is off. The LED still drops part of the supply, even
   at the tiny current the probe takes, so the collector reads about {{ c.collector_off }}.
 
 Then use two cursors to measure the delay from the edge on channel 1 to the edge on channel 2, as in
 {{ ref("scope-measure/cursors", "Cursors") }}. Take each edge halfway up. Make the time per division faster until the
 two edges are well apart: see {{ ref("scope-controls/horizontal", "Time per division") }}.
+The sheet gives the transistor's own times: delay {{ q.td }}, rise {{ q.tr }}, storage {{ q.ts }} and fall {{ q.tf }} ({{ q.td_condition }}, page {{ q.td_page }}).
+That is the sheet's circuit, not ours: our delay adds R1 charging the base, so expect a longer one.
 
 Channel 1 is on the generator's side of R1, so this is the delay from the drive to the collector. To time from the
 base itself, first take the battery off, unclip the generator's signal lead and check for 0 V, as in
@@ -115,6 +119,8 @@ base itself, first take the battery off, unclip the generator's signal lead and 
 oscilloscope is showing. Lift the meter leads, move the channel 1 tip to the base row, check it against
 the drawing, connect the battery and, last, the generator's lead, and press {{ key("MODE") }} to go back to the scope.
 The wave at the base is much smaller.
+
+{{ figure("switch-trace", "Expected, over two periods of the generator's square: channel 1 above, the square; channel 2 below, the collector, low while the square is high and high while it is low. Drawn from the circuit's numbers, not measured.") }}
 
 ### When it goes wrong
 

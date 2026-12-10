@@ -63,7 +63,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    coil, because the coil's wire resistance takes some of the signal. Read both heights with
    {{ ref("scope-measure/readouts", "Automatic measurements") }}. Your own ratio is the gain at this frequency.
 4. Move the frequency to {{ c.tenth }}, then to {{ c.ten_times }}. Compare channel 2 each time. It falls
-   on both sides of the peak.
+   on both sides of the peak, to about {{ c.tenth_share }} of channel 1 at {{ c.tenth }} and about {{ c.ten_times_share }} at {{ c.ten_times }}.
 
 ### Measure it in one sweep
 
@@ -71,7 +71,7 @@ Three points show a peak. A Bode plot measures many frequencies in turn and draw
 
 1. Leave the circuit as it is and run the analyzer, as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The peak is
    narrow, so set {{ says("Points/decade") }} to its largest choice, and Start and Stop close around the peak, for example
-   10 kHz and 20 kHz. Use 50 kHz as the stop if the two 3 dB points are not both inside. With few points the two 3 dB
+   {{ c.sweep_start }} and {{ c.sweep_stop }}. Use {{ c.sweep_wide }} as the stop if the two 3 dB points are not both inside. With few points the two 3 dB
    points are found less exactly.
 2. Read the curve from left to right. It rises to a peak and falls on both sides.
 3. The peak is at {{ c.resonance }}, for these parts. For an ideal coil, with no wire resistance, Q is about
@@ -79,6 +79,8 @@ Three points show a peak. A Bode plot measures many frequencies in turn and draw
    fallen by 3 dB. With the {{ c.coil_resistance }} coil, Q is about {{ c.q_real }} and the width about
    {{ c.bandwidth_real }}. Quote a width only when both 3 dB points are inside the sweep. Your coil may differ: measure the peak, and use your own
    figures.
+
+{{ figure("tank-response", "Expected: channel 2 as a share of channel 1 against frequency, on a log scale, low far below and far above the resonance and rising to a peak at it. The dashed line marks the width of the peak. Worked from the kit's values, not measured.") }}
 
 ### See the ringing
 
@@ -93,6 +95,8 @@ Three points show a peak. A Bode plot measures many frequencies in turn and draw
 5. Take the FFT of channel 2, with its source set to channel 2, as in
    {{ ref("scope-measure/math-fft", "MATH and FFT") }}. The strongest lines sit near {{ c.resonance }}, the
    frequency the pair rings at, though not exactly on it. A short picture gives a broad spectrum.
+
+{{ figure("tank-ring", "Expected: channel 2 just after a rising edge of the square, swinging at the resonance and dying away within a few periods to the small steady drop across the coil's wire. Worked by stepping the circuit's equations, not measured.") }}
 
 ### When it goes wrong
 
@@ -111,9 +115,9 @@ Before you check any lead or part, disconnect every supply the drawing shows, as
 
 ::: {.callout .try}
 Before each swap, follow {{ ref("bench/safe", "Stay safe while you build") }}: disconnect every supply the drawing
-shows, and check with DC volts that the points you touch read close to 0 V. Swap R1 for a bigger resistor from the same pack,
-and compare the heights and the sharpness of the peak. Then do the same before you swap in a smaller one, and
-compare again. When you put R1 back, do the same, then check the wiring against the drawing and connect
+shows, and check with DC volts that the points you touch read close to 0 V. Swap R1 for the {{ c.big_r1 }} resistor from the same pack: the peak should come to about {{ c.big_peak_share }} of channel 1, with a Q of about
+{{ c.big_q }}. Then do the same before you swap in the {{ c.small_r1 }} one, which should give about {{ c.small_peak_share }} and a Q of about
+{{ c.small_q }}, and compare. When you put R1 back, do the same, then check the wiring against the drawing and connect
 the generator last, as in step 7.
 :::
 

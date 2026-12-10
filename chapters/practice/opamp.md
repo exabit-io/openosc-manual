@@ -1,6 +1,7 @@
 {#! sources: circuits/circuits.yml (opamp); tools/circuits.py (opamp_facts: gain and bias from the parts; the top from the data sheet's gain bandwidth; the low corner from the two capacitors and the bias resistors); circuits/parts.yml (u-opamp: Texas Instruments data sheet SLOS068AB); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: generator/waveforms, generator/background, generator/level-dac, generator/level-module, dmm-functions/dc-voltage, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, scope-bode/run, scope-first/probe !#}
 {% set c = circuits["opamp"].facts %}
 {% set x = ex("ohm-loop-10k") %}
+{% set l = ex("ds-lm358") %}
 An op-amp is a chip with two inputs and one output. Two resistors around it decide how much bigger its output
 is than its input, and here the wave comes out about {{ c.gain }} times bigger, the same way up. The chip runs
 from one battery, so the wave rides on a middle level, half the supply.
@@ -22,8 +23,8 @@ The LM358 holds two op-amps; this circuit uses one. Tie off the other, as step 6
 
 How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}.
 
-1. Push the LM358 across the gap in the breadboard, with its notch at the top. Pin 1 is at the top left and
-   pin 4 at the bottom left. Pin 8 is at the top right.
+1. Push the LM358 across the gap in the breadboard, its leads counted as {{ ref("chips/pins", "How the leads of a chip are counted") }} says.
+   The sheet's pin table is {{ l.pins }} ({{ l.pins_condition }}, page {{ l.pins_page }}).
 2. Join pin 8 to the supply row, and pin 4 to the ground row. Push **C3** between the supply row and the ground row.
 3. Push **R3** from the supply row to a free row, the bias row, and **R4** from the bias row to the ground row.
    Join the bias row to pin 3.
@@ -85,6 +86,8 @@ The most that could flow through the output, with C1 shorted, is the supply's {{
    is your chip's top.
 7. Show the spectrum of channel 2 as in {{ ref("scope-measure/math-fft", "MATH and FFT") }}. With a small level, the
    output shows one line at the input's frequency. Extra lines mean the output is distorted.
+
+{{ figure("opamp-trace", "Expected, each channel on its own scale: the small input on channel 1 above, and the output on channel 2 below, in step with it and taller. Drawn from the circuit's numbers, not measured.") }}
 
 ### Before you change anything
 

@@ -1,6 +1,8 @@
 {#! sources: circuits/circuits.yml (amplifier); tools/circuits.py (amplifier_facts: a design estimate that assumes a fixed base-emitter drop and ignores base current); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: generator/waveforms, generator/background, generator/level-dac, generator/level-module, dmm-functions/dc-voltage, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, scope-bode/run, scope-first/probe !#}
 {% set c = circuits["amplifier"].facts %}
 {% set x = ex("ohm-loop-10k") %}
+{% set q = ex("ds-2n3904") %}
+{% set ag = ex("amp-gain") %}
 A transistor can make a small wave bigger. The circuit has one transistor, a few
 resistors and one capacitor. The small wave goes into the base, and a bigger copy comes out of the collector,
 turned upside down.
@@ -16,8 +18,8 @@ and how two resistors set the gain.
 
 You also need both probes and the multimeter.
 
-With the flat face of the 2N3904 towards you and its legs pointing down, the legs are the emitter, the base
-and the collector, from left to right. Other transistors have other pins: check the part's sheet.
+The 2N3904's sheet numbers its legs {{ q.pins }} ({{ q.pins_condition }}, page {{ q.pins_page }}): with the flat face towards you
+and its legs pointing down, they run in that order from the left. Other transistors have other pins: check the part's sheet.
 
 ### Build it
 
@@ -67,18 +69,22 @@ The most that could flow through the output, with C1 shorted, is the supply's {{
    division.
    {% endif %}
 4. Look at channel 2. It is a bigger copy of channel 1, turned upside down. Read its peak-to-peak height. It should be
-   about {{ c.gain }} times what channel 1 reads: for {{ c.ch1_target }} in, about {{ c.out_expected }} out. Your answer
-   will differ a little.
+   about {{ c.gain }} times what channel 1 reads: for {{ c.ch1_target }} in, about {{ c.out_expected }} out. The two resistors that set the
+   gain are {{ ag.tolerance }} parts, so your answer can lie between {{ ag.gain_low }} and {{ ag.gain_high }} times; the estimate also leaves out the
+   emitter's own small resistance.
 5. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter. With both leads lifted, select DC volts
    as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}. Put the black lead on the ground row. Then touch the red
    lead to the base row, to the emitter row and to the collector row. The base is about {{ c.base }}, the emitter about
-   {{ c.emitter }}, and the collector about {{ c.collector }}. The emitter's current is about {{ c.current }}. Your
-   readings will differ a little from these. Lift both leads and press {{ key("MODE") }} to go back to the scope.
-6. Run the sweep as in {{ ref("scope-bode/run", "Run a Bode plot") }}, with the level set small first. The sweep
+   {{ c.emitter }}, and the collector about {{ c.collector }}. The emitter's current is about {{ c.current }}. The resistors' {{ ag.tolerance }} alone
+   puts the base between {{ c.base_low }} and {{ c.base_high }}, the emitter between {{ c.emitter_low }} and {{ c.emitter_high }}, and the collector between
+   {{ c.collector_low }} and {{ c.collector_high }}. The battery's own voltage and the junction's drop add their spread to that. Lift both leads and press {{ key("MODE") }} to go back to the scope.
+6. Run the sweep as in {{ ref("scope-bode/run", "Run a Bode plot") }}, with the level set small first. The flat part of the curve reads about {{ ag.gain_db }}, the gain of step 4 in decibels. The sweep
    {% if board.id == "zt703s" %}has its own Drive row on the ZT-703S{% else %}uses the generator's amplitude on the ZT-706S{% endif %}.
 7. Show the spectrum of channel 2 as in {{ ref("scope-measure/math-fft", "MATH and FFT") }}. With a small input, the
    output shows one line at the input's frequency.
+
+{{ figure("gain-waves", "What channel 1 and channel 2 should show: the output a bigger copy of the input, upside down. Drawn, not measured.") }}
 
 ### When it goes wrong
 
