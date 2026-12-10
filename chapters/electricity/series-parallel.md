@@ -15,7 +15,15 @@ In parallel, each part is connected between the same two points. Every part has 
 
 With the same battery across the {{ p.r1 }} and the {{ p.r2 }}, the {{ p.r1 }} takes {{ p.i1 }} and the {{ p.r2 }} takes {{ p.i2 }}. Together they take {{ p.current }} from the battery. Their combined resistance is {{ p.total }}, which is less than the {{ p.r1 }} alone.
 
-The combined resistance follows from the reciprocals. For parallel parts, one over the total is the sum of the reciprocals: 1 ÷ R = 1 ÷ R1 + 1 ÷ R2. For two parts this is the product over the sum, R = (R1 × R2) ÷ (R1 + R2). With the {{ p.r1 }} and the {{ p.r2 }} of the example, the product over the sum is {{ p.total }}, the figure the reciprocals give.
+The combined resistance follows from the reciprocals. For parallel parts, one over the total is the sum of the reciprocals:
+
+$$\frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2}$$
+
+For two parts this is the product over the sum:
+
+$$R = \frac{R_1 \times R_2}{R_1 + R_2}$$
+
+With the {{ p.r1 }} and the {{ p.r2 }} of the example, the product over the sum is {{ p.total }}, the figure the reciprocals give.
 
 ### Across
 
