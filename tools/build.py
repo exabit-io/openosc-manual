@@ -6,7 +6,7 @@
   python3 tools/build.py --all --release                 # every board; unwritten sections fail the build
 
 Needs: git, gcc, g++ and libx11-dev (the emulator), pandoc 3.x, and
-`pip install jinja2 pyyaml weasyprint==70.0 schemdraw==0.19`.
+`pip install jinja2 pyyaml weasyprint==70.0 schemdraw==0.19 ziamath==0.12 latex2mathml==3.81.1`.
 The firmware comes from tools/openosc.py: the release pinned in openosc.lock, or OPENOSC_ROOT.
 
 What it does, in order:
@@ -42,6 +42,7 @@ import course  # noqa: E402
 import edition as editions  # noqa: E402
 import figures  # noqa: E402
 import front  # noqa: E402
+import maths  # noqa: E402
 import photos  # noqa: E402
 import fonts  # noqa: E402
 import inventory  # noqa: E402
@@ -269,6 +270,8 @@ class Book:
             loader=jinja2.FileSystemLoader(str(MANUAL / "chapters")), undefined=jinja2.StrictUndefined,
             comment_start_string="{#!", comment_end_string="!#}", trim_blocks=True, lstrip_blocks=True,
             keep_trailing_newline=True, autoescape=False)
+        # A value from the data inside a formula: {{ x.volts | tex }} (tools/maths.py).
+        self.env.filters["tex"] = maths.tex
         others = [shots.load_board(name) for name in boards() if name != board]
         self.context = {
             "board": self.board, "other_boards": others, "version": self.version,
@@ -1003,13 +1006,21 @@ class Book:
                    "--metadata-file", "meta.yaml", "--css", "assets/manual.css",
                    "--template", str(MANUAL / "templates/page.html"),
                    "--include-before-body", "cover.html", "--include-before-body", "notice.html",
+                   # A formula ($...$) leaves Pandoc as a span holding its notation; tools/maths.py sets it below.
+                   # The template names no script, so none is loaded.
+                   "--mathjax",
                    "--output", output]
         if print_variant:
             command += ["--lua-filter", str(MANUAL / "assets/footnotes.lua")]
         run(command, cwd=self.out)
+        path = self.out / output
+        page, formulas = maths.set_formulas(path.read_text())
+        glossary_terms(page, self.board["id"])
         if print_variant:
-            path = self.out / output
-            path.write_text(number_continued_lists(path.read_text()))
+            page = number_continued_lists(page)
+        else:
+            print(f"manual: {self.board['id']}: {formulas} formula(s) set")
+        path.write_text(page)
 
     def pdf(self, page):
         label, size = PAGES[page]
@@ -1058,6 +1069,23 @@ def number_continued_lists(text):
             fail(f'a numbered list with start="{start}" already carries a style: tools/build.py cannot set its counter')
         return f'<ol{before}start="{start}"{after} style="counter-reset: list-item {int(start) - 1}">'
     return _CONTINUED_LIST.sub(numbered, text)
+
+
+def glossary_terms(page, board):
+    """Stops the build when the glossary has a definition without a term of its own. A term line that follows a
+    definition with no blank line between prints as the tail of that definition, and its own definition then stands
+    under the term before it (52 terms of the ZT-706S edition did, until an outside review counted them)."""
+    start = page.find('id="sec-reference-glossary"')
+    if start < 0:
+        return
+    end = page.find("<section", page.find("</dl>", start) if "</dl>" in page[start:] else start + 1)
+    part = page[start:end if end > start else len(page)]
+    last = part.rfind("</dl>")
+    part = part[:last] if last > 0 else part
+    terms, definitions = len(re.findall(r"<dt[ >]", part)), len(re.findall(r"<dd[ >]", part))
+    if terms != definitions:
+        fail(f"{board}: the glossary has {terms} terms for {definitions} definitions: a term line needs a blank line "
+             "above it (chapters/reference/glossary.md), also where a tag line stands between")
 
 
 def weasyprint_python():

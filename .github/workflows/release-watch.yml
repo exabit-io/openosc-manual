@@ -48,7 +48,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y libx11-dev pandoc fonts-dejavu-core fonts-droid-fallback
-          python -m pip install jinja2==3.1.6 pyyaml==6.0.2 weasyprint==70.0 schemdraw==0.19
+          python -m pip install jinja2==3.1.6 pyyaml==6.0.2 weasyprint==70.0 schemdraw==0.19 ziamath==0.12 latex2mathml==3.81.1
 
       - name: Build against the new release and list what it changes
         if: steps.latest.outputs.behind == 'true' && steps.latest.outputs.known == '0'
