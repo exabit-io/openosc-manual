@@ -1,4 +1,5 @@
-// program_loop.ino: a loop that sets D9 high, waits, sets it low and waits again: a square wave on D9.
+// program_loop.ino: a loop that sets D9 high, waits, sets it low and waits again:
+// a square wave on D9.
 //
 // NOT RUN: compiled by the manual's host check only; nobody has loaded it onto a board yet.
 //
