@@ -2,6 +2,7 @@
 {% set c = circuits["amplifier"].facts %}
 {% set x = ex("ohm-loop-10k") %}
 {% set q = ex("ds-2n3904") %}
+{% set g = ex("ds-zoyi-zt706s") %}
 {% set ag = ex("amp-gain") %}
 A transistor can make a small wave bigger. The circuit has one transistor, a few
 resistors and one capacitor. The small wave goes into the base, and a bigger copy comes out of the collector,
@@ -45,6 +46,8 @@ The generator's lead meets R5, and C1 follows it, so no steady voltage of the ci
 The most that could flow through the output, with C1 shorted, is the supply's {{ x.volts }} over R5's {{ x.ohms }}:
 {{ x.current }}.
 
+The manufacturer's manual for the ZT-706S says of the generator's output: "{{ g.generator_output }}" (page {{ g.generator_output_page }} of its PDF). The ZT-703S manual does not mention it. We have no figure for the output's resistance, or for the current it can take. In this circuit the generator's lead goes on last and comes off first, and the order keeps C1's charge from passing through the output in either direction. The figures that follow are the circuit's own charge, worked from the parts with the output at rest and its own resistance left out. On connection, with the battery on and the lead already clipped on, C1 would charge through R5 and the output: up to {{ c.charge_peak }}, for about {{ c.charge_five }}. On disconnection, with the battery off and the lead still on, C1 would empty back through R5: the current starts at {{ c.junction_peak }}, because the transistor's base junction takes current as well while C1 is above about 0.7 V (worked with 0.65 V for a conducting junction), which lasts {{ c.junction_time }}; the resistors alone then carry {{ c.junction_end }} and falling, and it is over in under {{ c.empty_five }}. {% if board.observed is defined %}The instrument's own 1 kHz square is a further current: it is on the signal terminal while the output is off, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off, and at the height read once on one ZT-706S ({{ board.observed.probe_reference.peak_to_peak }}) it would drive about {{ c.reference_peak }} through R5 while it is high, worked as one step across R5 with R6 and the bias resistors behind C1.{% else %}The instrument's own 1 kHz square is a further current: it is on the signal terminal while the output is off, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. We have no reading of its height on this model, so we give no figure.{% endif %}
+
 ### Measure it
 
 1. Set both probes to X1, and the channels to match, as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
@@ -79,7 +82,7 @@ The most that could flow through the output, with C1 shorted, is the supply's {{
    {{ c.emitter }}, and the collector about {{ c.collector }}. The emitter's current is about {{ c.current }}. The resistors' {{ ag.tolerance }} alone
    puts the base between {{ c.base_low }} and {{ c.base_high }}, the emitter between {{ c.emitter_low }} and {{ c.emitter_high }}, and the collector between
    {{ c.collector_low }} and {{ c.collector_high }}. The battery's own voltage, the junction's drop and the transistor's gain, which loads the divider, add their spread to that. Lift both leads and press {{ key("MODE") }} to go back to the scope.
-6. Run the sweep as in {{ ref("scope-bode/run", "Run a Bode plot") }}, with the level set small first. The flat part of the curve reads about {{ ag.gain_db }}, the gain of step 4 in decibels. The sweep
+6. Run the sweep as in {{ ref("scope-bode/run", "Running a sweep") }}, with the level set small first. The flat part of the curve reads about {{ ag.gain_db }}, the gain of step 4 in decibels. The sweep
    {% if board.id == "zt703s" %}has its own Drive row on the ZT-703S{% else %}uses the generator's amplitude on the ZT-706S{% endif %}.
 7. Show the spectrum of channel 2 as in {{ ref("scope-measure/math-fft", "MATH and FFT") }}. With a small input, the
    output shows one line at the input's frequency.
@@ -88,7 +91,7 @@ The most that could flow through the output, with C1 shorted, is the supply's {{
 
 ### When it goes wrong
 
-Before you move a part or a wire for any of these, disconnect every source, and check for 0 V on DC volts as in
+Before you move a part or a wire for any of these, disconnect every source, the generator's signal lead first and then the battery, and check for 0 V on DC volts as in
 {{ ref("bench/safe", "Stay safe while you build") }}: if the oscilloscope is showing, press {{ key("MODE") }}
 for the multimeter. When you have made the change, check the circuit against the drawing, connect the battery and, last, the generator's
 signal lead. For the DC volts readings below, set up the meter as in
@@ -104,8 +107,8 @@ step 5 above, with the supplies on. Each time you have used the meter, lift its 
 - **Channel 1 shows the wave, channel 2 does not, and the collector reads about {{ c.collector }} on DC volts.** C1
   is not in, so the base gets no signal.
 - **The output is not inverted.** Check the transistor's legs against the description above.
-- **The transistor gets hot.** A transistor taking far more current than it should can get hot enough to burn. Take the battery off at once, and unclip the
-  generator's signal lead, and touch the transistor only after it has cooled. Then check which way round the battery is: its red wire goes to the supply row.
+- **The transistor gets hot.** A transistor taking far more current than it should can get hot enough to burn. Unclip the generator's signal lead and take the
+  battery off at once, and touch the transistor only after it has cooled. Then check which way round the battery is: its red wire goes to the supply row.
 - **Channel 2 looks rounded off at the fast end of a sweep.** The probe's own capacitance can do that at a
   high collector resistance. Try the X10 setting on channel 2, as in
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.

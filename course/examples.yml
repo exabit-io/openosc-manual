@@ -96,6 +96,7 @@ examples:
   ds-2n3904:       {kind: datasheet, datasheet: 2n3904}
   ds-atmega328p:   {kind: datasheet, datasheet: atmega328p}
   ds-lm358:        {kind: datasheet, datasheet: lm358}
+  ds-zoyi-zt706s: {kind: datasheet, datasheet: zoyi_zt706s}
   ds-ne555:        {kind: datasheet, datasheet: ne555}
   ds-tlhg540:      {kind: datasheet, datasheet: tlhg540}
   ds-bpw34:        {kind: datasheet, datasheet: bpw34}

@@ -355,6 +355,10 @@ datasheets:
       start_when_not_external: {text: "appStart at once", page: "optiboot.c, line 290", condition: "a reset whose EXTRF flag is clear, as a watchdog reset is, not a button press"}
       watchdog_reset_on_character: {text: "reset", page: "optiboot.c, line 580", condition: "when a valid character arrives (no framing error)"}
       watchdog_reset_per_flash: {text: "reset", page: "optiboot.c, line 641", condition: "after each start flash"}
+  zoyi_zt706s:
+    document: "ZOYI, the ZT-706S manual (the manufacturer's own, English)"
+    figures:
+      generator_output: {text: "Do not apply any external voltage to the signal generator output port.", page: 25, condition: "the PDF page, where the printed page is 21; in the notes of the generator pages"}
   usb20:
     document: "Universal Serial Bus Specification Revision 2.0, April 27, 2000 (usb_20.pdf, read from usb.org's USB 2.0 document bundle)"
     url: https://www.usb.org/sites/default/files/usb_20_20250603.zip
