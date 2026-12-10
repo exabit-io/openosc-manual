@@ -206,12 +206,16 @@ def superposition_node(v, entry):
     # below the setting (ds-lm2596 output_range): the same guard.
     module = entry["module_least"] * (1 - entry["module_tolerance"]) * (1 + r1 / r3)
     assert module >= 2 * vb, "a fresh battery could lift N above the module's output: current would run into it"
+    vm = entry["module_least"]
+    module_alone = vm * par(r1, r3) / (r2 + par(r1, r3))
+    module_both = (vb / r1 + vm / r2) / (1 / r1 + 1 / r2 + 1 / r3)
     return {"volts": eng(vb, "V"), "pin_volts": eng(vp, "V"), "r1": eng(r1, "Ω"), "ohms": eng(r2, "Ω"),
             "battery_alone": eng(battery, "V"), "pin_alone": eng(pin, "V"), "both": eng(both, "V"),
             "pin_out_alone": eng((vp - pin) / r2, "A"), "pin_out_both": eng((vp - both) / r2, "A"),
             "highest": eng(max(battery, pin, both), "V"), "pin_low": eng(entry["pin_low"], "V"),
             "battery_limit": eng(limit, "V", 2), "module_least": eng(entry["module_least"], "V", 2),
-            "module_limit": eng(module, "V", 2)}
+            "module_limit": eng(module, "V", 2), "module_alone": eng(module_alone, "V"),
+            "module_both": eng(module_both, "V")}
 
 
 def sketch_time(v, entry):
