@@ -27,6 +27,10 @@ import openosc  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 INK, MUTED, CH1, CH2, GEN, RED = "#1c2430", "#566273", "#b88a00", "#1d74d0", "#1b7a43", "#b3261e"
+# The lettering beside a channel's marker: small text needs a contrast of 4.5:1 against white (WCAG 2.2, 1.4.3).
+# CH1's yellow is 3.15:1, so its name is set in a darker yellow of the same hue (5.85:1); the dot and the line keep
+# the yellow. CH2 (4.71:1) and GEN (5.37:1) already pass and keep their colour for the lettering.
+LETTERING = {"CH1": "#806000"}
 FONT = "Atkinson Hyperlegible Next"
 
 
@@ -687,7 +691,7 @@ def _elements():
 def tap(d, elm, name, where="right", colour=None, at=None):
     """A place to connect a probe, the generator or a meter lead."""
     colour = colour or {"CH1": CH1, "CH2": CH2, "GEN": GEN}.get(name, INK)
-    dot = elm.Dot(open=True).color(colour).label(name, where, color=colour)
+    dot = elm.Dot(open=True).color(colour).label(name, where, color=LETTERING.get(name, colour))
     if at is not None:
         dot = dot.at(at)
     d += dot
