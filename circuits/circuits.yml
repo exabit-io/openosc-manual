@@ -154,7 +154,7 @@ circuits:
     exercises: [scope-decode/what-decoding, scope-decode/uart, scope-trigger/modes]
   serial-i2c:
     title: Serial signals from a small computer board
-    section: serial
+    section: serial-i2c
     drawing: serial-i2c
     alt: An Arduino Uno or Nano board powered from a USB power bank. Its data pin goes to channel 1 and its clock pin to channel 2. Two {R1} resistors hold both lines at the board's 5 volt pin. The ground clips go to the board's ground pin.
     parts: {A1: a-nano, R1: r-4k7, R2: r-4k7}
@@ -162,7 +162,7 @@ circuits:
     exercises: [scope-decode/i2c-spi]
   serial-spi:
     title: Serial signals from a small computer board
-    section: serial
+    section: serial-spi
     drawing: serial-spi
     alt: An Arduino Uno or Nano board powered from a USB power bank. Its data output pin goes to channel 1 and its clock pin to channel 2. The ground clips go to the board's ground pin.
     parts: {A1: a-nano}

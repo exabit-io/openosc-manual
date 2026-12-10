@@ -1,4 +1,4 @@
-{#! sources: circuits/sketches (serial_uart, serial_i2c, serial_spi, glitch, onewire); tools/circuits.py (facts read from the sketches); this manual: practice/serial, practice/glitch, practice/onewire, safety/usb-not-isolated; the Arduino IDE steps are general knowledge of that program, not tried by us; the library and tool versions are from circuits/sketches/tested.yml (sketch_test) !#}
+{#! sources: circuits/sketches (serial_uart, serial_i2c, serial_spi, glitch, onewire); tools/circuits.py (facts read from the sketches); this manual: practice/serial, practice/serial-i2c, practice/serial-spi, practice/glitch, practice/onewire, safety/usb-not-isolated; the Arduino IDE steps are general knowledge of that program, not tried by us; the library and tool versions are from circuits/sketches/tested.yml (sketch_test) !#}
 {% set uart = circuits["serial-uart"].facts %}
 {% set i2c = circuits["serial-i2c"].facts %}
 {% set spi = circuits["serial-spi"].facts %}
@@ -76,7 +76,7 @@ It sends the word {{ uart.uart_text }} once every {{ uart.uart_line }} on the bo
 ::: {style="break-after: avoid"}
 It calls two addresses in turn on the I2C bus, {{ i2c.i2c_first }} and {{ i2c.i2c_second }} in hexadecimal, with a
 {{ i2c.i2c_clock }} clock. Nothing is fitted at either, so nobody answers. It is for the
-{{ ref("practice/serial", "serial signals") }} circuit.
+{{ ref("practice/serial-i2c", "I2C") }} circuit.
 :::
 
 {{ sketch("serial_i2c") }}
@@ -85,7 +85,7 @@ It calls two addresses in turn on the I2C bus, {{ i2c.i2c_first }} and {{ i2c.i2
 
 ::: {style="break-after: avoid"}
 It sends the bytes {{ spi.spi_message }} on the SPI pins with a {{ spi.spi_clock }} clock, and pauses for
-{{ spi.spi_pause }} after each one. It is for the {{ ref("practice/serial", "serial signals") }} circuit.
+{{ spi.spi_pause }} after each one. It is for the {{ ref("practice/serial-spi", "SPI") }} circuit.
 :::
 
 {{ sketch("serial_spi") }}

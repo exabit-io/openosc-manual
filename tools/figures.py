@@ -2256,7 +2256,7 @@ def serial_uart_wave(ex):
 
 
 def i2c_calls(ex):
-    """practice/serial: one I2C call on the data and clock lines, the first address byte (its bits MSB first, the
+    """practice/serial-i2c: one I2C call on the data and clock lines, the first address byte (its bits MSB first, the
     write bit last), the ninth bit the answer: high, a NAK, since no device answered; then the stop condition."""
     c = _c()
     period = 1 / c.number("serial_i2c", "CLOCK_HZ")  # one clock period
@@ -2293,7 +2293,7 @@ def i2c_calls(ex):
 
 
 def spi_bytes(ex):
-    """practice/serial: the three bytes on the data line and the clock line, the clock idle low, the data changing
+    """practice/serial-spi: the three bytes on the data line and the clock line, the clock idle low, the data changing
     while it is low and read on each rise; the pause between the bytes is marked. The picture is the bytes' own
     window, since the whole screen would show each clock pulse too small; clock and pause are the sketch's."""
     import re
