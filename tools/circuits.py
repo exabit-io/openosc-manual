@@ -526,7 +526,7 @@ def onewire_facts(v):
             "convert_time": eng(ONEWIRE_RESET + 2 * 8 * ONEWIRE_BIT, "s", 1),
             "read_time": eng(ONEWIRE_RESET + (2 + SCRATCHPAD) * 8 * ONEWIRE_BIT, "s", 1),
             "wait": eng(sketch_wait("onewire", "the sensor needs"), "s", 2),
-            "read": f"{number('onewire', 'READ_COMMAND'):02X}"}
+            "read": f"{number('onewire', 'READ_COMMAND'):02X}", "scratchpad": f"{SCRATCHPAD}"}
 
 
 # The NEC remote-control format the decoder reads: the receiver's output is low during a burst of the carrier.

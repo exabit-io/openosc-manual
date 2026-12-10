@@ -29,7 +29,8 @@ on its battery, with its USB cable out, for every measurement here.
    the computer.
 2. Before you push a part in, follow {{ ref("bench/safe", "Stay safe while you build") }}: the board unplugged from the
    computer and from the power bank. Hold the sensor with its flat face towards you and its legs down. Push it into the
-   breadboard: its left leg goes to GND, its middle leg (the data leg) to pin D2, and its right leg to 5V. A sensor
+   breadboard: its left leg goes to GND, its middle leg (the data leg) to pin D2, and its right leg to 5V. The legs are
+   drawn in {{ figure("onewire-sensor", "The sensor from the front, flat face towards the reader, with its three legs named left to right: GND, data, supply. Drawn, not to scale.") }}. A sensor
    fitted the wrong way round can get hot and be damaged. If it gets hot, at once disconnect every supply the drawing
    shows: unplug the board's USB cable, and do not touch the sensor until it has cooled.
 3. Put **R1** between the row of the data leg and the 5V row.
@@ -45,19 +46,21 @@ on its battery, with its USB cable out, for every measurement here.
 1. Set the volts per division so that the whole swing of the data wire, from its low level to its high one,
    fills most of the screen, as in {{ ref("scope-controls/vertical", "Vertical") }}. Set the time per division so
    that a whole exchange fits, as in {{ ref("scope-controls/horizontal", "Time per division") }}. The reset alone
-   lasts at least {{ c.reset }}.
+   lasts at least {{ c.reset }}. Check: with two cursors on the reset of your capture, the low part is at least
+   {{ c.reset }} long, as the sensor's reset requires.
 2. Set the trigger to a pulse that is low for longer than the sensor's answer, as in
    {{ ref("scope-trigger/advanced", "Pulse width") }}: polarity {{ says("Negative") }}, time
    {{ says("More than") }} with the lower limit at {{ c.reset_limit }}, and the level in the middle of the swing.
    The sensor's answer is shorter than the limit, and the reset is at least {{ c.reset }}, so only the reset fires.
 3. Choose {{ says("Normal") }} mode, as in {{ ref("scope-trigger/modes", "The trigger modes") }}. The trigger fires
    at the end of the reset, so set the pretrigger, as in {{ ref("scope-trigger/pretrigger", "Pretrigger") }}, so
-   that the reset is still on the screen to the left of the trigger point.
+   that the reset is still on the screen to the left of the trigger point. The reset and the sensor's answer are drawn in
+   {{ figure("onewire-reset", "Expected: the data line for one exchange: the reset, its low part, then the sensor's presence answer, then the command bytes. Expected, drawn from the library's timing, not measured.") }}.
 4. Open the decoder with protocol 1-Wire and the data line on channel 1, as in
    {{ ref("scope-decode/others#onewire", "1-Wire") }}. Each row is one exchange, starting at a reset.
 5. Read one capture at a time. The sketch sends a conversion ({{ c.skip }} and {{ c.convert }}, which asks the sensor to start
    a reading, about {{ c.convert_time }} on the wire), waits {{ c.wait }}, then reads the sensor's memory ({{ c.skip }} and
-   {{ c.read }}, and nine bytes come back, about {{ c.read_time }}). It starts the next conversion at once, with no wait on the wire.
+   {{ c.read }}, and {{ c.scratchpad }} bytes come back, about {{ c.read_time }}). It starts the next conversion at once, with no wait on the wire.
    These times are computed from the library's code, not measured. A capture can therefore show a read followed straight by a
    conversion. Look at one exchange at a time, starting at a reset.
 6. Zoom in on one reset and the sensor's answer, as in {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}.
