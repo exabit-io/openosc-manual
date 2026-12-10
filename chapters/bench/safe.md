@@ -1,4 +1,4 @@
-{#! sources: DECISIONS.md R8, R9, R20, R22; this manual: dmm-first/battery, settings/device/power/generator-reference, safety/battery, safety/usb-not-isolated, computer/usb-modes. Moved from practice/building (job 9). !#}
+{#! sources: DECISIONS.md R8, R9, R20, R22; zoyi:the ZT-706S manual, "Signal Generator Operation Guide", Notes (PDF p. 25; the ZT-703S manual, pp. 24-25, does not mention it); this manual: dmm-first/battery, settings/device/power/generator-reference, safety/battery, safety/usb-not-isolated, computer/usb-modes. Moved from practice/building (job 9). !#}
 Every circuit in this manual is built and changed the same way. These rules come first, and every circuit refers back to the numbered steps below.
 
 - Use only the 9 V battery, a USB power bank for the small computer board, or the instrument's own generator. No circuit here needs mains, and nothing from a wall socket
@@ -8,9 +8,9 @@ Every circuit in this manual is built and changed the same way. These rules come
 - Some parts have a side that matters: an electrolytic capacitor and an LED do not work if they are the wrong way round.
 
 Where the generator's signal lead is on a circuit, it goes on last and comes off first: clip it on only after the
-battery or the power bank is connected, and unclip it before either comes off. Its manufacturer says that no outside
-voltage may be put on the generator's output; with this order the output is never joined to the circuit while the
-battery or the power bank goes on or comes off.
+battery or the power bank is connected, and unclip it before either comes off. The manufacturer's manual for the ZT-706S says:
+"Do not apply any external voltage to the signal generator output port." The ZT-703S's manual does not mention it.
+With this order the output is never joined to the circuit while the battery or the power bank goes on or comes off.
 
 Follow these steps before you take out or put in a part, move a
 wire, or test a circuit that has been powered with continuity, resistance, diode or capacitance:
