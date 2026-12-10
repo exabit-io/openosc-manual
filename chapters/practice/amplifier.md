@@ -2,6 +2,7 @@
 {% set c = circuits["amplifier"].facts %}
 {% set x = ex("ohm-loop-10k") %}
 {% set q = ex("ds-2n3904") %}
+{% set g = ex("ds-zoyi-zt706s") %}
 {% set ag = ex("amp-gain") %}
 A transistor can make a small wave bigger. The circuit has one transistor, a few
 resistors and one capacitor. The small wave goes into the base, and a bigger copy comes out of the collector,
@@ -44,6 +45,8 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 The generator's lead meets R5, and C1 follows it, so no steady voltage of the circuit has a path to the generator's output.
 The most that could flow through the output, with C1 shorted, is the supply's {{ x.volts }} over R5's {{ x.ohms }}:
 {{ x.current }}.
+
+The manufacturer's manual for the ZT-706S says of the generator's output: "{{ g.generator_output }}" (page {{ g.generator_output_page }} of its PDF). The ZT-703S manual does not mention it. We have no figure for the output's resistance, or for the current it can take. The order of the build keeps C1's charging current out of the output: the battery goes on first, C1 charges through the bias resistors, and the lead goes on last. With the lead on first, charging would take at most {{ c.charge_peak }} through the output, for about {{ c.charge_five }}. Taking the battery off with the lead still on lets C1 empty back through the output: through the resistors at most {{ c.empty_peak }}, for about {{ c.empty_five }}, and while C1 is above about 0.7 V the transistor's base junction carries current as well, at most {{ c.junction_peak }} in the first {{ c.junction_time }}. These are worked from the parts, with the generator's own resistance left out, and with 0.65 V for a conducting junction.
 
 ### Measure it
 

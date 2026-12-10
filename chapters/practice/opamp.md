@@ -2,6 +2,7 @@
 {% set c = circuits["opamp"].facts %}
 {% set x = ex("ohm-loop-10k") %}
 {% set l = ex("ds-lm358") %}
+{% set g = ex("ds-zoyi-zt706s") %}
 An op-amp is a chip with two inputs and one output. Two resistors around it decide how much bigger its output
 is than its input, and here the wave comes out about {{ c.gain }} times bigger, the same way up. The chip runs
 from one battery, so the wave rides on a middle level, half the supply.
@@ -45,6 +46,8 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 The generator's lead meets R5, and C1 follows it, so no steady voltage of the circuit has a path to the generator's output.
 The most that could flow through the output, with C1 shorted, is the supply's {{ x.volts }} over R5's {{ x.ohms }}:
 {{ x.current }}.
+
+The manufacturer's manual for the ZT-706S says of the generator's output: "{{ g.generator_output }}" (page {{ g.generator_output_page }} of its PDF). The ZT-703S manual does not mention it. We have no figure for the output's resistance, or for the current it can take. The order of the build keeps C1's charging current out of the output: the battery goes on first, C1 charges through the two bias resistors, and the lead goes on last. With the lead on first, charging would take at most {{ c.charge_peak }} through the output, for about {{ c.charge_five }}. Taking the battery off with the lead still on lets C1 empty back through the output: through the bias resistor at most {{ c.empty_peak }}, for about {{ c.empty_five }}. We have no figure for the chip's own input with its supply off, and these figures leave it out, and the generator's own resistance. They are worked from the parts.
 
 ### Measure it
 
