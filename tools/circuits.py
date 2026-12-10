@@ -37,7 +37,7 @@ class Texts(dict):
 
 
 def load():
-    """(circuits, parts, kits, book) with every part of every circuit resolved against the catalogue."""
+    """(circuits, parts, kits, books) with every part of every circuit resolved against the catalogue."""
     data = yaml.safe_load((REPO / "circuits/circuits.yml").read_text())
     catalogue = yaml.safe_load((REPO / "circuits/parts.yml").read_text())
     parts, kits = catalogue["parts"], catalogue["kits"]
@@ -54,7 +54,12 @@ def load():
         circuit["facts"] = FACTS.get(ident, lambda v: {})(values(circuit, parts))
         # The description for readers who cannot see the drawing names the parts by their values: {R1}.
         circuit["alt"] = circuit["alt"].format(**texts(circuit, parts))
-    return data["circuits"], parts, kits, data["book"]
+    books = data["books"]
+    for ident, circuit in data["circuits"].items():
+        for item in circuit["book"]:
+            if item.get("book", "aoe") not in books:
+                raise SystemExit(f"circuits: {ident}: cites the book {item['book']!r}, which is not in books:")
+    return data["circuits"], parts, kits, books
 
 
 def values(circuit, parts):
@@ -245,11 +250,21 @@ def rectifier_facts(v):
     # middle drops by R2/R1 of the output. The seen_* figures are computed for the height seen on one ZT-706S
     # (board data) and belong in that edition only.
     seen = observed("zt706s", "generator_sine", "peak_to_peak")
-    output = (seen / 2 - v["D1_forward"]) / (1 + v["R2"] / v["R1"])
+    # R3 and R2 divide the wave on its way in: C2 is a short at the signal's frequency (its reactance at 1 kHz is a
+    # few ohms against R2's kilohms), so the diode's input swings R2 / (R2 + R3) of what it would without R3.
+    into = seen / 2 * v["R2"] / (v["R2"] + v["R3"])
+    output = (into - v["D1_forward"]) / (1 + v["R2"] / v["R1"])
     shift = output * v["R2"] / v["R1"]
     # Half-wave: the capacitor is filled once a cycle and empties through R1 for the rest of it.
-    return {"seen_pp": volts(seen, 2), "seen_input_peak": volts(seen / 2 - shift), "seen_output_peak": volts(output),
+    return {"series_ohms": eng(v["R3"], "Ω"),
+            # No data of ours gives the generator's highest level: the bound is per volt of it, over R3.
+            "gen_bound_per_volt": eng(1.0 / v["R3"], "A"),
+            "seen_pp": volts(seen, 2), "seen_input_peak": volts(into - shift), "seen_output_peak": volts(output),
             "seen_shift": volts(shift), "diode_drop": volts(v["D1_forward"]), "schottky_drop": volts(v["d-schottky_forward"]),
+            # Which way C2 goes: the input row sits below zero by the shift (the diode's current comes back through R2),
+            # so C2's R3 side is the more positive one until the generator's average is below minus the shift. On one
+            # ZT-706S that is turn_avg; on any board, the shift is shift_ratio (R2 / R1) times the output.
+            "turn_avg": volts(-shift), "shift_ratio": f"{v['R2'] / v['R1']:g}",
             # The variation: a Schottky diode needs less voltage, so the peaks come that much higher.
             "schottky_rise": volts(v["D1_forward"] - v["d-schottky_forward"]),
             "tau": eng(tau, "s"), "decay_tau": percent(math.exp(-1)),
@@ -264,7 +279,8 @@ def astable_facts(v):
     high, low = 0.693 * (v["R1"] + v["R2"]) * v["C1"], 0.693 * v["R2"] * v["C1"]
     slow = 0.693 * (v["R1"] + 2 * v["R2"]) * 10e-6
     return {"frequency": eng(1 / (high + low), "Hz"), "period": eng(high + low, "s"), "high": eng(high, "s"),
-            "low": eng(low, "s"), "duty": percent(high / (high + low)), "third": volts(v["BT1"] / 3, 0),
+            "low": eng(low, "s"), "duty": percent(high / (high + low)), "supply": volts(v["BT1"], 0),
+            "third": volts(v["BT1"] / 3, 0),
             "two_thirds": volts(2 * v["BT1"] / 3, 0), "blink": eng(1 / slow, "Hz", 2), "blink_period": eng(slow, "s", 2)}
 
 
@@ -338,7 +354,18 @@ def amplifier_facts(v):
     # (the transistor off), whichever comes first; the swing is symmetric until then.
     fully_on = (collector - emitter - v["Q1_saturation"]) / (1 + 1 / gain)
     off = v["BT1"] - collector
-    return {**sine_test(AMPLIFIER_CH1, gain, 2 * min(fully_on, off), (v["R5"] + v["R6"]) / v["R6"]),
+    # The band the resistors' 1 % alone gives (the battery's own voltage and the junction's drop add their spread):
+    # each level at its two worst cases.
+    t = 0.01
+    def levels(r1, r2, r3, r4):
+        b_ = v["BT1"] * r2 / (r1 + r2); e_ = b_ - 0.65
+        return b_, e_, v["BT1"] - e_ / r4 * r3
+    lo = levels(v["R1"] * (1 + t), v["R2"] * (1 - t), v["R3"] * (1 + t), v["R4"] * (1 - t))
+    hi = levels(v["R1"] * (1 - t), v["R2"] * (1 + t), v["R3"] * (1 - t), v["R4"] * (1 + t))
+    band = {}
+    for k, name in enumerate(("base", "emitter", "collector")):
+        band[f"{name}_low"], band[f"{name}_high"] = volts(min(lo[k], hi[k]), 2), volts(max(lo[k], hi[k]), 2)
+    return {**sine_test(AMPLIFIER_CH1, gain, 2 * min(fully_on, off), (v["R5"] + v["R6"]) / v["R6"]), **band,
             "base": volts(base), "emitter": volts(emitter), "collector": volts(collector),
             "current": eng(current, "A", 2), "gain": f"{v['R3'] / v['R4']:.1f}"}
 
@@ -377,28 +404,51 @@ def relaxation_facts(v):
 
 
 def tank_facts(v):
+    # The generator is the only source (the project lead's case iii): R1 bounds every current through its output, and
+    # the steady part of its wave flows through R1 and the coil's wire. No data gives the generator's levels, so both
+    # are per volt: of its average level, and of its largest.
+    per_volt = {"dc_current_per_volt": eng(1.0 / (v["R1"] + v["L1_resistance"]), "A"),
+                "gen_bound_per_volt": eng(1.0 / v["R1"], "A")}
     resonance = 1 / (2 * math.pi * math.sqrt(v["L1"] * v["C1"]))
     ideal = v["R1"] / (2 * math.pi * resonance * v["L1"])  # a coil without losses
     wire = v["L1_resistance"]
 
-    def share(frequency):  # channel 2 as a share of channel 1: R1 into C1 beside the coil and its wire
+    def share(frequency, r1=v["R1"]):  # channel 2 as a share of channel 1: R1 into C1 beside the coil and its wire
         w = 2j * math.pi * frequency
         both = 1 / (1 / (wire + w * v["L1"]) + w * v["C1"])
-        return abs(both / (v["R1"] + both))
+        return abs(both / (r1 + both))
 
-    peak = max((resonance * (0.5 + step / 2000) for step in range(2000)), key=share)  # from 0.5 to 1.5 times
+    def peak_of(r1):
+        return max((resonance * (0.5 + step / 2000) for step in range(2000)), key=lambda f: share(f, r1))  # 0.5 to 1.5 times
 
-    def edge(inside, outside):  # where the response has fallen to 71 % of its peak
-        for _ in range(60):
-            middle = (inside + outside) / 2
-            inside, outside = (middle, outside) if share(middle) > share(peak) / math.sqrt(2) else (inside, middle)
-        return inside
+    def width_of(r1):
+        top = peak_of(r1)
 
-    width = edge(peak, peak * 4) - edge(peak, peak / 4)
-    return {"resonance": eng(resonance, "Hz"), "period": eng(1 / resonance, "s"), "tenth": eng(resonance / 10, "Hz", 2),
+        def edge(inside, outside):  # where the response has fallen to 71 % of its peak
+            for _ in range(60):
+                middle = (inside + outside) / 2
+                inside, outside = (middle, outside) if share(middle, r1) > share(top, r1) / math.sqrt(2) else (inside, middle)
+            return inside
+        return top, edge(top, top * 4) - edge(top, top / 4)
+
+    def step125(x, up):  # the 1-2-5 step at or beyond x, the way the sweep's ends are set
+        k = math.floor(math.log10(x))
+        steps = [m * 10 ** e for e in (k - 1, k, k + 1) for m in (1, 2, 5)]
+        return min(s for s in steps if s >= x * 0.999) if up else max(s for s in steps if s <= x * 1.001)
+
+    peak, width = width_of(v["R1"])
+    swap = {}
+    for name, ident in (("big", "r-4k7"), ("small", "r-100")):  # the swap: a bigger and a smaller R1 from the pack
+        r1 = v[f"{ident}_value"]
+        top, wide = width_of(r1)
+        swap.update({f"{name}_r1": eng(r1, "Ω"), f"{name}_peak_share": percent(share(top, r1)), f"{name}_q": f"{top / wide:.1f}"})
+    return {**per_volt, **swap, "resonance": eng(resonance, "Hz"), "period": eng(1 / resonance, "s"), "tenth": eng(resonance / 10, "Hz", 2),
             "ten_times": eng(resonance * 10, "Hz", 2), "q_ideal": f"{ideal:.0f}",
             "bandwidth_ideal": eng(resonance / ideal, "Hz", 2), "coil_resistance": eng(wire, "Ω", 2),
-            "q_real": f"{peak / width:.1f}", "bandwidth_real": eng(width, "Hz", 2), "peak_share": percent(share(peak))}
+            "q_real": f"{peak / width:.1f}", "bandwidth_real": eng(width, "Hz", 2), "peak_share": percent(share(peak)),
+            "tenth_share": percent(share(resonance / 10)), "ten_times_share": percent(share(resonance * 10)),
+            "sweep_start": eng(step125(0.63 * resonance, False), "Hz"), "sweep_stop": eng(step125(1.25 * resonance, True), "Hz"),
+            "sweep_wide": eng(step125(3 * resonance, True), "Hz")}
 
 
 def bounce_facts(v):
@@ -606,6 +656,9 @@ def _elements():
     import schemdraw
     import schemdraw.elements as elm
     schemdraw.use("svg")
+    # A chip's pin numbers print at the drawing's own size, not schemdraw's 11: a drawing scaled to the width of an A4
+    # page would take them under 8 pt (the project lead's finding of 2026-12-10).
+    elm.Ic.defaults["plblsize"] = 12.5
     return schemdraw, elm
 
 
@@ -709,7 +762,7 @@ def draw_divider(d, elm, t):
 
 def _long_leg(d, elm, plus_end, dx, dy):
     """Marks which side of an LED is plus: the end its long leg goes to."""
-    d += elm.Label().at((plus_end[0] + dx, plus_end[1] + dy)).label("+ long leg", fontsize=10.5, color=MUTED)
+    d += elm.Label().at((plus_end[0] + dx, plus_end[1] + dy)).label("+ long leg", fontsize=12.5, color=MUTED)
 
 
 def draw_led(d, elm, t):
@@ -769,7 +822,10 @@ def _shared_ground(d, elm, first, second):
 def draw_rectifier(d, elm, t):
     tap(d, elm, "GEN", "left")
     d += elm.Line().right().length(0.6)
-    # C2, plus toward the generator, takes away the steady part of its wave; R2 holds the diode's input at ground.
+    # R3 bounds every current through the generator's output (the project lead's rule (i)): the path C2, D1, C1 to
+    # ground has no other resistor. C2, plus toward the generator, takes away the steady part of its wave; R2 holds
+    # the diode's input at ground.
+    d += elm.Resistor().right().label(label(t, "R3"))
     d += elm.Capacitor(polar=True).right().label(label(t, "C2"))
     d += (source := elm.Dot())
     d += elm.Line().at(source.center).up().length(1)
@@ -842,7 +898,7 @@ def draw_astable(d, elm, t):
     d += (corner := elm.Line().down().length(1.2))
     d += elm.Ground()
     clips(d, elm, corner.end, generator=False)
-    battery(d, elm, t, (capacitor.end[0] - 6.4, rail.center[1] - 1.2), decoupling="C3")
+    battery_below(d, elm, t, decoupling="C3")
 
 
 def draw_oneshot(d, elm, t):
@@ -859,7 +915,7 @@ def draw_oneshot(d, elm, t):
     d += elm.Line().down().length(0.5)
     d += elm.Ground()
     # The button, further left: R1 holds TRG high, SW1 pulls it to ground.
-    d += elm.Line().at(corner.center).left().length(4.4)
+    d += elm.Line().at(corner.center).left().length(3.8)
     d += elm.Resistor().down().toy(timer.TRG).label(label(t, "R1"))
     d += (trigger := elm.Dot())
     d += elm.Line().at(trigger.center).to(timer.TRG)
@@ -877,7 +933,7 @@ def draw_oneshot(d, elm, t):
     _long_leg(d, elm, light.start, -1.25, -0.4)
     d += elm.Ground()
     clips(d, elm, light.end, generator=False)
-    battery(d, elm, t, (trigger.center[0] - 5.2, rail.center[1] - 1.2), decoupling="C2")
+    battery_below(d, elm, t, decoupling="C2")
 
 
 def draw_switch(d, elm, t):
@@ -937,13 +993,20 @@ def _opamp(d, elm):
     """An op-amp with its plus input on top, numbered as the first half of an LM358, and its supply."""
     d += (amp := elm.Opamp(leads=True).flip())
     for anchor, pin, offset in (("in2", "3", (-0.5, 0.35)), ("in1", "2", (-0.5, 0.35)), ("out", "1", (0.45, 0.35))):
-        d += elm.Label().at(getattr(amp, anchor)).label(pin, ofst=offset, fontsize=9.5, color=MUTED)
+        d += elm.Label().at(getattr(amp, anchor)).label(pin, ofst=offset, fontsize=12.5, color=MUTED)
     top, bottom = (amp.vd, amp.vs) if amp.vd[1] > amp.vs[1] else (amp.vs, amp.vd)
     d += elm.Line().at(top).up().length(0.5)
-    d += elm.Vdd().label("+9 V  (pin 8)", fontsize=10.5, ofst=0.25)
+    d += elm.Vdd().label("+9 V  (pin 8)", fontsize=12.5, ofst=0.25)
     d += elm.Line().at(bottom).down().length(0.4)
-    d += elm.Ground().label("pin 4", "right", fontsize=10.5, ofst=(0.25, 0.2))
+    d += elm.Ground().label("pin 4", "right", fontsize=12.5, ofst=(0.25, 0.2))
     return amp
+
+
+def battery_below(d, elm, t, decoupling=None, gap=0.6):
+    """The battery as battery() draws it, set under the circuit at its left edge rather than beside it: a drawing
+    of a chip with the battery beside it is wide, and the page then scales its type under 8 pt."""
+    box = d.get_bbox()
+    battery(d, elm, t, (box.xmin + 0.8, box.ymin - gap - 1.0), decoupling=decoupling)
 
 
 def draw_opamp(d, elm, t):
@@ -970,7 +1033,7 @@ def draw_opamp(d, elm, t):
     d += elm.Resistor().at(corner.center).down().length(2.4).label(label(t, "R1"))
     d += elm.Capacitor(polar=True).down().length(2.2).label(label(t, "C2"))
     d += elm.Ground()
-    battery(d, elm, t, (coupling.end[0] - 6.6, plus.center[1] + 3), decoupling="C3")
+    battery_below(d, elm, t, decoupling="C3")
 
 
 def draw_relaxation(d, elm, t):
@@ -1002,7 +1065,7 @@ def draw_relaxation(d, elm, t):
     d += elm.Ground()
     d += elm.Line().at(minus.center).left().length(1.6)
     tap(d, elm, "CH2", "left")
-    battery(d, elm, t, (plus.center[0] - 5.6, plus.center[1] + 3), decoupling="C2")
+    battery_below(d, elm, t, decoupling="C2")
 
 
 def _board(d, elm, t, pins, grounds=True, spacing=1.3):
@@ -1010,8 +1073,10 @@ def _board(d, elm, t, pins, grounds=True, spacing=1.3):
     made = [elm.IcPin(name=name, side="right", anchorname=anchor) for anchor, name in pins]
     made.append(elm.IcPin(name="USB", side="left", anchorname="usb"))
     d += (board := elm.Ic(pins=made, pinspacing=spacing, edgepadH=0.7, edgepadW=1.7, leadlen=0.8).label(t["A1"], "top", ofst=0.15))
-    d += elm.Line().at(board.usb).left().length(1.2)
-    d += elm.Dot(open=True).label("USB power bank", "left")
+    # The power bank's lead goes down, under the board: beside it, its label made the drawings wide.
+    d += elm.Line().at(board.usb).left().length(0.6)
+    d += elm.Line().down().length(2.6)
+    d += elm.Dot(open=True).label("USB power bank", "bottom")
     if grounds:
         d += elm.Line().at(board.gnd).right().length(2.2)
         d += elm.Dot(open=True).label("ground clips", "right")
@@ -1127,7 +1192,7 @@ def draw_onewire(d, elm, t):
     pins = [elm.IcPin(name="GND", side="left", anchorname="gnd", pin="1"), elm.IcPin(name="DQ", side="left", anchorname="dq", pin="2"),
             elm.IcPin(name="VDD", side="left", anchorname="vdd", pin="3")]
     d += (sensor := elm.Ic(pins=pins, pinspacing=1.3, edgepadH=0.7, edgepadW=0.9, leadlen=0.8).right()
-          .at((board.d2[0] + 7.4, board.d2[1])).anchor("dq").label(t["U1"], "top", ofst=0.15))
+          .at((board.d2[0] + 6.4, board.d2[1])).anchor("dq").label(t["U1"], "top", ofst=0.15))
     for from_pin, to_pin in (("five", "vdd"), ("d2", "dq"), ("gnd", "gnd")):
         d += elm.Line().at(getattr(board, from_pin)).to(getattr(sensor, to_pin))
     # R1 holds the data wire at 5 V; the board and the sensor only ever pull it low.
@@ -1147,7 +1212,7 @@ def draw_infrared(d, elm, t):
     pins = [elm.IcPin(name="GND", side="left", anchorname="gnd", pin="2"), elm.IcPin(name="OUT", side="left", anchorname="out", pin="1"),
             elm.IcPin(name="VS", side="left", anchorname="vs", pin="3")]
     d += (sensor := elm.Ic(pins=pins, pinspacing=1.3, edgepadH=0.7, edgepadW=0.9, leadlen=0.8).right()
-          .at((board.five[0] + 8.0, (board.five[1] + board.gnd[1]) / 2)).anchor("out").label(t["U1"], "top", ofst=0.15))
+          .at((board.five[0] + 7.0, (board.five[1] + board.gnd[1]) / 2)).anchor("out").label(t["U1"], "top", ofst=0.15))
     d += elm.Line().at(board.five).to(sensor.vs)
     d += elm.Line().at(board.gnd).to(sensor.gnd)
     d += (top := elm.Dot().at((board.five[0] + 2.2, board.five[1])))

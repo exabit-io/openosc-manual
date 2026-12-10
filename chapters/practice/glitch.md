@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (glitch); tools/circuits.py (glitch facts, read from circuits/sketches/glitch/glitch.ino); book: The Art of Electronics, third edition, section 10.8.2, page 757 (read for the citation; nothing is copied); this manual: scope-first/run-stop, scope-controls/horizontal, scope-controls/vertical, scope-controls/zoom-pan, scope-trigger/modes, scope-trigger/pretrigger, scope-trigger/advanced, files/captures, safety/usb-not-isolated !#}
+{#! sources: circuits/circuits.yml (glitch); tools/circuits.py (glitch facts, read from circuits/sketches/glitch/glitch.ino); book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; this manual: scope-first/run-stop, scope-controls/horizontal, scope-controls/vertical, scope-controls/zoom-pan, scope-trigger/modes, scope-trigger/pretrigger, scope-trigger/advanced, files/captures, safety/usb-not-isolated !#}
 {% set c = circuits["glitch"].facts %}
 Most pulses are the same. Now and then one is wrong: too short, or only half as tall. This board makes
 such pulses on purpose, so you can practise catching the odd one. The board does the work; you set the
@@ -16,15 +16,16 @@ full height; how the pretrigger shows what came before a fault; and how to find 
 You also need both probes, the board's USB cable and a USB power bank. The bank is the only supply.
 
 ::: {.callout .safety}
-The instrument's USB port is not isolated. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}
-first, and run the instrument on its battery, with its USB cable out, for every measurement here.
+A short through the instrument and the computer can damage both, and it is dangerous. The instrument's USB port is
+not isolated: read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} first, and run the instrument on
+its battery, with its USB cable out, for every measurement here.
 :::
 
 ### Build it
 
 1. Load the sketch glitch from a computer, as in {{ ref("practice/sketches", "The sketches") }}. Then unplug the board
    from the computer, as in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
-2. Before you push a part in, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: the board unplugged from the computer and from the power bank. Push **R1** and **R2** into the breadboard, each with one leg in one joining row.
+2. Before you push a part in, follow {{ ref("bench/safe", "Stay safe while you build") }}: the board unplugged from the computer and from the power bank. Push **R1** and **R2** into the breadboard, each with one leg in one joining row.
 3. Connect the free leg of **R1** to pin D2, and the free leg of **R2** to pin D3, with jumper wires.
 4. Clip the channel 1 probe to the joining row, and its ground clip to the GND pin.
 5. Connect the USB power bank to the board with its cable. The sketch runs from the bank.
@@ -58,7 +59,7 @@ first, and run the instrument on its battery, with its USB cable out, for every 
 - **No runt is caught.** The low level is above the runt's height, or the high level is below the runt's height.
 - **Nothing on channel 1.** The sketch is not loaded, or the power bank is off or not connected. Before you check the wiring,
   unplug the board's USB cable from the power bank and from the computer, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}.
+  {{ ref("bench/safe", "Stay safe while you build") }}.
 
 ::: {.callout .try}
 Raise the low level until it is above the runt's height. The runts are no longer caught, and the trigger

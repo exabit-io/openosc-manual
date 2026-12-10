@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (rc-step); tools/circuits.py (rc_facts); book: The Art of Electronics, third edition, section 1.4.2 (read for the citation; nothing is copied); this manual: generator/background, generator/waveforms, generator/level-dac, generator/level-module, scope-first/probe, scope-first/auto-setup, scope-first/what-it-shows, scope-first/first-signal, scope-controls/horizontal, scope-controls/vertical, scope-measure/cursors, scope-measure/readouts, scope-trigger/edge, files/screenshots, files/captures, dmm-functions/capacitance, safety/usb-not-isolated; zoyi:serial-output (ZT-703S manual, PDF p32) !#}
+{#! sources: circuits/circuits.yml (rc-step); tools/circuits.py (rc_facts); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: generator/background, generator/waveforms, generator/level-dac, generator/level-module, scope-first/probe, scope-first/auto-setup, scope-first/what-it-shows, scope-first/first-signal, scope-controls/horizontal, scope-controls/vertical, scope-measure/cursors, scope-measure/readouts, scope-trigger/edge, files/screenshots, files/captures, dmm-functions/capacitance, safety/usb-not-isolated; zoyi:serial-output (ZT-703S manual, PDF p32) !#}
 {% set c = circuits["rc-step"].facts %}
 A resistor and a capacitor make a slow circuit. When the generator's square wave steps up, the capacitor fills
 through the resistor, and its voltage rises along a curve.
@@ -11,17 +11,17 @@ through the resistor, and its voltage rises along a curve.
 
 {{ bom("rc-step") }}
 
-You also need both probes. How the generator and the probes join
-the breadboard is in {{ ref("practice/building#holes", "How to build a circuit") }}.
+You also need both probes, and two clip leads from {{ ref("bench/kit", "What to buy") }}; {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held. How the generator and the probes join
+the breadboard is in {{ ref("practice/building", "How to build a circuit") }}.
 
 ::: {.callout .safety}
-Do not apply any external voltage to the signal generator output port. Unplug the USB cable before you start, as
+An external voltage on the generator's output port reaches the generator's own circuit, and we have not measured what that does there. Do not apply one.{% if board.manual.generator_caution %} That is the ZT-706S manual's caution ({{ ref("safety/limits", "What the inputs can take") }} shows its wording).{% else %} The ZT-706S manual says so and the ZT-703S manual does not mention it ({{ ref("safety/limits", "What the inputs can take") }} shows the wording); the prohibition stands for both.{% endif %} Unplug the USB cable before you start, as
 {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} explains.
 {% if board.manual.generator_caution %}
 The generator output and the oscilloscope inputs share one ground, as the ZT-706S manual says.
 {% else %}
 The ZT-703S manual says that the ground of its serial output, which is the signal generator output port, is the same as
-the ground of the oscilloscope probe (manufacturer's manual, page 28).
+the ground of the oscilloscope probe.
 {% endif %}
 :::
 
@@ -40,7 +40,7 @@ the ground of the oscilloscope probe (manufacturer's manual, page 28).
 
 ### Look at channel 1 first
 
-The generator's level is not established on either board, so look at it first.
+The generator's level depends on its setting, so look at it first.
 
 1. Set the generator to a square wave, and its frequency to {{ c.square }}, as in
    {{ ref("generator/waveforms", "Waveform and frequency") }}. Check that {{ says("Duty") }} is 50 %, as in
@@ -123,13 +123,13 @@ much.
 ::: {.callout .try}
 Replace **R1** with a larger resistor from the resistor pack. If the oscilloscope is showing, press {{ key("MODE") }} for the meter
 first. Then follow the steps in
-{{ ref("practice/building#safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold another resistor of
-{{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and, with both leads lifted, select DC volts and check the three things in
-{{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the ground row and then the red lead to C1,
+{{ ref("bench/safe", "Stay safe while you build") }}: unclip the generator's signal lead, push another resistor of
+{{ c.drain_r }} into the two rows that C1's legs are in, leave it there for at least {{ c.drain_wait }}, and, with both leads lifted, select DC volts and check the three things in
+{{ ref("dmm-first/battery#check", "Measure a battery") }}, clip the black lead on the ground row and then the red lead on C1's row,
 and check that C1 reads close to 0 V. Lift the meter leads and press {{ key("MODE") }} to go back to the scope.
 Then change R1, check the wiring against the drawing, connect the generator last, and work out the new time constant first, before you measure the time to reach
-{{ c.one_tau_share }} again. To put R1 back, do the same steps first: unclip the generator's signal lead, hold a resistor of
-{{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, check with DC volts that C1 reads close to 0 V, lift the leads, then
+{{ c.one_tau_share }} again. To put R1 back, do the same steps first: unclip the generator's signal lead, push a resistor of
+{{ c.drain_r }} into the two rows that C1's legs are in, and leave it there for at least {{ c.drain_wait }}, check with DC volts that C1 reads close to 0 V, lift the leads, then
 change R1 back, check the wiring against the drawing, connect the generator last, and press {{ key("MODE") }} to go back to the scope.
 :::
 

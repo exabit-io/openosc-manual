@@ -1,0 +1,178 @@
+# Worked examples of the part "Electronics from the beginning", and the given values of its exercises. Every number a
+# section prints from here is worked out by tools/course.py from these values: a question and its answer cannot
+# drift apart (job 9, PLAN.md 2.5). `parts` names parts of circuits/parts.yml by a letter the kind's function reads;
+# `kind` names that function. `given` holds a value that is no part of the kit (an illustration), in SI units. A section prints {% set x = ex("ohm-loop") %} ... {{ x.current }}.
+#
+# Tolerances: the kit's resistors are metal film of 1 % (circuits/parts.yml, kit `resistors`); a ceramic capacitor
+# can be a fifth away from its marking (AUTHORING.md, "Say how exact the number is"; practice/parts).
+examples:
+  ohm-loop:     {kind: ohm, parts: {V: bt-9v, R: r-1k}}
+  ohm-loop-10k: {kind: ohm, parts: {V: bt-9v, R: r-10k}}
+  # practice/pwm: what flows through the output. No data of ours gives the generator's highest level, so the bound is
+  # per volt of the high level the reader reads in step 2: R1 passes this current for each volt.
+  pwm-load:     {kind: ohm, parts: {R: r-10k}, given: {V: 1.0}}
+  # A short of one ohm across the 9 V battery, worked as if the battery kept its voltage: an illustration of why a
+  # short is dangerous, never a thing to measure (electricity/short-open).
+  short-1ohm:   {kind: ohm, parts: {V: bt-9v}, given: {R: 1.0}}
+  drain-100u:   {kind: rc, parts: {R: r-1k, C: c-100u}}
+  tau-rc:       {kind: rc, parts: {R: r-10k, C: c-100u}}
+  tol-10k:      {kind: tolerance, parts: {X: r-10k}, tolerance: 0.01, unit: Ω}
+  tol-104:      {kind: tolerance, parts: {X: c-100n}, tolerance: 0.2, unit: F}
+  tol-1u:       {kind: tolerance, parts: {X: c-1u}, tolerance: 0.2, unit: F}
+  tol-10u:      {kind: tolerance, parts: {X: c-10u}, tolerance: 0.2, unit: F}
+  tol-100k:     {kind: tolerance, parts: {X: r-100k}, tolerance: 0.01, unit: Ω}
+
+  coil-kit:     {kind: part, parts: {X: l-1m}, unit: H}
+  pot-kit:      {kind: part, parts: {X: rv-10k}, unit: Ω}
+  # parts/resistor-codes and parts/capacitor-codes: the kit's three resistors by their bands, and printed codes.
+  bands-1k:     {kind: colour_code, parts: {R: r-1k}}
+  bands-10k:    {kind: colour_code, parts: {R: r-10k}}
+  bands-100k:   {kind: colour_code, parts: {R: r-100k}}
+  code-472:     {kind: code3, code: 472, unit: Ω}
+  code-4702:    {kind: code4, code: 4702, unit: Ω}
+  code-104:     {kind: code3, code: 104, unit: F}
+  code-103:     {kind: code3, code: 103, unit: F}
+  tol-103:      {kind: tolerance, parts: {X: c-10n}, tolerance: 0.2, unit: F}
+  # parts/cell: a short across an alkaline AA cell, the current set by the cell's own inner resistance alone, at the
+  # two ends of the nominal range of a fresh cell in Energizer's data sheet for the E91 (Form No. E91NA0323, March
+  # 2023, p1: 150 to 300 milliohms). Illustrations, never a thing to measure. block-9v: six cells of a nominal 1.5 V.
+  aa-short-150m: {kind: ohm, given: {V: 1.5, R: 0.15}}
+  aa-short-300m: {kind: ohm, given: {V: 1.5, R: 0.3}}
+  block-9v:     {kind: cells, count: 6, each: 1.5}
+  # The questions of parts/try; the answers are printed from the same entries in answers/parts.
+  q-bands-47k:  {kind: colour_code, parts: {R: r-47k}}
+  q-code-103:   {kind: code3, code: 103, unit: F}
+  q-code-472:   {kind: code3, code: 472, unit: Ω}
+  q-pot:        {kind: divider_pot, parts: {R: rv-10k}, share: 0.3}
+  q-power-1k:   {kind: resistor_power, parts: {V: bt-9v, R: r-1k}, rating: 0.25}  # the kit's resistors are 1/4 W
+  q-tau:        {kind: rc, parts: {R: r-47k, C: c-10u}}
+  q-tol-47k:    {kind: tolerance, parts: {X: r-47k}, tolerance: 0.01, unit: Ω}
+  # Illustrations, said so in the questions: six AA cells of a nominal 1.5 V each; a 25 MHz crystal of 20 ppm.
+  q-cells:      {kind: cells, count: 6, each: 1.5}
+  q-ppm:        {kind: ppm, frequency: 2.5e+7, ppm: 20}
+
+  # Edition B (BRIEFS-B.md): the rest of Electricity, Working a circuit out, Signals.
+  series-1k-10k:   {kind: series2, parts: {V: bt-9v, R1: r-1k, R2: r-10k}}
+  parallel-1k-10k: {kind: parallel2, parts: {V: bt-9v, R1: r-1k, R2: r-10k}}
+  joint-3:         {kind: joint3, parts: {V: bt-9v, R1: r-1k, R2: r-10k, R3: r-10k}}
+  loaded-divider:  {kind: loaded_divider, parts: {V: bt-9v, R1: r-10k, R2: r-10k}, loads: {10k: 1.0e+4, 100k: 1.0e+5, 1m: 1.0e+6}}
+  source-load:     {kind: source_load, parts: {V: bt-9v, Rs: r-1k}, loads: {1k: 1.0e+3, 10k: 1.0e+4, 100k: 1.0e+5}}
+  heat-1k:         {kind: resistor_power, parts: {V: bt-9v, R: r-1k}, rating: 0.25}
+  heat-100:        {kind: resistor_power, parts: {V: bt-9v, R: r-100}, rating: 0.25}
+  # Illustrations, said so where printed: a sine of 1 V peak at 1 kHz, and a square from 0 V to 1 V at a 25 % duty.
+  wave-sine:       {kind: wave, peak: 1.0, frequency: 1.0e+3}
+  wave-square:     {kind: wave, peak: 1.0, duty: 0.25, frequency: 1.0e+3}
+  ladder-two-node: {kind: ladder2, parts: {V: bt-9v, R1: r-1k, R2: r-10k, R3: r-10k, R4: r-10k}}
+  # The senior's circuit for analysis/superposition. The generator's level is not ours: a sine of 2 V peak to peak at
+  # 1 kHz is an illustration, and the reader's own figure is their channel 1 reading times .gain.
+  superposition-node: {kind: superposition_node, parts: {V: bt-9v, R1: r-10k, R2: r-10k, R3: r-10k, C: c-100n}, vpp: 2.0, frequency: 1.0e+3}
+  # The questions of electricity/try, analysis/try and signals/try; answers/* print the same entries.
+  q-current-4k7:   {kind: ohm, parts: {V: bt-9v, R: r-4k7}}
+  q-power-4k7:     {kind: resistor_power, parts: {V: bt-9v, R: r-4k7}, rating: 0.25}
+  q-series:        {kind: series2, parts: {V: bt-9v, R1: r-4k7, R2: r-47k}}
+  q-parallel:      {kind: parallel2, parts: {V: bt-9v, R1: r-10k, R2: r-10k}}
+  q-joint:         {kind: joint3, parts: {V: bt-9v, R1: r-4k7, R2: r-10k, R3: r-47k}}
+  q-thevenin:      {kind: loaded_divider, parts: {V: bt-9v, R1: r-47k, R2: r-47k}, loads: {47k: 4.7e+4}}
+  q-source:        {kind: source_load, parts: {V: bt-9v, Rs: r-1k}, loads: {4k7: 4.7e+3}}
+  q-ladder:        {kind: ladder2, parts: {V: bt-9v, R1: r-4k7, R2: r-47k, R3: r-10k, R4: r-47k}}
+  # Illustrations, said so in the questions: a sine of 2 V peak at 500 Hz; a square from 0 V to 5 V at 10 % duty.
+  q-wave:          {kind: wave, peak: 2.0, frequency: 500}
+  q-duty:          {kind: wave, peak: 5.0, duty: 0.1, frequency: 1000}
+  # Edition C: the kit's diodes and LED by their stated forward voltages (circuits/parts.yml, typical figures from the
+  # makers' data sheets, as its header says).
+  diode-1n4148:    {kind: part, parts: {X: d-signal}}
+  diode-1n5817:    {kind: part, parts: {X: d-schottky}}
+  led-red:         {kind: part, parts: {X: led-red}}
+  # chips/inputs-outputs: how long each state of the sketch pin_pullup lasts, read from the sketch.
+  pullup-state:    {kind: sketch_time, sketch: pin_pullup, name: STATE_MS}
+  # The kit's parts by their makers' data sheets (course/datasheets.yml).
+  ds-2n7000:       {kind: datasheet, datasheet: 2n7000}
+  ds-2n3904:       {kind: datasheet, datasheet: 2n3904}
+  ds-atmega328p:   {kind: datasheet, datasheet: atmega328p}
+  ds-lm358:        {kind: datasheet, datasheet: lm358}
+  ds-ne555:        {kind: datasheet, datasheet: ne555}
+  ds-tlhg540:      {kind: datasheet, datasheet: tlhg540}
+  ds-bpw34:        {kind: datasheet, datasheet: bpw34}
+  ds-bpw77n:       {kind: datasheet, datasheet: bpw77n}
+  ds-tsop382:      {kind: datasheet, datasheet: tsop382}
+  ds-1n4148:       {kind: datasheet, datasheet: 1n4148}
+  ds-1n5817:       {kind: datasheet, datasheet: 1n5817}
+  ds-1n4001:       {kind: datasheet, datasheet: 1n4001}
+  ds-1n4733a:      {kind: datasheet, datasheet: 1n4733a}
+  # The questions of semiconductors/try and chips/try. The figures given here are the makers' (course/datasheets.yml):
+  # the 2N3904's least gain at 10 mA (ds-2n3904 hfe, 100); the ATmega328P's high level (0.6 of its supply) and its
+  # pull-up (20 kΩ to 50 kΩ), on a supply of 5 V, the Uno's from USB (an illustration: the reader reads their own).
+  q-base:          {kind: base_current, ic: 0.01, hfe: 100}
+  q-vih:           {kind: logic_level, supply: 5.0, share: 0.6}
+  q-pullup:        {kind: pullup_current, supply: 5.0, r_min: 2.0e+4, r_max: 5.0e+4}
+  ds-packages:     {kind: datasheet, datasheet: packages}
+  # semiconductors/bipolar: the senior's switch. vbe is the low end of the 2N3904's VBE(sat), 0.65 V (ds-2n3904 vbe_sat).
+  bjt-switch:      {kind: bjt_switch, parts: {V: bt-9v, Q: q-npn, A: r-10k, B: r-1k, D: led-red}, vbe: 0.65}
+  # semiconductors/fet: the senior's switch. rds_on is the 2N7000's maximum with 10 V on the gate, and igss its gate
+  # leakage at most at 15 V (ds-2n7000 rds_on, igss).
+  fet-switch:      {kind: fet_switch, parts: {V: bt-9v, A: r-1k, G: r-100k, D: led-red}, rds_on: 5.0, igss: 1.0e-7, igss_volts: 15}
+  # power/regulator: the 78L05 from the battery; vo is the sheet's typical output, iq its typical bias current, rthja
+  # its TO-92 figure (ds-mc78l05a vo, iib, rthja).
+  regulator-loop:  {kind: regulator_loop, parts: {V: bt-9v, L: r-4k7, H: r-220}, vo: 5.0, iq: 3.8e-3, rthja: 200}
+  # power/rails and power/regulator: an LED loop on a 5 V supply (the Arduino board's 5V pin, nominal).
+  led-5v:          {kind: led_loop, parts: {D: led-red, R: r-220}, volts: 5.0}
+  ds-mc78l05a:     {kind: datasheet, datasheet: mc78l05a}
+  ds-ua78l:        {kind: datasheet, datasheet: ua78l}
+  # switching/transistor-switch: the coil switched by the 2N7000 from the 555 of practice/timer-astable (its timing
+  # parts A, B, C). rds_on: ds-2n7000 at 10 V on the gate, at most; vf: ds-1n5817 vf_01 at 0.1 A, at most; rating:
+  # the kit's resistors are a quarter watt (parts.yml).
+  coil-switch:     {kind: coil_switch, parts: {V: bt-9v, R: r-1k, L: l-1m, A: r-10k, B: r-47k, C: c-10n}, rds_on: 5.0, vf: 0.32, rating: 0.25}
+  # practice/rc-highpass: what flows through the output, per volt of the generator's level (no data gives it), over R1.
+  gen-r1:          {kind: ohm, parts: {R: r-1k}, given: {V: 1.0}}
+  # switching/comparator on the 78L05's 5 V (ds-mc78l05a vo typical): the output's swing from ds-lm358 vout_high_max
+  # (1.5 V below V+) and vout_low_max (20 mV); the input range from vcm_rec (V+ less 2 V).
+  comparator-levels: {kind: comparator_levels, parts: {S: r-10k, P: rv-10k, T: r-10k, U: r-10k, W: r-10k, F: r-100k}, supply: 5.0, drop_max: 1.5, vol_max: 0.02, vcm_drop: 2.0}
+  # power/charging: a kit resistor on a 5 V supply (a USB power bank's printed output, nominal).
+  load-220:        {kind: ohm, parts: {R: r-220}, given: {V: 5.0}}
+  # switching/amplifier: the gain the two resistors set, with the band of their 1 % tolerance (parts.yml's pack note).
+  amp-gain:        {kind: gain_ratio, parts: {A: r-4k7, B: r-1k}, tolerance: 0.01}
+  # power/switching: the 555's output as the switch, the coil and R to the common, the 1N5817 as the catch diode.
+  # drop: the output's high level below the supply, 1.7 V typical at 100 mA (ds-ne555 voh_5v, voh_15v), the most it
+  # can be at the loop's smaller current; the 555's timing parts of practice/timer-astable for the duty.
+  coil-step:       {kind: coil_step, parts: {V: bt-9v, L: l-1m, R: r-1k, A: r-10k, B: r-47k, C: c-10n}, drop: 1.7, rating: 0.25}
+  # switching/opamp: practice/opamp's stage. gbw, gbw_b: parts.yml u-opamp (typical); aol_min: ds-lm358 aol (25 V/mV
+  # at least); sr: ds-lm358 sr (0.3 V/µs typical); ch1_pp: practice/opamp's input height; tol: the kit's 1 % resistors.
+  # f_high: a sine the ZT-703S makes in both its profiles (generator/waveforms: 344 kHz, and 223.2 kHz in 200/100)
+  # and the ZT-706S makes at the low amplitude used (generator/level-module).
+  feedback:        {kind: feedback, parts: {A: r-10k, B: r-100k}, gbw: 7.0e+5, gbw_b: 1.2e+6, aol_min: 25000, sr: 3.0e+5, ch1_pp: 0.05, f_high: 2.0e+5, tol: 0.01}
+  # switching/attenuator: a 1 MΩ over 100 kΩ divider across the battery.
+  attenuator-divider: {kind: divider_out, parts: {V: bt-9v, T: r-1m, B: r-100k}}
+  # switching/attenuator: probe_x10 is the probe's input resistance at X10 (its leaflet: board.probe.input_resistance,
+  # "1 MΩ / 10 MΩ"); scope_in the oscilloscope's input resistance (the maker's manual: board.manual.scope_impedance).
+  probe-split:     {kind: probe_split, probe_x10: 1.0e+7, scope_in: 1.0e+6}
+  # time/timer: practice/timer-astable's parts by the sheet's equations; the resistors 1 %, the 10 nF ceramic 20 %.
+  timer-spread:    {kind: astable_spread, parts: {A: r-10k, B: r-47k, C: c-10n}, tol_r: 0.01, tol_c: 0.2}
+  # time/rc-clock: practice/relaxation's oscillator, with the same tolerances.
+  rc-clock:        {kind: rc_clock, parts: {BT1: bt-9v, U1: u-opamp, R1: r-100k, R2: r-100k, R3: r-100k, R4: r-100k, C1: c-10n}, tol_r: 0.01, tol_c: 0.2}
+  # time/counting: the firmware's gate window (counter_window.hpp: 20 ms to 200 ms, aimed at 2000 edges) for a 1 kHz
+  # signal; and reciprocal counting at the default run mode's 200 MHz clock (run_mode.hpp, instrument_preferences.hpp)
+  # over a 250 ms window, for a 500 Hz signal (read by course writer 1).
+  # A clean reading is the first and the last of the five windows of a cycle, added as one (the senior's reading of
+  # pulse_counters.cpp): two windows.
+  gate-count:      {kind: gate_count, frequency: 1000, minimum: {fw: gate_min}, maximum: {fw: gate_max}, target: {fw: gate_target}, windows: 2}
+  # The timer's clock (the default run mode) and the timed window, read from the firmware (course/firmware.yml).
+  reciprocal:      {kind: reciprocal, clock: {fw: run_mode_0}, window: {fw: window}, signal: 500}
+  # Every limit of course/firmware.yml as a section prints it: {{ ex("firmware").enter_hz }}.
+  firmware:        {kind: firmware}
+  # time/oscillator: the ATmega328P's own RC oscillator, ±10 % as it leaves the factory (ds-atmega328p rc_factory),
+  # and the square wave the sketch clock_toggle sets, with what 1, 100 and 1000 ppm of it are.
+  rc-factory:      {kind: ppm, frequency: 8.0e+6, ppm: 100000}
+  clock-scale:     {kind: ppm_scale, sketch: clock_toggle, name: OUT_HZ, nominal: CLOCK_HZ, pin: D9}
+  ds-stm32h7b0:    {kind: datasheet, datasheet: stm32h7b0}
+  ds-uno-r3:       {kind: datasheet, datasheet: uno_r3}
+  ds-nano:         {kind: datasheet, datasheet: nano}
+  ds-crystal-16:   {kind: datasheet, datasheet: crystal16}
+  ds-resonator-16: {kind: datasheet, datasheet: resonator16}
+  # parts/fuse, second pass: the series of the instrument's two fuses (Reomax BFC), the series' figures, not a print on
+  # our caps; the sheet has no 600 mA row.
+  ds-reomax-bfc:   {kind: datasheet, datasheet: reomax_bfc}
+  # time/oscillator: a 16 MHz ceramic resonator's ±0.5 % (ds-resonator-16 tolerance) in ppm and hertz.
+  resonator-ppm:   {kind: ppm, frequency: 1.6e+7, ppm: 5000}
+  # power/try: the 1N5817's reverse current at most (ds-1n5817 ir_25, 1.0 mA) through the kit's 1 kΩ: the bound on the
+  # resistor's reading with the battery reversed.
+  q-leak:          {kind: ir_drop, parts: {R: r-1k}, current: 1.0e-3}

@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (pot); tools/circuits.py (pot_facts); book: The Art of Electronics, third edition, section 1.2.3 (read for the citation; nothing is copied); this manual: dmm-functions/dc-voltage, dmm-tools/ranges, dmm-tools/hold, dmm-tools/relative, dmm-tools/statistics, dmm-tools/analog, scope-controls/roll, practice/building !#}
+{#! sources: circuits/circuits.yml (pot); tools/circuits.py (pot_facts); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: dmm-functions/dc-voltage, dmm-tools/ranges, dmm-tools/hold, dmm-tools/relative, dmm-tools/statistics, dmm-tools/analog, scope-controls/roll, practice/building !#}
 {% set c = circuits["pot"].facts %}
 A potentiometer is a resistor with a knob. Turning the knob moves a contact along the resistor, so the voltage at
 the middle leg changes smoothly between the two ends. It is a voltage divider that you can turn.
@@ -12,11 +12,11 @@ here never quite reaches the battery's voltage.
 
 {{ bom("pot") }}
 
-You also need the multimeter and its two test leads. The oscilloscope's probes are used for the last measurement.
+You also need the multimeter and its two test leads, and two clip leads from {{ ref("bench/kit", "What to buy") }}. {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held. The oscilloscope's probes are used for the last measurement.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}.
 
 1. Push **RV1** into the breadboard, with each of its three legs in a different row. The middle leg is the wiper: the
    arrow in the drawing points to it. Either outer leg can be the top, the one that **R1** joins. The other outer leg
@@ -26,12 +26,12 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 
 ### Measure it
 
-1. Set the multimeter to DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }} and
+1. With both leads lifted, set the multimeter to DC volts, as in {{ ref("dmm-first/battery#check", "Measure a battery") }} and
    {{ ref("dmm-functions/dc-voltage", "DC voltage") }}. Plug the black lead into
    COM and the red lead into VΩHz. The top left reads {{ says("DC") }}, the unit is {{ says("V") }}, and the hint reads
    {{ says("COM+V") }}; if not, move the red lead to the V jack and press {{ key("F1") }} until all three are right. The meter chooses its range by itself, as in
    {{ ref("dmm-tools/ranges", "Auto and manual range") }}.
-2. Touch the red lead to the middle leg and the black lead to the bottom row. Turn the knob fully one way. The reading
+2. Clip the black lead on the bottom row, then the red lead on the middle leg's row. The clip leads stay on the jumper wires for the rest of this section, so both hands are free for the knob and the buttons. Turn the knob fully one way. The reading
    is near zero at one end of the travel and near {{ c.top }} at the other. Which end is which depends on the outer
    leg you chose as the top.
 3. Turn the knob fully to the other end. R1 takes its share of the battery's voltage, and {{ c.current }} flows
@@ -69,19 +69,19 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 
 ### When it goes wrong
 
-- **The reading never changes.** The red lead is on an outer leg. Disconnect the battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then move the
+- **The reading never changes.** The red lead is on an outer leg. Disconnect the battery first, as in {{ ref("bench/safe", "Stay safe while you build") }}, then move the
   red lead to the middle leg: only the middle leg moves with the knob.
 - **The reading is negative.** The battery's wires or the meter's leads are the wrong way round. Disconnect the battery
-  first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then swap them.
+  first, as in {{ ref("bench/safe", "Stay safe while you build") }}, then swap them.
 - **The reading jumps as you turn the knob.** The legs of the potentiometer are loose in the breadboard. Disconnect the
-  battery first, as in {{ ref("practice/building#safe", "Stay safe while you build") }}, then press each leg firmly into its row.
+  battery first, as in {{ ref("bench/safe", "Stay safe while you build") }}, then press each leg firmly into its row.
 - **The top reading is less than the battery's voltage.** That is expected. R1 is in series with the potentiometer, so
   the figure above is the most the reading can reach.
 
 ::: {.callout .try}
 Disconnect the battery. With both leads lifted, select DC volts (the top left reads {{ says("DC") }}, the unit {{ says("V") }}, the
 hint {{ says("COM+V") }}) and check that the points you will touch read close to 0 V, as in
-{{ ref("practice/building#safe", "Stay safe while you build") }}. Then replace **R1** with a larger resistor from the resistor pack in
+{{ ref("bench/safe", "Stay safe while you build") }}. Then replace **R1** with a larger resistor from the resistor pack in
 the shopping list, and connect the battery last. Predict the top reading before you measure it. It falls, because R1 takes more of the battery's voltage.
 :::
 

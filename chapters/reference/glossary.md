@@ -6,6 +6,9 @@ Every term this manual explains in a box, in alphabetical order. Each term links
 :   A size code printed on a cylindrical cell. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
 {% endif %}
 
+Absolute maximum
+:   The highest figure a maker gives for a part, beyond which the part may be damaged. It is not a range to work in. {{ ref("chips/inside", "What is inside a chip") }}
+
 AC
 :   Short for alternating current: a current that changes direction many times a second, like the mains. An AC voltage changes its polarity in the same way. {{ ref("dmm-first/battery", "Measure a battery") }}
 
@@ -26,18 +29,26 @@ Accuracy
 acknowledge
 :   A reply that says a message was received. Without it, the sender cannot tell whether it arrived. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+Across
+:   Between two points, with the meter's leads on them. Across a part means across its two ends. {{ ref("electricity/series-parallel", "Series and parallel") }}
+
 ADC
 :   The analog-to-digital converter: the part of the instrument that turns a voltage into a number. Each converter takes its own samples, and interleave merges them. {{ ref("settings/device/performance/interleave-ch1", "Interleave CH1") }}
 
 ADC code
 :   One step of the converter's number scale. The converter turns the voltage into a number, and the number is counted in codes. {{ ref("settings/device/scope-calibration/gain/expected-span", "Expected span") }}
 
-{% if board.id == "zt706s" %}
+Ampere
+:   The unit of current, written A. One ampere is one coulomb of charge passing a point each second. {{ ref("electricity/current", "Charge and current") }}
 
 {% if board.inside is defined %}
 alternate function
 :   A second use of a processor pin, chosen by a setting. The same pin can carry a serial link, a timer or a converter's signal, instead of plain input or output. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
+Amplifier
+:   A circuit whose output is a bigger copy of its input, with the extra power taken from its supply. {{ ref("switching/amplifier", "What gain is") }}
+
+{% if board.id == "zt706s" %}
 Amplitude
 :   The height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen is the module's nominal figure.{% if board.observed is defined and board.observed.generator_sine is defined %} A 1 kHz sine from one ZT-706S, set to {{ board.observed.generator_sine.setting }}, read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on a second ZT-706S, with only that instrument's probe as the load: what one instrument showed, not a specification.{% endif %} {{ ref("generator/level-module", "Output level") }}
 {% endif %}
@@ -50,6 +61,12 @@ analog
 Anode
 :   The lead of a diode at the end without the stripe. The name stays with the lead whichever way the diode is connected. Current flows through the diode from the anode to the cathode, when the anode is the more positive. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
 
+Armature
+:   The movable iron part of a relay. The coil pulls it, and it moves the contacts. {{ ref("parts/relay", "The relay") }}
+
+Astable
+:   Said of a circuit that switches back and forth by itself, with no outside trigger, such as the 555's connection that runs freely. {{ ref("time/timer", "The 555 timer") }}
+
 Auto Setup
 :   The oscilloscope's one-press setting that fits the picture to the signal. {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}
 
@@ -57,6 +74,12 @@ Auto Setup
 backup domain
 :   The part of the processor that keeps running from a small backup supply when the main supply is off, so that it can keep a few values. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
+Base
+:   The leg of a bipolar transistor that a small current goes into to control a larger one between the collector and the emitter. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
+Battery
+:   Several cells joined to give more voltage or more current; a 9 V block is a battery. In everyday speech, a single cell too. {{ ref("parts/cell", "Cells and batteries") }}
+
 Baud
 :   The speed of a serial line: how many signal steps it sends per second. On a UART line each step is one bit. Each character also has a start bit and a stop bit, so a character takes more steps than its data bits. The usual values include 9600 and 115200. {{ ref("scope-decode/uart", "Serial (UART)") }}
 
@@ -69,6 +92,18 @@ BMP
 boot select
 :   The setting that tells the processor where to start on power-up: from its own program memory, or from the bootloader. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
+Bias
+:   The steady voltage at a transistor's input that holds it between fully on and fully off, so that a wave can swing both ways around it. {{ ref("switching/amplifier", "What gain is") }}
+
+Bipolar transistor
+:   A transistor of two junctions back to back with three legs, the base, the collector and the emitter. A small base current lets a larger collector current pass. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
+Block diagram
+:   A drawing of boxes and lines: each box is a group of parts that does one job, and each line is a signal that passes between them. {{ ref("chips/inside", "What is inside a chip") }}
+
+Bond wire
+:   A fine wire that joins a pad on a chip's die to a lead of its frame. {{ ref("chips/inside", "What is inside a chip") }}
+
 Bootloader
 :   A small program that runs first when you switch something on, and decides what runs next. {{ ref("install/recovery", "Step 1: install Recovery") }}
 
@@ -87,6 +122,21 @@ Button top
 :   An 18650 cell with a raised button on its plus end, like the one in our instrument. A flat top has no button and is shorter. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
 {% endif %}
 
+Buzzer
+:   A part that makes a tone from an electrical signal. An active buzzer has its own oscillator and needs a steady voltage; a passive one needs a signal that pulses or oscillates. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
+
+Capacitance
+:   How much charge a capacitor holds for each volt across it, measured in farads. {{ ref("parts/capacitor", "The capacitor") }}
+
+Capacitor
+:   A part that stores electric charge between two plates and gives it back. It passes a change and blocks a steady voltage. {{ ref("parts/capacitor", "The capacitor") }}
+
+Capacity
+:   How much charge a cell delivers before its voltage falls to a stated end voltage, measured in milliamp-hours (mAh) or amp-hours. It depends on the load. {{ ref("parts/cell", "Cells and batteries") }}
+
+Carrier (infrared)
+:   The frequency at which a remote control switches its infrared light on and off. A receiver listens for one carrier and ignores the rest. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
+
 Cathode
 :   The lead of a diode at the end with the stripe. The name stays with the lead whichever way the diode is connected. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
 
@@ -94,6 +144,12 @@ Cathode
 Cell
 :   One electrochemical unit that stores charge. A battery is one cell or several cells in a case. {{ ref("opening/cell", "Replace the cell") }}
 {% endif %}
+
+Ceramic resonator
+:   A part that sets a clock's frequency in the same circuit as a crystal, with a looser tolerance than a crystal's. {{ ref("time/crystal", "The crystal and the ceramic resonator") }}
+
+Charge
+:   A property of matter. Electrons carry negative charge, and atoms that lack electrons carry positive charge. Charges of one sign repel each other. {{ ref("electricity/current", "Charge and current") }}
 
 {% if board.inside is defined %}
 Charge voltage
@@ -116,6 +172,15 @@ chip select
 {% endif %}
 CMSIS-DAP
 :   The standard language that many debugging probes speak to a computer. OpenOCD can speak it. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
+Circuit drawing
+:   A drawing of how the parts of a circuit are joined, with a symbol for each part and a line for each wire; also called a schematic. It does not show where the parts sit. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
+Clipping
+:   The flattening of a wave's tops or bottoms where a circuit cannot follow it any further, such as an amplifier's output at its supply. {{ ref("switching/amplifier", "What gain is") }}
+
+Coil
+:   A length of wire wound into turns, which opposes a change in the current through it and stores energy in a magnetic field; also called an inductor. {{ ref("parts/coil", "The coil") }}
+
 Cold junction
 :   The place where the probe's wires meet the instrument's own terminals. That point is also a junction of two metals, and it has a temperature too. {{ ref("dmm-functions/temperature", "Temperature") }}
 
@@ -135,6 +200,35 @@ control word
 core clock
 :   The clock of the processor's main core. The other clocks are divided from it. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+Continuity
+:   A path of low resistance between two points. The meter beeps when the resistance between its tips is below a threshold, so a beep means a path, and silence means a break or a resistance too high to beep. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
+Collector
+:   The leg of a bipolar transistor that the larger current enters (for an NPN). {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
+Colour code
+:   The bands on a leaded resistor, each colour a digit, a multiplier or a tolerance. {{ ref("parts/resistor-codes", "Reading a resistor's value") }}
+
+Common point
+:   The point in a circuit that voltages are counted from, and the one the black lead stays on. It is also called ground or 0 V. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+
+Comparator
+:   A circuit that compares two voltages and says which is higher: its output is high on one side of the level and low on the other. {{ ref("switching/comparator", "Switching levels, and hysteresis") }}
+
+Conductor
+:   A material, usually metal, that lets current pass through it with little resistance. {{ ref("parts/wire", "Wire, cable and connectors") }}
+
+Connector
+:   A part that joins wires to a circuit or to another wire, and parts them again. {{ ref("parts/wire", "Wire, cable and connectors") }}
+
+Contact bounce
+:   The open and close of a switch's contacts several times when they are pressed or released, before they settle. {{ ref("parts/switch", "Switches and push buttons") }}
+
+Coulomb
+:   The unit of charge, written C. One coulomb is the charge that one ampere carries past a point in one second. {{ ref("electricity/current", "Charge and current") }}
+
+Counter
+:   A circuit, or a part of a chip, that counts edges. Counted over a known time, the edges give a frequency. {{ ref("time/counting", "Counting and dividing") }}
+
 CRC32
 :   A checksum: a short number computed from a file, so that a copy which differs from the original shows up. Recovery uses it to see that the file is complete. {{ ref("install/firmware", "Step 2: install the firmware") }}
 
@@ -148,6 +242,12 @@ Crystal
 :   A quartz part that vibrates at the frequency printed on it, and is used as a clock reference. Its marking gives the frequency. {{ ref("inside/parts", "What is on the board") }}
 {% endif %}
 
+Current
+:   Charge that moves. The current through a point is the charge that passes that point each second, written I. {{ ref("electricity/current", "Charge and current") }}
+
+Current divider
+:   Two resistors in parallel share a current in inverse proportion to their resistances: the smaller resistor takes the larger share. {{ ref("analysis/dividers", "The divider for voltage and for current") }}
+
 Cutoff
 :   On a low-pass filter, the point where the gain has fallen by 3 dB, also called the −3 dB point. Below it the filter passes most of the signal. {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}
 
@@ -160,6 +260,9 @@ DAC
 DAC code
 :   A step number for the digital-to-analog converter that makes the output. Code 0 is the lowest step and code 4095 the highest. {{ ref("generator/level-dac", "Output level") }}
 {% endif %}
+
+Data sheet
+:   The maker's document for a part. It gives the ratings and figures, each with the conditions it holds under and its page. {{ ref("chips/datasheet", "How a data sheet is read") }}
 
 dBFS
 :   A scale of strength measured downwards from the largest signal the instrument can record, which is 0. {{ ref("scope-measure/math-fft", "MATH and FFT") }}
@@ -176,8 +279,20 @@ DC coupling
 DC offset (DC component)
 :   The average voltage of a wave over one whole cycle, above or below 0 V: the steady part the wave rides on, and the part that AC coupling takes away. For a wave that has the same shape above and below its middle, such as a sine, it is halfway between the lowest and the highest point. For a pulse it is not. {{ ref("practice/pwm#average", "A voltage made from pulses") }}
 
+Decibel (dB)
+:   A way of writing a ratio of two voltages: twenty times the logarithm of the ratio. 0 dB means the two are the same size. {{ ref("switching/amplifier", "What gain is") }}
+
 Decompress
 :   Unpacking a compressed file so its original contents come back. {{ ref("files/captures", "Saving waveforms") }}
+
+Demodulator
+:   The part of an infrared receiver that takes the burst out of the carrier, so that the output follows the remote control's bursts. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
+
+Die
+:   The small square of silicon inside a chip's package, on which its parts are made. {{ ref("chips/inside", "What is inside a chip") }}
+
+Dielectric
+:   The insulator between the two plates of a capacitor. The kinds of capacitor, ceramic, film and electrolytic, are named after it. {{ ref("parts/capacitor", "The capacitor") }}
 
 Digits
 :   The units of the last digit the screen shows. On a reading of 12.345 V the last digit is thousandths of a volt. {{ ref("dmm-tools/hold", "The four HOLD modes") }}
@@ -217,11 +332,46 @@ exposed-pad package
 EXTI
 :   External interrupt: a lead set so that a change on it makes the processor stop what it is doing and run a short routine at once. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+Doping
+:   Adding a trace of another element to silicon, so that it carries current by electrons (n-type) or by holes (p-type). {{ ref("semiconductors/what", "What a semiconductor is") }}
+Diode
+:   A part that passes current in one direction only. Current goes in at its anode and out at its cathode. {{ ref("semiconductors/diode", "The diode") }}
+
+DIP
+:   A dual in-line package: a chip with two rows of leads, one along each long side, that fits a breadboard. The DIP-8 has eight leads. {{ ref("chips/pins", "How the leads of a chip are counted") }}, {{ ref("chips/packages", "Packages") }}
+
+Drain
+:   The leg of an N-channel field-effect transistor that the current enters, through the channel to the source. {{ ref("semiconductors/fet", "The field-effect transistor") }}
+
+Drop-out
+:   The least that a linear regulator's input must stay above its output for the output to be held. {{ ref("power/regulator", "The linear regulator") }}
+
+Duty
+:   The width of a pulse as a share of its period: width ÷ period. {{ ref("signals/pulses", "A pulse and its four numbers") }}
+
+E series
+:   The standard series of values in which resistors are made: E12 has twelve values in each power of ten, E24 has twenty-four, E96 ninety-six. {{ ref("parts/resistor-codes", "Reading a resistor's value") }}
+
+Earth
+:   The protective wire of a building's mains wiring. It is not the common point of a circuit. {{ ref("electricity/ground", "Ground, common and earth") }}
+
+Electrolytic
+:   A capacitor in a small can, with a stripe on its minus side and a longer plus leg, made for a large capacitance. It must be fitted the right way round. {{ ref("parts/capacitor", "The capacitor") }}
+
+Electron
+:   A particle that carries negative charge. In a metal wire the electrons carry the charge, and they move from minus to plus. {{ ref("electricity/current", "Charge and current") }}
+
+Emitter
+:   The leg of a bipolar transistor that the larger current leaves (for an NPN). {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
 Factory block
 :   The first 128 KiB of the processor's own memory. It holds the factory bootloader and this unit's calibration and settings. {{ ref("install/back-to-stock", "Going back to the factory firmware") }}
 
 Factory firmware
 :   The firmware the instrument came with. {{ ref("install/before", "Before you start") }}
+
+Fall time
+:   The time an edge takes to fall from nine tenths of the height back to a tenth of it. {{ ref("signals/pulses", "A pulse and its four numbers") }}
 
 FAT
 :   The kind of file system this instrument uses. {{ ref("install/empty-drive", "If the drive looks empty") }}
@@ -229,11 +379,17 @@ FAT
 FFT
 :   The calculation that finds the frequencies in a waveform. {{ ref("scope-measure/math-fft", "MATH and FFT") }}
 
+Field-effect transistor
+:   A transistor with an insulated gate: a voltage on the gate relative to the source makes a channel between the drain and the source conduct. {{ ref("semiconductors/fet", "The field-effect transistor") }}
+
 File system
 :   The bookkeeping on a drive that says which files are where. {{ ref("install/empty-drive", "If the drive looks empty") }}
 
 Firmware
 :   The program stored inside an instrument that makes it work. {{ ref("install/before", "Before you start") }}
+
+Flat cable
+:   Several wires side by side in one flat sheath. {{ ref("parts/wire", "Wire, cable and connectors") }}
 
 {% if board.inside is defined %}
 
@@ -245,6 +401,15 @@ Flat top
 
 Flux
 :   A substance that cleans metal and helps solder flow onto it. {{ ref("mods/wireless-wires", "What you need") }}
+Floating
+:   Said of an input that nothing drives or holds. It is neither high nor low, and its level can change from one moment to the next. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
+Forward current
+:   The current through a diode or an LED in the direction it lets pass. {{ ref("semiconductors/led", "The light-emitting diode") }}
+
+Forward voltage
+:   The voltage a diode needs across it in order to conduct, with the current passing the way the diode allows. {{ ref("semiconductors/diode", "The diode") }}
+
 FPS
 :   Frames per second: how many times the screen is redrawn each second. {{ ref("settings/display/top-bar-counter", "Top bar counter") }}
 
@@ -254,6 +419,9 @@ frame buffer
 {% endif %}
 Frequency
 :   How many complete waves happen in one second. It is one divided by the period. {{ ref("scope-first/what-it-shows", "What the grid means") }}
+
+Frequency divider
+:   A counter that gives one output edge for every so many input edges, so its output's frequency is the input's divided by that number. {{ ref("time/counting", "Counting and dividing") }}
 
 Fuse
 :   A part that melts and opens the path when too much current flows. {{ ref("safety/current-jacks", "The current jacks") }}
@@ -273,11 +441,20 @@ good instrument
 GPIO
 :   General-purpose input and output: a chip pin that the program switches on or off, or reads. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
 {% endif %}
+Gain (transistor)
+:   The ratio of a bipolar transistor's collector current to its base current. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
+Gate
+:   The control leg of a field-effect transistor. A voltage on it, measured from the source, opens or closes the channel between the drain and the source. {{ ref("semiconductors/fet", "The field-effect transistor") }} Also the control leg of a thyristor or a triac, where a small voltage or pulse switches the part on. {{ ref("semiconductors/older", "Older switching parts") }}
+
 Ground
 :   The point that voltages in a circuit are measured from. On this instrument it is the ground clip of each probe and the generator's ground terminal, all joined inside. It is not the same as earth, the protective wire of a building's mains wiring. {{ ref("safety/mains", "Mains electricity") }}
 
 Gzip
 :   The compression used for .GZ files. Most computers can unpack one with a standard tool. {{ ref("files/captures", "Saving waveforms") }}
+
+Henry
+:   The unit of inductance, written H. A coil of one henry has one volt across it when the current through it changes at one ampere each second. {{ ref("parts/coil", "The coil") }}
 
 Hexadecimal
 :   A way of writing a byte with two characters, from 00 to FF. 41 in hex stands for the letter A in the common ASCII code. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
@@ -291,6 +468,33 @@ HSE
 hysteresis
 :   A margin built into a comparison: the level must move past a second, different level before the output changes, so a value near the edge does not flicker. {{ ref("faults/power", "Power, start and charging") }}
 {% endif %}
+Hole
+:   A gap in silicon where an electron is missing. A neighbouring electron can step into it, so the hole moves the other way, as if it were a positive charge. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
+Hysteresis
+:   Two switching levels instead of one, one for a rising input and one for a falling one, so that noise near the level does not make the output chatter. {{ ref("switching/comparator", "Switching levels, and hysteresis") }}
+
+Impedance
+:   The opposition a part gives to a signal that changes, measured in ohms. A speaker's impedance is written in ohms. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
+
+Inductance
+:   How strongly a coil opposes a change in its current, measured in henries. {{ ref("parts/coil", "The coil") }}
+
+Inductor
+:   Another name for a coil. {{ ref("parts/coil", "The coil") }}
+
+Infrared receiver
+:   A module with a photodiode, an amplifier and a demodulator in one case. Its output is low while a burst of a remote control's carrier arrives, and high between bursts. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
+
+Inner resistance
+:   The resistance inside a source, which the current passes through whatever you connect to it. It is why a battery's voltage sags when it delivers a large current. {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
+
+Input
+:   A pin the chip reads. It takes almost no current, and it reads the voltage on it as high or low. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
+Insulator
+:   A material that does not let current pass. It keeps the current on its way in a wire. {{ ref("parts/wire", "Wire, cable and connectors") }}
+
 Isolated
 :   Two things are isolated when no current can pass directly between them. This instrument's measurement side and its USB side are not. {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}
 
@@ -313,8 +517,53 @@ latch pulse
 lead
 :   One of a chip's connections. A pin is the same thing. {{ ref("inside/blocks", "How the parts work together") }}
 {% endif %}
+Joint
+:   A dot in a circuit drawing where lines meet: the lines are joined there. Lines that cross with no dot are not joined. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
+Joule
+:   The unit of energy, written J. One joule is the energy of one watt used for one second. {{ ref("electricity/power", "Power in a resistor") }}
+
+Kirchhoff's first law
+:   The currents flowing into a joint add up to the currents flowing out of it. {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}
+
+Kirchhoff's second law
+:   Round any loop, the voltages add up to zero: the drops across the parts add up to the voltage of the source. {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}
+
+Latching
+:   Said of a relay that stays in its last position after its coil current stops. A set signal sets it and a reset signal resets it. {{ ref("parts/relay", "The relay") }}
+
+Lead
+:   A metal wire on a package or a part, which carries the signal to or from the part. {{ ref("chips/packages", "Packages") }}
+
+Lead 1
+:   The first lead of a chip, found from its mark. The other leads are numbered from it, anticlockwise seen from above. {{ ref("chips/pins", "How the leads of a chip are counted") }}
+
+Lead frame
+:   The metal strip inside a package that carries a chip's die and joins its bond wires to the leads. {{ ref("chips/inside", "What is inside a chip") }}
+
+LED
+:   A light-emitting diode: a diode that gives light when current passes through it in its forward direction. {{ ref("semiconductors/led", "The light-emitting diode") }}
+
+Linear
+:   A taper in which the wiper's resistance changes in step with the turn of the knob. The kit's potentiometer is linear. {{ ref("parts/potentiometer", "The potentiometer") }}
+
+Linear regulator
+:   A part that holds its output at one voltage by dropping the difference between its input and its output across itself, as heat. {{ ref("power/regulator", "The linear regulator") }}
+
+Lithium-ion
+:   The chemistry of the rechargeable cell in the instrument and of most rechargeable cells in portable equipment, with a nominal voltage of 3.6 V or 3.7 V. It must be charged to the voltage its maker states. {{ ref("parts/cell", "Cells and batteries") }}
+
 Live
 :   A point that has a voltage on it, measured from ground. {{ ref("safety/mains", "Mains electricity") }}
+
+Load
+:   Anything connected to two points that takes current from them: a resistor, a circuit, a meter. {{ ref("analysis/thevenin", "One source and one resistance in place of a network") }}
+
+Logarithmic
+:   A taper in which the resistance changes unevenly with the turn, as a volume control needs. {{ ref("parts/potentiometer", "The potentiometer") }}
+
+mAh
+:   Milliamp-hour: the charge a current of one milliamp carries in one hour. The unit of a cell's capacity. {{ ref("parts/cell", "Cells and batteries") }}
 
 {% if board.inside is defined %}
 {% if board.inside is defined %}
@@ -334,8 +583,23 @@ Marking
 MiB
 :   A mebibyte: 1024 × 1024 bytes. Memory sizes are given in MiB. {{ ref("mods/flash", "A larger storage chip") }}
 {% endif %}
+Micro
+:   The prefix µ, a millionth: 1 µF is a millionth of a farad. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
+
+Microphone
+:   A part that turns sound into a small voltage. The electret kind needs a small supply. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
+
 Milli
 :   One thousandth: 1 V is 1000 mV, and 0.1234 V is 123.4 mV. {{ ref("dmm-functions/millivolts", "Millivolts") }}
+
+Momentary
+:   Said of a switch that returns to its open position when it is released. {{ ref("parts/switch", "Switches and push buttons") }}
+
+Monostable
+:   Said of a circuit that gives one pulse of a set length each time it is triggered, and then waits; also called a one-shot. {{ ref("time/timer", "The 555 timer") }}
+
+MOSFET
+:   The common kind of field-effect transistor, with an insulating oxide layer under its gate. {{ ref("semiconductors/fet", "The field-effect transistor") }}
 
 MS/s
 :   Millions of samples per second. {{ ref("scope-controls/performance", "Performance profiles") }}
@@ -352,6 +616,39 @@ NOR flash
 
 NRST
 :   The processor's reset lead. A low level on it restarts the processor. {{ ref("mods/wireless-programmer", "The module's other wires") }}
+N-channel
+:   Said of a field-effect transistor whose channel carries current by electrons; it conducts when its gate is more positive than its source, above its threshold. {{ ref("semiconductors/fet", "The field-effect transistor") }}
+
+n-type
+:   Silicon doped to carry current by spare electrons. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
+Nano
+:   The prefix n, 10⁻⁹, a thousandth of a micro: 1000 nF is 1 µF. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
+
+Network
+:   Several resistors in one body, with four terminals on each long side on our board. {{ ref("parts/resistor", "The resistor") }}
+
+Node
+:   A point of a circuit, with everything joined to it by wire. It carries one voltage. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
+Noise
+:   The part of a signal that nobody put there: the small, random wobble that every measurement carries. {{ ref("signals/noise", "Where noise comes from") }}
+
+Nominal voltage
+:   The voltage a maker names a cell by, such as 1.5 V for an alkaline cell. The real voltage moves with charge and load. {{ ref("parts/cell", "Cells and batteries") }}
+
+Normally closed
+:   Said of contacts that are closed when the coil of a relay is off. {{ ref("parts/relay", "The relay") }}
+
+Normally open
+:   Said of contacts that are open when the coil of a relay is off. {{ ref("parts/relay", "The relay") }}
+
+Notch
+:   A cut in one end of a chip's package, which marks the end where lead 1 is. {{ ref("chips/pins", "How the leads of a chip are counted") }}
+
+NPN
+:   A bipolar transistor that turns on when its base is more positive than its emitter. The mirror kind is PNP. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
 Null
 :   The point where a value is zero. {{ ref("dmm-tools/analog", "The analog dial") }}
 
@@ -363,8 +660,29 @@ Offset
 Ohm
 :   The unit of resistance, written Ω (the Greek letter omega). {{ ref("dmm-first/resistor", "Measure a resistor") }}
 
+Ohm's law
+:   For a resistor, the voltage across it is the current through it times its resistance: V = I × R, which also reads I = V ÷ R and R = V ÷ I. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
+
 Open
-:   A break: no path for the current to follow. {{ ref("dmm-first/continuity", "Find a broken wire") }}
+:   A break: no path for the current to follow. An open circuit is a circuit with a break in it. {{ ref("dmm-first/continuity", "Find a broken wire") }} {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
+
+Open-drain
+:   An output that can only pull its pin down to ground. A pull-up resistor raises the pin when the output lets go. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
+Oscillator
+:   A circuit that keeps itself ringing at a frequency. A chip's clock is one, and a crystal often sets its frequency. {{ ref("parts/crystal", "The crystal") }}
+
+Output
+:   A pin the chip sets and drives, high or low. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
+p-n junction
+:   The place where p-type silicon meets n-type in one crystal. It passes current from p to n once its forward voltage is reached, and almost none the other way. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
+p-type
+:   Silicon doped to carry current by holes. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
+Package
+:   The case a chip or a part comes in, with its leads. Its leads and their pitch decide how it is put on a board. {{ ref("chips/inside", "What is inside a chip") }}, {{ ref("chips/packages", "Packages") }}
 
 {% if board.inside is defined %}
 
@@ -378,6 +696,12 @@ Pad
 
 Panel
 :   The menu that opens with a short press of {{ key("MENU") }} on a screen. Settings is the menu for the whole instrument, and you open it by holding {{ key("MENU") }} on the oscilloscope, the multimeter or the generator screen. {{ ref("tour/panels", "How every menu works") }}
+
+Parallel
+:   Two parts that join the same two points, so that each has the same voltage across it. {{ ref("electricity/series-parallel", "Series and parallel") }}
+
+Parts per million (ppm)
+:   A share of a million, used for how far a frequency may be off: 1 ppm of 1 MHz is 1 Hz. {{ ref("time/crystal", "The crystal and the ceramic resonator") }}
 
 Peak
 :   The highest value in a run of values. {{ ref("dmm-tools/analog", "The analog dial") }}
@@ -404,8 +728,49 @@ Pin
 Plated hole
 :   A hole in a board whose wall is coated with metal, so that copper on one side connects to copper on the other. {{ ref("mods/wireless-holes", "Where they are") }}
 {% endif %}
+Polarity
+:   The direction of a difference: which of two points is the higher. Reverse the leads of a voltage reading and the size stays the same while the sign changes. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+Phase-locked loop (PLL)
+:   A circuit that makes a clock at a set multiple of a steady input's frequency, such as a crystal's. The clock is off by the same share as its input. {{ ref("time/oscillator", "A clock from a crystal") }}
+
+Photodiode
+:   A diode whose junction is open to light, so that the light gives it a current which rises with the light. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
+
+Phototransistor
+:   A transistor with a light-sensitive junction, which gives a collector current set by the light. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
+
+Pico
+:   The prefix p, 10⁻¹², a millionth of a millionth: 1 pF is a millionth of a millionth of a farad. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
+
+Piezo
+:   Short for piezoelectric: a material that bends when a voltage is applied, and makes a voltage when it is bent. A piezo buzzer uses that bending. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
+
+Pitch
+:   The distance from one lead of a package to the next. {{ ref("chips/packages", "Packages") }}
+
 PNG
 :   A picture format that keeps every pixel exactly, so a screenshot is never blurred by saving. {{ ref("files/screenshots", "Screenshots") }}
+
+PNP
+:   A bipolar transistor whose emitter is its most positive leg, and whose base current leaves the base. The mirror kind is NPN. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
+Polarised
+:   Having a plus side and a minus side that matter: a polarised part works only one way round. {{ ref("parts/capacitor", "The capacitor") }}
+
+Pole
+:   One separate circuit that a switch opens and closes. {{ ref("parts/switch", "Switches and push buttons") }}
+
+Potentiometer
+:   A resistor with a third terminal, the wiper, that slides along the resistor as the knob turns. {{ ref("parts/potentiometer", "The potentiometer") }}
+
+Power
+:   How fast energy is used, or turned into another form, written P. Its unit is the watt. {{ ref("electricity/power", "Power in a resistor") }}
+
+Power of ten
+:   A ten multiplied by itself a number of times: 10³ is a thousand. A negative power divides instead: 10⁻³ is one over 10³, a thousandth. Each prefix names one power of ten. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
+
+Power rating
+:   The most heat, in watts, that a resistor can take without harm. The kit's resistors are rated for a quarter watt. {{ ref("parts/resistor", "The resistor") }}
 
 ppm
 :   Parts per million: 1 ppm of 1 MHz is 1 Hz. {{ ref("scope-measure/counter", "The frequency counter") }}
@@ -436,8 +801,32 @@ pull-up
 push-pull
 :   An output that drives its pin both high and low, rather than only pulling it low. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
+Pull-down resistor
+:   A resistor from a pin to ground, which holds the pin low when nothing drives it. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
+Pull-up resistor
+:   A resistor from a pin to the supply, which holds the pin high when nothing drives it. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
+Pulse
+:   A voltage that steps up, stays up for a time, and steps down again. {{ ref("signals/pulses", "A pulse and its four numbers") }}
+
+Pulse train
+:   A run of pulses at a steady rate. {{ ref("signals/pulses", "A pulse and its four numbers") }}
+
+Pulse width
+:   The time a pulse stays high. {{ ref("signals/pulses", "A pulse and its four numbers") }}
+
+Push button
+:   A switch that is closed while it is pressed and opens when released: a momentary switch. {{ ref("parts/switch", "Switches and push buttons") }}
+
+Push-pull
+:   An output with a switch to the supply and a switch to ground, closing one at a time, so it pulls its pin up and pulls it down. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+
 PWM
 :   Pulse-width modulation: a train of pulses whose on-time is set by a number. Filtered, it gives a steady voltage. Here the offsets and the backlight are set this way. {{ ref("settings/device/scope-calibration/hardware-zero-pwm", "Hardware zero (PWM)") }}
+
+Quartz
+:   A mineral that is piezoelectric: it bends when a voltage is applied, and makes a voltage when it is bent. A slice of it rings at a frequency set by its size. {{ ref("parts/crystal", "The crystal") }}
 
 {% if board.inside is defined %}
 Quick acting
@@ -446,6 +835,12 @@ Quick acting
 
 Readout protection
 :   A setting kept in the processor that decides what a programmer may read or change in its memory. At level 0 (RDP0) nothing is restricted. At level 1 (RDP1) the processor restricts it. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
+Rail
+:   A point held at one voltage, with every part that needs that voltage joined to it; on a breadboard, one of the long rows along the edge. {{ ref("power/rails", "A supply rail") }}
+
+Recommended operating range
+:   The supply and the other figures within which a maker states that a part works as its data sheet describes. {{ ref("chips/inside", "What is inside a chip") }}
+
 Record
 :   One capture: the block of samples the instrument took in one go. The picture on the screen is a record drawn as a wave. {{ ref("scope-first/run-stop", "Freeze and look") }}
 
@@ -461,8 +856,17 @@ regulation voltage
 regulator
 :   A circuit that holds an output voltage at a set level while the input or the load changes. {{ ref("mods/wireless-supply", "Check the reading a second way") }}
 {% endif %}
+Rectifier
+:   A diode made to pass current one way, for turning alternating current into direct current. {{ ref("semiconductors/diode-kinds", "Kinds of diode") }}
+
+Reference voltage
+:   A voltage inside a regulator that does not move, which the output is compared with. {{ ref("power/regulator", "The linear regulator") }}
+
 REL
 :   Short for relative: the reading on the screen becomes the zero point, and the meter then shows how each new reading differs from it. Press {{ key("REL") }} again to clear it. {{ ref("tour/keys", "The keys") }}
+
+Relay
+:   A switch worked by an electromagnet: a small current in a coil opens or closes separate contacts. {{ ref("parts/relay", "The relay") }}
 
 Repetition frequency
 :   The sample rate of the generator divided by the number of points: the shape repeats that many times a second. {{ ref("generator/awg", "Your own waveforms") }}
@@ -476,6 +880,18 @@ reset
 RGB565
 :   A way of storing one pixel's colour in 16 bits: five for red, six for green and five for blue. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+Resistance
+:   How hard a path makes it for current to flow, measured in ohms. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
+
+Resistor
+:   A part that makes it harder for current to pass, with a resistance in ohms. {{ ref("parts/resistor", "The resistor") }}
+
+Reverse voltage
+:   The voltage across a diode the other way round, when it should pass no current. Each diode has a highest reverse voltage on its maker's sheet. {{ ref("semiconductors/diode", "The diode") }}
+
+Rise time
+:   The time an edge takes to climb from a tenth of the height to nine tenths. {{ ref("signals/pulses", "A pulse and its four numbers") }}
+
 RMS
 :   Root mean square. For a steady DC voltage it is the size of the voltage, without its sign. For an AC voltage it is the steady voltage that heats the same resistor just as much. {{ ref("dmm-functions/ac-voltage", "AC voltage") }}
 
@@ -491,6 +907,12 @@ Sample rate
 
 Sample rate (generator)
 :   How many points of the waveform the generator moves through each second. {{ ref("generator/awg", "Your own waveforms") }}
+
+Saturation
+:   The point at which a coil's core can hold no more magnetic field, so that the coil's inductance falls away. {{ ref("parts/coil", "The coil") }}
+
+Schottky diode
+:   A diode with a low forward voltage at a given current, such as the kit's 1N5817. {{ ref("semiconductors/diode-kinds", "Kinds of diode") }}
 
 SCPI
 :   The command language that a computer uses to send commands to the instrument over USB. {{ ref("computer/remote", "Remote control") }}
@@ -508,6 +930,9 @@ serial link
 Serial port
 :   The name a computer gives to a USB link that sends data one bit after another. On Linux a name such as /dev/ttyACM0, on Windows COM3. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
 {% endif %}
+Semiconductor
+:   A material that carries less current than a conductor and more than an insulator, and whose current can be controlled. Silicon is the one in diodes, transistors and chips. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
 Series
 :   Measuring in series means the meter sits in the path of the current, like a link added to a chain. {{ ref("safety/current-jacks", "The current jacks") }}
 
@@ -528,7 +953,19 @@ shift clock
 :   The clock line of a serial bus. It sets the moment at which each bit is moved. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
 Short
-:   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }}
+:   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }} {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
+
+SOIC
+:   A surface-mounted package with two rows of leads. SOIC-8 has eight leads. {{ ref("chips/packages", "Packages") }}
+
+SOT-23
+:   A small surface-mounted package with three leads. {{ ref("chips/packages", "Packages") }}
+
+Source (transistor)
+:   The leg of an N-channel field-effect transistor that the current leaves; the gate voltage is measured from it. {{ ref("semiconductors/fet", "The field-effect transistor") }}
+
+Speaker
+:   A part that turns a signal into sound by moving a cone in the field of a magnet. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
 
 {% if board.inside is defined %}
 
@@ -577,14 +1014,89 @@ timer
 Track
 :   A thin strip of copper on a board, which carries a signal or a current from one point to another. {{ ref("mods/wireless-holes", "Where they are") }}
 {% endif %}
+Step-down converter
+:   A switching converter whose output is lower than its input: the switch joins the supply to the coil, and a diode carries the coil's current on when the switch opens. {{ ref("power/switching", "The switching converter") }}
+
+Step-up converter
+:   A switching converter whose output is higher than its input: the switch joins the coil to the common, and when it opens the coil's voltage adds to the supply's. {{ ref("power/switching", "The switching converter") }}
+
+Stranded
+:   Said of a wire made of many fine strands twisted together, which bends more easily than a solid one. {{ ref("parts/wire", "Wire, cable and connectors") }}
+
+Suppressor diode
+:   A diode made to clamp a short, large voltage spike. {{ ref("semiconductors/diode-kinds", "Kinds of diode") }}
+
+Surface-mounted
+:   Soldered to the surface of a board, with no hole for its leads. {{ ref("chips/packages", "Packages") }}
+
+Switch
+:   A part that opens and closes a path for current by hand. {{ ref("parts/switch", "Switches and push buttons") }}
+
+Switching converter
+:   A supply that moves energy in pulses through a coil, switched on and off, instead of burning the difference as heat. {{ ref("power/switching", "The switching converter") }}
+
+Symbol
+:   The short picture of a part that every circuit drawing shares. It shows the kind of part, not its size or make. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
+Threshold voltage
+:   The gate voltage, measured from the source, at which a field-effect transistor starts to conduct. {{ ref("semiconductors/fet", "The field-effect transistor") }}
+
+Through-hole
+:   Leads that go through holes in the board and are soldered on the other side. {{ ref("chips/packages", "Packages") }}
+
+Throw
+:   One position that a pole of a switch can connect to. {{ ref("parts/switch", "Switches and push buttons") }}
+
+Thyristor
+:   A switch for current with a gate. A short pulse on the gate turns it on, and it stays on until the current through it falls almost to nothing. {{ ref("semiconductors/older", "Older switching parts") }}
+
+Thévenin equivalent
+:   The one voltage source and one resistance in series that a network of sources and resistors behaves as, seen from two points. {{ ref("analysis/thevenin", "One source and one resistance in place of a network") }}
+
+Time constant
+:   The resistance times the capacitance, τ = R × C, in seconds. A capacitor charged or emptied through that resistor covers about 63 % of the way in one time constant, and is full or empty for practical purposes after five. {{ ref("parts/capacitor-time", "A capacitor and time") }}
+
+Time delay
+:   A fuse that tolerates a short surge, such as a motor starting, before it opens. Catalogues mark its speed T. {{ ref("parts/fuse", "The fuse") }}
+
+Timer
+:   A chip, or a part of a chip, that marks moments in time: from a resistor and a capacitor, as the 555 does, or by counting a clock. {{ ref("time/timer", "The 555 timer") }}
+
+TO-92
+:   A three-leg package for small transistors and sensors. {{ ref("chips/packages", "Packages") }}
+
+Tolerance
+:   The allowed distance of a part from its marked value, written as a percentage. A reading inside the band that the tolerance gives is within tolerance. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
+
+Tolerance letter
+:   A letter printed after a capacitor's value to give its tolerance: J is ±5 %, K is ±10 % and M is ±20 %. {{ ref("parts/capacitor-codes", "Reading a capacitor's value") }}
+
+TQFP
+:   A thin square package, surface-mounted, with leads on all four sides. {{ ref("chips/packages", "Packages") }}
+
+Transformer
+:   Two windings on one core, which pass an alternating voltage from one to the other in the ratio of their turns, and pass no steady voltage. {{ ref("parts/transformer", "The transformer") }}
+
 Trend
 :   Direction over time. A trend chart is a picture of how a value has moved, so a slow drop or a sudden step shows at a glance. {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}
+
+Triac
+:   A switch for alternating current in both directions, with a gate. {{ ref("semiconductors/older", "Older switching parts") }}
 
 Trigger
 :   The rule that picks the moment each picture is lined up on. Where that moment sits in the picture is set by the pretrigger. {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}
 
 Trigger level
 :   The voltage in the trigger rule. A small triangle at the right edge of the grid shows it. {{ ref("scope-trigger", "Making the picture stand still") }}
+
+Trimmer
+:   A small preset potentiometer, set once with a screwdriver and not turned in use. {{ ref("parts/potentiometer", "The potentiometer") }}
+
+Turns ratio
+:   The number of turns on the secondary winding divided by the number on the primary. For an ideal transformer it sets the ratio of the two voltages. {{ ref("parts/transformer", "The transformer") }}
+
+Typical
+:   On a data sheet, what a part usually does in the maker's test: a guide, not a limit. The minimum and the maximum are the limits the maker states. {{ ref("chips/datasheet", "How a data sheet is read") }}
 
 {% if board.inside is defined %}
 
@@ -620,11 +1132,37 @@ USART3
 USB OTG HS
 :   The processor's USB block, with On-The-Go and High Speed: it can work as a device or as a host, at high speed. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
+Value code
+:   The digits and the letter or multiplier printed on a part to give its value, such as 202 for 2 kΩ on a chip resistor. {{ ref("parts/resistor-codes", "Reading a resistor's value") }}
+
+Valve
+:   An older electronic part: a glass tube with a hot cathode in a vacuum, which passes current one way. {{ ref("semiconductors/older", "Older switching parts") }}
+
 Volt
 :   The unit of voltage. {{ ref("dmm-functions/millivolts", "Millivolts") }}
 
 Wi-Fi
 :   A radio standard for wireless computer networks. The module uses it to make a network of its own, or to join yours. {{ ref("mods/wireless", "What it is and what it gives") }}
+Voltage
+:   The push that drives a current between two points. It exists only between two points, and it is measured as their difference, in volts. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
+
+Voltage divider
+:   Two resistors in series share the voltage of a source, each in proportion to its resistance. {{ ref("analysis/dividers", "The divider for voltage and for current") }}
+
+Voltage drop
+:   The voltage across a part that a current passes through, counted in the direction of the current. {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}
+
+Watt
+:   The unit of power, written W. One watt is one joule of energy each second. {{ ref("electricity/power", "Power in a resistor") }}
+
+Winding
+:   The coil of insulated wire of a transformer or an inductor, wound on a core. {{ ref("parts/transformer", "The transformer") }}
+
+Wiper
+:   The third terminal of a potentiometer: the contact that slides along the track and divides its resistance. {{ ref("parts/potentiometer", "The potentiometer") }}
 
 X1 and X10
 :   The two positions of the probe's switch. In X1 the probe passes the signal as it is. In X10 it makes the signal one tenth as large before it reaches the input. {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}
+
+Zener diode
+:   A diode that holds a steady voltage when it is reverse-biased past its breakdown. {{ ref("semiconductors/diode-kinds", "Kinds of diode") }}

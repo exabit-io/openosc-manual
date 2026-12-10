@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (tank); tools/circuits.py (tank_facts); book: The Art of Electronics, third edition, section 1.7.14, page 53 (read for the citation; nothing is copied); this manual: generator/background, generator/waveforms, generator/level-dac, generator/level-module, scope-first/auto-setup, scope-controls/horizontal, scope-bode/run, scope-measure/cursors, scope-measure/readouts, scope-measure/math-fft, scope-trigger/edge, dmm-functions/resistance; release:v0.23.12 !#}
+{#! sources: circuits/circuits.yml (tank); tools/circuits.py (tank_facts); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: generator/background, generator/waveforms, generator/level-dac, generator/level-module, scope-first/auto-setup, scope-controls/horizontal, scope-bode/run, scope-measure/cursors, scope-measure/readouts, scope-measure/math-fft, scope-trigger/edge, dmm-functions/resistance; release:v0.23.12 !#}
 {% set c = circuits["tank"].facts %}
 A coil and a capacitor together prefer one frequency. A signal at that frequency passes through best;
 a signal at any other frequency is held back. The pair also rings. A sudden change sets it swinging at
@@ -14,17 +14,18 @@ coil has wire resistance, which lowers and widens the peak.
 
 {{ bom("tank") }}
 
-You also need both probes. How the generator joins the circuit is in {{ ref("practice/building#generator", "How to build a circuit") }}.
+You also need both probes and the two clip leads from the kit, which hold the meter's tips on the coil (see {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }}). How the generator joins the circuit is in {{ ref("practice/building#generator", "How to build a circuit") }}.
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}. The coil
-has two wire leads, one at each end. Before you fit a part, follow {{ ref("practice/building#safe", "Stay safe while you build") }}:
+How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}. The coil
+has two wire leads, one at each end. Before you fit a part, follow {{ ref("bench/safe", "Stay safe while you build") }}:
 no supply connected and the generator's signal lead unclipped.
 
-1. Measure the coil's resistance with the multimeter, as in {{ ref("dmm-functions/resistance", "Resistance") }}. Lift both meter
+1. Measure the coil's resistance with the multimeter, as in {{ ref("dmm-functions/resistance", "Resistance") }}. Push the coil's two
+   leads into two free rows. Lift both meter
    leads, then select {{ says("Resistance") }}, and check the three things: the top left names resistance, the unit beside the number is Ω, and
-   the hint at the top reads {{ says("COM+V") }}. Connect black to COM first, then red to the VΩHz jack. Note the reading, then lift both leads again. A small kit coil is about
+   the hint at the top reads {{ says("COM+V") }}. Connect black to COM first, then red to the VΩHz jack. Clip the black lead on the row of one coil lead and the red lead on the row of the other, as {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} says. Note the reading, then lift both clips, and take the coil out. A small kit coil is about
    {{ c.coil_resistance }}, and the figures below are for one. Small coils vary, so yours is the one that counts.
    A coil with less resistance rings longer and peaks higher.
 2. Push **R1** into the breadboard with its two legs in two different rows. Call the row of its left leg
@@ -35,6 +36,8 @@ no supply connected and the generator's signal lead unclipped.
 5. Clip the channel 1 probe to the input row, and the channel 2 probe to the middle row.
 6. Clip **both** ground clips to the ground row. Check all the wiring against the drawing.
 7. Last, connect the generator to the circuit as in {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row. The generator's signal lead goes on last, after everything else is in place.
+
+The generator is this circuit's only source, so R1 is the only limit on what flows through its output. The coil joins the middle row to the ground row by its wire resistance, {{ c.coil_resistance }} for a small kit coil. The generator's steady level, its average, therefore drives {{ c.dc_current_per_volt }} through R1 and the coil for each volt of that average, and the most the output can ever give is {{ c.gen_bound_per_volt }} for each volt of its highest level, over R1. 
 
 ### Measure it
 
@@ -60,7 +63,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    coil, because the coil's wire resistance takes some of the signal. Read both heights with
    {{ ref("scope-measure/readouts", "Automatic measurements") }}. Your own ratio is the gain at this frequency.
 4. Move the frequency to {{ c.tenth }}, then to {{ c.ten_times }}. Compare channel 2 each time. It falls
-   on both sides of the peak.
+   on both sides of the peak, to about {{ c.tenth_share }} of channel 1 at {{ c.tenth }} and about {{ c.ten_times_share }} at {{ c.ten_times }}.
 
 ### Measure it in one sweep
 
@@ -68,7 +71,7 @@ Three points show a peak. A Bode plot measures many frequencies in turn and draw
 
 1. Leave the circuit as it is and run the analyzer, as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The peak is
    narrow, so set {{ says("Points/decade") }} to its largest choice, and Start and Stop close around the peak, for example
-   10 kHz and 20 kHz. Use 50 kHz as the stop if the two 3 dB points are not both inside. With few points the two 3 dB
+   {{ c.sweep_start }} and {{ c.sweep_stop }}. Use {{ c.sweep_wide }} as the stop if the two 3 dB points are not both inside. With few points the two 3 dB
    points are found less exactly.
 2. Read the curve from left to right. It rises to a peak and falls on both sides.
 3. The peak is at {{ c.resonance }}, for these parts. For an ideal coil, with no wire resistance, Q is about
@@ -76,6 +79,8 @@ Three points show a peak. A Bode plot measures many frequencies in turn and draw
    fallen by 3 dB. With the {{ c.coil_resistance }} coil, Q is about {{ c.q_real }} and the width about
    {{ c.bandwidth_real }}. Quote a width only when both 3 dB points are inside the sweep. Your coil may differ: measure the peak, and use your own
    figures.
+
+{{ figure("tank-response", "Expected: channel 2 as a share of channel 1 against frequency, on a log scale, low far below and far above the resonance and rising to a peak at it. The dashed line marks the width of the peak. Worked from the kit's values, not measured.") }}
 
 ### See the ringing
 
@@ -91,9 +96,11 @@ Three points show a peak. A Bode plot measures many frequencies in turn and draw
    {{ ref("scope-measure/math-fft", "MATH and FFT") }}. The strongest lines sit near {{ c.resonance }}, the
    frequency the pair rings at, though not exactly on it. A short picture gives a broad spectrum.
 
+{{ figure("tank-ring", "Expected: channel 2 just after a rising edge of the square, swinging at the resonance and dying away within a few periods to the small steady drop across the coil's wire. Worked by stepping the circuit's equations, not measured.") }}
+
 ### When it goes wrong
 
-Before you check any lead or part, disconnect every supply the drawing shows, as in {{ ref("practice/building#safe", "Stay safe while you build") }}.
+Before you check any lead or part, disconnect every supply the drawing shows, as in {{ ref("bench/safe", "Stay safe while you build") }}.
 
 - **Channel 2 is the same height as channel 1 at every frequency.** Neither L1 nor C1 is connected to the
   middle row. Check that both of their leads are in the middle row and in the ground row.
@@ -107,10 +114,10 @@ Before you check any lead or part, disconnect every supply the drawing shows, as
   not your signal. Switch the output on, and check the top bar again, as in step 1 of the measurements.
 
 ::: {.callout .try}
-Before each swap, follow {{ ref("practice/building#safe", "Stay safe while you build") }}: disconnect every supply the drawing
-shows, and check with DC volts that the points you touch read close to 0 V. Swap R1 for a bigger resistor from the same pack.
-The signal gets much smaller, and the peak only a little sharper. Then do the same before you swap in a smaller one, and
-compare the heights again. When you put R1 back, do the same, then check the wiring against the drawing and connect
+Before each swap, follow {{ ref("bench/safe", "Stay safe while you build") }}: disconnect every supply the drawing
+shows, and check with DC volts that the points you touch read close to 0 V. Swap R1 for the {{ c.big_r1 }} resistor from the same pack: the peak should come to about {{ c.big_peak_share }} of channel 1, with a Q of about
+{{ c.big_q }}. Then do the same before you swap in the {{ c.small_r1 }} one, which should give about {{ c.small_peak_share }} and a Q of about
+{{ c.small_q }}, and compare. When you put R1 back, do the same, then check the wiring against the drawing and connect
 the generator last, as in step 7.
 :::
 

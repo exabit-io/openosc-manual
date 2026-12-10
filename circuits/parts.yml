@@ -4,10 +4,12 @@
 # The parts are deliberately the most common ones there are: any assortment of the kind named has them.
 # Other numbers of a part, all typical values from data sheets, not promises: an LED's voltage at a few
 # milliamperes (`forward`) and at a few microamperes (`forward_low`), a transistor's voltage when fully on
-# (`saturation`), a diode's voltage at about a tenth of a milliampere (also `forward`), how far below its supply an LM358's output stays (`high_drop`), the carrier an infrared receiver listens for, in hertz
+# (`saturation`), a diode's voltage (also `forward`) at the current `forward_current`, how far below its supply an LM358's output stays (`high_drop`), the carrier an infrared receiver listens for, in hertz
 # (`carrier`), the resistance of a coil's wire, in ohms (`resistance`: small coils of an assortment have about
 # 10 to 30 Ω). `polar: true` marks a capacitor with a plus side.
 parts:
+  r-100:   {kind: resistor, value: 1.0e+2, text: "100 Ω", name: "Resistor 100 Ω, 1/4 W", buy: resistors}
+  r-220:   {kind: resistor, value: 2.2e+2, text: "220 Ω", name: "Resistor 220 Ω, 1/4 W", buy: resistors}
   r-1k:    {kind: resistor, value: 1.0e+3, text: "1 kΩ", name: "Resistor 1 kΩ, 1/4 W", buy: resistors}
   r-4k7:   {kind: resistor, value: 4.7e+3, text: "4.7 kΩ", name: "Resistor 4.7 kΩ, 1/4 W", buy: resistors}
   r-10k:   {kind: resistor, value: 1.0e+4, text: "10 kΩ", name: "Resistor 10 kΩ, 1/4 W", buy: resistors}
@@ -16,14 +18,17 @@ parts:
   r-1m:    {kind: resistor, value: 1.0e+6, text: "1 MΩ", name: "Resistor 1 MΩ, 1/4 W", buy: resistors}
   c-10n:   {kind: capacitor, value: 1.0e-8, text: "10 nF", name: "Ceramic capacitor 10 nF (marked 103)", buy: ceramics}
   c-100n:  {kind: capacitor, value: 1.0e-7, text: "100 nF", name: "Ceramic capacitor 100 nF (marked 104)", buy: ceramics}
+  c-330n:  {kind: capacitor, value: 3.3e-7, text: "330 nF", name: "Ceramic capacitor 330 nF (marked 334)", buy: ceramics}
   c-1u:    {kind: capacitor, polar: true, value: 1.0e-6, text: "1 µF", name: "Electrolytic capacitor 1 µF, 16 V or more", buy: electrolytics}
   c-10u:   {kind: capacitor, polar: true, value: 1.0e-5, text: "10 µF", name: "Electrolytic capacitor 10 µF, 16 V or more", buy: electrolytics}
   c-100u:  {kind: capacitor, polar: true, value: 1.0e-4, text: "100 µF", name: "Electrolytic capacitor 100 µF, 16 V or more", buy: electrolytics}
   l-1m:    {kind: inductor, value: 1.0e-3, resistance: 20, text: "1 mH", name: "Inductor 1 mH, with wire leads", buy: inductors}
-  d-signal: {kind: diode, forward: 0.5, text: "1N4148", name: "Small signal diode 1N4148", buy: diodes}
-  d-schottky: {kind: diode, forward: 0.2, text: "1N5817", name: "Schottky diode 1N5817 (1N5818 or 1N5819 will do)", buy: diodes}
+  d-signal: {kind: diode, forward: 0.5, forward_current: 1.0e-4, text: "1N4148", name: "Small signal diode 1N4148", buy: diodes}
+  d-schottky: {kind: diode, forward: 0.2, forward_current: 1.0e-4, text: "1N5817", name: "Schottky diode 1N5817 (1N5818 or 1N5819 will do)", buy: diodes}
   led-red: {kind: led, forward: 1.9, forward_low: 1.5, text: "red", name: "LED, red, 5 mm", buy: leds}
   q-npn:   {kind: transistor, saturation: 0.1, text: "2N3904", name: "NPN transistor 2N3904", buy: transistors}
+  q-nfet:  {kind: transistor, text: "2N7000", name: "N-channel MOSFET 2N7000, TO-92", buy: mosfets}
+  u-reg:   {kind: ic, text: "78L05", name: "Voltage regulator 78L05, 5 V, TO-92", buy: regulators}
   u-timer: {kind: ic, text: "NE555", name: "Timer NE555, 8-pin DIP (the CMOS kinds TLC555, LMC555 and ICM7555 fit too)", buy: timers}
   # gbw, gbw_b: gain bandwidth product, typical. Texas Instruments data sheet SLOS068AB (Oct 2024): 0.7 MHz for the
   # LM358 and LM358A, 1.2 MHz for the LM358B and LM358BA. Other makers' parts differ.
@@ -34,6 +39,7 @@ parts:
   sw-push: {kind: switch, text: "push button", name: "Push button (tactile switch), 6 mm, with pins", buy: buttons}
   bt-9v:   {kind: battery, value: 9.0, text: "9 V", name: "9 V battery with a snap-on clip that has wire leads", buy: battery}
   a-nano:  {kind: board, text: "Arduino Uno or Nano", name: "Arduino Uno R3 or Nano, or a compatible board with the same processor (ATmega328P), with its USB cable", buy: board}
+  clip-leads: {kind: lead, text: "clip leads", name: "Two short leads with a crocodile clip at each end", buy: clipleads}
   hook-leads: {kind: lead, text: "hook leads", name: "Two hook-clip leads, one for each of the generator's two terminals, with an end that goes into a breadboard", buy: hooks}
   breadboard: {kind: tool, text: "breadboard", name: "Solderless breadboard, 830 tie points", buy: breadboard}
   wires:   {kind: tool, text: "jumper wires", name: "Jumper wires for a breadboard", buy: breadboard}
@@ -42,8 +48,8 @@ parts:
 # product number and no price: they change faster than a manual can.
 kits:
   breadboard: {name: "Breadboard with jumper wires", search: "830 point solderless breadboard jumper wire kit", note: "One board is enough for every circuit here."}
-  resistors: {name: "Resistor assortment", search: "resistor kit 1/4W 1% metal film 10 ohm to 1M 30 values", note: "Metal film, 1 %, a quarter watt. The usual pack has 30 values, 20 of each."}
-  ceramics: {name: "Ceramic capacitor assortment", search: "ceramic capacitor assortment kit 10pF to 100nF", note: "It must contain 10 nF (marked 103) and 100 nF (marked 104)."}
+  resistors: {name: "Resistor assortment", search: "resistor kit 1/4W 1% metal film 10 ohm to 1M 30 values", note: "Metal film, 1 %, a quarter watt. The usual pack has 30 values, 20 of each; it must contain 220 Ω."}
+  ceramics: {name: "Ceramic capacitor assortment", search: "ceramic capacitor assortment kit 10pF to 1uF", note: "It must contain 10 nF (marked 103), 100 nF (marked 104) and 330 nF (marked 334)."}
   electrolytics: {name: "Electrolytic capacitor assortment", search: "electrolytic capacitor assortment kit 1uF to 470uF", note: "Rated 16 V or more. It must contain 1 µF, 10 µF and 100 µF."}
   inductors: {name: "Inductor assortment", search: "inductor assortment kit axial 1mH", note: "Only the 1 mH is used. A single 1 mH inductor with leads will do."}
   diodes: {name: "Diode assortment", search: "diode assortment kit 1N5817 1N4148 1N4007", note: "It must contain the 1N4148 and a Schottky diode of the 1N5817 family."}
@@ -57,4 +63,8 @@ kits:
   hooks: {name: "Hook-clip leads", search: "test hook clip jumper leads", note: "Small test hooks with a wire, the kind sold for logic analysers, also called mini grabber leads. Only a hook is known to fit the generator's signal terminal (checked on a ZT-706S)."}
   pots: {name: "Potentiometers", search: "10k B103 linear potentiometer breadboard", note: "One is enough. B in the marking means linear; some packs of three-leg trimmers fit a breadboard too."}
   sensors: {name: "DS18B20 temperature sensor", search: "DS18B20 TO-92 temperature sensor", note: "The bare three-leg part, not the probe on a cable."}
+  # `always`: a pack the part on electronics needs for itself, listed even when no practice circuit uses it.
+  clipleads: {name: "Crocodile clip leads", search: "short crocodile clip test leads", note: "Two are enough. They hold the meter's tips on a wire so that both hands are free.", always: true}
+  mosfets: {name: "2N7000 MOSFETs", search: "2N7000 TO-92 N-channel MOSFET", note: "A few. Used in the section on the field-effect transistor.", always: true}
+  regulators: {name: "78L05 voltage regulators", search: "78L05 TO-92 5V voltage regulator", note: "A few. Used in the section on the linear regulator.", always: true}
   irreceivers: {name: "Infrared receivers", search: "38kHz IR receiver TSOP38238 VS1838B", note: "Check the data sheet for the order of the legs: some types differ."}

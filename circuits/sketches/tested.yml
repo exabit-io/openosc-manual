@@ -7,6 +7,13 @@ tool: arduino-cli 1.6.0
 core: Arduino AVR Boards 1.8.8
 compiler: avr-gcc 7.3.0
 library: OneWire 2.3.8
+library_details:
+  name: OneWire
+  version: 2.3.8
+  author: Jim Studt, Tom Pollard, Robin James, Glenn Trewitt, Jason Dangel, Guillermo Lovato, Paul Stoffregen, Scott
+    Roberts, Bertrik Sikken, Mark Tillotson, Ken Butcher, Roger Clark, Love Nystrom
+  maintainer: Paul Stoffregen
+  website: http://www.pjrc.com/teensy/td_libs_OneWire.html
 compiled_for:
 - Arduino Uno
 - Arduino Nano

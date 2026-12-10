@@ -191,7 +191,13 @@ def on_board(port):
     compiler = sorted(path.name for path in tools.iterdir())[-1].split("-")[0] if tools.exists() else None
     record = {"date": datetime.date.today().isoformat(), "tool": f"arduino-cli {version}",
               "core": f"Arduino AVR Boards {core['installed_version']}", "compiler": f"avr-gcc {compiler}" if compiler else None,
-              "library": f"OneWire {onewire['version']}", "compiled_for": list(BOARDS.values()), "run_on": RUN_ON, **record}
+              "library": f"OneWire {onewire['version']}",
+              # The library as its own library.properties gives it, for the practice part's prerequisites: the
+              # manual names it and cannot carry it (the owner decides on carrying anyone else's code).
+              "library_details": {"name": onewire.get("name"), "version": onewire.get("version"),
+                                  "author": onewire.get("author"), "maintainer": onewire.get("maintainer"),
+                                  "website": onewire.get("website")},
+              "compiled_for": list(BOARDS.values()), "run_on": RUN_ON, **record}
     header = ("# What was done with the sketches on the Arduino tools and on a real board, and when: written by\n"
               "# `python3 tools/sketches.py --board PORT`, printed by the practice part ({{ sketch_test }}). Nobody looked at\n"
               "# the pins with an oscilloscope in this run. A sketch whose file no longer has the SHA-256 recorded here stops\n"

@@ -1,0 +1,291 @@
+# Figures of the kit's parts, from each maker's own data sheet, fetched from the maker's site and read by the course
+# senior on 2026-12-09 (job9 notes). `page` is the sheet's printed page; `condition` what the maker states the figure
+# under. A section prints them through ex(): {% set q = ex("ds-2n7000") %} {{ q.vgs_th }} {{ q.vgs_th_condition }}
+# (page {{ q.vgs_th_page }}), and {{ q.document }} names the sheet. Nothing of a sheet's text is copied here: these
+# are its figures, written as figures.
+datasheets:
+  2n7000:
+    document: "onsemi, MOSFET - Advanced Small-Signal 2N7000BU / 2N7000TA, 2N7000TA/D, July 2023, Rev. 1"
+    url: https://www.onsemi.com/download/data-sheet/pdf/2n7000ta-d.pdf
+    figures:
+      pins:      {text: "1 source, 2 gate, 3 drain", page: 1, condition: "TO-92"}
+      vds_max:   {text: "60 V", page: 1, condition: "absolute maximum, 25 °C"}
+      id_max:    {text: "200 mA", page: 1, condition: "absolute maximum, case at 25 °C"}
+      vgs_max:   {text: "±30 V", page: 1, condition: "absolute maximum"}
+      pd_max:    {text: "400 mW", page: 1, condition: "absolute maximum, 25 °C"}
+      vgs_th:    {text: "0.4 V to 3.0 V", page: 2, condition: "drain joined to gate, 1 mA"}
+      igss:      {text: "100 nA at most", page: 2, condition: "±15 V on the gate"}
+      rds_on:    {text: "5.0 Ω at most", page: 2, condition: "10 V on the gate, 0.5 A"}
+  2n3904:
+    document: "onsemi, NPN General-Purpose Amplifier 2N3904, 2N3904/D, October 2024, Rev. 3"
+    url: https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf
+    figures:
+      pins:      {text: "1 emitter, 2 base, 3 collector", page: 1, condition: "TO-92"}
+      vceo_max:  {text: "40 V", page: 1, condition: "absolute maximum"}
+      vebo_max:  {text: "6.0 V", page: 1, condition: "absolute maximum"}
+      ic_max:    {text: "200 mA", page: 1, condition: "absolute maximum"}
+      pd_max:    {text: "625 mW", page: 1, condition: "absolute maximum"}
+      hfe:       {text: "100 to 300", page: 2, condition: "10 mA, 1 V from collector to emitter"}
+      vce_sat:   {text: "0.2 V at most", page: 2, condition: "10 mA into the collector, 1 mA into the base"}
+      vbe_sat:   {text: "0.65 V to 0.85 V", page: 2, condition: "10 mA into the collector, 1 mA into the base"}
+      icex:      {text: "50 nA at most", page: 2, condition: "30 V from collector to emitter, the base held 3 V below the emitter"}
+      td:        {text: "35 ns at most", page: 2, condition: "the sheet's own test circuit: 3 V supply, 10 mA into the collector, 1 mA into the base"}
+      tr:        {text: "35 ns at most", page: 2, condition: "the sheet's own test circuit: 3 V supply, 10 mA into the collector, 1 mA into the base"}
+      ts:        {text: "200 ns at most", page: 2, condition: "the sheet's own test circuit: 3 V supply, 10 mA into the collector, 1 mA into the base"}
+      tf:        {text: "50 ns at most", page: 2, condition: "the sheet's own test circuit: 3 V supply, 10 mA into the collector, 1 mA into the base"}
+  atmega328p:
+    document: "Microchip, ATmega48A/PA/88A/PA/168A/PA/328/328P Data Sheet Complete, DS40002061A, 2018"
+    url: https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061A.pdf
+    figures:
+      vil:       {text: "0.3 × the supply at most", page: 322, condition: "a supply of 2.4 V to 5.5 V"}
+      vih:       {text: "0.6 × the supply at least", page: 322, condition: "a supply of 2.4 V to 5.5 V"}
+      input_current: {text: "1 µA at most", page: 323, condition: "a supply of 5.5 V, the pin high or low"}
+      pullup:    {text: "20 kΩ to 50 kΩ", page: 323, condition: "the pin's own pull-up resistor"}
+      vol:       {text: "0.9 V at most", page: 323, condition: "20 mA into the pin, a 5 V supply, 85 °C"}
+      voh:       {text: "4.2 V at least", page: 323, condition: "20 mA out of the pin, a 5 V supply, 85 °C"}
+      pin_current_max: {text: "40.0 mA", page: 322, condition: "absolute maximum, per pin"}
+      xtal_kinds: {text: "a quartz crystal or a ceramic resonator", page: 38, condition: "the crystal oscillator"}  # read by the course senior
+      xtal_caps: {text: "equal values, for a crystal and for a resonator alike", page: 38, condition: "the crystal oscillator"}
+      rc_factory: {text: "±10 %", page: 313, condition: "the internal RC oscillator at 8.0 MHz, 3 V, 25 °C, factory calibration"}
+      rc_user: {text: "±1 %", page: 313, condition: "7.3 MHz to 8.1 MHz, 1.8 V to 5.5 V, −40 °C to 85 °C, user calibration"}
+      timer_ctc: {text: "the output frequency is the timer's clock over 2 times the prescaler times (1 plus the compare value)", page: 132, condition: "Timer/Counter1 in CTC mode with the output toggled on each compare match"}
+  lm358:
+    document: "Texas Instruments, LM358 and family, SLOS068AB, revised October 2024"
+    url: https://www.ti.com/lit/ds/symlink/lm358.pdf
+    figures:
+      pins:      {text: "1 OUT1, 2 IN1−, 3 IN1+, 4 V−, 5 IN2+, 6 IN2−, 7 OUT2, 8 V+", page: 3, condition: "PDIP-8 and the other 8-lead packages"}
+      vs_max:    {text: "32 V", page: 4, condition: "absolute maximum, single supply"}
+      vs_rec:    {text: "3 V to 30 V", page: 5, condition: "recommended"}
+      vos:       {text: "3 mV typical, 7 mV at most", page: 10, condition: "5 V supply, 25 °C"}
+      ib:        {text: "20 nA typical, 250 nA at most", page: 10, condition: "5 V supply, 25 °C"}
+      aol:       {text: "100 V/mV typical, 25 V/mV at least", page: 10, condition: "15 V supply, a load of 2 kΩ or more"}
+      gbw:       {text: "0.7 MHz typical", page: 10, condition: "25 °C"}
+      sr:        {text: "0.3 V/µs typical", page: 10, condition: "25 °C"}
+      iq:        {text: "350 µA typical, 600 µA at most", page: 10, condition: "per amplifier, 5 V supply"}
+      sec_first: {text: "the first page", page: 1, condition: "the parts the sheet covers"}
+      sec_curves: {text: "the typical curves", page: 22, condition: "section 5.12, the LM358 and its family"}
+      sec_desc:  {text: "the detailed description", page: 25, condition: "section 7"}
+      sec_app:   {text: "the application section", page: 27, condition: "section 8"}
+      sec_package: {text: "the mechanical information", page: 32, condition: "section 11, the package drawings"}
+      vcm_rec:   {text: "from V− up to V+ minus 2 V", page: 5, condition: "recommended, the LM358, common-mode voltage"}
+      vout_high_max: {text: "1.5 V below V+ at most", page: 10, condition: "a 5 V supply, a load of 2 kΩ or more"}  # read by course writer 1
+      vout_low_max: {text: "20 mV at most", page: 10, condition: "a 5 V supply, a load of 10 kΩ or less, 0 to 70 °C"}
+  ne555:
+    document: "Texas Instruments, NE555 and family, SLFS022K, revised March 2026"
+    url: https://www.ti.com/lit/ds/symlink/ne555.pdf
+    figures:
+      pins:      {text: "1 GND, 2 TRIG, 3 OUT, 4 RESET, 5 CONT, 6 THRES, 7 DISCH, 8 VCC", page: 3, condition: "the 8-lead packages"}
+      vcc_max:   {text: "18 V", page: 4, condition: "absolute maximum"}
+      vcc_rec:   {text: "4.5 V to 16 V", page: 4, condition: "recommended, NE555"}
+      io_max:    {text: "±225 mA", page: 4, condition: "absolute maximum, the output"}
+      thres_5v:  {text: "3.3 V typical (2.4 V to 4.2 V)", page: 5, condition: "a 5 V supply, 25 °C"}
+      trig_5v:   {text: "1.67 V typical (1.1 V to 2.2 V)", page: 5, condition: "a 5 V supply, 25 °C"}
+      disch_on:  {text: "0.15 V typical, 0.4 V at most", page: 5, condition: "a 5 V supply, 8 mA"}
+      vi_max:    {text: "the supply voltage", page: 4, condition: "absolute maximum, the input pins CONT, RESET, THRES and TRIG"}
+      block:     {text: "a resistor divider, trigger logic, threshold logic, a latch and an output stage", page: 10, condition: "the functional block diagram"}  # read by course writer 2
+      sec_first: {text: "the first page", page: 1, condition: "the parts the sheet covers"}
+      sec_curves: {text: "the typical curves", page: 8, condition: "section 5.7"}
+      sec_app:   {text: "the typical applications", page: 14, condition: "section 7.2"}
+      sec_package: {text: "the mechanical information", page: 20, condition: "section 10"}
+      thres_15v: {text: "10 V typical (8.8 V to 11.2 V)", page: 5, condition: "a 15 V supply, 25 °C"}
+      thres_share: {text: "about two thirds of the supply", page: 1, condition: "the threshold level, as the sheet's description gives it"}  # read by the course senior
+      trig_share: {text: "about one third of the supply", page: 1, condition: "the trigger level, as the sheet's description gives it"}  # read by the course senior
+      astable_th: {text: "tH ≅ 0.693 (RA + RB) C", page: 12, condition: "equation 1, the output high time"}  # read by course writer 2
+      astable_tl: {text: "tL ≅ 0.693 RB C", page: 12, condition: "equation 2, the output low time"}
+      astable_t: {text: "T ≅ 0.693 (RA + 2RB) C", page: 12, condition: "equation 3, the period"}
+      astable_f: {text: "f ≅ 1.44 / ((RA + 2RB) C)", page: 12, condition: "equation 4, the frequency"}
+      freq_max:  {text: "100 kHz or below", page: 12, condition: "the sheet's advice for the astable, against distortion; for higher frequencies it names the TLC555 CMOS timer"}  # writer 2's reading
+      monostable_tw: {text: "tw ≅ 1.1 RA C", page: 11, condition: "monostable operation, the output pulse"}
+      thres_5v_range: {text: "2.4 V to 4.2 V", page: 5, condition: "the threshold level, a 5 V supply, 25 °C"}
+      thres_15v_range: {text: "8.8 V to 11.2 V", page: 5, condition: "the threshold level, a 15 V supply, 25 °C"}
+      trig_5v_range: {text: "1.1 V to 2.2 V", page: 5, condition: "the trigger level, a 5 V supply, 25 °C"}
+      monostable: {text: "the sequence ends only if the trigger is high for at least 10 µs before the end of the timing interval", page: 11, condition: "monostable operation"}  # read by the course senior
+      voh_5v:    {text: "3.3 V typical, 2.75 V at least", page: 6, condition: "a 5 V supply, 100 mA out of the output"}  # read by the course senior
+      voh_15v:   {text: "13.3 V typical, 12.75 V at least", page: 6, condition: "a 15 V supply, 100 mA out of the output"}
+  # From course writer 2, 2026-12-09, each fetched from the maker's own site.
+  tlhg540:
+    document: "Vishay Semiconductors, TLHR540., TLHY540., TLHG540., High Efficiency LED, 5 mm Tinted Diffused Package, document 83012, Rev. 2.6, 09-Sep-2022"
+    url: https://www.vishay.com/docs/83012/tlhg540.pdf
+    figures:
+      vf_red:    {text: "2 V typical, 3 V at most", page: 2, condition: "20 mA, red (TLHR5400)"}
+      vf_yellow: {text: "2.4 V typical, 3 V at most", page: 2, condition: "20 mA, yellow (TLHY5400)"}
+      vf_green:  {text: "2.4 V typical, 3 V at most", page: 3, condition: "20 mA, green (TLHG5400)"}
+      if_max:    {text: "30 mA", page: 2, condition: "absolute maximum forward current, ambient up to 65 °C"}
+      vr_max:    {text: "6 V", page: 2, condition: "absolute maximum reverse voltage"}
+  bpw34:
+    document: "Vishay Semiconductors, BPW34, BPW34S, Silicon PIN Photodiode, document 81521, Rev. 2.1, 23-Aug-11"
+    url: https://www.vishay.com/docs/81521/bpw34.pdf
+    figures:
+      vr_max:    {text: "60 V", page: 1, condition: "absolute maximum reverse voltage"}
+      spectral_range: {text: "430 nm to 1100 nm", page: 2, condition: "range of spectral bandwidth"}
+  bpw77n:
+    document: "Vishay Semiconductors, BPW77NA, BPW77NB, Silicon NPN Phototransistor, document 81527, Rev. 1.5, 08-Sep-08"
+    url: https://www.vishay.com/docs/81527/bpw77n.pdf
+    figures:
+      vceo_max:  {text: "70 V", page: 1, condition: "absolute maximum collector to emitter"}
+      ica_a:     {text: "7.5 mA at least", page: 2, condition: "BPW77NA; 1 mW/cm² at 950 nm, 5 V collector to emitter"}
+      ica_b:     {text: "10 mA at least", page: 2, condition: "BPW77NB; the same condition"}
+      angle:     {text: "±10°", page: 1, condition: "angle of half sensitivity"}
+  tsop382:
+    document: "Vishay Semiconductors, TSOP382.., TSOP384.., IR Receiver Modules for Remote Control Systems, document 82491, Rev. 2.1, 27-May-2025"
+    url: https://www.vishay.com/docs/82491/tsop382.pdf
+    figures:
+      pins:      {text: "1 OUT, 2 GND, 3 VS", page: 2, condition: "TSOP382 and TSOP384"}
+      vs_rec:    {text: "2.0 V to 5.5 V", page: 1, condition: "supply voltage, as the features give it"}
+      vs_max:    {text: "−0.3 V to +6 V", page: 2, condition: "absolute maximum supply voltage"}
+  # From course writer 1, 2026-12-09, each fetched from the maker's own site and read from its printed pages.
+  1n4148:
+    document: "Vishay Semiconductors, Small Signal Fast Switching Diodes, 1N4148, document 81857, Rev. 1.6, 07-Nov-2024"
+    url: https://www.vishay.com/docs/81857/1n4148.pdf
+    figures:
+      vf:        {text: "1 V at most", page: 2, condition: "10 mA forward"}
+      vrrm:      {text: "100 V", page: 1, condition: "absolute maximum, repetitive reverse"}
+      vr:        {text: "75 V", page: 1, condition: "absolute maximum, reverse"}
+      if_max:    {text: "300 mA", page: 1, condition: "absolute maximum, continuous forward"}
+      ir_20:     {text: "25 nA at most", page: 2, condition: "20 V reverse"}
+      case:      {text: "DO-35, with a black band at the cathode", page: 1, condition: "the package"}
+      use:       {text: "small currents and fast switching", page: 1, condition: "what the maker says the part is for"}
+  1n5817:
+    document: "onsemi, Axial Lead Rectifiers, Schottky Barrier Rectifiers, 1N5817, 1N5818, 1N5819, 1N5817/D, Rev. 11, August 2021"
+    url: https://www.onsemi.com/download/data-sheet/pdf/1n5817-d.pdf
+    figures:
+      vf_01:     {text: "0.32 V at most", page: 2, condition: "0.1 A forward"}
+      vf_1:      {text: "0.45 V at most", page: 2, condition: "1.0 A forward"}
+      vf_3:      {text: "0.75 V at most", page: 2, condition: "3.0 A forward, in pulses of 300 µs at 2 % duty"}
+      vrrm:      {text: "20 V", page: 2, condition: "absolute maximum, repetitive reverse, the 1N5817"}
+      io:        {text: "1.0 A", page: 2, condition: "average rectified forward current"}
+      ifsm:      {text: "25 A", page: 2, condition: "for one cycle"}
+      case:      {text: "axial leads, the cathode marked by a band", page: 1, condition: "the package"}
+      use:       {text: "rectifiers in low-voltage, high-frequency inverters, freewheeling and polarity protection", page: 1, condition: "what the maker says the part is for"}
+      ir_25:     {text: "1.0 mA at most", page: 2, condition: "the rated 20 V in reverse, 25 °C"}  # read by course writer 1
+  1n4001:
+    document: "onsemi, Axial-Lead Glass Passivated Standard Recovery Rectifiers, 1N4001 to 1N4007, 1N4001/D, Rev. 18, June 2024"
+    url: https://www.onsemi.com/pdf/datasheet/1n4001-d.pdf
+    figures:
+      vrrm:      {text: "1000 V", page: 2, condition: "absolute maximum, repetitive reverse, the 1N4007"}
+      io:        {text: "1.0 A", page: 2, condition: "average rectified, single phase, resistive load, 60 Hz, 75 °C"}
+      vf:        {text: "0.93 V typical, 1.1 V at most", page: 2, condition: "1.0 A forward, 25 °C"}
+      case:      {text: "axial leads, the cathode marked by a band", page: 1, condition: "the package"}
+      use:       {text: "general-purpose low-power rectifiers", page: 1, condition: "what the maker says the part is for"}
+  1n4733a:
+    document: "onsemi, Zener Diodes 1N4728A to 1N4758A, 1N4736AT/D, Rev. 10, August 2021"
+    url: https://www.onsemi.com/pdf/datasheet/1n4736at-d.pdf
+    figures:
+      vz:        {text: "5.1 V typical (4.845 V to 5.355 V)", page: 2, condition: "at its test current of 49 mA, the 1N4733A"}
+      pd:        {text: "1.0 W", page: 1, condition: "leads at 50 °C or less, 3/8 in long"}
+      case:      {text: "axial leads", page: 1, condition: "the package"}
+  # The lead pitches of the packages, from the makers' package drawings, read by course writer 1, 2026-12-09.
+  packages:
+    document: "the makers' package drawings named in each figure's condition"
+    url: https://www.onsemi.com/
+    figures:
+      dip8:      {text: "2.54 mm", page: 1, condition: "DIP-8, onsemi drawing 98ASB42420B"}
+      to92:      {text: "1.27 mm", page: 1, condition: "TO-92, onsemi drawing 98AON13880G"}
+      soic8:     {text: "1.27 mm", page: 1, condition: "SOIC-8, onsemi drawing 98AON34918E"}
+      sot23:     {text: "0.95 mm", page: 1, condition: "SOT-23, onsemi drawing 98ASB42226B, its footprint"}
+      tqfp32:    {text: "0.80 mm", page: 2, condition: "32-lead TQFP, Microchip drawing C04-074 Rev C"}
+  # The 78L05, read by the course senior, 2026-12-09, from onsemi's and TI's sheets (the 5 V rows, MC78L05AC/AB).
+  mc78l05a:
+    document: "onsemi, Positive Voltage Regulators 100 mA, MC78L00A Series, MC78L00A/D, Rev. 21, July 2025"
+    url: https://www.onsemi.com/pdf/datasheet/mc78l00a-d.pdf
+    figures:
+      pins:      {text: "1 output, 2 ground, 3 input", page: 1, condition: "TO-92, the legs numbered from the left with the flat face towards the reader"}
+      vi_max:    {text: "30 V", page: 2, condition: "absolute maximum input voltage, the 5 V part"}
+      tj_max:    {text: "150 °C", page: 2, condition: "absolute maximum junction temperature"}
+      rthja:     {text: "200 °C/W", page: 2, condition: "TO-92, junction to ambient"}
+      vo:        {text: "4.8 V to 5.2 V (5.0 V typical)", page: 3, condition: "25 °C, 10 V in, 40 mA out, 0.33 µF in, 0.1 µF out"}
+      vo_all:    {text: "4.75 V to 5.25 V", page: 3, condition: "7 V to 20 V in, 1 mA to 40 mA out, the whole temperature range"}
+      vi_range:  {text: "7 V to 20 V", page: 3, condition: "the input range of the output-voltage row"}
+      dropout:   {text: "1.7 V typical", page: 3, condition: "25 °C"}
+      dropout_rule: {text: "typically 2.0 V above the output, even at the low point of the input ripple", page: 2, condition: "the sheet's note under its standard application"}
+      iib:       {text: "3.8 mA typical, 6.0 mA at most", page: 3, condition: "25 °C"}
+      reference: {text: "a Zener diode (Z1) as the reference", page: 1, condition: "the representative schematic, Figure 1"}
+      load_reg:  {text: "5.0 mV typical, 30 mV at most", page: 3, condition: "25 °C, 1 mA to 40 mA"}
+      io:        {text: "100 mA", page: 1, condition: "the regulated supply the series is made for"}
+      protection: {text: "internal short-circuit current limiting and thermal overload protection", page: 1, condition: "the sheet's features"}
+      cin:       {text: "0.33 µF", page: 2, condition: "the sheet's standard application: needed if the regulator is an appreciable distance from the supply filter"}
+      co:        {text: "0.1 µF", page: 2, condition: "the sheet's standard application: not needed for stability, improves transient response"}
+  ua78l:
+    document: "Texas Instruments, UA78L Series Positive-Voltage Linear Regulators, SLVS010X, revised June 2023"
+    url: https://www.ti.com/lit/ds/symlink/ua78l.pdf
+    figures:
+      cin:       {text: "0.33 µF recommended", page: 4, condition: "to counteract the effect of source resistance and inductance; the regulator needs no external capacitor for stability"}
+      cout:      {text: "0.1 µF recommended", page: 4, condition: "to improve the load and line transient performance"}
+  # time/oscillator, read by the course senior, 2026-12-09.
+  stm32h7b0:
+    document: "STMicroelectronics, STM32H7B0xB Datasheet, DS13196 Rev 7, May 2022"
+    url: https://www.st.com/resource/en/datasheet/stm32h7b0vb.pdf   # fetched and read by the course senior, 2026-12-09
+    figures:
+      plls:      {text: "three phase-locked loops", page: 16, condition: "one of them makes the system clock"}
+      hse:       {text: "4 MHz to 50 MHz", page: 91, condition: "the high-speed external clock"}
+  uno_r3:
+    document: "Arduino, Arduino UNO R3 datasheet, A000066, modified 07/12/2026"
+    url: https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
+    figures:
+      clock_part: {text: "Y1, ECS-160-20-4X-DU Oscillator", page: 6, condition: "the board topology table"}
+      # The header tables on page 10 (read by the course senior, 2026-12-10). The sheet writes each pin as it is printed on the board.
+      pin_sda:   {text: "A4/SDA", page: 10, condition: "table 5.1, row 13: the analog header, the I2C data line"}
+      pin_scl:   {text: "A5/SCL", page: 10, condition: "table 5.1, row 14: the analog header, the I2C clock line"}
+      pin_d2:    {text: "D2", page: 10, condition: "table 5.2, row 3: the digital header"}
+      pin_d3:    {text: "D3", page: 10, condition: "table 5.2, row 4: the digital header"}
+      pin_mosi:  {text: "MOSI", page: 10, condition: "table 5.2, row 12: the digital header, the SPI data out of the main device"}
+      pin_sck:   {text: "SCK", page: 10, condition: "table 5.2, row 14: the digital header, the SPI clock output"}
+  nano:
+    document: "Arduino, Arduino Nano datasheet, A000005, modified 07/12/2026"
+    url: https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf
+    figures:
+      clock:     {text: "a clock frequency of 16 MHz", page: 7, condition: "section 3.2, the processor"}
+      # The header tables on page 10 (read by the course senior, 2026-12-10).
+      pin_d2:    {text: "D2", page: 10, condition: "table 5.2, row 3: the digital header"}
+      pin_d3:    {text: "D3", page: 10, condition: "table 5.2, row 4: the digital header"}
+      pin_d11:   {text: "D11", page: 10, condition: "table 5.2, row 12: the digital header"}
+      pin_d13:   {text: "D13", page: 10, condition: "table 5.2, row 14: the digital header"}
+      pin_a4:    {text: "A4", page: 10, condition: "table 5.1, row 6: the analog header"}
+      pin_a5:    {text: "A5", page: 10, condition: "table 5.1, row 7: the analog header"}
+  crystal16:
+    document: "ECS Inc., HC-49USX quartz crystal, Rev. 2017"
+    url: https://www.ecsxtal.com/store/pdf/hc-49usx.pdf
+    figures:
+      tolerance: {text: "±30 ppm", page: 1, condition: "at +25 °C"}
+      three_lead: {text: "a version with a third lead in line (4X-3IL)", page: 1, condition: "figure 2 and the part numbering guide"}
+  resonator16:
+    document: "ECS Inc., ECS-CTE SMD ceramic resonator, Rev. 2024"
+    url: https://ecsxtal.com/store/pdf/ECS-CTE.pdf
+    figures:
+      tolerance: {text: "±0.5 %", page: 1, condition: "at +25 °C, 8.00 MHz to 16.00 MHz"}
+      terminals: {text: "three pad connections: 1 In/Out, 2 Gnd, 3 Out/In", page: 1, condition: "the pad connections table"}
+      purpose:   {text: "a cheap way to set a frequency where its exact value is not needed", page: 1, condition: "what the sheet says the part is for"}
+
+  reomax_bfc:
+    document: "Reomax Electronics, BFC series 5 x 20 mm fast-acting ceramic tube fuse, specification, version 2013001, revised 01/25/13"
+    # No url: the owner's copy, git-ignored (.team/sources/datasheets), read by course writer 1 and checked by the course
+    # lead on 2026-12-10. The series' figures by its sheet. Our two fuses are stamped BFC, the series' name (the owner,
+    # from the photographs), and the series is the maker's fast-acting one (the sheet's title, page 1): the caps say how
+    # fast the fuse is through that name. Only the scheme's separate letters F and H are not printed on them. Facts of
+    # our fuses stay in board.inside.fuses.
+    figures:
+      speed:         {text: "fast-acting", page: 1, condition: "the whole series, by the sheet's title"}
+      table_range:   {text: "100 mA to 31.5 A", page: 3, condition: "the table of ratings, rows BFC0100A to BFC2300A, which runs on to page 4"}
+      cert_range:    {text: "200 mA to 10 A", page: 3, condition: "the range the agencies' certification covers (UR and C-UR recognised, the others pending), not the series' range"}
+      voltage:       {text: "250 V/125 V", page: 4, condition: "the rated voltage of every row"}
+      drop_500:      {text: "1800 mV", page: 4, condition: "maximum voltage drop, the row BFC0500A (500 mA); the sheet does not state the current it is measured at"}
+      i2t_500:       {text: "0.2 A²s", page: 4, condition: "melting integral (I²t), the row BFC0500A (500 mA)"}
+      drop_630:      {text: "1500 mV", page: 4, condition: "maximum voltage drop, the row BFC0630A (630 mA); the sheet does not state the current it is measured at, and it has no 600 mA row"}
+      i2t_630:       {text: "0.3 A²s", page: 4, condition: "melting integral (I²t), the row BFC0630A (630 mA); the sheet has no 600 mA row"}
+      open_210:      {text: "30 minutes at most", page: 7, condition: "210 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_275:      {text: "10 ms to 2 s", page: 7, condition: "275 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_400:      {text: "3 ms to 300 ms", page: 7, condition: "400 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_1000:     {text: "20 ms at most", page: 7, condition: "1000 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      breaking:      {text: "1500 A at 250 V AC", page: 7, condition: "the breaking capacity; the insulation resistance above 0.1 MΩ after the test; ambient 25 °C ± 5 °C"}
+      curves:        {text: "one curve per rating, 200 mA to 10 A", page: 8, condition: "average time-current curves, not limits; none for 600 mA, and none is read for it from the 630 mA curve"}
+      mark_speed:    {text: "F, fast-acting", page: 5, condition: "mark 3 of the series' marking scheme"}
+      mark_current:  {text: "the rated current, in A or mA", page: 5, condition: "mark 4 of the series' marking scheme"}
+      mark_breaking: {text: "H, high breaking capacity", page: 5, condition: "mark 5 of the series' marking scheme; the sheet's own drawing on the same page prints L, so no sentence about what a cap shows rests on this key"}
+      mark_voltage:  {text: "125V/250V", page: 5, condition: "mark 6 of the series' marking scheme"}
+      mark_place:    {text: "not specified", page: 5, condition: "the size and the position of the marks"}
+      size:          {text: "5.2 mm ± 0.2 mm across, 20 mm ± 0.5 mm long", page: 5, condition: "the version without leads"}
+      cap:           {text: "nickel-plated brass", page: 6, condition: "the material list"}
+      body:          {text: "a ceramic tube, not transparent", page: 6, condition: "the material list"}
+      element:       {text: "an alloy", page: 6, condition: "the material list"}
+      filler:        {text: "silica", page: 6, condition: "the material list"}
+      leads:         {text: "tin-plated copper", page: 6, condition: "the material list, the leaded version"}

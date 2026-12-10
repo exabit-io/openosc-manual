@@ -1,5 +1,6 @@
-{#! sources: circuits/circuits.yml (pwm); tools/circuits.py (rc_facts, pwm facts); book: The Art of Electronics, third edition, section 13.2.8, page 888 (read for the citation; nothing is copied); this manual: generator/background, generator/waveforms, generator/level-module, scope-first/auto-setup, scope-trigger/edge, scope-trigger/modes, scope-measure/readouts, scope-measure/cursors, scope-measure/math-fft, scope-controls/vertical, dmm-functions/dc-voltage, dmm-tools/statistics; release:v0.23.12 !#}
+{#! sources: circuits/circuits.yml (pwm); tools/circuits.py (rc_facts, pwm facts); book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; this manual: generator/background, generator/waveforms, generator/level-module, scope-first/auto-setup, scope-trigger/edge, scope-trigger/modes, scope-measure/readouts, scope-measure/cursors, scope-measure/math-fft, scope-controls/vertical, dmm-functions/dc-voltage, dmm-tools/statistics; release:v0.23.12 !#}
 {% set c = circuits["pwm"].facts %}
+{% set g = ex("pwm-load") %}
 A pulsed output does one of two things: it is high, or it is low. Measured slowly, it looks like a
 steady voltage between those two levels. The part of each cycle spent high sets where that voltage sits.
 A resistor and a capacitor smooth the pulses, so that the steady voltage shows up on the capacitor.
@@ -17,7 +18,7 @@ You also need both probes. How the generator joins the circuit is in {{ ref("pra
 
 ### Build it
 
-How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to build a circuit") }}.
+How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboard") }}.
 
 1. Push **R1** into the breadboard with its two legs in two different rows. Call the row of its left leg
    the input row, and the row of its right leg the middle row.
@@ -28,6 +29,13 @@ How a breadboard joins its holes is in {{ ref("practice/building#holes", "How to
 4. Clip **both** ground clips to the ground row.
 5. Check every wire against the drawing. Then connect the generator last, as in
    {{ ref("practice/building#generator", "How to build a circuit") }}: its signal to the point marked GEN, its ground to the ground row.
+
+### What flows through the output
+
+R1 is the only part between the generator and the rest of the circuit, and the generator is the circuit's only source,
+so R1 is enough: no capacitor is needed in series, because no other source can make a steady path to GEN. What flows
+is the generator's own load. The largest current is the high level you read in step 2 over R1: {{ g.current }} for each
+volt of it, when the output goes high into an empty C1. It falls as C1 charges, and it is the current the instrument supplies.
 
 ### Measure it
 
@@ -55,8 +63,8 @@ guide, and check them against your own parts.
    channel 2, a rising edge at a level below the steady value, as in
    {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Single") }}. Set the time per
    division so that the climb, which takes about {{ c.five_tau }}, fits across the screen. Then empty C1. Follow the
-   steps in {{ ref("practice/building#safe", "Stay safe while you build") }}: unclip the generator's signal lead, hold a
-   resistor of {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}. Then press {{ key("MODE") }} for the meter. Select DC
+   steps in {{ ref("bench/safe", "Stay safe while you build") }}: unclip the generator's signal lead, push a
+   resistor of {{ c.drain_r }} in across C1, and leave it there for at least {{ c.drain_wait }}. Its legs hold it, so no hand is needed. Then press {{ key("MODE") }} for the meter. Select DC
    volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Connect the black lead
    to the ground row, then the red lead to C1's plus leg, and check that C1 reads close to 0 V. Take the resistor away, lift
    the meter leads, and press {{ key("MODE") }} to go back to the scope: unless a program has turned on
@@ -90,16 +98,15 @@ guide, and check them against your own parts.
 - **Channel 2 is zero.** The middle row is joined to the ground row, or R1 is not joined to the point marked GEN.
 - **Channel 2 shows the same pulses as channel 1.** C1 is not in the ground row, so nothing smooths the pulses.
 - **The meter's reading keeps creeping.** It has not settled. Wait about {{ c.five_tau }} after the change.
-- **Nothing changes when you change the duty.** The output is off, and a 1 kHz square with the output off is the
-  reference, not your wave. Switch the output on, and check that it reads {{ says("On") }}, as in step 1. No square at
-  all with the output off is normal when the 1 kHz reference setting is off, the oscilloscope is not in use, a zero
-  calibration runs, or the multimeter's serial output is on.
+- **Nothing changes when you change the duty.** The output is off. Switch the output on, and check that it reads
+  {{ says("On") }}, as in step 1. A square with the output off is the instrument's 1 kHz reference, not your wave, as
+  {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} explains.
 - **The steady level is not 9 V times the duty.** This circuit is not run from the battery. The level comes
   from the pulses, which step 2 measures.
 - **C1 is warm, or smells.** At once, unclip the generator's signal lead from the circuit: switching the output off is not
   enough. Do not touch C1 until it has cooled. Then follow the steps in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}. Where they say to hold a resistor across a capacitor, hold one of
-  {{ c.drain_r }} across C1 for at least {{ c.drain_wait }}, and, with both leads lifted, select DC volts, check the three things in
+  {{ ref("bench/safe", "Stay safe while you build") }}. Where they say to put a resistor across a capacitor, push one of
+  {{ c.drain_r }} in across C1 and leave it for at least {{ c.drain_wait }}, and, with both leads lifted, select DC volts, check the three things in
   {{ ref("dmm-first/battery#check", "Measure a battery") }}, connect the black lead to the ground row and then the red lead to
   C1, and check that it reads close to 0 V. It is probably the wrong way
   round, so check its stripe. Then check the wiring against the drawing, and clip the generator's signal lead back on last.

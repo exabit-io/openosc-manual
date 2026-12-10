@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (bounce); circuits/parts.yml (sw-push, r-10k, c-100n); tools/circuits.py (bounce_facts, draw_bounce); book: The Art of Electronics, third edition, section 10.4.1, part A, page 729, and section 1.4.2, page 21 (see also; read for the citation; nothing is copied); this manual: practice/building, practice/timer-oneshot, scope-first/probe, scope-first/run-stop, scope-trigger/edge, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-controls/zoom-pan, scope-measure/cursors, scope-measure/xy-reference !#}
+{#! sources: circuits/circuits.yml (bounce); circuits/parts.yml (sw-push, r-10k, c-100n); tools/circuits.py (bounce_facts, draw_bounce); book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; this manual: practice/building, practice/timer-oneshot, scope-first/probe, scope-first/run-stop, scope-trigger/edge, scope-trigger/modes, scope-trigger/advanced, scope-trigger/pretrigger, scope-controls/horizontal, scope-controls/zoom-pan, scope-measure/cursors, scope-measure/xy-reference !#}
 {% set c = circuits["bounce"].facts %}
 A push button is a pair of springy contacts. When it is pressed, the contacts touch, spring apart and touch again
 several times before they settle. A circuit that counts presses sees each of those contacts as a press. This circuit
@@ -33,8 +33,9 @@ capacitor is added in the second part, after the first part is built and measure
 
 1. Set the channel 1 probe to X10, as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Its input is in
    parallel with R1, so X10 changes the node least. Then press {{ key("MODE") }} for the meter. With both leads lifted, select DC volts and check the three things in
-   {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Then connect the black lead to the ground row, and the red
-   lead to the node. With the button
+   {{ ref("dmm-first/battery#check", "Measure a battery") }} first. Then use clip leads, as
+   {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} explains: clip the black lead on the ground row first, then the red lead on the
+   node, with neither clip touching the other. Both hands are then free for the button. With the button
    released, the node reads close to the battery's voltage. With the button pressed, it reads close to zero. When the
    button is pressed, {{ c.pressed_current }} flows through R1 and the button.
 2. Halfway between the node's two levels is {{ c.half }}. That is the trigger level to use.
@@ -85,14 +86,14 @@ capacitor is added in the second part, after the first part is built and measure
 
 - **The node never changes, or is always high or always low.** The button's pins are a joined pair, or the node is not on
   the same row as one pin. Use two diagonal pins. With the battery disconnected, and C1 at close to 0 V as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}, check R1 between the +9 V rail and the node, and the button
+  {{ ref("bench/safe", "Stay safe while you build") }}, check R1 between the +9 V rail and the node, and the button
   between the node and the ground row.
 - **No bounce shows.** Some buttons bounce very little. Press several times, reading the top line and arming the scope before each press, as in step 3, or change the
   button: disconnect the battery first, check with DC volts that C1 reads close to 0 V, as in
-  {{ ref("practice/building#safe", "Stay safe while you build") }}, change it, check the wiring against the drawing, and
+  {{ ref("bench/safe", "Stay safe while you build") }}, change it, check the wiring against the drawing, and
   connect the battery last. Then make the time per division faster.
 - **The rise is still sharp when you let go.** C1 is not across the button. Disconnect the battery first, and check with DC
-  volts that C1 reads close to 0 V, as in {{ ref("practice/building#safe", "Stay safe while you build") }}. Then move it so that
+  volts that C1 reads close to 0 V, as in {{ ref("bench/safe", "Stay safe while you build") }}. Then move it so that
   it joins the node to the ground row, and connect the battery last.
 - **The rise is faster or slower than {{ c.rise }} says.** C1 may not be the value in the parts list: check its mark. A
   ceramic capacitor can be a fifth away from its mark. A used battery peaks below its supply, so use the level in the

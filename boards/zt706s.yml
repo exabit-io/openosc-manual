@@ -54,6 +54,7 @@ manual:                                          # what the manufacturer's manua
   caution_ac: "25 V"
   scope_x1: "<150V (DC+AC peak)"                 # oscilloscope specifications, PDF p39; probe note PDF p13
   scope_x10: "<300V (DC+AC peak)"
+  scope_impedance: "1MΩ,@16pf"                    # oscilloscope specifications, PDF p39, the same table: "Input Impedance"
   generator_caution: true                        # PDF p25: no external voltage on the generator output; common ground
 markings:
   v_jack: "600V CAT IV, 1000V CAT III"          # between VΩHz and COM, with an earth symbol

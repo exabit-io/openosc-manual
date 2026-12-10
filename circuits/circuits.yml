@@ -1,19 +1,27 @@
 # The practice circuits. For each: the drawing function in tools/circuits.py, the parts by reference
 # designator (ids of circuits/parts.yml), parts of a variation the text describes (`also`), where
 # The Art of Electronics teaches it (`book`: section, its title, the printed pages from the one its heading
-# is on: each checked against the book; `also: true` marks a "see also"), and the sections of this manual
+# is on: each checked against the book; `also: true` marks a "see also"; `book: <key>` names another book of `books:`,
+# the default is aoe), and the sections of this manual
 # whose features the circuit exercises (`exercises`; one that only one model has is skipped on the other).
 # `alt` describes the drawing for a reader who cannot see it; {R1} prints the value of R1.
 # `section` names the section of the chapter that shows the circuit, when it is not the circuit's own id.
 # `generator: true` marks a circuit the signal generator feeds: its parts list names the generator's leads.
 # Rules: every circuit runs from a 9 V battery or less. The drawings are our own. The book is cited, never
 # copied: no figure and no sentence of it is in this repository.
-book:
-  title: The Art of Electronics
-  edition: third edition
-  authors: Paul Horowitz and Winfield Hill
-  publisher: Cambridge University Press
-  year: 2015
+books:
+  aoe:
+    title: The Art of Electronics
+    edition: third edition
+    authors: Paul Horowitz and Winfield Hill
+    publisher: Cambridge University Press
+    year: 2015
+  mims:
+    title: "Getting Started in Electronics"
+    edition: "twelfth printing, 1994"
+    authors: "Forrest M. Mims III"
+    publisher: "Radio Shack"
+    year: 1983
 
 circuits:
   symbols:
@@ -74,10 +82,10 @@ circuits:
     title: A rectifier and its smoothing capacitor
     drawing: rectifier
     generator: true
-    alt: The generator feeds a {C2} capacitor, plus side toward the generator. After it a {R2} resistor goes to ground and a {D1} diode leads on. After the diode a {R1} resistor and a {C1} capacitor both go to ground. Channel 1 looks at the diode's input and channel 2 at the output. Both ground clips and the generator's ground wire are on the ground point.
+    alt: The generator feeds a {R3} resistor and then a {C2} capacitor, plus side toward the resistor and the generator. After it a {R2} resistor goes to ground and a {D1} diode leads on. After the diode a {R1} resistor and a {C1} capacitor both go to ground. Channel 1 looks at the diode's input and channel 2 at the output. Both ground clips and the generator's ground wire are on the ground point.
     # C1 is ceramic (no plus side). D1 is a 1N4148 on purpose: a Schottky diode leaks backwards about as much
     # as this load draws, so it is only the variation.
-    parts: {C2: c-10u, R2: r-10k, D1: d-signal, R1: r-100k, C1: c-100n}
+    parts: {R3: r-1k, C2: c-10u, R2: r-10k, D1: d-signal, R1: r-100k, C1: c-100n}
     also: {d-schottky: 1}
     book: [{section: "1.6.2", title: "Rectification", page: "31"}, {section: "1.6.3", title: "Power-supply filtering", page: "32"}]
     exercises: [generator/waveforms, generator/level-dac, generator/level-module, scope-controls/vertical, scope-measure/readouts, scope-measure/math-fft, dmm-functions/ac-voltage, dmm-functions/dc-voltage]
@@ -87,6 +95,7 @@ circuits:
     generator: true
     alt: The generator feeds a {R1} resistor. After the resistor a {L1} coil and a {C1} capacitor both go to ground. Channel 1 looks at the generator's signal and channel 2 at the coil and the capacitor. Both ground clips and the generator's ground wire are on the ground point.
     parts: {R1: r-1k, L1: l-1m, C1: c-100n}
+    also: {r-4k7: 1, r-100: 1}   # the swap of R1: a bigger and a smaller resistor from the same pack
     book: [{section: "1.7.14", title: "Resonant circuits", page: "52-53"}]
     exercises: [dmm-functions/resistance, generator/waveforms, scope-first/auto-setup, scope-bode/run, scope-measure/readouts, scope-measure/math-fft, scope-measure/cursors, scope-trigger/edge]
   transistor-switch:

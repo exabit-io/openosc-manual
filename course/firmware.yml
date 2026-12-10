@@ -1,0 +1,138 @@
+# Limits of the firmware that the electronics part states, read from the pinned firmware by tools/course.py
+# (firmware_values) and printed through {{ ex("firmware").<key> }}. Nothing here is a number: each entry says where the
+# number is. `name`: an identifier assigned once (`Name = value` or `Name{value}`); `pattern`: a regular expression,
+# anchored on the code around the number, whose groups are the values. Either must be found exactly once in `file`,
+# or the build stops. `unit` and `scale` are ours: the unit the value is printed in, and what one unit of the
+# firmware's number is in it. `as`: percent (a share), fraction (a divisor n, said as one n-th), ratio (two groups,
+# the denominator first, said in words), plusminus (two groups that must agree, said as ±). `group`: which group of a
+# pattern this entry takes (the first by default).
+constants:
+  # The hardware counter's timed edges (time/counting): when it starts timing and when it hands back to Gate.
+  enter_hz:     {file: include/openosc/acquisition/reciprocal_counter.hpp, name: EnterHz, unit: Hz}
+  slow_hz:      {file: include/openosc/acquisition/reciprocal_counter.hpp, name: SlowHz, unit: Hz}
+  return_hz:    {file: include/openosc/acquisition/reciprocal_counter.hpp, name: ReturnHz, unit: Hz}
+  window:       {file: include/openosc/acquisition/reciprocal_counter.hpp, name: WindowMs, unit: s, scale: 0.001}
+  chatter:      {file: include/openosc/acquisition/reciprocal_counter.hpp, name: ChatterRatio, as: fraction}
+  # The capture filter: the firmware sets the code 3 and states its meaning beside it, N = 8 samples; the pattern
+  # holds both, so a change of either stops the build.
+  capture_samples: {file: include/openosc/acquisition/reciprocal_counter.hpp, pattern: 'CaptureFilter=3; // IC1F: N = (\d+) samples'}
+  # The hardware counter's gate windows (time/counting, ex(gate-count)): the shortest and longest window, the edges aimed for.
+  gate_min:     {file: include/openosc/acquisition/counter_window.hpp, name: MinimumUs, unit: s, scale: 0.000001}
+  gate_max:     {file: include/openosc/acquisition/counter_window.hpp, name: MaximumUs, unit: s, scale: 0.000001}
+  gate_target:  {file: include/openosc/acquisition/counter_window.hpp, name: TargetEdges}
+  # The oscilloscope's frequency readout (time/counting): the two arming levels, the candidate, the agreement.
+  arm_low:      {file: src/acquisition/analysis.cpp, pattern: 'const double rearm = minimum \+ \(maximum - minimum\) \* ([0-9.]+);', as: percent}
+  arm_high:     {file: src/acquisition/analysis.cpp, pattern: 'const double upper = minimum \+ \(maximum - minimum\) \* ([0-9.]+);', as: percent}
+  consensus:    {file: include/openosc/acquisition/analysis.hpp, name: ConsensusPrefix}
+  agree_band:   {file: src/acquisition/analysis.cpp, pattern: 'if \(std::abs\(period - candidate\) > ([0-9.]+) \* candidate\) return;', as: percent}
+  agree_share:  {file: src/acquisition/analysis.cpp, pattern: 'if \((\d+) \* c\.agreeing < (\d+) \* periods\) return;', as: ratio}
+  # The counter's clock correction row (time/counting).
+  ppm_range:    {file: include/openosc/ui/scope/options.hpp, pattern: 'ppm >= -(\d+) && ppm <= (\d+)', as: plusminus, unit: ppm}
+  # The processor's clock in each run mode (time/counting, time/oscillator); the third is given in MHz.
+  run_mode_0:   {file: include/openosc/settings/run_mode.hpp, pattern: 'RunModes\[\] = \{\{(\d+), \d+, \d+, \d+\}, \{(\d+), \d+, \d+, \d+\}, overclockedRunMode\((\d+), \d+\)\};', group: 1, unit: Hz}
+  run_mode_1:   {file: include/openosc/settings/run_mode.hpp, pattern: 'RunModes\[\] = \{\{(\d+), \d+, \d+, \d+\}, \{(\d+), \d+, \d+, \d+\}, overclockedRunMode\((\d+), \d+\)\};', group: 2, unit: Hz}
+  run_mode_2:   {file: include/openosc/settings/run_mode.hpp, pattern: 'RunModes\[\] = \{\{(\d+), \d+, \d+, \d+\}, \{(\d+), \d+, \d+, \d+\}, overclockedRunMode\((\d+), \d+\)\};', group: 3, unit: Hz, scale: 1000000}
+  # ---- Between voltages and numbers: the converters, the sampling and the steps (the course senior, 2026-12-10) ----
+  # The oscilloscope's sample: a signed code. The clip limits are the codes the readouts treat as the ends of the
+  # converter (measurements.hpp); the firmware also says in two comments that its samples are 8 bits (record_depths.hpp,
+  # sample_moments.hpp). BITS FOLLOW FROM THE CODE: 127 - (-128) + 1 = 256 codes = 8 bits; the tool works that, not prose.
+  adc_code_low:  {file: include/openosc/acquisition/measurements.hpp, name: ClipLow}
+  adc_code_high: {file: include/openosc/acquisition/measurements.hpp, name: ClipHigh}
+  adc_bits:      {file: include/openosc/acquisition/record_depths.hpp, pattern: 'budget of (\d+)-bit samples', unit: bit}
+  # The converters' own rating, in a comment of run_mode.hpp ("The ADCs are marked MXT2088 (MXTronics, 100 MSPS, ..."). The
+  # file says only that 90 MS/s at 360 MHz is within it; that 140 MS/s of the 280/140 profile is above it is a comparison
+  # the tool can make of this figure and the rate it works out, and the section should state it as that.
+  adc_rating:    {file: include/openosc/settings/run_mode.hpp, pattern: 'MXT2088 \(MXTronics, (\d+) MSPS', unit: S/s, scale: 1000000}
+  # The clock divider of each run mode (the third number of each RunModes entry). THE SAMPLE RATE IS NOT A CONSTANT: the
+  # file's maximumSampleRate() is `coreHz / adcDivider` (100, 140 and 90 MS/s for 200, 280 and 360 MHz), so the tool
+  # divides run_mode_N by adc_divider_N. The third mode is written overclockedRunMode(mhz, divider).
+  adc_divider_0: {file: include/openosc/settings/run_mode.hpp, pattern: 'RunModes\[\] = \{\{\d+, \d+, (\d+), \d+\}, \{\d+, \d+, (\d+), \d+\}, overclockedRunMode\(\d+, (\d+)\)\};', group: 1}
+  adc_divider_1: {file: include/openosc/settings/run_mode.hpp, pattern: 'RunModes\[\] = \{\{\d+, \d+, (\d+), \d+\}, \{\d+, \d+, (\d+), \d+\}, overclockedRunMode\(\d+, (\d+)\)\};', group: 2}
+  adc_divider_2: {file: include/openosc/settings/run_mode.hpp, pattern: 'RunModes\[\] = \{\{\d+, \d+, (\d+), \d+\}, \{\d+, \d+, (\d+), \d+\}, overclockedRunMode\(\d+, (\d+)\)\};', group: 3}
+  # What the sample rate is at a time per division (sample_plan.hpp): the record's points less one over ten divisions,
+  # at most the run mode's rate. NOT A CONSTANT: rate = (points - 1) x 1e9 / (divisions x timebase in ns), capped. The
+  # number below is 1e9 over the ten divisions; the tool checks that 1e9 / it equals scope_columns before it uses the rule.
+  record_rate_factor: {file: include/openosc/acquisition/sample_plan.hpp, pattern: 'uint64_t numerator = uint64_t\(visible - 1\) \* (\d+);'}
+  scope_columns: {file: include/openosc/ui/scope/plot_frame.hpp, pattern: 'HorizontalDivisions = (\d+), DefaultVerticalDivisions = (\d+), SquareVerticalDivisions = (\d+);', group: 1}
+  scope_rows:    {file: include/openosc/ui/scope/plot_frame.hpp, pattern: 'HorizontalDivisions = (\d+), DefaultVerticalDivisions = (\d+), SquareVerticalDivisions = (\d+);', group: 2}
+  scope_rows_square: {file: include/openosc/ui/scope/plot_frame.hpp, pattern: 'HorizontalDivisions = (\d+), DefaultVerticalDivisions = (\d+), SquareVerticalDivisions = (\d+);', group: 3}
+  # The fastest and the slowest time per division (timebases.hpp, nanoseconds in the file).
+  timebase_fast: {file: include/openosc/acquisition/timebases.hpp, pattern: 'Values\[\] = \{(\d+),', unit: s, scale: 0.000000001}
+  timebase_slow: {file: include/openosc/acquisition/timebases.hpp, pattern: 'Values\[\] = \{[^}]*?(\d+)ULL\};', unit: s, scale: 0.000000001}
+  # The record memory, in points shared by the channels that are on (one channel gets all, two share): the smallest
+  # (the default) and the largest step (record_depths.hpp). The file calls each a "budget of 8-bit samples".
+  record_least:  {file: include/openosc/acquisition/record_depths.hpp, pattern: 'Steps\[\] = \{(\d+), \d+, \d+, (\d+)\};', group: 1}
+  record_most:   {file: include/openosc/acquisition/record_depths.hpp, pattern: 'Steps\[\] = \{(\d+), \d+, \d+, (\d+)\};', group: 2}
+  # How far up a rate shows a frequency (analysis.hpp, ToneEstimate): the readout takes its edges' frequency when there are
+  # 1 / Lowest = 8 points to a cycle or more; with fewer, the edges stand only when `Regular` of their periods agree and
+  # match the tone's frequency within `Agreement`, otherwise the tone finder's frequency (found between Lowest and Highest
+  # times the sample rate, in a record of at least 4 x Coarse points) or none. Above Highest nothing is shown: a signal
+  # above half the rate reads as its alias, as the file says. THE HIGHEST FREQUENCY A READOUT SHOWS is Highest x the
+  # sample rate: the tool works it from tone_highest and the sample rate, not a constant of its own.
+  tone_lowest:   {file: include/openosc/acquisition/analysis.hpp, pattern: 'Share = ([0-9.]+), Lowest = ([0-9.]+), Highest = ([0-9.]+);', group: 2}
+  tone_highest:  {file: include/openosc/acquisition/analysis.hpp, pattern: 'Share = ([0-9.]+), Lowest = ([0-9.]+), Highest = ([0-9.]+);', group: 3, as: percent}
+  tone_regular:  {file: include/openosc/acquisition/analysis.hpp, pattern: 'Regular = ([0-9.]+), Agreement = ([0-9.e-]+);', group: 1, as: percent}
+  tone_agreement: {file: include/openosc/acquisition/analysis.hpp, pattern: 'Regular = ([0-9.]+), Agreement = ([0-9.e-]+);', group: 2, unit: ppm, scale: 1000000}
+  tone_coarse:   {file: include/openosc/acquisition/analysis.hpp, name: Coarse}
+  # The Bode analysis refuses a tone this far up the sample rate (it is flagged Alias) and with fewer cycles in the record.
+  bode_alias:    {file: include/openosc/acquisition/bode.hpp, pattern: 'MinimumCycles = (\d+), MaximumFraction = ([0-9.]+);', group: 2, as: percent}
+  bode_cycles:   {file: include/openosc/acquisition/bode.hpp, pattern: 'MinimumCycles = (\d+), MaximumFraction = ([0-9.]+);', group: 1}
+  # The counter's check against the record's own frequency: the tolerance it allows for converter clock, source clock and
+  # interpolation, and the fewest periods a short window needs before its frequency is taken from the record itself.
+  counter_tolerance: {file: include/openosc/acquisition/measurements.hpp, name: RelativeTolerance, as: percent}
+  record_periods: {file: include/openosc/acquisition/measurements.hpp, name: MinimumPeriods}
+  # The trigger level is a number turned into a voltage by a 12-bit converter (DAC1 loads its 12-bit register): the
+  # code is voltage x 4096 / 2500 with the voltage in millivolts. The two numbers are read here; THE STEP IS NOT A
+  # CONSTANT: the tool works reference / levels (2.5 V / 4096 = 0.61 mV at the converter's pin, before the front end).
+  trigger_dac_levels: {file: include/openosc/acquisition/trigger_reference.hpp, pattern: 'uint16_t\(voltage\*(\d+)/(\d+)\)', group: 1}
+  trigger_dac_reference: {file: include/openosc/acquisition/trigger_reference.hpp, pattern: 'uint16_t\(voltage\*(\d+)/(\d+)\)', group: 2, unit: V, scale: 0.001}
+  # The oscilloscope's vertical offsets are set by PWM (TIM8, frontend.cpp): the counter counts 0 to ARR, so a period is
+  # ARR + 1 ticks and the compare value sets the share of it that is high; the file starts both channels at 5000. THE
+  # FREQUENCY IS NOT A CONSTANT: timer clock / ((PSC + 1) x (ARR + 1)), the timer clock being the processor's clock of the
+  # run mode (the tool reads run_mode_N; NOT VERIFIED here that TIM8's bus gives it the core clock: run_mode.hpp says TIM1 and TIM3
+  # run at the core clock, TIM8 is on the same bus as TIM1, and TimerClock::apb2() in interrupts.cpp is the function to read). The
+  # filter that turns the pulses into a level is on the board, not in the firmware.
+  offset_pwm_top:    {file: src/acquisition/frontend.cpp, pattern: 'TIM8->ARR = (\d+);'}
+  offset_pwm_prescaler: {file: src/acquisition/frontend.cpp, pattern: 'TIM8->PSC = (\d+);'}
+  offset_pwm_start:  {file: src/acquisition/frontend.cpp, pattern: 'TIM8->CCR1 = (\d+);'}
+  # The meter: the firmware does not state its converter, only the counts its display scales to (scale.hpp): the ZT-706S
+  # 66000, the ZT-703S 25000, a capacitance 10000, and a diode test 3.3 V (counts of millivolts). The link to the meter chip
+  # is 9600 baud (uart_dma.cpp). A step on a range is the range's full scale over its counts: the tool works it.
+  meter_counts_706s: {file: include/openosc/measurement/dmm/scale.hpp, pattern: 'Counts66000 \? CountScale\{(\d+), \d+\} : CountScale\{(\d+), \d+\}', group: 1}
+  meter_counts_703s: {file: include/openosc/measurement/dmm/scale.hpp, pattern: 'Counts66000 \? CountScale\{(\d+), \d+\} : CountScale\{(\d+), \d+\}', group: 2}
+  meter_counts_capacitance: {file: include/openosc/measurement/dmm/scale.hpp, pattern: 'CapacitanceScale\{(\d+), \d+\}'}
+  meter_diode_top:   {file: include/openosc/measurement/dmm/scale.hpp, pattern: 'DiodeScale\{(\d+), \d+, \d+, \d+\}', unit: V, scale: 0.001}
+  meter_baud:        {file: src/measurement/dmm/uart_dma.cpp, pattern: 'UART5->BRR = \(HAL_RCC_GetPCLK1Freq\(\) \+ \d+\) / (\d+);'}
+  # The ZT-706S generator is an outside module that plays one-byte samples from a clock the factory takes as 200 MHz (nominal:
+  # the file says the module's real clock and output voltage are not established). A waveform has this many samples; a
+  # code of 0 to 4095 a user loads goes out as the nearest byte (code x 255 / 4095). BITS FOLLOW: 255 is the highest byte, 8 bits.
+  gen_module_clock:  {file: include/openosc/generator/module_wave.hpp, name: ClockHz, unit: Hz}
+  gen_module_points_least: {file: include/openosc/generator/waveform.hpp, pattern: 'MinimumPoints = (\d+), MaximumPoints = (\d+);\s+static constexpr uint16_t MaximumCode = 4095;\s+static constexpr uint32_t ClockHz', group: 1}
+  gen_module_points_most:  {file: include/openosc/generator/waveform.hpp, pattern: 'MinimumPoints = (\d+), MaximumPoints = (\d+);\s+static constexpr uint16_t MaximumCode = 4095;\s+static constexpr uint32_t ClockHz', group: 2}
+  gen_module_byte_top: {file: include/openosc/generator/waveform.hpp, pattern: 'uint8_t\(\(uint32_t\(code\) \* (\d+) \+ MaximumCode / 2\) / MaximumCode\)'}
+  gen_module_volts_top: {file: include/openosc/generator/module_wave.hpp, name: MaximumMillivolts, unit: V, scale: 0.001}
+  gen_module_volts_step: {file: include/openosc/generator/capabilities.hpp, name: AmplitudeStepMillivolts, unit: V, scale: 0.001}
+  # The highest frequency of the module per shape (millihertz in the file): sine, then sawtooth, then every other shape.
+  gen_module_sine_top: {file: include/openosc/generator/capabilities.hpp, pattern: 'Shape::Sine \|\| shape == Shape::Arbitrary \? (\d+)ULL : shape == Shape::Sawtooth \? (\d+)ULL : (\d+)ULL;', group: 1, unit: Hz, scale: 0.001}
+  gen_module_saw_top:  {file: include/openosc/generator/capabilities.hpp, pattern: 'Shape::Sine \|\| shape == Shape::Arbitrary \? (\d+)ULL : shape == Shape::Sawtooth \? (\d+)ULL : (\d+)ULL;', group: 2, unit: Hz, scale: 0.001}
+  gen_module_other_top: {file: include/openosc/generator/capabilities.hpp, pattern: 'Shape::Sine \|\| shape == Shape::Arbitrary \? (\d+)ULL : shape == Shape::Sawtooth \? (\d+)ULL : (\d+)ULL;', group: 3, unit: Hz, scale: 0.001}
+  # The ZT-703S generator is the processor's own 12-bit DAC (codes 0 to 4095) streamed by a timer, one update a code. The
+  # update rate is at most the first number below; the timer ticks per update are at least the second (25) and, on the
+  # 200 MHz run mode, the third (32): THE UPDATE RATE IS NOT A CONSTANT: min(timer clock / ticks, the first number), 6.25 MS/s at
+  # 200 MHz, 10 MS/s at 280 and 360 (waveform.hpp, DacCapabilities::minimumDivider). The highest frequency of a shape follows
+  # as update rate / points to a period (at least gen_dac_points_least), and not above the shape's own limit below.
+  gen_dac_code_top:  {file: include/openosc/generator/waveform.hpp, pattern: 'MaximumCode = (\d+);\s+static constexpr uint32_t MinimumSamplesPerSecond = 1, MaximumSamplesPerSecond = DacCapabilities'}
+  gen_dac_rate_top:  {file: include/openosc/generator/waveform.hpp, pattern: 'MaximumSamplesPerSecond = (\d+), MinimumTimerTicks = (\d+), SlowProfileTimerTicks = (\d+);', group: 1, unit: S/s}
+  gen_dac_ticks_least: {file: include/openosc/generator/waveform.hpp, pattern: 'MaximumSamplesPerSecond = (\d+), MinimumTimerTicks = (\d+), SlowProfileTimerTicks = (\d+);', group: 2}
+  gen_dac_ticks_slow:  {file: include/openosc/generator/waveform.hpp, pattern: 'MaximumSamplesPerSecond = (\d+), MinimumTimerTicks = (\d+), SlowProfileTimerTicks = (\d+);', group: 3}
+  gen_dac_points_least: {file: include/openosc/generator/waveform.hpp, pattern: 'static constexpr unsigned MinimumPoints = (\d+), MaximumPoints = (\d+);\s+// The fewest timer ticks', group: 1}
+  gen_dac_points_most:  {file: include/openosc/generator/waveform.hpp, pattern: 'static constexpr unsigned MinimumPoints = (\d+), MaximumPoints = (\d+);\s+// The fewest timer ticks', group: 2}
+  # The ZT-703S shapes' own highest frequencies (millihertz in the file, in the order sine, square, triangle, half sine,
+  # positive sine, sawtooth): examples.yml's `feedback` comment gives 344 kHz for the sine.
+  gen_dac_sine_top:  {file: include/openosc/generator/waveform.hpp, pattern: 'maxima\[\] = \{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+)\};', group: 1, unit: Hz, scale: 0.001}
+  # The ZT-703S's dedicated square (the 1 kHz reference, also the "Reference 1kHz" preset) is PWM, not the DAC: the timer
+  # ticks at 1 MHz (PSC = core MHz - 1) and counts to ARR, so a period is ARR + 1 ticks and the high part CCR of them.
+  gen_pwm_top:       {file: include/openosc/generator/waveform.hpp, pattern: 'ARR (\d+),\s*// CCR (\d+);', group: 1}
+  gen_pwm_compare:   {file: include/openosc/generator/waveform.hpp, pattern: 'ARR (\d+),\s*// CCR (\d+);', group: 2}
+  # The generator's 1 kHz reference, as the firmware sets it (practice/pwm; writer 2's reading).
+  reference_hz: {file: include/openosc/generator/waveform.hpp, pattern: 'frequencyHz = \{(\d+), 1\};', unit: Hz}
