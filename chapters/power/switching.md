@@ -48,6 +48,8 @@ The resistor's heat, averaged over the 555's duty of {{ x.duty }}, is at most {{
 
 **Check.** Read three things. First, channel 2 climbs to a level in {{ x.end_voltage }}: the supply, less the output's drop, over the resistor plus the coil's wire resistance, times the resistor. The sheet gives the drop only at 100 mA, {{ x.drop }} typical ({{ n.voh_5v_condition }}, page {{ n.voh_5v_page }}); at our current it is between that and none, so the level is a range. Second, it reaches 63 % of that level, a level in {{ x.level_63 }}, after L over the resistor plus the coil's wire resistance: {{ x.tau }} for the typical coil, or {{ x.coil_l }} over your own total. The kit's coil has no data sheet, so its inductance is its name. Third, the second way: press {{ key("MODE") }} for the meter. With both leads lifted, select DC volts and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Clip the black lead on the ground row first, then the red lead on the row between the coil and the resistor. The reading is the average, in {{ x.average }}, the duty times the plateau. Lift both leads, and press {{ key("MODE") }} to go back to the scope.
 
+A ready-made step-down module is set and read in {{ ref("power/step-down", "A step-down module: set it, then read it") }}.
+
 ### In the instrument
 
 {% if board.inside is defined %}Our board has coils. Three are printed {{ onboard("4r7").marking }}, {{ onboard("4r7").where }}. One is printed {{ onboard("220").marking }}, {{ onboard("220").where }}, on the display side. The part printed {{ onboard("ss34").marking }} is {{ onboard("ss34").where }}. We have not traced them, so we do not know whether they form a converter.{% else %}We have not examined the inside of the ZT-703S.{% endif +%}
