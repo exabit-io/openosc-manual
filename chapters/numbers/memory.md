@@ -22,8 +22,8 @@ The trigger sets the latch and the reset clears it. To use only those two, we ti
 threshold comparator never sees a voltage above its level, and the only inputs that act are the two we press. A resistor
 from each of those pins to the supply holds it high while its button is up. Pressing the button pulls the pin low.
 
-The latch keeps its state between presses, so the output stays where the last button put it. The sheet's order matters
-here: the reset overrides the trigger, so pressing both at once leaves the output low.
+The latch keeps its state between presses, so the output stays where the last button put it. The sheet says the reset can
+override the trigger (page 10).
 
 ### Measure it
 
@@ -46,26 +46,28 @@ use the timing parts of the one-shot, or its LED.
 Read the supply first: select DC volts, and check the three things in
 {{ ref("dmm-first/battery", "Measure a battery") }} with the black lead on the ground row and the red on the supply row. Then:
 
-8. Set channel 1 to DC coupling, and the time per division to one second, as
+8. Set channel 1 to DC coupling, at a volts per division that holds the battery's voltage on the screen (the zero can move
+   down, as {{ ref("scope-controls/vertical", "Vertical") }} explains), and the time per division to one second, as
    {{ ref("scope-controls/horizontal", "Horizontal") }} shows.
 9. Press the set button and hold it. The output goes high. Let it go: the output stays high. Read it on the meter, as
    {{ ref("dmm-functions/dc-voltage", "DC voltage") }} shows, and on channel 1, with
    {{ ref("scope-measure/readouts", "Automatic measurements") }}.
 10. Press the reset button and let it go. The output goes low, and stays low.
-11. Press both buttons at once, then let both go. The output is low, because the reset overrides the set.
+11. Press both buttons at once. The output goes low. Let go of the set button first, then the reset button: the output stays
+   low through both. If you let go of the reset first, the set button is still pressed, and the output goes high.
 12. Repeat steps 9 and 10 a few times, pressing the buttons slowly, and read the output each time.
 
-A push button bounces, as {{ ref("practice/bounce", "A push button and its bounce") }} shows. The latch should not chatter with it:
-the first contact sets or resets it, and the later bounces change nothing. Watch the output at the moment of the press to see
-whether that holds on your board.
+A push button bounces, as {{ ref("practice/bounce", "A push button and its bounce") }} shows. This section does not measure
+the bounce of these buttons.
 
-**Check.** The output stays where the last button put it: after the set button it reads high and stays high once the button is let
-go; after the reset button it reads low and stays low. The meter and channel 1 show the same state. The check is about the
-state. This section does not quote a level for the output.
+**Check.** The output stays where the last button put it: after the set button it reads high and stays high once the button is
+let go; after the reset button it reads low and stays low. Press both, let go of the set button first, then the reset button,
+and the output stays low through both. The meter and channel 1 show the same state. The check is about the state. This section
+does not quote a level for the output.
 
 ### In the instrument
 
-{% if board.inside is defined %}The instrument keeps its bits in two places, as {{ ref("inside/blocks", "the block diagram") }} names. Its external NOR flash keeps
-its bits with the power off. The processor's own memory is volatile: it loses what it holds when the power goes.{% else %}We have not examined the board of the ZT-703S, so we do not say what its memory holds.{% endif +%}
+{% if board.inside is defined %}The block diagram in {{ ref("inside/blocks", "How the parts work together") }} names the external NOR flash, which keeps
+its bits with the power off. The processor's working memory (RAM) loses its bits when the power goes.{% else %}We have not examined the board of the ZT-703S, so we do not say what its memory holds.{% endif +%}
 
 **Read more.** {{ book() }}.
