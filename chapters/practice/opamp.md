@@ -81,7 +81,7 @@ The manufacturer's manual for the ZT-706S says of the generator's output: "{{ g.
    {{ ref("dmm-first/battery#check", "Measure a battery") }}. Put the black lead on the ground row. Then touch the red
    lead to pin 3 and to pin 1. Both should read about {{ c.bias }}. Lift both leads and press {{ key("MODE") }} to go
    back to the scope.
-6. Run a Bode plot as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The low end of the response is about
+6. Run a Bode plot as in {{ ref("scope-bode/run", "Running a sweep") }}. The low end of the response is about
    {{ c.low_cutoff }}, so set Start below it. The top depends on which LM358 you have. Texas Instruments gives a
    typical gain-bandwidth of {{ c.gbw }} for its LM358 and {{ c.gbw_b }} for its LM358B: at this gain, a top of
    about {{ c.bandwidth }} or {{ c.bandwidth_b }}. Other makers' parts differ. Set Stop well above the higher
