@@ -350,16 +350,20 @@ def sine_test(ch1_target, gain, out_limit, reduction):
             "reduction": f"{reduction:.0f}", "gen_start": volts(ch1_target * reduction)}
 
 
-def generator_output(held, charge_r, empty_r, r5, r6, c, emitter=None):
+def generator_output(held, charge_r, empty_r, r5, r6, c, emitter=None, reference=None):
     """What C1's charge asks of the generator's output in the two coupled circuits (R5 to the generator, R6 to ground,
-    C1 into a bias node held at `held` volts). Charging, battery on and C1 empty, the lead going on first: `held`
-    behind `charge_r` (the bias Thevenin resistance) into R5 with R6 side by side. Emptying, the battery off and the lead
-    on: C1's charge goes through `empty_r` (the bias resistor still joined to ground) and R5 with R6. Of the whole
-    current only R6's share of R5 and R6 passes through R5, and so through the output. The generator's own resistance is
-    not counted (not established): each figure is the most it can be. If `emitter` (the amplifier's R4) is given, the
-    transistor's base junction also carries current while the base is above BASE_EMITTER: it adds to the emptying
-    current until C1 has fallen to the voltage where the base meets BASE_EMITTER, and the figures for that stretch
-    are `junction_peak` and `junction_time`."""
+    C1 into a bias node held at `held` volts), with the output at rest and its own resistance left out (not
+    established). Charging, battery on and C1 empty, the lead going on first: `held` behind `charge_r` (the bias
+    Thevenin resistance) into R5 with R6 side by side. Emptying, the battery off and the lead on: C1's charge goes
+    through `empty_r` (the bias resistor still joined to ground) and R5 with R6. Of the whole current only R6's share
+    of R5 and R6 passes through R5, and so through the output.
+    If `emitter` (the amplifier's R4) is given, the transistor's base junction also carries current while the base is
+    above BASE_EMITTER: the current through R5 starts at `junction_peak` (the junction's and the resistors' together)
+    and the junction stops after `junction_time`, when C1 has fallen to BASE_EMITTER * (1 + par / empty_r) and the
+    resistors alone carry `junction_end`. `empty_peak` and `empty_five` are the resistors alone from the start.
+    If `reference` is given (the height of the instrument's own 1 kHz square, which is on the terminal while the
+    output is off), `reference_peak` is the current through R5 while the square is high: it falls on R5 and on R6
+    side by side with the bias resistance behind C1."""
     par = r5 * r6 / (r5 + r6)
     share = r6 / (r5 + r6)
     out = {"charge_peak": eng(held / (charge_r + par) * share, "A", 2), "charge_five": eng(5 * (charge_r + par) * c, "s", 2),
@@ -376,6 +380,9 @@ def generator_output(held, charge_r, empty_r, r5, r6, c, emitter=None):
             out["junction_peak"] = eng((a * held + b) * share, "A", 2)
             rest = -b / a
             out["junction_time"] = eng(c / a * math.log((held - rest) / (stop - rest)), "s", 2)
+            out["junction_end"] = eng(stop / (empty_r + par) * share, "A", 2)
+    if reference is not None:
+        out["reference_peak"] = eng(reference / (r5 + r6 * charge_r / (r6 + charge_r)), "A", 2)
     return out
 
 
@@ -403,7 +410,8 @@ def amplifier_facts(v):
     return {**sine_test(AMPLIFIER_CH1, gain, 2 * min(fully_on, off), (v["R5"] + v["R6"]) / v["R6"]), **band,
             "base": volts(base), "emitter": volts(emitter), "collector": volts(collector),
             "current": eng(current, "A", 2), "gain": f"{v['R3'] / v['R4']:.1f}",
-            **generator_output(base, v["R1"] * v["R2"] / (v["R1"] + v["R2"]), v["R2"], v["R5"], v["R6"], v["C1"], v["R4"])}
+            **generator_output(base, v["R1"] * v["R2"] / (v["R1"] + v["R2"]), v["R2"], v["R5"], v["R6"], v["C1"], v["R4"],
+                               observed("zt706s", "probe_reference", "peak_to_peak"))}
 
 
 def opamp_facts(v):
@@ -427,7 +435,8 @@ def opamp_facts(v):
             "gbw": eng(v["U1_gbw"], "Hz", 2), "gbw_b": eng(v["U1_gbw_b"], "Hz", 2),  # the two LM358 kinds
             "bandwidth": eng(v["U1_gbw"] / gain, "Hz", 2), "bandwidth_b": eng(v["U1_gbw_b"] / gain, "Hz", 2),
             "low_cutoff": eng(low, "Hz", 2),
-            **generator_output(v["BT1"] / 2, v["R3"] * v["R4"] / (v["R3"] + v["R4"]), v["R4"], v["R5"], v["R6"], v["C1"]),
+            **generator_output(v["BT1"] / 2, v["R3"] * v["R4"] / (v["R3"] + v["R4"]), v["R4"], v["R5"], v["R6"], v["C1"],
+                               reference=observed("zt706s", "probe_reference", "peak_to_peak")),
             **drain(v["R1"], v["C2"])}  # C2: its only other path is through the unpowered chip
 
 
