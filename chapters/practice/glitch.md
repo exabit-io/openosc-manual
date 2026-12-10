@@ -38,7 +38,7 @@ its battery, with its USB cable out, for every measurement here.
    fills most of the screen height, as in {{ ref("scope-controls/vertical", "Vertical") }}. A pulse lasts
    {{ c.width }}, and the pulses come every {{ c.period }}. A full pulse reaches {{ c.full }}, and a runt reaches
    {{ c.runt }}.
-2. Find the runt. Set the trigger to the runt type, as in {{ ref("scope-trigger/advanced", "Runt") }}: polarity
+2. Find the runt. Set the source to channel 1 first, as in {{ ref("scope-trigger/edge", "Set up an edge trigger") }}. Then set the trigger to the runt type, as in {{ ref("scope-trigger/advanced", "Runt") }}: polarity
    positive, {{ says("Low level") }} at {{ c.runt_low }}, {{ says("High level") }} at {{ c.runt_high }}, and time
    {{ says("Any") }}. The runt crosses the low level but not the high one, so the trigger fires on it. Check: the runt is
    caught, and a full pulse, which crosses both levels, is not. The two are in the first figure below.
