@@ -240,7 +240,8 @@ def base_current(v, entry):
 def logic_level(v, entry):
     """The input level a chip is sure to read as high, or low: a share of its supply, from its sheet."""
     return {"supply": eng(entry["supply"], "V"), "share": f"{entry['share']:g}",
-            "level": eng(entry["supply"] * entry["share"], "V")}
+            "level": eng(entry["supply"] * entry["share"], "V"),
+            "supply_value": entry["supply"], "level_value": entry["supply"] * entry["share"]}
 
 
 def pullup_current(v, entry):

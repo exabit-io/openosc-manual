@@ -2327,6 +2327,40 @@ DRAWINGS.update({  # practice second pass, writer 1
 
 
 
+def levels_bands(ex):
+    """numbers/levels: the ATmega328P's inputs at its supply, on one voltage scale: below the low limit a pin reads low,
+    above the high limit it reads high, and between the two the chip may read either way. The limits are the sheet's
+    shares of the supply (examples levels-vil and q-vih); the scale runs from zero to the supply itself."""
+    low, high = ex["levels-vil"], ex["q-vih"]
+    supply = low["supply_value"]
+    w, h, left, top, pw, bar = 600, 200, 60, 60, 480, 40
+    x = lambda volts: left + pw * volts / supply
+    lo_x, hi_x = x(low["level_value"]), x(high["level_value"])
+    base = top + bar
+    body = [
+        f'<rect x="{left:.1f}" y="{top}" width="{lo_x - left:.1f}" height="{bar}" fill="{BLUE}" fill-opacity="0.22"/>',
+        f'<rect x="{lo_x:.1f}" y="{top}" width="{hi_x - lo_x:.1f}" height="{bar}" fill="{WASH}" stroke="{RULE}"/>',
+        f'<rect x="{hi_x:.1f}" y="{top}" width="{left + pw - hi_x:.1f}" height="{bar}" fill="{RED}" fill-opacity="0.22"/>',
+        line(left, base + 8, left + pw, base + 8),
+    ]
+    for volts in (0.0, low["level_value"], high["level_value"], supply):
+        body.append(line(x(volts), base + 8, x(volts), base + 14))
+    body += [
+        text((left + lo_x) / 2, top - 14, "reads low", size=PS, fill=BLUE),
+        text((lo_x + hi_x) / 2, top - 14, "either way", size=PS, fill=MUTED),
+        text((hi_x + left + pw) / 2, top - 14, "reads high", size=PS, fill=RED),
+        text(left, base + 28, eng(0.0, "V"), size=PS),
+        text(lo_x, base + 28, low["level"], size=PS),
+        text(hi_x, base + 28, high["level"], size=PS),
+        text(left + pw, base + 28, low["supply"], size=PS),
+        text(w / 2, h - 8, "expected: the sheet's limits as shares of the supply, not measured", size=PS, fill=MUTED),
+    ]
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"levels-bands": levels_bands})  # numbers/levels
+
+
 def placeholder(ident):
     w, h = 560, 120
     body = [f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="{WASH}" stroke="{RED}" stroke-width="1.5" '

@@ -101,3 +101,5 @@ figures:
   rc-highpass-bode: {alt: "Expected Bode curve: the gain against frequency on a logarithmic scale from a hundredth of the cutoff to a hundred times it; low at the left, rising through the cutoff, which is marked, and level near the top of the scale at the right."}
   rc-highpass-spike: {alt: "Expected traces: above, a square wave at a tenth of the cutoff, low and high; below, across the resistor, a spike up at each rising edge and a spike down at each falling edge, each dying away toward zero within one time constant."}
   rc-highpass-try: {alt: "Expected traces: above, a square wave at ten times the cutoff; below, across the resistor, sharp spikes at the edges, with the flat tops sloping down toward zero between them."}
+  # numbers/levels (writer 1, edition E)
+  levels-bands: {alt: "The inputs of the ATmega328P on one voltage scale: below the low limit a pin reads low; above the high limit it reads high; between the two limits the chip may read either way. The limits are the sheet's shares of the supply, as the sheet gives them."}
