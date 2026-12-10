@@ -30,7 +30,7 @@ The second op-amp is not used. A floating input reads whatever the stray fields 
 
 1. With the battery off, build the circuit: the potentiometer with one end in the ground row and its top leg to the series resistor, the series resistor from the 5 V rail, the wiper to pin 2, the divider to pin 3, the feedback resistor from pin 1 to the divider's junction, and the second op-amp tied off as above. Put the 78L05 with its input from the battery's plus and its output to the 5 V rail, its 330 nF capacitor from the input to the ground row, and its 100 nF capacitor from the output to the ground row. Before the battery is clipped on, check the 78L05's three legs ({{ r.pins }}) against the drawing in {{ ref("power/regulator", "The linear regulator") }}. Clip the battery on last, as {{ ref("practice/building", "How to build a circuit") }} says.
 2. With both leads lifted, select DC volts, check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}, and clip the black lead on the ground row and the red lead on the 5 V rail. Read it. It should be close to {{ c.supply }}, within the regulator's sheet figure. Lift both leads.
-3. Clip the black lead on the ground row and the red lead on the divider's junction. Read the reference. It should be close to {{ c.ref }}, the figure worked out from the resistors. Lift both leads.
+3. Clip the black lead on the ground row and the red lead on the divider's junction. Read the reference. Without the feedback resistor it would be close to {{ c.ref }}, worked out from the resistors. With the feedback resistor in place, it sits between the two levels below, which depend on the output. Lift both leads.
 
 ### Measure it: the switch
 
@@ -49,7 +49,7 @@ One meter cannot read the output and the wiper at the same time, so read them in
 7. Clip the red lead on the row of pin 1, and turn the knob up slowly until the output drops low. Stop there.
 8. Clip the red lead on the row of pin 2, and read the wiper. This is the rising level, about {{ c.vh }}.
 9. Clip the red lead back on the row of pin 1, and turn the knob down slowly until the output rises high. Stop there.
-10. Clip the red lead on the row of pin 2, and read the wiper again. This is the falling level, about {{ c.vl }}. The difference between the two readings is the gap, {{ c.gap }}.
+10. Clip the red lead on the row of pin 2, and read the wiper again. This is the falling level, about {{ c.vl }}. The difference between the two readings is the gap, {{ c.gap }}. The levels are worked for {{ c.supply }}; a lower supply lowers both, so use your reading from step 2.
 
 ### Noise near the level
 
