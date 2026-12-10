@@ -62,7 +62,7 @@ filter holds the signal back. Above it, the signal passes.
 ### Measure it in one sweep
 
 1. Run the analyzer, as in
-   {{ ref("scope-bode/run", "Run a Bode plot") }}.
+   {{ ref("scope-bode/run", "Running a sweep") }}.
 2. Read the curve from left to right. It starts low, rises past the cutoff and stays level. Points marked
    {{ says("low CH2") }} at the left are what the curve should show.
 

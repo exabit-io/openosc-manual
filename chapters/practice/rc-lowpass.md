@@ -67,7 +67,7 @@ ceramic capacitor can be {{ tc.tolerance }} away from the value printed on it, a
 Three frequencies give three points. The Bode plot measures many frequencies one after the other and
 draws the whole curve.
 
-1. Leave the circuit as it is and run the analyzer as in {{ ref("scope-bode/run", "Run a Bode plot") }}.
+1. Leave the circuit as it is and run the analyzer as in {{ ref("scope-bode/run", "Running a sweep") }}.
 2. Read the curve from left to right, as in {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}. It runs
    level, bends, and then falls steadily.
 3. Find the frequency where the curve has fallen by 3 dB from its level part. That is the cutoff: about
