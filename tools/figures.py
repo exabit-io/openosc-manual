@@ -3113,9 +3113,9 @@ def solder_joint(ex):
         f'<rect x="150" y="222" width="300" height="14" fill="{copper}" stroke="{INK}" stroke-width="0.8"/>',
         f'<rect x="292" y="60" width="16" height="216" fill="{lead_metal}"/>',
     ]
-    fillet = [(232, 222), (258, 196), (292, 172), (308, 172), (342, 196), (368, 222)]
-    pts = " ".join(f"{x},{y}" for x, y in fillet)
-    body.append(f'<polygon points="{pts}" fill="{solder}" stroke="{INK}" stroke-width="1.0"/>')
+    # the fillet: from the pad's edge up to the lead on each side, with concave sides (a wetted joint's surface curves inward)
+    fillet = "M232,222 Q270,222 292,170 L308,170 Q330,222 368,222 Z"
+    body.append(f'<path d="{fillet}" fill="{solder}" stroke="{INK}" stroke-width="1.0"/>')
     body += [
         line(252, 114, 292, 118, INK, 0.8),
         text(248, 110, "the lead", size=PS, anchor="end", fill=INK),

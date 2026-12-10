@@ -139,4 +139,4 @@ figures:
   # numbers/keeping (writer 1, edition F): a NOR page written a byte at a time, and the update layout's sector erased at once
   keeping-pages: {alt: "A grid of 256 small squares, one NOR page, with the written bytes dark and the rest erased, all ones. Beside it a tall bar of the processor's flash sector in the update layout, 32 pages stacked, erased all at once. Drawn, not seen."}
   # building/soldering (writer 1, edition F): a through-hole joint in section, the solder wetting the lead and the pad
-  solder-joint: {alt: "A through-hole joint in section: a metal lead through a hole in a copper pad on the board, with solder wetting both the lead and the pad in a fillet. The two solder alloys' melting points are printed at the top. Drawn, not seen; not a photograph."}
+  solder-joint: {alt: "A through-hole joint in section: a metal lead through a hole in a copper pad on the board, with solder wetting both the lead and the pad in a fillet whose sides are hollow. The two solder alloys' melting points are printed at the top. Drawn, not seen; not a photograph."}

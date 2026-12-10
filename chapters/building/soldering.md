@@ -12,7 +12,7 @@ should show.
 The tin-lead solder Sn63Pb37 melts at {{ tin.melting }}; the figure is from {{ tin.melting_condition }}, page {{ tin.melting_page }}.
 The lead-free alloy SAC305 melts at {{ lead.melting }}; the figure is from {{ lead.melting_condition }}, page {{ lead.melting_page }}.
 
-{{ figure("solder-joint", "A joint in section, as it should look once the solder has wetted both the lead and the pad. Drawn, not seen; the melting points are the makers' own figures.") }}
+{{ figure("solder-joint", "A joint in section, as it should look once the solder has wetted both the lead and the pad: the hollow sides show that it has. Drawn, not seen; the melting points are the makers' own figures.") }}
 
 ### A part's limit
 
