@@ -3176,33 +3176,46 @@ DRAWINGS.update({  # edition E, writer 2
 # ---- edition F, writer 2: numbers/starting (one block) ----
 
 def numbers_starting_timeline(ex):
-    """numbers/starting: the Uno's loader's wait on one time line from the release of the reset: the start flashes of the
-    LED (six half-flashes), the watchdog's second, in which the loader waits for a host, and the sketch's first edge
-    (ex["loader-wait"], worked from the loader's source)."""
+    """numbers/starting: the Uno's loader's wait from the release of the reset, on one time line: the chip's start-up delay,
+    the loader's start flashes (the LED starts low and changes at each of its toggles, one timer period apart), the
+    watchdog's time-out in which the loader waits for a host, the watchdog reset and its delay, and the sketch's first edge
+    (ex["loader-wait"]: the delays and the times the sheets give, worked from the loader's source)."""
     w = ex["loader-wait"]
-    flash, start, total = float(w["raw_flash"]), float(w["raw_start"]), float(w["raw_total"])
-    W, H, left, pw = 600, 260, 150, 420
-    tmin, tmax = -0.15, total * 1.05
+    delay, flash = float(w["raw_delay"]), float(w["raw_flash"])
+    watchdog, total = float(w["raw_watchdog"]), float(w["raw_total"])
+    W, H, left, pw = 600, 290, 150, 420
+    tmin, tmax = -0.12, total * 1.04
 
     def x(t):
         return left + pw * (t - tmin) / (tmax - tmin)
 
+    loader_start = delay
+    flashes_end = delay + 6 * flash
+    reset_at = flashes_end + watchdog
     body = [text(left, 22, "from the release of the reset", size=TEXT, anchor="start", fill=MUTED)]
-    for name, y in {"reset": 60, "LED flashes": 104, "waits for a host": 150, "sketch": 196}.items():
+    rows = {"reset": 62, "chip delay": 100, "LED": 138, "waits for a host": 176, "sketch": 230}
+    for name, y in rows.items():
         body.append(text(left - 12, y + 4, name, size=TEXT, anchor="end", fill=INK))
-    body.append(path([(x(tmin), 68), (x(0), 68), (x(0), 52), (x(tmax), 52)], colour=BLUE, width=2.0))
-    flashes = []
-    for k in range(6):
-        y = 92 if k % 2 == 0 else 116
-        flashes += [(x(k * flash), y), (x((k + 1) * flash), y)]
-    body.append(path(flashes, colour=BLUE, width=2.0))
-    body.append(line(x(start), 150, x(total), 150, colour=BLUE, width=5))
-    body.append(text((x(start) + x(total)) / 2, 138, "watchdog", size=TEXT, fill=INK))
-    body.append(path([(x(total), 206), (x(total), 186), (x(tmax), 186)], colour=BLUE, width=2.0))
-    for t, label in ((0, "release"), (start, w["start"]), (total, w["total"])):
-        body.append(line(x(t), 40, x(t), 214, colour=RULE, width=0.8, dash="4 3"))
-        body.append(text(x(t), 232, label, size=TEXT, fill=INK))
-    body.append(text(x(0) + 6, 242, "", size=TEXT, fill=MUTED))
+    body.append(path([(x(tmin), 70), (x(0), 70), (x(0), 54), (x(tmax), 54)], colour=BLUE, width=2.0))
+    body.append(line(x(0), 100, x(delay), 100, colour=MUTED, width=5))
+    body.append(line(x(reset_at), 100, x(total), 100, colour=MUTED, width=5))
+    levels = [(loader_start, 146)]
+    for k in range(1, 7):
+        levels.append((loader_start + k * flash, 128 if k % 2 == 1 else 146))
+    pts = [(x(tmin), 146), (x(loader_start), 146)]
+    for k in range(1, 7):
+        t_k = loader_start + k * flash
+        y_prev = pts[-1][1]
+        y_new = 128 if k % 2 == 1 else 146
+        pts += [(x(t_k), y_prev), (x(t_k), y_new)]
+    pts.append((x(tmax), pts[-1][1]))
+    body.append(path(pts, colour=BLUE, width=2.0))
+    body.append(line(x(flashes_end), 176, x(reset_at), 176, colour=BLUE, width=5))
+    body.append(text((x(flashes_end) + x(reset_at)) / 2, 166, "watchdog, " + w["watchdog"], size=TEXT, fill=INK))
+    body.append(path([(x(total), 240), (x(total), 224), (x(tmax), 224)], colour=BLUE, width=2.0))
+    for t, label, y in ((0, "release", 34), (loader_start, w["delay"], 268), (flashes_end, f"{flashes_end * 1000:.0f} ms", 268), (total, w["total"], 268)):
+        body.append(line(x(t), 40, x(t), 252, colour=RULE, width=0.8, dash="4 3"))
+        body.append(text(x(t), y, label, size=TEXT, fill=INK))
     return frame(W, H, body)
 
 

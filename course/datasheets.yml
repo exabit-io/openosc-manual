@@ -48,7 +48,9 @@ datasheets:
       xtal_caps: {text: "equal values, for a crystal and for a resonator alike", page: 38, condition: "the crystal oscillator"}
       rc_factory: {text: "±10 %", page: 313, condition: "the internal RC oscillator at 8.0 MHz, 3 V, 25 °C, factory calibration"}
       rc_user: {text: "±1 %", page: 313, condition: "7.3 MHz to 8.1 MHz, 1.8 V to 5.5 V, −40 °C to 85 °C, user calibration"}
-      watchdog_1s: {text: "1.0 s", page: 48, condition: "typical at VCC 5.0 V, WDP3..0 = 0110 (WDP2 and WDP1 set), Table 10-3"}
+      watchdog_1s: {text: "1.0 s", page: 64, condition: "typical at VCC 5.0 V, WDP3..0 = 0110 (WDP2 and WDP1 set), Table 11-2 (DS40002061A, 2018)"}
+      reset_delay_crystal: {text: "14 CK + 65 ms", page: 39, condition: "Table 9-4, low-power crystal oscillator, slowly rising power: CKSEL0 1 and SUT 11 (the Uno's low fuses 0xFF, boards.txt line 95), VCC 5.0 V"}
+      watchdog_reset_delay: {text: "the same delay, timed from the falling edge of the watchdog's reset pulse", page: 59, condition: "Section 11.6, Watchdog System Reset"}
       timer_ctc: {text: "the output frequency is the timer's clock over 2 times the prescaler times (1 plus the compare value)", page: 132, condition: "Timer/Counter1 in CTC mode with the output toggled on each compare match"}
   lm358:
     document: "Texas Instruments, LM358 and family, SLOS068AB, revised October 2024"

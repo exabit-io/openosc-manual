@@ -847,11 +847,12 @@ def dac_points(v, entry):
             "period_fit": eng(min(base for base in _firmware_time_bases() if base >= (1 / hz) / 10 * (1 - 1e-9)), "s", 3)}
 
 def loader_wait(v, entry):
-    """numbers/starting: the Uno's loader wait, worked from the figures of course/datasheets.yml. `boot` is the loader's
-    own source and Makefile (optiboot.c, the atmega328 target): its clock, its Timer 1 prescaler, the start flashes and the
-    ticks of each (TCNT1 = -(F_CPU/(1024*16)), in whole numbers). With no host, the watchdog armed at its setting runs out
-    after its own time-out, which `chip` gives (the ATmega328P sheet, typical at 5.0 V, Table 10-3). The loader hands over at
-    once after a watchdog reset, as the source's external-reset test shows. Nothing here is typed: the figures are the sheets'."""
+    """numbers/starting: the Uno's loader wait, from the figures of course/datasheets.yml. `boot` is the loader's own source
+    and Makefile (optiboot.c, the atmega328 target): its clock, its Timer 1 prescaler, and LED_START_FLASHES (each flash is
+    two toggles of the LED, one Timer 1 overflow of F_CPU/(1024 x 16) whole ticks apart). With no host, the watchdog armed at
+    its setting runs out after its time-out, which `chip` gives (typical at 5.0 V). Each reset that the chip makes, the
+    external one and the watchdog's, is followed by the start-up delay of the fuses (`delay`, Table 9-4): so the wait from
+    the release is two delays, the flashes and the watchdog's time-out. Nothing here is typed: each figure is the sheet's."""
     import re
     from circuits import _firmware_time_bases
     sheets = yaml.safe_load((REPO / "course/datasheets.yml").read_text())["datasheets"]
@@ -862,17 +863,24 @@ def loader_wait(v, entry):
         return float(re.match(r"\s*([0-9.]+)", text).group(1))
 
     f_cpu = number(boot["avr_freq"]["text"])
-    prescaler = int(number(boot["timer_prescaler"]["text"]))
+    prescaler_text = boot["timer_prescaler"]["text"]
+    prescaler = int(number(prescaler_text))
     ticks = int(f_cpu) // (prescaler * 16)
     flash = ticks * prescaler / f_cpu
-    flashes = 2 * int(number(boot["led_start_flashes"]["text"]))
-    start = flashes * flash
+    flashes = int(number(boot["led_start_flashes"]["text"]))
+    toggles = 2 * flashes
+    start = toggles * flash
     watchdog = number(chip[entry["watchdog"]]["text"])
-    total = start + watchdog
+    delay_text = chip[entry["delay"]]["text"]
+    delay = 14 / f_cpu + float(re.search(r"\+\s*([0-9.]+)\s*ms", delay_text).group(1)) / 1000
+    total = delay + start + watchdog + delay
     span = min(base for base in _firmware_time_bases() if 10 * base >= 1.5 * total * (1 - 1e-9))
-    return {"ticks": f"{ticks}", "flashes": f"{flashes}", "flash": eng(flash, "s", 3), "start": eng(start, "s", 3),
-            "watchdog": eng(watchdog, "s", 2), "total": eng(total, "s", 3), "span": eng(span, "s", 3),
-            "raw_flash": f"{flash:.6f}", "raw_start": f"{start:.6f}", "raw_total": f"{total:.6f}"}
+    return {"ticks": f"{ticks}", "toggles": f"{toggles}", "flashes": f"{flashes}", "prescaler": prescaler_text,
+            "flash": eng(flash, "s", 3), "start": eng(start, "s", 3), "delay": eng(delay, "s", 3),
+            "watchdog": eng(watchdog, "s", 2), "total": eng(total, "s", 4), "span": eng(span, "s", 3),
+            "flashes_end": eng(delay + start, "s", 3), "reset_at": eng(delay + start + watchdog, "s", 4),
+            "raw_delay": f"{delay:.6f}", "raw_flash": f"{flash:.6f}", "raw_start": f"{start:.6f}",
+            "raw_watchdog": f"{watchdog:.6f}", "raw_total": f"{total:.6f}"}
 
 
 KINDS = {"loader_wait": loader_wait, "module_steps": module_steps, "dac_points": dac_points, "sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
