@@ -2,7 +2,7 @@
 {#! open: The voltage across the SS34 diode with the cell in: not measured on our instrument, so no figure is printed. The circuit the diode sits in is not established, so the reading does not yet say which state it is in. !#}
 A voltage is a difference between two points, so the leads go on the two ends of one part, and the reading is the voltage that
 part takes for itself while the circuit runs ({{ ref("dmm-functions/across", "The voltage across one part") }}). Here the part
-is the diode printed **SS34**, above and to the left of the charger part printed 4086B
+is the diode printed **SS34**, above and to the left of the part printed 4086B
 ({{ ref("mods/charger", "A charger that stops at 4.2 V") }}). It has a flat body with a stripe at one end.
 
 The method is in {{ ref("opening/live", "Measure on the open board while it runs") }}. Follow it; this section adds only what is particular to this part.
