@@ -51,6 +51,6 @@ this frequency. A reading outside that is a fault to look for first in the duty 
 
 {% if board.inside is defined %}The front end sets its offsets by pulses averaged into a level, as the circuit above does. At its
 start value the offset PWM's duty is {{ o.duty }}. {{ ref("inside/blocks", "the block diagram") }} names the front end. The frequency of that
-PWM is not printed here, as above.{% else %}We have not examined the board of the ZT-703S for its front end, so we do not say how its offsets are set.{% endif %}
+PWM is not printed here, as above.{% else %}We have not examined the board of the ZT-703S for its front end, so we do not say how its offsets are set.{% endif +%}
 
 **Read more.** {{ book() }}.
