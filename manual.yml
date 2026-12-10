@@ -608,6 +608,10 @@ parts:
             title: "The fuses and a diode, on the open board"
             brief: "The fuses by ohms with the cell out, with our two readings as seen once and what matters; the diode test across the part printed SS34 as a known-good value."
             sources: [board:inside]
+          - id: part-voltage
+            title: "The voltage across one part, with the cell in"
+            brief: "The voltage across the diode printed SS34 on the battery side, with the cell in and the instrument running, by the method of opening/live: the second instrument's black lead clipped on the stripe end, the red lead as one sleeved tip on the other end. No figure is printed, because the diode test with the cell out is a different reading. The checks are the good instrument on the same two ends, the sign on a swap of clip and tip, and the cell's own figure."
+            sources: [board:inside]
 
   - title: Reference
     chapters:
