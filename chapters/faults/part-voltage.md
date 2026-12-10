@@ -1,4 +1,4 @@
-{#! sources: board:inside (parts: the diode printed SS34, its place and its ends; measured.ss34_diode_test_leads, the two ends by their printed words, and the diode test, which is a reading with the cell out and not of this kind); opening/live (the method, the one place); opening/live-ground (where the black lead goes); dmm-functions/across (a voltage is taken across one part, between its two ends) !#}
+{#! sources: board:inside (parts: the diode printed SS34, its place and its ends; measured.ss34_diode_test_leads, the two ends by their printed words, and the diode test, which is a reading with the cell out and not of this kind); opening/live (the method, the one place); opening/live-ground (where the black lead goes); dmm-functions/across (a voltage is taken across one part, between its two ends); faults/order (the good instrument is the second instrument); opening/live rule 1 (nothing in the jacks while the back is off); faults/meter, One function reads wrong (the DC volts row, the agreement a meter is checked by) !#}
 {#! open: Nobody has made this reading on our board: the voltage across the SS34 diode with the cell in, by two readings to ground, as this section sets out. No figure is printed, and the circuit the diode sits in is not established, so the reading does not yet say which state the diode is in. !#}
 A voltage is a difference between two points, and the voltage across one part is the difference between its two ends. The part here
 is the diode printed **SS34**, above and to the left of the part printed 4086B
@@ -57,8 +57,10 @@ by itself show conduction. We have not established the states this diode can be 
 
 - **The good instrument.** Read the same two ends, with the same two readings to ground, on the good instrument, set up the same way, one
   instrument after the other, with the first one's leads off and the cell out between. The good instrument is the meter that read the unit,
-  and it cannot read its own open board: read the good instrument's board with the unit's own meter, once the unit's back is on again and
-  its meter is known to work ({{ ref("faults/meter", "The multimeter") }}), or with a third meter. If you have neither, this check is not
+  and it cannot read its own open board, so another meter reads it: the unit's own, after the unit is closed again, because nothing goes in
+  its jacks while its back is off ({{ ref("opening/live", "Measure on the open board while it runs") }}), or a third meter. Before you open
+  the good instrument, check that this meter's DC volts agree with the good instrument's on a battery, as
+  {{ ref("faults/meter", "One function reads wrong, and the rest are right") }} sets out. If you have no such meter, this check is not
   available; the other two are. If the good instrument's figure matches the unit's, with each board settled, the set-up agrees. A
   difference is a reason to read again, set up the same way, before the diode is suspected.
 - **The order.** Read the two ends again, the end with the printed lines first this time, with the set-up unchanged, and take the same
