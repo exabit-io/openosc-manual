@@ -22,6 +22,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import course  # noqa: E402
+import maths  # noqa: E402
 from circuits import eng  # noqa: E402
 from front import INK, MUTED, RED, RULE, WASH, text  # noqa: E402
 
@@ -944,7 +945,9 @@ def pulse_numbers(ex):
     body.append(text(s + width / 2, top - 18, "width", size=10))
     body.append(line(s, top + ph + 48, s + period, top + ph + 48, INK, 1))
     body.append(text(s + period / 2, top + ph + 64, f"one period, {x['period']}", size=10))
-    body.append(text(w - 10, 18, f"duty = width ÷ period: {x['duty']} here; the average is {x['average']} for a high of {x['high']}",
+    formula, _, _ = maths.placed(r"\text{duty} = \frac{\text{width}}{\text{period}}", w - 10, 18, 10.5, anchor="end")
+    body.append(formula)
+    body.append(text(w - 10, 33, f"{x['duty']} here; the average is {x['average']} for a high of {x['high']}",
                      size=10.5, anchor="end"))
     return frame(w, h, body)
 
