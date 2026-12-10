@@ -209,6 +209,8 @@ inside:
     back_screws_stay: true                       # our note: the plastic holds on to them, they are not true captive screws
     clips: 2                                     # our note: two plastic clips at mid-length hold the halves together
     clip_tool: "a plastic opening pick"          # we used a triangular plastic pick (in the photographs)
+    clip_material: "plastic"                     # our note of 2026-12-09, the first take-apart note: "two plastic clips in the
+                                                 # center of the case, on the front facing side of the case"
     lever_tool: "a plastic spudger"              # for the cell and the fuses. We levered ours out from underneath with
                                                  # the tip of a screwdriver (the cell at its button end); plastic is right.
     powered_while_open: false                    # the instrument stayed switched off during the whole take-apart
@@ -592,6 +594,9 @@ inside:
     ss34_diode_test: "0.236 V"
     ss34_diode_test_leads: "the red lead on the end nearer the oscilloscope sockets, the black lead on the end with the printed lines"
     ss34_diode_test_reversed: "no reading"
+    # How that test was made, on its own, for a text that prints the condition beside the figure: the runbook's
+    # check A7 (a second meter on its diode test, the cell out) and our note (one reading, then the leads reversed).
+    ss34_diode_test_how: "a second meter on its diode test, the cell out; one reading with the positive lead on the end nearer the oscilloscope sockets, and no reading with the leads reversed"
     ground_hole: 4                               # the fourth hole from the top beeps to the spring (2026-12-09): the print's last name, GND
     # Along the two current paths, 2026-12-09, the cell out, a second meter on ohms. Our note: "T4 to 6: 0.05 ohm
     # approx / T2 to 9: 0.20 ohm approx / T3 to 8: 0.20 ohm approx / T2 to 7: 1.16 ohm approx / Test probe lead to lead
