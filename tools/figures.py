@@ -2091,13 +2091,13 @@ def _wave(fn, span, left, pw, top, ph, lo, hi, colour, width=2.0, n=1200):
     return path(pts, colour, width)
 
 
-def _axes(left, top, pw, ph, span, step, lo, hi, marks, unit="s", xlabels=True):
+def _axes(left, top, pw, ph, span, step, lo, hi, marks, unit="s", xlabels=True, digits=2):
     body = [line(left, top + ph, left + pw, top + ph), line(left, top, left, top + ph)]
     if xlabels:
         k = 0
         while k * step <= span * (1 + 1e-9):
             x = left + pw * k * step / span
-            body += [line(x, top + ph, x, top + ph + 5), text(x, top + ph + 21, eng(k * step, unit, 2), size=TEXT)]
+            body += [line(x, top + ph, x, top + ph + 5), text(x, top + ph + 21, eng(k * step, unit, digits), size=TEXT)]
             k += 1
     for value, label in marks:
         y = top + ph * (1 - (value - lo) / (hi - lo))
@@ -2407,7 +2407,7 @@ def ir_leader(ex):
     top2, ph2 = 250, 110
     body.append(_channel_name(left, top2, "the first bit, zoomed", BLUE))
     body.append(_wave(lambda tt: level(first + tt), zoom, left, pw, top2, ph2, 0, c.BOARD_VOLTS, BLUE, 2.0, n=1200))
-    body += _axes(left, top2, pw, ph2, zoom, c.BIT_BURST, 0, c.BOARD_VOLTS, [(0, "0 V"), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))])
+    body += _axes(left, top2, pw, ph2, zoom, c.BIT_BURST, 0, c.BOARD_VOLTS, [(0, "0 V"), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))], digits=3)
     burst_end = c.BIT_BURST
     space_end = c.BIT_BURST + (3 if example[0] else 1) * c.BIT_BURST
     y = top2 + ph2 + 44  # the brackets sit under the first bit's own low burst and high space
