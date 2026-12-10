@@ -7,7 +7,7 @@ end of this section.{% else %}The measurements that would confirm the path, from
 later edition.{% endif +%}
 
 These joints were {{ board.inside.traced.how }}. A copper area that looks joined may not be joined, and a joint that looks
-sound may not carry current: a photograph alone cannot tell.{% if not (board.inside.measured.a_tab_to_fuse_clip is sameas true and board.inside.measured.ma_tab_to_fuse_clip is sameas true) %} We did not check any of them with a meter.{% endif %} Left and right are as seen from the back, with the
+sound may not carry current: a photograph alone cannot tell.{% if not (board.inside.measured.a_tab_to_fuse_clip is sameas true and board.inside.measured.ma_tab_to_fuse_clip is sameas true) %} No meter reading joins all of them.{% endif %} Left and right are as seen from the back, with the
 oscilloscope sockets at the top and the meter jacks at the bottom. We could follow three joints:
 
 - The 10A jack: {{ board.inside.traced.a_jack_to_fuse }}.
@@ -38,10 +38,10 @@ the right edge. We read the fuses' markings on other photographs, of their end c
 {% if board.inside.fuses.place_checked %}
 We checked on the instrument itself which fuse sits where: the fuse along the bottom edge is the one marked
 {{ board.inside.fuses.a_jack.marking }}, and the one at the right edge is marked {{ board.inside.fuses.ma_jack.marking }}.
-{% if not (board.inside.measured.a_tab_to_fuse_clip is sameas true and board.inside.measured.ma_tab_to_fuse_clip is sameas true) %}We did not check the links from the jacks to them with a meter, so they stay as traced.{% endif %}
+{% if not (board.inside.measured.a_tab_to_fuse_clip is sameas true and board.inside.measured.ma_tab_to_fuse_clip is sameas true) %}The links from the jacks to them are not both joined by a meter reading, so they stay as traced.{% endif %}
 {% else %}
 Going by the copper, the fuse along the bottom edge is the one marked {{ board.inside.fuses.a_jack.marking }} and the one
-at the right edge is marked {{ board.inside.fuses.ma_jack.marking }}. We have not checked on the instrument itself which fuse sits
+at the right edge is marked {{ board.inside.fuses.ma_jack.marking }}. We have no check on the instrument itself of which fuse sits
 where, and {{ ref("opening/fuse", "Replace a fuse") }} does not depend on it.
 {% endif +%}
 

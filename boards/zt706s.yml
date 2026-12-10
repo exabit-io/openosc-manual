@@ -302,11 +302,16 @@ inside:
     place_checked: true                          # our note of 2026-12-09: "The bottom edge fuse is 10 A."
     # Our note of the same day: "No other markings on the fuses other than what is already in the photographs."
     no_other_marking_seen: true
-    # 2026-12-09: one fuse out of its clips, laid on a scale rule divided in sixteenths of an inch: from the
-    # 6 in mark to just over 6 3/4 in, which is 20 mm, and 3/16 in (5 mm) across. Our photograph 4167 of the
-    # board has the same rule beside the standing fuse and a tape measure below the lying one: both read the same.
-    size_mm: "20 mm long and 5 mm across"
-    size_read: "measured with a rule, one fuse out of its clips"
+    # 2026-12-09: one fuse out of its clips, laid on a scale rule divided in sixteenths of an inch, in a picture the
+    # owner sent: from just short of the 6 in mark to about 6 13/16 in, a little over 13/16 in (our record of that
+    # picture). The 3/16 in across we read off the same picture that day; the owner's note of the picture gives
+    # only the length.
+    # Read by eye, so good to about one division of the rule; the maker's 20 mm ± 0.5 is the nominal length
+    # (sheet_figures, Size). Our photograph 4167 of the board has the same rule beside the standing fuse and a tape
+    # measure below the lying one: both read the same.
+    # The key keeps its name: sections of both parts print it.
+    size_mm: "a little over 13/16 in long, about 21 mm, and 3/16 in across, about 5 mm"
+    size_read: "read by eye off a scale rule divided in sixteenths of an inch (about 1.6 mm), in a photograph of one fuse out of its clips, so good to about one division"
     # Read once each on 2026-12-09 with a second meter on ohms: "about 0.05 ohm" and "about 0.30 ohm". Not noted:
     # whether the fuse was in its clips. The leads' own reading, about 0.04 Ω, was noted later that day with the
     # readings along the current paths (`measured.leads_shorted_ohms`); nobody said it was the same meter and leads.
@@ -338,6 +343,7 @@ inside:
       - {what: "Ratings in the table", figure: "26, from 100 mA to 31.5 A, among them 500 mA, 630 mA and 10 A; no 600 mA", condition: "the sheet's table of the series' ratings", page: "3 and 4"}
       - {what: "Breaking capacity", figure: "1500 A", condition: "at 250 V AC; the sheet gives no figure for DC", page: "7"}
       - {what: "Built of", figure: "a ceramic tube you cannot see through, filled with silica; caps of nickel-plated brass", condition: "the sheet's list of materials", page: "6"}
+      - {what: "Size", figure: "caps 5.2 mm ± 0.2 across, 20 mm ± 0.5 long", condition: "the version without leads", page: "5"}
     # Kept, not printed in this edition, each with the reason.
     sheet_more:
       # Covers 500 mA to 3.15 A only (and 4 A to 6.3 A, with 10 ms to 3 s at 2.75 times): neither of our ratings has
@@ -348,7 +354,6 @@ inside:
       # Not printed: the brief (job 10) forbids it as a check of our cold readings; the sheet does not state the
       # current it is taken at.
       - {what: "Largest voltage across the fuse", figure: "1500 mV for 630 mA, 1800 mV for 500 mA, 200 mV for 10 A", condition: "a maximum; the current is not stated", page: "3 and 4"}
-      - {what: "Size", figure: "caps 5.2 mm ± 0.2 across, 20 mm ± 0.5 long", condition: "the version without leads", page: "5"}
       - {what: "Working temperature", figure: "−55 °C to +125 °C", condition: "outside 20 °C to 30 °C the sheet says to consider the effect on the rating, and refers to its curve", page: "8 and 9"}
     sheet_has_600ma: false                       # pages 3 and 4: 500 mA (BFC0500A), then 630 mA (BFC0630A)
     sheet_ratings_ma: [100, 125, 160, 200, 250, 315, 400, 500, 630, 800]   # the table's mA rows; then 1 A to 31.5 A

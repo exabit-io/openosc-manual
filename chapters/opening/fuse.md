@@ -29,8 +29,8 @@ back with the jacks along the bottom:
 {% endif %}We checked on the instrument which fuse sits where.{% if board.inside.measured.a_tab_to_fuse_clip is sameas true and board.inside.measured.ma_tab_to_fuse_clip is sameas true %} Which jack each fuse serves we read on the board
 ({{ board.inside.measured.current_paths_how }}): the 10 A jack's tab is joined to a clip of the fuse that lies along the bottom
 edge, and the mA jack's tab to a clip of the fuse that stands at the right edge. The readings are in
-{{ ref("faults/board-path", "The current path at the jack end") }}.{% else %} Which jack each fuse serves we traced on the photographs and did
-not test with a meter, as {{ ref("inside/traced", "What can be followed on the photographs") }} says.{% endif %} Your instrument may
+{{ ref("faults/board-path", "The current path at the jack end") }}.{% else %} Which jack each fuse serves we have from the photographs, without a meter
+reading that joins each jack to its fuse, as {{ ref("inside/traced", "What can be followed on the photographs") }} says.{% endif %} Your instrument may
 differ: go by the marking on the fuse you take out.
 
 {{ photo("inside-fuse-places", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", the jack end of the board seen from the back, taken with the board out of the case and the cell out. Numbers 1 to 4 are explained below the picture.") }}

@@ -24,13 +24,13 @@ The names and the holes are in two boxes, and nothing on the board pairs them. B
 {% if m.ground_hole is not none %}
 On ours, hole {{ m.ground_hole }} from the top is joined to it{% if m.ground_hole == 4 %}, the hole that the order of the print gives to GND{% else %}, which is not the hole that the order of the print gives to GND{% endif %}.
 {% else %}
-We have not found out which of ours is ground, so the names above stand as print and not as checked.
+We have no reading of which of ours is ground, so the names above stand as print and not as checked.
 {% endif +%}
 
 To find it on yours, switch the instrument off, take the cell out ({{ ref("opening/cell", "Take the cell out") }}) and leave the back off. Set the second meter to continuity ({{ ref("dmm-first/continuity", "Find a broken wire") }}). First touch the two tips together: the meter must beep. Then put one tip on the cell holder's spring, which touches the cell's minus end, and the other on each hole in turn. A beep means a path of low resistance to the cell's minus. The voltage reading in {{ ref("mods/wireless-supply", "What the supply hole carries") }} is the second check: with the instrument on, the hole you took for VIN reads a supply voltage against ground. Whether it is the cell's voltage we have not measured.
 
 {% if m.spring_to_usb_shell is none and m.spring_to_shield is none and m.spring_to_com_tab is none %}
-We have not yet checked on ours whether the spring is joined to the soldered shield, to the metal shell of the USB socket or to the tab of the COM jack. Take the spring as the cell's minus and no more.
+We have no reading on ours of whether the spring is joined to the soldered shield, to the metal shell of the USB socket or to the tab of the COM jack. Take the spring as the cell's minus and no more.
 {% else %}
 {% if m.spring_to_usb_shell is not none %}
 On ours the spring {{ "beeped" if m.spring_to_usb_shell else "did not beep" }} to the metal shell of the USB socket.

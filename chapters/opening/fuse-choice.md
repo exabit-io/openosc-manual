@@ -60,8 +60,9 @@ the manual, and the manufacturer's manual shows none. Our caps name their series
 {{ f.speed_marking }}, and the title of the maker's data sheet calls that series fast acting (page 1). Catalogues mark a
 quick-acting fuse F and a slow one T: choose F.
 
-**The size.** Ours are {{ f.size_mm }} ({{ f.size_read }}). Catalogues call that size
-{{ f.size_name }}. Measure the one you take out.
+{% set size = f.sheet_figures | selectattr("what", "equalto", "Size") | first %}**The size.** Ours are {{ f.size_mm }} ({{ f.size_read }}).
+To within a division of the rule, that is the size catalogues call {{ f.size_name }}, which the maker's sheet gives as {{ size.figure }} (page {{ size.page }}).
+Measure the one you take out.
 
 **The body and the breaking capacity.** The breaking capacity is the largest fault current that the fuse can still
 switch off. A ceramic fuse, usually filled with sand, is built for a high one, and catalogues mark it H. A glass fuse has a low

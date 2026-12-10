@@ -2,13 +2,13 @@
 {#! open: Nobody has made this reading on our board: the voltage across the SS34 diode with the cell in, by two readings to ground, as this section sets out. No figure is printed, and the circuit the diode sits in is not established, so the reading does not yet say which state the diode is in. !#}
 A voltage is a difference between two points, and the voltage across one part is the difference between its two ends. The part here
 is the diode printed **SS34**, above and to the left of the part printed 4086B
-({{ ref("mods/charger", "A charger that stops at 4.2 V") }}). It has a flat body with a stripe at one end.
+({{ ref("mods/charger", "A charger that stops at 4.2 V") }}). It has a flat body with a stripe at one end: a group of lines printed across that end, as the picture in that section shows.
 
 The method is in {{ ref("opening/live", "Measure on the open board while it runs") }}. Follow it; this section adds only what is particular to this part.
 
 ### Which end is which
 
-The end with the printed lines across it is the stripe end. Our diode test, made with the cell out, read {{ board.inside.measured.ss34_diode_test }}
+Our diode test, made with the cell out, read {{ board.inside.measured.ss34_diode_test }}
 with {{ board.inside.measured.ss34_diode_test_leads }}, and {{ board.inside.measured.ss34_diode_test_reversed }} with the leads the other way round.
 So the diode conducts from the end nearer the oscilloscope sockets to the end with the printed lines: the first is its anode, the second its
 cathode. That is a diode test, with the meter's own small current and the cell out. It is not the reading this section asks for, and it is
