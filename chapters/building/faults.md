@@ -36,6 +36,6 @@ You need the divider of {{ ref("practice/divider", "A voltage divider") }}, buil
 
 ### In the instrument
 
-{% if board.inside is defined %}A reading across a part is made by the **meter chip**, one of the blocks in {{ ref("inside/blocks", "How the parts work together") }}. When it is the instrument that does not work, see {{ ref("faults/order", "Two instruments, and the order of work") }}.{% else %}We have not examined the board of the ZT-703S. When it is the instrument that does not work, see {{ ref("faults/order", "Two instruments, and the order of work") }}.{% endif +%}
+{% if board.inside is defined %}A reading across a part is made by the **meter chip**, one of the blocks in {{ ref("inside/blocks", "How the parts work together") }}. When it is the instrument that does not work, see {{ ref("faults/order", "Two instruments, and the order of work") }}.{% else %}We have not examined the board of the ZT-703S. When it is the instrument that does not work, see {{ ref("troubleshooting/symptoms", "Symptoms and fixes") }}.{% endif +%}
 
 **Read more.** {{ book() }}.
