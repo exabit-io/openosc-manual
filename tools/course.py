@@ -462,7 +462,118 @@ def ir_drop(v, entry):
     return {"current": eng(entry["current"], "A"), "ohms": eng(v["R"], "Ω"), "volts": eng(entry["current"] * v["R"], "V")}
 
 
-KINDS = {"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
+# ---- limits of the firmware ------------------------------------------------------------------------------------------
+# A limit of the firmware that a section states is read from the pinned firmware, never typed (the project lead's
+# ruling, 2026-12-10). course/firmware.yml names each one by its file and either the identifier it is assigned to
+# (`Name = value` or `Name{value}`, found exactly once) or an anchored pattern (a regular expression whose groups are
+# the values, matched exactly once). The build stops otherwise, so a limit cannot go stale without a sound when the
+# firmware moves. The unit and the scale come from the data entry; shares, fractions and ranges are worked here.
+
+FRACTIONS = {2: ("half", "halves"), 3: ("third", "thirds"), 4: ("quarter", "quarters"), 5: ("fifth", "fifths"),
+             6: ("sixth", "sixths"), 8: ("eighth", "eighths"), 10: ("tenth", "tenths")}
+SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+
+
+def _fraction_words(numerator, denominator):
+    """3, 4 -> 'three quarters'; 1, 8 -> 'one eighth'."""
+    if denominator not in FRACTIONS or not 0 < numerator < min(denominator, 10) or numerator != int(numerator):
+        raise SystemExit(f"course: firmware: no words for the fraction {numerator}/{denominator}")
+    one, many = FRACTIONS[denominator]
+    return f"{SMALL[int(numerator)]} {one if numerator == 1 else many}"
+
+
+def _cpp_number(text):
+    """The value of a C++ constant expression made of number literals: 250, 1'000, .3, 100000.0f, 0x10, 2 * 5."""
+    import ast
+    import re
+    s = text.replace("'", "").strip()
+    s = re.sub(r"\b0[xX]([0-9a-fA-F]+)[uUlL]*\b", lambda m: str(int(m.group(1), 16)), s)
+    s = re.sub(r"(?<=[0-9.])([eE][+-]?[0-9]+)?[uUlLfF]+\b", lambda m: m.group(1) or "", s)
+
+    def value(node):
+        if isinstance(node, ast.Expression):
+            return value(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return node.value
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+            return -value(node.operand) if isinstance(node.op, ast.USub) else value(node.operand)
+        if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub, ast.Mult, ast.Div)):
+            a, b = value(node.left), value(node.right)
+            return {ast.Add: a + b, ast.Sub: a - b, ast.Mult: a * b, ast.Div: a / b if b else math.nan}[type(node.op)]
+        raise ValueError(text)
+    try:
+        return value(ast.parse(s, mode="eval"))
+    except (SyntaxError, ValueError):
+        raise SystemExit(f"course: firmware: {text!r} is not a number this reader can work out") from None
+
+
+def _found(root, key, spec):
+    """The text of each value of one constant, as the firmware has it: [value] for a name, the groups for a pattern."""
+    import re
+    path = root / spec["file"]
+    if not path.exists():
+        raise SystemExit(f"course: firmware: {key}: {spec['file']} is not in the firmware ({root})")
+    source = path.read_text()
+    if "name" in spec:
+        pattern = rf"\b{re.escape(spec['name'])}\s*(?:=(?!=)|\{{)\s*([^;,{{}}]+?)\s*[;,}}]"
+    else:
+        pattern = spec["pattern"]
+    hits = list(re.finditer(pattern, source))
+    if len(hits) != 1:
+        what = f"the name {spec['name']}" if "name" in spec else f"the pattern {spec['pattern']!r}"
+        raise SystemExit(f"course: firmware: {key}: {what} is found {len(hits)} times in {spec['file']}, "
+                         "not once: read the firmware again and correct course/firmware.yml")
+    return [g for g in hits[0].groups() if g is not None]
+
+
+def firmware_values():
+    """{key: number} for every constant of course/firmware.yml, in its unit (after the entry's scale)."""
+    global _FIRMWARE
+    if _FIRMWARE is None:
+        import openosc
+        root = openosc.root()
+        specs = yaml.safe_load((REPO / "course/firmware.yml").read_text())["constants"]
+        _FIRMWARE = {}
+        for key, spec in specs.items():
+            groups = [_cpp_number(g) for g in _found(root, key, spec)]
+            _FIRMWARE[key] = (spec, groups)
+    return _FIRMWARE
+
+
+_FIRMWARE = None
+
+
+def _firmware_number(key):
+    spec, groups = firmware_values()[key]
+    return groups[spec.get("group", 1) - 1] * spec.get("scale", 1)
+
+
+def firmware(v, entry):
+    """Every limit of course/firmware.yml as a section prints it: {{ ex("firmware").enter_hz }} -> '5 kHz'."""
+    out = {}
+    for key, (spec, groups) in firmware_values().items():
+        shape = spec.get("as", "number")
+        if shape == "ratio":  # two groups, the denominator first as the firmware writes `4 * agreeing < 3 * periods`
+            out[key] = _fraction_words(groups[1], groups[0])
+            continue
+        if shape == "plusminus":  # two groups that must agree: `x >= -1000 && x <= 1000`
+            if groups[0] != groups[1]:
+                raise SystemExit(f"course: firmware: {key}: the two limits differ ({groups[0]}, {groups[1]})")
+            out[key] = f"±{groups[0] * spec.get('scale', 1):g} {spec['unit']}".strip()
+            continue
+        value = _firmware_number(key)
+        if shape == "percent":
+            out[key] = percent(value)
+        elif shape == "fraction":  # a divisor n, said as one n-th
+            out[key] = _fraction_words(1, value)
+        elif spec.get("unit"):
+            out[key] = eng(value, spec["unit"])
+        else:
+            out[key] = f"{value:g}"
+    return out
+
+
+KINDS = {"firmware": firmware, "ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
@@ -486,6 +597,7 @@ def load(parts):
             for extra in ("resistance", "forward", "forward_low", "saturation", "forward_current", "name", "high_drop"):
                 if extra in parts[name]:
                     values[f"{letter}_{extra}"] = parts[name][extra]
+        entry = {k: (_firmware_number(x["fw"]) if isinstance(x, dict) and set(x) == {"fw"} else x) for k, x in entry.items()}
         found[ident] = KINDS[entry["kind"]](values, entry)
     return found
 

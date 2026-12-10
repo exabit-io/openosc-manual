@@ -1,0 +1,34 @@
+# Limits of the firmware that the electronics part states, read from the pinned firmware by tools/course.py
+# (firmware_values) and printed through {{ ex("firmware").<key> }}. Nothing here is a number: each entry says where the
+# number is. `name`: an identifier assigned once (`Name = value` or `Name{value}`); `pattern`: a regular expression,
+# anchored on the code around the number, whose groups are the values. Either must be found exactly once in `file`,
+# or the build stops. `unit` and `scale` are ours: the unit the value is printed in, and what one unit of the
+# firmware's number is in it. `as`: percent (a share), fraction (a divisor n, said as one n-th), ratio (two groups,
+# the denominator first, said in words), plusminus (two groups that must agree, said as ±). `group`: which group of a
+# pattern this entry takes (the first by default).
+constants:
+  # The hardware counter's timed edges (time/counting): when it starts timing and when it hands back to Gate.
+  enter_hz:     {file: include/openosc/acquisition/reciprocal_counter.hpp, name: EnterHz, unit: Hz}
+  slow_hz:      {file: include/openosc/acquisition/reciprocal_counter.hpp, name: SlowHz, unit: Hz}
+  return_hz:    {file: include/openosc/acquisition/reciprocal_counter.hpp, name: ReturnHz, unit: Hz}
+  window:       {file: include/openosc/acquisition/reciprocal_counter.hpp, name: WindowMs, unit: s, scale: 0.001}
+  chatter:      {file: include/openosc/acquisition/reciprocal_counter.hpp, name: ChatterRatio, as: fraction}
+  # The capture filter: the firmware sets the code 3 and states its meaning beside it, N = 8 samples; the pattern
+  # holds both, so a change of either stops the build.
+  capture_samples: {file: include/openosc/acquisition/reciprocal_counter.hpp, pattern: 'CaptureFilter=3; // IC1F: N = (\d+) samples'}
+  # The hardware counter's gate windows (time/counting, ex(gate-count)): the shortest and longest window, the edges aimed for.
+  gate_min:     {file: include/openosc/acquisition/counter_window.hpp, name: MinimumUs, unit: s, scale: 0.000001}
+  gate_max:     {file: include/openosc/acquisition/counter_window.hpp, name: MaximumUs, unit: s, scale: 0.000001}
+  gate_target:  {file: include/openosc/acquisition/counter_window.hpp, name: TargetEdges}
+  # The oscilloscope's frequency readout (time/counting): the two arming levels, the candidate, the agreement.
+  arm_low:      {file: src/acquisition/analysis.cpp, pattern: 'const double rearm = minimum \+ \(maximum - minimum\) \* ([0-9.]+);', as: percent}
+  arm_high:     {file: src/acquisition/analysis.cpp, pattern: 'const double upper = minimum \+ \(maximum - minimum\) \* ([0-9.]+);', as: percent}
+  consensus:    {file: include/openosc/acquisition/analysis.hpp, name: ConsensusPrefix}
+  agree_band:   {file: src/acquisition/analysis.cpp, pattern: 'if \(std::abs\(period - candidate\) > ([0-9.]+) \* candidate\) return;', as: percent}
+  agree_share:  {file: src/acquisition/analysis.cpp, pattern: 'if \((\d+) \* c\.agreeing < (\d+) \* periods\) return;', as: ratio}
+  # The counter's clock correction row (time/counting).
+  ppm_range:    {file: include/openosc/ui/scope/options.hpp, pattern: 'ppm >= -(\d+) && ppm <= (\d+)', as: plusminus, unit: ppm}
+  # The processor's clock in each run mode (time/counting, time/oscillator); the third is given in MHz.
+  run_mode_0:   {file: include/openosc/settings/run_mode.hpp, pattern: 'RunModes\[\] = \{\{(\d+), \d+, \d+, \d+\}, \{(\d+), \d+, \d+, \d+\}, overclockedRunMode\((\d+), \d+\)\};', group: 1, unit: Hz}
+  run_mode_1:   {file: include/openosc/settings/run_mode.hpp, pattern: 'RunModes\[\] = \{\{(\d+), \d+, \d+, \d+\}, \{(\d+), \d+, \d+, \d+\}, overclockedRunMode\((\d+), \d+\)\};', group: 2, unit: Hz}
+  run_mode_2:   {file: include/openosc/settings/run_mode.hpp, pattern: 'RunModes\[\] = \{\{(\d+), \d+, \d+, \d+\}, \{(\d+), \d+, \d+, \d+\}, overclockedRunMode\((\d+), \d+\)\};', group: 3, unit: Hz, scale: 1000000}
