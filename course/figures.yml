@@ -101,3 +101,9 @@ figures:
   rc-highpass-bode: {alt: "Expected Bode curve: the gain against frequency on a logarithmic scale from a hundredth of the cutoff to a hundred times it; low at the left, rising through the cutoff, which is marked, and level near the top of the scale at the right."}
   rc-highpass-spike: {alt: "Expected traces: above, a square wave at a tenth of the cutoff, low and high; below, across the resistor, a spike up at each rising edge and a spike down at each falling edge, each dying away toward zero within one time constant."}
   rc-highpass-try: {alt: "Expected traces: above, a square wave at ten times the cutoff; below, across the resistor, sharp spikes at the edges, with the flat tops sloping down toward zero between them."}
+
+  # between voltages and numbers (the senior)
+  sampling-dots: {alt: "A smooth wave over two cycles, light, and on it eight marks to each cycle where it is taken; a darker line joins the marks with straight lines, so it is a rough copy of the wave."}
+  codes-staircase: {alt: "A straight rising line, the voltage, and beside it a darker staircase of equal steps, the codes the converter keeps of it; each step is one code, marked on one of them, and the axis names the codes in order."}
+  alias-wave: {alt: "A fast sine, light, with six marks where it is taken at equal spaces, each a sample period apart; a slower, darker wave passes through every mark, and the two labels give the sine's frequency and the slower one's."}
+

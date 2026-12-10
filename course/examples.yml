@@ -178,3 +178,12 @@ examples:
   # power/try: the 1N5817's reverse current at most (ds-1n5817 ir_25, 1.0 mA) through the kit's 1 kΩ: the bound on the
   # resistor's reading with the battery reversed.
   q-leak:          {kind: ir_drop, parts: {R: r-1k}, current: 1.0e-3}
+  # between/sampling and between/limits: the oscilloscope's sample plan at run mode 0, the default (tools/course.py sample_plan,
+  # alias). Every figure of the firmware is read through ex("firmware")'s keys; `fast` and `slow` are the times per division the
+  # section sets (steps of timebases.hpp: the build stops otherwise) and `signal` the generator's sine in each section.
+  sample-plan: &plan {kind: sample_plan, clock_0: {fw: run_mode_0}, clock_1: {fw: run_mode_1}, clock_2: {fw: run_mode_2}, divider_0: {fw: adc_divider_0}, divider_1: {fw: adc_divider_1}, divider_2: {fw: adc_divider_2}, points: {fw: record_least}, columns: {fw: scope_columns}, rate_factor: {fw: record_rate_factor}, fast: 1.0e-5, slow: 1.0e-3, signal: 1000}
+  # a sine above half the rate of the slow time per division: 50 ms, a rate of about 131 kS/s, and 160 kHz, which reads as about 29 kHz
+  alias-plan:  {<<: *plan, kind: alias, slow: 0.05, signal: 160000, lowest: {fw: tone_lowest}, highest: {fw: tone_highest}}
+  # between/to-number: the converter's codes, and the two volts per division of the staircase measurement (steps of ranges.hpp: the build
+  # stops otherwise); the triangle is the ZT-706S module's smallest amplitude step (nominal).
+  converter-codes: {kind: converter_codes, low: {fw: adc_code_low}, high: {fw: adc_code_high}, bits: {fw: adc_bits}, capture_mv: 500, view_mv: 20, amplitude: {fw: gen_module_volts_step}}
