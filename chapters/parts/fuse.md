@@ -4,7 +4,7 @@
 
 A fuse is a thin conductor made to melt and open a circuit when more current flows through it than its rating, for long enough. It is the weakest part of the circuit on purpose: it gives way before the wire, the part or the instrument does.
 
-A wire heats as the square of the current through it and its resistance (physics: P = I²R). When something is shorted, the current can rise far above what the wiring carries. The fuse melts first and leaves the circuit open. A blown fuse means something drew too much, so find the cause before you fit another one.
+A wire heats as the square of the current through it and its resistance (physics: $P = I^2R$). When something is shorted, the current can rise far above what the wiring carries. The fuse melts first and leaves the circuit open. A blown fuse means something drew too much, so find the cause before you fit another one.
 
 ### What it looks like
 
