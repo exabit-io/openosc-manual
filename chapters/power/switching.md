@@ -1,5 +1,6 @@
-{#! sources: physics: a coil's voltage is its inductance times the rate of change of its current, so its current cannot change at once, and its time constant with a resistance is L over R; in the ideal case a step-down converter's average output is its duty times its input (standard relations; no figure copied); datasheet:Texas Instruments, NE555 and family, SLFS022K, p4 (the output current rating; the absolute maximum table lists no voltage for the output pin) and p6 (the output's high level at 5 V and at 15 V, 100 mA), through ex("ds-ne555"); datasheet:onsemi, 1N5817/D, Rev. 11, p2 (forward voltage), through ex("ds-1n5817"); circuits/parts.yml (l-1m: its inductance and a typical wire resistance; r-1k; d-schottky; bt-9v); circuits/circuits.yml (timer-astable) through astable_facts (the duty); course/examples.yml (coil-step); this manual: parts/coil (the promise of an explanation), power/regulator (heat in a linear regulator), practice/timer-astable (the 555), practice/tank (the coil's resistance read first), practice/rectifier (the probe's 10:1 row), bench/breadboard (clip leads), dmm-first/battery; board:inside.parts (4r7, 220, ss34: marking, count and place as the file gives them; not traced); figures converter-buck, converter-boost, coil-step, coil-step-trace !#}
+{#! sources: physics: a coil's voltage is its inductance times the rate of change of its current, so its current cannot change at once, and its time constant with a resistance is L over R; in the ideal case a step-down converter's average output is its duty times its input (standard relations; no figure copied); datasheet:Texas Instruments, NE555 and family, SLFS022K, p4 (the output current rating; the absolute maximum table lists no voltage for the output pin) and p6 (the output's high level at 5 V and at 15 V, 100 mA), through ex("ds-ne555"); datasheet:onsemi, 1N5817/D, Rev. 11, p2 (forward voltage), through ex("ds-1n5817"); circuits/parts.yml (l-1m: its inductance and a typical wire resistance; r-1k; d-schottky; bt-9v); circuits/circuits.yml (timer-astable) through astable_facts (the duty); course/examples.yml (coil-step); this manual: parts/coil (the promise of an explanation), power/regulator (heat in a linear regulator), practice/timer-astable (the 555), practice/tank (the coil's resistance read first), practice/rectifier (the probe's 10:1 row), bench/breadboard (clip leads), dmm-first/battery; board:inside.parts (4r7, 220, ss34: marking, count and place as the file gives them; not traced); figures converter-buck, converter-boost, coil-step, coil-step-trace; datasheet:Texas Instruments, LM2596 (course/datasheets.yml lm2596: the figures, pages and conditions of the chip's data sheet, SNVS124G Rev. G) !#}
 {% set x = ex("coil-step") %}
+{% set lm = ex("ds-lm2596") %}
 {% set n = ex("ds-ne555") %}
 {% set d = ex("ds-1n5817") %}
 {% set t = circuits["timer-astable"].facts %}
@@ -47,6 +48,44 @@ While the output is high, the coil's current rises, and channel 2 follows it, be
 The resistor's heat, averaged over the 555's duty of {{ x.duty }}, is at most {{ x.r_heat_avg }}, against its {{ x.r_rating }}. The output carries {{ x.end_current }}, against its limit of {{ n.io_max }}.
 
 **Check.** Read three things. First, channel 2 climbs to a level in {{ x.end_voltage }}: the supply, less the output's drop, over the resistor plus the coil's wire resistance, times the resistor. The sheet gives the drop only at 100 mA, {{ x.drop }} typical ({{ n.voh_5v_condition }}, page {{ n.voh_5v_page }}); at our current it is between that and none, so the level is a range. Second, it reaches 63 % of that level, a level in {{ x.level_63 }}, after L over the resistor plus the coil's wire resistance: {{ x.tau }} for the typical coil, or {{ x.coil_l }} over your own total. The kit's coil has no data sheet, so its inductance is its name. Third, the second way: press {{ key("MODE") }} for the meter. With both leads lifted, select DC volts and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Clip the black lead on the ground row first, then the red lead on the row between the coil and the resistor. The reading is the average, in {{ x.average }}, the duty times the plateau. Lift both leads, and press {{ key("MODE") }} to go back to the scope.
+
+### A step-down module: set it, then read it
+
+A step-down module is a small board with a converter chip, a coil, a diode, capacitors and a trimmer that sets its output. It is an optional kit part. Its chip is the LM2596, and the figures below are the chip's, from Texas Instruments' data sheet, each with its page. The module's own parts are not in that sheet.
+
+**This subsection is NOT RUN.** We hold no module, so every reading here is an expectation from the chip's data sheet, not a measurement. Until someone measures one, nothing below is a result.
+
+The chip takes {{ lm.supply_range }} (page {{ lm.supply_range_page }}), so the kit's 9 V battery is inside its range. Its output is set by two resistors on the module: the output is {{ lm.formula }} (page {{ lm.formula_page }}), with the reference fixed by the chip. Its output runs from {{ lm.output_range }} (page {{ lm.output_range_page }}).
+
+### The output is set before anything else touches it
+
+A module can arrive set to a voltage we do not know. The chip's output reaches {{ lm.output_range }}, far above what the kit's parts take: a 1 kΩ resistor from the kit is rated at a quarter watt, and across 37 V it would take about 1.4 W. So the trimmer is set, and the output read on the meter, before the output goes to any circuit.
+
+### Measure a module (NOT RUN)
+
+1. Clip the battery off. Put the module on the breadboard with nothing connected to its output. Its input goes to the battery's red wire and its ground to the ground row, as the module's own label shows. The chip's pins are not the module's pads.
+2. Set the meter to DC volts, and check the three things as {{ ref("dmm-first/battery#check", "Measure a battery") }} says. The black lead goes on the module's ground, the red lead on its output.
+3. Connect the battery last. Turn the trimmer a little at a time, watching the meter, until it reads the voltage you want. Write the reading down. Stop before the output is higher than any part of the circuit you will feed takes. Each part's limit is on its own entry; the kit's resistors are rated at a quarter watt.
+4. Clip the battery off, then lift both leads. Only now connect the output to a circuit, and clip the battery on again last.
+5. Clip the battery off whenever the module is not in use. We hold no figure for its idle draw, so we do not leave it on.
+
+**Ripple.** With the battery on and the output at its set voltage, put channel 1 on the output and its ground clip on the ground. Set AC coupling, as {{ ref("scope-controls/vertical", "Open the channel panel") }} says: the steady voltage is blocked, so the ripple is what is drawn. Set the time per division so that a few cycles fit the screen, and read its peak to peak as {{ ref("scope-measure/readouts", "Choose the readouts") }} says. The ripple should repeat at the switching frequency, {{ lm.frequency }} for the chip ({{ lm.frequency_condition }}, page {{ lm.frequency_page }}). Its size depends on the module's own output capacitor, and we give no figure for it.
+
+**Input and output current.** With the battery off, open its plus wire and put the meter in the gap in the mA jack, as {{ ref("dmm-functions/current", "How to measure") }} says. Check the jack's marking first: it reads {{ board.markings.ma_jack }}. Read the input current. For the output current, connect a kit resistor of 1 kΩ from the output to the ground row. At a set output of 5 V it draws about 5 mA. Open the output-to-resistor wire and put the meter in that gap, the same way.
+
+**Power in against power out.** Input power is the battery's voltage times the input current. Output power is the output voltage times the output current. We expect the output power to be less than the input power, and the difference is the module's loss and its own draw. At these currents the module's own draw is a larger share than at a full load. The chip's data sheet gives an efficiency only at 3 A ({{ lm.efficiency }}, page {{ lm.efficiency_page }}, {{ lm.efficiency_condition }}), so we give no efficiency for these currents. The input reading includes the module's own draw, which the sheet does not give.
+
+**The switch node, if the module brings it out.** If your module has its switch node on a pad, put channel 1 on that pad and read the frequency and the duty as {{ ref("scope-measure/readouts", "What each one means") }} says. Expect a frequency in the chip's range, {{ lm.frequency }}. If your reading is outside it, the module's own coil and parts decide, not the chip. Expect a duty of about the output voltage over the input voltage: 5 V out from 9 V in is about 0.56, a little higher because of losses.
+
+### What only the module decides
+
+These are things to read on your module, not figures in this section. The chip's data sheet does not give them for the module:
+
+- its dropout at the kit's currents, which are below the load the chip's own graph uses;
+- the range of its trimmer, which may reach less of the chip's output range than the chip does;
+- whether it switches at the chip's frequency, which its own coil and capacitors can change;
+- its no-load draw, which the chip's data sheet does not give for a running chip;
+- what a short at its output does: the chip's sheet gives a current limit but no short-circuit figure.
 
 ### In the instrument
 
