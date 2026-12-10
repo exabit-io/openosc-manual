@@ -83,7 +83,7 @@ Base
 :   The leg of a bipolar transistor that a small current goes into to control a larger one between the collector and the emitter. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
 
 Battery
-:   Several cells joined to give more voltage or more current; a 9 V block is a battery. In everyday speech, a single cell too. {{ ref("parts/cell", "Cells and batteries") }}
+:   Several cells joined to give more voltage or more current; a 9 V block is a battery. In everyday speech, a single cell too. {{ ref("parts/cell", "Cells and batteries") }}. Six AA or AAA cells in series are a battery in the same sense, and this manual's 9 V battery is either six such cells or a 9 V block: {{ ref("bench/supply", "Power for a circuit") }}.
 
 Baud
 :   The speed of a serial line: how many signal steps it sends per second. On a UART line each step is one bit. Each character also has a start bit and a stop bit, so a character takes more steps than its data bits. The usual values include 9600 and 115200. {{ ref("scope-decode/uart", "Serial (UART)") }}

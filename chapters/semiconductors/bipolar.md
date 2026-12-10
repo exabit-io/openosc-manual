@@ -39,7 +39,7 @@ A transistor that takes more than its ratings fails **open**, passing no collect
 
 ### Measure it
 
-You need the test leads, the {{ s.volts }} battery with its clip, the 2N3904, a {{ s.base_ohms }} and a {{ s.collector_ohms }} resistor, the red LED, a jumper wire and the breadboard ({{ ref("bench/kit", "What to buy") }}). It is the loop of {{ ref("practice/transistor-switch", "A transistor as a switch") }}, with a wire in place of the generator.
+You need the test leads, the {{ s.volts }} battery, the 2N3904, a {{ s.base_ohms }} and a {{ s.collector_ohms }} resistor, the red LED, a jumper wire and the breadboard ({{ ref("bench/kit", "What to buy") }}). It is the loop of {{ ref("practice/transistor-switch", "A transistor as a switch") }}, with a wire in place of the generator.
 
 {{ figure("bjt-switch", "The " ~ s.volts ~ " battery feeding a " ~ s.collector_ohms ~ " resistor and the red LED down to the collector of a 2N3904, its emitter to ground, and its base through a " ~ s.base_ohms ~ " resistor to the drive point, which a wire joins to plus or to ground. Open circles mark where the meter's leads go: the red lead on the base or the collector, the black lead on the emitter.") }}
 
@@ -47,8 +47,8 @@ The wire to plus gives the base {{ s.base_current }}, and the collector {{ s.col
 
 1. With the battery off, put the transistor in with its legs in three rows, flat face towards you. Join the emitter's row to the ground row. Put the {{ s.collector_ohms }} resistor between the +9 V rail and the LED's longer leg, and the LED's shorter leg in the collector's row.
 2. Put the {{ s.base_ohms }} resistor between the base's row and a free row. Join that row to the ground row with the jumper wire: the transistor is off. Check every wire against the figure.
-3. With both leads lifted, select DC volts, plug the black lead into COM and the red lead into VΩHz, and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Clip the battery on last. Touch the black lead to the emitter's row first, then the red lead to the base's row, and write the reading down. Move the red lead to the collector's row, and write that down. Lift both leads, and clip the battery off.
-4. Move the jumper wire from the ground row to the +9 V rail: the transistor is on. Clip the battery on last, and read the two voltages as in step 3. The LED lights. Lift both leads, and clip the battery off.
+3. With both leads lifted, select DC volts, plug the black lead into COM and the red lead into VΩHz, and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Connect the battery last. Touch the black lead to the emitter's row first, then the red lead to the base's row, and write the reading down. Move the red lead to the collector's row, and write that down. Lift both leads, and disconnect the battery.
+4. Move the jumper wire from the ground row to the +9 V rail: the transistor is on. Connect the battery last, and read the two voltages as in step 3. The LED lights. Lift both leads, and disconnect the battery.
 
 | Drive wire | Base to emitter | Collector to emitter |
 | --- | --- | --- |

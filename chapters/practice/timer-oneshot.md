@@ -126,11 +126,11 @@ you have used it, lift its leads and press {{ key("MODE") }} to go back to the s
 - **The trigger does not fire on the pulse.** Check that the trigger is on channel 2 with the falling edge, or on channel
   1 with the rising edge, with the level at about {{ c.level }}. With the pulse-width trigger, its limit must be shorter
   than {{ c.pulse }}.
-- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. At once, take the battery's clip off, and touch the chip only after it has cooled. Then check for 0 V
+- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. At once, take the battery off, and touch the chip only after it has cooled. Then check for 0 V
   as in {{ ref("bench/safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction against the drawing, and the battery's
   wires. Only then connect the battery again. With the multimeter on DC volts and the black lead on the ground row,
   check that pin 8 reads the battery's voltage and pin 1 close to 0 V, and lift both leads. If the chip warms again,
-  take the battery's clip off at once, and stop.
+  take the battery off at once, and stop.
 
 ::: {.callout .try}
 Start with the scope scrolling, as step 7 of "Measure it" leaves it: the top line reads {{ says("ROLL") }}. Tap the

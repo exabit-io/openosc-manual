@@ -419,3 +419,25 @@ datasheets:
       cout:          {text: "low ESR, with an upper and a lower limit on the ESR", page: 17, condition: "output capacitor, Section 9.1.3"}
       diode:         {text: "a fast diode, Schottky for its low drop, placed close to the chip with short leads", page: 18, condition: "catch diode, Section 9.1.4"}
       short_output:  {text: "no output short-circuit current given; the catch diode must not be overstressed by a shorted output", page: 26, condition: "the design example's diode note (Table 9-4 is the diode choice)"}
+  # The course lead, job 11 (2026-12-10), from the senior's reading of Arduino's own schematics (job9/job11/SUPPLY-facts.md).
+  uno_r3_usb:
+    document: "Arduino, UNO R3 schematic, A000066, title block UNO-TH_Rev3e (06/03/19)"
+    url: https://docs.arduino.cc/resources/schematics/A000066-schematics.pdf
+    figures:
+      fuse: {text: "F1, MF-MSMF050-2, printed 500 mA", page: 1, condition: "a resettable fuse on the USB socket's VBUS, before the USBVCC net"}
+      switch: {text: "T1, FDN340P", page: 1, condition: "a P-MOSFET switch from USBVCC to the board's 5 V rail, driven by an LMV358 comparator"}
+  nano_usb:
+    document: "Arduino, Nano schematic, A000005, title block NanoV3.3 (23/01/19)"
+    url: https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf
+    figures:
+      fuse: {text: "F1, MFFSMF050, no rating printed", page: 1, condition: "a resettable fuse on the mini-USB socket's VBUS, before VUSB"}
+      diode: {text: "D1, SS1P3L", page: 1, condition: "a diode from VUSB to the board's 5 V rail, under the label +5V AUTO SELECTOR"}
+  panasonic_alkaline:
+    document: "Panasonic Industry Europe GmbH, Panasonic Alkaline Batteries for Professionals Handbook (2019)"
+    url: https://mediap.industry.panasonic.eu/assets/download-files/import/Panasonic-Alkaline-Batteries-for-Professionals-Handbook.pdf
+    figures:
+      block_cells: {text: "six cylindrical cells in series, spot-welded together", page: 12, condition: "the maker's sentence: Some batteries, like the 9V Alkaline battery, are designed with six cylindrical batteries in series and are spot-welded together to ensure reliable performance during discharge"}
+      z_lr6: {text: "105 mΩ", page: 18, condition: "printed as Average Impedance +/- … @ 1kHz fresh, LR6AD (AA)"}
+      z_lr03: {text: "180 mΩ", page: 15, condition: "printed as Average Impedance +/- … @ 1kHz fresh, LR03AD (AAA)"}
+      z_6lr61: {text: "2.3 Ω", page: 27, condition: "printed as Average Impedance +/- … @ 1kHz fresh, 6LR61AD (9 V)"}
+

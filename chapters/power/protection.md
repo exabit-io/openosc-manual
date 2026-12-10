@@ -19,13 +19,13 @@ A resistor bounds the current. A battery of {{ oh.volts }} across a resistor of 
 
 ### Measure it
 
-You need the test leads, the kit's 1N5817 diode, the kit's {{ oh.ohms }} resistor, the 9 V battery with its clip, two clip leads ({{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }}, from {{ ref("bench/kit", "What to buy") }}), and the breadboard.
+You need the test leads, the kit's 1N5817 diode, the kit's {{ oh.ohms }} resistor, the 9 V battery, two clip leads ({{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }}, from {{ ref("bench/kit", "What to buy") }}), and the breadboard.
 
 Reversing the battery in a circuit with no diode sends current the wrong way through every part of it. Here the battery is reversed with the diode in the loop, which blocks the reversed current.
 
-1. With the battery off, push the diode in with its anode (the end without the band) in row A and its cathode (the band end) in row B. Push the resistor in across rows B and C. Clip the battery on last: its red wire to row A and its black wire to row C.
+1. With the battery off, push the diode in with its anode (the end without the band) in row A and its cathode (the band end) in row B. Push the resistor in across rows B and C. Connect the battery last: its red wire to row A and its black wire to row C.
 2. With both leads lifted, select DC volts, and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Then clip the black lead on row C and the red lead on row A, and read the battery. With the black lead still on row C, move the red lead to row B, and read the resistor. Then clip the black lead on row B and the red lead on row A, and read the diode. Write all three down. Each is a voltage across one part, as {{ ref("electricity/resistance", "The voltage across one part") }} says.
-3. Clip the battery off first, as {{ ref("bench/safe", "Stay safe while you build") }} says. Lift both leads, move the battery's red wire to row C and its black wire to row A, and clip the battery on last.
+3. Disconnect the battery first, as {{ ref("bench/safe", "Stay safe while you build") }} says. Lift both leads, move the battery's red wire to row C and its black wire to row A, and connect the battery last.
 4. Read the three voltages again, with the battery turned round. Clip the black lead on row A and the red lead on row C, and read the battery. With the red lead still on row C, move the black lead to row B, and read the resistor. Then clip the black lead on row A and the red lead on row B, and read the diode. Write all three down.
 
 **Check.** In each direction the three readings add up round the loop: the battery's voltage is the diode's plus the resistor's ({{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}). Forward, the diode's voltage is at most {{ s.vf_01 }}, and the resistor takes the rest. Reversed, the diode takes close to the battery's voltage across it, and the resistor reads only the leakage, as bounded below.

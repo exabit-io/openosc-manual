@@ -30,10 +30,10 @@ With a load of {{ d.load_10k }} the output falls to {{ d.loaded_10k }}, with {{ 
 
 ### Measure it
 
-You need the test leads, the 9 V battery with its clip, two resistors of {{ d.r1 }} and {{ d.r2 }} for the divider, one of {{ d.load_10k }} as the first load, one of {{ d.load_100k }} as the second, and a breadboard.
+You need the test leads, the 9 V battery, two resistors of {{ d.r1 }} and {{ d.r2 }} for the divider, one of {{ d.load_10k }} as the first load, one of {{ d.load_100k }} as the second, and a breadboard.
 
-1. Build the divider as in {{ ref("practice/divider", "A voltage divider") }}, and clip the battery on last. Read the output with DC volts, red lead on the middle point and black lead on the minus side, as in {{ ref("electricity/resistance", "The voltage across one part") }}. That is $V_{\mathrm{open}}$. Lift both leads.
-2. Clip the battery off and check as in {{ ref("bench/safe", "Stay safe while you build") }}. Put the {{ d.load_10k }} load across the output, between the middle point and the minus side, and clip the battery on. Read the output again. That is $V_L$.
+1. Build the divider as in {{ ref("practice/divider", "A voltage divider") }}, and connect the battery last. Read the output with DC volts, red lead on the middle point and black lead on the minus side, as in {{ ref("electricity/resistance", "The voltage across one part") }}. That is $V_{\mathrm{open}}$. Lift both leads.
+2. Disconnect the battery and check as in {{ ref("bench/safe", "Stay safe while you build") }}. Put the {{ d.load_10k }} load across the output, between the middle point and the minus side, and connect the battery. Read the output again. That is $V_L$.
 3. Work out
 
    $$R_{\mathrm{th}} = R_L \cdot \frac{V_{\mathrm{open}} - V_L}{V_L}$$

@@ -54,10 +54,10 @@ We read {{ board.inside.cell.rest_v_seen }} across it once, with a second meter:
 
 ### Measure it
 
-You need the test leads, the kit's 9 V battery with its clip, a 10 kΩ resistor and a breadboard.
+You need the test leads, the kit's 9 V battery, a 10 kΩ resistor and a breadboard.
 
 1. Read the battery first, as in {{ ref("dmm-first/battery", "Measure a battery") }}: black lead on its minus wire first. Write the reading down, and lift both leads.
-2. Push the clip's two wires and the resistor into the breadboard so that the resistor joins them, and clip the battery on last. The load is {{ load.current }} at the battery's voltage. With both leads lifted, select DC volts, check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}, and put the black lead on the minus wire's row first, then the red lead on the plus wire's row. Read it. Lift both leads and clip the battery off.
+2. Push the battery's two wires and the resistor into the breadboard so that the resistor joins them, and connect the battery last. The load is {{ load.current }} at the battery's voltage. With both leads lifted, select DC volts, check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}, and put the black lead on the minus wire's row first, then the red lead on the plus wire's row. Read it. Lift both leads and disconnect the battery.
 
 **Check.** A fresh alkaline battery reads a little over its nominal voltage when unloaded. Under the load it reads a little lower, never higher; with this load it may hardly move, which is a result too ({{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}).
 

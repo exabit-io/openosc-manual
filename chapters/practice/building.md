@@ -11,7 +11,7 @@ order, and what to do when a circuit does not work.
 ### What you need
 
 - A breadboard and jumper wires, as in {{ ref("bench/kit", "What to buy") }}.
-- A {{ bt.volts }} battery with its clip. Its two bare wire ends go into the breadboard.
+- A {{ bt.volts }} battery. Its two bare wire ends go into the breadboard.
 - The multimeter with its test leads, and the instrument with its two probes.
 - For the circuits that use the generator: two hook-clip leads, one for the signal and one for the ground.
 
@@ -118,12 +118,12 @@ steps say otherwise:
 - **The trace jumps, or looks noisy.** A ground clip may not be on the ground row. Disconnect every supply as in step 1
   of "Stay safe while you build", move the clip to the ground row, and check it against the drawing. Then connect the
   supplies again as in steps 6 to 8 of "Build it", and look again.
-- **A part is warm, or smells.** At once, disconnect every supply the drawing shows: take the battery's clip off,
+- **A part is warm, or smells.** At once, disconnect every supply the drawing shows: take the battery off,
   unplug the small computer board's USB cable, and unclip the generator's signal lead. The warm part can burn you: leave it
   until it has cooled. Then check for 0 V as in {{ ref("bench/safe", "Stay safe while you build") }}, and check that the battery is the
   right way round and that every polarised part is turned as the drawing shows. Put right what you find with the
   supplies still off, then connect them again as in steps 5 to 8 of "Build it".
-- **The reading in step 7 is not close to {{ bt.volts }}.** The battery is flat, or its clip is not pressed onto its wire ends.
+- **The reading in step 7 is not close to {{ bt.volts }}.** The battery is flat, a cell is loose in its holder, or the clip is not pressed onto the block.
 
 ::: {.callout .try}
 Draw the joined holes of your breadboard on paper, with the short runs, the centre gap and the rails marked. Then build
