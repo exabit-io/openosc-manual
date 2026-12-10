@@ -30,7 +30,7 @@ In a circuit drawing a crystal has its symbol beside the chip it drives. The dra
 Four things are specified. Each must match, or may differ only as stated.
 
 - **Frequency.** The exact printed value. A chip's clock is designed for one frequency, and a crystal of another frequency makes the chip run at the wrong speed, or not at all.
-- **Tolerance, in ppm.** How far the frequency may be from its printed value, in parts per million: 1 ppm of 1 MHz is 1 Hz (the box in {{ ref("scope-measure/counter", "The frequency counter") }}). A replacement must be as exact or more exact. {% if board.inside is defined %}Our cans print no tolerance, so we cannot give one.{% endif %}
+- **Tolerance, in ppm.** How far the frequency may be from its printed value, in parts per million: 1 ppm of 1 MHz is 1 Hz (the box in {{ ref("scope-measure/counter", "The frequency counter") }}). A replacement must be as exact or more exact. {% if board.inside is defined %}Our cans print no tolerance, so we cannot give one.{% endif +%}
 - **Load capacitance.** The capacitance the circuit around the crystal must present for it to ring at its frequency. The small capacitors beside the crystal, in the chip's circuit, set it. A replacement with another load value moves the frequency. The chip's own data sheet states the load its oscillator expects. Fit a crystal with that load, and read the crystal's load from its data sheet, by the type printed on the crystal you buy.
 - **Package.** The shape may differ, if the leads go into the same holes.
 
@@ -55,7 +55,7 @@ We have not examined the crystals of the ZT-703S, so we cannot say which chip ea
 
 The 1 kHz reference is on both instruments, and its frequency can be read with the counter. The crystal itself is not measured here.
 
-1. With the generator output off, hook the channel 1 probe on the signal terminal. The square wave there is the {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}.{% if not board.generator_terminals_checked %} Nobody on this project has checked the terminals of the {{ board.label }}; compare the drawing with your instrument.{% endif %}
+1. With the generator output off, hook the channel 1 probe on the signal terminal. The square wave there is the {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}.{% if not board.generator_terminals_checked %} Nobody on this project has checked the terminals of the {{ board.label }}; compare the drawing with your instrument.{% endif +%}
 2. Set the probe and the channel as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 3. Press {{ key("MODE") }} for the oscilloscope if the meter is showing, and let {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }} find the picture.
 4. Show the counter on channel 1, as in {{ ref("scope-measure/counter", "Show the counter on the waveform") }}.
