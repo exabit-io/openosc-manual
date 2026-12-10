@@ -141,7 +141,7 @@ def own_pages(document):
 
 
 NUMBER = re.compile(r"(\d+)\)?\s*$")
-ROUNDS = 4  # layouts at most, to get every printed page number right
+ROUNDS = 6  # layouts at most, to get every printed page number right (one is enough since the numbers have digits of one width)
 
 
 def printed(box, number, contents, found):

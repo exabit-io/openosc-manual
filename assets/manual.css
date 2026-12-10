@@ -181,7 +181,12 @@ dd { margin: 0 0 0.4em 1.4em; }
   p, li, dd { orphans: 3; widows: 3; }
   a { color: inherit; text-decoration: none; }
   a.xref { color: var(--link); }
-  a.xref::after { content: " (page " target-counter(attr(href), page) ")"; color: var(--muted); }
+  /* The page numbers of references and of the contents are set with digits of one width (tabular figures). The
+     typeface's own digits differ (its 1 is a third narrower than its 0), so a page number that came out one too low
+     and was put right changed the width of its line, moved a line break and then a page break, and made other
+     numbers wrong: the build's corrector (tools/pdf.py) then went round and did not always settle. With one width
+     a number changes its line only when it gains a digit. */
+  a.xref::after { content: " (page " target-counter(attr(href), page) ")"; color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
   .screen-only { display: none; }
   /* Two screens side by side fit the text width at nine tenths of full size. */
   .shots { gap: 0 10px; }
@@ -224,6 +229,6 @@ dd { margin: 0 0 0.4em 1.4em; }
   nav#TOC ul { list-style: none; padding: 0; margin: 0; }
   nav#TOC > ul > li { margin-top: 9pt; font-weight: 700; }
   nav#TOC > ul > li > ul > li { font-weight: 400; margin: 2pt 0 0 14pt; }
-  nav#TOC a::after { content: leader(".") target-counter(attr(href), page); color: var(--muted); font-weight: 400; }
+  nav#TOC a::after { content: leader(".") target-counter(attr(href), page); color: var(--muted); font-weight: 400; font-variant-numeric: lining-nums tabular-nums; }
   nav#TOC .toc-section-number { color: var(--link); margin-right: 0.6em; }
 }
