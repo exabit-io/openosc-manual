@@ -393,6 +393,7 @@ datasheets:
       frequency_typ: {text: "150 kHz", page: 7, condition: "typical oscillator frequency, Section 7.9, at 25 °C"}
       frequency_25c: {text: "127 kHz to 173 kHz", page: 7, condition: "oscillator frequency at 25 °C, Section 7.9"}
       frequency_range: {text: "110 kHz to 173 kHz", page: 7, condition: "oscillator frequency from −40 °C to 125 °C, Section 7.9"}
+      line_regulation: {text: "the output moves about 0.1 % across 6.5 V to 40 V in", page: 8, condition: "Figure 7-2, typical, read by eye: V_OUT = 5 V, I_LOAD = 100 mA, T_J = 25 °C; the sheet's loads start at 0.2 A"}
       current_limit: {text: "4.5 A typical; 3.6 A to 6.9 A at 25 °C; 3.4 A to 7.5 A from −40 °C to 125 °C", page: 7, condition: "peak switch current limit, Section 7.9; no output diode, inductor or capacitor, and the feedback pin held at 0 V (footnotes 4 and 5)"}
       protection:    {text: "a two-stage, frequency-reducing current limit and an overtemperature shutdown", page: 3, condition: "self-protection features, the features text"}
       least_load:    {text: "none named", page: 21, condition: "the sheet names no minimum load the regulator needs; a light load runs it discontinuous, which the sheet calls acceptable"}
