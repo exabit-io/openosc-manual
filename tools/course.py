@@ -457,6 +457,108 @@ def ppm_scale(v, entry):
             "one": eng(f * 1e-6, "Hz"), "hundred": eng(f * 1e-4, "Hz"), "thousand": eng(f * 1e-3, "Hz")}
 
 
+def _firmware_table(path, name):
+    """The numbers of `name[] = {...}` in one header of the pinned firmware: [20, 40, ...]. Like every constant of the
+    reader, it is found exactly once, or the build stops; each entry is worked out as a C++ number (1'000, 5ULL, 2 * 5)."""
+    import re
+    import openosc
+    text = (openosc.root() / path).read_text()
+    hits = list(re.finditer(rf"\b{name}\[\]\s*=\s*\{{([^}}]*)\}}", text))
+    if len(hits) != 1:
+        raise SystemExit(f"course: firmware: {path}: the table {name}[] is found {len(hits)} times, not once: "
+                         "read the firmware again and correct tools/course.py")
+    body = re.sub(r"//[^\n]*|/\*.*?\*/", "", hits[0].group(1), flags=re.S)
+    entries = [e for e in (e.strip() for e in body.split(",")) if e]  # a trailing comma leaves an empty entry
+    return [float(_cpp_number(e)) for e in entries]
+
+
+def _in_table(value, table, what):
+    if not any(abs(value - n) < 1e-9 * max(1.0, n) for n in table):
+        raise SystemExit(f"course: {what} {value:g} is not one of the firmware's: {', '.join(f'{n:g}' for n in table)}")
+
+
+def _plan(entry, time):
+    """between/*: the sample rate of the record at a time per division (seconds): the run mode's rate at the most, and
+    otherwise the record's points, less one, spread over the screen's columns (src/acquisition/sample_plan.hpp)."""
+    columns = entry["columns"]
+    if abs(1e9 / entry["rate_factor"] - columns) > 1e-9:  # the rule `(points - 1) x 1e8 / timebase` is ten columns' worth
+        raise SystemExit("course: sample_plan: sample_plan.hpp no longer spreads the record over the screen's columns")
+    cap = entry["clock_0"] / entry["divider_0"]  # run mode 0, the default
+    return min(cap, (entry["points"] - 1) / (columns * time)), cap
+
+
+def resolved(ident):
+    """The numbers of one example of course/examples.yml with its firmware keys read ({fw: key}): for a drawing that needs
+    the figures a kind prints as text."""
+    data = yaml.safe_load((REPO / "course/examples.yml").read_text())["examples"][ident]
+    return {k: (_firmware_number(x["fw"]) if isinstance(x, dict) and set(x) == {"fw"} else x) for k, x in data.items()}
+
+
+def sample_plan(v, entry):
+    """between/sampling: the converters' rate in each run mode (the processor's clock over the converter divider,
+    run_mode.hpp) and the rate the instrument uses at a time per division (the cap, or the record's points over the
+    screen's columns times the time). The two times per division must be steps the firmware offers (timebases.hpp)."""
+    times = [n * 1e-9 for n in _firmware_table("include/openosc/acquisition/timebases.hpp", "Values")]
+    for key in ("fast", "slow"):
+        _in_table(entry[key], times, f"sample_plan: the time per division {key}")
+    rates = [entry[f"clock_{i}"] / entry[f"divider_{i}"] for i in range(3)]
+    points, columns = entry["points"], entry["columns"]
+    rate_fast, cap = _plan(entry, entry["fast"])
+    rate_slow, _ = _plan(entry, entry["slow"])
+    if not (rate_fast == cap and rate_slow < cap):
+        raise SystemExit("course: sample_plan: the fast time per division must run at the cap and the slow one below it")
+    cross = (points - 1) / (columns * cap)
+    out = {f"{name}_{i}": text for i in range(3) for name, text in
+           (("clock", eng(entry[f"clock_{i}"], "Hz")), ("divider", f"{entry[f'divider_{i}']:g}"), ("rate", eng(rates[i], "S/s")))}
+    out.update({"points": f"{points:g}", "columns": f"{columns:g}", "fast": eng(entry["fast"], "s"), "slow": eng(entry["slow"], "s"),
+                "rate_fast": eng(rate_fast, "S/s"), "rate_slow": eng(rate_slow, "S/s"), "cap": eng(cap, "S/s"),
+                "gap_fast": eng(1 / rate_fast, "s"), "gap_slow": eng(1 / rate_slow, "s"),
+                "crossover": eng(cross, "s", 2), "per_div": f"{round((points - 1) / columns, -1):.0f}",
+                "signal": eng(entry["signal"], "Hz")})
+    return out
+
+
+def converter_codes(v, entry):
+    """between/to-number: the oscilloscope's converter gives each sample a code between two limits (measurements.hpp), so the
+    bits follow from their count. One code in volts is each unit's own, from its stored calibration: the firmware gives no
+    figure, so none is worked here and the reader reads theirs off a saved record. The two ranges the section uses must be
+    steps of ranges.hpp."""
+    low, high = entry["low"], entry["high"]
+    codes = high - low + 1
+    bits = math.log2(codes)
+    if bits != int(bits) or int(bits) != entry["bits"]:
+        raise SystemExit(f"course: converter_codes: {codes:g} codes are not the {entry['bits']:g} bits the firmware states")
+    ranges = _firmware_table("include/openosc/acquisition/ranges.hpp", "Values")  # mV per division
+    for key in ("capture_mv", "view_mv"):
+        _in_table(entry[key], ranges, f"converter_codes: the volts per division {key}")
+    return {"codes": f"{codes:g}", "bits": f"{int(bits)}", "low": f"{low:g}".replace("-", "−"), "high": f"{high:g}",
+            "capture": eng(entry["capture_mv"] / 1000, "V"), "view": eng(entry["view_mv"] / 1000, "V"),
+            "zoom": f"{entry['capture_mv'] / entry['view_mv']:g}",
+            "amplitude": eng(entry["amplitude"], "V")}
+
+
+def alias(v, entry):
+    """between/limits: a sine above half the sample rate of a slow time per division reads as a slower one: the sine's
+    frequency less the nearest multiple of the rate. The frequency readout states it while it lies between the firmware's
+    two limits of the rate (analysis.hpp: ToneEstimate Lowest and Highest)."""
+    rate, _ = _plan(entry, entry["slow"])
+    times = [n * 1e-9 for n in _firmware_table("include/openosc/acquisition/timebases.hpp", "Values")]
+    _in_table(entry["slow"], times, "alias: the time per division")
+    f = entry["signal"]
+    multiple = round(f / rate)
+    shown = abs(f - multiple * rate)
+    if not f > rate / 2:
+        raise SystemExit("course: alias: the sine is not above half the sample rate")
+    if not entry["lowest"] * rate < shown < entry["highest"] * rate:
+        raise SystemExit("course: alias: the alias lies outside the band in which the readout states a frequency")
+    rate_fast, _ = _plan(entry, entry["fast"])
+    return {"fast": eng(entry["fast"], "s"), "rate_fast": eng(rate_fast, "S/s"),
+            "time": eng(entry["slow"], "s"), "rate": eng(rate, "S/s"), "half": eng(rate / 2, "Hz"), "signal": eng(f, "Hz"),
+            "multiple": f"{multiple:g}", "alias": eng(shown, "Hz"), "per_cycle": f"{rate / shown:.1f}",
+            "edges_below": eng(entry["lowest"] * rate, "Hz", 2), "edge_points": f"{1 / entry['lowest']:g}", "shows_up_to": eng(entry["highest"] * rate, "Hz", 2),
+            "points": f"{entry['points']:g}"}
+
+
 def ir_drop(v, entry):
     """A current through a resistor: the voltage it makes (a bound, when the current is a maker's at-most figure)."""
     return {"current": eng(entry["current"], "A"), "ohms": eng(v["R"], "Ω"), "volts": eng(entry["current"] * v["R"], "V")}
@@ -535,7 +637,11 @@ def firmware_values():
         specs = yaml.safe_load((REPO / "course/firmware.yml").read_text())["constants"]
         _FIRMWARE = {}
         for key, spec in specs.items():
-            groups = [_cpp_number(g) for g in _found(root, key, spec)]
+            if "count" in spec:  # how many times a token stands in the one match: the leads of a run of pins() calls
+                import re
+                groups = [len(re.findall(spec["count"], g)) for g in _found(root, key, spec)]
+            else:
+                groups = [_cpp_number(g) for g in _found(root, key, spec)]
             _FIRMWARE[key] = (spec, groups)
     return _FIRMWARE
 
@@ -650,7 +756,7 @@ KINDS = {"sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sket
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
          "sketch_time": sketch_time, "datasheet": datasheet,
-         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step, "feedback": feedback, "divider_out": divider_out, "probe_split": probe_split, "astable_spread": astable_spread, "rc_clock": rc_clock, "gate_count": gate_count, "reciprocal": reciprocal, "ppm_scale": ppm_scale, "ir_drop": ir_drop}
+         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step, "feedback": feedback, "divider_out": divider_out, "probe_split": probe_split, "astable_spread": astable_spread, "rc_clock": rc_clock, "gate_count": gate_count, "reciprocal": reciprocal, "ppm_scale": ppm_scale, "ir_drop": ir_drop, "sample_plan": sample_plan, "converter_codes": converter_codes, "alias": alias}
 
 
 def load(parts):

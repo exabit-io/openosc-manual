@@ -2345,6 +2345,83 @@ def svg(ident, examples):
     return placeholder(ident), False
 
 
+# ---- between voltages and numbers (the course senior) --------------------------------------------------------------
+# Three drawings of the chapter's first sections. Text is 10.5 at the usual width of 600. What is a number of the instrument
+# (a rate, a frequency, a step) is read through course.resolved(); the count of samples to a cycle in the first drawing is a
+# drawing's choice and is said so in its docstring.
+
+def _dot(x, y, r=3.6, colour=BLUE):
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{colour}"/>'
+
+
+def sampling_dots(ex):
+    """between/sampling: a wave, eight samples to a cycle (a drawing's choice, not the instrument's rate), the samples marked
+    and joined by straight lines, as the picture joins them."""
+    w, h, left, top, pw, ph = 600, 250, 40, 30, 520, 160
+    cycles, per = 2.0, 8
+    mid, amp = top + ph / 2, ph / 2 - 10
+    fine = [(left + pw * k / 400, mid - amp * math.sin(2 * math.pi * cycles * k / 400)) for k in range(401)]
+    marks = [(left + pw * k / (cycles * per), mid - amp * math.sin(2 * math.pi * k / per)) for k in range(int(cycles * per) + 1)]
+    body = [line(left, mid, left + pw, mid, RULE, 1), path(fine, MUTED, 1.4), path(marks, BLUE, 2.2)]
+    body += [_dot(x, y) for x, y in marks]
+    body += [text(left + 4, top + ph + 22, "the wave", size=10.5, anchor="start", fill=MUTED),
+             text(left + pw / 2, top + ph + 22, "the samples, joined by straight lines", size=10.5, fill=BLUE),
+             text(left + pw, top + ph + 22, "time", size=10.5, anchor="end")]
+    return frame(w, h, body)
+
+
+def codes_staircase(ex):
+    """between/to-number: a rising ramp and the staircase of codes the converter keeps of it: every step one code. Five steps is a
+    drawing's choice, not a figure of the instrument (the firmware gives no value for one code)."""
+    n = 5
+    w, h, left, top, pw, ph = 600, 290, 90, 24, 400, 200
+    stairs = []
+    for k in range(n):
+        x0, x1 = left + pw * k / n, left + pw * (k + 1) / n
+        y = top + ph - ph * (k + 1) / (n + 1)
+        stairs += [(x0, y), (x1, y)]
+    ramp = [(left, top + ph - ph * 0.5 / (n + 1)), (left + pw, top + ph - ph * (n + 0.5) / (n + 1))]
+    body = [line(left, top + ph, left + pw, top + ph), line(left, top, left, top + ph), path(ramp, MUTED, 1.6), path(stairs, BLUE, 2.2)]
+    for k in range(n):
+        y = top + ph - ph * (k + 1) / (n + 1)
+        body += [line(left - 5, y, left, y), text(left - 8, y + 4, "code" if k == 0 else f"code + {k}", size=10.5, anchor="end")]
+    xb = left + pw + 14
+    y1, y2 = top + ph - ph * 3 / (n + 1), top + ph - ph * 2 / (n + 1)
+    body += [line(xb, y1, xb, y2, INK, 1.2), line(xb - 4, y1, xb + 4, y1), line(xb - 4, y2, xb + 4, y2),
+             text(xb + 8, (y1 + y2) / 2 + 4, "one code", size=10.5, anchor="start")]
+    body += [text(left + pw / 2, top + ph + 34, "time", size=10.5),
+             text(w / 2, h - 8, "the straight line is the voltage; the staircase is what the converter keeps", size=10.5, fill=MUTED)]
+    return frame(w, h, body)
+
+
+def alias_wave(ex):
+    """between/limits: a sine at the alias example's frequency, the moments at which it is taken at the rate of its slow time per
+    division, and the slower wave through every mark: the sine less the nearest multiple of the rate."""
+    e = course.resolved("alias-plan")
+    rate, _ = course._plan(e, e["slow"])
+    f = e["signal"]
+    shown = abs(f - round(f / rate) * rate)
+    gap = 1 / rate
+    span = 5 * gap
+    w, h, left, top, pw, ph = 600, 260, 40, 40, 520, 150
+    mid, amp = top + ph / 2, ph / 2 - 8
+    X = lambda t: left + pw * t / span
+    Y = lambda value: mid - amp * value
+    fast = [(X(span * k / 1200), Y(math.sin(2 * math.pi * f * span * k / 1200))) for k in range(1201)]
+    slow = [(X(span * k / 600), Y(math.sin(2 * math.pi * (f - round(f / rate) * rate) * span * k / 600))) for k in range(601)]
+    marks = [(X(k * gap), Y(math.sin(2 * math.pi * f * k * gap))) for k in range(6)]
+    body = [line(left, mid, left + pw, mid, RULE, 1), path(fast, MUTED, 1.2), path(slow, RED, 2.2)] + [_dot(x, y) for x, y in marks]
+    x0, x1, yb = X(0), X(gap), top + ph + 24
+    body += [line(x0, yb, x1, yb, INK, 1.2), line(x0, yb - 4, x0, yb + 4), line(x1, yb - 4, x1, yb + 4),
+             text((x0 + x1) / 2, yb + 18, "one sample period, " + eng(gap, "s"), size=10.5),
+             text(left + pw, top - 12, "the sine, " + eng(f, "Hz"), size=10.5, anchor="end", fill=MUTED),
+             text(left, top - 12, "the wave the samples draw, " + eng(shown, "Hz"), size=10.5, anchor="start", fill=RED),
+             text(left + pw, top + ph + 42, "time", size=10.5, anchor="end")]
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"sampling-dots": sampling_dots, "codes-staircase": codes_staircase, "alias-wave": alias_wave})
+
 # ---- practice second pass, writer 2: the drawings of the practice sections. Their numbers come from the circuit
 # values, from the circuit tool's own constants and facts (tools/circuits.py) or from the sketch, never typed here;
 # a shape the data does not give is marked in a comment. Text is 10.5 or larger: the lead's rule at this width.
