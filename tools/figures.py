@@ -2432,6 +2432,467 @@ def svg(ident, examples):
     return placeholder(ident), False
 
 
+# ---- practice second pass, writer 2: the drawings of the practice sections. Their numbers come from the circuit
+# values, from the circuit tool's own constants and facts (tools/circuits.py) or from the sketch, never typed here;
+# a shape the data does not give is marked in a comment. Text is 10.5 or larger: the lead's rule at this width.
+TEXT = 10.5
+
+
+def _c():
+    import circuits as c
+    return c
+
+
+def _circuit_values(ident):
+    """The numbers of one circuit's parts, as tools/circuits.py reads them for its facts."""
+    data = yaml.safe_load((REPO / "circuits/circuits.yml").read_text())["circuits"][ident]
+    return _c().values({**data, "id": ident}, _parts_values())
+
+
+def _pieces(pieces, idle):
+    """A logic line from (start, end, level) pieces in seconds and volts; the idle level elsewhere."""
+    def level(t):
+        for start, end, value in pieces:
+            if start <= t < end:
+                return value
+        return idle
+    return level
+
+
+def _wave(fn, span, left, pw, top, ph, lo, hi, colour, width=2.0, n=1200):
+    pts = [(left + pw * k / n, top + ph * (1 - (fn(span * k / n) - lo) / (hi - lo))) for k in range(n + 1)]
+    return path(pts, colour, width)
+
+
+def _axes(left, top, pw, ph, span, step, lo, hi, marks, unit="s", xlabels=True):
+    body = [line(left, top + ph, left + pw, top + ph), line(left, top, left, top + ph)]
+    if xlabels:
+        k = 0
+        while k * step <= span * (1 + 1e-9):
+            x = left + pw * k * step / span
+            body += [line(x, top + ph, x, top + ph + 5), text(x, top + ph + 21, eng(k * step, unit, 2), size=TEXT)]
+            k += 1
+    for value, label in marks:
+        y = top + ph * (1 - (value - lo) / (hi - lo))
+        body += [line(left - 5, y, left, y), text(left - 8, y + 4, label, size=TEXT, anchor="end")]
+    return body
+
+
+def _dashed(left, pw, top, ph, lo, hi, value, label, colour=MUTED):
+    y = top + ph * (1 - (value - lo) / (hi - lo))
+    return [line(left, y, left + pw, y, colour, 1, "4 3"),
+            text(left + pw - 6, y - 6, label, size=TEXT, anchor="end", fill=colour)]
+
+
+def _channel_name(left, top, name, colour):
+    return text(left, top - 8, name, size=TEXT, anchor="start", fill=colour)
+
+
+def pwm_climb(ex):
+    """practice/pwm: channel 2 climbing from the low level towards the steady level, through R1 and C1 from the parts.
+    Drawn between the levels, not in volts: the reader sets the levels, and the steady level is the low level plus the
+    duty times the gap. A duty of one half is the section's example (a shape), so the steady level is halfway."""
+    v = _circuit_values("pwm")
+    tau = v["R1"] * v["C1"]
+    duty = 0.5  # the section's example duty, a shape: the reader's own duty sets the steady level
+    steady, trigger = duty, duty / 2  # shares of the gap: 0 is the low level, 1 the high level
+    w, h, left, top, pw, ph = 600, 300, 100, 30, 460, 220
+    f = lambda t: steady * (1 - math.exp(-t / tau))
+    body = [_wave(f, 5 * tau, left, pw, top, ph, 0, 1, BLUE, 2.2)]
+    body += _axes(left, top, pw, ph, 5 * tau, tau, 0, 1, [(0, "the low level"), (1, "the high level")])
+    y = top + ph * (1 - steady)
+    body += [line(left, y, left + pw, y, MUTED, 1, "4 3"),
+             text(left + 6, y - 6, "steady level: low plus duty times the gap", size=TEXT, anchor="start", fill=MUTED)]
+    body += _dashed(left, pw, top, ph, 0, 1, trigger, "trigger level", RED)
+    body.append(text(w / 2, 16, "channel 2, the capacitor: expected, drawn from the circuit's numbers", size=TEXT, fill=MUTED))
+    body.append(text(left + pw / 2, h - 4, "time", size=TEXT))
+    return frame(w, h, body)
+
+def pwm_wobble(ex):
+    """practice/pwm: the square on channel 1 between its two levels, and channel 2 on its own scale: the steady level
+    with its wobble, one period marked. The wobble is the share of the gap that pwm_facts prints (the quarter over the
+    frequency times the time constant); the figure draws that share, not volts, since the reader sets the levels."""
+    c = _c()
+    v = _circuit_values("pwm")
+    tau = v["R1"] * v["C1"]
+    share = 0.25 / (c.PWM_HZ * tau)  # the ripple as a share of the gap, as pwm_facts works it out
+    ripple_text = c.load()[0]["pwm"]["facts"]["ripple"]  # the same figure, as the section prints it
+    steady = 0.5  # a duty of one half: the section's example, a shape
+    period = 1 / c.PWM_HZ
+    span = 3 * period
+    square = lambda t: 1.0 if (t * c.PWM_HZ) % 1 < 0.5 else 0.0
+
+    def wobble(t):
+        ph_ = (t * c.PWM_HZ) % 1
+        low, high = steady - share / 2, steady + share / 2
+        return low + (high - low) * ((ph_ / 0.5) if ph_ < 0.5 else ((1 - ph_) / 0.5))
+
+    w, h, left, pw = 600, 370, 100, 460
+    top1, ph1, top2, ph2 = 40, 110, 190, 110
+    body = [_channel_name(left, top1, "channel 1: the square, between its two levels", BLUE),
+            _wave(square, span, left, pw, top1, ph1, 0, 1, BLUE)]
+    body += _axes(left, top1, pw, ph1, span, None, 0, 1, [(0, "the low level"), (1, "the high level")], xlabels=False)
+    body += [_channel_name(left, top2, f"channel 2, on its own scale: the wobble is {ripple_text} of the gap", RED),
+             _wave(wobble, span, left, pw, top2, ph2, steady - share, steady + share, RED)]
+    body += _axes(left, top2, pw, ph2, span, period, steady - share, steady + share, [(steady, "steady level")])
+    x1, y = left + pw * period / span, top2 + ph2 + 40  # one period, marked under the lower picture
+    body += [line(left, y, x1, y, INK, 1.2), line(left, y - 5, left, y + 5), line(x1, y - 5, x1, y + 5),
+             text((left + x1) / 2, y + 17, f"one period, {eng(period, 's', 2)}", size=TEXT)]
+    body.append(text(w / 2, 16, "expected, drawn from the circuit's numbers, not measured", size=TEXT, fill=MUTED))
+    return frame(w, h, body)
+
+def bounce_press(ex):
+    """practice/bounce: one press, the node falling from the battery's voltage to nothing through several bounces.
+    The battery's voltage is the parts' value; the bounce times are the drawing's illustration, not data."""
+    high = _circuit_values("bounce")["BT1"]
+    # Illustration: the contact closes and opens a few times over a few milliseconds (no bounce time is in the data).
+    closed = [(1.0e-3, 1.4e-3), (1.7e-3, 1.9e-3), (2.3e-3, 2.6e-3), (3.0e-3, 3.2e-3)]
+    pieces = [(0.0, 1.0e-3, high)]
+    for index, (start, end) in enumerate(closed):
+        pieces.append((start, end, 0.0))
+        if index + 1 < len(closed):
+            pieces.append((end, closed[index + 1][0], high))
+    span = 6e-3
+    level = _pieces(pieces, 0.0)
+    w, h, left, top, pw, ph = 600, 290, 70, 30, 490, 220
+    body = [_wave(level, span, left, pw, top, ph, 0, high, BLUE, 2.2, n=2400)]
+    body += _axes(left, top, pw, ph, span, 1e-3, 0, high, [(0, "0 V"), (high, eng(high, "V"))])
+    body += _dashed(left, pw, top, ph, 0, high, high, "high level")
+    body.append(text(w / 2, 16, "the node, expected, illustrated: the bounce times are a drawing's, not measured", size=TEXT, fill=MUTED))
+    body.append(text(left + pw / 2, h - 4, "time", size=TEXT))
+    return frame(w, h, body)
+
+
+def bounce_smooth(ex):
+    """practice/bounce: the node after the button is let go: one slow rise from the low level to the high one, with
+    the capacitor's time constant from the parts; the rise from a tenth to nine tenths of the way is marked."""
+    v = _circuit_values("bounce")
+    tau, high = v["R1"] * v["C1"], v["BT1"]
+    rise = tau * math.log(9)  # from a tenth to nine tenths of the way: the section's "in about" time
+    span = 4.5 * tau
+    f = lambda t: high * (1 - math.exp(-t / tau))
+    w, h, left, top, pw, ph = 600, 350, 70, 30, 490, 220
+    body = [_wave(f, span, left, pw, top, ph, 0, high, BLUE, 2.2)]
+    body += _axes(left, top, pw, ph, span, tau, 0, high, [(0, "0 V"), (high, eng(high, "V"))])
+    for value, label in ((0.1 * high, "a tenth"), (0.9 * high, "nine tenths")):
+        body += _dashed(left, pw, top, ph, 0, high, value, label)
+    x0, x1 = left + pw * (tau * math.log(10 / 9)) / span, left + pw * (tau * math.log(10)) / span
+    y = top + ph + 58
+    body += [line(x0, y, x1, y, INK, 1.2), line(x0, y - 5, x0, y + 5), line(x1, y - 5, x1, y + 5),
+             text((x0 + x1) / 2, y + 17, f"the rise, {eng(rise, 's', 2)}", size=TEXT)]
+    body.append(text(w / 2, 16, "expected, drawn from the circuit's numbers, not measured", size=TEXT, fill=MUTED))
+    body.append(text(left + pw / 2, h - 4, "time", size=TEXT))
+    return frame(w, h, body)
+
+
+def serial_uart_wave(ex):
+    """practice/serial: one burst of the sketch's word on the TX line, as the board sends it: the whole burst on the
+    screen, and its first byte zoomed, each bit marked. Rate and bytes come from the UART facts."""
+    c = _c()
+    facts = c.serial_uart_facts({})
+    real = float(facts["uart_real"])  # the rate the board really sends, as the facts round it
+    data = [int(b, 16) for b in facts["uart_bytes"].split()]
+    bit = 1 / real
+    span = c.SCREEN_DIVISIONS * c.UART_DIVISION
+    start = c.BURST_PRETRIGGER * span  # the burst starts at the trigger point
+    pieces, t = [], start
+    for byte in data:
+        for value in [0] + [(byte >> k) & 1 for k in range(8)] + [1]:  # start bit, eight bits low first, stop bit
+            pieces.append((t, t + bit, c.BOARD_VOLTS * value))
+            t += bit
+    level = _pieces(pieces, c.BOARD_VOLTS)
+    w, h = 600, 420
+    left, pw = 70, 490
+    top1, ph1 = 60, 110
+    body = [_channel_name(left, top1, "channel 1: the TX line, the whole burst", BLUE),
+            _wave(level, span, left, pw, top1, ph1, 0, c.BOARD_VOLTS, BLUE, 2.0, n=2400)]
+    body += _axes(left, top1, pw, ph1, span, c.UART_DIVISION * 2, 0, c.BOARD_VOLTS, [(0, "0 V"), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))])
+    # the bytes, each labelled: the sketch's text and its line endings
+    labels = list(facts["uart_text"]) + ["CR", "LF"]
+    for index, label in enumerate(labels):
+        mid = start + index * 10 * bit + 5 * bit
+        body.append(text(left + pw * mid / span, top1 - 24, label, size=TEXT))
+    # the first byte zoomed: its ten bits, each one marked
+    top2, ph2 = 230, 110
+    zoom = 10 * bit + 4 * bit
+    body += [_channel_name(left, top2, "the first byte, zoomed: start bit, eight data bits, stop bit", BLUE),
+             _wave(lambda t: level(start + t), zoom, left, pw, top2, ph2, 0, c.BOARD_VOLTS, BLUE, 2.0, n=1200)]
+    body += _axes(left, top2, pw, ph2, zoom, bit * 5, 0, c.BOARD_VOLTS, [(0, "0 V"), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))])
+    names = ["start"] + [str(k) for k in range(8)] + ["stop"]
+    for index, name in enumerate(names):
+        x = left + pw * (index + 0.5) * bit / zoom
+        body.append(text(x, top2 + ph2 + 40, name, size=TEXT))
+    body.append(text(w / 2, h - 4, "expected, drawn from the sketch's message and the baud rate, not measured", size=TEXT, fill=MUTED))
+    return frame(w, h, body)
+
+
+def i2c_calls(ex):
+    """practice/serial-i2c: one I2C call on the data and clock lines, the first address byte (its bits MSB first, the
+    write bit last), the ninth bit the answer: high, a NAK, since no device answered; then the stop condition."""
+    c = _c()
+    period = 1 / c.number("serial_i2c", "CLOCK_HZ")  # one clock period
+    address = c.number("serial_i2c", "FIRST_ADDRESS") << 1  # the address byte: seven bits and the write bit (0)
+    bits = [(address >> (7 - k)) & 1 for k in range(8)] + [1]  # the ninth bit, the answer: high is a NAK
+    top_v = c.BOARD_VOLTS
+    span = 13 * period  # past the stop condition
+    t0 = period  # the start condition: the data line falls while the clock is high
+    sda = [(0.0, t0, top_v), (t0, t0 + period / 2, 0.0)]
+    for k, value in enumerate(bits):
+        start = t0 + period / 2 + k * period
+        sda.append((start, start + period, top_v * value))
+    stop = t0 + period / 2 + 9 * period  # the master pulls the data low, then lets it rise while the clock is high
+    sda += [(stop, stop + period, 0.0), (stop + period, span, top_v)]
+    scl = [(0.0, t0 + period / 2, top_v)]
+    for k in range(9):
+        start = t0 + period / 2 + k * period
+        scl += [(start, start + period / 2, 0.0), (start + period / 2, start + period, top_v)]
+    scl += [(stop, stop + period / 2, 0.0), (stop + period / 2, span, top_v)]
+    w, h, left, pw = 600, 340, 70, 490
+    top1, ph1, top2, ph2 = 46, 110, 190, 110
+    body = [_channel_name(left, top1, "channel 1: the data line", BLUE),
+            _wave(_pieces(sda, top_v), span, left, pw, top1, ph1, 0, top_v, BLUE, 2.0, n=2400)]
+    body += _axes(left, top1, pw, ph1, span, None, 0, top_v, [(0, "0 V"), (top_v, eng(top_v, "V"))], xlabels=False)
+    body += [_channel_name(left, top2, "channel 2: the clock line", RED),
+             _wave(_pieces(scl, top_v), span, left, pw, top2, ph2, 0, top_v, RED, 2.0, n=2400)]
+    body += _axes(left, top2, pw, ph2, span, 20e-6, 0, top_v, [(0, "0 V"), (top_v, eng(top_v, "V"))])
+    for k, value in enumerate(bits):  # each bit marked in its window: the address bits, then the answer (a NAK)
+        centre = t0 + period / 2 + k * period + period / 2
+        body.append(text(left + pw * centre / span, top1 + ph1 - 8, "NAK" if k == 8 else str(value), size=TEXT))
+    body.append(text(w / 2, 16, "expected, drawn from the sketch's calls, not measured", size=TEXT, fill=MUTED))
+    body.append(text(left + pw / 2, h - 4, "time", size=TEXT))
+    return frame(w, h, body)
+
+
+def spi_bytes(ex):
+    """practice/serial-spi: the three bytes on the data line and the clock line, the clock idle low, the data changing
+    while it is low and read on each rise; the pause between the bytes is marked. The picture is the bytes' own
+    window, since the whole screen would show each clock pulse too small; clock and pause are the sketch's."""
+    import re
+    c = _c()
+    period = 1 / c.number("serial_spi", "CLOCK_HZ")
+    pause = c.number("serial_spi", "BYTE_PAUSE_US") * 1e-6
+    message = [int(b, 16) for b in re.findall(r"0x([0-9A-Fa-f]+)", c.constant("serial_spi", "MESSAGE"))]
+    first = c.BURST_PRETRIGGER * c.SCREEN_DIVISIONS * c.SPI_DIVISION  # the first byte starts at the trigger point
+    lead = 20e-6
+    span = 3 * 8 * period + 2 * pause + 2 * lead  # the three bytes, with a margin either side
+    origin = first - lead
+    t, mosi, sck, pause_marks = first, [], [], []
+    for index, byte in enumerate(message):
+        for k in range(8):
+            value = (byte >> (7 - k)) & 1
+            start = t + k * period
+            mosi.append((start, start + period, c.BOARD_VOLTS * value))
+            sck += [(start, start + period / 2, 0.0), (start + period / 2, start + period, c.BOARD_VOLTS)]
+        if index < len(message) - 1:
+            pause_marks.append((t + 8 * period, t + 8 * period + pause))
+        t += 8 * period + pause
+    w, h = 600, 390
+    left, pw = 70, 490
+    top1, ph1, top2, ph2 = 46, 110, 190, 110
+    data, clock = _pieces(mosi, 0.0), _pieces(sck, 0.0)
+    body = [_channel_name(left, top1, "channel 1: the data line, MOSI", BLUE),
+            _wave(lambda tt: data(origin + tt), span, left, pw, top1, ph1, 0, c.BOARD_VOLTS, BLUE, 2.0, n=2400)]
+    body += _axes(left, top1, pw, ph1, span, 50e-6, 0, c.BOARD_VOLTS,
+                  [(0, "0 V"), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))], xlabels=False)
+    body += [_channel_name(left, top2, "channel 2: the clock line", RED),
+             _wave(lambda tt: clock(origin + tt), span, left, pw, top2, ph2, 0, c.BOARD_VOLTS, RED, 2.0, n=2400)]
+    body += _axes(left, top2, pw, ph2, span, 50e-6, 0, c.BOARD_VOLTS, [(0, "0 V"), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))])
+    for a, b in pause_marks:
+        x0, x1 = left + pw * (a - origin) / span, left + pw * (b - origin) / span
+        y = top2 + ph2 + 42
+        body += [line(x0, y, x1, y, INK, 1.2), line(x0, y - 5, x0, y + 5), line(x1, y - 5, x1, y + 5),
+                 text((x0 + x1) / 2, y + 17, f"pause, {eng(pause, 's', 2)}", size=TEXT)]
+    body.append(text(left + pw / 2, h - 4, "time", size=TEXT))
+    body.append(text(w / 2, 16, "expected, drawn from the sketch's message and clock, not measured", size=TEXT, fill=MUTED))
+    return frame(w, h, body)
+
+def glitch_runt(ex):
+    """practice/glitch: a full pulse (both pins high) and a runt (one pin high, through the divider's R1 and R2),
+    one after the other on one time axis; the trigger's two levels marked. The widths and the period are the sketch's."""
+    c = _c()
+    v = _circuit_values("glitch")
+    width, period = c.number("glitch", "NORMAL_US") * 1e-6, c.number("glitch", "PERIOD_US") * 1e-6
+    runt = c.BOARD_VOLTS * v["R2"] / (v["R1"] + v["R2"])
+    # the trigger levels: a fifth and four fifths of the board's 5 V, as glitch_facts sets them
+    low_level, high_level = 0.2 * c.BOARD_VOLTS, 0.8 * c.BOARD_VOLTS
+    span = 2 * period
+    pieces = [(0.0, width, c.BOARD_VOLTS), (period, period + width, runt)]
+    w, h, left, top, pw, ph = 600, 300, 70, 30, 490, 220
+    body = [_wave(_pieces(pieces, 0.0), span, left, pw, top, ph, 0, c.BOARD_VOLTS, BLUE, 2.2, n=2400)]
+    body += _axes(left, top, pw, ph, span, period / 2, 0, c.BOARD_VOLTS,
+                  [(0, "0 V"), (low_level, eng(low_level, "V")), (high_level, eng(high_level, "V")), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))])
+    body += _dashed(left, pw, top, ph, 0, c.BOARD_VOLTS, low_level, "trigger low level")
+    body += _dashed(left, pw, top, ph, 0, c.BOARD_VOLTS, high_level, "trigger high level")
+    body.append(text(left + pw * width / span + 6, top + 14, "full pulse", size=TEXT, anchor="start", fill=BLUE))
+    body.append(text(left + pw * (period + width / 2) / span, top + ph * (1 - runt / c.BOARD_VOLTS) - 8, "runt", size=TEXT, fill=RED))
+    body.append(text(w / 2, 16, "expected, drawn from the circuit's numbers, not measured", size=TEXT, fill=MUTED))
+    body.append(text(left + pw / 2, h - 4, "time", size=TEXT))
+    return frame(w, h, body)
+
+
+def glitch_short(ex):
+    """practice/glitch: the short pulse and a normal pulse, both full height, on one time axis, with the upper width
+    limit (half the normal width, glitch_facts) marked from the short pulse's leading edge."""
+    c = _c()
+    normal, short = c.number("glitch", "NORMAL_US") * 1e-6, c.number("glitch", "SHORT_US") * 1e-6
+    period = c.number("glitch", "PERIOD_US") * 1e-6
+    limit = normal / 2  # "shorter than": between the short pulse and the normal one, as glitch_facts sets it
+    span = 2 * period
+    pieces = [(0.0, short, c.BOARD_VOLTS), (period, period + normal, c.BOARD_VOLTS)]
+    w, h, left, top, pw, ph = 600, 300, 70, 30, 490, 220
+    body = [_wave(_pieces(pieces, 0.0), span, left, pw, top, ph, 0, 6.0, BLUE, 2.2, n=2400)]
+    body += _axes(left, top, pw, ph, span, period / 2, 0, 6.0,
+                  [(0, "0 V"), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))])
+    y = top + ph * (1 - 5.6 / 6.0)
+    x0, x1 = left, left + pw * limit / span
+    body += [line(x0, y, x1, y, INK, 1.2), line(x0, y - 5, x0, y + 5), line(x1, y - 5, x1, y + 5),
+             text(x1 + 6, y + 4, f"upper limit, {eng(limit, 's', 2)}", size=TEXT, anchor="start")]
+    body.append(text(left + pw * short / span + 6, top + ph * (1 - c.BOARD_VOLTS / 6.0) - 6, "short", size=TEXT, anchor="start", fill=BLUE))
+    body.append(text(left + pw * (period + normal / 2) / span, top + ph * (1 - c.BOARD_VOLTS / 6.0) - 8, "normal", size=TEXT, fill=BLUE))
+    body.append(text(w / 2, 16, "expected, drawn from the circuit's numbers, not measured", size=TEXT, fill=MUTED))
+    body.append(text(left + pw / 2, h - 4, "time", size=TEXT))
+    return frame(w, h, body)
+
+
+def ir_leader(ex):
+    """practice/infrared: one NEC frame on the receiver's output (low during each burst): the leader, a low burst then a
+    high space, and the first eight bits of an example address. A zero's space is one burst long, a one's three (the
+    frame's own timing in tools/circuits.py). The example bits are a drawing's, not the reader's remote's. The lower
+    picture is the first bit, zoomed, with its burst and its space marked."""
+    c = _c()
+    example = [1, 0, 1, 1, 0, 0, 0, 0]  # example bits (a drawing's choice); the reader's own key differs
+    pieces, t = [(0.0, c.LEADER_LOW, 0.0), (c.LEADER_LOW, c.LEADER_LOW + c.LEADER_HIGH, c.BOARD_VOLTS)], c.LEADER_LOW + c.LEADER_HIGH
+    first = t
+    for value in example:
+        pieces.append((t, t + c.BIT_BURST, 0.0))
+        space = (3 if value else 1) * c.BIT_BURST
+        pieces.append((t + c.BIT_BURST, t + c.BIT_BURST + space, c.BOARD_VOLTS))
+        t += c.BIT_BURST + space
+    level = _pieces(pieces, c.BOARD_VOLTS)
+    span = t + 1e-3
+    w, h, left, pw = 600, 450, 70, 490
+    top, ph = 36, 130
+    body = [_wave(level, span, left, pw, top, ph, 0, c.BOARD_VOLTS, BLUE, 2.0, n=3000)]
+    body += _axes(left, top, pw, ph, span, 5e-3, 0, c.BOARD_VOLTS, [(0, "0 V"), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))])
+    body.append(text(left + pw * c.LEADER_LOW / 2 / span, top - 10, f"leader low, {eng(c.LEADER_LOW, 's', 2)}", size=TEXT))
+    body.append(text(left + pw * (c.LEADER_LOW + c.LEADER_HIGH / 2) / span, top - 10, f"leader high, {eng(c.LEADER_HIGH, 's', 2)}", size=TEXT))
+    zoom = 5 * c.BIT_BURST  # the first bit, and the start of the next
+    top2, ph2 = 250, 110
+    body.append(_channel_name(left, top2, "the first bit, zoomed", BLUE))
+    body.append(_wave(lambda tt: level(first + tt), zoom, left, pw, top2, ph2, 0, c.BOARD_VOLTS, BLUE, 2.0, n=1200))
+    body += _axes(left, top2, pw, ph2, zoom, c.BIT_BURST, 0, c.BOARD_VOLTS, [(0, "0 V"), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))])
+    burst_end = c.BIT_BURST
+    space_end = c.BIT_BURST + (3 if example[0] else 1) * c.BIT_BURST
+    y = top2 + ph2 + 44  # the brackets sit under the first bit's own low burst and high space
+    for a, b in ((0, burst_end), (burst_end, space_end)):
+        x0, x1 = left + pw * a / zoom, left + pw * b / zoom
+        body += [line(x0, y, x1, y, INK, 1.2), line(x0, y - 5, x0, y + 5), line(x1, y - 5, x1, y + 5)]
+    body.append(text(left + pw * (burst_end / 2) / zoom, y + 18, "burst", size=TEXT))
+    body.append(text(left + pw * ((burst_end + space_end) / 2) / zoom, y + 18, "space, three bursts long for a one", size=TEXT))
+    body.append(text(w / 2, 16, "expected, drawn from the NEC timing, not measured", size=TEXT, fill=MUTED))
+    body.append(text(left + pw / 2, h - 4, "time", size=TEXT))
+    return frame(w, h, body)
+
+def ir_rows(ex):
+    """practice/infrared: the decoder's rows for one key held, on a time line: a whole frame, then repeat rows with no
+    bytes, one each about every 108 to 110 ms (the two data sheets' times, circuits' REPEAT_EARLY and REPEAT_LATE). Each
+    repeat box is labelled repeat, and no bytes sits under it."""
+    c = _c()
+    frame_s = c.LEADER_LOW + c.LEADER_HIGH + 16 * 2 * c.BIT_BURST + 16 * 4 * c.BIT_BURST + c.BIT_BURST  # as infrared_facts
+    repeat_s = c.LEADER_LOW + c.REPEAT_HIGH + c.BIT_BURST
+    span = 250e-3
+    w, h, left, pw = 600, 280, 60, 500
+    y_bar = 100
+    body = [line(left, y_bar + 40, left + pw, y_bar + 40, INK, 1.2)]
+    k = 0
+    while k * 50e-3 <= span + 1e-9:
+        x = left + pw * k * 50e-3 / span
+        body += [line(x, y_bar + 40, x, y_bar + 45), text(x, y_bar + 61, eng(k * 50e-3, "s", 2), size=TEXT)]
+        k += 1
+    w_frame = pw * frame_s / span
+    body.append(f'<rect x="{left:.1f}" y="{y_bar - 18:.1f}" width="{w_frame:.1f}" height="36" fill="{WASH}" stroke="{BLUE}" stroke-width="1.5"/>')
+    body.append(text(left + w_frame / 2, y_bar + 4, "address, command", size=TEXT, fill=BLUE))
+    body.append(text(left, y_bar - 30, "a whole frame, in hex", size=TEXT, anchor="start", fill=BLUE))
+    for start in (c.REPEAT_EARLY, 2 * c.REPEAT_EARLY):
+        x = left + pw * start / span
+        w_rep = pw * repeat_s / span
+        body.append(f'<rect x="{x:.1f}" y="{y_bar - 18:.1f}" width="{w_rep:.1f}" height="36" fill="none" stroke="{INK}" stroke-width="1.5"/>')
+        body.append(text(x + w_rep / 2, y_bar - 26, "repeat", size=TEXT))
+        body.append(text(x + w_rep / 2, y_bar + 34, "no bytes", size=TEXT))
+    x_end = left + pw * c.REPEAT_LATE / span
+    yb = y_bar + 80
+    body += [line(left, yb, x_end, yb, INK, 1.2), line(left, yb - 5, left, yb + 5), line(x_end, yb - 5, x_end, yb + 5),
+             text((left + x_end) / 2, yb + 17, f"one period, {eng(c.REPEAT_EARLY, 's')} to {eng(c.REPEAT_LATE, 's')}", size=TEXT)]
+    body.append(text(w / 2, 16, "expected, drawn from the NEC format, not measured", size=TEXT, fill=MUTED))
+    body.append(text(left + pw / 2, h - 4, "time", size=TEXT))
+    return frame(w, h, body)
+
+def onewire_sensor(ex):
+    """practice/onewire: the sensor from the front, its flat face towards the reader, its three legs named left to
+    right: GND, data and supply. A drawing, not to scale."""
+    w, h = 600, 250
+    cx, top, bw, bh = 300, 30, 130, 120
+    r = bw / 2
+    body = [f'<path d="M {cx - r:.1f},{top + bh:.1f} L {cx - r:.1f},{top + r:.1f} A {r:.1f},{r:.1f} 0 0 1 {cx + r:.1f},{top + r:.1f} '
+            f'L {cx + r:.1f},{top + bh:.1f} Z" fill="{WASH}" stroke="{INK}" stroke-width="1.6"/>']
+    for x, name in ((cx - 40, "GND"), (cx, "data"), (cx + 40, "supply")):
+        body += [line(x, top + bh, x, top + bh + 50, INK, 3.0), text(x, top + bh + 72, name, size=TEXT)]
+    body.append(text(w / 2, 16, "the front, flat face towards the reader: not to scale", size=TEXT, fill=MUTED))
+    return frame(w, h, body)
+
+def onewire_reset(ex):
+    """practice/onewire: one exchange on the data line: the reset (the library holds the line low for the decoder's
+    minimum), the sensor's presence answer (latest start and longest low from the decoder's limits), then the command
+    bytes in the library's write slots (CC, then the convert command). Slot length is the library's."""
+    c = _c()
+    v = _circuit_values("onewire")
+    facts = c.onewire_facts(v)
+    reset = c.decoder_seconds("onewire", "ResetLowMinNs")
+    answer_start = c.decoder_seconds("onewire", "PresenceHighMaxNs")  # latest start, after the release
+    answer_len = c.decoder_seconds("onewire", "PresenceLowMaxNs")  # longest low
+    slot = c.ONEWIRE_BIT
+    command = [int(facts["skip"], 16), c.number("onewire", "CONVERT_COMMAND")]
+    pieces = [(0.0, reset, 0.0)]
+    pieces.append((reset + answer_start, reset + answer_start + answer_len, 0.0))  # the sensor's answer
+    t = c.ONEWIRE_RESET
+    slot_starts = []
+    for byte in command:
+        slot_starts.append(t)
+        for k in range(8):
+            bit = (byte >> k) & 1
+            # a slot's low part: a one is short, a zero is long (a drawing's shape, not a timing from the data)
+            low = 0.1 * slot if bit else 0.9 * slot
+            pieces.append((t, t + low, 0.0))
+            t += slot
+    span = t + 0.05e-3
+    w, h, left, top, pw, ph = 600, 340, 70, 70, 490, 180
+    body = [_wave(_pieces(pieces, c.BOARD_VOLTS), span, left, pw, top, ph, 0, c.BOARD_VOLTS, BLUE, 2.0, n=3000)]
+    body += _axes(left, top, pw, ph, span, 0.5e-3, 0, c.BOARD_VOLTS, [(0, "0 V"), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))])
+    x0, x1 = left, left + pw * reset / span
+    body += [line(x0, top - 14, x1, top - 14, INK, 1.2), line(x0, top - 19, x0, top - 9), line(x1, top - 19, x1, top - 9),
+             text((x0 + x1) / 2, top - 22, f"reset, {eng(reset, 's', 2)}", size=TEXT)]
+    xa0, xa1 = left + pw * (reset + answer_start) / span, left + pw * (reset + answer_start + answer_len) / span
+    body += [line(xa0, top - 14, xa1, top - 14, RED, 1.2), line(xa0, top - 19, xa0, top - 9), line(xa1, top - 19, xa1, top - 9),
+             text(xa0, top - 34, f"the sensor's answer: latest start {eng(answer_start, 's', 2)}, longest low {eng(answer_len, 's', 2)}", size=TEXT, anchor="start", fill=RED)]
+    for index, byte in enumerate(command):
+        xs = left + pw * slot_starts[index] / span
+        xe = left + pw * (slot_starts[index] + 8 * slot) / span
+        body.append(text((xs + xe) / 2, top + ph + 42, f"{byte:02X}", size=TEXT))
+    body.append(text(left + pw * (c.ONEWIRE_RESET + 4 * slot) / span, top + ph + 62, "the command bytes, in the library's write slots", size=TEXT))
+    body.append(text(w / 2, 16, "expected, drawn from the library's timing, not measured", size=TEXT, fill=MUTED))
+    body.append(text(left + pw / 2, h - 4, "time", size=TEXT))
+    return frame(w, h, body)
+
+
+# practice second pass, writer 2: the thirteen drawings of the practice sections (one block, so that writer 1's does not collide)
+DRAWINGS.update({
+    "pwm-climb": pwm_climb, "pwm-wobble": pwm_wobble, "bounce-press": bounce_press, "bounce-smooth": bounce_smooth,
+    "serial-uart-wave": serial_uart_wave, "i2c-calls": i2c_calls, "spi-bytes": spi_bytes, "glitch-runt": glitch_runt,
+    "glitch-short": glitch_short, "ir-leader": ir_leader, "ir-rows": ir_rows, "onewire-sensor": onewire_sensor,
+    "onewire-reset": onewire_reset,
+})
+
+
 if __name__ == "__main__":
     parts = yaml.safe_load((REPO / "circuits/parts.yml").read_text())["parts"]
     examples = course.load(parts)

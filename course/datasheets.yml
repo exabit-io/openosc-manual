@@ -95,6 +95,10 @@ datasheets:
       astable_t: {text: "T ≅ 0.693 (RA + 2RB) C", page: 12, condition: "equation 3, the period"}
       astable_f: {text: "f ≅ 1.44 / ((RA + 2RB) C)", page: 12, condition: "equation 4, the frequency"}
       freq_max:  {text: "100 kHz or below", page: 12, condition: "the sheet's advice for the astable, against distortion; for higher frequencies it names the TLC555 CMOS timer"}  # writer 2's reading
+      # The pin functions table (read by the course senior, 2026-12-10), in our words: what each input does to the output.
+      reset_low: {text: "the output held low and the discharge pin pulled low", page: 3, condition: "RESET (pin 4) low, the pin functions table; the sheet adds that RESET can override TRIG, which can override THRES (page 10)"}
+      trig_low:  {text: "the output set high and the discharge pin left open", page: 3, condition: "TRIG (pin 2) below half the voltage on CONT, the pin functions table"}
+      thres_high: {text: "the output set low and the discharge pin pulled low", page: 3, condition: "THRES (pin 6) above the voltage on CONT, the pin functions table"}
       monostable_tw: {text: "tw ≅ 1.1 RA C", page: 11, condition: "monostable operation, the output pulse"}
       thres_5v_range: {text: "2.4 V to 4.2 V", page: 5, condition: "the threshold level, a 5 V supply, 25 °C"}
       thres_15v_range: {text: "8.8 V to 11.2 V", page: 5, condition: "the threshold level, a 15 V supply, 25 °C"}

@@ -185,13 +185,6 @@ Cold junction
 :   The place where the probe's wires meet the instrument's own terminals. That point is also a junction of two metals, and it has a temperature too. {{ ref("dmm-functions/temperature", "Temperature") }}
 
 {% if board.inside is defined %}
-comparator
-:   A circuit that compares two voltages and gives a high or a low output, according to which one is higher. {{ ref("inside/leads", "The processor's leads") }}
-{% endif %}
-Continuity
-:   The test of a connection with a meter: its beeper sounds below a small resistance, or its ohms show the resistance. {{ ref("dmm-functions/continuity-diode", "Continuity") }}
-
-{% if board.inside is defined %}
 control word
 :   A group of bits that the firmware writes to set the meter's range and channels, the supplies and the generator bit, and to hold the power on. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
@@ -201,7 +194,7 @@ core clock
 :   The clock of the processor's main core. The other clocks are divided from it. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
 Continuity
-:   A path of low resistance between two points. The meter beeps when the resistance between its tips is below a threshold, so a beep means a path, and silence means a break or a resistance too high to beep. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
+:   A path of low resistance between two points, and the meter's test for one: it beeps when the resistance between its tips is below a threshold, so a beep means a path and silence means a break or a resistance too high to beep, and its ohms show the resistance. {{ ref("electricity/resistance", "Resistance and Ohm's law") }} {{ ref("dmm-functions/continuity-diode", "Continuity") }}
 Collector
 :   The leg of a bipolar transistor that the larger current enters (for an NPN). {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
 
@@ -212,7 +205,7 @@ Common point
 :   The point in a circuit that voltages are counted from, and the one the black lead stays on. It is also called ground or 0 V. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
 
 Comparator
-:   A circuit that compares two voltages and says which is higher: its output is high on one side of the level and low on the other. {{ ref("switching/comparator", "Switching levels, and hysteresis") }}
+:   A circuit that compares two voltages and says which is higher: its output is high on one side of the level and low on the other. {{ ref("switching/comparator", "Switching levels, and hysteresis") }}{% if board.inside is defined %} The instrument's processor has comparators among its built-in blocks: {{ ref("inside/leads", "The processor's leads") }}.{% endif +%}
 
 Conductor
 :   A material, usually metal, that lets current pass through it with little resistance. {{ ref("parts/wire", "Wire, cable and connectors") }}
@@ -297,10 +290,6 @@ Dielectric
 Digits
 :   The units of the last digit the screen shows. On a reading of 12.345 V the last digit is thousandths of a volt. {{ ref("dmm-tools/hold", "The four HOLD modes") }}
 
-{% if board.inside is defined %}
-Diode
-:   A semiconductor part that lets current pass in one direction only. {{ ref("mods/wireless-supply", "Check the reading a second way") }}
-{% endif %}
 Discharge
 :   Letting the charge a capacitor holds leave it, so it is no longer charged. {{ ref("dmm-functions/capacitance", "Capacitance") }}
 
@@ -335,7 +324,7 @@ EXTI
 Doping
 :   Adding a trace of another element to silicon, so that it carries current by electrons (n-type) or by holes (p-type). {{ ref("semiconductors/what", "What a semiconductor is") }}
 Diode
-:   A part that passes current in one direction only. Current goes in at its anode and out at its cathode. {{ ref("semiconductors/diode", "The diode") }}
+:   A part that passes current in one direction only. Current goes in at its anode and out at its cathode. {{ ref("semiconductors/diode", "The diode") }}{% if board.inside is defined %} What one in the instrument's supply does to a reading: {{ ref("mods/wireless-supply", "Check the reading a second way") }}.{% endif +%}
 
 DIP
 :   A dual in-line package: a chip with two rows of leads, one along each long side, that fits a breadboard. The DIP-8 has eight leads. {{ ref("chips/pins", "How the leads of a chip are counted") }}, {{ ref("chips/packages", "Packages") }}
@@ -464,15 +453,11 @@ HSE
 :   High-speed external clock: the clock made from the crystal or oscillator outside the processor. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
 
-{% if board.inside is defined %}
-hysteresis
-:   A margin built into a comparison: the level must move past a second, different level before the output changes, so a value near the edge does not flicker. {{ ref("faults/power", "Power, start and charging") }}
-{% endif %}
 Hole
 :   A gap in silicon where an electron is missing. A neighbouring electron can step into it, so the hole moves the other way, as if it were a positive charge. {{ ref("semiconductors/what", "What a semiconductor is") }}
 
 Hysteresis
-:   Two switching levels instead of one, one for a rising input and one for a falling one, so that noise near the level does not make the output chatter. {{ ref("switching/comparator", "Switching levels, and hysteresis") }}
+:   Two switching levels instead of one, one for a rising input and one for a falling one, so that noise near the level does not make the output chatter. {{ ref("switching/comparator", "Switching levels, and hysteresis") }}{% if board.inside is defined %} The instrument's battery gauge has one: {{ ref("faults/power", "Power, start and charging") }}.{% endif +%}
 
 Impedance
 :   The opposition a part gives to a signal that changes, measured in ohms. A speaker's impedance is written in ohms. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
@@ -504,21 +489,12 @@ JEDEC ID
 {% endif %}
 
 {% if board.inside is defined %}
-Joint
-:   The place where a part's lead is soldered to a pad or a track, so that the two are electrically joined. {{ ref("mods/wireless-fit", "Make the joints") }}
-{% endif %}
-
-{% if board.inside is defined %}
 latch pulse
 :   A short pulse on a line that tells a latch to copy its inputs and hold them. {{ ref("inside/blocks-leads", "The leads of each block") }}
 {% endif %}
 
-{% if board.inside is defined %}
-lead
-:   One of a chip's connections. A pin is the same thing. {{ ref("inside/blocks", "How the parts work together") }}
-{% endif %}
 Joint
-:   A dot in a circuit drawing where lines meet: the lines are joined there. Lines that cross with no dot are not joined. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+:   {% if board.inside is defined %}(1) {% endif %}A dot in a circuit drawing where lines meet: the lines are joined there. Lines that cross with no dot are not joined. {{ ref("electricity/drawings", "How a circuit drawing is read") }}{% if board.inside is defined %} (2) The place where a part's lead is soldered to a pad or a track, so that the two are electrically joined. {{ ref("mods/wireless-fit", "Make the joints") }}{% endif +%}
 
 Joule
 :   The unit of energy, written J. One joule is the energy of one watt used for one second. {{ ref("electricity/power", "Power in a resistor") }}
@@ -533,7 +509,7 @@ Latching
 :   Said of a relay that stays in its last position after its coil current stops. A set signal sets it and a reset signal resets it. {{ ref("parts/relay", "The relay") }}
 
 Lead
-:   A metal wire on a package or a part, which carries the signal to or from the part. {{ ref("chips/packages", "Packages") }}
+:   A metal wire on a package or a part, which carries the signal to or from the part; on a chip it is also called a pin. {{ ref("chips/packages", "Packages") }}{% if board.inside is defined %} The leads of the instrument's chips: {{ ref("inside/blocks", "How the parts work together") }}.{% endif +%}
 
 Lead 1
 :   The first lead of a chip, found from its mark. The other leads are numbered from it, anticlockwise seen from above. {{ ref("chips/pins", "How the leads of a chip are counted") }}
@@ -797,10 +773,6 @@ pull-up
 :   A resistor, or a setting that acts like one, that holds a pin high when nothing else drives it low. A pull-down holds a pin low in the same way. {{ ref("inside/blocks", "How the parts work together") }}
 {% endif %}
 
-{% if board.inside is defined %}
-push-pull
-:   An output that drives its pin both high and low, rather than only pulling it low. {{ ref("inside/leads", "The processor's leads") }}
-{% endif %}
 Pull-down resistor
 :   A resistor from a pin to ground, which holds the pin low when nothing drives it. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
 
@@ -820,7 +792,7 @@ Push button
 :   A switch that is closed while it is pressed and opens when released: a momentary switch. {{ ref("parts/switch", "Switches and push buttons") }}
 
 Push-pull
-:   An output with a switch to the supply and a switch to ground, closing one at a time, so it pulls its pin up and pulls it down. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
+:   An output with a switch to the supply and a switch to ground, closing one at a time, so it pulls its pin up and pulls it down. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}{% if board.inside is defined %} The processor's leads that work this way: {{ ref("inside/leads", "The processor's leads") }}.{% endif +%}
 
 PWM
 :   Pulse-width modulation: a train of pulses whose on-time is set by a number. Filtered, it gives a steady voltage. Here the offsets and the backlight are set this way. {{ ref("settings/device/scope-calibration/hardware-zero-pwm", "Hardware zero (PWM)") }}
@@ -844,11 +816,6 @@ Recommended operating range
 Record
 :   One capture: the block of samples the instrument took in one go. The picture on the screen is a record drawn as a wave. {{ ref("scope-first/run-stop", "Freeze and look") }}
 
-{% if board.inside is defined %}
-reference voltage
-:   A fixed voltage that a converter or a comparator measures a signal against. {{ ref("inside/leads", "The processor's leads") }}
-{% endif %}
-
 regulation voltage
 :   The voltage that a charger or a regulator holds its output at. {{ ref("mods/charger", "A charger that stops at 4.2 V") }}
 
@@ -860,7 +827,7 @@ Rectifier
 :   A diode made to pass current one way, for turning alternating current into direct current. {{ ref("semiconductors/diode-kinds", "Kinds of diode") }}
 
 Reference voltage
-:   A voltage inside a regulator that does not move, which the output is compared with. {{ ref("power/regulator", "The linear regulator") }}
+:   A fixed voltage that other voltages are compared with: in a regulator the output, in a converter or a comparator the signal. {{ ref("power/regulator", "The linear regulator") }}{% if board.inside is defined %} The processor has one among its blocks: {{ ref("inside/leads", "The processor's leads") }}.{% endif +%}
 
 REL
 :   Short for relative: the reading on the screen becomes the zero point, and the meter then shows how each new reading differs from it. Press {{ key("REL") }} again to clear it. {{ ref("tour/keys", "The keys") }}
@@ -1007,10 +974,6 @@ TCP
 
 {% if board.inside is defined %}
 
-{% if board.inside is defined %}
-timer
-:   A counter inside the processor that counts clock steps by itself, and can change a pin or raise an interrupt at a set count. TIM1, TIM8 and TIM15 are three of its timers. {{ ref("inside/blocks-leads", "The leads of each block") }}
-{% endif %}
 Track
 :   A thin strip of copper on a board, which carries a signal or a current from one point to another. {{ ref("mods/wireless-holes", "Where they are") }}
 {% endif %}
@@ -1060,7 +1023,7 @@ Time delay
 :   A fuse that tolerates a short surge, such as a motor starting, before it opens. Catalogues mark its speed T. {{ ref("parts/fuse", "The fuse") }}
 
 Timer
-:   A chip, or a part of a chip, that marks moments in time: from a resistor and a capacitor, as the 555 does, or by counting a clock. {{ ref("time/timer", "The 555 timer") }}
+:   A chip, or a part of a chip, that marks moments in time: from a resistor and a capacitor, as the 555 does, or by counting a clock. {{ ref("time/timer", "The 555 timer") }}{% if board.inside is defined %} In the instrument's processor, a timer is a counter that counts clock steps by itself and can change a pin or raise an interrupt at a set count; TIM1, TIM8 and TIM15 are three of its timers. {{ ref("inside/blocks-leads", "The leads of each block") }}{% endif +%}
 
 TO-92
 :   A three-leg package for small transistors and sensors. {{ ref("chips/packages", "Packages") }}
