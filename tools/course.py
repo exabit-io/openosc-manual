@@ -797,7 +797,11 @@ def dac_points(v, entry):
     least_ticks. The count from the rate over the frequency is at most `most` (even for a triangle); from there down, the
     first count whose divider is a whole number of ticks with no error is taken, else the one of least error; the divider
     stays between the minimum and 65536. The point limits are DacCapabilities' MinimumPoints (least) and MaximumPoints
-    (most)."""
+    (most).
+
+    The firmware chooses only this count. TimerPlan::calculate then sets the timer from frequency x count, so the divider
+    and the rate printed here are the firmware's only where the chosen count's error is zero, as it is at 10 kHz on both
+    run modes. Anywhere else the build stops, naming the frequency, rather than print a rate the firmware may not use."""
     from circuits import _firmware_time_bases
     clock, hz, ref = float(entry["clock"]), float(entry["hz"]), float(entry["run_mode0"])
     slow, least_ticks, top = int(entry["slow_ticks"]), int(entry["least_ticks"]), float(entry["top"])
@@ -826,6 +830,10 @@ def dac_points(v, entry):
             if error == 0:
                 break
     divider = int(math.floor(clock / (hz * selected) + 0.5))
+    error = abs(clock / (divider * selected) - hz)
+    if divider < minimum or divider > 65536 or error != 0:
+        raise SystemExit(f"course: dac_points: at {hz:g} Hz the count {selected} has an error of {error:g} Hz "
+                         f"(divider {divider}); its rate is not exact, so no rate is printed for this frequency")
     step = divider / clock
     fit = min(base for base in _firmware_time_bases() if base >= step * (1 - 1e-9))
     return {"steps": f"{selected}", "divider": f"{divider}", "rate": eng(clock / divider, "S/s", 3),
