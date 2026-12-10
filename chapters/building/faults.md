@@ -11,7 +11,7 @@ A circuit that does not work has a part that is wrong, a joint that is bad, or a
 2. **The supply, where the part takes it.** Put the meter on the circuit's own supply rows, not on the battery: a clip, a lead or a row can lose some of it on the way. A battery rarely reads its printed voltage ({{ ref("dmm-first/battery", "Measure a battery") }}), so every figure you expect scales with the reading you take here.
 3. **The voltage across each part,** from one end of the path to the other, against what the circuit should give. The meter goes across one part at a time, with the circuit running ({{ ref("electricity/resistance", "Resistance and Ohm's law") }}). The parts' voltages add up to the supply, so a wrong one shows against the rest.
 
-A part that should conduct and shows the whole supply is open: a broken joint or a burnt part ({{ ref("electricity/short-open", "A short circuit and an open circuit") }}). A part that shows none is shorted, or something joins its legs, or nothing flows through it because the path is open somewhere else: the open place then shows the whole supply. A resistor with more than its share is larger than it should be, or its partner is smaller.
+A part that should conduct and shows the whole supply is open: a broken joint or a burnt part ({{ ref("electricity/short-open", "A short circuit and an open circuit") }}). If one part shows none while the others show their shares, that part is shorted, or something joins its legs. If every part shows none, the supply is missing or the path is open somewhere, and the open place shows the whole supply, which step 2 would have told you. A loose probe, or a lead in the wrong jack, also reads none, so check the leads first. A resistor with more than its share is larger than it should be, or its partner is smaller.
 
 ### One divider, two readings
 
@@ -36,6 +36,6 @@ You need the divider of {{ ref("practice/divider", "A voltage divider") }}, buil
 
 ### In the instrument
 
-{% if board.inside is defined %}A reading across a part is made by the **meter chip**, one of the blocks in {{ ref("inside/blocks", "How the parts work together") }}. When it is the instrument that does not work, see the first team's chapter {{ ref("faults/order", "Two instruments, and the order of work") }}: it uses a second, working instrument to say what a right reading is.{% else %}We have not examined the board of the ZT-703S. When it is the instrument that does not work, see {{ ref("faults/order", "Two instruments, and the order of work") }}, which uses a second, working instrument to say what a right reading is.{% endif +%}
+{% if board.inside is defined %}A reading across a part is made by the **meter chip**, one of the blocks in {{ ref("inside/blocks", "How the parts work together") }}. When it is the instrument that does not work, see {{ ref("faults/order", "Two instruments, and the order of work") }}.{% else %}We have not examined the board of the ZT-703S. When it is the instrument that does not work, see {{ ref("faults/order", "Two instruments, and the order of work") }}.{% endif +%}
 
 **Read more.** {{ book() }}.
