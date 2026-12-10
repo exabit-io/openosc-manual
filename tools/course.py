@@ -207,31 +207,36 @@ def ladder2(v, entry):
 
 
 def superposition_node(v, entry):
-    """The battery through R1 to node N, R3 from N to ground; the generator through C1 and R2 to N. Each source by
-    itself: the battery gives the steady part (C1 passes no steady current), the generator the changing part,
-    divided by R2, C1's reactance and R1 in parallel with R3, as a complex ratio. The generator's own resistance is
-    not counted: it is not established, and R2 is large beside it."""
-    import cmath
-    r1, r2, r3, c, f = v["R1"], v["R2"], v["R3"], v["C"], entry["frequency"]
-    steady = v["V"] * r3 / (r1 + r3)
-    rp = r1 * r3 / (r1 + r3)
-    z_c = 1 / (2j * cmath.pi * f * c)
-    gain = abs(rp / (r2 + z_c + rp))
-    vpp = entry["vpp"] * gain
-    return {"steady": eng(steady, "V"), "gain": f"{gain:.3f}", "vpp_gen": eng(entry["vpp"], "V"),
-            "vpp_node": eng(vpp, "V"), "top": eng(steady + vpp / 2, "V"), "bottom": eng(steady - vpp / 2, "V"),
-            "freq": eng(f, "Hz"), "x_c": eng(abs(z_c), "Ω"), "r_parallel": eng(rp, "Ω"),
-            "volts": eng(v["V"], "V"), "ohms": eng(r1, "Ω"), "farads": eng(c, "F"),
-            # The current that sets C1's charge flows through the generator's output (project lead's ruling). Its
-            # bound, for both directions: the node's steady voltage across R2. Charging (battery on, C1 empty, the
-            # generator's lead clipped on): through R2 and the divider behind it, R1 in parallel with R3. Emptying
-            # (battery off, C1 charged, the lead clipped on): through R2 and R3. The generator's own resistance is
-            # not counted (not established), so each figure is the most it can be.
-            "bound": eng(steady / r2, "A"),
-            "charge_peak": eng(steady / (r2 + rp), "A"), "charge_tau": eng((r2 + rp) * c, "s"),
-            "charge_five": eng(5 * (r2 + rp) * c, "s"),
-            "empty_peak": eng(steady / (r2 + r3), "A"), "empty_tau": eng((r2 + r3) * c, "s"),
-            "empty_five": eng(5 * (r2 + r3) * c, "s")}
+    """Two steady sources at one node N: the 9 V battery through R1, the small board's 5 V pin through R2, and R3 from
+    N to ground. Each source by itself has the other's resistor taken from its source to ground (a wire stands for
+    that source's own resistance, which is small beside the resistors and not established); both together are the
+    sum. `pin` is the pin's nominal voltage and `pin_low` the lowest it may be (both given); the pin's currents
+    are the most this circuit asks of it: the pin's own resistance and rating are not established, so none is
+    counted. N stays below the pin while the battery is under pin * (1 + R1 / R3): `battery_limit` is that, at the
+    pin's lowest, and the kind refuses a design whose limit is under twice the battery's nominal voltage; the same for a module
+    set to `module_least` or more, at its output's tolerance `module_tolerance` below the setting."""
+    r1, r2, r3, vb, vp = v["R1"], v["R2"], v["R3"], v["V"], entry["pin"]
+    par = lambda a, b: a * b / (a + b)
+    battery = vb * par(r2, r3) / (r1 + par(r2, r3))
+    pin = vp * par(r1, r3) / (r2 + par(r1, r3))
+    both = (vb / r1 + vp / r2) / (1 / r1 + 1 / r2 + 1 / r3)
+    assert abs(battery + pin - both) < 1e-9 * both
+    limit = entry["pin_low"] * (1 + r1 / r3)
+    assert limit >= 2 * vb, "a fresh battery could lift N above the pin: current would run into it"
+    # The step-down module in the pin's place, set to `module_least` volts or more, its output at the sheet's tolerance
+    # below the setting (ds-lm2596 output_range): the same guard.
+    module = entry["module_least"] * (1 - entry["module_tolerance"]) * (1 + r1 / r3)
+    assert module >= 2 * vb, "a fresh battery could lift N above the module's output: current would run into it"
+    vm = entry["module_least"]
+    module_alone = vm * par(r1, r3) / (r2 + par(r1, r3))
+    module_both = (vb / r1 + vm / r2) / (1 / r1 + 1 / r2 + 1 / r3)
+    return {"volts": eng(vb, "V"), "pin_volts": eng(vp, "V"), "r1": eng(r1, "Ω"), "ohms": eng(r2, "Ω"),
+            "battery_alone": eng(battery, "V"), "pin_alone": eng(pin, "V"), "both": eng(both, "V"),
+            "pin_out_alone": eng((vp - pin) / r2, "A"), "pin_out_both": eng((vp - both) / r2, "A"),
+            "highest": eng(max(battery, pin, both), "V"), "pin_low": eng(entry["pin_low"], "V"),
+            "battery_limit": eng(limit, "V", 2), "module_least": eng(entry["module_least"], "V", 2),
+            "module_limit": eng(module, "V", 2), "module_alone": eng(module_alone, "V"),
+            "module_both": eng(module_both, "V")}
 
 
 def sketch_time(v, entry):
