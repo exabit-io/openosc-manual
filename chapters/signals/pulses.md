@@ -24,14 +24,14 @@ A slow edge does not change the width or the period. It changes only how long th
 
 ### Measure it
 
-You need the 1 kHz reference of the instrument, which is a square wave on the signal terminal while the generator output is off, and the generator itself. Both are read the same way.
+You need the 1 kHz reference of the instrument, which is a square wave on the signal terminal while the generator output is off, and the generator itself. The reference gives the duty. The period and the width are both read from the generator's own wave, on one trace.
 
 1. With the generator output off, hook the channel 1 probe on the signal terminal. The square wave there is the 1 kHz reference. Set the probe and the channel as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}, and let {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }} find the picture.
-2. Read the period. Read the frequency from the {{ says("f") }} readout ({{ ref("scope-measure/readouts", "Automatic measurements") }}), and the period is one over it.
-3. Read the duty from the Duty readout.{% if board.observed is defined %} On one ZT-706S it read {{ board.observed.probe_reference.readout_duty }}.{% else %} We have not read the reference of the ZT-703S.{% endif +%}
-4. Set the generator to a square wave at {{ fw.reference_hz }}, the reference's own frequency, and at a duty of {{ sq.duty }}, as {{ ref("generator/waveforms", "Set the frequency") }} and {{ ref("generator/waveforms", "Set the duty of a square wave") }} show, and switch its output on. The channel 1 probe on the signal terminal shows the new train.
-5. Measure the width. Put one time cursor on the rising edge and the other on the falling edge, as {{ ref("scope-measure/cursors", "Measure with time cursors") }} shows. The distance between them is the width.
+2. Read the duty from the Duty readout.{% if board.observed is defined %} On one ZT-706S it read {{ board.observed.probe_reference.readout_duty }}.{% else %} We have not read the reference of the ZT-703S.{% endif +%}
+3. Set the generator to a square wave at {{ fw.reference_hz }}, the reference's own frequency, and at a duty of {{ sq.duty }}, as {{ ref("generator/waveforms", "Set the frequency") }} and {{ ref("generator/waveforms", "Set the duty of a square wave") }} show, and switch its output on. The channel 1 probe on the signal terminal shows the new train.
+4. Read the period on that trace. Put one time cursor on the rising edge of one pulse and the other on the rising edge of the next, as {{ ref("scope-measure/cursors", "Measure with time cursors") }} shows. The distance between them is the period.
+5. Measure the width on the same trace. Put one time cursor on the rising edge of that pulse and the other on its falling edge. The distance between them is the width.
 
-The check: the width divided by the period, from steps 2 and 5, should agree with the duty the generator was set to and with the Duty readout, within the readout's last figure. If the two disagree, the cursors are on the wrong edges: look at the picture again before you change the duty.
+The check: the width divided by the period, from steps 4 and 5, should agree with the duty the generator was set to and with the Duty readout on that trace, within the readout's last figure. If the two disagree, the cursors are on the wrong edges: look at the picture again before you change the duty.
 
 **Read more.** {{ book() }}.
