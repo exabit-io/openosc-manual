@@ -62,16 +62,17 @@ QUOTE_WORDS = 25
 # A source comment line that holds a C escape (a backslash and the character after it: `\n`, `\"` and the like) is never
 # quoted: a quotation in quotation marks has the source's own characters, and a quote with the escape taken out, or with its
 # quotation mark turned, is not that. The lines around it are quoted as they stand, and a line with an escape is described in
-# the manual's own words instead, from this table: the line as the source has it, then what it lays out, and a piece of code
-# that the branch must hold below that line. The description's words for what the code writes are the code's, and {at} in it
-# becomes the line that holds that piece, found on every build. A comment line with an escape that is not here stops the
+# the manual's own words instead, from this table: the line as the source has it, then what it lays out, and the pieces of
+# code that the branch must hold below that line, each by a name. A {name} in the description becomes the line that holds
+# that piece, found on every build, so what the description says the code does is cited to the code that does it. A comment line with an escape that is not here stops the
 # build: describe it here, or quote around it.
 ESCAPE = r"\\."
 ESCAPE_NOTES = {
     'One block: "seq,channels\\n", "CHANn,<exact preamble>\\n" per displayed channel, then their points.':
         ("a header line, `seq,channels`, which the branch writes as the record's sequence number and the number of channels "
-         "shown (`m.sequence`, `shown`; `{at}`), then one line for each displayed channel with its preamble, then their points",
-         "(unsigned long)m.sequence, shown"),
+         "switched on and calibrated (the count at `{rule}`, written at `{write}`), then one line for each displayed channel "
+         "with its preamble, then their points",
+         {"rule": "m.channels[ch].enabled && m.channels[ch].calibrated", "write": "(unsigned long)m.sequence, shown"}),
 }
 
 # ---- the order of the chain: what engine.cpp's dispatch says, re-read on every build -----------------------------------
@@ -931,12 +932,15 @@ def sayings(row, text, where):
             if words not in ESCAPE_NOTES:
                 raise SystemExit(f"scpi: the comment at {base}:{line} has a C escape and no description in ESCAPE_NOTES "
                                  f"(tools/scpi.py): {words!r}. Describe it there; it is not quoted with the escape taken out.")
-            note, needle = ESCAPE_NOTES[words]
-            found = next((n for n in range(line, len(lines) + 1) if needle in lines[n - 1]), None)
-            if found is None:
-                raise SystemExit(f"scpi: ESCAPE_NOTES (tools/scpi.py): {needle!r} is no longer below {base}:{line}; read the "
-                                 "branch again and correct the description")
-            out.append(f"The comment at `{base}:{line}` lays the data out as {note.format(at=f'{base}:{found}')}")
+            note, needles = ESCAPE_NOTES[words]
+            at = {}
+            for name, needle in needles.items():
+                found = next((n for n in range(line, len(lines) + 1) if needle in lines[n - 1]), None)
+                if found is None:
+                    raise SystemExit(f"scpi: ESCAPE_NOTES (tools/scpi.py): {needle!r} is no longer below {base}:{line}; read "
+                                     "the branch again and correct the description")
+                at[name] = f"{base}:{found}"
+            out.append(f"The comment at `{base}:{line}` lays the data out as {note.format(**at)}")
     return out
 
 
