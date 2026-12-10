@@ -526,7 +526,10 @@ inside:
       - "where the tabs of the VΩHz and COM jacks lead beyond the pads they are soldered to"
       - "anything between the charger and the cell's contacts"
   # What a second meter read on the open instrument, each once. null means: we asked it of ourselves and have not
-  # read it yet, and the text then says "not measured". true and false are a beep and no beep on continuity.
+  # read it yet, and the text then says "not measured". true and false are a beep and no beep on continuity, except
+  # the three keys of the current paths (a_tab_to_fuse_clip, wire_end_to_com_tab, ma_tab_to_fuse_clip), where true
+  # stands for joined by the reading on ohms that stands beside it (`current_paths_how`). Corrected in job 10: f087a02
+  # had filed those three under this header as if they were beeps, and 0.23.20-3 printed them as beeps.
   # (The cell's and the fuses' own readings are under `cell` and `fuses`.) Marks: the project lead's picture of
   # 4167 with numbered points, which is not in the tree.
   measured:
@@ -536,7 +539,10 @@ inside:
     # is false: it says that the resistance is above that meter's threshold, NOT that the two points are isolated.
     # Our note of the same day: "I checked that the meter was working by shorting the test leads together to get it to
     # beep and I tested each three separate times."
-    continuity_how: "each tried three times, after the beeper had been proved by touching the meter's own leads together"
+    # Narrowed in job 10 (the project lead's ruling): the owner's "I tested each three separate times", and the proof
+    # of the beeper before it, belong to the nine readings named in the same sentence. Of the other continuity
+    # readings the record says neither.
+    continuity_how: "the nine readings from the spring to the jacks' tabs, the fuse clips and the bare wire each tried three times, after the beeper had been proved by touching the meter's own leads together"
     spring_to_usb_shell: false                   # to the metal shell of the USB socket
     spring_to_shield: true                       # to the soldered metal shield on the battery side
     spring_to_com_tab: false                     # to the COM jack's own tab
@@ -570,6 +576,8 @@ inside:
     # short: 0.04 ohm approx". The first three are next to nothing beside the leads' own reading: joined. The fourth is
     # about an ohm more than the leads: something of about one ohm lies between that clip and COM. A hand-held meter's
     # tips on solder add a few hundredths of an ohm of their own, so no more is read into the differences.
+    current_paths_how: "a second meter on ohms, each once, the cell out; no beeper reading of these was taken"
+    # The next three: true is joined, by the reading on ohms beside it (key + _ohms), not a beep.
     a_tab_to_fuse_clip: true                     # the 10A jack's tab to the right-hand clip of the lying fuse
     a_tab_to_fuse_clip_ohms: "about 0.05 Ω"
     wire_end_to_com_tab: true                    # the bare wire's upper end (between COM and mAuA) to the COM jack's tab
