@@ -26,7 +26,7 @@ prohibited to apply voltage in the continuity and diode modes.
    - touch the two tips together: it beeps;
    - hold them apart in the air: the screen shows {{ says("OL") }} and the beeper is silent;
    - test one loose wire that you know is good: it beeps;
-   - test a known high-value resistor from the pack, such as 10 kΩ: it stays silent. Lift both tips. Before you switch to the
+   - lay a known high-value resistor from the pack, such as 10 kΩ, on the bench and touch the two tips to its two ends, one after the other: it stays silent. Lift both tips. Before you switch to the
      resistance function, read the note at {{ ref("dmm-first/resistor#supply", "Measure a resistor") }}. Then switch as in step 3, and check
      the resistor symbol at the top left, the unit and the hint {{ says("COM+V") }} before you read its value in ohms.
    Lift both tips. Press {{ key("F2") }} until the speaker symbol shows again. Check the speaker symbol at the top left, the
@@ -61,25 +61,8 @@ buzzer sound even when the cable is broken. Check a wire you know is good before
 tells you the resistance is below the threshold; it does not name a short.
 :::
 
-### Testing a fuse
-
-A fuse is a thin wire inside a small holder, built to break on purpose if too much current flows. Take it
-out of its holder before you test it, so the meter does not measure the rest of the circuit as well. An
-intact fuse makes the beeper sound: its resistance between the two ends is below the threshold. A blown fuse does
-not, because the two ends are no longer joined.
-
-### Testing the leads themselves
-
-Before you trust a silent result, check that the meter and its leads work. Touch the two probe tips
-together. The beeper should sound. If it does not, check the leads are fully pushed into their jacks, and
-that the black lead is in COM and the red lead in the voltage and resistance jack.
-
-::: {.callout .try}
-Touch the two probe tips together, and watch the number while they touch. The beep sounds, and the number is
-small: that is the resistance of the leads and the tips. Write it down. Later, in
-{{ ref("dmm-tools/relative", "Relative measurement") }}, you will see how the {{ key("REL") }} key takes that number away
-from your readings.
-:::
+To test a fuse, and to check the meter and its leads before you trust a silent result, see
+{{ ref("dmm-first/continuity-tests", "Testing a fuse and the leads") }}.
 
 ### What can go wrong
 
