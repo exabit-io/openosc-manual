@@ -34,8 +34,8 @@ You need the board with its USB cable, a USB power bank, and a computer for load
    power bank ({{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}).
 2. Count the blinks at this start, and write the number down. A power-up has no loader flashes, because the reset line is not
    low when the power comes on, so the sketch starts at once and the blinks begin at once.
-3. Press the board's reset button. The loader flashes the LED quickly first, and those flashes and the pause after them
-   are the loader's, not the count. Then the sketch blinks: each blink is on for {{ blink.time }}
+3. Press the board's reset button. The loader flashes the LED quickly first; {{ ref("numbers/starting", "The loader's wait") }} gives
+   those flashes and the pause after them, and they are not the count. Then the sketch blinks: each blink is on for {{ blink.time }}
    and off for as long. Count the sketch's blinks, and write the number down. Do this three times, one press at a time, and let every blink finish before the next press.
 4. Unplug the power bank, wait a minute, and plug it in again. Count the blinks, and write the number down.
 

@@ -3068,12 +3068,11 @@ DRAWINGS.update({"fuse-speed": fuse_speed})  # parts/fuse-speed
 
 def keeping_pages(ex):
     """numbers/keeping: one page of the NOR flash, written a byte at a time (the written bytes marked, the rest erased, all ones),
-    beside the update layout's sector of the processor's flash, its pages stacked and erased all at once. The sizes and the page
-    count are from the firmware's keys (nor_page_bytes, update_sector_bytes). The NOR part's own erase block is not in the
-    firmware, and it is not drawn. Drawn, not seen."""
+    beside the update layout's sector of the processor's flash, one block erased all at once to all ones. The sizes are the
+    firmware's keys (nor_page_bytes, update_sector_bytes); the sector is not divided, since the data gives no write unit for it.
+    The NOR part's own erase block is not in the firmware, and it is not drawn. Drawn, not seen."""
     fw = ex["firmware"]
     page, sector = int(fw["nor_page_bytes"]), int(fw["update_sector_bytes"])
-    pages = sector // page
     w, h, cells, cell, gap, left, top = 600, 372, 16, 11, 2, 40, 60
     grid = cells * (cell + gap)
     written = 96  # a shape: how far the page has been written, not a measure
@@ -3088,12 +3087,10 @@ def keeping_pages(ex):
         text(left + grid / 2, top + grid + 16, "written bytes dark; erased bytes are all ones", size=PS, fill=MUTED),
     ]
     sx, sw = 380, 70
-    for k in range(pages):
-        y = top + k * grid / pages
-        body.append(f'<rect x="{sx}" y="{y:.1f}" width="{sw}" height="{grid / pages:.1f}" fill="{WASH}" stroke="{RULE}" stroke-width="0.6"/>')
+    body.append(f'<rect x="{sx}" y="{top}" width="{sw}" height="{grid}" fill="{WASH}" stroke="{RULE}" stroke-width="0.6"/>')
     body += [
         text(sx + sw / 2, top - 14, f"update sector: {sector} bytes", size=PS, fill=INK),
-        text(sx + sw / 2, top + grid + 16, f"{pages} pages, erased at once", size=PS, fill=MUTED),
+        text(sx + sw / 2, top + grid + 16, "erased at once,", size=PS, fill=MUTED),
         text(sx + sw / 2, top + grid + 32, "to all ones", size=PS, fill=MUTED),
         text(w / 2, h - 34, "The NOR part's own erase block is not in the firmware, so it is not drawn;", size=PS, fill=MUTED),
         text(w / 2, h - 18, "the sector on the right is the processor's flash, in the update layout.", size=PS, fill=MUTED),
