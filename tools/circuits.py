@@ -27,6 +27,10 @@ import openosc  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 INK, MUTED, CH1, CH2, GEN, RED = "#1c2430", "#566273", "#b88a00", "#1d74d0", "#1b7a43", "#b3261e"
+# The lettering beside a channel's marker: small text needs a contrast of 4.5:1 against white (WCAG 2.2, 1.4.3).
+# CH1's yellow is 3.15:1, so its name is set in a darker yellow of the same hue (5.85:1); the dot and the line keep
+# the yellow. CH2 (4.71:1) and GEN (5.37:1) already pass and keep their colour for the lettering.
+LETTERING = {"CH1": "#806000"}
 FONT = "Atkinson Hyperlegible Next"
 
 
@@ -678,6 +682,15 @@ def _elements():
     import schemdraw
     import schemdraw.elements as elm
     schemdraw.use("svg")
+    # Lettering is text, in the page's own face, and a drawing is the same on every machine. schemdraw looks for the
+    # package ziamath when it is imported, and with it present it draws lettering as outlines in a face of its own
+    # and measures every label with that package, so each drawing's size changes by a few points. tools/maths.py
+    # needs the package: so schemdraw is told here that it is not there, and what the machine happens to have
+    # installed changes no drawing (found on 10 December 2026, when a candidate build came out with every circuit's
+    # lettering as outlines and the web page nearly twice its size).
+    import schemdraw.backends.svg as backend
+    backend.ziamath = None
+    schemdraw.svgconfig.text = "text"
     # A chip's pin numbers print at the drawing's own size, not schemdraw's 11: a drawing scaled to the width of an A4
     # page would take them under 8 pt (the project lead's finding of 2026-12-10).
     elm.Ic.defaults["plblsize"] = 12.5
@@ -687,7 +700,7 @@ def _elements():
 def tap(d, elm, name, where="right", colour=None, at=None):
     """A place to connect a probe, the generator or a meter lead."""
     colour = colour or {"CH1": CH1, "CH2": CH2, "GEN": GEN}.get(name, INK)
-    dot = elm.Dot(open=True).color(colour).label(name, where, color=colour)
+    dot = elm.Dot(open=True).color(colour).label(name, where, color=LETTERING.get(name, colour))
     if at is not None:
         dot = dot.at(at)
     d += dot
@@ -1293,6 +1306,9 @@ def svg(circuit, parts):
     # The face has the Greek mu (U+03BC) and not the micro sign (U+00B5), which the PDF would set in DejaVu Sans, one letter at a
     # time; the two look the same, so the drawing names the one the face has.
     text = text.replace("\u00b5", "\u03bc")
+    if "<text" not in text:
+        raise SystemExit(f"circuits: the drawing {circuit['drawing']!r} holds no text element: its lettering was drawn as "
+                         "outlines (schemdraw.svgconfig.text), and it must be text in the page's own face")
     return text
 
 

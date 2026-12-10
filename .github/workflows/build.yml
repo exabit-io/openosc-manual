@@ -26,7 +26,7 @@ jobs:
           # The two font packages hold the letters the manual's own fonts lack: the names of the
           # languages in their own script (Chinese, Cyrillic) and a few signs.
           sudo apt-get install --no-install-recommends -y libx11-dev pandoc fonts-dejavu-core fonts-droid-fallback
-          python -m pip install jinja2==3.1.6 pyyaml==6.0.2 weasyprint==70.0 schemdraw==0.19
+          python -m pip install jinja2==3.1.6 pyyaml==6.0.2 weasyprint==70.0 schemdraw==0.19 ziamath==0.12 latex2mathml==3.81.1
 
       - name: Check the text of every section
         run: |
