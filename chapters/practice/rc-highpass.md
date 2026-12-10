@@ -141,7 +141,7 @@ Set the generator to a square wave of {{ c.ten_times }}, and look at channel 2 a
 stay sharp, and the flat tops slope toward zero, each falling by about {{ c.droop }} of the step between one edge and the next, at a duty of 50 %. If your picture differs, check the generator's setting and the probe's ratio first.
 :::
 
-{{ figure("rc-highpass-try", "An expected trace of the square through the filter at the try setting: the edges sharp, and the flat tops sloping a little toward zero. Drawn, not captured.") }}
+{{ figure("rc-highpass-try", "An expected trace of the square through the filter at the try setting: the edges sharp, and the flat tops sloping toward zero. Drawn, not captured.") }}
 
 The numbers are exact only as far as the parts are: a resistor is within {{ tr.tolerance }} of its value, but a
 ceramic capacitor can be {{ tc.tolerance }} away, and the cutoff moves with it.

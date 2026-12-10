@@ -2149,6 +2149,7 @@ def slow_rc_trace(ex):
              text(x1 + 6, y1p - 6, "one time constant: " + cs.volts(y1), size=PS, anchor="start", fill=MUTED)]
     body += [text(left + pw * press / span + 6, pt + 14, "press", size=PS, anchor="start"), text(left + pw * release / span + 6, pt + 30, "release", size=PS, anchor="start")]
     body += _xaxis(left, pt + ph, pw, span, [(k * 10.0, eng(k * 10.0, "s")) for k in range(6)])
+    body += [line(left + pw * m / span, pt + ph, left + pw * m / span, pt + ph + 6, INK, 1.2) for m in (press, release)]
     body += [text(left + pw / 2, pt + ph + 44, "time, in Roll mode", size=PS),
              text(w / 2, h - 10, "expected, from the circuit's numbers; the press is a shape, not measured", size=PS, fill=MUTED)]
     return frame(w, h, body)
