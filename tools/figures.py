@@ -2912,8 +2912,63 @@ def numbers_binary_byte(ex):
     return frame(w, h, body)
 
 
+def numbers_buses_frame(ex):
+    """numbers/buses: the serial side, one byte of the UART line as its frame is read: the line high, a low start bit, the
+    eight data bits least significant first, a high stop bit, and the line high again (ex["uart-byte"], ex["uart-bit-set"])."""
+    e, t = ex["uart-byte"], ex["uart-bit-set"]
+    data = e["sent"].replace(" ", "")  # least significant first, as it leaves the board
+    cells = [("start", "0")] + [(str(2 ** i), bit) for i, bit in enumerate(data)] + [("stop", "1")]
+    w, h, left, top, pw = 600, 230, 70, 46, 480
+    cw = pw / len(cells)
+    hi, lo = top + 22, top + 100
+    points = [(left, hi)]
+    for i, (_, bit) in enumerate(cells):
+        y = hi if bit == "1" else lo
+        points += [(left + i * cw, y), (left + (i + 1) * cw, y)]
+    points.append((left + pw + 30, hi))
+    body = [line(left, hi, left + pw, hi, colour=RULE, width=0.8, dash="4 3"),
+            line(left, lo, left + pw, lo, colour=RULE, width=0.8, dash="4 3"), path(points, colour=BLUE, width=2.4)]
+    for i, (name, bit) in enumerate(cells):
+        cx = left + (i + 0.5) * cw
+        body.append(text(cx, (hi if bit == "1" else lo) - 8, bit, size=TEXT, fill=INK))
+        body.append(text(cx, lo + 34, name, size=TEXT, fill=INK))
+    body.append(text(left - 8, hi + 4, "high", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left - 8, lo + 4, "low", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left, lo + 62, f"one byte of ten bits: {t['byte']} at {t['rate']} bits a second, {t['bit']} a bit",
+                     size=TEXT, anchor="start", fill=INK))
+    return frame(w, h, body)
+
+
+def numbers_buses_lines(ex):
+    """numbers/buses: the parallel side, the instrument's own display bus: the processor and the display joined by one line
+    for each of the display's leads the firmware sets (ex["firmware"]); a pixel's bits from its three colour counts. What
+    each lead carries is not drawn: neither the firmware nor the board file says."""
+    f = ex["firmware"]
+    leads = int(f["display_leads"])
+    colours = [int(f["display_bits_red"]), int(f["display_bits_green"]), int(f["display_bits_blue"])]
+    w, h = 600, 230
+    by, bh = 74, 112
+    body = [text(w / 2, 22, "the display's bus: one line for each lead, in parallel", size=TEXT, fill=MUTED)]
+    body.append(text(w / 2, by - 12, f"{leads} leads", size=TEXT, fill=INK))
+    for k in range(leads):
+        y = by + 12 + k * (bh - 24) / (leads - 1)
+        body.append(line(170, y, 430, y, colour=BLUE, width=1.4))
+    body.append(frame_box(40, by, 130, bh, "processor"))
+    body.append(frame_box(430, by, 130, bh, "display"))
+    body.append(text(w / 2, by + bh + 30, f"a pixel: {colours[0]} + {colours[1]} + {colours[2]} = {sum(colours)} bits of colour",
+                     size=TEXT, fill=INK))
+    return frame(w, h, body)
+
+
+def frame_box(x, y, width, height, label):
+    """A plain box with its name inside, for the block drawings of edition E."""
+    return (f'<rect x="{x}" y="{y}" width="{width}" height="{height}" fill="{WASH}" stroke="{INK}" stroke-width="1.2"/>'
+            + text(x + width / 2, y + height / 2 + 4, label, size=TEXT, fill=INK))
+
+
 DRAWINGS.update({  # edition E, writer 2
     "numbers-binary-byte": numbers_binary_byte,
+    "numbers-buses-frame": numbers_buses_frame, "numbers-buses-lines": numbers_buses_lines,
 })
 
 

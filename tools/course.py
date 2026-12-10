@@ -726,7 +726,7 @@ def bit_time(v, entry):
             rate = circuits.number(rate["sketch"], rate["name"])
     rate = float(rate)
     bit = 1.0 / rate
-    return {"rate": f"{rate:g}", "bit": eng(bit, "s", 3), "byte": eng(10 * bit, "s", 3)}
+    return {"rate": f"{rate:g}", "bit": eng(bit, "s", 3), "four": eng(4 * bit, "s", 3), "byte": eng(10 * bit, "s", 3)}
 
 
 def sketch_number(v, entry):
