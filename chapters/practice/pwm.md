@@ -47,7 +47,7 @@ away from its printed value, and the time it takes to settle moves with it. Trea
 guide, and check them against your own parts.
 
 1. Set the generator to a square wave at {{ c.pwm_hz }}, as in
-   {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on. Check that the
+   {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on. Set the duty to the middle of its range first, using the steps in {{ ref("generator/waveforms", "Waveform and frequency") }}, so that Auto Setup finds both edges. Check that the
    output reads {{ says("On") }}, and that its symbol shows in the top bar, as in
    {{ ref("generator/background", "Tell whether the output is on") }}. Turn both channels on. Look at channel 1
    first, and let Auto Setup find the picture, as in {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
@@ -62,8 +62,7 @@ guide, and check them against your own parts.
    {{ ref("scope-measure/readouts", "Automatic measurements") }}.
    {% if board.id == "zt703s" %}Check: the high level is above the low one, and the same in every period.{% else %}Check: the gap between
    the two levels is near the amplitude you set in step 1. That amplitude is nominal ({{ ref("generator/level-module", "Output level") }}): a measured unit read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at a setting of a sine of {{ board.observed.generator_sine.setting }}. Use the levels you read.{% endif +%}
-3. Set the duty to a value in the middle of its range, using the steps in
-   {{ ref("generator/waveforms", "Waveform and frequency") }}.
+3. Check that the duty is still in the middle of its range, as step 1 set it.
 4. The capacitor settles quickly to its steady level, so there is no rise to see. The climb is in the first figure below. Set up the trigger first:
    channel 2, a rising edge at a level below the steady value, as in
    {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Single") }}. Set the time per
