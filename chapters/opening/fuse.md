@@ -21,10 +21,10 @@ back with the jacks along the bottom:
 
 | Printed on the fuse | Where it sits |
 |:-----------------------|:----------------------------|
-| **{{ board.inside.fuses.a_jack.marking }}**, also {{ board.inside.fuses.a_jack.maker_marking }}{% if board.inside.fuses.a_jack.trade_mark %}, {{ board.inside.fuses.a_jack.trade_mark }},{% endif %} and {{ board.inside.fuses.a_jack.approval_mark }} | {{ board.inside.fuses.a_jack.place }} |
+| **{{ board.inside.fuses.a_jack.marking }}**, also {{ board.inside.fuses.a_jack.maker_marking }}{% if board.inside.fuses.a_jack.trade_mark %}, {{ board.inside.fuses.a_jack.trade_mark }}{% endif %} and {{ board.inside.fuses.a_jack.approval_mark }} | {{ board.inside.fuses.a_jack.place }} |
 | **{{ board.inside.fuses.ma_jack.marking }}**, also {{ board.inside.fuses.ma_jack.maker_marking_part }} (the rest of that print is under the clip) and {{ board.inside.fuses.ma_jack.approval_mark }} | {{ board.inside.fuses.ma_jack.place }} |
 
-{% if board.inside.fuses.maker is defined %}Both are fuses of the {{ board.inside.fuses.series }} series of {{ board.inside.fuses.maker }}: {{ ref("opening/fuse-choice", "Choose a fuse") }} says how we know and what the maker gives for them.
+{% if board.inside.fuses.maker is defined %}The 10 A fuse is of the {{ board.inside.fuses.series }} series of {{ board.inside.fuses.maker }}, and the 600 mA fuse shows the end of the same name: {{ ref("opening/fuse-choice", "Choose a fuse") }} says how we know and what the maker gives for the series.
 
 {% endif %}We checked on the instrument which fuse sits where.{% if board.inside.measured.a_tab_to_fuse_clip is sameas true and board.inside.measured.ma_tab_to_fuse_clip is sameas true %} Which jack each fuse serves we read on the board
 ({{ board.inside.measured.current_paths_how }}): the 10 A jack's tab is joined to a clip of the fuse that lies along the bottom

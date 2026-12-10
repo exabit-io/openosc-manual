@@ -7,14 +7,15 @@ writes it. We name no shop.
 
 ### Whose fuses they are
 
-Each of our fuses has its rating on one cap and the name of its series on the other: {{ f.series }}, with
-{{ f.trade_mark }} before it and the approval mark after it. The Z in a ring is the maker's trade mark. We saw it
-{{ f.trade_mark_seen }}. On the 600 mA fuse our photographs show the end of the same name,
-{{ f.ma_jack.maker_marking_part }}, and the same approval mark; the rest of that cap is under its clip.
+The 10 A fuse has its rating on one cap, and on the other the name of its series, {{ f.series }}, with
+{{ f.trade_mark }} before it and the approval mark after it. The Z in a ring is the maker's trade mark. On the 600 mA
+fuse our photographs show the end of the same name, {{ f.ma_jack.maker_marking_part }}, and the same approval mark; the
+rest of that cap is under its clip.
 
-{{ f.series }} is the name {{ f.maker_full }} gives to {{ f.series_is }}: so says {{ f.series_is_from }}. We identified our
-fuses from {{ f.identified_from }}. The sheet is {{ f.sheet }}. It gives these figures for the series. They are the
-maker's, for every fuse of the series; we measured none of them on ours.
+{{ f.series }} is the name {{ f.maker_full }} gives to {{ f.series_is }}: so says {{ f.series_is_from }}. We identified the
+10 A fuse from {{ f.identified_from }}. The 600 mA fuse we take to be of the same series, from the part of its print
+that shows. The sheet is {{ f.sheet }}. It gives the figures below. They are the maker's figures for the series, as the
+sheet states them; we measured none of them on ours.
 
 | What | The maker's figure | Condition | Page |
 | --- | --- | --- | --- |
@@ -24,6 +25,11 @@ maker's, for every fuse of the series; we measured none of them on ours.
 ### What a new fuse has to match
 
 A fuse is described by five things. The new one matches the old one in all five.
+{% if f.sheet_has_600ma is sameas false +%}
+
+In short: for the 10 A jack, a quick-acting ceramic fuse of 5 × 20 mm, 10 A and 250 V. For the 600 mA jack, the same
+kind at 600 mA if you can get one, and otherwise at 500 mA. Never a glass fuse, and never 630 mA.
+{% endif +%}
 
 **The current.** The same, or the next lower value if the same cannot be had, and never a higher one:
 {{ f.a_jack.marking.split(" ")[0] }} for the one, {{ f.ma_jack.marking.split(" ")[0] }} for the other.
@@ -31,25 +37,27 @@ The case prints the same limits at the jacks: "{{ board.markings.a_jack }}" and 
 one so that it blows less often. The fuse is what stands between a mistake and a burnt lead or a burnt instrument.
 {% if f.sheet_has_600ma is sameas false +%}
 
-You will rarely find 600 mA. IEC 60127, the international standard for small cartridge fuses, which the maker names
-for this series, gives the current in fixed steps, and 600 mA is not one of them. The maker's own table for the series
-runs {{ f.sheet_ratings_ma | join(", ") }} mA, and then from 1 A up.{% set iec = f.catalogues_read | selectattr("standard", "equalto", "IEC 60127") | list %}{% if iec %} The sheets of other fuses made to that standard that we read on {{ f.catalogues_read_on }} do the same: {% for c in iec %}{{ c.maker }} {{ c.series }} ({{ c.body }}){{ " and " if not loop.last else "" }}{% endfor %} list 500 mA and 630 mA, and no 600 mA.{% endif +%}
-630 mA is the nearer value, and it is higher than 600 mA: do not fit it. 500 mA is the next lower value, and it is
-the one to fit. It blows a little sooner, at a current that a 600 mA fuse would still carry. 10 A is one of the
-steps, so the other fuse can be had as it is.
+You may not find a ceramic 600 mA fuse of this size. The maker's table for the series, which the sheet says follows IEC 60127, the
+international standard for small cartridge fuses (page 3), runs {{ f.sheet_ratings_ma | join(", ") }} mA, and then
+from 1 A up: it has no 600 mA.{% set iec = f.catalogues_read | selectattr("standard", "equalto", "IEC 60127") | list %}{% set makers = f.catalogues_read | map(attribute="maker") | unique | list %}{% if iec and makers | length == 1 %} The sheets of another maker for quick-acting fuses of this size made to that standard, which we read on {{ f.catalogues_read_on }}, do the same{% for c in iec %}{% if loop.first %}: the {{ c.body }}{% else %} and the {{ c.body }}{% endif %}{% endfor %} ones list 500 mA and 630 mA, and no 600 mA.{% endif +%}
+Our own 600 mA fuse, which we take to be of this series, is a rating the maker's table does not list; we do not know
+why, and we have not asked the maker. So if a ceramic, quick-acting 600 mA fuse of this size can be had, fit it: it matches ours. If not, fit 500 mA, the
+next lower value. It opens on a smaller overload than a 600 mA fuse would: that is the safe side. 630 mA is the nearer value, but it is higher than 600 mA: never fit it. 10 A is in the maker's
+table, so the other fuse can be had as it is.
 {% set glass = f.catalogues_read | selectattr("has_600ma", "sameas", true) | selectattr("body", "equalto", "glass") | list %}{% for c in glass %}
 
-Where a catalogue does list a fast 600 mA fuse of this size, look at its body. The one we read, {{ c.maker }}'s
-{{ c.series }} series, is made to the North American standard {{ c.standard }} and is glass, with a breaking capacity
-of {{ c.breaking }}. The rule for the body, below, rules it out.
+Where a catalogue does list a quick-acting 600 mA fuse of this size, look at its body. The one we read, from the same
+other maker, is made to the North American standard {{ c.standard }} and is glass, with a breaking capacity of
+{{ c.breaking }} for {{ c.breaking_range }}. The rule for the body, below, rules it out.
 {% endfor %}
 {% endif +%}
 
 **The voltage.** {{ f.a_jack.marking.split(" ")[1] }} or more.
 
 **The speed.** Quick acting. The back of the case says so: "{{ board.markings.back }}". That label points to ratings in
-the manual, and the manufacturer's manual shows none. Our fuses say it through their series: {{ f.speed_marking }} is
-{{ f.speed_marking_means }}. Catalogues mark a quick-acting fuse F and a slow one T: choose F.
+the manual, and the manufacturer's manual shows none. Our caps name their series,
+{{ f.speed_marking }}, and the title of the maker's data sheet calls that series fast acting (page 1). Catalogues mark a
+quick-acting fuse F and a slow one T: choose F.
 
 **The size.** Ours are {{ f.size_mm }} ({{ f.size_read }}). Catalogues call that size
 {{ f.size_name }}. Measure the one you take out.
@@ -58,11 +66,11 @@ the manual, and the manufacturer's manual shows none. Our fuses say it through t
 switch off. A ceramic fuse, usually filled with sand, is built for a high one, and catalogues mark it H. A glass fuse has a low
 one, marked L, and can burst when a strong source feeds the fault. Ours are ceramic, and the maker gives their series
 a breaking capacity of {{ f.breaking_capacity }} ({{ f.breaking_capacity_from }}){% if f.breaking_capacity_printed is sameas false %}; no letter for it is printed on our caps{% endif %}. Choose
-a ceramic fuse with H in its marking, and never a glass one.
+a ceramic fuse with H in its marking and a breaking capacity of at least {{ f.breaking_capacity }} on its own sheet,
+and never a glass one.
 
-Put together, a catalogue writes the fuses you look for as F10AH250V and F500mAH250V, size {{ f.size_name }}: quick
-acting, the current, high breaking capacity, the voltage. A ceramic F600mAH250V, if you find one, has the same rating
-as ours.
+Put together, a catalogue writes the fuses you look for as F10AH250V and F600mAH250V, or F500mAH250V where 600 mA
+cannot be had, size {{ f.size_name }}: quick acting, the current, high breaking capacity, the voltage.
 
 Until you have the right fuse, that current jack stays out of use: a jack with no fuse has no protection against an overload. The other
 jack has its own fuse. Never bridge the clips with wire or foil: a bridged clip leaves the jack with no fuse, and an

@@ -16,7 +16,8 @@ style that says which:
     followed by eye on photographs of one board. Nothing was measured.
   * measured with a second meter: a double line. It is drawn only when the key of `board.inside.measured` that
     holds the reading is not null (a null key is a reading nobody has taken), and then in the shape the reading
-    gives: true (continuity) or a number of ohms. A reading this tool does not know how to read stops the build.
+    gives: true (a beep on continuity; for the three joints of the current path, joined by the reading on ohms
+    beside it, `current_paths_how`) or a number of ohms. A reading this tool does not know how to read stops the build.
 
 A line that ends in an open circle is where the tracing stopped (`board.inside.traced.not_followed`): nothing is
 claimed beyond it. A connector at the edge of the case is drawn only where a photograph traced it.
@@ -271,8 +272,8 @@ MEASURED_JOINTS = {
     "spring_to_generator_ground": ("spring", "generatorground", "the cell holder's spring and the generator's ground terminal"),
 }
 
-# A joint read in ohms, kept as the text it is: "about 1.16 Ω" (the meter's own words for how close). Beside a beep, the ohms of that
-# joint are in the key of the same name with _ohms added.
+# A joint read in ohms, kept as the text it is: "about 1.16 Ω" (the meter's own words for how close). For the three joints of the
+# current path, read on ohms only (`current_paths_how`), true is joined and the ohms are in the key of the same name with _ohms added.
 TEXT_OHMS = ("ma_fuse_to_com_ohms",)
 BEEP_OHMS = {"a_tab_to_fuse_clip": "a_tab_to_fuse_clip_ohms", "ma_tab_to_fuse_clip": "ma_tab_to_fuse_clip_ohms",
              "wire_end_to_com_tab": "wire_end_to_com_tab_ohms"}
