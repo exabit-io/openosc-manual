@@ -69,7 +69,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
 
 Three points show a peak. A Bode plot measures many frequencies in turn and draws the whole curve.
 
-1. Leave the circuit as it is and run the analyzer, as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The peak is
+1. Leave the circuit as it is and run the analyzer, as in {{ ref("scope-bode/run", "Running a sweep") }}. The peak is
    narrow, so set {{ says("Points/decade") }} to its largest choice, and Start and Stop close around the peak, for example
    {{ c.sweep_start }} and {{ c.sweep_stop }}. Use {{ c.sweep_wide }} as the stop if the two 3 dB points are not both inside. With few points the two 3 dB
    points are found less exactly.
@@ -85,7 +85,7 @@ Three points show a peak. A Bode plot measures many frequencies in turn and draw
 ### See the ringing
 
 1. Set the generator to a square wave, as in {{ ref("generator/waveforms", "Waveform and frequency") }}.
-   Set {{ says("Duty") }} to 50 %, as in {{ ref("generator/waveforms", "Set the duty of a square wave") }}: the instrument keeps a duty you set for another circuit, and with another duty the edges you need may not be there.
+   Set {{ says("Duty") }} to 50 %, as in {{ ref("generator/waveforms", "Set the duty of a square wave") }}: the instrument keeps a duty you set for another circuit, and with another duty the edges you need may not be there.
    Set its frequency to {{ c.tenth }}, so that each edge has time to ring out. Look at channel 1 first.
 2. Hold the picture still with the edge trigger on channel 1, as in
    {{ ref("scope-trigger/edge", "The edge trigger") }}.
