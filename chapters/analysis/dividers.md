@@ -13,7 +13,13 @@ With the battery of the example, a {{ s.r1 }} and a {{ s.r2 }} in series take {{
 
 ### The current divider
 
-In parallel, both resistors have the same voltage across them, so the current through each follows its own resistance. The smaller resistor takes the larger current. The two currents add up to the total current the source supplies, and each is that total times the other resistor over the sum: with the total current I and the resistors R1 and R2, the current through R1 is I1 = I × R2 ÷ (R1 + R2), and the current through R2 is I2 = I × R1 ÷ (R1 + R2).
+In parallel, both resistors have the same voltage across them, so the current through each follows its own resistance. The smaller resistor takes the larger current. The two currents add up to the total current the source supplies, and each is that total times the other resistor over the sum: with the total current I and the resistors R1 and R2, the current through R1 is:
+
+$$I_1 = I \times \frac{R_2}{R_1 + R_2}$$
+
+and the current through R2 is:
+
+$$I_2 = I \times \frac{R_1}{R_1 + R_2}$$
 
 {{ figure("parallel-pair", "A battery across two resistors side by side, each with its own current. Drawn, not measured.") }}
 

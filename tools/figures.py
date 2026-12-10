@@ -625,7 +625,11 @@ def ceramic_code(ex):
     steps = [("1 0", "the first two digits"), ("× 10 000", "4: that many zeros"), ("= 100 000 pF", "in picofarads"),
              ("= 100 nF", "the same value, shorter")]
     for i, (a, b) in enumerate(steps):
-        body.append(text(240, 40 + i * 30, a, size=13, anchor="start", weight=700))
+        if a.startswith("×"):  # the multiplier is a power of ten: a formula (rule 10)
+            drawn, _, _ = maths.placed(r"\times 10^{4}", 240, 40 + i * 30, 13, anchor="start", colour=INK)
+            body.append(drawn)
+        else:
+            body.append(text(240, 40 + i * 30, a, size=13, anchor="start", weight=700))
         body.append(text(380, 40 + i * 30, b, size=10.5, anchor="start", fill=MUTED))
     return frame(w, h, body)
 
