@@ -494,7 +494,7 @@ latch pulse
 {% endif %}
 
 Joint
-:   {% if board.inside is defined %}(1) {% endif %}A dot in a circuit drawing where lines meet: the lines are joined there. Lines that cross with no dot are not joined. {{ ref("electricity/drawings", "How a circuit drawing is read") }}{% if board.inside is defined %} (2) The place where a part's lead is soldered to a pad or a track, so that the two are electrically joined. {{ ref("mods/wireless-fit", "Make the joints") }}{% endif +%}
+:   {% if board.inside is defined %}\(1) {% endif %}A dot in a circuit drawing where lines meet: the lines are joined there. Lines that cross with no dot are not joined. {{ ref("electricity/drawings", "How a circuit drawing is read") }}{% if board.inside is defined %} (2) The place where a part's lead is soldered to a pad or a track, so that the two are electrically joined. {{ ref("mods/wireless-fit", "Make the joints") }}{% endif +%}
 
 Joule
 :   The unit of energy, written J. One joule is the energy of one watt used for one second. {{ ref("electricity/power", "Power in a resistor") }}
