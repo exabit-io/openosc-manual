@@ -17,7 +17,7 @@ A code is a small part of a division, so the steps do not show on a live trace. 
 
 You need the generator's signal and ground terminals and the probe, set up as in {{ ref("between/sampling", "Taking a voltage at moments") }}, with the probe's switch at X1 and the channel's probe row at 1:1.
 
-1. Set the generator to a triangle at the lowest frequency it offers, and switch its output on. On the ZT-706S set its amplitude to {{ c.amplitude }}, the smallest step, which is nominal ({{ ref("generator/level-module", "Output level") }}). On the ZT-703S choose the level that swings least on your screen ({{ ref("generator/level-dac", "Output level") }}).
+1. Set the generator to a triangle at the lowest frequency it offers, and switch its output on. {% if board.id == "zt706s" %}On the ZT-706S set its amplitude to {{ c.amplitude }}, the smallest step, which is nominal ({{ ref("generator/level-module", "Output level") }}).{% else %}On the ZT-703S choose the level that swings least on your screen ({{ ref("generator/level-dac", "Output level") }}).{% endif +%}
 2. Put the probe on channel 1, DC coupling, tip on the signal terminal. Set the time per division so that one slope crosses the screen.
 3. Set channel 1 to {{ c.capture }} per division on the ZT-706S, where the triangle is a fraction of a division tall. On the ZT-703S, choose the volts per division at which it is a division tall or less.
 4. Press {{ key("HOLD") }} to stop the picture ({{ ref("scope-first/run-stop", "Freeze and look") }}).
