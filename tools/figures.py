@@ -2361,6 +2361,59 @@ def levels_bands(ex):
 DRAWINGS.update({"levels-bands": levels_bands})  # numbers/levels
 
 
+def nand_gate(ex):
+    """numbers/logic: one gate of the 74HC00 as the sheet gives it: its symbol, its place among the chip's fourteen pins
+    (the sheet's pin table, ds-hc00 pins, read as written), and its function table (the sheet's words on page 10)."""
+    sheet = ex["ds-hc00"]
+    pins = {name: int(number) for number, name in (item.split(" ", 1) for item in sheet["pins"].split(", "))}
+    w, h, top, pitch = 600, 300, 36, 27
+    left, right = 230, 370
+    body = []
+    # the chip: a fourteen-pin package, pin 1 at the top left and the count going down the left and up the right
+    body.append(f'<rect x="{left}" y="{top}" width="{right - left}" height="{7 * pitch}" fill="{WASH}" stroke="{INK}" stroke-width="1.2"/>')
+    body.append(f'<circle cx="{left + 6}" cy="{top + 6}" r="2.5" fill="{INK}"/>')
+    gate = {"1A", "1B", "1Y", "VCC", "GND"}
+    for k in range(7):
+        y = top + pitch * k + pitch / 2
+        left_pin, right_pin = k + 1, 14 - k
+        body.append(line(left - 14, y, left, y, INK, 1.2))
+        body.append(line(right, y, right + 14, y, INK, 1.2))
+        ln = [n for n, num in pins.items() if num == left_pin][0]
+        rn = [n for n, num in pins.items() if num == right_pin][0]
+        body.append(text(left - 18, y + 4, str(left_pin), size=PS, anchor="end", fill=MUTED))
+        body.append(text(right + 18, y + 4, str(right_pin), size=PS, anchor="start", fill=MUTED))
+        body.append(text(left + 6, y + 4, ln, size=PS, anchor="start", fill=BLUE if ln in gate else INK, weight=600 if ln in gate else 400))
+        body.append(text(right - 6, y + 4, rn, size=PS, anchor="end", fill=BLUE if rn in gate else INK, weight=600 if rn in gate else 400))
+    body.append(text((left + right) / 2, top + 7 * pitch + 22, "the 74HC00: gate 1 in blue", size=PS, fill=MUTED))
+    # the symbol: a NAND gate, drawn from inputs A and B to the output Y with the inversion bubble
+    x0, t, hgt = 60, 120, 60
+    r, xc = hgt / 2, x0 + 30
+    body.append(f'<path d="M {x0} {t} L {xc} {t} A {r} {r} 0 0 1 {xc} {t + hgt} L {x0} {t + hgt} Z" fill="none" stroke="{INK}" stroke-width="1.6"/>')
+    body.append(f'<circle cx="{xc + r + 5}" cy="{t + r}" r="5" fill="none" stroke="{INK}" stroke-width="1.4"/>')
+    body.append(line(x0 - 26, t + r / 2, x0, t + r / 2, INK, 1.4))
+    body.append(line(x0 - 26, t + 3 * r / 2, x0, t + 3 * r / 2, INK, 1.4))
+    body.append(line(xc + r + 10, t + r, xc + r + 34, t + r, INK, 1.4))
+    body.append(text(x0 - 30, t + r / 2 + 4, "A", size=PS, anchor="end"))
+    body.append(text(x0 - 30, t + 3 * r / 2 + 4, "B", size=PS, anchor="end"))
+    body.append(text(xc + r + 38, t + r + 4, "Y", size=PS, anchor="start"))
+    body.append(text(x0 + 30, t + hgt + 26, "one gate, NAND", size=PS, fill=MUTED))
+    # the function table, as the sheet's words give it
+    tx, ty = 430, top + 16
+    body.append(text(tx + 22, ty, "A", size=PS, weight=600))
+    body.append(text(tx + 66, ty, "B", size=PS, weight=600))
+    body.append(text(tx + 110, ty, "Y", size=PS, weight=600))
+    body.append(line(tx, ty + 8, tx + 130, ty + 8, RULE, 1))
+    for k, (a, b, y) in enumerate([("L", "L", "H"), ("L", "H", "H"), ("H", "L", "H"), ("H", "H", "L")]):
+        yy = ty + 30 + 26 * k
+        body += [text(tx + 22, yy, a, size=PS), text(tx + 66, yy, b, size=PS), text(tx + 110, yy, y, size=PS, weight=600)]
+    body.append(text(tx + 65, ty + 30 + 26 * 4 + 10, "from the sheet, page 10", size=PS, fill=MUTED))
+    body.append(text(w / 2, h - 8, "drawn from the sheet's pin table and function table, not measured", size=PS, fill=MUTED))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"nand-gate": nand_gate})  # numbers/logic
+
+
 def placeholder(ident):
     w, h = 560, 120
     body = [f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="{WASH}" stroke="{RED}" stroke-width="1.5" '

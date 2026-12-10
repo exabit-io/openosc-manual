@@ -103,3 +103,4 @@ figures:
   rc-highpass-try: {alt: "Expected traces: above, a square wave at ten times the cutoff; below, across the resistor, sharp spikes at the edges, with the flat tops sloping down toward zero between them."}
   # numbers/levels (writer 1, edition E)
   levels-bands: {alt: "The inputs of the ATmega328P on one voltage scale: below the low limit a pin reads low; above the high limit it reads high; between the two limits the chip may read either way. The limits are the sheet's shares of the supply, as the sheet gives them."}
+  nand-gate: {alt: "One gate of the 74HC00 with its symbol: two inputs, A and B, to one output, Y, with the bubble of a NAND. Beside it the chip's fourteen pins, the gate's own three pins and its power pins marked, and the gate's table: the output is low only when both inputs are high."}

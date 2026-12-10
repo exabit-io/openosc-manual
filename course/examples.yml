@@ -109,6 +109,8 @@ examples:
   levels-vil:      {kind: logic_level, supply: 5.0, share: 0.3}
   levels-hold:     {kind: sketch_time, sketch: levels, name: HOLD_MS}
   levels-toggle:   {kind: sketch_time, sketch: levels, name: TOGGLE_MS}
+  # numbers/logic: the four rows of the 74HC00 gate are each held this long (the sketch logic_inputs).
+  logic-row:       {kind: sketch_time, sketch: logic_inputs, name: ROW_MS}
   q-pullup:        {kind: pullup_current, supply: 5.0, r_min: 2.0e+4, r_max: 5.0e+4}
   ds-packages:     {kind: datasheet, datasheet: packages}
   # semiconductors/bipolar: the senior's switch. vbe is the low end of the 2N3904's VBE(sat), 0.65 V (ds-2n3904 vbe_sat).
