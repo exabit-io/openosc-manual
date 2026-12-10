@@ -280,6 +280,11 @@ datasheets:
       open_275:      {text: "10 ms to 2 s", page: 7, condition: "275 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
       open_400:      {text: "3 ms to 300 ms", page: 7, condition: "400 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
       open_1000:     {text: "20 ms at most", page: 7, condition: "1000 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_275_large: {text: "10 ms to 3 s", page: 7, condition: "275 % of the rated current, the column for the ratings 4 A to 6.3 A, ambient 25 °C ± 5 °C; the sheet's other three rows are the same in that column as in the 500 mA to 3.15 A column"}
+      multiple_210:  {text: "210 %", page: 7, condition: "the row headed 210%* In in table 8.4, operating characteristics; the sheet's asterisk is not explained on this page"}
+      multiple_275:  {text: "275 %", page: 7, condition: "the row headed 275%* In in table 8.4, operating characteristics"}
+      multiple_400:  {text: "400 %", page: 7, condition: "the row headed 400%* In in table 8.4, operating characteristics"}
+      multiple_1000: {text: "1000 %", page: 7, condition: "the row headed 1000%* In in table 8.4, operating characteristics"}
       breaking:      {text: "1500 A at 250 V AC", page: 7, condition: "the breaking capacity; the insulation resistance above 0.1 MΩ after the test; ambient 25 °C ± 5 °C"}
       curves:        {text: "one curve per rating, 200 mA to 10 A", page: 8, condition: "average time-current curves, not limits; none for 600 mA, and none is read for it from the 630 mA curve"}
       mark_speed:    {text: "F, fast-acting", page: 5, condition: "mark 3 of the series' marking scheme"}

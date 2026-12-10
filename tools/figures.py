@@ -3021,6 +3021,51 @@ def pulses_duties(ex):
 DRAWINGS.update({"meter-counts": meter_counts, "pulses-duties": pulses_duties})  # between/meter, between/pulses
 
 
+def fuse_speed(ex):
+    """parts/fuse-speed: the series' opening times against the multiple of the rating, the sheet's points only (table 8.4,
+    the 500 mA to 3.15 A column), read from the data's own words. A range is a bar with its words above it; a limit is a
+    tick with its words beside it, on the side with room. Time runs on a logarithmic scale from one millisecond to ten
+    thousand seconds. The four multiples are spaced evenly: the sheet gives four points, not a curve, so their spacing is
+    not a scale. Every label is 10.5 or larger."""
+    import re
+    sheet = ex["ds-reomax-bfc"]
+    seconds = {"ms": 0.001, "s": 1.0, "minutes": 60.0, "minute": 60.0}
+    w, h, left, right, top, bottom = 600, 330, 120, 560, 30, 270
+
+    def y(t):
+        return top + (bottom - top) * (4 - math.log10(t)) / 7
+
+    def x(k):  # the k-th of the four multiples, evenly spaced
+        return left + (right - left) * (k + 0.5) / 4
+
+    body = []
+    for t, label in ((0.001, "1 ms"), (0.01, "10 ms"), (0.1, "100 ms"), (1.0, "1 s"), (10.0, "10 s"), (100.0, "100 s"),
+                     (1000.0, "1000 s"), (10000.0, "10000 s")):
+        body.append(line(left, y(t), right, y(t), RULE, 0.8))
+        body.append(text(left - 8, y(t) + 4, label, size=PS, anchor="end", fill=MUTED))
+    body += [line(left, top, left, bottom, INK, 1.0), line(left, bottom, right, bottom, INK, 1.0)]
+    for k, key in enumerate(("210", "275", "400", "1000")):
+        words = sheet[f"open_{key}"]
+        label = sheet[f"multiple_{key}"]
+        values = [float(n) * seconds[u] for n, u in re.findall(r"(\d+(?:\.\d+)?)\s*(ms|s|minutes?)\b", words)]
+        xk = x(k)
+        body += [line(xk, bottom, xk, bottom + 5, INK, 1.0), text(xk, bottom + 18, label, size=PS, fill=MUTED)]
+        if " to " in words:
+            low, high = min(values), max(values)
+            body += [line(xk, y(high), xk, y(low), BLUE, 6), text(xk, y(high) - 9, words, size=PS, fill=BLUE)]
+        else:
+            t = values[0]
+            side, anchor = (10, "start") if k < 2 else (-10, "end")
+            body += [line(xk - 7, y(t), xk + 7, y(t), INK, 2.2),
+                     text(xk + side, y(t) + 4, words, size=PS, anchor=anchor)]
+    body += [text(left + (right - left) / 2, h - 8, "the current as a multiple of the rating", size=PS, fill=MUTED),
+             vertical(22, (top + bottom) / 2, "opening time, log scale", size=PS)]
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"fuse-speed": fuse_speed})  # parts/fuse-speed
+
+
 # ---- edition E, writer 2: numbers/binary, numbers/buses, numbers/program, between/to-voltage (one block) ----
 
 def numbers_binary_byte(ex):
