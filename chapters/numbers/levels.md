@@ -14,21 +14,18 @@ Here the levels become numbers: the limits of the sheet at the supply we have, a
 
 ### The two limits, and the gap
 
-The sheet ensures that an input at {{ a.vil }} reads low, for {{ a.vil_condition }} (page {{ a.vil_page }}). It ensures that
-an input at {{ a.vih }} reads high, on the same supply (page {{ a.vih_page }}). On the board's supply of {{ low.supply }}, the
-low limit is {{ low.level }} and the high limit is {{ high.level }}. Between those two, the chip may read either way.
+The sheet's limits are shares of the supply, and {{ ref("chips/inputs-outputs", "An input reads a level") }} gives them with their
+conditions. On the board's supply of {{ low.supply }}, the low limit is {{ low.level }} and the high limit is {{ high.level }}.
+Between those two, the chip may read either way.
 
-The gap is what a digital design counts on. A signal that stays out of it is read the same way every time, whatever the
-noise on its wire. The sheet's figures are the least the chip ensures, so a pin held at the supply, and a pin held at
-ground, are each read as the sheet promises.
+The gap is what a digital design counts on: a signal that stays out of it is read the same way every time.
 
 {{ figure("levels-bands", "The two limits and the gap on one scale, from zero to the supply. Below the low limit a pin reads low; above the high limit it reads high; between the two the chip may read either way.") }}
 
 ### The levels it gives out
 
-The same chip's outputs have their own figures. The low is {{ a.vol }}, and the high is {{ a.voh }}, both at the sheet's
-condition of {{ a.vol_condition }} (page {{ a.vol_page }}). They are the worst the sheet allows at that current. A pin that gives out little current sits nearer the rails, and the sheet does not say how
-much nearer, so nothing here works an output level out of them. The measurement below reads the levels this board shows.
+The outputs have their own figures, given with their conditions in {{ ref("chips/inputs-outputs", "An output drives a level") }}.
+The check below holds the readings against them.
 
 ### Measure it
 
