@@ -279,6 +279,8 @@ inside:
     a_jack:
       marking: "10A 250V"
       maker_marking: "BFC"
+      # 4056 (read again 2026-12-10, job 10): a ring at the edge of the cap before the B; 4057 shows BFC and the mark.
+      trade_mark: "the maker's trade mark, a letter Z in a ring"
       approval_mark: "the UL recognized-component mark for Canada and the US"
       body: "white ceramic"
       resistance_seen: "about 0.05 Ω"
@@ -287,6 +289,9 @@ inside:
       marking: "600mA 250V"
       # 4196 (second set): the letters FC of a maker's marking, the rest under the clip, and the same approval mark.
       maker_marking_part: "FC"
+      # Read again on 4196 (2026-12-10): the end of an F, a C and the start of the mark; where the 10 A fuse has the
+      # ring, this cap is under the clip. No photograph of ours shows this fuse's ring: null, not seen.
+      trade_mark: null
       approval_mark: "the UL recognized-component mark for Canada and the US"
       body: "white ceramic"
       resistance_seen: "about 0.30 Ω"
@@ -304,8 +309,57 @@ inside:
     # readings along the current paths (`measured.leads_shorted_ohms`); nobody said it was the same meter and leads.
     resistance_read: "once each, with a second meter; its leads read about 0.04 Ω touched together, when we noted that later the same day"
     size_name: "5 × 20 mm"                       # the name catalogues give that size
-    speed_marking: null                          # no letter for the speed was read on either cap; the back says QUICK ACTING
-    breaking_capacity: null                      # not marked where the photographs show the caps: unknown
+    # The maker (job 10, 2026-12-10; the lead editor's block, from the project lead's record of the fuses' maker).
+    # The owner identified the series from the print and sent the maker's data sheet; the project lead checked the
+    # print against 4056 and the ledger rows of 4194 and 4196, and the lead editor read the caps and every figure
+    # below again (4053, 4054, 4056, 4057, 4060-4064, 4196; the sheet's pages as rendered). The sheet is a maker's
+    # document and is never committed; figures are in our words with page and condition. Its printed page numbers
+    # are its PDF pages.
+    maker: "Reomax Electronics"
+    maker_full: "Dongguan Reomax Electronics Co., Ltd"   # as the sheet's first page names it
+    series: "BFC"
+    series_is: "its fast-acting ceramic tube fuses of 5 × 20 mm"
+    series_is_from: "the title of the maker's data sheet, page 1"
+    trade_mark: "a letter Z in a ring"
+    # Seen on 4056 (the 10 A fuse) and on the owner's photograph of 2026-12-10, one cap held in the fingers: which of
+    # the two fuses that one is, was not said. That photograph shows fingers and stays outside the tree.
+    trade_mark_seen: "at the edge of the cap, before BFC, on the 10 A fuse; a closer photograph of one cap, taken later, shows it plainly"
+    identified_by: "the owner"                   # 2026-12-10; printed as "we" (R31)
+    identified_from: "the print on the caps and the maker's data sheet, which shows the same trade mark and the series' name"
+    sheet: "Reomax Electronics, BFC Series 5*20mm Fast-Acting Ceramic Tube Fuse, Specification for approval, Spec. No. SFA-BFC, Version No. 2013001, revised 25 January 2013"
+    # Printed in opening/fuse-choice, in this order. Each is the series' figure, as the maker gives it: none was
+    # measured on our fuses.
+    sheet_figures:
+      - {what: "What the series is", figure: "fast acting, a ceramic tube, 5 × 20 mm", condition: "the sheet's title", page: "1"}
+      - {what: "Standard", figure: "IEC 60127-1 and IEC 60127-2", condition: "the maker's statement", page: "3"}
+      - {what: "Ratings in the table", figure: "26, from 100 mA to 31.5 A, among them 500 mA, 630 mA and 10 A", condition: "no 600 mA", page: "3 and 4"}
+      - {what: "Breaking capacity", figure: "1500 A", condition: "at 250 V AC; the sheet gives no figure for DC", page: "7"}
+      - {what: "Built of", figure: "a ceramic tube you cannot see through, filled with silica; caps of nickel-plated brass", condition: "", page: "6"}
+    # Kept, not printed in this edition, each with the reason.
+    sheet_more:
+      # Covers 500 mA to 3.15 A only (and 4 A to 6.3 A, with 10 ms to 3 s at 2.75 times): neither of our ratings has
+      # a row. 10 A has only the curves of page 8; 600 mA is not a rating of the sheet.
+      - {what: "How fast", figure: "at 2.1 times the rating within 30 minutes; at 2.75 times 10 ms to 2 s; at 4 times 3 ms to 300 ms; at 10 times within 20 ms", condition: "ratings 500 mA to 3.15 A, air at 25 °C ± 5 °C", page: "7"}
+      # Not printed: whether the recognition covers a 600 mA fuse was not checked (UL's record of the file was not read).
+      - {what: "UL recognition", figure: "200 mA to 10 A, file E340427, for the US and Canada", condition: "at 250 V; the other approvals listed as pending in 2013", page: "3"}
+      # Not printed: the brief (job 10) forbids it as a check of our cold readings; the sheet does not state the
+      # current it is taken at.
+      - {what: "Largest voltage across the fuse", figure: "1500 mV for 630 mA, 1800 mV for 500 mA, 200 mV for 10 A", condition: "a maximum; the current is not stated", page: "3 and 4"}
+      - {what: "Size", figure: "caps 5.2 mm ± 0.2 across, 20 mm ± 0.5 long", condition: "the version without leads", page: "5"}
+      - {what: "Working temperature", figure: "−55 °C to +125 °C", condition: "outside 20 °C to 30 °C the rating is to be taken from the sheet's curve", page: "8 and 9"}
+    sheet_has_600ma: false                       # pages 3 and 4: 500 mA (BFC0500A), then 630 mA (BFC0630A)
+    sheet_ratings_ma: [100, 125, 160, 200, 250, 315, 400, 500, 630, 800]   # the table's mA rows; then 1 A to 31.5 A
+    # The stamp BFC is the speed marking (the owner, 2026-12-10: "the photographs of our fuses show BFC stamped on
+    # them"): the series' name, and the series is the maker's fast-acting one. The sheet calls BFC the series' name
+    # and does not read it letter by letter; neither does the manual. The sheet's example print also shows separate
+    # letters for the speed and the breaking capacity; neither is on our caps where the photographs show them.
+    speed_marking: "BFC"
+    speed_marking_means: "the name of the maker's fast-acting series"
+    # The series' figure, reached through the same stamp. No letter for it is printed on our caps (and the sheet
+    # contradicts itself on that letter: not to be printed, the brief of job 10).
+    breaking_capacity: "1500 A at 250 V AC"
+    breaking_capacity_from: "the series' figure in the maker's data sheet, page 7"
+    breaking_capacity_printed: false             # no letter for it on our caps
   # Every part whose marking was read on a photograph, one row of the printed table each. `marking` is what
   # is printed on the part. `what` is there only where something says what the part is, and `known_from`
   # says what: a row without `what` prints as "not established". `photo` is our photograph the
@@ -409,6 +463,10 @@ inside:
     - {id: sl6tj, marking: "SL6TJ", leads: "six", side: battery, where: "at the top right corner of the board, beside the unmarked 8-lead part", count: 2, photo: 4206}
     - {id: a2shb-display, leads: "three, a small flat body", marking: "A2SHB", side: display, where: "lower right, beside the shield", photo: 4160}
     - {id: buzzer, leads: "round, two terminals", marking: null, side: battery, where: "right of the cell, above the fuse that stands at the right edge; round and black, with a + printed on the board beside it", also: "embossed letters round its rim, not read whole", what: "a buzzer", known_from: "its shape", photo: 4044}
+    # The two fuses (job 10): identified by the owner from the print and the maker's sheet (inside.fuses). Not a
+    # `candidate`: the cap carries the series' name and, on the 10 A fuse, the maker's trade mark.
+    - {id: fuse-10a, leads: "a ceramic tube with a metal cap at each end, in a pair of clips", marking: "10A 250V", also: "BFC, a letter Z in a ring and the UL recognized-component mark, on the other cap", side: battery, where: "lying along the bottom edge of the board, below the mA jack", what: "a fuse of Reomax Electronics' BFC series, fast acting, ceramic, 5 × 20 mm", known_from: "the series' name and the maker's trade mark on its cap, which stand in the maker's data sheet", photo: 4056}
+    - {id: fuse-600ma, leads: "a ceramic tube with a metal cap at each end, in a pair of clips", marking: "600mA 250V", also: "FC and the UL recognized-component mark, on the other cap; the rest of that print is under the clip", side: battery, where: "standing along the right edge of the board, above the 10A jack", what: "a fuse of Reomax Electronics' BFC series, fast acting, ceramic, 5 × 20 mm", known_from: "the end of the same series' name and the same mark on its cap, printed as on the 10 A fuse; the maker's data sheet lists no 600 mA", photo: 4196}
     - {id: vpt, marking: "VPT 85BB-02A", also: "2545L", leads: "six, three on each side", side: battery, where: "right of the cell, at the edge of the board", photo: 4043}
     - id: chip-by-tx-rx
       marking: "AG32VF303KCU6"
