@@ -195,9 +195,8 @@ class Checker:
                   "with a full stop, which the converter reads as a numbered list: escape the first bracket or reword")
         plain = CODE.sub(lambda found: re.sub(r"[^\n]", " ", found.group(0)), text)
         for match in DIVISION.finditer(plain):
-            # A warning while both teams convert their lists (job 11); an error once the last one is converted.
-            warn(f"line {plain.count(chr(10), 0, match.start()) + 1}: a division sign in the text: write the formula as "
-                 "mathematics, between dollar signs, with the division as a fraction")
+            error(f"line {plain.count(chr(10), 0, match.start()) + 1}: a division sign in the text: write the formula as "
+                  "mathematics, between dollar signs, with the division as a fraction")
         for match in VALUE_THEN_BRACKET.finditer(text):
             error(f"line {text.count(chr(10), 0, match.start()) + 1}: the line begins with a value and a closing bracket; if "
                   "the value is a number the converter starts a numbered list there: rewrap so the bracket opens on this line")
