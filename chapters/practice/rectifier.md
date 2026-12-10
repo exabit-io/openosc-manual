@@ -1,5 +1,7 @@
 {#! sources: circuits/circuits.yml (rectifier); tools/circuits.py (rectifier_facts: the ripple from one exact form; the seen_* figures are calculated from the generator height seen on one ZT-706S instrument); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: generator/waveforms, generator/level-dac, generator/level-module, generator/background, scope-controls/vertical, scope-controls/horizontal, scope-measure/readouts, scope-measure/math-fft, scope-first/probe, dmm-functions/dc-voltage, dmm-functions/ac-voltage, practice/building, dmm-first/battery, settings/device/power/generator-reference !#}
 {% set c = circuits["rectifier"].facts %}
+{% set tr = ex("tol-10k") %}
+{% set tcn = ex("tol-104") %}
 A diode lets through only one half of each cycle, and a capacitor holds the voltage between the peaks. A series
 capacitor, C2, first removes the generator's steady part. The small wobble left is called ripple.
 
@@ -126,6 +128,8 @@ Check before you go on: C2's plus leg is where step 4 said.
    The meter and the probes are on one circuit here, with one common. The two ground clips and the meter's black lead share one common inside the instrument, and joined to two circuits at
    different potentials they short those circuits together through it. Here everything is on one circuit: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 
+{{ figure("rectifier-trace", "The shape, expected: the wave after R3 and C2, centred a little below zero, and the output, which follows each top less the diode's drop and then falls slowly until the next top: the ripple. No heights are drawn, because the generator's level differs from board to board.") }}
+
 ### What the wobble is
 
 While the diode is off, the load drains C1: in one time constant the output falls to {{ c.decay_tau }} of its peak.
@@ -161,7 +165,7 @@ with its stripe on the output row, and clip the lead on last.
 - **The output falls a long way between its peaks at {{ c.f_slow }}.** That is the wobble at a low frequency,
   not a fault. See step 9.
 
-A resistor is within a hundredth of its value; a ceramic C1 can be a fifth off, which moves the wobble. {% if board.id == "zt703s" %}The ZT-703S level is a caption and has not been measured, so the peak of
+The kit's resistors are {{ tr.tolerance }} (its shopping list says so); a ceramic C1 can be {{ tcn.tolerance }} off its mark, which moves the wobble. {% if board.id == "zt703s" %}The ZT-703S level is a caption and has not been measured, so the peak of
 channel 1 is the only measure of the level you have.
 {% else %}The ZT-706S amplitude is nominal, so the peak of channel 1 is the only measure of the level you have.
 {% endif %}

@@ -1,5 +1,7 @@
 {#! sources: circuits/circuits.yml (timer-astable); tools/circuits.py (astable_facts); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: scope-trigger/edge, scope-measure/readouts, scope-measure/counter, scope-measure/xy-reference, scope-controls/roll, scope-first/probe !#}
 {% set c = circuits["timer-astable"].facts %}
+{% set n = ex("ds-ne555") %}
+{% set tc = ex("tol-103") %}
 The 555 is a small chip that makes pulses. Wired like this, it needs no input: it switches its output
 on and off by itself for as long as it has power. Two resistors and one capacitor set how fast.
 
@@ -14,8 +16,8 @@ from the screen, and watching two points of one circuit at the same moment.
 
 ### Build it
 
-A chip in this form has a notch or a dot at one end. With the notch at the top, pin 1 is at the top
-left. The numbers run down the left side and back up the right side, so pin 8 faces pin 1.
+Count the chip's leads as {{ ref("chips/pins", "How the leads of a chip are counted") }} says. The sheet's pin table is
+{{ n.pins }} ({{ n.pins_condition }}, page {{ n.pins_page }}).
 
 1. Push the 555 into the breadboard across the gap in the middle, so that no two pins share a row.
 2. Join pin 8 and pin 4 to the row for +9 V. Join pin 1 to the ground row.
@@ -45,20 +47,22 @@ left. The numbers run down the left side and back up the right side, so pin 8 fa
 | One cycle | {{ c.period }} |
 | Output high for | {{ c.high }}, which is {{ c.duty }} of the cycle |
 | Output low for | {{ c.low }} |
-| Capacitor swings between | about {{ c.third }} and {{ c.two_thirds }}, a third and two thirds of the battery's voltage |
+| Capacitor swings between | about {{ c.third }} and {{ c.two_thirds }} |
 
-Expect your frequency to differ from this by about the capacitor's tolerance (how far the part may be from its mark), in the opposite direction: a capacitor that
+C1 can be {{ tc.tolerance }} away from its mark, which is {{ tc.low }} to {{ tc.high }}. Expect your frequency to differ from this by about that, in the opposite direction: a capacitor that
 is a little above its mark gives a lower frequency, and the capacitor decides most of the difference.
 
-The chip switches its output low when the capacitor reaches two thirds of the supply, and high again
-when it has fallen to one third. With both channels on the screen you can see that happen: each turn of
+The chip switches its output low when the capacitor reaches the threshold level, {{ n.thres_share }}, and high again
+when it has fallen to the trigger level, {{ n.trig_share }} (page {{ n.thres_share_page }}). With both channels on the screen you can see that happen: each turn of
 channel 2 lines up with an edge of channel 1.
+
+{{ figure("timer-astable-wave", "Expected: the capacitor on channel 2 between its two levels, and the output on channel 1 beneath it, high while the capacitor charges and low while it empties. Drawn from the kit's values and the sheet's equations, not measured.") }}
 
 ### Count it instead of estimating it
 
 1. Show the frequency counter, as in {{ ref("scope-measure/counter", "The frequency counter") }}.
-2. Compare its reading with the frequency from the picture. The two frequencies agree closely: the counter
-   measures the signal itself, and the picture only estimates it.
+2. Compare its reading with the frequency from the picture, and with {{ c.frequency }} above. The counter
+   measures the signal itself, and the picture only estimates it, so the counter's is the better of the two.
 
 ### See how steady it is
 

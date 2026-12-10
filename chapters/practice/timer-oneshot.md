@@ -1,6 +1,8 @@
 {#! sources: circuits/circuits.yml (timer-oneshot); tools/circuits.py (oneshot_facts); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; docs/SCOPE_TRIGGERS.md (pulse width fires on the trailing crossing); this manual: practice/building, practice/timer-astable, scope-first/probe, scope-first/auto-setup, scope-first/run-stop, scope-controls/vertical, scope-controls/horizontal, scope-controls/zoom-pan, scope-controls/roll, scope-measure/cursors, scope-trigger/edge, scope-trigger/modes, scope-trigger/pretrigger, scope-trigger/advanced !#}
 {% set c = circuits["timer-oneshot"].facts %}
 {% set n = ex("ds-ne555") %}
+{% set b = ex("ohm-loop") %}
+{% set tu = ex("tol-10u") %}
 The same 555 timer can also make a single pulse. A push button starts it, and one resistor and one capacitor set how
 long the pulse lasts. Tap the button and let go: the output goes high and lights the LED, and it goes low again by
 itself when that time has passed. If you hold the button longer than the pulse, the output stays high until you let go.
@@ -18,8 +20,9 @@ You also need both probes and the ground clips, as in {{ ref("practice/building"
 
 ### Build it
 
-Use the chip's orientation from {{ ref("practice/timer-astable", "A 555 timer that runs by itself") }}: the notch at the
-top, pin 1 at the top left, and pin 8 facing pin 1.
+Count the chip's leads as {{ ref("chips/pins", "How the leads of a chip are counted") }} says, as in
+{{ ref("practice/timer-astable", "A 555 timer that runs by itself") }}. The sheet's pin table is {{ n.pins }}
+({{ n.pins_condition }}, page {{ n.pins_page }}).
 
 1. Push the 555 into the breadboard across the centre gap, so that no two pins share a row.
 2. Join pin 8 and pin 4 to the +9 V rail. Join pin 1 to the ground row.
@@ -49,10 +52,10 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
 2. Lift both leads and press {{ key("MODE") }} to go back to the scope: unless a program has turned on
    {{ ref("computer/remote#parallel", "parallel mode") }}, the oscilloscope captures nothing while the meter is on the screen.
    Auto Setup has nothing to fit while both channels are flat, so set the scales by hand. Set the volts per division
-   so that the 9 V supply fits the grid: {{ ref("scope-controls/vertical", "Volts per division") }}. Set the time per
+   so that the battery's {{ b.volts }} fits the grid: {{ ref("scope-controls/vertical", "Volts per division") }}. Set the time per
    division to {{ c.division }}, as in {{ ref("scope-controls/horizontal", "Time per division") }}, and the pretrigger to
    {{ c.pretrigger }}, as in {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. The pulse is about
-   {{ c.pulse }}. Even with C1 a fifth above its mark, about {{ c.longest }}, it then fits on the screen after the trigger
+   {{ c.pulse }}. Even with C1 {{ tu.tolerance }} above its mark, about {{ c.longest }}, it then fits on the screen after the trigger
    point.
 3. In the trigger panel, set the type to {{ says("Edge") }}, the source to channel 2, the edge to
    {{ says("Falling") }} and the mode to Single, as in {{ ref("scope-trigger/edge", "Set up an edge trigger") }} and
@@ -65,7 +68,7 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
    {{ ref("scope-first/run-stop", "Freeze and look") }}.
 4. Measure the pulse with two cursors, from the rising edge of channel 1 to the falling edge, as in
    {{ ref("scope-measure/cursors", "Cursors") }}. The reading should be close to {{ c.pulse }}. The capacitor is
-   electrolytic, and it can be a fifth away from its marked value, so the pulse can be a little longer or shorter. A short
+   electrolytic, and it can be {{ tu.tolerance }} away from its marked value, so the pulse can be {{ tu.low }} to {{ tu.high }} of it in capacitance, and a little longer or shorter. A short
    tap gives one pulse of that length. Holding the button longer than the pulse keeps the output high until you let go,
    and the pulse then lasts as long as your hold.
 5. Watch the timing capacitor. First disconnect the battery. If the oscilloscope is showing, press
@@ -82,13 +85,15 @@ top, pin 1 at the top left, and pin 8 facing pin 1.
    during the pulse and reaches {{ c.two_thirds }}, and then the output goes low. Zoom in on the rising edge of the
    captured picture to see the climb: {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. Zoom and pan are refused in
    Roll, so keep Roll off for this step.
+{{ figure("oneshot-trace", "Expected, the capture of step 5 after the tap on the button (dashed): the output on channel 1 high for one pulse, and the capacitor on channel 2 climbing along a curve to the threshold level, then emptied as the pulse ends. Drawn from the kit's values, not measured.") }}
+
 6. To catch the pulse with a trigger rather than by hand, use a pulse-width trigger on channel 1: set the polarity to
    positive, the level at about {{ c.level }}, between the output's low and its high, the time condition to more than, and the lower limit
    to {{ c.pulse_limit }}. Use Normal or Single mode; in Single, read the top line before you tap the button, as in step 3. The pulse-width trigger
    fires when the pulse ends, so the pulse lies before the trigger point. Keep the time per division, and set the
-   pretrigger to {{ c.pretrigger_end }}: three quarters of the screen then lies before the trigger point, which holds
-   the whole pulse. The edge triggers of steps 3 and 5 fire where the pulse starts, so there {{ c.pretrigger }} left three
-   quarters of the screen after the point. See {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. The trigger settings are in
+   pretrigger to {{ c.pretrigger_end }}: that share of the screen then lies before the trigger point, which holds
+   the whole pulse. The edge triggers of steps 3 and 5 fire where the pulse starts, so there {{ c.pretrigger }} left the rest
+   of the screen after the point. See {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. The trigger settings are in
    {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}.
 7. Before Roll, press {{ key("F3") }} once if the Trigger card is not lit: on a lit card each press changes the mode. Then
    press {{ key("MENU") }} briefly to open the card's panel. Set the mode to
@@ -114,7 +119,7 @@ you have used it, lift its leads and press {{ key("MODE") }} to go back to the s
   the battery last.
 - **The output stays high while you hold the button.** That is the chip, not a fault: {{ n.monostable }} ({{ n.monostable_condition }}, page {{ n.monostable_page }}). The output goes low only after you let go.
 - **The pulse is far from {{ c.pulse }}.** The capacitor is the wrong one, or the wrong way round. C1 is electrolytic:
-  its plus leg goes to the junction. A capacitor can be a fifth away from its mark, so a reading near that is normal. To change C1, disconnect the battery
+  its plus leg goes to the junction. C1 can be {{ tu.tolerance }} away from its mark, so a reading that far off is normal. To change C1, disconnect the battery
   first, and check with DC volts that C1 reads close to 0 V, as in {{ ref("bench/safe", "Stay safe while you build") }}.
   Lift both leads, change C1, check the circuit against the drawing, connect the battery last, and capture the pulse
   again.

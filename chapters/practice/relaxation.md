@@ -1,6 +1,7 @@
 {#! sources: circuits/circuits.yml (relaxation); tools/circuits.py (relaxation_facts, draw_relaxation); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: practice/building, practice/timer-oneshot, scope-first/probe, scope-first/auto-setup, scope-trigger/edge, scope-measure/counter, scope-measure/cursors, scope-measure/xy-reference !#}
 {% set c = circuits["relaxation"].facts %}
 {% set l = ex("ds-lm358") %}
+{% set tc = ex("tol-103") %}
 An op-amp with three resistors and one capacitor makes a wave on its own. The output charges the capacitor through a
 resistor. When the capacitor's voltage reaches one switching level, the output changes direction, and the capacitor
 starts to charge the other way. The result is a wave that goes on as long as the circuit has power.
@@ -19,8 +20,8 @@ float. You also need both probes and the ground clips, as in {{ ref("practice/bu
 
 ### Build it
 
-The chip has a notch or a dot at one end. With the notch at the top, pin 1 is at the top left, and pin 8 faces pin 1.
-Pins 1, 2 and 3 are the first op-amp's output, minus input and plus input. Pins 5, 6 and 7 are the second op-amp.
+Count the chip's leads as {{ ref("chips/pins", "How the leads of a chip are counted") }} says. The sheet's pin table is
+{{ l.pins }} ({{ l.pins_condition }}, page {{ l.pins_page }}): pins 1, 2 and 3 belong to the first op-amp, and pins 5, 6 and 7 to the second.
 
 1. Push the LM358 into the breadboard across the centre gap, so that no two pins share a row.
 2. Join pin 8 to the +9 V rail. Join pin 4 to the ground row.
@@ -40,8 +41,8 @@ Pins 1, 2 and 3 are the first op-amp's output, minus input and plus input. Pins 
 1. Turn both channels on. Set the channel 2 probe to X10 before you measure, as in
    {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. An X1 probe adds its own load to the capacitor's
    node and changes the rate, so the frequency you read would be wrong. Then press {{ key("MODE") }} for the meter. With both leads lifted, select DC volts and check the three things in
-   {{ ref("dmm-first/battery#check", "Measure a battery") }} before the leads touch the chip: pin 8 at the +9 V rail, pin 4 at
-   the ground row. Connect the black lead to the ground row first, then the red lead to pin 8. Lift the meter leads and press {{ key("MODE") }} to go back to the scope. Then let Auto Setup find the picture:
+   {{ ref("dmm-first/battery#check", "Measure a battery") }} before the leads touch the chip. Connect the black lead to the ground row first, then the red lead to pin 8, then to pin 4: pin 8 reads close to
+   the battery's voltage, and pin 4 close to 0 V. Lift the meter leads and press {{ key("MODE") }} to go back to the scope. Then let Auto Setup find the picture:
    {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 2. Trigger on channel 1's rising edge, as in {{ ref("scope-trigger/edge", "The edge trigger") }}. Channel 1, the output,
    rises to about {{ c.top }} and falls to close to the ground row. The output is a square-like wave, and its edges slope
@@ -49,7 +50,7 @@ Pins 1, 2 and 3 are the first op-amp's output, minus input and plus input. Pins 
 3. Channel 2, the capacitor, ramps between about {{ c.lower }} and about {{ c.upper }}. Put two cursors on the peaks of
    that ramp, as in {{ ref("scope-measure/cursors", "Cursors") }}, and read the two levels.
 4. Read the frequency with the counter: {{ ref("scope-measure/counter", "The frequency counter") }}. The reading should be
-   close to {{ c.frequency }}. The capacitor can be a fifth away from its mark, so your reading can differ by about that much.
+   close to {{ c.frequency }}. C1 can be {{ tc.tolerance }} away from its mark, which is {{ tc.low }} to {{ tc.high }}, so your reading can differ by about that much.
 5. Compare the two levels with the output's top. The output reaches about {{ c.top }}, which is below the supply, so the
    wave's rate is lower than the rate for a full swing. That rate, {{ c.ideal }}, is a calculation for an output that reaches
    the full supply. The capacitor's tolerance can hide the difference in a measured frequency, so judge it from the upper
@@ -57,6 +58,8 @@ Pins 1, 2 and 3 are the first op-amp's output, minus input and plus input. Pins 
 6. Put the scope in XY mode, with channel 1 across and channel 2 up, as in
    {{ ref("scope-measure/xy-reference", "XY mode, reference traces and persistence") }}. The trace is a loop between the
    two levels.
+
+{{ figure("relaxation-trace", "Expected: the capacitor on channel 2 rising and falling between its two levels, and the output on channel 1 beneath it, high while the capacitor rises and low while it falls. Drawn from the kit's values, not measured.") }}
 
 ### When it goes wrong
 
