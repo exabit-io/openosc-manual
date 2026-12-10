@@ -37,6 +37,8 @@ datasheets:
     document: "Microchip, ATmega48A/PA/88A/PA/168A/PA/328/328P Data Sheet Complete, DS40002061A, 2018"
     url: https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061A.pdf
     figures:
+      eeprom_size:  {text: "1 KBytes", page: 16, condition: "the ATmega328P in table 2-1, memory size summary; the EEPROM is addressed from 0 to 1023 (page 31)"}
+      eeprom_endurance: {text: "at least 100,000 write/erase cycles", page: 29, condition: "the EEPROM, section 8.4; the sheet gives no temperature for this figure (the features list, page 1, says the same; its flash figure is 10,000 cycles)"}
       vil:       {text: "0.3 × the supply at most", page: 322, condition: "a supply of 2.4 V to 5.5 V"}
       vih:       {text: "0.6 × the supply at least", page: 322, condition: "a supply of 2.4 V to 5.5 V"}
       input_current: {text: "1 µA at most", page: 323, condition: "a supply of 5.5 V, the pin high or low"}
