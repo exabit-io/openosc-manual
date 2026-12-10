@@ -49,6 +49,6 @@ its step is the display's, as above.
 ### In the instrument
 
 {% if board.inside is defined %}The meter chip is one of the blocks in {{ ref("inside/blocks", "the block diagram") }}. Its counts, {{ m.counts }}, come from the
-firmware, and the decimals of each range come from the firmware's table of ranges.{% else %}We have not examined the board of the ZT-703S, so we do not say what its meter chip does inside.{% endif %}
+firmware, and the decimals of each range come from the firmware's table of ranges.{% else %}We have not examined the board of the ZT-703S, so we do not say what its meter chip does inside.{% endif +%}
 
 **Read more.** {{ book() }}.
