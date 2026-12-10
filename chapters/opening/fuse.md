@@ -1,5 +1,5 @@
-{#! sources: board:inside (the fuses; our photographs of one ZT-706S with its board marked V2.7; their size read on photograph 4015 against the cell); our notes of the take-apart, 2026-12-09 (which fuse sits where, no other marking, how the fuses came out); board:markings (the label on the back of the case, the print at the current jacks); zoyi:fuse replacement (ZT-706S manual, page 30, PDF p34), warranty (the page before the contents, PDF p2) !#}
-{#! open: Replace a fuse: which jack each fuse serves was traced on photographs and not tested with a meter. We have fitted no other fuse than the two that came in the instrument. !#}
+{#! sources: board:inside (the fuses, their print and their maker; measured, the jacks' tabs to the fuse clips; our photographs of one ZT-706S with its board marked V2.7; their size read on photograph 4015 against the cell); our notes of the take-apart, 2026-12-09 (which fuse sits where, no other marking, how the fuses came out); board:markings (the label on the back of the case, the print at the current jacks); zoyi:fuse replacement (ZT-706S manual, page 30, PDF p34), warranty (the page before the contents, PDF p2) !#}
+{#! open: Replace a fuse: which jack each fuse serves rests on one reading each, a second meter on ohms with the cell out, from the jack's tab to a clip of the fuse (board:inside measured.a_tab_to_fuse_clip, ma_tab_to_fuse_clip). We have fitted no other fuse than the two that came in the instrument. !#}
 {#! open: Replace a fuse, the check afterwards: it uses the loop of the Current page, which draws under 10 mA. It shows that the jack passes a small current. It does not show what the fuse is. !#}
 A fuse that has blown is replaced, and the two fuses sit in clips so that they can be. This section says what is fitted
 and how the change is done. {{ ref("opening/fuse-choice", "Choose a fuse") }} says what the new fuse has to match. The cell comes out before a fuse is touched. If the cell turns
@@ -21,11 +21,16 @@ back with the jacks along the bottom:
 
 | Printed on the fuse | Where it sits |
 |:-----------------------|:----------------------------|
-| **{{ board.inside.fuses.a_jack.marking }}**, also {{ board.inside.fuses.a_jack.maker_marking }} and {{ board.inside.fuses.a_jack.approval_mark }} | {{ board.inside.fuses.a_jack.place }} |
+| **{{ board.inside.fuses.a_jack.marking }}**, also {{ board.inside.fuses.a_jack.maker_marking }}{% if board.inside.fuses.a_jack.trade_mark %}, {{ board.inside.fuses.a_jack.trade_mark }},{% endif %} and {{ board.inside.fuses.a_jack.approval_mark }} | {{ board.inside.fuses.a_jack.place }} |
 | **{{ board.inside.fuses.ma_jack.marking }}**, also {{ board.inside.fuses.ma_jack.maker_marking_part }} (the rest of that print is under the clip) and {{ board.inside.fuses.ma_jack.approval_mark }} | {{ board.inside.fuses.ma_jack.place }} |
 
-We checked on the instrument which fuse sits where. Which jack each fuse serves we traced on the photographs and did
-not test with a meter, as {{ ref("inside/traced", "What can be followed on the photographs") }} says. Your instrument may
+{% if board.inside.fuses.maker is defined %}Both are fuses of the {{ board.inside.fuses.series }} series of {{ board.inside.fuses.maker }}: {{ ref("opening/fuse-choice", "Choose a fuse") }} says how we know and what the maker gives for them.
+
+{% endif %}We checked on the instrument which fuse sits where.{% if board.inside.measured.a_tab_to_fuse_clip is sameas true and board.inside.measured.ma_tab_to_fuse_clip is sameas true %} Which jack each fuse serves we read on the board
+({{ board.inside.measured.current_paths_how }}): the 10 A jack's tab is joined to a clip of the fuse that lies along the bottom
+edge, and the mA jack's tab to a clip of the fuse that stands at the right edge. The readings are in
+{{ ref("faults/board-path", "The current path at the jack end") }}.{% else %} Which jack each fuse serves we traced on the photographs and did
+not test with a meter, as {{ ref("inside/traced", "What can be followed on the photographs") }} says.{% endif %} Your instrument may
 differ: go by the marking on the fuse you take out.
 
 {{ photo("inside-fuse-places", "A photograph of one ZT-706S, board marked " ~ board.inside.board.revision ~ ", the jack end of the board seen from the back, taken with the board out of the case and the cell out. Numbers 1 to 4 are explained below the picture.") }}
