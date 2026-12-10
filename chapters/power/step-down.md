@@ -18,11 +18,11 @@ A module can arrive set to a voltage we do not know. The chip's output reaches {
 
 ### Measure a module (NOT RUN)
 
-1. Clip the battery off. Put the module on the breadboard with nothing connected to its output. Its input goes to the battery's red wire and its ground to the ground row, as the module's own label shows. The chip's pins are not the module's pads.
+1. Disconnect the battery. Put the module on the breadboard with nothing connected to its output. Its input goes to the battery's red wire and its ground to the ground row, as the module's own label shows. The chip's pins are not the module's pads.
 2. Set the meter to DC volts, and check the three things as {{ ref("dmm-first/battery#check", "Measure a battery") }} says. The black lead goes on the module's ground, the red lead on its output.
 3. Connect the battery last. Turn the trimmer a little at a time, watching the meter, until it reads the voltage you want. Write the reading down. Stop before the output is higher than any part of the circuit you will feed takes. Each part's limit is on its own entry; the kit's resistors are rated at {{ sdm.rating }}.
-4. Clip the battery off, then lift both leads. Only now connect the output to a circuit, and clip the battery on again last.
-5. Clip the battery off whenever the module is not in use. We hold no figure for its idle draw, so we do not leave it on.
+4. Disconnect the battery, then lift both leads. Only now connect the output to a circuit, and connect the battery again last.
+5. Disconnect the battery whenever the module is not in use. We hold no figure for its idle draw, so we do not leave it on.
 
 **Ripple.** With the battery on and the output at its set voltage, put channel 1 on the output and its ground clip on the ground. Set AC coupling, as {{ ref("scope-controls/vertical", "Open the channel panel") }} says: the steady voltage is blocked, so the ripple is what is drawn. Set the time per division so that a few cycles fit the screen, and read its peak to peak as {{ ref("scope-measure/readouts", "Choose the readouts") }} says. The ripple should repeat at the switching frequency. The chip's typical value is {{ lm.frequency_typ }} (page {{ lm.frequency_typ_page }}); its range is {{ lm.frequency_25c }} at 25 °C and {{ lm.frequency_range }} over the full temperature range (page {{ lm.frequency_25c_page }}). Its size depends on the module's own output capacitor, and we give no figure for it.
 
