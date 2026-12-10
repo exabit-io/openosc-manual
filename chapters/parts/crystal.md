@@ -63,4 +63,4 @@ The 1 kHz reference is on both instruments, and its frequency can be read with t
 
 The check is that the counter and the readout agree, since both count the same signal. Then compare the reading with the nominal 1 kHz.{% if board.observed is defined %} On one ZT-706S the readout gave {{ board.observed.probe_reference.frequency }}, against a nominal 1 kHz, with the probe at X10. We cannot say which of the two is off.{% else %} We have not read the reference of the ZT-703S.{% endif %} If the counter and the reference share a clock, their agreement shows only that they agree. If they do not share one, a difference does not show which of them is off. The counter's {{ says("Clock correction") }} row is zero; leave it at zero unless you have a better reference.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

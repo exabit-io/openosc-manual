@@ -36,4 +36,4 @@ At {{ f.f_high }}, raise the generator's amplitude until channel 2's peaks turn 
 
 {% if board.inside is defined %}The instrument's two input channels pass through a front end before the converter ({{ ref("inside/blocks", "What the drawing shows") }}). We have not identified an op-amp on our board by its marking.{% else %}We have not examined the inside of the ZT-703S.{% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

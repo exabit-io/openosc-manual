@@ -44,4 +44,4 @@ You need the board with its USB cable, a USB power bank, the test leads, a jumpe
 
 The instrument's processor has pins of both kinds, and its firmware sets each one.{% if board.inside is defined %} {{ ref("inside/blocks", "How the firmware connects the processor to each block") }} names the pins the source sets for each link, and says the source gives no direction for a pin. {% else %} {% endif %}So we cannot say which pin is push-pull, open-drain or pulled, and we have measured none.{% if board.probe is defined %} The probe's input is an input in this sense too. Its leaflet gives {{ board.probe.input_resistance }}, for the two positions of the switch: little current, not none ({{ ref("electricity/series-parallel", "Series and parallel") }}).{% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

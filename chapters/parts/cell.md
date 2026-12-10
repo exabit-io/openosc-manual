@@ -61,4 +61,4 @@ You need the test leads, the kit's 9 V battery with its clip, a 10 kΩ resistor 
 
 **Check.** A fresh alkaline battery reads a little over its nominal voltage when unloaded. Under the load it reads a little lower, never higher; with this load it may hardly move, which is a result too ({{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}).
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

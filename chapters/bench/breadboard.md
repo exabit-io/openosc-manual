@@ -38,4 +38,4 @@ round the tip, a few turns, and push its other end into the row.
 
 Every circuit in this part is built on a breadboard, as {{ ref("practice/building", "How to build a circuit") }} describes.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

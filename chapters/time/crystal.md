@@ -22,4 +22,4 @@ A ceramic resonator is the other part that sets a clock's frequency, and its tol
 
 Both kinds of part are made for 16 MHz, so the frequency a board gives for its clock does not say which kind the board carries. {{ ref("time/oscillator", "Measure the clock of a small computer board") }} shows how to look at the part, and what a measurement of the clock can and cannot tell.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

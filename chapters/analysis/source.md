@@ -26,4 +26,4 @@ You need the battery, the resistor of {{ x.rs }} that stands for the source's ow
 4. Repeat step 3 with the {{ x.ohms_10k }} load, and then with the {{ x.ohms_100k }} load. Read each.
 5. Check: for each load, the open voltage minus the load's voltage must equal the drop across the {{ x.rs }} resistor. Measure that drop across the {{ x.rs }} resistor, with the leads on its two ends, as in {{ ref("electricity/resistance", "The voltage across one part") }}. The two must agree within the meter's accuracy.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

@@ -90,4 +90,4 @@ the button first, and the red: released, {{ says("OL") }} and no beep; pressed, 
 - **The cell.** {% if board.inside is defined %}Ours is printed {{ board.inside.cell.marking }}. Whether it or the board
   protects against a short, we have not established. {% endif %}{{ ref("safety/battery", "Battery and charging") }} says what to do with a cell that has swollen or got hot.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

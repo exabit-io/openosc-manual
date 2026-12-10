@@ -72,4 +72,4 @@ A relay can be checked with the instrument alone, by listening.
 Listen for the click. A change with no click shows nothing by itself; we have not established which changes click. A reader with a second instrument can measure more than listening allows, and the part on finding a fault in the instrument says how.
 {% endif %}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

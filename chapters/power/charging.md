@@ -59,4 +59,4 @@ carries which. We have not confirmed which part our board carries, and we do not
 {% else %}We have not examined the inside of the ZT-703S.
 {% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

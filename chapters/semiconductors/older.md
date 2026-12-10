@@ -11,4 +11,4 @@ Thyristors and triacs are used to switch and dim mains loads, in lamp dimmers, m
 
 We have made no measurement of these parts, and none is needed to say what they are. For their behaviour in a circuit, the sources a reader would use are the makers' own sheets and {{ ref("safety/mains", "Mains electricity") }}, which says why the instrument is kept off mains.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

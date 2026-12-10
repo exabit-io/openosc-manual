@@ -68,4 +68,4 @@ a diode, two plates for capacitance. They are the symbols of a drawing, and they
 ({{ ref("dmm-first/which-jack", "Which jack, which function") }}). The names printed beside the jacks, COM and VΩHz, are the
 names of open circles: places where a lead goes.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

@@ -85,4 +85,4 @@ the kit's coil and resistor, the battery, the meter and the probe. Measure the c
 {% else %}We have not examined the inside of the ZT-703S.
 {% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

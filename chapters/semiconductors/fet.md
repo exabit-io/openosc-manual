@@ -63,4 +63,4 @@ With the gate wire on plus, the loop passes {{ s.led_current }}. The sheet's on-
 
 **Check.** In each state the two readings add up to the battery's, within a digit or two. The second way is the gate itself. With the battery off and the transistor out of the breadboard, touch a bare metal object first. Select resistance, and check the three things as in {{ ref("dmm-functions/resistance", "Resistance") }}. Between the gate and the source, and the gate and the drain, the meter shows {{ says("OL") }}, which means above its highest range ({{ ref("dmm-functions/resistance", "Resistance") }} lists the ranges), or else a number of at least {{ s.gate_min }}. That is the sheet's figure, worked at {{ q.igss_condition }} from its leak of {{ q.igss }}. A resistance below it does not match an intact gate. If the LED stays lit with the gate low, check the gate wire, then the legs' order, then the part. Lift both leads.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

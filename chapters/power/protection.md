@@ -51,4 +51,4 @@ The instrument has two fuses, one on each current jack: the one traced to the 10
 We have not examined the inside of the ZT-703S.
 {% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

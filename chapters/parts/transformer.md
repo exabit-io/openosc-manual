@@ -39,4 +39,4 @@ The kit has no transformer. The AC volts exercise in {{ ref("dmm-functions/ac-vo
 
 The check is the reading against the label's voltage. The meter's AC reading of the source must agree with it, within the meter's accuracy, as {{ ref("reference/specifications", "Reading an accuracy figure") }} explains. A reading far from the label means the source is not what its label says, or the wiring is wrong.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

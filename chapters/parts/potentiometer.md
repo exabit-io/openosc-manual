@@ -39,4 +39,4 @@ You need the kit's {{ k.value }} potentiometer and the meter. The supply must be
 3. Touch the black lead to one outer leg first, then the red lead to the middle leg, the wiper. Set the knob at about the middle, and read that resistance. Lift both leads. Then touch the black lead to the other outer leg first, then the red lead to the wiper, and read again. Lift both leads.
 4. Check the two wiper readings. Their sum is the resistance between the outer legs, which you read in step 2. The two readings must add up to that figure within a digit or two of the last place. This is the second way: the same track measured in two ways, with the wiper as the joint between them.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

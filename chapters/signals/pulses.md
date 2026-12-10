@@ -33,4 +33,4 @@ You need the 1 kHz reference of the instrument, which is a square wave on the si
 
 The check: the width divided by the period, from steps 2 and 5, should agree with the duty the generator was set to and with the Duty readout, within the readout's last figure. If the two disagree, the cursors are on the wrong edges: look at the picture again before you change the duty.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

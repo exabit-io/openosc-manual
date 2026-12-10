@@ -49,4 +49,4 @@ A short through the instrument and the computer can damage both. The instrument'
 
 **Check.** The counter and the {{ says("f") }} readout agree as far as the readout's digits go. The difference you found is the two clocks together, the board's and the instrument's, and neither has been checked against a standard. The counter's {{ says("Clock correction") }} row, left at zero here, is for someone who owns a better reference. A small difference does not show that both clocks are exact, because their errors can cancel. If the board's clock is a ceramic resonator, a difference of thousands of parts per million is within what a sheet allows: the one we read gives {{ rs.tolerance }} ({{ rs.tolerance_condition }}, page {{ rs.tolerance_page }}), which on 16 MHz is {{ rp.ppm }} parts per million, {{ rp.off }} either way. The crystal's tolerance is the one in {{ ref("time/crystal", "The crystal and the ceramic resonator") }}, and a difference far beyond it does not come from that tolerance alone. The part you looked at is the evidence for which clock the board has: the number only agrees with it, or does not.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

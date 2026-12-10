@@ -57,4 +57,4 @@ Set up first. Put the LED in the breadboard as {{ ref("practice/led", "An LED an
 6. Clip the black lead on row D first, then the red lead on row C. Connect the battery last, its red wire to row A and its black wire to row D: the LED lights. Read the voltage across the lit LED. Lift both leads, and disconnect the battery before you take the jumper out, as {{ ref("practice/led", "An LED and its resistor") }} says.
 7. Check: the reading is close to {{ c.forward }}, the kit's typical figure at a few milliamperes. It is the second way to the same part.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

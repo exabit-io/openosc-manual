@@ -28,4 +28,4 @@ wire, or test a circuit that has been powered with continuity, resistance, diode
    power bank, and the generator's signal lead last. Repeat the measurement that sent you here. If it was on the
    oscilloscope, lift the meter leads and press {{ key("MODE") }} to go back to the scope first.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

@@ -47,4 +47,4 @@ You need the kit's ceramics, printed {{ c3.code }} and {{ c4.code }}, and the me
 
 A capacitor taken out of a circuit must be discharged before you measure it, as {{ ref("bench/safe", "Stay safe while you build") }} says. The kit's new ceramics hold no charge, so these steps do not need it.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

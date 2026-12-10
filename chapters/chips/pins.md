@@ -37,4 +37,4 @@ You need the NE555 and the LM358 from the kit and a breadboard. Both chips are e
 
 The count is tested when the chip is wired: the powered circuits of {{ ref("practice/timer-astable", "A 555 timer that runs by itself") }} and {{ ref("practice/opamp", "An op-amp amplifier") }} wire the chip by this count, and a circuit that works as its section says has its leads right.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

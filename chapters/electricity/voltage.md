@@ -40,4 +40,4 @@ If the readings have a minus sign, the leads are the wrong way round. If the mid
 
 The meter's COM jack is its common for every voltage it reads, and each channel of the oscilloscope is read against the ground clip of its probe. {{ ref("electricity/ground", "Ground, common and earth") }} sets out the one point that every clip goes to, with our readings of the instrument's own common.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

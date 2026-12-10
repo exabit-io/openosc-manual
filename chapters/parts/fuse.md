@@ -61,4 +61,4 @@ Test a fuse out of its circuit, with every supply off, as {{ ref("bench/safe", "
 We read the fuses of ours on ohms, {{ board.inside.fuses.resistance_read }}: {{ board.inside.fuses.a_jack.resistance_seen }} for the fuse of the 10A jack and {{ board.inside.fuses.ma_jack.resistance_seen }} for the fuse of the mA jack. These readings are not a specification.
 {% endif %}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

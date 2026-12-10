@@ -69,4 +69,4 @@ You need one resistor from the kit that has bands, and the meter.
 3. Touch the black lead to one end of the resistor and the red lead to the other. Read the number. Lift both leads.
 4. Check the value you read against the one from the bands. They must agree inside the band of the tolerance. Use the {{ t.value }} resistor for this check, whose band runs from {{ t.low }} to {{ t.high }}, as {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }} shows. If the reading lies outside that band, read the bands again before you suspect the part.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

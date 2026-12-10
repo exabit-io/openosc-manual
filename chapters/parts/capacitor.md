@@ -97,4 +97,4 @@ You need the test leads, the kit's ceramic capacitor of {{ t104.value }} (marked
 **Check.** The ceramic reads between {{ t104.low }} and {{ t104.high }}, within {{ t104.tolerance }} of its
 {{ t104.value }}, and the {{ t1u.value }} electrolytic between {{ t1u.low }} and {{ t1u.high }}. The emptied capacitor reads close to 0 V.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

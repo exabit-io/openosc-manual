@@ -57,4 +57,4 @@ Test the kit's push button with the continuity function, on the two kinds of pin
 
 The check: the pair on one side always beeps, because its two pins are joined inside. The diagonal pair beeps only while the button is pressed. A button turned a quarter turn in the breadboard is closed across the pair that should be open, so a diagonal pair that beeps when released is most often a button turned the wrong way, before it is a bad button. {{ ref("practice/slow-rc", "A capacitor slow enough to watch") }} says which pins are joined. Turn the button so that its pins go into the rows its drawing names, and test again.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

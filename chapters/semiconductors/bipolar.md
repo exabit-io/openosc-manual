@@ -61,4 +61,4 @@ The wire to plus gives the base {{ s.base_current }}, and the collector {{ s.col
 
 Black lead on the emitter first, then red on the base: a number. Reversed: {{ says("OL") }}. The same between the base and the collector. Between the collector and the emitter: OL both ways. A number where the pattern gives OL, or OL where it gives a number, does not match a working transistor: check the contacts first. Lift both leads.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

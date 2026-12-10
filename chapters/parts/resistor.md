@@ -50,4 +50,4 @@ You need the three resistors that {{ ref("bench/kit", "Check the pack when it ar
 3. Touch the black lead to one end of the resistor, then the red lead to the other end. Read the number and its unit. Lift both leads.
 4. Check the resistor of {{ t.value }}. Its reading should lie inside the band from {{ t.low }} to {{ t.high }}, widened by the meter's own figure for its range, as in {{ ref("reference/specifications", "Reading an accuracy figure") }}. A value inside its tolerance is the check that the part and the meter both agree.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

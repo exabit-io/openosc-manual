@@ -40,4 +40,4 @@ You need the meter, the battery and the parts of {{ ref("practice/divider", "A v
 4. Move the black lead to hole B. Repeat step 3 from hole B: the battery's plus, then the middle point. Lift both leads after each pair of readings.
 5. Check: from hole A and from hole B the battery's plus reads the same, and the middle point reads the same, each within the meter's accuracy. The reading between holes A and B was close to 0 V. That is one point, wherever on the ground row the black lead sits.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

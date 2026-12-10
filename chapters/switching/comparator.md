@@ -63,4 +63,4 @@ Clip the battery off first, as {{ ref("bench/safe", "Stay safe while you build")
 
 We have not measured a comparator inside either instrument, so the levels above come from this circuit alone.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

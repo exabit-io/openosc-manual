@@ -97,4 +97,4 @@ Build it as that section says, and read its output on channel 1.
 and the frequency and the duty lie between the bounds of step 2. A reading outside those bounds is what step 2
 explains, not by itself a fault.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

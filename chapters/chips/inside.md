@@ -30,4 +30,4 @@ You need the NE555 from the kit, a breadboard and the meter. Take the chip out o
 
 What to expect: a diode on a pin would show one voltage drop in one direction and an open reading in the other. Whether the NE555's input pins have such a diode, and to which lead, is what this test asks. We have not measured it: this section does not report a reading of ours.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

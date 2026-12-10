@@ -71,4 +71,4 @@ The meter shows these prefixes on its readings: kΩ in the picture below, MΩ in
 
 The oscilloscope's time scale uses µs and ms. The prefixes k and M are explained in the box of {{ ref("dmm-first/resistor", "Measure a resistor") }}, and milli in the box of {{ ref("dmm-functions/millivolts", "Millivolts") }}. Those boxes stay where they are.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

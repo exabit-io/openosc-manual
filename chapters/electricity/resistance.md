@@ -91,4 +91,4 @@ The leads add a resistance of their own, which matters for a small one: touch th
 
 A small resistance is read beside the leads' own. With the cell out, a second meter read {{ m.ma_fuse_to_com_ohms }} between the upper clip of the fuse at the right edge and the COM jack's tab; its leads read {{ m.leads_shorted_ohms }} touched together. That is about an ohm more: something of about an ohm lies between those two points, and we have not found what. Between two other pairs of points it read {{ m.a_tab_to_fuse_clip_ohms }} and {{ m.wire_end_to_com_tab_ohms }}, within hundredths of an ohm of the leads, which a hand-held meter's tips can add on their own: those points are joined, and no more. Each was read once.{% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

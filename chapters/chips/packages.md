@@ -47,4 +47,4 @@ You need a ruler, an eight-lead chip from the kit, and the 2N3904 from the kit.
 2. Lay the ruler along one row of leads, from the middle of the first lead to the middle of the fourth. That is three pitches. Divide the reading by three. A ruler reads to about half a millimetre, so over three pitches the answer is good to about a sixth of a millimetre per pitch. Check: the answer is within a sixth of a millimetre of {{ pk.dip8 }} ({{ pk.dip8_condition }}). The reading tells {{ pk.dip8 }} from 2 mm, but not from 2.5 mm.
 3. Put the TO-92 part on the bench with its flat face towards you and count its three legs. Check: three.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

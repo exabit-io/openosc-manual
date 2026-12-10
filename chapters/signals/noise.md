@@ -21,4 +21,4 @@ You need the oscilloscope and its probe, and the USB cable out. Nothing else is 
 
 The check: the tip joined to its own ground clip gives the smallest trace. The tip in the hand gives a larger one, with a regular ripple, because your body usually picks up the mains. The result depends on the room. If the hand trace is no larger than the other, check that channel 1 is on and that the probe is set as {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }} says, and try again.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

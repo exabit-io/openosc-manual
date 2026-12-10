@@ -36,4 +36,4 @@ Build the relaxation circuit as {{ ref("practice/relaxation", "Build it") }} say
 - **The reading is outside the band by more than those shifts.** The capacitor may be the wrong value, or a resistor may be. Read the marks against the parts list, and check the time constant with the arithmetic above.
 - **The clock stops, or the levels move.** Check the wiring against the drawing and the battery's connection, as the relaxation section's troubleshooting says.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

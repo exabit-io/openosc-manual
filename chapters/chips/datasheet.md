@@ -40,4 +40,4 @@ One figure of the LM358's sheet, on the bench. The op-amp circuit of {{ ref("pra
 
 {% if board.inside is defined %}We used the processor's data sheet once, to check our count of its leads against the crystal's place ({{ ref("chips/pins", "How the leads of a chip are counted") }}). {% endif %}We do not know which sheets belong to the small parts that carry only a short code, because a code is not always a part number.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

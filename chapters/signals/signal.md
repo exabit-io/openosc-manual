@@ -27,4 +27,4 @@ You need the instrument and one probe.
 
 The signals the instrument gives itself are the reference and the generator's waves ({{ ref("generator/background", "Keeping the output on") }}).{% if board.observed is defined %} On one ZT-706S the reference read {{ board.observed.probe_reference.frequency }}, seen once.{% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

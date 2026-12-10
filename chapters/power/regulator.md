@@ -60,4 +60,4 @@ You need the test leads, the {{ s.volts }} battery with its clip, the 78L05, the
 
 **Check.** The output with the two loads is inside {{ q.vo_all }}, which the sheet states for 1 mA to 40 mA. With no load the current is below that 1 mA, so the sheet states nothing for it: compare it with the others. The input reads lower with the heavier load, because the battery sags ({{ ref("analysis/source", "A source and its load") }}), while the output barely moves. The input less the output is the drop, and it stays above the drop-out. The heat in the regulator is the drop times the load current, plus the input times the part's own current: for the {{ s.heavy_ohms }} load about {{ s.drop_heat }} and {{ s.bias_heat }}, in all {{ s.reg_heat }}, a rise of about {{ s.reg_rise }}, worked and not measured. The {{ s.heavy_ohms }} resistor dissipates {{ s.heavy_power }}, below its quarter watt.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

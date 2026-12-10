@@ -51,4 +51,4 @@ meant. A minus sign means the red and black wires are the other way round: take 
 reading far below nine volts means a flat battery, or a clip that is not pressed onto the battery. Each of these is
 what a wrong setup looks like, so the reading checks itself.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

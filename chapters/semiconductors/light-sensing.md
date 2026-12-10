@@ -54,4 +54,4 @@ You need the kit's LED, the breadboard, two jumper wires, the two clip leads fro
 
 The meter's own input resistance is not stated by any source we have read, so a small voltage from the LED may read lower than it really is. For the infrared receiver, the reading that matters is its output, and {{ ref("practice/infrared", "Signals from a remote control") }} is where that is measured.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

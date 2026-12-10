@@ -60,4 +60,4 @@ You need the test leads, a battery of {{ oh.volts }} with its clip, a resistor o
 
 **Check.** The three voltages of step 2 add up round the loop: the battery's is the resistor's and the diode's added together, within the meter's accuracy ({{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}). The diode's voltage in step 2 is below the maker's maximum, {{ d.vf }}, at {{ d.vf_condition }} (Vishay, page {{ d.vf_page }}), because the loop's current is a little below {{ oh.current }}, which is below the current at which that maximum is stated. Compare the diode test of step 3 with the diode's voltage in step 2. A diode's voltage falls as its current falls, so if the diode test reads lower, the meter's test current is smaller than the loop's.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

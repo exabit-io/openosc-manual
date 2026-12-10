@@ -62,4 +62,4 @@ You need the kit's coil and the test leads.
 
 **Check.** The reading is small and above zero: the coil's wire. For a small coil like this the typical figure is {{ tank.coil_resistance }}; we have not measured ours. {{ says("OL") }} means the wire is open, and a reading of zero means that the tips touched each other, or that the coil is shorted.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

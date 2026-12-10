@@ -52,4 +52,4 @@ The resistor's heat, averaged over the 555's duty of {{ x.duty }}, is at most {{
 
 {% if board.inside is defined %}Our board has coils. Three are printed {{ onboard("4r7").marking }}, {{ onboard("4r7").where }}. One is printed {{ onboard("220").marking }}, {{ onboard("220").where }}, on the display side. The part printed {{ onboard("ss34").marking }} is {{ onboard("ss34").where }}. We have not traced them, so we do not know whether they form a converter.{% else %}We have not examined the inside of the ZT-703S.{% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

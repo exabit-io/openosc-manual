@@ -61,4 +61,4 @@ The check is the second way: the two readings of steps 2 and 3 agree closely, be
 
 {% if board.inside is defined %}One pair of leads, on a second meter, read {{ board.inside.measured.leads_shorted_ohms }} touched together, once. Your own leads will read differently.{% else %}We have not measured the leads of a meter for this model, so no value is printed.{% endif %} {{ ref("dmm-tools/relative", "Relative measurement") }} says what REL does to later readings.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

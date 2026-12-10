@@ -37,4 +37,4 @@ The time constant is the one number the practice circuits use to predict how a c
 
 The same arithmetic runs on every scale. With the parts of {{ ref("practice/rc-step", "A capacitor charging through a resistor") }}, τ is {{ r.tau }}, which the oscilloscope shows across a few divisions; with the parts of the slow circuit above it is {{ s.tau }}, which the meter's trend and the oscilloscope's Roll mode follow. The shape is the same, and only the time axis differs.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

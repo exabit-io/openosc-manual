@@ -50,4 +50,4 @@ The instrument runs from its own cell, printed {{ cell.marking }}. We read {{ ce
 We have not examined the inside of the ZT-703S.
 {% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

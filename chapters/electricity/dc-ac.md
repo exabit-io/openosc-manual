@@ -26,4 +26,4 @@ You need the battery and the generator. Connect channel 1's probe to the generat
 4. Check that the two views are of one wave. The peak-to-peak height is the same in both coupling views, and only the position moves. The distance the wave moved is its steady part.
 5. Check the steady part a second way. Leave the probe where it is, press {{ key("MODE") }} for the multimeter, and select DC volts with the three checks. Put the black lead on the generator's ground terminal, and the red lead on the signal terminal, as in {{ ref("practice/rc-highpass", "A steady level disappears") }}. The reading is the steady part of the sine. The meter and the probes are on one circuit here, with one common, and the meter's leads are never on a second circuit. Lift both leads and press {{ key("MODE") }} to go back to the scope.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

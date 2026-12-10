@@ -39,4 +39,4 @@ On one ZT-706S, with the probe at {{ p.probe_switch }} and the channel at {{ p.c
 
 {% if board.inside is defined %}The instrument's two input channels pass through a front end before the converter ({{ ref("inside/blocks", "What the drawing shows") }}). We have not identified an attenuator in it by any marking.{% else %}We have not examined the inside of the ZT-703S.{% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

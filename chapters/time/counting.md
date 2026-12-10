@@ -74,4 +74,4 @@ figure for its accuracy, so a difference in its last digit is not by itself a fa
 from its parts' tolerances alone, and a reading outside it is not by itself a fault: {{ ref("time/timer", "The 555 timer") }} says why a good chip can lie outside it. What the meter chip does inside stays unsaid: we say what its
 reading is, and nothing about how it is made.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

@@ -43,4 +43,4 @@ You need the test leads and the 1N4148 diode ({{ ref("bench/kit", "What to buy")
 
 The chips on the board, and the diodes and transistors beside them, are made of silicon.{% if board.inside is defined %} One part on our board, printed {{ onboard("ss34").marking }}, behaved like a diode once: with {{ board.inside.measured.ss34_diode_test_leads }}, the diode test read {{ board.inside.measured.ss34_diode_test }}, and with the leads the other way, {{ board.inside.measured.ss34_diode_test_reversed }}. We name it by its print, and what it is we have not established ({{ ref("semiconductors/diode", "The diode") }}).{% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

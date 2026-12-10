@@ -43,4 +43,4 @@ One part on our board, printed {{ onboard("ss34").marking }}, read as a diode on
 We have not examined the inside of the ZT-703S.
 {% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

@@ -55,4 +55,4 @@ The kit has no buzzer, speaker or microphone. The one sound a reader can check w
 
 The check: the tips together give the beep, so the meter's beeper works. A speaker or a microphone is not in the kit. If you have a speaker, its coil reads a small resistance on ohms; the value is not given here, because we have not measured one.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

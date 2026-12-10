@@ -31,4 +31,4 @@ You need the {{ s.r1 }} and the {{ s.r2 }} resistors of the kit, the battery and
 6. Parallel. Connect the {{ p.r1 }} and the {{ p.r2 }} side by side across the same battery. Read the voltage across each, as in steps 3 and 4. Both must read the battery's voltage. The current through each is that voltage divided by its resistance, with no wire opened.
 7. Check: the current through the {{ p.r2 }} is about one tenth of the current through the {{ p.r1 }}, which is the inverse ratio of the resistances.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

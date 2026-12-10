@@ -35,4 +35,4 @@ You need the {{ s.r1 }} and the {{ s.r2 }} resistors of the kit and the meter. D
 
 {% if board.probe is defined %}The probe's input resistance is in parallel with whatever its tip touches. The leaflet gives it as {{ board.probe.input_resistance }}, for the two positions of the switch. A circuit whose resistors are large therefore reads lower with the probe on it than without: {{ ref("practice/rectifier", "A rectifier and its smoothing capacitor") }} says that an X1 probe would load its resistor.{% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

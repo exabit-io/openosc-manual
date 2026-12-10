@@ -64,4 +64,4 @@ generator. Build it as that section says, with the generator connected last, and
 
 We have not identified an amplifier of the instrument by its part on our board.
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.

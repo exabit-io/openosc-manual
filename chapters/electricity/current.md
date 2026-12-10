@@ -37,4 +37,4 @@ Before you choose the jack, work out the largest current the loop could carry, a
 The two current jacks each have a fuse in series with them: the fuse printed {{ board.inside.fuses.ma_jack.marking }} for the mA jack, and the fuse printed {{ board.inside.fuses.a_jack.marking }} for the 10A jack. We traced which fuse serves which jack on photographs, and did not test it with a meter ({{ ref("inside/traced", "What can be followed on the photographs") }}). {{ ref("parts/fuse", "The fuse") }} says what a fuse does and how it is rated.
 {% endif +%}
 
-**Read more.** {{ book() }}
+**Read more.** {{ book() }}.
