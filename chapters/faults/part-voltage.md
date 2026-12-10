@@ -1,7 +1,6 @@
-{#! sources: board:inside (parts: the diode printed SS34, its place and its ends; measured.ss34_diode_test, which is a diode test with the cell out and not a reading of this kind); opening/live (the method, the one place); dmm-functions/across (a voltage is taken across one part, between its two ends) !#}
-{#! open: The voltage across the SS34 diode with the cell in: not measured on our instrument, so no figure is printed. The circuit the diode sits in is not established, so the reading does not yet say which state it is in. !#}
-A voltage is a difference between two points, so the leads go on the two ends of one part, and the reading is the voltage that
-part takes for itself while the circuit runs ({{ ref("dmm-functions/across", "The voltage across one part") }}). Here the part
+{#! sources: board:inside (parts: the diode printed SS34, its place and its ends; measured.ss34_diode_test_leads, the two ends by their printed words, and the diode test, which is a reading with the cell out and not of this kind); opening/live (the method, the one place); opening/live-ground (where the black lead goes); dmm-functions/across (a voltage is taken across one part, between its two ends) !#}
+{#! open: Nobody has made this reading on our board: the voltage across the SS34 diode with the cell in, by two readings to ground, as this section sets out. No figure is printed, and the circuit the diode sits in is not established, so the reading does not yet say which state the diode is in. !#}
+A voltage is a difference between two points, and the voltage across one part is the difference between its two ends. The part here
 is the diode printed **SS34**, above and to the left of the part printed 4086B
 ({{ ref("mods/charger", "A charger that stops at 4.2 V") }}). It has a flat body with a stripe at one end.
 
@@ -14,12 +13,26 @@ with {{ board.inside.measured.ss34_diode_test_leads }}, and {{ board.inside.meas
 That is a diode test, with the meter's own small current and the cell out. It is not the reading this section asks for, and it is
 not a value to compare with it.
 
-### Set-up for this reading
+### Two readings to the same ground
 
-The black lead is the exception here. {{ ref("opening/live-ground", "Where the black lead goes") }} puts the black lead on the board's
-ground and keeps it there. This reading is across one part, so the black lead goes on the part's end instead. That is in order: the board
-runs only on its cell, with the USB cable out and nothing in its jacks ({{ ref("opening/live", "Measure on the open board while it runs") }},
-rules 1 and 2), so the meter reads the difference between its two leads wherever its common sits.
+No lead goes on the diode. The black lead stays where {{ ref("opening/live-ground", "Where the black lead goes") }} puts it, on the board's
+ground. The voltage across the diode comes from two readings, each taken from the sleeved tip to that same ground: first on the end nearer
+the oscilloscope sockets, then on the end with the printed lines across it. The voltage across the diode is the first reading less the second.
+
+Why it is done this way: on a breadboard both leads go on the part ({{ ref("dmm-functions/across", "The voltage across one part") }}); on a
+crowded board, with one lead fixed and one hand free, two readings to the same ground give the same figure.
+
+1. Switch off, take out the USB cable, take the cell out, and open the back as {{ ref("opening/back", "Open the back, and close it again") }} says.
+2. Clip the black lead on the ground point that {{ ref("opening/live-ground", "Where the black lead goes") }} gives, before the cell goes in,
+   and leave it there. Its first choice is the generator's ground terminal, outside the case, away from the cell. Its second is the edge of
+   the metal shield on the battery side, which lies by the cell holder: with the clip there, the caution below applies. Set the second
+   instrument to DC volts with the red lead in the VΩHz jack, and check its three things, before the cell goes in.
+3. Put the cell in last, switch on, and check the three things once more, as the method says. With the sleeved red tip, touch the end
+   nearer the oscilloscope sockets and read the voltage: that is the first reading. The other hand works the instrument's switch
+   while the tip hand stays still.
+4. Lift the tip, touch the end with the printed lines across it, and read again: that is the second reading. Keep the instrument in the same
+   state for both readings: the same function and range, and the cell in throughout.
+5. Then take the cell out, lift the tip and unclip the lead, as the method says.
 
 :::: {.callout .safety}
 A metal bridge across the two ends of the cell shorts it, and a lithium cell that is shorted can heat and catch fire. The black lead's
@@ -27,27 +40,22 @@ clip and any bare metal on it can make that bridge if they touch the cell, its h
 That is why the cell goes in last.
 :::
 
-The particular steps, in order. The rest of the sequence, with the back open, is in {{ ref("opening/live", "Measure on the open board while it runs") }}.
-
-1. Clip the black lead on the end with the printed lines across it, the stripe end, with a crocodile clip, before the cell goes in.
-2. Route the black lead as the caution above says, and leave it there.
-3. With the cell in, touch the red lead, as the sleeved tip, to the other end of the diode, the one without the printed lines, and
-   read the voltage. The other hand works the instrument's switch while the tip hand stays still.
-4. Then take the cell out, lift the tip and unclip the lead, as the method says.
-
 ### What the reading shows
 
-A forward-conducting diode reads a small positive figure. In our diode test the red lead was on the end nearer the oscilloscope
-sockets, and the reading was positive. A negative figure means the diode is reverse-biased in its circuit, or the leads are the other
-way round. A positive figure alone does not show conduction. We have not established the states this diode can be in, and we have not
-measured this voltage with the cell in, so we print no figure for it.
+Nobody has yet made this reading on our board, with the cell in, so we print no figure for it. The diode test above is a different reading,
+made with the cell out, and it is not a value to compare with this one.
+
+A forward-conducting diode, with the end nearer the oscilloscope sockets at the higher voltage, gives a small positive difference. A negative
+difference means the diode is reverse-biased in its circuit, or the two readings were taken the other way round. A positive difference does not
+by itself show conduction. We have not established the states this diode can be in.
 
 ### The checks
 
-- **The good instrument.** Read the same two ends on the good instrument, set up the same way, one instrument after the other, with the
-  first one's leads off and the cell out between. Two readings that match mean the set-up agrees. A difference is a reason to read again,
-  set up the same way, before the diode is suspected.
-- **The meter.** Swap the clip and the tip (cell out first, as the method says) and read again. The figure should change sign and keep
-  about the same size. If the size changes, first check that both leads are on the diode's two ends, then that the cell went back in as before.
+- **The good instrument.** Read the same two ends, with the same two readings to ground, on the good instrument, set up the same way, one
+  instrument after the other, with the first one's leads off and the cell out between. Two readings that match mean the set-up agrees. A
+  difference is a reason to read again, set up the same way, before the diode is suspected.
+- **The order.** Read the two ends again in the other order, with the set-up unchanged. The figure should keep its size and change its sign,
+  because the first and second readings have swapped places. If the size changes, read again, and check that the clip is on the ground point
+  and the tip is on the end the step names.
 - **The supply.** If the figure is larger than the cell's own (read under {{ menu("Display", "Battery") }}, set to volts), check the
   set-up first. We have not established what feeds this diode, so a large figure is not on its own a fault.
