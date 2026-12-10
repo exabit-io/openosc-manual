@@ -123,6 +123,7 @@ examples:
   # power/rails and power/regulator: an LED loop on a 5 V supply (the Arduino board's 5V pin, nominal).
   led-5v:          {kind: led_loop, parts: {D: led-red, R: r-220}, volts: 5.0}
   ds-mc78l05a:     {kind: datasheet, datasheet: mc78l05a}
+  ds-lm2596:       {kind: datasheet, datasheet: lm2596}
   ds-ua78l:        {kind: datasheet, datasheet: ua78l}
   # switching/transistor-switch: the coil switched by the 2N7000 from the 555 of practice/timer-astable (its timing
   # parts A, B, C). rds_on: ds-2n7000 at 10 V on the gate, at most; vf: ds-1n5817 vf_01 at 0.1 A, at most; rating:
