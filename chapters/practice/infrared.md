@@ -65,11 +65,11 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}. Each whole frame starts with a leader: a low burst
    of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. These leader and repeat times are NEC's. A short repeat has a shorter space. A remote that sends the whole frame again keeps the ordinary leader. Each bit starts with a burst of about
    {{ c.bit_low }}. Use two cursors on the leader, as in {{ ref("scope-measure/cursors", "Cursors") }}, to read it. Check:
-   the leader you measure is close to {{ c.leader_low }} low and {{ c.leader_high }} high. The leader is in the figure below.
+   the leader you measure is close to {{ c.leader_low }} low and {{ c.leader_high }} high. The leader is in the first figure below.
 4. Decode the frame. Open the decoder, set the protocol to {{ says("IR remote") }}, and set the channel to channel 1. The same
    setting also reads RC-5 and RC-6 frames, and an RC-5 or mode-0 RC-6 row shows its own address and command: see
    {{ ref("scope-decode/what-decoding", "Open the decoder") }} and {{ ref("scope-decode/others", "The other decoders") }}.
-   Each whole frame row shows the address and the command, in hexadecimal. The rows of one held key are in the figure below. A short repeat shows as a row marked
+   Each whole frame row shows the address and the command, in hexadecimal. The rows of one held key are in the second figure below. A short repeat shows as a row marked
    repeat, with no bytes. A remote that sends the whole code again shows another whole frame, with the same address
    and command.
 5. Save the picture with the decoded rows as a screenshot: {{ ref("files/screenshots", "Screenshots") }}.

@@ -61,10 +61,10 @@ guide, and check them against your own parts.
    the low level, and the top is the high level. Do not assume the low level is zero volts. Read both with
    {{ ref("scope-measure/readouts", "Automatic measurements") }}.
    {% if board.id == "zt703s" %}Check: the high level is above the low one, and the same in every period.{% else %}Check: the gap between
-   the two levels is near the amplitude you set in step 1. That amplitude is nominal ({{ ref("generator/level-module", "Output level") }}): a measured unit read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at a setting of {{ board.observed.generator_sine.setting }}. Use the levels you read.{% endif %}
+   the two levels is near the amplitude you set in step 1. That amplitude is nominal ({{ ref("generator/level-module", "Output level") }}): a measured unit read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at a setting of a sine of {{ board.observed.generator_sine.setting }}. Use the levels you read.{% endif %}
 3. Set the duty to a value in the middle of its range, using the steps in
    {{ ref("generator/waveforms", "Waveform and frequency") }}.
-4. The capacitor settles quickly to its steady level, so there is no rise to see. The climb is in the figure below. Set up the trigger first:
+4. The capacitor settles quickly to its steady level, so there is no rise to see. The climb is in the first figure below. Set up the trigger first:
    channel 2, a rising edge at a level below the steady value, as in
    {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Single") }}. Set the time per
    division so that the climb, which takes about {{ c.five_tau }}, fits across the screen. Then empty C1. Follow the
@@ -96,7 +96,7 @@ guide, and check them against your own parts.
    division, as in {{ ref("scope-controls/vertical", "Vertical") }}: fewer volts per division makes the wobble
    look bigger. The wobble comes once every {{ c.period_pwm }}. At half duty it is about {{ c.ripple }} of the
    difference between the high and low levels. Measure it with the cursors, as in
-   {{ ref("scope-measure/cursors", "Cursors") }}, and compare it with that figure. The wobble is in the figure below.
+   {{ ref("scope-measure/cursors", "Cursors") }}, and compare it with that figure. The wobble is in the second figure below.
 7. Take the spectrum of channel 2 at its steady level, as in
    {{ ref("scope-measure/math-fft", "MATH and FFT") }}. The peak sits at {{ c.pwm_hz }}, the frequency of the
    wobble.

@@ -39,7 +39,7 @@ the speed. The sketch sends the word {{ u.uart_text }}, and two line-ending char
 {{ bom("serial-uart") }}
 
 **Build it.** With the board unplugged from the computer and from the power bank, plug the channel 1 probe tip onto
-the TX pin. The drawing calls it D1, and the board may print it TX1 or TXD. Clip its ground clip to the GND pin.
+the TX pin. The drawing calls it D1, and the board may print it TX1. Clip its ground clip to the GND pin.
 Check both against the drawing, then connect the USB power bank to the board with its cable.
 
 **Measure it.**

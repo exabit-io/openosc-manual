@@ -1,4 +1,4 @@
-{#! sources: circuits/circuits.yml (glitch); tools/circuits.py (glitch facts, read from circuits/sketches/glitch/glitch.ino); book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; this manual: scope-first/run-stop, scope-controls/horizontal, scope-controls/vertical, scope-controls/zoom-pan, scope-trigger/modes, scope-trigger/pretrigger, scope-trigger/advanced, files/captures, safety/usb-not-isolated !#}
+{#! sources: circuits/circuits.yml (glitch); tools/circuits.py (glitch facts, read from circuits/sketches/glitch/glitch.ino); course/examples.yml and course/datasheets.yml (the pin labels of the Arduino Uno R3 sheet, page 10); book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; this manual: scope-first/run-stop, scope-controls/horizontal, scope-controls/vertical, scope-controls/zoom-pan, scope-trigger/modes, scope-trigger/pretrigger, scope-trigger/advanced, files/captures, safety/usb-not-isolated !#}
 {% set c = circuits["glitch"].facts %}
 {% set b = ex("ds-uno-r3") %}
 Most pulses are the same. Now and then one is wrong: too short, or lower than a full pulse. This board makes
@@ -41,7 +41,7 @@ its battery, with its USB cable out, for every measurement here.
 2. Find the runt. Set the trigger to the runt type, as in {{ ref("scope-trigger/advanced", "Runt") }}: polarity
    positive, {{ says("Low level") }} at {{ c.runt_low }}, {{ says("High level") }} at {{ c.runt_high }}, and time
    {{ says("Any") }}. The runt crosses the low level but not the high one, so the trigger fires on it. Check: the runt is
-   caught, and a full pulse, which crosses both levels, is not. The two are in the figure below.
+   caught, and a full pulse, which crosses both levels, is not. The two are in the first figure below.
 3. Choose {{ says("Normal") }} mode, as in {{ ref("scope-trigger/modes", "The trigger modes") }}, so that the
    picture only changes when a fault happens. Faults are rare: the pattern repeats every {{ c.fault_every }},
    and inside it one pulse is a runt and one is short.
@@ -49,7 +49,7 @@ its battery, with its USB cable out, for every measurement here.
 5. Find the short pulse. Set the trigger to pulse width, as in
    {{ ref("scope-trigger/advanced", "Pulse width") }}: polarity positive, the level at {{ c.runt_high }}, time
    {{ says("Less than") }}, and the upper limit at {{ c.width_limit }}. A pulse of {{ c.short }} is caught, and a
-   normal one of {{ c.width }} is not. The short pulse is in the figure below.
+   normal one of {{ c.width }} is not. The short pulse is in the second figure below.
 6. To look at one fault in a long record, stop the picture, as in
    {{ ref("scope-first/run-stop", "Stop and start") }}, and open Zoom & Pan, as in
    {{ ref("scope-controls/zoom-pan", "Open Zoom & Pan") }}.

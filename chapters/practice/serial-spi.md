@@ -29,7 +29,7 @@ with its USB cable out, for every measurement here. See {{ ref("safety/usb-not-i
 {{ bom("serial-spi") }}
 
 **Build it.** No parts. With the board unplugged from the computer and from the power bank, plug the channel 1 probe
-tip onto the data pin, {{ b.pin_mosi }} on an Uno and {{ n.pin_d11 }} on a Nano, and the channel 2 probe tip onto the clock pin, {{ b.pin_sck }} on an Uno and {{ n.pin_d13 }} on a Nano. Both are the same rows of the digital header on page {{ b.pin_mosi_page }} of the Arduino sheets: row 12 for the data pin and row 14 for the clock pin, on either board. Clip both ground clips to the GND pin. Check all of them against the drawing, then connect the USB power bank to the board with its cable.
+tip onto the data pin, {{ b.pin_mosi }} on an Uno and {{ n.pin_d11 }} on a Nano, and the channel 2 probe tip onto the clock pin, {{ b.pin_sck }} on an Uno and {{ n.pin_d13 }} on a Nano. Both are the same pins of the digital header on page {{ b.pin_mosi_page }} of the Arduino sheets, on either board. Clip both ground clips to the GND pin. Check all of them against the drawing, then connect the USB power bank to the board with its cable.
 
 **Measure it.**
 
