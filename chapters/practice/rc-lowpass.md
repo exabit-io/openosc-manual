@@ -1,5 +1,7 @@
-{#! sources: circuits/circuits.yml (rc-lowpass); tools/circuits.py (rc_facts); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: scope-bode/run, scope-bode/what-for, scope-measure/cursors, scope-measure/readouts, scope-measure/xy-reference, scope-measure/math-fft, generator/waveforms, scope-first/auto-setup, scope-controls/vertical !#}
+{#! sources: circuits/circuits.yml (rc-lowpass); tools/circuits.py (rc_facts); course/examples.yml (tol-10k: the kit's resistors' tolerance; tol-104: the ceramic capacitor's band); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: scope-bode/run, scope-bode/what-for, scope-measure/cursors, scope-measure/readouts, scope-measure/xy-reference, scope-measure/math-fft, generator/waveforms, scope-first/auto-setup, scope-controls/vertical !#}
 {% set c = circuits["rc-lowpass"].facts %}
+{% set tr = ex("tol-10k") %}
+{% set tc = ex("tol-104") %}
 A filter lets some frequencies through and holds others back. This one is the simplest there is: one
 resistor and one capacitor. Slow signals pass almost unchanged. Fast signals come out smaller, and
 later.
@@ -32,7 +34,7 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 ### Measure it at three frequencies
 
 Look at channel 1 first, before you compare anything: it shows what the generator really gives. Its
-level depends on the generator's settings.
+level depends on the generator's settings.{% if board.observed is defined and board.observed.generator_sine is defined %} One ZT-706S set to a sine of {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on another instrument; the amplitude on the screen is the module's nominal figure ({{ ref("generator/level-module", "Output level") }}), so use channel 1's own reading below.{% endif %}
 
 The cutoff frequency of these two parts is 1 ÷ (2π × R × C), which is {{ c.cutoff }}.
 
@@ -55,8 +57,8 @@ The cutoff frequency of these two parts is 1 ÷ (2π × R × C), which is {{ c.c
 | {{ c.cutoff }} | {{ c.share_cutoff }} | Channel 2 is lower, and it lags by {{ c.lag_cutoff }}. |
 | {{ c.ten_times }} | {{ c.share_ten_times }} | Channel 2 is much lower. |
 
-Your numbers will differ a little. A resistor of this kind is within a hundredth of its value, but a
-ceramic capacitor can be a fifth away from the value printed on it, and the cutoff moves with it.
+Your numbers will differ a little. A resistor of this kind is within {{ tr.tolerance }} of its value, but a
+ceramic capacitor can be {{ tc.tolerance }} away from the value printed on it, and the cutoff moves with it.
 
 ### Measure it in one sweep
 
@@ -78,6 +80,9 @@ draws the whole curve.
    two signals rise and fall almost together.
 3. Set the generator to {{ c.cutoff }}. The line opens into an ellipse: the two signals no longer rise and fall
    together. The ellipse does not show which one is late. The Y-T view does: channel 2.
+
+{{ figure("rc-lowpass-xy", "Expected XY traces, channel 1 across and channel 2 up: a slanted line at a tenth of the cutoff, and an open ellipse at the cutoff. Drawn, not captured.") }}
+
 4. Switch back to the {{ says("Y-T") }} view.
 
 ### A square wave through the filter
@@ -87,6 +92,8 @@ draws the whole curve.
    high frequencies, and the filter holds those back.
 3. Show the spectrum of channel 1, then of channel 2, as in {{ ref("scope-measure/math-fft", "MATH and FFT") }}.
    The lines of channel 2 above {{ c.cutoff }} are smaller than the same lines of channel 1.
+
+{{ figure("rc-lowpass-square", "Expected traces of a square wave through the filter: channel 1 with sharp corners, channel 2 with rounded ones. Drawn, not captured.") }}
 
 ### When it goes wrong
 

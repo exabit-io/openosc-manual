@@ -49,7 +49,7 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
    {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}. Turn the knob slowly from one end to the other,
    pausing for a few seconds at each end so that the meter takes several readings there. The minimum and the maximum
    should match the two ends.
-2. For a smooth needle instead of digits, use the analog dial, as in {{ ref("dmm-tools/analog", "The analog dial") }}.
+2. For a smooth needle instead of digits, use the analog dial, as in {{ ref("dmm-tools/analog", "The analog dial") }}: a red needle on the scale of the range the meter is on.
 3. Lift the meter leads from the circuit, then press {{ key("MODE") }} to leave the multimeter for the oscilloscope. Disconnect
    the battery. Clip the channel 1 probe to the middle leg, and its ground clip to the bottom row, the row the battery's black
    wire goes to. Then connect the battery last, as in {{ ref("practice/building#supply", "How to build a circuit") }}. Set channel 1
@@ -60,6 +60,8 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
    trigger mode {{ says("Auto") }} with the {{ says("Edge") }} type, and the oscilloscope running: the top line reads
    {{ says("ROLL") }} once the picture scrolls, not {{ says("STOP") }}. Turning the knob slowly draws a trace that rises and
    falls across the screen, like a chart.
+
+{{ figure("pot-roll-trace", "An expected trace in Roll mode: the knob turned slowly from one end of its travel to the other and back, with the top and the bottom readings marked. Drawn, not captured.") }}
 
 | What | Worked out from the parts |
 | --- | --- |
