@@ -389,4 +389,12 @@ datasheets:
     figures:
       fuse: {text: "F1, MFFSMF050, no rating printed", page: 1, condition: "a resettable fuse on the mini-USB socket's VBUS, before VUSB"}
       diode: {text: "D1, SS1P3L", page: 1, condition: "a diode from VUSB to the board's 5 V rail, under the label +5V AUTO SELECTOR"}
+  panasonic_alkaline:
+    document: "Panasonic Industry Europe GmbH, Panasonic Alkaline Batteries for Professionals Handbook (2019)"
+    url: https://mediap.industry.panasonic.eu/assets/download-files/import/Panasonic-Alkaline-Batteries-for-Professionals-Handbook.pdf
+    figures:
+      block_cells: {text: "six cylindrical cells in series, spot-welded together", page: 12, condition: "the maker's sentence: Some batteries, like the 9V Alkaline battery, are designed with six cylindrical batteries in series and are spot-welded together to ensure reliable performance during discharge"}
+      z_lr6: {text: "105 mΩ", page: 18, condition: "average impedance at 1 kHz, fresh, LR6AD (AA)"}
+      z_lr03: {text: "180 mΩ", page: 15, condition: "average impedance at 1 kHz, fresh, LR03AD (AAA)"}
+      z_6lr61: {text: "2.3 Ω", page: 27, condition: "average impedance at 1 kHz, fresh, 6LR61AD (9 V)"}
 

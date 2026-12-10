@@ -1,5 +1,5 @@
-{#! sources: circuits/parts.yml (bt-9v, a-nano, hook-leads, cellholders); the owner's notes of 2026-12-10 (the AA and AAA holders with wire leads, joined in series); course/examples.yml (aa-short-150m, aa-short-300m from datasheet:Energizer E91, Form E91NA0323, p1, and Energizer's bulletin "Battery Internal Resistance" v1.1.0 for its condition; six-aa-short-900m, six-aa-short-1800m); datasheet:Energizer 522, Form 522GL1019 (no internal resistance or short-circuit figure); course/datasheets.yml uno_r3_usb (Arduino A000066 schematic, UNO-TH_Rev3e) and nano_usb (Arduino A000005 schematic, NanoV3.3); DECISIONS.md P2, R7, R22; this manual: practice/building, dmm-first/battery, safety/usb-not-isolated, generator/background !#}
-{% set a1 = ex("aa-short-150m") %}{% set a2 = ex("aa-short-300m") %}{% set s1 = ex("six-aa-short-900m") %}{% set s2 = ex("six-aa-short-1800m") %}
+{#! sources: circuits/parts.yml (bt-9v, a-nano, hook-leads, cellholders); the owner's notes of 2026-12-10 (the AA and AAA holders with wire leads, joined in series); course/datasheets.yml panasonic_alkaline (Panasonic's Alkaline Batteries for Professionals Handbook, 2019: the 1 kHz impedances on pp. 15, 18, 27 and the 9 V battery's six cells on p. 12) and course/examples.yml six-aa-z, six-aaa-z, block-z; Energizer's bulletin "Battery Internal Resistance" v1.1.0 (the 1 kHz impedance is less than the total effective resistance); datasheet:Energizer 522, Form 522GL1019 (no resistance figure, so Panasonic's figures are used for all three); course/datasheets.yml uno_r3_usb (Arduino A000066 schematic, UNO-TH_Rev3e) and nano_usb (Arduino A000005 schematic, NanoV3.3); DECISIONS.md P2, R7, R22; this manual: practice/building, dmm-first/battery, safety/usb-not-isolated, generator/background !#}
+{% set z = ex("ds-panasonic-alkaline") %}{% set za = ex("six-aa-z") %}{% set zb = ex("six-aaa-z") %}{% set zk = ex("block-z") %}
 {% set u = ex("ds-uno-r3-usb") %}{% set n = ex("ds-nano-usb") %}
 A circuit needs a source of power, and every circuit in this manual uses one of three: a 9 V battery, a USB power bank
 for the small computer board, or the instrument's own generator. None needs mains, and nothing from a wall socket
@@ -26,14 +26,15 @@ before you build, as in {{ ref("dmm-first/battery", "Measure a battery") }}, and
 strangely: a flat battery is the most common fault of all.
 
 What a short can draw from the supply is why two rules come first: look for a short before the supply goes on, and
-connect it last ({{ ref("bench/safe", "Stay safe while you build") }}). Energizer's sheet for its AA cell gives a
-nominal internal resistance of {{ a1.ohms }} to {{ a2.ohms }} for a fresh cell (E91, page 1); Energizer's own bulletin
-takes that figure with a short pulse and calls it "a general guideline and not a precise value". Six such cells in
-series are {{ s1.volts }} behind {{ s1.ohms }} to {{ s2.ohms }}, so a dead short across the chain could draw something
-like {{ s2.current }} to {{ s1.current }} and turn {{ s2.power }} to {{ s1.power }} into heat in the wires and the cells.
-Take those as an order of size: a dead short loads the cells far harder than the pulse the figure was taken with.
-Energizer's sheet for its 9 V block gives no such figure, so we do not compare the two. The rules are the same for
-both.
+connect it last ({{ ref("bench/safe", "Stay safe while you build") }}). One maker, Panasonic, gives the same figure for
+all three forms in its handbook for alkaline batteries: the impedance of a fresh cell or battery measured at 1 kHz,
+{{ z.z_lr6 }} for an AA cell (page {{ z.z_lr6_page }}), {{ z.z_lr03 }} for an AAA cell (page {{ z.z_lr03_page }}) and
+{{ z.z_6lr61 }} for a 9 V block (page {{ z.z_6lr61_page }}). Worked from those, six AA cells could put up to about
+{{ za.current }} into a dead short, six AAA cells up to about {{ zb.current }}, and a block up to about {{ zk.current }}.
+They are upper bounds: an impedance measured at 1 kHz is lower than the resistance a dead short meets, so the real
+currents are smaller. By that maker's figures the six cells can put more into a slip than the block can, so the two
+rules weigh more with them; the rules are the same for both. A 9 V block itself holds {{ z.block_cells }}, as the
+same handbook says (page {{ z.block_cells_page }}).
 
 ### The USB power bank
 
