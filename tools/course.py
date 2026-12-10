@@ -699,7 +699,153 @@ def duty(v, entry):
     period = entry["top"] + 1
     return {"duty": percent(entry["compare"] / period), "counts": f"{period:g}", "compare": f"{entry['compare']:g}"}
 
-KINDS = {"firmware": firmware, "meter_step": meter_step, "duty": duty, "ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
+
+def sketch_byte(v, entry):
+    """numbers/binary: one byte a sketch sends, the byte at `index` of its text constant (circuits.constant): its character,
+    its decimal and hex, its bits most significant first as a number is written, and the same bits as they leave the
+    board, least significant first (a UART sends each byte that way)."""
+    from circuits import constant
+    text = constant(entry["sketch"], entry["name"]).strip('"')
+    byte = text.encode("ascii")[int(entry.get("index", 0))]
+    bits = format(byte, "08b")
+    sent = bits[::-1]
+    return {"char": chr(byte), "dec": f"{byte}", "hex": f"{byte:02X}", "bits": f"{bits[:4]} {bits[4:]}",
+            "sent": f"{sent[:4]} {sent[4:]}", "reversed": f"{int(sent, 2):02X}"}
+
+
+def bit_time(v, entry):
+    """numbers/buses and numbers/binary: the time of one bit at a rate, and of a ten-bit byte (a start bit, eight data bits
+    and a stop bit). The rate is a sketch's constant (circuits.number), the board's real rate (`real`: the Uno's UART
+    divider as serial_uart_facts works it), or a firmware number ({fw: ...} arrives here as a number)."""
+    import circuits
+    if entry.get("real"):
+        rate = float(circuits.serial_uart_facts(None)["uart_real"])
+    else:
+        rate = entry["rate"]
+        if isinstance(rate, dict):
+            rate = circuits.number(rate["sketch"], rate["name"])
+    rate = float(rate)
+    bit = 1.0 / rate
+    from circuits import _firmware_time_bases  # the scope's settings: the smallest that holds the frame in ten divisions
+    fit = min(base for base in _firmware_time_bases() if base >= bit * (1 - 1e-9))
+    out = {"rate": f"{rate:g}", "bit": eng(bit, "s", 3), "four": eng(4 * bit, "s", 3), "byte": eng(10 * bit, "s", 3),
+           "fit": eng(fit, "s", 3), "pixel": eng(fit * entry["columns"] / entry["plot"], "s", 2)}  # one pixel: the plot over the divisions
+    if entry.get("real"):  # how far the board's real rate is above the sketch's rate
+        out["fast"] = percent(rate / circuits.number("serial_uart", "BAUD") - 1)
+    return out
+
+
+def sketch_number(v, entry):
+    """numbers/program: an integer constant a sketch sets (circuits.constant), in decimal, in hexadecimal bytes, and in
+    bits as the program holds it in `bits` places (a 16-bit number is written as two bytes, the high one first)."""
+    from circuits import constant
+    value = int(str(constant(entry["sketch"], entry["name"])).rstrip("UuLl"))
+    width = int(entry.get("bits", 16))
+    bits, hexes = format(value, f"0{width}b"), format(value, f"0{width // 4}X")
+    return {"dec": f"{value}", "hex": " ".join(hexes[i:i + 2] for i in range(0, len(hexes), 2)),
+            "bits": " ".join(bits[i:i + 8] for i in range(0, width, 8))}
+
+
+def sketch_period(v, entry):
+    """numbers/program: the period of the square wave a loop makes when its wait at each level is a sketch's constant (in
+    microseconds), and the period once that constant is `to` (the same unit). Two waits make a period, so the period moves by
+    twice the change; the loop's own time is in neither."""
+    from circuits import constant
+    half = int(str(constant(entry["sketch"], entry["name"])).rstrip("UuLl"))
+    period, after = 2 * half * 1e-6, 2 * int(entry["to"]) * 1e-6
+    from circuits import _firmware_time_bases  # the scope's own settings, as timebases.hpp gives them
+    division = max(base for base in _firmware_time_bases() if base <= period / 4 * (1 + 1e-9))  # four divisions a period
+    return {"half": eng(half * 1e-6, "s", 3), "period": eng(period, "s", 3), "freq": eng(1 / period, "Hz", 3),
+            "to": eng(int(entry["to"]) * 1e-6, "s", 3), "after": eng(after, "s", 3), "moved": eng(after - period, "s", 3),
+            "division": eng(division, "s", 3), "pixel": eng(division * entry["columns"] / entry["plot"], "s", 2),
+            "to_us": f"{int(entry['to'])}"}  # one pixel: the plot over the divisions
+
+
+def module_steps(v, entry):
+    """between/to-voltage, the ZT-706S: the module's frame for a sine at `hz`, the way ModuleWave::timing picks it
+    (src/generator/module_wave.cpp): over the counts from least to most, the divisor just below or above clock / (hz x
+    count); the least error in hertz first, then a sine's count on its peaks (a multiple of four), then more points. The
+    clock is the factory's constant: nominal, as the file says. The steps per period are the count. The point limits
+    are ModuleArbitraryLimits' (waveform.hpp: MinimumPoints 20, MaximumPoints 255; gen_module_points_least and most), which
+    the static_assert at module_wave.hpp:70 ties to ModuleWave's own."""
+    from fractions import Fraction
+    from circuits import _firmware_time_bases
+    clock, least, most, hz = int(entry["clock"]), int(entry["least"]), int(entry["most"]), float(entry["hz"])
+    millihertz = round(hz * 1000)
+    best = None
+    for count in range(least, most + 1):
+        floor = clock * 1000 // (millihertz * count)
+        for divisor in (floor, floor + 1):
+            if divisor < 1:
+                continue
+            error = abs(Fraction(clock, count * divisor) - Fraction(millihertz, 1000))
+            key = (error, 0 if count % 4 == 0 else 1, -count)
+            if best is None or key < best[0]:
+                best = (key, count, divisor)
+    _, count, divisor = best
+    step = divisor / clock
+    fit = min(base for base in _firmware_time_bases() if base >= step * (1 - 1e-9))
+    return {"points": f"{count}", "divisor": f"{divisor}", "step": eng(step, "s", 3), "fit": eng(fit, "s", 3),
+            "actual": eng(float(Fraction(clock, count * divisor)), "Hz", 6), "period": eng(1 / hz, "s", 3),
+            "hz": eng(hz, "Hz", 3), "share": percent(math.sin(2 * math.pi / count) / 2),
+            "pixel": eng(fit * entry["columns"] / entry["plot"], "s", 2),
+            "period_fit": eng(min(base for base in _firmware_time_bases() if base >= (1 / hz) / 10 * (1 - 1e-9)), "s", 3)}
+
+
+def dac_points(v, entry):
+    """between/to-voltage, the ZT-703S: the count of points a period holds at `hz`, the one dacPoints picks
+    (src/generator/waveform.cpp). The fastest update at the clock is the clock over minimumDivider (waveform.hpp): 32
+    ticks on the 200 MHz run mode (slow_ticks), else the ceiling of the clock over the update ceiling (top), at least
+    least_ticks. The count from the rate over the frequency is at most `most` (even for a triangle); from there down, the
+    first count whose divider is a whole number of ticks with no error is taken, else the one of least error; the divider
+    stays between the minimum and 65536. The point limits are DacCapabilities' MinimumPoints (least) and MaximumPoints
+    (most).
+
+    The firmware chooses only this count. TimerPlan::calculate then sets the timer from frequency x count, so the divider
+    and the rate printed here are the firmware's only where the chosen count's error is zero, as it is at 10 kHz on both
+    run modes. Anywhere else the build stops, naming the frequency, rather than print a rate the firmware may not use."""
+    from circuits import _firmware_time_bases
+    clock, hz, ref = float(entry["clock"]), float(entry["hz"]), float(entry["run_mode0"])
+    slow, least_ticks, top = int(entry["slow_ticks"]), int(entry["least_ticks"]), float(entry["top"])
+    least, most = int(entry["least"]), int(entry["most"])
+    triangle = entry.get("shape") == "triangle"
+    minimum = slow if clock == ref else max(-(-int(clock) // int(top)), least_ticks)
+    rate = clock / minimum
+    upper = most if hz <= rate / most else int(rate / hz)
+    if triangle:
+        upper &= ~1
+    if upper < least:
+        raise SystemExit(f"course: dac_points: no count of {least} or more points at {hz:g} Hz")
+    selected = upper
+    if clock / (hz * upper) <= 65536:
+        best = float("inf")
+        for count in range(upper, least - 1, -1):
+            if triangle and count & 1:
+                continue
+            divider = int(math.floor(clock / (hz * count) + 0.5))  # lround: halves go up
+            if divider < minimum or divider > 65536:
+                continue
+            error = abs(clock / (divider * count) - hz)
+            if error >= best:
+                continue
+            best, selected = error, count
+            if error == 0:
+                break
+    divider = int(math.floor(clock / (hz * selected) + 0.5))
+    error = abs(clock / (divider * selected) - hz)
+    if divider < minimum or divider > 65536 or error != 0:
+        raise SystemExit(f"course: dac_points: at {hz:g} Hz the count {selected} has an error of {error:g} Hz "
+                         f"(divider {divider}); its rate is not exact, so no rate is printed for this frequency")
+    step = divider / clock
+    fit = min(base for base in _firmware_time_bases() if base >= step * (1 - 1e-9))
+    return {"steps": f"{selected}", "divider": f"{divider}", "rate": eng(clock / divider, "S/s", 3),
+            "step": eng(step, "s", 3), "fit": eng(fit, "s", 3), "ceiling": eng(clock / minimum, "S/s", 3),
+            "minimum": f"{minimum}", "period": eng(1 / hz, "s", 3),
+            "hz": eng(hz, "Hz", 3), "share": percent(math.sin(2 * math.pi / selected) / 2),
+            "pixel": eng(fit * entry["columns"] / entry["plot"], "s", 2),
+            "period_fit": eng(min(base for base in _firmware_time_bases() if base >= (1 / hz) / 10 * (1 - 1e-9)), "s", 3)}
+
+KINDS = {"module_steps": module_steps, "dac_points": dac_points, "sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
