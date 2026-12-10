@@ -84,9 +84,9 @@ Build it as that section says, and read its output on channel 1.
    explains. The duty is the share of each period that the output spends high.
 2. Check the frequency against the spread of the parts. The parts' tolerances alone put the frequency between
    {{ s.f_low }} and {{ s.f_high }}, and the duty between {{ s.duty_low }} and {{ s.duty_high }}. The sheet's level ranges can
-   move the frequency further than that: the threshold is {{ n.thres_5v_range }} at a 5 V supply (page
-   {{ n.thres_5v_range_page }}) and {{ n.thres_15v_range }} at 15 V (page {{ n.thres_15v_range_page }}), and the trigger is
-   {{ n.trig_5v_range }} at 5 V (page {{ n.trig_5v_range_page }}). Our supply is {{ a.supply }}, from the battery,
+   move the frequency further than that: the threshold is {{ n.thres_5v_range }} at a 5 V supply
+   (page {{ n.thres_5v_range_page }}) and {{ n.thres_15v_range }} at 15 V (page {{ n.thres_15v_range_page }}), and the
+   trigger is {{ n.trig_5v_range }} at 5 V (page {{ n.trig_5v_range_page }}). Our supply is {{ a.supply }}, from the battery,
    which is not one of those. If the reading lies outside the parts' spread, the level ranges can account for it.
 3. Put channel 2 on the capacitor, with the probe at X10 and the channel's probe row at 10:1, as
    {{ ref("switching/transistor-switch", "Switching a coil") }} step 5 does, and its ground clip on the common point. At X10
