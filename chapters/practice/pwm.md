@@ -82,12 +82,17 @@ guide, and check them against your own parts.
    {{ ref("dmm-first/battery#check", "Measure a battery") }} before the leads touch anything: the top left reads {{ says("DC") }}, the unit
    is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. Connect the black lead to the ground row first, then the red lead to the middle row. Wait
    {{ c.five_tau }} after any change of duty before you read. Turn the meter's statistics on, as in
-   {{ ref("dmm-tools/statistics", "Statistics") }}, and read the average once it settles. {{ place("average") }}The steady level is the low
-   level plus the duty times the difference between high and low, give or take the ripple. Write the duty as a
-   fraction: a duty of one half is 0.5. When the reading is taken, lift the meter leads.
+   {{ ref("dmm-tools/statistics", "Statistics") }}, and read the average once it settles. {{ place("average") }}The steady level is the low level plus the duty times the difference between high and low, give or take the ripple:
+
+   $$V_{\mathrm{low}} + D \times (V_{\mathrm{high}} - V_{\mathrm{low}})$$
+
+   Here $V_{\mathrm{low}}$ and $V_{\mathrm{high}}$ are the low and high levels, and $D$ is the duty, written as a fraction: a duty of one half is 0.5. When the reading is taken, lift the meter leads.
+
    Check: read the duty on channel 1's duty readout, as {{ ref("scope-measure/readouts", "Choose the readouts") }} explains, and use that duty in the sum:
-   the reading lies within the ripple of the low level plus that duty times the difference between the high and the low level,
-   from step 2. Only if it does not, look for a fault.
+
+   $$V_{\mathrm{low}} + D \times (V_{\mathrm{high}} - V_{\mathrm{low}})$$
+
+   The reading lies within the ripple of that sum, with the levels from step 2. Only if it does not, look for a fault.
 6. Lift the meter leads, if they are still connected, and press {{ key("MODE") }} to go back to the scope. The climb is captured, and the top line reads {{ says("SINGLE") }}.
    The wobble repeats, so set the trigger for a repeating signal: in the trigger panel, set the type to {{ says("Edge") }}
    and the mode to {{ says("Auto") }}. The top line reads {{ says("TRIG'D") }} when the scope runs and triggers, or
