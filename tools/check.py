@@ -33,6 +33,9 @@ REPO = Path(__file__).resolve().parents[1]
 CALL = r'%s\(\s*((?:"[^"]*"\s*,?\s*)+)\)'
 STRINGS = re.compile(r'"([^"]*)"')
 MARKERS = re.compile(r"\b(TODO|TBD|FIXME|XXX|lorem ipsum)\b", re.I)
+# The length of a section, in words: the method, its closing checks where the writer has marked them, and the whole.
+METHOD_WORDS, CHECKS_WORDS, WHOLE_WORDS = 950, 350, 1300
+CHECKS = re.compile(r"^### [^\n]*\{[^}\n]*\.checks\b[^}\n]*\}[ \t]*$", re.M)
 # A block tag at the end of a line of text takes that line's break with it (trim_blocks), so a list item or a step on
 # the next line is glued to the sentence: "...on an overload.- Size." (found in print, December 2026). `+%}` keeps
 # the break. The build's own guard (tools/build.py, mark_blocks) sees a block after a blank line; this one sees the
@@ -200,7 +203,21 @@ class Checker:
         count = words(body)
         if count < 120 and path.stem != "index":
             warn(f"{count} words: is everything a beginner needs here?")
-        if count > 950:
+        # A way of measuring ends with its check (M11), so a method is not split away from its checks to meet the
+        # length. The writer marks the closing subsection, `### The checks {.checks}`; the method before it and the
+        # checks are then counted apart, with a ceiling for the whole. The lead editor's proposal, December 2026.
+        marks = list(CHECKS.finditer(body))
+        if marks and not re.search(r"^### ", body[marks[-1].end():], re.M):
+            method, checks = words(body[:marks[-1].start()]), words(body[marks[-1].start():])
+            if method > METHOD_WORDS:
+                warn(f"{method} words before its checks: split the section")
+            if checks > CHECKS_WORDS:
+                warn(f"its checks are {checks} words: shorten them, or move what is not a check out of them")
+            if count > WHOLE_WORDS:
+                warn(f"{count} words with its checks: split the section")
+        elif marks:
+            error("{.checks} marks a subsection that is not the last: a method ends with its check (M11)")
+        elif count > METHOD_WORDS:
             warn(f"{count} words: split the section")
 
 
