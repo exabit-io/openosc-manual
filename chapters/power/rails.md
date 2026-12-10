@@ -6,7 +6,7 @@
 {% if board.inside is defined %}{% set cell = board.inside.cell %}{% endif %}
 A **rail** is a point held at one voltage, with every part that needs that voltage joined to it. On a breadboard it is one of the long rows along the edge, and the battery's red wire goes to it. A rail stays steady only while its source can keep it steady. A source with its own resistance gives less voltage at its terminals as the current it supplies grows. The loss is that current times that resistance, as {{ ref("analysis/source", "A source and its load") }} works out.
 
-A logic level, a reference voltage and the reading of a converter each depend on the rail they are fed from. If the rail moves, each of them moves with it.
+A logic level, a reference voltage and the reading of a converter each depend on the rail they are fed from. If the rail moves, each of them moves with it. A rail made from the optional adjustable module is loaded with the kit's resistors in {{ ref("power/rail-module", "A rail from the module, under load") }}.
 
 {{ figure("rail-load", "A source with its resistance drawn in series, a load across the rail, and the rail's voltage marked at the load's terminals.") }}
 
