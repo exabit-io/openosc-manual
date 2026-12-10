@@ -12,7 +12,7 @@ of the last digit is the full scale over the counts: one count, one step. The di
 own too, one unit of its last decimal. Where the display uses its counts in full, the two steps are the same. We work
 both from the firmware's figures, and {{ ref("dmm-tools/ranges", "Auto and manual range") }} explains the ranges themselves.
 
-{{ figure("meter-counts", "One range as a bar from zero to its full scale, with the counts running across it. Beneath it, ten counts magnified: one count is one step of the last digit.") }}
+{{ figure("meter-counts", "One range as a bar from zero to its full scale, not to scale, since its counts are too many to draw. Beneath it, ten counts magnified: one count is one step of the last digit.") }}
 
 On each range the two ways of finding the step give:
 
@@ -40,15 +40,15 @@ You need the {{ board.label }}, the test leads, a battery and the meter. A new b
    the reading down.
 5. Return to automatic range: hold {{ key("AUTO") }} for about two seconds, and the label reads {{ says("AUTO") }} again.
 
-**Check.** On the ranges that agree, the step is the full scale over the counts, and one unit of the last decimal, as above:
-{{ m.step_counts_2 }} on {{ m.range_2 }} and {{ m.step_counts_3 }} on {{ m.range_3 }}. Your two readings of the battery
-agree within the coarser of the two steps, {{ m.step_digit_3 }}, which is the step of the {{ m.range_3 }} range. A difference
-larger than that is a fault to look for first in the leads and the jacks. The {{ m.range_4 }} range is not one of the two:
-its step is the display's, as above.
+**Check.** On the two ranges you used, the display shows {{ m.decimals_2 }} decimal places on {{ m.range_2 }} and
+{{ m.decimals_3 }} on {{ m.range_3 }}, so its last digit moves in steps of {{ m.step_digit_2 }} and {{ m.step_digit_3 }}. Your two
+readings of the battery should agree to within a few of those steps. This section does not state the meter's accuracy: each
+range has its own gain and offset, so a difference larger than a few steps is not, on its own, a fault in your work. The
+{{ m.range_4 }} range is not one of the two: its step is the display's, as above.
 
 ### In the instrument
 
-{% if board.inside is defined %}The meter chip is one of the blocks in {{ ref("inside/blocks", "the block diagram") }}. Its counts, {{ m.counts }}, come from the
+{% if board.inside is defined %}The meter chip is one of the blocks in {{ ref("inside/blocks", "How the parts work together") }}. Its counts, {{ m.counts }}, come from the
 firmware, and the decimals of each range come from the firmware's table of ranges.{% else %}We have not examined the board of the ZT-703S, so we do not say what its meter chip does inside.{% endif +%}
 
 **Read more.** {{ book() }}.

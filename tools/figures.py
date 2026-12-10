@@ -2899,13 +2899,10 @@ def meter_counts(ex):
     both boards, and the sizes are in the text (examples meter-706s and meter-703s)."""
     w, h, left, pw, bar_top = 600, 216, 40, 520, 50
     body = [f'<rect x="{left}" y="{bar_top}" width="{pw}" height="26" fill="{WASH}" stroke="{RULE}"/>']
-    for k in range(1, 10):  # tenths of the scale, for the eye: the counts are too many to draw
-        x = left + pw * k / 10
-        body.append(line(x, bar_top, x, bar_top + 26, RULE, 1.0))
-    body += [
+    body += [  # a plain bar, not divided: the counts are too many to draw, so the bar is not to scale
         text(left, bar_top - 10, "zero", size=PS, anchor="start", fill=MUTED),
         text(left + pw, bar_top - 10, "full scale of the range", size=PS, anchor="end", fill=MUTED),
-        text(left + pw / 2, bar_top + 46, "the counts run across the whole range, one after another", size=PS, fill=MUTED),
+        text(left + pw / 2, bar_top + 46, "not to scale: the counts run across the whole range, too many to draw", size=PS, fill=MUTED),
     ]
     cell, zx, zy = 26, left + 10, 132
     for k in range(10):
