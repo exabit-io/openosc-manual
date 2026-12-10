@@ -92,3 +92,12 @@ figures:
   tank-response: {alt: "Channel 2 as a share of channel 1 against frequency on a log scale: low far below and far above, rising to a peak at the resonance; a dashed line at 71 % of the peak marks the width."}
   tank-ring: {alt: "Channel 2 just after a rising edge: a wave that swings at the resonance, each swing smaller, dying away within a few periods to a small steady level, the drop across the coil's wire."}
 
+  # practice second pass, writer 1: expected traces of the practice sections
+  pot-roll-trace: {alt: "Expected trace over sixteen seconds: the middle leg's voltage rising in a slow line from zero to the top reading and falling back to zero; a dashed line marks the top reading."}
+  slow-rc-trace: {alt: "Expected trace: the capacitor's voltage at the battery's voltage until the button is pressed at one second, falling to near zero at once and staying there until the release at two seconds, then rising along a curve toward the battery's voltage; dashed lines mark the level one time constant after the release."}
+  rc-step-charge: {alt: "Expected trace: channel 2 rising from zero along a curve toward the top of the square over five time constants; dashed lines mark the level at one time constant, and dotted marks show the rise from a tenth to nine tenths of the height."}
+  rc-lowpass-xy: {alt: "Two expected XY pictures, channel 1 across and channel 2 up: at a tenth of the cutoff a nearly straight slanted line; at the cutoff an open ellipse, because channel 2 is lower and later than channel 1."}
+  rc-lowpass-square: {alt: "Expected traces on one time axis: above, a square wave going in, low and high, with sharp corners; below, the capacitor's voltage rising and falling along curves after each edge, so its corners are rounded."}
+  rc-highpass-bode: {alt: "Expected Bode curve: the gain against frequency on a logarithmic scale from a hundredth of the cutoff to a hundred times it; low at the left, rising through the cutoff, which is marked, and level near the top of the scale at the right."}
+  rc-highpass-spike: {alt: "Expected traces: above, a square wave at a tenth of the cutoff, low and high; below, across the resistor, a spike up at each rising edge and a spike down at each falling edge, each dying away toward zero within one time constant."}
+  rc-highpass-try: {alt: "Expected traces: above, a square wave at ten times the cutoff; below, across the resistor, sharp spikes at the edges, with the flat tops sloping down toward zero between them."}
