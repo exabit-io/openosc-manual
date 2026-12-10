@@ -19,7 +19,7 @@ A resistor bounds the current. A battery of {{ oh.volts }} across a resistor of 
 
 ### Measure it
 
-You need the test leads, the kit's 1N5817 diode, the kit's {{ oh.ohms }} resistor, the 9 V battery with its clip, two clip leads ({{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }}, from {{ ref("bench/kit", "What to buy") }}), and the breadboard.
+You need the test leads, the kit's 1N5817 diode, the kit's {{ oh.ohms }} resistor, the 9 V battery, two clip leads ({{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }}, from {{ ref("bench/kit", "What to buy") }}), and the breadboard.
 
 Reversing the battery in a circuit with no diode sends current the wrong way through every part of it. Here the battery is reversed with the diode in the loop, which blocks the reversed current.
 

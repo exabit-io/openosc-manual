@@ -21,7 +21,7 @@ Two resistors in series across {{ s.volts }}, {{ s.r1 }} and {{ s.r2 }}, total {
 
 ### Measure it
 
-You need the test leads, the 9 V battery with its clip, a resistor of {{ s.r1 }} and two of {{ s.r2 }}, and a breadboard. The meter's two leads go across one part at a time, with nothing taken out of the circuit: that is the technique of {{ ref("electricity/resistance", "The voltage across one part") }}.
+You need the test leads, the 9 V battery, a resistor of {{ s.r1 }} and two of {{ s.r2 }}, and a breadboard. The meter's two leads go across one part at a time, with nothing taken out of the circuit: that is the technique of {{ ref("electricity/resistance", "The voltage across one part") }}.
 
 1. Build the series pair of the first figure, {{ s.r1 }} and one of the {{ s.r2 }}, and clip the battery on last.
 2. With both leads lifted, select DC volts, plug the black lead into COM and the red lead into VΩHz, and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Read across the battery, then across the first resistor, then across the second. Put the black lead on the minus side of each part first, and lift both leads after each reading. Write the three down. The two resistors should read close to {{ s.v1 }} and {{ s.v2 }}, worked out above; we have not measured them.

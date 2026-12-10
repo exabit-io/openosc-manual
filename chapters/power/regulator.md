@@ -41,11 +41,11 @@ Too much heat switches the part off, and past its current limit the output falls
 
 ### Measure it
 
-You need the test leads, the {{ s.volts }} battery with its clip, the 78L05, the {{ q.cin }} and the {{ q.co }} ceramic capacitors, a {{ s.light_ohms }} and a {{ s.heavy_ohms }} resistor, the breadboard, and for step 5 the Arduino board with its USB cable and the red LED ({{ ref("bench/kit", "What to buy") }}).
+You need the test leads, the {{ s.volts }} battery, the 78L05, the {{ q.cin }} and the {{ q.co }} ceramic capacitors, a {{ s.light_ohms }} and a {{ s.heavy_ohms }} resistor, the breadboard, and for step 5 the Arduino board with its USB cable and the red LED ({{ ref("bench/kit", "What to buy") }}).
 
 {{ figure("regulator-loop", "The " ~ s.volts ~ " battery on the input of a 78L05 with its input capacitor to the common, its output capacitor and a load resistor from the output to the common. Open circles mark where the meter goes: the red lead on the input or the output, the black lead on the common.") }}
 
-1. With the battery off, put the regulator in with its flat face towards you and its legs in three rows. Push the battery clip's red wire into the input row and its black wire into the ground row, the minus rail; the battery is clipped on later, as step 2 says. Put one capacitor from the input row to the ground row and the other from the output row to the ground row, close to the part. Check every wire and the order of the legs against the figure.
+1. With the battery off, put the regulator in with its flat face towards you and its legs in three rows. Push the battery's red wire into the input row and its black wire into the ground row, the minus rail; the battery is clipped on later, as step 2 says. Put one capacitor from the input row to the ground row and the other from the output row to the ground row, close to the part. Check every wire and the order of the legs against the figure.
 2. With both leads lifted, select DC volts and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Clip the battery on last. Touch the black lead to the ground row first, then the red lead to the input row, then to the output row. Write both down: this is the output with no load. Lift both leads, and clip the battery off.
 3. With the battery off, put the {{ s.light_ohms }} resistor from the output row to the ground row, check the wiring against the figure, clip the battery on last, and read both rows as in step 2. Clip the battery off.
 4. With the battery off, swap it for the {{ s.heavy_ohms }} resistor, check the wiring against the figure, clip the battery on last, and read both rows as in step 2. Clip the battery off.

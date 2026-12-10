@@ -18,7 +18,7 @@ In a single loop the current is the same at every point. Only one path is there 
 
 ### Measure it
 
-You need the test leads, a battery of {{ ohm.volts }} with its clip, a resistor of {{ ohm.ohms }}, a short jumper wire, the breadboard ({{ ref("bench/kit", "What to buy") }}), and the two clip leads from that list, or two jumper wires (step 3 says how). The voltage across the resistor is taken first, with the jumper wire in the loop where the meter will go, as the steps of {{ ref("electricity/resistance", "Resistance and Ohm's law") }} do.
+You need the test leads, a battery of {{ ohm.volts }}, a resistor of {{ ohm.ohms }}, a short jumper wire, the breadboard ({{ ref("bench/kit", "What to buy") }}), and the two clip leads from that list, or two jumper wires (step 3 says how). The voltage across the resistor is taken first, with the jumper wire in the loop where the meter will go, as the steps of {{ ref("electricity/resistance", "Resistance and Ohm's law") }} do.
 
 1. Push the resistor into the breadboard with one leg in row A and the other in row B. Join row B to row C with the jumper wire. Clip the battery on last: its red wire to row A and its black wire to row C.
 2. Lift both leads. Put the black lead in **COM** and the red lead in **VΩHz**, select DC volts, and check the three things. Touch the black lead to row B first, then the red lead to row A. Write the voltage down: it is the voltage across the resistor alone ({{ ref("electricity/resistance", "The voltage across one part") }}).

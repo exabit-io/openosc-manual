@@ -8,7 +8,7 @@ A comparator compares two voltages and says which is higher. Its output is high 
 
 ### What you need
 
-You need the multimeter and its two test leads, two clip leads ({{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }}, from {{ ref("bench/kit", "What to buy") }}), the kit's 9 V battery with its clip, the LM358, the kit's 78L05 regulator, the potentiometer, four resistors of {{ c.r_top }} (the series resistor, the divider's top and its two bottom resistors), one of {{ c.r_fb }} for the feedback, a 330 nF and a 100 nF ceramic capacitor for the regulator, and the breadboard.
+You need the multimeter and its two test leads, two clip leads ({{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }}, from {{ ref("bench/kit", "What to buy") }}), the kit's 9 V battery, the LM358, the kit's 78L05 regulator, the potentiometer, four resistors of {{ c.r_top }} (the series resistor, the divider's top and its two bottom resistors), one of {{ c.r_fb }} for the feedback, a 330 nF and a 100 nF ceramic capacitor for the regulator, and the breadboard.
 
 ### The supply: 5 V from the 78L05
 

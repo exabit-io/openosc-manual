@@ -52,7 +52,7 @@ it may have no current through it.
 
 ### Measure it
 
-You need the test leads, a 9 V battery with its clip, a resistor of {{ ohm.ohms }}, a push button and a breadboard
+You need the test leads, a 9 V battery, a resistor of {{ ohm.ohms }}, a push button and a breadboard
 ({{ ref("bench/kit", "What to buy") }}).
 
 1. Push the resistor and the button into the breadboard so that the battery's red wire, the resistor, the button and the

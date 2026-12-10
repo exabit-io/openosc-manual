@@ -10,7 +10,7 @@ Every circuit in this manual is built and changed the same way. These rules come
 Follow these steps before you take out or put in a part, move a
 wire, or test a circuit that has been powered with continuity, resistance, diode or capacitance:
 
-1. Disconnect every supply the drawing shows: take the battery's clip off, unplug the small computer board's USB cable
+1. Disconnect every supply the drawing shows: take the battery off, unplug the small computer board's USB cable
    from the power bank or the computer, and unclip the generator's signal lead from the circuit. Switching the
    generator's output off is not enough. While the output is off, the instrument puts a 1 kHz square on the signal
    terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.

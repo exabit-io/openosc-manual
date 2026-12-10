@@ -57,7 +57,7 @@ meter lead may: both probes' clips and the generator's ground are joined, and th
 
 ### Measure it
 
-You need the test leads, a 9 V battery with its clip, a resistor of {{ ohm.ohms }}, a short jumper wire and a
+You need the test leads, a 9 V battery, a resistor of {{ ohm.ohms }}, a short jumper wire and a
 breadboard ({{ ref("bench/kit", "What to buy") }}).
 
 1. Read the resistor alone, out of any circuit: select resistance as in

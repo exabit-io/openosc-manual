@@ -12,7 +12,7 @@ A logic level, a reference voltage and the reading of a converter each depend on
 
 ### Measure it: the battery under a load
 
-You need the test leads, the kit's 9 V battery with its clip, two resistors from the kit of {{ oh.ohms }} and {{ lo.ohms }}, two clip leads from {{ ref("bench/kit", "What to buy") }}, and the breadboard. {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held.
+You need the test leads, the kit's 9 V battery, two resistors from the kit of {{ oh.ohms }} and {{ lo.ohms }}, two clip leads from {{ ref("bench/kit", "What to buy") }}, and the breadboard. {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held.
 
 The battery's load in this part is at most {{ oh.current }}, through the {{ oh.ohms }} resistor. That resistor takes {{ oh.power }} as heat, under its rating of {{ h.rating }}.
 
@@ -40,7 +40,7 @@ Many power banks switch themselves off at a small load. That is a general proper
 
 - **A flat battery** reads low, and its voltage falls further under a load, because its own resistance has risen. The check above shows it: the drop divided by the current grows.
 - **A power bank that switches off** reads 0 V under a small load, as above.
-- **A short across a rail** leaves only the source's own resistance to limit the current. The wires and the battery then heat quickly. Take the battery's clip off first, and find the short before the battery is clipped on again.
+- **A short across a rail** leaves only the source's own resistance to limit the current. The wires and the battery then heat quickly. Take the battery off first, and find the short before the battery is clipped on again.
 
 ### Where it sits in the instrument
 

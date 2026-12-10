@@ -27,7 +27,7 @@ override the trigger (page 10).
 
 ### Measure it
 
-You need the NE555 on the breadboard, a 9 V battery with its clip, two push buttons, two resistors of the value R1 has in
+You need the NE555 on the breadboard, a 9 V battery, two push buttons, two resistors of the value R1 has in
 {{ ref("practice/timer-oneshot", "One pulse from a push button") }}, a capacitor of the value C2 has on the control pin in
 {{ ref("practice/timer-astable", "A 555 timer that runs by itself") }}, the clip leads, the meter and the probe. We do not
 use the timing parts of the one-shot, or its LED.

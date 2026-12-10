@@ -73,10 +73,10 @@ Count the chip's leads as {{ ref("chips/pins", "How the leads of a chip are coun
   list, and check the resistors too: with the battery disconnected, take each out of the circuit and push it into two free rows. Select resistance with both leads lifted, check its symbol, unit and hint, touch the tips together first, then clip the black lead on the row of one leg and the red lead on the row of the other, as {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} says, read it, and lift both clips. A capacitor ten times larger makes the wave about ten times slower. To change C1, disconnect the battery and check that C1
   reads close to 0 V first, as in {{ ref("bench/safe", "Stay safe while you build") }}, check the wiring against the drawing, then connect the battery last.
 - **The trace changes when you touch the probe.** The channel 2 probe is on X1. Use X10, as in step 1.
-- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. At once, take the battery's clip off, and touch the chip only after it has cooled. Then check for 0 V
+- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. At once, take the battery off, and touch the chip only after it has cooled. Then check for 0 V
   as in {{ ref("bench/safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction
   against the drawing (the notch), and the battery's wires. Only then connect the battery again, and check pins 8 and 4
-  against ground. If the chip warms again, take the battery's clip off at once, and stop.
+  against ground. If the chip warms again, take the battery off at once, and stop.
 
 ::: {.callout .try}
 Read the frequency twice: with the counter, and with two cursors across one full cycle of channel 1. Say which reading

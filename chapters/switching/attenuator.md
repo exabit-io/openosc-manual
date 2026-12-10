@@ -22,7 +22,7 @@ The meter's ranges are listed in {{ ref("dmm-functions/dc-voltage", "DC volts") 
 
 ### Measure it
 
-You need the probe, the 9 V battery with its clip, a {{ x.top_ohms }} and a {{ x.bottom_ohms }} resistor, the test leads, two clip leads ({{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }}) and the breadboard.
+You need the probe, the 9 V battery, a {{ x.top_ohms }} and a {{ x.bottom_ohms }} resistor, the test leads, two clip leads ({{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }}) and the breadboard.
 
 1. With the generator's output off, the instrument puts a 1 kHz square wave on the signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Connect the probe to channel 1 and its hook to the signal terminal, as {{ ref("scope-first/first-signal", "Put a signal on the screen") }} says. Set the probe's switch to X10 and the channel to {{ says("1:1") }}, and read the peak-to-peak height.
 2. Set the channel to {{ says("10:1") }}, and read it again.
@@ -30,7 +30,7 @@ You need the probe, the 9 V battery with its clip, a {{ x.top_ohms }} and a {{ x
 {% if p is not none %}
 On one ZT-706S, with the probe at {{ p.probe_switch }} and the channel at {{ p.channel_setting }}, the screen read {{ p.screen_read }}, and the signal was {{ p.peak_to_peak }}. That is one reading, on one instrument, seen once.
 {% endif %}
-4. With the battery off, push the {{ x.top_ohms }} resistor in from row A to row B, and the {{ x.bottom_ohms }} from row B to row C. Put the battery clip's red wire in row A and its black wire in row C, and clip the battery on last.
+4. With the battery off, push the {{ x.top_ohms }} resistor in from row A to row B, and the {{ x.bottom_ohms }} from row B to row C. Put the battery's red wire in row A and its black wire in row C, and clip the battery on last.
 5. With both leads lifted, select DC volts, and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Clip the black lead on row C and the red lead on row B, and read. Then clip the red lead on row A, and read again. Lift both clips, and clip the battery off.
 
 **Check.** In step 1 the height is about a tenth of step 2's, and step 3 reads about the same as step 2. It is "about": {% if board.probe is defined %}an X1 probe loads the source with 1 MΩ and an X10 with 10 MΩ, by the leaflet, and{% else %}the two positions load the source differently, and{% endif %} the source's own resistance is unknown. In step 5 the second reading divided by the first is close to {{ x.ratio }}, and the first reading is close to {{ x.out_volts }}. If it is lower, the meter's own input is loading the lower resistor, which the manufacturer gives no figure for.

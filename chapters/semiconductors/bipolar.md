@@ -39,7 +39,7 @@ A transistor that takes more than its ratings fails **open**, passing no collect
 
 ### Measure it
 
-You need the test leads, the {{ s.volts }} battery with its clip, the 2N3904, a {{ s.base_ohms }} and a {{ s.collector_ohms }} resistor, the red LED, a jumper wire and the breadboard ({{ ref("bench/kit", "What to buy") }}). It is the loop of {{ ref("practice/transistor-switch", "A transistor as a switch") }}, with a wire in place of the generator.
+You need the test leads, the {{ s.volts }} battery, the 2N3904, a {{ s.base_ohms }} and a {{ s.collector_ohms }} resistor, the red LED, a jumper wire and the breadboard ({{ ref("bench/kit", "What to buy") }}). It is the loop of {{ ref("practice/transistor-switch", "A transistor as a switch") }}, with a wire in place of the generator.
 
 {{ figure("bjt-switch", "The " ~ s.volts ~ " battery feeding a " ~ s.collector_ohms ~ " resistor and the red LED down to the collector of a 2N3904, its emitter to ground, and its base through a " ~ s.base_ohms ~ " resistor to the drive point, which a wire joins to plus or to ground. Open circles mark where the meter's leads go: the red lead on the base or the collector, the black lead on the emitter.") }}
 

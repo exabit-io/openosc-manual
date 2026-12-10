@@ -25,7 +25,7 @@ The battery of {{ L.volts }} feeds node A through R1 of {{ L.r1 }}. From A, R2 o
 
 ### Measure it
 
-You need the test leads, the 9 V battery with its clip, four resistors, of {{ L.r1 }}, {{ L.r2 }}, {{ L.r3 }} and {{ L.r4 }}, and a breadboard.
+You need the test leads, the 9 V battery, four resistors, of {{ L.r1 }}, {{ L.r2 }}, {{ L.r3 }} and {{ L.r4 }}, and a breadboard.
 
 1. Build the circuit of the figure, and clip the battery on last.
 2. With both leads lifted, select DC volts, plug the black lead into COM and the red lead into VΩHz, and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Put the black lead on ground, then the red lead on node A, and read V_A. Lift both leads, and read V_B the same way. Read the battery too.

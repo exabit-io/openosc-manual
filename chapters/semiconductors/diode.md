@@ -52,7 +52,7 @@ We have not examined the inside of the ZT-703S.
 
 ### Measure it
 
-You need the test leads, a battery of {{ oh.volts }} with its clip, a resistor of {{ oh.ohms }}, the diode, and the breadboard ({{ ref("bench/kit", "What to buy") }}). With the same battery and resistor and no diode, the current would be {{ oh.current }}. With the diode in the loop it is a little less.
+You need the test leads, a battery of {{ oh.volts }}, a resistor of {{ oh.ohms }}, the diode, and the breadboard ({{ ref("bench/kit", "What to buy") }}). With the same battery and resistor and no diode, the current would be {{ oh.current }}. With the diode in the loop it is a little less.
 
 1. With the battery off, push the resistor into the breadboard with one leg in row A and the other in row B. Push the diode in with its anode (the end without the band) in row B and its cathode (the band end) in row C. Clip the battery on last: its red wire to row A and its black wire to row C.
 2. Lift both leads. Put the black lead in **COM** and the red lead in **VΩHz**, select DC volts, and check the three things. Read three voltages in the running loop, each with the black lead on the row at the lower voltage: across the battery, from row C to row A; across the resistor, from row B to row A; and across the diode, from row C to row B. Write all three down. Each is a voltage across one part, as {{ ref("electricity/resistance", "The voltage across one part") }} says.
