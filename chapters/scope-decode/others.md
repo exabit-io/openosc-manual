@@ -81,10 +81,9 @@ the LEDs.
 
 **IR remote** decodes the signal of an infrared receiver wired to a channel. It reads three formats, NEC, RC-5
 and RC-6, and tells them apart by the first burst after the line has been idle: NEC's long leader, RC-6's shorter
-leader, or the short pulses of RC-5. Each row shows an address and a command, or, in NEC, a repeat. The details name the
+leader, or the short pulses of RC-5. A whole NEC frame shows its address and command. A frame that a leader cut short shows only the bits it has, and a repeat shows as a repeat. The details name the
 format. For RC-5 they show the toggle bit, and they say "(extended)" for extended RC-5, which uses a spare bit of the
-frame as a seventh command bit. An RC-6 frame of mode 0 has an 8-bit address and an 8-bit command. A frame of another
-mode is shown by position, as bytes, and marked as not mode 0. The RC-5 and RC-6 decoders report a frame only
+frame as a seventh command bit. An RC-6 frame of mode 0 has an 8-bit address and an 8-bit command. A frame of another mode shows its mode number in place of the address, with its data bits as bytes. The RC-5 and RC-6 decoders report a frame only
 when every pulse fits their timing and the frame is whole: anything else is a {{ says("fragment") }}, never a frame
 with an error. At a low sample rate a receiver module that stretches its bursts can push a pulse past what the decoder
 accepts, so give the signal a fast time per division. The exercise in

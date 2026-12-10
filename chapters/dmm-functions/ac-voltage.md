@@ -41,8 +41,7 @@ Whether the AC reading includes a steady DC part is not established yet.
 
 
 ::: {.callout .jargon}
-**RMS** stands for root mean square. For a steady DC voltage it is the size of the voltage, without its sign. For an
-AC voltage it is the steady voltage that heats the same resistor just as much.
+**RMS** stands for root mean square. For a steady DC voltage it is the size of the voltage, without its sign. For a wave it is the steady voltage that heats the same resistor just as much; a wave with a steady part has a value that includes that part.
 :::
 
 ### How to measure
