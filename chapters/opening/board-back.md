@@ -14,7 +14,7 @@ what to check afterwards.
 
 {{ photo("inside-small-case-parts", "One ZT-706S, board marked " ~ rev ~ ", three small case parts, laid out on white paper. Numbers 1 to 3 are explained below the picture.") }}
 
-In this picture, mark 1 is the rubber cover, lying on its side. Mark 2 is a flat black part with slots; its place in the instrument is not known. Mark 3 is the frame around the two oscilloscope sockets, with the holes marked CH1 and CH2.
+In this picture, mark 1 is the rubber cover, lying on its side. Mark 2 is the flat part with slots: {{ board.inside.case.slotted_part }}. No picture we took shows it seated there. Mark 3 is the frame around the two oscilloscope sockets, with the holes marked CH1 and CH2.
 
 ### Put it back
 
