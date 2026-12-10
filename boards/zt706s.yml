@@ -550,7 +550,7 @@ inside:
     # Narrowed in job 10 (the project lead's ruling): the owner's "I tested each three separate times", and the proof
     # of the beeper before it, belong to the nine readings named in the same sentence. Of the other continuity
     # readings the record says neither.
-    continuity_how: "the nine readings from the spring to the jacks' tabs, the fuse clips and the bare wire each tried three times, after the beeper had been proved by touching the meter's own leads together"
+    continuity_how: "the nine readings from the spring to the jacks' tabs, the fuse clips and the bare wire were each tried three times, after the beeper had been proved by touching the meter's own leads together"
     spring_to_usb_shell: false                   # to the metal shell of the USB socket
     spring_to_shield: true                       # to the soldered metal shield on the battery side
     spring_to_com_tab: false                     # to the COM jack's own tab
