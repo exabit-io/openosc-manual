@@ -57,7 +57,7 @@ You need the test leads, a 9 V battery, a resistor of {{ ohm.ohms }}, a push but
 
 1. Push the resistor and the button into the breadboard so that the battery's red wire, the resistor, the button and the
    battery's black wire make one loop, as the figure shows. Use two diagonally opposite pins of the button
-   ({{ ref("parts/switch", "Switches and push buttons") }}). Clip the battery on last.
+   ({{ ref("parts/switch", "Switches and push buttons") }}). Connect the battery last.
 2. Read the battery first. With both leads lifted, select DC volts, plug the black lead into COM and the red lead into
    VΩHz, and check three things as in {{ ref("dmm-first/battery#check", "Measure a battery") }}: the top left reads
    {{ says("DC") }}, the unit is {{ says("V") }}, the hint reads {{ says("COM+V") }}. Touch the black lead to the
@@ -74,7 +74,7 @@ You need the test leads, a 9 V battery, a resistor of {{ ohm.ohms }}, a push but
 button that reads 0 V is on the pair of pins joined inside: turn it a quarter turn.
 
 ::: {.callout .try}
-Clip the battery off and check that the loop reads close to 0 V, as in
+Disconnect the battery and check that the loop reads close to 0 V, as in
 {{ ref("bench/safe", "Stay safe while you build") }}. With both leads lifted, select continuity and check the speaker
 symbol, {{ says("Ω") }} and {{ says("COM+V") }}; touch the tips together and hear the beep. Then touch the black lead across
 the button first, and the red: released, {{ says("OL") }} and no beep; pressed, a beep.

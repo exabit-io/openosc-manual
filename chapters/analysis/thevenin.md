@@ -26,8 +26,8 @@ With a load of {{ d.load_10k }} the output falls to {{ d.loaded_10k }}, with {{ 
 
 You need the test leads, the 9 V battery, two resistors of {{ d.r1 }} and {{ d.r2 }} for the divider, one of {{ d.load_10k }} as the first load, one of {{ d.load_100k }} as the second, and a breadboard.
 
-1. Build the divider as in {{ ref("practice/divider", "A voltage divider") }}, and clip the battery on last. Read the output with DC volts, red lead on the middle point and black lead on the minus side, as in {{ ref("electricity/resistance", "The voltage across one part") }}. That is V_open. Lift both leads.
-2. Clip the battery off and check as in {{ ref("bench/safe", "Stay safe while you build") }}. Put the {{ d.load_10k }} load across the output, between the middle point and the minus side, and clip the battery on. Read the output again. That is V_L.
+1. Build the divider as in {{ ref("practice/divider", "A voltage divider") }}, and connect the battery last. Read the output with DC volts, red lead on the middle point and black lead on the minus side, as in {{ ref("electricity/resistance", "The voltage across one part") }}. That is V_open. Lift both leads.
+2. Disconnect the battery and check as in {{ ref("bench/safe", "Stay safe while you build") }}. Put the {{ d.load_10k }} load across the output, between the middle point and the minus side, and connect the battery. Read the output again. That is V_L.
 3. Work out R_th = R_L × (V_open − V_L) ÷ V_L. It should come near {{ d.thevenin_r }}.
 4. Work out what the output will be with the {{ d.load_100k }} load: V_open × R_L ÷ (R_th + R_L). Then change the load for that resistor as in step 2, and read the output.
 

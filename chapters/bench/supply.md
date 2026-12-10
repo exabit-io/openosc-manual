@@ -20,6 +20,11 @@ is a 9 V block, which snaps into a clip with two wires.
 The clip's red wire is the block's plus side and the black wire its minus side. Its two wire ends go into the same
 two rails, the red one into +9 V and the black one into ground. Use the same two rails every time, with either form.
 
+When a step says connect the battery, it means pressing the clip onto the block, or pushing the holders' second end
+wire into its rail; disconnect the battery means taking that off again. When a step names the battery's red wire and
+its black wire, it means its plus wire and its minus wire: on the holders, the wires from the plus end and from the
+minus end, whatever their colour.
+
 A battery is rarely exactly 9 V. A new one reads a little more, and the reading falls as it is used. Measure it
 before you build, as in {{ ref("dmm-first/battery", "Measure a battery") }}, and again when a circuit behaves
 strangely: a flat battery is the most common fault of all.

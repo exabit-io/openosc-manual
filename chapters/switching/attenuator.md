@@ -30,8 +30,8 @@ You need the probe, the 9 V battery, a {{ x.top_ohms }} and a {{ x.bottom_ohms }
 {% if p is not none %}
 On one ZT-706S, with the probe at {{ p.probe_switch }} and the channel at {{ p.channel_setting }}, the screen read {{ p.screen_read }}, and the signal was {{ p.peak_to_peak }}. That is one reading, on one instrument, seen once.
 {% endif %}
-4. With the battery off, push the {{ x.top_ohms }} resistor in from row A to row B, and the {{ x.bottom_ohms }} from row B to row C. Put the battery's red wire in row A and its black wire in row C, and clip the battery on last.
-5. With both leads lifted, select DC volts, and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Clip the black lead on row C and the red lead on row B, and read. Then clip the red lead on row A, and read again. Lift both clips, and clip the battery off.
+4. With the battery off, push the {{ x.top_ohms }} resistor in from row A to row B, and the {{ x.bottom_ohms }} from row B to row C. Put the battery's red wire in row A and its black wire in row C, and connect the battery last.
+5. With both leads lifted, select DC volts, and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Clip the black lead on row C and the red lead on row B, and read. Then clip the red lead on row A, and read again. Lift both clips, and disconnect the battery.
 
 **Check.** In step 1 the height is about a tenth of step 2's, and step 3 reads about the same as step 2. It is "about": {% if board.probe is defined %}an X1 probe loads the source with 1 MΩ and an X10 with 10 MΩ, by the leaflet, and{% else %}the two positions load the source differently, and{% endif %} the source's own resistance is unknown. In step 5 the second reading divided by the first is close to {{ x.ratio }}, and the first reading is close to {{ x.out_volts }}. If it is lower, the meter's own input is loading the lower resistor, which the manufacturer gives no figure for.
 

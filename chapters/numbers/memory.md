@@ -40,7 +40,7 @@ use the timing parts of the one-shot, or its LED.
 5. Pin 6 to the ground row. The capacitor from pin 5 to the ground row. Pin 7 is left open.
 6. The output, pin 3, to the meter's red lead and to channel 1's probe. The black lead and the probe's ground clip go to the
    ground row.
-7. Check every wire against these steps. Then clip the battery on, last: its plus to the supply row, and its minus to the
+7. Check every wire against these steps. Then connect the battery, last: its plus to the supply row, and its minus to the
    ground row. Check its polarity against the chip's pins before its leads touch anything.
 
 8. Read the supply first: select DC volts, and check the three things in

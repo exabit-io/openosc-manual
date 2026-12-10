@@ -64,15 +64,15 @@ breadboard ({{ ref("bench/kit", "What to buy") }}).
    {{ ref("dmm-first/resistor", "Measure a resistor") }} (the zigzag symbol, a kΩ unit, the hint {{ says("COM+V") }}). It
    should be within a hundredth of its marking. Write it down.
 2. Build the loop of the figure with the jumper wire where the meter will go: the battery's red wire, the resistor, the
-   jumper wire, the battery's black wire. Clip the battery on last.
+   jumper wire, the battery's black wire. Connect the battery last.
 3. Take the voltage across the resistor. With both leads lifted, select DC volts, black lead in COM, red lead in VΩHz,
    and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Put the black lead on the end of the resistor that
    leads to the battery's black wire, then the red lead on the other end. Write the reading down, and work out
    I = V ÷ R. Then read across the jumper wire: close to 0 V. Lift both leads.
-4. Clip the battery off and check as in {{ ref("bench/safe", "Stay safe while you build") }}, and take the jumper wire out.
+4. Disconnect the battery and check as in {{ ref("bench/safe", "Stay safe while you build") }}, and take the jumper wire out.
    With both leads lifted, move the red lead to mA, select current as in {{ ref("dmm-functions/current", "Current") }}, and
    check {{ says("DC") }}, {{ says("mA") }} and {{ says("COM+mA") }}. Touch the black lead to the resistor side of the gap
-   first, then the red lead to the battery side. Clip the battery on, read, clip it off, lift both leads, and put the red
+   first, then the red lead to the battery side. Connect the battery, read, disconnect it, lift both leads, and put the red
    lead back in VΩHz.
 5. Work out R = V ÷ I from the voltage of step 3 and the current of step 4.
 

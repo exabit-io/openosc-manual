@@ -52,9 +52,9 @@ With the gate wire on plus, the loop passes {{ s.led_current }}. The sheet's on-
 
 1. With the battery off, put the transistor in with its legs in three rows, flat face towards you: source, gate, drain. Join the source's row to the ground row. Put the {{ s.drain_ohms }} resistor between the +9 V rail and the LED's longer leg, and the LED's shorter leg in the drain's row.
 2. Put the {{ s.gate_ohms }} resistor between the gate's row and a free row. Join that row to the ground row with the jumper wire: the gate is low. Check every wire against the figure.
-3. With both leads lifted, select DC volts, plug the black lead into COM and the red lead into VΩHz, and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Clip the battery on last. Read the battery first: the black lead on the ground row, then the red lead on the +9 V rail.
-4. Touch the red lead to the drain's row, and write the voltage down: drain to source. Touch the black lead to the drain's row and the red lead to the +9 V rail, and write that down: across the resistor and the LED. Lift both leads, and clip the battery off.
-5. Move the jumper wire from the ground row to the +9 V rail: the gate is high. Clip the battery on last, and read the two as in step 4. The LED lights. Lift both leads, and clip the battery off.
+3. With both leads lifted, select DC volts, plug the black lead into COM and the red lead into VΩHz, and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Connect the battery last. Read the battery first: the black lead on the ground row, then the red lead on the +9 V rail.
+4. Touch the red lead to the drain's row, and write the voltage down: drain to source. Touch the black lead to the drain's row and the red lead to the +9 V rail, and write that down: across the resistor and the LED. Lift both leads, and disconnect the battery.
+5. Move the jumper wire from the ground row to the +9 V rail: the gate is high. Connect the battery last, and read the two as in step 4. The LED lights. Lift both leads, and disconnect the battery.
 
 | Gate wire | Drain to source | Across the resistor and the LED |
 | --- | --- | --- |

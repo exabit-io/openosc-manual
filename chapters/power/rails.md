@@ -18,9 +18,9 @@ The battery's load in this part is at most {{ oh.current }}, through the {{ oh.o
 
 1. With the battery off, push a jumper wire into row A and another into row B.
 2. With both leads lifted, select DC volts, check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Then clip the black lead on row B and the red lead on row A, and check that rows A and B read close to 0 V.
-3. Clip the battery on last: its red wire to row A and its black wire to row B. Read the voltage, with no load. Write it down.
-4. Clip the battery off, and check as {{ ref("bench/safe", "Stay safe while you build") }} says. Push the {{ oh.ohms }} resistor across rows A and B, and clip the battery on last again. Read the voltage with the load. Write it down, and clip the battery off.
-5. With the battery still off, check as {{ ref("bench/safe", "Stay safe while you build") }} says. Take the {{ oh.ohms }} resistor out, push the {{ lo.ohms }} resistor across rows A and B in its place, clip the battery on last, and read again. Write it down, and clip the battery off.
+3. Connect the battery last: its red wire to row A and its black wire to row B. Read the voltage, with no load. Write it down.
+4. Disconnect the battery, and check as {{ ref("bench/safe", "Stay safe while you build") }} says. Push the {{ oh.ohms }} resistor across rows A and B, and connect the battery last again. Read the voltage with the load. Write it down, and disconnect the battery.
+5. With the battery still off, check as {{ ref("bench/safe", "Stay safe while you build") }} says. Take the {{ oh.ohms }} resistor out, push the {{ lo.ohms }} resistor across rows A and B in its place, connect the battery last, and read again. Write it down, and disconnect the battery.
 
 **Check.** The loaded reading is below the unloaded one, by the drop the battery's own resistance gives at the load's current. Divide each drop by its current: the two answers are the battery's resistance. Where a drop is above the meter's last digit, the two answers should agree within the meter's accuracy. The {{ lo.ohms }} load draws {{ lo.current }}, a tenth of the {{ oh.current }} of the other.
 
@@ -40,7 +40,7 @@ Many power banks switch themselves off at a small load. That is a general proper
 
 - **A flat battery** reads low, and its voltage falls further under a load, because its own resistance has risen. The check above shows it: the drop divided by the current grows.
 - **A power bank that switches off** reads 0 V under a small load, as above.
-- **A short across a rail** leaves only the source's own resistance to limit the current. The wires and the battery then heat quickly. Take the battery off first, and find the short before the battery is clipped on again.
+- **A short across a rail** leaves only the source's own resistance to limit the current. The wires and the battery then heat quickly. Take the battery off first, and find the short before the battery is connected again.
 
 ### Where it sits in the instrument
 
