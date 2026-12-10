@@ -1,9 +1,10 @@
-{#! sources: physics: a source with its own resistance gives less voltage at its terminals as the current it supplies grows, the loss being that current times the resistance (analysis/source); physics: a USB supply is nominally 5 V; circuits/parts.yml (bt-9v: the 9 V battery; d-led: the red LED's forward voltage, typical at a few milliamperes); course/examples.yml (ohm-loop, ohm-loop-10k, heat-1k, led-5v); circuits/sketches/pin_pullup (its header: some power banks switch themselves off at a small load); boards/zt706s.yml inside.cell (rest_v_seen, one reading, with its state); this manual: analysis/source, dmm-first/battery, dmm-functions/dc-voltage, bench/kit, safety/usb-not-isolated, bench/safe !#}
+{#! sources: physics: a source with its own resistance gives less voltage at its terminals as the current it supplies grows, the loss being that current times the resistance (analysis/source); physics: a USB supply is nominally 5 V; circuits/parts.yml (bt-9v: the 9 V battery; d-led: the red LED's forward voltage, typical at a few milliamperes); course/examples.yml (ohm-loop, ohm-loop-10k, heat-1k, led-5v); circuits/sketches/pin_pullup (its header: some power banks switch themselves off at a small load); boards/zt706s.yml inside.cell (rest_v_seen, one reading, with its state); datasheet:Texas Instruments, LM2596 SIMPLE SWITCHER, SNVS124G, Rev. G, March 2023 (ds-lm2596: the output range and its tolerance, page 1; the supply range, page 5; the peak switch current limit, page 7; the minimum load, page 21); this manual: analysis/source, dmm-first/battery, dmm-functions/dc-voltage, bench/kit, safety/usb-not-isolated, bench/safe !#}
 {% set oh = ex("ohm-loop") %}
 {% set lo = ex("ohm-loop-10k") %}
 {% set h = ex("heat-1k") %}
 {% set r5 = ex("led-5v") %}
 {% if board.inside is defined %}{% set cell = board.inside.cell %}{% endif %}
+{% set d = ex("ds-lm2596") %}
 A **rail** is a point held at one voltage, with every part that needs that voltage joined to it. On a breadboard it is one of the long rows along the edge, and the battery's red wire goes to it. A rail stays steady only while its source can keep it steady. A source with its own resistance gives less voltage at its terminals as the current it supplies grows. The loss is that current times that resistance, as {{ ref("analysis/source", "A source and its load") }} works out.
 
 A logic level, a reference voltage and the reading of a converter each depend on the rail they are fed from. If the rail moves, each of them moves with it.
@@ -35,6 +36,28 @@ A small computer board, fed from a USB power bank, has a 5 V pin. The power bank
 Many power banks switch themselves off at a small load. That is a general property of such banks, and we have not measured the one you use. If the reading falls to 0 V with the LED on, the bank has switched off, so the reading says nothing about the 5 V pin. Unplug the bank, and use a bigger load or a different bank.
 
 **Check.** The loaded reading is below the unloaded one. The difference divided by {{ r5.current }} is the resistance of the path from the bank to the pin, with its cable and the board's own parts, at that load. A second load gives a second value; if the two agree, the measurements are consistent with one resistance.
+
+### Measure it: an adjustable module at 5 V (not run)
+
+This section is an expectation. We hold no module, so nobody has built it or read it, and it stays NOT RUN until someone does. The figures are the chip's, from {{ d.document }}. What only the module's own parts decide is printed below as something to read, not as a figure.
+
+You need the adjustable module, which is built on the LM2596 chip and is an optional part of the kit, the kit's 9 V battery with its clip, the test leads, two clip leads, and the kit's resistors of {{ oh.ohms }} and {{ lo.ohms }}. The chip takes an input from {{ d.supply_range }} (page {{ d.supply_range_page }}), so the 9 V battery is inside that range. Unplug the module from the battery whenever it is not in use.
+
+1. With nothing on the module's output, clip the battery's leads to its input, and clip the battery on last, as {{ ref("bench/safe", "Stay safe while you build") }} says.
+2. Set the trimmer before any circuit is connected. Select DC volts, check the three things as in {{ ref("dmm-first/battery#check", "Measure a battery") }}, clip the black lead on the module's output minus and the red lead on its output plus, and turn the trimmer slowly until the output reads 5 V. Write down the reading.
+3. Disconnect the battery, and connect the {{ oh.ohms }} resistor across the output. Clip the battery on last, read the output with this load, and write it down. Disconnect the battery before you change the load.
+4. Disconnect the battery, take the {{ oh.ohms }} resistor out, and connect the {{ lo.ohms }} resistor across the output in its place. Clip the battery on last, read the output again, and write it down. Then disconnect the battery.
+
+**Check.** The reading with no load is the 5 V you set. The chip's sheet gives its output as {{ d.output_range }} (page {{ d.output_range_page }}, {{ d.output_range_condition }}). Read the tolerance in that line as a share of the 5 V you set: each loaded reading should fall inside it. A reading outside it: check the wiring, the trimmer's setting and the battery's voltage before you blame the module's parts.
+
+Things to read, which only the module's own parts decide:
+
+- The ripple on the output, read with the scope: the module's own capacitors and inductor set it.
+- The trimmer's range: the lowest and the highest output it can set.
+- The module's warmth after the heavier load has run for a while.
+- What the output does at the light load of {{ lo.ohms }}. The sheet's minimum load is {{ d.least_load }} ({{ d.least_load_condition }}, page {{ d.least_load_page }}).
+
+A short across the output is not part of this step. The chip's peak switch current limit is {{ d.current_limit }} (page {{ d.current_limit_page }}).
 
 ### How it fails, and how the instrument shows it
 
