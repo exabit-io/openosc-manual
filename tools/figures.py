@@ -2806,6 +2806,40 @@ DRAWINGS.update({
 })
 
 
+# ---- edition E, writer 2: numbers/binary, numbers/buses, numbers/program, between/to-voltage (one block) ----
+
+def numbers_binary_byte(ex):
+    """numbers/binary: the first byte the UART sketch sends as the eight levels it leaves the board in, least significant
+    first, each cell with its weight, and the same byte under them in bits, decimal and hexadecimal (ex["uart-byte"])."""
+    e = ex["uart-byte"]
+    bits = e["bits"].replace(" ", "")  # most significant first, as a number is written
+    sent = bits[::-1]                  # the order on the wire: least significant first
+    w, h, left, top, pw = 600, 260, 80, 40, 440
+    cw = pw / 8
+    hi, lo = top + 24, top + 104
+    points = []
+    for i, bit in enumerate(sent):
+        y = hi if bit == "1" else lo
+        points += [(left + i * cw, y), (left + (i + 1) * cw, y)]
+    body = [line(left, hi, left + pw, hi, colour=RULE, width=0.8, dash="4 3"),
+            line(left, lo, left + pw, lo, colour=RULE, width=0.8, dash="4 3"), path(points, colour=BLUE, width=2.4)]
+    for i, bit in enumerate(sent):
+        cx = left + (i + 0.5) * cw
+        body.append(text(cx, (hi if bit == "1" else lo) - 8, bit, size=TEXT, fill=INK))
+        body.append(text(cx, lo + 34, f"{2 ** i}", size=TEXT, fill=INK))
+    body.append(text(left - 8, hi + 4, "high", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left - 8, lo + 4, "low", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left, lo + 56, "time runs left to right: least significant bit first", size=TEXT, anchor="start", fill=MUTED))
+    body.append(text(w / 2, lo + 84, f"{bits[:4]} {bits[4:]} in bits = {e['dec']} in decimal = {e['hex']} in hexadecimal",
+                     size=TEXT, fill=INK))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({  # edition E, writer 2
+    "numbers-binary-byte": numbers_binary_byte,
+})
+
+
 if __name__ == "__main__":
     parts = yaml.safe_load((REPO / "circuits/parts.yml").read_text())["parts"]
     examples = course.load(parts)

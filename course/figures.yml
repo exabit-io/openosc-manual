@@ -116,3 +116,5 @@ figures:
   ir-rows: {alt: "A time line, expected: a long bar for the whole frame at the start, then two short bars, the repeat rows, each one period after the last, labelled as rows with no bytes."}
   onewire-sensor: {alt: "The sensor from the front, its flat face towards the reader: a body with a rounded top and three legs underneath, named left to right: GND, data, supply."}
   onewire-reset: {alt: "One trace, expected: the data line held low for the reset, then high; a short low pulse from the sensor, its answer; then high again, and the command bytes as slots, each with a short or a long low part, labelled with their hex values."}
+  # edition E, writer 2 (numbers, between): the drawings of the four sections (tools/figures.py, edition E block).
+  numbers-binary-byte: {alt: "One trace, expected: eight cells side by side, each at the high or the low level, the first byte the sketch sends in the order it leaves the board, the least significant bit first. Each cell carries its weight, 1 to 128, and its level as 1 or 0. Below, the same byte in bits, decimal and hexadecimal."}
