@@ -6,7 +6,7 @@ A **wave** is a voltage that rises and falls and repeats. Its shape says how it 
 
 ### The shapes
 
-A **sine wave** is the smooth curve you get from the height of a point going round a circle at a steady speed: it climbs, flattens at the top, falls, flattens at the bottom, and starts again. A mass on a spring swings this way. Not every smooth repeating wave is a sine, but any repeating wave can be built by adding sines whose frequencies are whole multiples of its own. The sine is the generator's first shape.
+A **sine wave** is the smooth curve you get from the height of a point going round a circle at a steady speed: it climbs, flattens at the top, falls, flattens at the bottom, and starts again. A mass on a spring swings this way. Not every smooth repeating wave is a sine, but any repeating wave can be built by adding sines, whose frequencies are whole multiples of its own, and a steady level. The sine is the generator's first shape.
 
 {{ shot("scope-sine", "A sine wave on the oscilloscope, a picture made on a computer.") }}
 
@@ -33,10 +33,10 @@ You need the instrument and one probe.
 2. Show the duty ({{ ref("scope-measure/readouts", "Choose the readouts") }}) and read it.
 3. Set the generator to a sine at the same frequency and switch its output on ({{ ref("generator/waveforms", "Waveform and frequency") }}). Show {{ says("Vpp") }} and {{ says("AC RMS") }} on channel 1, and read both.
 
-**Check.** The frequency readout agrees with one divided by the period you counted. The reference, a square wave, reads a duty of {% if board.observed is defined %}{{ board.observed.probe_reference.readout_duty }} on the one instrument we looked at{% else %}about half{% endif %}. For the sine, the AC RMS divided by the peak to peak is {{ w.rms }} ÷ {{ w.peak_to_peak }}, about 0.35, whatever height the generator gives: a height we know only as nominal. The reference's frequency is the known quantity; its height is not.
+**Check.** The frequency readout agrees with one divided by the period you counted. The reference, a square wave, {% if board.observed is defined %}read a duty of {{ board.observed.probe_reference.readout_duty }} on the one instrument we looked at{% else %}should read a duty of about half{% endif %}. For the sine, the AC RMS divided by the peak to peak is {{ w.rms }} ÷ {{ w.peak_to_peak }}, about 0.35, whatever height the generator gives: a height we know only as nominal. The reference's frequency is the known quantity; its height is not.
 
 ### In the instrument
 
-The readout list is in {{ ref("scope-measure/readouts", "Automatic measurements") }}: frequency, period, peak to peak, the average, the RMS with the average included, and the AC RMS with it taken out.{% if board.observed is defined %} On one ZT-706S the reference read {{ board.observed.probe_reference.frequency }}, and a sine set to {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at {{ board.observed.generator_sine.frequency }}, standing on the zero line. We saw each once, with no standard to compare them with. That sine stood on a level: its lowest point was {{ board.observed.generator_sine.lowest }}, so its middle sat near {{ z.level }}, its AC RMS was about {{ z.ac_rms }} and its RMS with the level included about {{ z.total_rms }}, worked from that one reading.{% endif +%}
+The readout list is in {{ ref("scope-measure/readouts", "Automatic measurements") }}: frequency, period, peak to peak, the average, the RMS with the average included, and the AC RMS with it taken out.{% if board.observed is defined %} On one ZT-706S the reference read {{ board.observed.probe_reference.frequency }}, and a sine set to {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at {{ board.observed.generator_sine.frequency }}. We saw each once, with no standard to compare them with. That sine stood on a level: its lowest point was {{ board.observed.generator_sine.lowest }}, so its middle sat at about {{ z.level }}, its AC RMS was about {{ z.ac_rms }} and its RMS with the level included about {{ z.total_rms }}, worked from that one reading.{% endif +%}
 
 **Read more.** {{ book() }}.

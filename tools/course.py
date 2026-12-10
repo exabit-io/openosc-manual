@@ -189,8 +189,9 @@ def wave_seen(v, entry):
 
     peak = volts("peak_to_peak") / 2
     level = volts("lowest") + peak
-    return {"peak_to_peak": eng(2 * peak, "V"), "level": eng(level, "V"), "ac_rms": eng(peak / 2 ** 0.5, "V"),
-            "total_rms": eng((level ** 2 + peak ** 2 / 2) ** 0.5, "V")}
+    # Two figures: the lowest point is read as "about 0 V", which supports no more.
+    return {"peak_to_peak": eng(2 * peak, "V"), "level": eng(level, "V", 2), "ac_rms": eng(peak / 2 ** 0.5, "V", 2),
+            "total_rms": eng((level ** 2 + peak ** 2 / 2) ** 0.5, "V", 2)}
 
 
 def ladder2(v, entry):
