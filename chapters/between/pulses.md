@@ -8,18 +8,20 @@ A resistor and a capacitor average the pulses: the voltage on the capacitor sett
 the gap between the high and the low level. So a train of pulses makes a steady voltage, and the duty sets where that
 voltage sits.
 
-The instrument uses the same idea. Its front end sets its offsets from pulses averaged into a level{% if board.id == "zt703s" %}, and its 1 kHz reference is a pulse train of its own{% endif %}.
+The instrument's front end drives its offsets with pulse trains from a timer. That a resistor and a capacitor average them,
+as this circuit does, is not in the firmware, and we have not traced it on the board.
 
 {{ figure("pulses-duties", "Two square waves, each with three cycles: one with a short high part, one with a long one. A dashed line marks each one's average, the low level plus the duty times the gap between the levels.") }}
 
 ### The duties the firmware sets
 
-The front end's offset PWM starts with a compare value of {{ o.compare }}, in a period of {{ o.counts }} counts. The output
-is high for that many counts of each period, so its duty is {{ o.duty }}. The counter runs from zero to the top of the period,
-and the period is the top plus one.
+The front end's offset PWM starts with a compare value of {{ o.compare }} in a period of {{ o.counts }} counts: {{ o.duty }} of
+the period. So the pulses spend that share of each cycle at one level and the rest at the other, whichever polarity the pin
+takes. The counter runs from zero to the top of the period, and the period is the top plus one.
 
-The frequency of that PWM is not printed. Its timer clock is not read by the firmware, so the firmware gives us no figure for
-the rate of the pulses, and we do not work one out.
+We have not worked out the frequency of that PWM. It is the timer's clock over {{ o.counts }} counts, and we have not worked
+that clock out.
+
 {% if board.id == "zt703s" %}
 On the ZT-703S the 1 kHz reference is a pulse train as well: its compare value is {{ rf.compare }} of {{ rf.counts }} counts, so its
 duty is {{ rf.duty }}, at {{ fw.reference_hz }}.
@@ -44,13 +46,16 @@ thing to that build: the readings at two duties.
 6. Write the two duties, the two averages and the two sets of levels down together.
 
 **Check.** Each average is the low level plus the duty times the difference between the high and the low level you read on
-channel 1, within the ripple: about {{ c.ripple }} of that difference at half duty, from the resistor and the capacitor at
-this frequency. A reading outside that is a fault to look for first in the duty setting and in the wiring.
+channel 1, to within the ripple, about {{ c.ripple }} of that difference at half duty, and to within the scope's own step as
+well: {{ ref("between/to-number", "A voltage becomes a number") }} explains that step. So set the volts per division so that
+channel 1's two levels fill the screen, which makes the step as small as the scope gives. A reading outside that is a fault to
+look for first in the duty setting and in the wiring.
 
 ### In the instrument
 
-{% if board.inside is defined %}The front end sets its offsets by pulses averaged into a level, as the circuit above does. At its
-start value the offset PWM's duty is {{ o.duty }}. {{ ref("inside/blocks", "the block diagram") }} names the front end. The frequency of that
-PWM is not printed here, as above.{% else %}We have not examined the board of the ZT-703S for its front end, so we do not say how its offsets are set.{% endif +%}
+{% if board.inside is defined %}The front end is a block of {{ ref("inside/blocks", "How the parts work together") }}. It drives its offsets from two
+pulse trains of one timer, TIM8, as that block diagram names them. The firmware gives the start value of the first, and its
+duty is {{ o.duty }}, as above. That those pulses are averaged into a level, as the circuit above does, is not in the firmware,
+and we have not traced it on the board. We have not worked out their frequency, as above.{% else %}We have not examined the board of the ZT-703S for its front end, so we do not say how its offsets are set.{% endif +%}
 
 **Read more.** {{ book() }}.
