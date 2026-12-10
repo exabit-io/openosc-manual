@@ -21,7 +21,7 @@ $$\frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2}$$
 
 For two parts this is the product over the sum:
 
-$$R = \frac{R_1 \times R_2}{R_1 + R_2}$$
+$$R = \frac{R_1 R_2}{R_1 + R_2}$$
 
 With the {{ p.r1 }} and the {{ p.r2 }} of the example, the product over the sum is {{ p.total }}, the figure the reciprocals give.
 
