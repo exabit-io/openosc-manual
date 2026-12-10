@@ -13,11 +13,11 @@ The FFT can average a number of pictures of a spectrum, which reduces the noise 
 
 ### Measure it
 
-You need the oscilloscope and its probe, and the USB cable out. Nothing else is connected to anything else in this exercise.
+You need the oscilloscope and its probe, and the USB cable out. Nothing else is connected to anything else in this exercise, and no mains lead comes into it.
 
 1. Take the USB cable out of the instrument ({{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}). Turn channel 1 on, and set the volts per division to the smallest value the instrument offers, as {{ ref("scope-controls/vertical", "Change the volts per division") }} shows. Press {{ key("MODE") }} for the oscilloscope if the meter is showing.
 2. Join the probe's tip to its own ground clip. The input now sees no signal. Write down what the trace does. We have not measured the instrument's own noise floor, so we give no figure for it.
-3. Lift the tip from the clip, and hold it in your bare hand with the ground clip on nothing. Write down what the trace does.
+3. Lift the tip from the clip, and hold it in your bare hand with the ground clip on nothing. This step is the exception to the rule in {{ ref("safety/limits#before-every-measurement", "Before every measurement") }}, "Keep your fingers behind the protective collar of the probe". It holds only with the instrument on {% if board.inside is defined %}its cell{% else %}its own power{% endif %}, the USB cable out, and nothing else connected, so that nothing but the instrument is connected to you. Write down what the trace does.
 
 The check: the tip joined to its own ground clip gives the smallest trace. The tip in the hand gives a larger one, with a regular ripple, because your body usually picks up the mains. The result depends on the room. If the hand trace is no larger than the other, check that channel 1 is on and that the probe is set as {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }} says, and try again.
 
