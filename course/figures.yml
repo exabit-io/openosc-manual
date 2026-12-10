@@ -119,3 +119,7 @@ figures:
   ir-rows: {alt: "A time line, expected: a long bar for the whole frame at the start, then two short bars, the repeat rows, each one period after the last, labelled as rows with no bytes."}
   onewire-sensor: {alt: "The sensor from the front, its flat face towards the reader: a body with a rounded top and three legs underneath, named left to right: GND, data, supply."}
   onewire-reset: {alt: "One trace, expected: the data line held low for the reset, then high; a short low pulse from the sensor, its answer; then high again, and the command bytes as slots, each with a short or a long low part, labelled with their hex values."}
+  # between/meter (writer 1, edition E)
+  meter-counts: {alt: "One range as a long bar from zero to its full scale, ticked at each tenth, the counts running across it; beneath it ten counts magnified, the first marked as one step of the last digit. Drawn from the meter's counting, not measured."}
+  # between/pulses (writer 1, edition E)
+  pulses-duties: {alt: "Two square waves one above the other on one time axis, three cycles each: the upper with a short high part, the lower with a long one. Each has a dashed line at its average, which sits near the low level for the short high part and higher for the long one. Drawn, not measured."}

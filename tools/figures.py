@@ -2893,6 +2893,60 @@ DRAWINGS.update({
 })
 
 
+def meter_counts(ex):
+    """between/meter: one range as a bar from zero to its full scale, the counts running across it, and beneath it ten
+    counts magnified, the first marked as one step of the last digit. No number is drawn: the figure is the same on
+    both boards, and the sizes are in the text (examples meter-706s and meter-703s)."""
+    w, h, left, pw, bar_top = 600, 216, 40, 520, 50
+    body = [f'<rect x="{left}" y="{bar_top}" width="{pw}" height="26" fill="{WASH}" stroke="{RULE}"/>']
+    for k in range(1, 10):  # tenths of the scale, for the eye: the counts are too many to draw
+        x = left + pw * k / 10
+        body.append(line(x, bar_top, x, bar_top + 26, RULE, 1.0))
+    body += [
+        text(left, bar_top - 10, "zero", size=PS, anchor="start", fill=MUTED),
+        text(left + pw, bar_top - 10, "full scale of the range", size=PS, anchor="end", fill=MUTED),
+        text(left + pw / 2, bar_top + 46, "the counts run across the whole range, one after another", size=PS, fill=MUTED),
+    ]
+    cell, zx, zy = 26, left + 10, 132
+    for k in range(10):
+        body.append(f'<rect x="{zx + k * cell:.1f}" y="{zy}" width="{cell}" height="28" fill="{BLUE if k == 0 else WASH}"'
+                    f' fill-opacity="{0.22 if k == 0 else 1}" stroke="{RULE}"/>')
+    body += [
+        line(zx, zy - 8, zx + cell, zy - 8, BLUE, 1.6),
+        text(zx + cell / 2, zy - 14, "one step", size=PS, fill=BLUE),
+        text(zx, zy + 48, "ten counts, magnified: one count is one step of the last digit", size=PS, anchor="start", fill=INK),
+        text(w / 2, h - 8, "expected: the steps as the counts make them, drawn, not measured", size=PS, fill=MUTED),
+    ]
+    return frame(w, h, body)
+
+
+def pulses_duties(ex):
+    """between/pulses: two square waves, each with three cycles, a short high part above and a long one below, and a
+    dashed line at each one's average: the low level plus the duty times the gap. The two shares are the section's
+    example, a shape, not a reading; the averages are the shares of the gap."""
+    w, h, left, period, cycles = 600, 260, 70, 120, 3
+    body = []
+    for row, (share, label, colour) in enumerate(((0.25, "a short high part", BLUE), (0.75, "a long high part", RED))):
+        hi, lo = 40 + row * 110, 100 + row * 110
+        pts = []
+        for k in range(cycles):
+            x0 = left + k * period
+            pts += [(x0, lo), (x0, hi), (x0 + share * period, hi), (x0 + share * period, lo)]
+        pts.append((left + cycles * period, lo))
+        avg = lo - share * (lo - hi)
+        body += [
+            text(left, hi - 10, label, size=PS, anchor="start", fill=colour),
+            path(pts, colour, 1.8),
+            line(left, avg, left + cycles * period, avg, INK, 1.0, dash="4 3"),
+            text(left + cycles * period + 8, avg + 4, "average", size=PS, anchor="start", fill=MUTED),
+        ]
+    body.append(text(w / 2, h - 8, "expected: a shape, drawn, not measured; each average is the low level plus the duty times the gap", size=PS, fill=MUTED))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"meter-counts": meter_counts, "pulses-duties": pulses_duties})  # between/meter, between/pulses
+
+
 if __name__ == "__main__":
     parts = yaml.safe_load((REPO / "circuits/parts.yml").read_text())["parts"]
     examples = course.load(parts)
