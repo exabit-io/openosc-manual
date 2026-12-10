@@ -637,7 +637,11 @@ def firmware_values():
         specs = yaml.safe_load((REPO / "course/firmware.yml").read_text())["constants"]
         _FIRMWARE = {}
         for key, spec in specs.items():
-            groups = [_cpp_number(g) for g in _found(root, key, spec)]
+            if "count" in spec:  # how many times a token stands in the one match: the leads of a run of pins() calls
+                import re
+                groups = [len(re.findall(spec["count"], g)) for g in _found(root, key, spec)]
+            else:
+                groups = [_cpp_number(g) for g in _found(root, key, spec)]
             _FIRMWARE[key] = (spec, groups)
     return _FIRMWARE
 

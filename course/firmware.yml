@@ -154,3 +154,10 @@ constants:
   dc_range_703s_3: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt703s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 6, unit: V}
   dc_decimals_703s_4: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt703s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 7}
   dc_range_703s_4: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt703s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 8, unit: V}
+  # The display's parallel bus (writer 2, numbers/buses): the pins() calls that give leads to the LTDC stand in one run,
+  # found once (a call elsewhere in the file makes a second run and stops the build); `count` counts the GPIO_PIN_ names
+  # in it. The pixel format gives the bits of red, green and blue.
+  display_leads: {file: src/display/panel.cpp, pattern: '((?:\n[ \t]*pins\(GPIO[A-K], [^;]+?, GPIO_AF\d+_LTDC\);)+)', count: 'GPIO_PIN_\d+'}
+  display_bits_red: {file: src/display/panel.cpp, pattern: 'PixelFormat = LTDC_PIXEL_FORMAT_RGB(\d)(\d)(\d);', group: 1}
+  display_bits_green: {file: src/display/panel.cpp, pattern: 'PixelFormat = LTDC_PIXEL_FORMAT_RGB(\d)(\d)(\d);', group: 2}
+  display_bits_blue: {file: src/display/panel.cpp, pattern: 'PixelFormat = LTDC_PIXEL_FORMAT_RGB(\d)(\d)(\d);', group: 3}
