@@ -127,7 +127,7 @@ Monitor** shows the temperature while the board is on the computer, with the pro
 - **No port appears.** The cable may only charge, or the computer may need a driver for the board's USB chip. Ask
   the seller of the board which chip it has.
 - **The upload fails.** Check that the board chosen under **Tools** is the one you have, and that the port is right.
-  With an original Nano sold before 2018, or a Nano made by others than Arduino, also try **Tools**, then **Processor**, then **ATmega328P (Old Bootloader)**.
+  With an older original Nano, or a Nano made by others than Arduino, also try **Tools**, then **Processor**, then **ATmega328P (Old Bootloader)**.
 - **The program says it cannot find `OneWire.h`.** The OneWire library is not installed.
 - **The board does nothing on the power bank.** Some power banks switch themselves off at a small load. That is a general property of such banks, not a reading of ours.
   While the bank is connected, look at the board's power light and see whether it goes out. Then disconnect the power bank
