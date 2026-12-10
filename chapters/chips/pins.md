@@ -9,7 +9,7 @@ Lead 1 is usually marked by a notch cut into one end of the package, a dot or a 
 
 ### Counting
 
-Put the notch at the top, as seen from above. Lead 1 is the lead on the left of the notch. The count runs anticlockwise: leads 2, 3 and 4 go down the left side, lead 5 is the lowest lead on the right, and lead 8 is the lead on the right of the notch, across it from lead 1. With a dot or a dent in place of the notch, the data sheet's drawing gives lead 1 beside it.
+Put the notch at the top, as seen from above. Lead 1 is the lead on the left of the notch. The count runs anticlockwise: leads 2, 3 and 4 go down the left side, lead 5 is the lowest lead on the right, leads 6 and 7 go up the right side, and lead 8 is the lead on the right of the notch, across it from lead 1. With a dot or a dent in place of the notch, the data sheet's drawing gives lead 1 beside it.
 
 The data sheets of the two kit chips print their leads in this order. The NE555's, from {{ n.document }}, page {{ n.pins_page }}: {{ n.pins }}. The LM358's, from {{ l.document }}, page {{ l.pins_page }}: {{ l.pins }}. In both, lead 1 and lead 8 sit at the same end, one either side of the notch.
 
