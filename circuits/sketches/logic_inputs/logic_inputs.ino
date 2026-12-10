@@ -1,6 +1,6 @@
 // logic_inputs.ino: pins D6 and D7 driven through the four rows of a two-input table, one row at a time.
 //
-// NOT RUN: compiled by the manual's host check only; nobody has loaded it onto a board yet.
+// NOT RUN: compiled by the manual's host check only; we have not loaded it onto a board.
 //
 // Board:      Arduino Uno R3 or Nano, or a compatible board (ATmega328P).
 // Libraries:  none.

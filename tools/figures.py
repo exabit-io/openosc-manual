@@ -2384,7 +2384,7 @@ def nand_gate(ex):
         body.append(text(right + 18, y + 4, str(right_pin), size=PS, anchor="start", fill=MUTED))
         body.append(text(left + 6, y + 4, ln, size=PS, anchor="start", fill=BLUE if ln in gate else INK, weight=600 if ln in gate else 400))
         body.append(text(right - 6, y + 4, rn, size=PS, anchor="end", fill=BLUE if rn in gate else INK, weight=600 if rn in gate else 400))
-    body.append(text((left + right) / 2, top + 7 * pitch + 22, "the 74HC00: gate 1 in blue", size=PS, fill=MUTED))
+    body.append(text((left + right) / 2, top + 7 * pitch + 22, "the 74HC00: gate 1 and the power pins in blue", size=PS, fill=MUTED))
     # the symbol: a NAND gate, drawn from inputs A and B to the output Y with the inversion bubble
     x0, t, hgt = 60, 120, 60
     r, xc = hgt / 2, x0 + 30
@@ -2406,7 +2406,7 @@ def nand_gate(ex):
     for k, (a, b, y) in enumerate([("L", "L", "H"), ("L", "H", "H"), ("H", "L", "H"), ("H", "H", "L")]):
         yy = ty + 30 + 26 * k
         body += [text(tx + 22, yy, a, size=PS), text(tx + 66, yy, b, size=PS), text(tx + 110, yy, y, size=PS, weight=600)]
-    body.append(text(tx + 65, ty + 30 + 26 * 4 + 10, "from the sheet, page 10", size=PS, fill=MUTED))
+    body.append(text(tx + 65, ty + 30 + 26 * 4 + 10, "from the sheet's function table", size=PS, fill=MUTED))
     body.append(text(w / 2, h - 8, "drawn from the sheet's pin table and function table, not measured", size=PS, fill=MUTED))
     return frame(w, h, body)
 
