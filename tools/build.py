@@ -295,7 +295,7 @@ class Book:
             "year": datetime.datetime.fromtimestamp(self.epoch, datetime.timezone.utc).year,
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
             "place": self.place, "front": self.front, "photo": self.photo,
-            "blocks": self.blocks, "blocks_table": self.blocks_table, "package": self.package,
+            "blocks": self.blocks, "blocks_table": self.blocks_table, "blocks_word": self.blocks_word, "current_path": self.current_path, "package": self.package,
             "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite, "the_book": self.book,
             # The electronics part (job 9): a part of the board by its id, a worked example, one of our drawings.
             "onboard": self.onboard, "ex": self.ex, "figure": self.figure,
@@ -432,6 +432,24 @@ class Book:
         """The table under the block diagram: how the firmware connects the processor to each block, with the pins
         and the lines of source that set them."""
         return "\n\n" + blocks.table(self.board) + "\n\n"
+
+    def current_path(self, caption):
+        """Our own drawing of the meter's current path at the jack end of the board, alone (tools/blocks.py path_svg): the jacks, the
+        two fuses, the pad at the bare wire's upper end and the COM jack, with what each joint read on ohms, from board.inside.measured
+        and board.inside.traced. A joint nobody read is dashed where a photograph traced it and absent where nothing did. Only for the
+        ZT-706S: {% if board.inside is defined %}."""
+        drawing = described(blocks.path_svg(self.board), blocks.path_alt(self.board))
+        return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
+                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+
+    def blocks_word(self, which):
+        """One of the three tables of the control word, bit by bit (tools/blocks.py): "words" (what the firmware writes), "bits"
+        (each bit, with the line of source) or "codes" (the range codes). Read from the firmware's source on every build, which
+        stops when a cited line or a number no longer agrees with the rows. Only for the ZT-706S: {% if board.inside is defined %}."""
+        tables = dict(zip(("words", "bits", "codes"), blocks.word_tables(self.board, openosc.root())))
+        if which not in tables:
+            fail(f"blocks_word({which!r}): one of words, bits, codes")
+        return "\n\n" + tables[which] + "\n\n"
 
     # ---- practice circuits (circuits/*.yml, tools/circuits.py) ------------------------------------
 
@@ -989,6 +1007,9 @@ class Book:
         if print_variant:
             command += ["--lua-filter", str(MANUAL / "assets/footnotes.lua")]
         run(command, cwd=self.out)
+        if print_variant:
+            path = self.out / output
+            path.write_text(number_continued_lists(path.read_text()))
 
     def pdf(self, page):
         label, size = PAGES[page]
@@ -1020,6 +1041,23 @@ class Book:
         elif result.stdout.strip():  # what it put right by itself: page numbers that WeasyPrint left a page behind
             print(f"manual: {self.board['id']}: {label}:\n{result.stdout.rstrip()}")
         return self.out / target
+
+
+# A numbered list that goes on after a paragraph, a box or a heading carries start="N" in the HTML. A browser numbers
+# it from N. WeasyPrint 70.0 does not read the attribute and prints the list from 1, so "repeat steps 9 and 10" pointed
+# at steps the page did not have, and the questions of a chapter no longer matched their answers (found in print by
+# the course team, December 2026; in every edition until 0.23.20-4). The list's counter is therefore set in a style,
+# which WeasyPrint does read, in the print variant only.
+_CONTINUED_LIST = re.compile(r'<ol\b([^>]*?)\bstart="(\d+)"([^>]*)>')
+
+
+def number_continued_lists(text):
+    def numbered(match):
+        before, start, after = match.groups()
+        if "style=" in before + after:
+            fail(f'a numbered list with start="{start}" already carries a style: tools/build.py cannot set its counter')
+        return f'<ol{before}start="{start}"{after} style="counter-reset: list-item {int(start) - 1}">'
+    return _CONTINUED_LIST.sub(numbered, text)
 
 
 def weasyprint_python():

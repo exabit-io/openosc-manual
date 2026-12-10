@@ -161,3 +161,5 @@ constants:
   display_bits_red: {file: src/display/panel.cpp, pattern: 'PixelFormat = LTDC_PIXEL_FORMAT_RGB(\d)(\d)(\d);', group: 1}
   display_bits_green: {file: src/display/panel.cpp, pattern: 'PixelFormat = LTDC_PIXEL_FORMAT_RGB(\d)(\d)(\d);', group: 2}
   display_bits_blue: {file: src/display/panel.cpp, pattern: 'PixelFormat = LTDC_PIXEL_FORMAT_RGB(\d)(\d)(\d);', group: 3}
+  # edition E, course writer 2 (root-c5 [219a99]): the plot's width in pixels (plot_frame.hpp). One pixel of a division is this over scope_columns (between/to-voltage, numbers/binary, numbers/buses, numbers/program).
+  scope_plot_width: {file: include/openosc/ui/scope/plot_frame.hpp, name: PlotWidth}

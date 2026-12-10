@@ -2541,13 +2541,13 @@ def _wave(fn, span, left, pw, top, ph, lo, hi, colour, width=2.0, n=1200):
     return path(pts, colour, width)
 
 
-def _axes(left, top, pw, ph, span, step, lo, hi, marks, unit="s", xlabels=True):
+def _axes(left, top, pw, ph, span, step, lo, hi, marks, unit="s", xlabels=True, digits=2):
     body = [line(left, top + ph, left + pw, top + ph), line(left, top, left, top + ph)]
     if xlabels:
         k = 0
         while k * step <= span * (1 + 1e-9):
             x = left + pw * k * step / span
-            body += [line(x, top + ph, x, top + ph + 5), text(x, top + ph + 21, eng(k * step, unit, 2), size=TEXT)]
+            body += [line(x, top + ph, x, top + ph + 5), text(x, top + ph + 21, eng(k * step, unit, digits), size=TEXT)]
             k += 1
     for value, label in marks:
         y = top + ph * (1 - (value - lo) / (hi - lo))
@@ -2857,7 +2857,7 @@ def ir_leader(ex):
     top2, ph2 = 250, 110
     body.append(_channel_name(left, top2, "the first bit, zoomed", BLUE))
     body.append(_wave(lambda tt: level(first + tt), zoom, left, pw, top2, ph2, 0, c.BOARD_VOLTS, BLUE, 2.0, n=1200))
-    body += _axes(left, top2, pw, ph2, zoom, c.BIT_BURST, 0, c.BOARD_VOLTS, [(0, "0 V"), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))])
+    body += _axes(left, top2, pw, ph2, zoom, c.BIT_BURST, 0, c.BOARD_VOLTS, [(0, "0 V"), (c.BOARD_VOLTS, eng(c.BOARD_VOLTS, "V"))], digits=3)
     burst_end = c.BIT_BURST
     space_end = c.BIT_BURST + (3 if example[0] else 1) * c.BIT_BURST
     y = top2 + ph2 + 44  # the brackets sit under the first bit's own low burst and high space
@@ -3019,6 +3019,158 @@ def pulses_duties(ex):
 
 
 DRAWINGS.update({"meter-counts": meter_counts, "pulses-duties": pulses_duties})  # between/meter, between/pulses
+
+
+# ---- edition E, writer 2: numbers/binary, numbers/buses, numbers/program, between/to-voltage (one block) ----
+
+def numbers_binary_byte(ex):
+    """numbers/binary: the first byte the UART sketch sends as the eight levels it leaves the board in, least significant
+    first, each cell with its weight, and the same byte under them in bits, decimal and hexadecimal (ex["uart-byte"])."""
+    e = ex["uart-byte"]
+    bits = e["bits"].replace(" ", "")  # most significant first, as a number is written
+    sent = bits[::-1]                  # the order on the wire: least significant first
+    w, h, left, top, pw = 600, 260, 80, 40, 440
+    cw = pw / 8
+    hi, lo = top + 24, top + 104
+    points = []
+    for i, bit in enumerate(sent):
+        y = hi if bit == "1" else lo
+        points += [(left + i * cw, y), (left + (i + 1) * cw, y)]
+    body = [line(left, hi, left + pw, hi, colour=RULE, width=0.8, dash="4 3"),
+            line(left, lo, left + pw, lo, colour=RULE, width=0.8, dash="4 3"), path(points, colour=BLUE, width=2.4)]
+    for i, bit in enumerate(sent):
+        cx = left + (i + 0.5) * cw
+        body.append(text(cx, (hi if bit == "1" else lo) - 8, bit, size=TEXT, fill=INK))
+        body.append(text(cx, lo + 34, f"{2 ** i}", size=TEXT, fill=INK))
+    body.append(text(left - 8, hi + 4, "high", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left - 8, lo + 4, "low", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left, lo + 56, "time runs left to right: least significant bit first", size=TEXT, anchor="start", fill=MUTED))
+    body.append(text(w / 2, lo + 84, f"{bits[:4]} {bits[4:]} in bits = {e['dec']} in decimal = {e['hex']} in hexadecimal",
+                     size=TEXT, fill=INK))
+    return frame(w, h, body)
+
+
+def numbers_buses_frame(ex):
+    """numbers/buses: the serial side, one byte of the UART line as its frame is read: the line high, a low start bit, the
+    eight data bits least significant first, a high stop bit, and the line high again (ex["uart-byte"], ex["uart-bit-set"])."""
+    e, t = ex["uart-byte"], ex["uart-bit-set"]
+    data = e["sent"].replace(" ", "")  # least significant first, as it leaves the board
+    cells = [("start", "0")] + [(str(2 ** i), bit) for i, bit in enumerate(data)] + [("stop", "1")]
+    w, h, left, top, pw = 600, 230, 70, 46, 480
+    cw = pw / len(cells)
+    hi, lo = top + 22, top + 100
+    points = [(left, hi)]
+    for i, (_, bit) in enumerate(cells):
+        y = hi if bit == "1" else lo
+        points += [(left + i * cw, y), (left + (i + 1) * cw, y)]
+    points.append((left + pw + 30, hi))
+    body = [line(left, hi, left + pw, hi, colour=RULE, width=0.8, dash="4 3"),
+            line(left, lo, left + pw, lo, colour=RULE, width=0.8, dash="4 3"), path(points, colour=BLUE, width=2.4)]
+    for i, (name, bit) in enumerate(cells):
+        cx = left + (i + 0.5) * cw
+        body.append(text(cx, (hi if bit == "1" else lo) - 8, bit, size=TEXT, fill=INK))
+        body.append(text(cx, lo + 34, name, size=TEXT, fill=INK))
+    body.append(text(left - 8, hi + 4, "high", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left - 8, lo + 4, "low", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left, lo + 62, f"one byte of ten bits: {t['byte']} at {t['rate']} bits a second, {t['bit']} a bit",
+                     size=TEXT, anchor="start", fill=INK))
+    return frame(w, h, body)
+
+
+def numbers_buses_lines(ex):
+    """numbers/buses: the parallel side, the instrument's own display bus: the processor and the display joined by one line
+    for each of the display's leads the firmware sets (ex["firmware"]); a pixel's bits from its three colour counts. What
+    each lead carries is not drawn: neither the firmware nor the board file says."""
+    f = ex["firmware"]
+    leads = int(f["display_leads"])
+    colours = [int(f["display_bits_red"]), int(f["display_bits_green"]), int(f["display_bits_blue"])]
+    w, h = 600, 230
+    by, bh = 74, 112
+    body = [text(w / 2, 22, "the display's bus: one line for each lead, in parallel", size=TEXT, fill=MUTED)]
+    body.append(text(w / 2, by - 12, f"{leads} leads", size=TEXT, fill=INK))
+    for k in range(leads):
+        y = by + 12 + k * (bh - 24) / (leads - 1)
+        body.append(line(170, y, 430, y, colour=BLUE, width=1.4))
+    body.append(frame_box(40, by, 130, bh, "processor"))
+    body.append(frame_box(430, by, 130, bh, "display"))
+    body.append(text(w / 2, by + bh + 30, f"a pixel: {colours[0]} + {colours[1]} + {colours[2]} = {sum(colours)} bits of colour",
+                     size=TEXT, fill=INK))
+    return frame(w, h, body)
+
+
+def frame_box(x, y, width, height, label):
+    """A plain box with its name inside, for the block drawings of edition E."""
+    return (f'<rect x="{x}" y="{y}" width="{width}" height="{height}" fill="{WASH}" stroke="{INK}" stroke-width="1.2"/>'
+            + text(x + width / 2, y + height / 2 + 4, label, size=TEXT, fill=INK))
+
+
+def numbers_program_loop(ex):
+    """numbers/program: the loop of program_loop as its steps, and the same loop as the numbers it holds: the two levels as
+    1 and 0, and the wait as the two bytes of its constant (ex["program-half"]), with the period the two waits make."""
+    n, p = ex["program-half"], ex["program-period"]
+    w, h = 600, 280
+    steps = ["1  set pin D9 high", f"2  wait {p['half']}", "3  set pin D9 low", f"4  wait {p['half']}", "then back to step 1"]
+    body = [text(40, 34, "the loop as steps", size=TEXT, anchor="start", fill=MUTED)]
+    for k, label in enumerate(steps):
+        body.append(frame_box(40, 46 + k * 42, 250, 30, label))
+    body.append(text(330, 34, "the same loop as numbers", size=TEXT, anchor="start", fill=MUTED))
+    rows = {0: ["D9 high: 1"], 1: [f"wait: {n['dec']} = {n['hex']} in hexadecimal", f"= {n['bits']} in bits (two bytes)"],
+            2: ["D9 low: 0"], 3: [f"wait: {n['dec']} = {n['hex']} in hexadecimal", f"= {n['bits']} in bits (two bytes)"]}
+    for k, lines in rows.items():  # each row beside its step box, centred on it
+        centre = 46 + k * 42 + 15
+        for j, label in enumerate(lines):
+            y = centre + 4 - (len(lines) - 1) * 7 + j * 14
+            body.append(text(330, y, label, size=TEXT, anchor="start", fill=INK))
+    body.append(text(w / 2, h - 16, f"the period is two waits: {p['period']}, a frequency of {p['freq']}, plus the loop's own time",
+                     size=TEXT, fill=INK))
+    return frame(w, h, body)
+
+
+def between_to_voltage_steps(ex):
+    """between/to-voltage: twelve of the ZT-706S module's points at the middle of its sine's range, where the steps are
+    steepest (the points either side of the middle), each held as a stair over the smooth sine behind them. The count and
+    the codes are the module's (ModuleWave::samples, Sine, the top byte 255); the scale shows the codes around the middle."""
+    from math import pi, sin
+    s = ex["module-sine"]
+    n = int(s["points"])
+    shown = list(range(-6, 6))  # twelve points, six either side of the middle
+    w, h, left, top, pw, ph = 600, 300, 70, 40, 480, 190
+    lo, hi = 95, 160
+
+    def y_of(code):
+        return top + ph * (1 - (code - lo) / (hi - lo))
+
+    def code_at(theta):
+        return 255 * (1 + sin(theta)) / 2
+
+    cw = pw / len(shown)
+    stairs = []
+    for k, i in enumerate(shown):
+        y = y_of(round(code_at(2 * pi * i / n)))
+        stairs += [(left + k * cw, y), (left + (k + 1) * cw, y)]
+    smooth = [(left + pw * t / 120, y_of(code_at(2 * pi * (-6 + 12 * t / 120) / n))) for t in range(121)]
+    body = [line(left, top, left + pw, top, colour=RULE, width=0.8, dash="4 3"),
+            line(left, top + ph, left + pw, top + ph, colour=RULE, width=0.8, dash="4 3"),
+            path(smooth, colour=RULE, width=5.0), path(stairs, colour=BLUE, width=1.6)]
+    for k, i in enumerate(shown):
+        body.append(text(left + (k + 0.5) * cw, top + ph + 16, f"{i}", size=TEXT, fill=MUTED))
+    body.append(text(left - 8, top + 4, f"{hi}", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left - 8, top + ph + 4, f"{lo}", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left, top + ph + 44, f"points numbered from the middle (0); each held {s['step']}", size=TEXT,
+                     anchor="start", fill=INK))
+    body.append(text(left, top + ph + 62, "code, on a scale that shows only the middle; grey: the smooth sine", size=TEXT,
+                     anchor="start", fill=MUTED))
+    body.append(text(w / 2, 22, f"twelve of the {n} points, at the middle of the range where the steps are steepest",
+                     size=TEXT, fill=MUTED))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({  # edition E, writer 2
+    "between-to-voltage-steps": between_to_voltage_steps,
+    "numbers-binary-byte": numbers_binary_byte,
+    "numbers-buses-frame": numbers_buses_frame, "numbers-buses-lines": numbers_buses_lines,
+    "numbers-program-loop": numbers_program_loop,
+})
 
 
 if __name__ == "__main__":

@@ -43,6 +43,14 @@ STARTS_ITEM = re.compile(r"\s*(?:[-*+] |\d+\. |\|)")
 # colons makes the line no fence at all, and the whole box prints with its markup showing (found in print in
 # dmm-functions/dc-voltage, December 2026, in every edition up to 0.23.20-4).
 BAD_FENCE = re.compile(r"^[ \t]*:{3,}(?!:)(?![ \t]*$)(?![ \t]*\{[^}]*\}[ \t]*$)", re.M)
+# A line that begins with a value and then ")" and a space can render as "5) and ...", which the converter reads as
+# the start of a numbered list, even in the middle of a sentence inside a step ("(page 5. and 8.8 V ...", found in
+# print in time/timer, December 2026). Keep the bracket's opening on the same line as the value.
+VALUE_THEN_BRACKET = re.compile(r"^[ \t]*\{\{[^{}]*\}\}\)[ \t]", re.M)
+# A glossary definition that begins with "(1) " or "1. " is read as a numbered list of one item, so its first sense
+# prints as "1." while a "(2)" later in the line stays as typed (the entry Joint, December 2026). Escape the first
+# bracket with a backslash, or word the senses without a number at the start.
+DEFINITION_MARKER = re.compile(r"^:[ \t]+(?:\{%[^%\n]*%\})?\(?\d+[.)][ \t]", re.M)
 
 
 def calls(text, name):
@@ -163,6 +171,12 @@ class Checker:
                 error(f"the sources line cites {cited}, which is not a file of the firmware at {openosc.version()}")
         for twice in doubled(text):
             error(f'"{twice}": the same word twice in a row')
+        for match in DEFINITION_MARKER.finditer(text):
+            error(f"line {text.count(chr(10), 0, match.start()) + 1}: the definition begins with a number in brackets or "
+                  "with a full stop, which the converter reads as a numbered list: escape the first bracket or reword")
+        for match in VALUE_THEN_BRACKET.finditer(text):
+            error(f"line {text.count(chr(10), 0, match.start()) + 1}: the line begins with a value and a closing bracket; if "
+                  "the value is a number the converter starts a numbered list there: rewrap so the bracket opens on this line")
         for match in BAD_FENCE.finditer(text):
             error(f"line {text.count(chr(10), 0, match.start()) + 1}: a line of colons opens a box with its classes in "
                   "braces or closes one alone; with other text on the line the box prints with its markup showing")
