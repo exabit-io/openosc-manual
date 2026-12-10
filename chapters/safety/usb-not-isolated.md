@@ -1,4 +1,4 @@
-{#! sources: wiki:USB-and-Remote-Mode; wiki:Multimeter; zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p6), multimeter extended functions (ZT-703S manual, PDF p32), signal generator notes: the generator output shares the oscilloscope's ground (ZT-706S manual, PDF p25); board:observed.com_to_scope_ground (our continuity test on one ZT-706S, 2026-12-08) !#}
+{#! sources: wiki:USB-and-Remote-Mode; wiki:Multimeter; zoyi:safety instructions (ZT-703S and ZT-706S manuals, PDF p6), multimeter extended functions (ZT-703S manual, PDF p32), signal generator notes: the generator output shares the oscilloscope's ground (ZT-706S manual, PDF p25); board:inside.measured (spring_to_scope_ground, spring_to_generator_ground, spring_to_com_tab; cell out, a second meter on continuity); board:observed.com_to_scope_ground (our continuity test on one ZT-706S, 2026-12-08) !#}
 The USB port is **not isolated** from the measurement inputs. While the cable is plugged into a
 computer, the ground clips of both probes are joined to the computer's USB ground, and each probe tip measures from
 that ground. This is easy to
@@ -43,9 +43,9 @@ is plugged into. You want to look at a signal, so you clip the probe's ground cl
    clip, the instrument and the USB cable, straight to the computer's ground. That is a **short
    circuit**: a path with almost nothing to limit the current.
 
-The same applies to the two probes: their ground clips are joined inside, and to the ground of the generator output.
+The same applies to the two probes: their ground clips are joined inside{% if board.manual.generator_caution %}, and to the ground of the generator output{% endif %}.
 Two clips on two different points of one circuit connect those points to each other, whether or not USB is plugged
-in.
+in.{% set m = board.inside.measured if board.inside is defined and board.inside.measured is defined else none %}{% if m and m.spring_to_scope_ground is not none and m.spring_to_generator_ground is not none and m.spring_to_com_tab is not none %} On ours, the battery spring {{ "beeped" if m.spring_to_scope_ground else "did not beep" }} to the oscilloscope's ground, {{ "beeped" if m.spring_to_generator_ground else "did not beep" }} to the generator's ground terminal, and {{ "beeped" if m.spring_to_com_tab else "did not beep" }} to the COM jack's own tab. A beep means a low resistance between the two points; no beep does not mean that they are isolated.{% endif %}
 
 {% if board.observed is defined and board.observed.com_to_scope_ground is defined %}
 The multimeter's **COM** jack is another matter: no source says whether it is joined to the probes' ground. On one
