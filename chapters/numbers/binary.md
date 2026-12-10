@@ -23,8 +23,8 @@ The board does not send at that rate exactly. Its divider gives about {{ r.rate 
 
 You need the kit's board with the serial_uart sketch loaded and its wiring from {{ ref("practice/serial", "The serial line") }}: the probe on D1, the ground clip on GND. Set the decoder as {{ ref("scope-decode/uart", "Set up the decoder") }} says.
 
-1. Set the time per division to {{ t.fit }}, the smallest setting that holds one frame of ten bits, {{ t.byte }}, in ten divisions. Set the decoder to {{ t.rate }} bits a second. It still decodes at the board's {{ r.rate }}.
-2. Put one cursor on the start bit's falling edge, where the frame begins. Then read the eight data bits in the order they leave the board, by eye against the high and low lines of the figure: a level on the high line is a 1, and on the low line a 0. A cursor gives the time, not the level.
+1. Set the time per division to {{ t.fit }}, the smallest setting that holds one frame of ten bits, {{ t.byte }}, in ten divisions. Set the trigger and the pretrigger as in steps 2 and 3 of {{ ref("practice/serial", "The serial line") }}, and keep them when you change the time per division. Set the decoder to {{ t.rate }} bits a second. It still decodes at the board's {{ r.rate }}.
+2. Put one cursor on the start bit's falling edge, where the frame begins. Then read the eight data bits in the order they leave the board, by eye against the high and low levels, as the figure draws them: a level at the high is a 1, and at the low is a 0. A cursor gives the time, not the level.
 3. Write the eight readings in a row, the first reading on the right, as a number is written, and work out the value.
 
 We have not yet read these bits on the instrument for this section. The figure is worked from the sketch's byte.
