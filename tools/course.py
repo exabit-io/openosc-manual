@@ -20,10 +20,11 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 def ohm(v, entry):
-    """A source and a resistor: Ohm's law and the power in the resistor."""
-    current = v["V"] / v["R"]
-    return {"volts": eng(v["V"], "V"), "ohms": eng(v["R"], "Ω"), "current": eng(current, "A"),
-            "power": eng(v["V"] * current, "W"), "current_value": current, "volts_value": v["V"]}
+    """A source and a resistor: Ohm's law and the power in the resistor. `digits` (default 3): the significant digits
+    the current and the power are printed to, fewer where the figure they come from has fewer."""
+    current, digits = v["V"] / v["R"], entry.get("digits", 3)
+    return {"volts": eng(v["V"], "V"), "ohms": eng(v["R"], "Ω"), "current": eng(current, "A", digits),
+            "power": eng(v["V"] * current, "W", digits), "current_value": current, "volts_value": v["V"]}
 
 
 def rc(v, entry):

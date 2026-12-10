@@ -1,4 +1,4 @@
-{#! sources: circuits/parts.yml (bt-9v, a-nano, hook-leads, cellholders); the owner's notes of 2026-12-10 (the AA and AAA holders with wire leads, joined in series); course/datasheets.yml panasonic_alkaline (Panasonic's Alkaline Batteries for Professionals Handbook, 2019: the 1 kHz impedances on pp. 15, 18, 27 and the 9 V battery's six cells on p. 12) and course/examples.yml six-aa-z, six-aaa-z, block-z; Energizer's bulletin "Battery Internal Resistance" v1.1.0 (the 1 kHz impedance is less than the total effective resistance); datasheet:Energizer 522, Form 522GL1019 (no resistance figure, so Panasonic's figures are used for all three); course/datasheets.yml uno_r3_usb (Arduino A000066 schematic, UNO-TH_Rev3e) and nano_usb (Arduino A000005 schematic, NanoV3.3); DECISIONS.md P2, R7, R22; this manual: practice/building, dmm-first/battery, safety/usb-not-isolated, generator/background !#}
+{#! sources: circuits/parts.yml (bt-9v, a-nano, hook-leads, cellholders); the owner's notes of 2026-12-10 (the AA and AAA holders with wire leads, joined in series; that most homes keep AA and AAA cells for remote controls, flashlights and toys, and can fill the holders from a drawer); course/datasheets.yml panasonic_alkaline (Panasonic's Alkaline Batteries for Professionals Handbook, 2019: the 1 kHz impedances on pp. 15, 18, 27 and the 9 V battery's six cells on p. 12) and course/examples.yml six-aa-z, six-aaa-z, block-z; Energizer's bulletin "Battery Internal Resistance" v1.1.0 (the 1 kHz impedance is less than the total effective resistance); datasheet:Energizer 522, Form 522GL1019 (no resistance figure, so Panasonic's figures are used for all three); course/datasheets.yml uno_r3_usb (Arduino A000066 schematic, UNO-TH_Rev3e) and nano_usb (Arduino A000005 schematic, NanoV3.3); DECISIONS.md P2, R7, R22; this manual: practice/building, dmm-first/battery, safety/usb-not-isolated, generator/background !#}
 {% set z = ex("ds-panasonic-alkaline") %}{% set za = ex("six-aa-z") %}{% set zb = ex("six-aaa-z") %}{% set zk = ex("block-z") %}
 {% set u = ex("ds-uno-r3-usb") %}{% set n = ex("ds-nano-usb") %}
 A circuit needs a source of power, and every circuit in this manual uses one of three: a 9 V battery, a USB power bank
@@ -31,8 +31,9 @@ all three forms in its handbook for alkaline batteries: the impedance of a fresh
 {{ z.z_lr6 }} for an AA cell (page {{ z.z_lr6_page }}), {{ z.z_lr03 }} for an AAA cell (page {{ z.z_lr03_page }}) and
 {{ z.z_6lr61 }} for a 9 V block (page {{ z.z_6lr61_page }}). Worked from those, six AA cells could put up to about
 {{ za.current }} into a dead short, six AAA cells up to about {{ zb.current }}, and a block up to about {{ zk.current }}.
-They are upper bounds: an impedance measured at 1 kHz is lower than the resistance a dead short meets, so the real
-currents are smaller. By that maker's figures the six cells can put more into a slip than the block can, so the two
+None of the three is a short-circuit rating, and they are upper bounds: Energizer's bulletin on internal resistance
+says an impedance measured at 1 kHz is typically less than the whole resistance of the same battery, so the real
+currents are smaller. By that maker's figures the six cells can put more into a short than the block can, so the two
 rules weigh more with them; the rules are the same for both. A 9 V block itself holds {{ z.block_cells }}, as the
 same handbook says (page {{ z.block_cells_page }}).
 

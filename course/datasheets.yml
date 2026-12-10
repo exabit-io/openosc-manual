@@ -394,7 +394,7 @@ datasheets:
     url: https://mediap.industry.panasonic.eu/assets/download-files/import/Panasonic-Alkaline-Batteries-for-Professionals-Handbook.pdf
     figures:
       block_cells: {text: "six cylindrical cells in series, spot-welded together", page: 12, condition: "the maker's sentence: Some batteries, like the 9V Alkaline battery, are designed with six cylindrical batteries in series and are spot-welded together to ensure reliable performance during discharge"}
-      z_lr6: {text: "105 mΩ", page: 18, condition: "average impedance at 1 kHz, fresh, LR6AD (AA)"}
-      z_lr03: {text: "180 mΩ", page: 15, condition: "average impedance at 1 kHz, fresh, LR03AD (AAA)"}
-      z_6lr61: {text: "2.3 Ω", page: 27, condition: "average impedance at 1 kHz, fresh, 6LR61AD (9 V)"}
+      z_lr6: {text: "105 mΩ", page: 18, condition: "printed as Average Impedance +/- … @ 1kHz fresh, LR6AD (AA)"}
+      z_lr03: {text: "180 mΩ", page: 15, condition: "printed as Average Impedance +/- … @ 1kHz fresh, LR03AD (AAA)"}
+      z_6lr61: {text: "2.3 Ω", page: 27, condition: "printed as Average Impedance +/- … @ 1kHz fresh, 6LR61AD (9 V)"}
 
