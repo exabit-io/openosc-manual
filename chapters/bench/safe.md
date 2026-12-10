@@ -7,12 +7,17 @@ Every circuit in this manual is built and changed the same way. These rules come
   {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} and {{ ref("computer/usb-modes", "USB modes") }}.
 - Some parts have a side that matters: an electrolytic capacitor and an LED do not work if they are the wrong way round.
 
+Where the generator's signal lead is on a circuit, it goes on last and comes off first: clip it on only after the
+battery or the power bank is connected, and unclip it before either comes off. Its manufacturer says that no outside
+voltage may be put on the generator's output; with this order the output is never joined to the circuit while the
+battery or the power bank goes on or comes off.
+
 Follow these steps before you take out or put in a part, move a
 wire, or test a circuit that has been powered with continuity, resistance, diode or capacitance:
 
-1. Disconnect every supply the drawing shows: take the battery's clip off, unplug the small computer board's USB cable
-   from the power bank or the computer, and unclip the generator's signal lead from the circuit. Switching the
-   generator's output off is not enough. While the output is off, the instrument puts a 1 kHz square on the signal
+1. Disconnect every supply the drawing shows: first unclip the generator's signal lead from the circuit, then take the
+   battery's clip off and unplug the small computer board's USB cable from the power bank or the computer. Switching
+   the generator's output off is not enough. While the output is off, the instrument puts a 1 kHz square on the signal
    terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
 2. If the oscilloscope is showing, press {{ key("MODE") }} for the meter. With both meter leads in the air, select DC
    volts and check it as in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Hold the meter leads across
