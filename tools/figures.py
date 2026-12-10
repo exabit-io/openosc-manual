@@ -3173,6 +3173,39 @@ DRAWINGS.update({  # edition E, writer 2
 })
 
 
+# ---- edition F (the course senior): numbers/moving ------------------------------------------------------------
+
+def moving_lanes(ex):
+    """numbers/moving: twelve samples in time order (a drawing's choice), each coloured by the stream that copies it, and the
+    streams' own rows of memory below: lane i takes samples i, i + lanes, i + 2 lanes, ... (capture_lanes.hpp: lane i stores the
+    transfers 4n + i). The number of lanes is the firmware's, ex["dma-plan"]."""
+    lanes = int(ex["dma-plan"]["lanes"])
+    shown = 3 * lanes  # three samples to a lane: a drawing's choice
+    colours = [INK, BLUE, RED, MUTED, "#2e7d4f", "#8a5a00"][:lanes]
+    w, left, box, gap = 600, 128, 33, 4
+    top, row = 52, 40
+    h = top + row * (lanes + 1) + 26
+    body = [text(left - 12, top + 16, "samples in time order", size=TEXT, anchor="end", fill=MUTED)]
+
+    def cell(x, y, n):
+        c = colours[n % lanes]
+        return (f'<rect x="{x}" y="{y}" width="{box}" height="26" fill="{WASH}" stroke="{c}" stroke-width="1.6"/>'
+                + text(x + box / 2, y + 18, str(n), size=TEXT, fill=c))
+    for n in range(shown):
+        body.append(cell(left + n * (box + gap), top, n))
+    for lane in range(lanes):
+        y = top + row * (lane + 1) + 6
+        body.append(text(left - 12, y + 18, f"stream {lane}'s memory", size=TEXT, anchor="end", fill=colours[lane]))
+        for k in range(shown // lanes):
+            body.append(cell(left + k * (box + gap), y, lane + k * lanes))
+    body.append(line(left, top - 14, left + shown * (box + gap) - gap, top - 14, MUTED, 1))
+    body.append(text(left + shown * (box + gap) - gap, top - 20, "time", size=TEXT, anchor="end", fill=MUTED))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"moving-lanes": moving_lanes})
+
+
 if __name__ == "__main__":
     parts = yaml.safe_load((REPO / "circuits/parts.yml").read_text())["parts"]
     examples = course.load(parts)

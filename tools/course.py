@@ -560,6 +560,36 @@ def alias(v, entry):
             "points": f"{entry['points']:g}"}
 
 
+def dma_plan(v, entry):
+    """numbers/moving: what the capture's DMA takes off the processor, and what the instrument shows of it. The converters' rate
+    against the processor's clock (the divider is the clock ticks each sample gets), the four lanes that take turns, the block of
+    at most `segment` transfers each stream counts (a power of two under the 16-bit count of a stream), Roll's ring and how often
+    the instrument takes what the streams wrote, and the meter link's ring against the time a byte of the link takes. The time
+    per division of the Roll measurement must be a step the firmware offers and one at which Roll starts."""
+    clock, divider, lanes, segment = entry["clock"], entry["divider"], int(entry["lanes"]), int(entry["segment"])
+    if segment >= 65536 or segment & (segment - 1):
+        raise SystemExit("course: dma_plan: the longest block is no longer a power of two under a stream's 16-bit count")
+    if entry["meter_dma"] != entry["meter_ring"]:
+        raise SystemExit("course: dma_plan: the meter link's stream counts a different number of bytes than its buffer holds")
+    times = [n * 1e-9 for n in _firmware_table("include/openosc/acquisition/timebases.hpp", "Values")]
+    time = entry["roll_time"]
+    _in_table(time, times, "dma_plan: the time per division")
+    if time * 1e9 < entry["roll_from_ns"]:
+        raise SystemExit("course: dma_plan: Roll does not start at that time per division")
+    rate, byte = clock / divider, 10 / entry["baud"]  # a byte on the link: start, eight data bits, stop
+    least, columns = entry["least_hz"], entry["columns"]
+    return {"clock": eng(clock, "Hz"), "rate": eng(rate, "S/s"), "ticks": f"{divider:g}", "lanes": f"{lanes}",
+            "lane_rate": eng(rate / lanes, "S/s"), "lane_gap": eng(lanes / rate, "s"),
+            "segment": f"{segment}", "block_points": f"{lanes * segment}", "block_time": eng(lanes * segment / rate, "s", 3),
+            "roll_points": f"{entry['roll_points']:g}", "roll_lane": f"{entry['roll_points'] / lanes:g}",
+            "publish": eng(entry["publish_ms"] * 1e-3, "s"), "publish_count": f"{1000 / entry['publish_ms']:g}",
+            "roll_from": eng(entry["roll_from_ns"] * 1e-9, "s"), "roll_time": eng(time, "s"),
+            "least_hz": eng(least, "Hz"), "period": eng(1 / least, "s"), "periods": f"{columns * time * least:g}",
+            "pixel": eng(time * columns / entry["plot"], "s", 2),
+            "baud": f"{entry['baud']:g}", "bit": eng(1 / entry["baud"], "s", 3), "byte": eng(byte, "s", 3),
+            "meter_bytes": f"{entry['meter_dma']:g}", "meter_time": eng(entry["meter_dma"] * byte, "s", 3)}
+
+
 def ir_drop(v, entry):
     """A current through a resistor: the voltage it makes (a bound, when the current is a maker's at-most figure)."""
     return {"current": eng(entry["current"], "A"), "ohms": eng(v["R"], "Ω"), "volts": eng(entry["current"] * v["R"], "V")}
@@ -846,7 +876,7 @@ def dac_points(v, entry):
             "pixel": eng(fit * entry["columns"] / entry["plot"], "s", 2),
             "period_fit": eng(min(base for base in _firmware_time_bases() if base >= (1 / hz) / 10 * (1 - 1e-9)), "s", 3)}
 
-KINDS = {"module_steps": module_steps, "dac_points": dac_points, "sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
+KINDS = {"dma_plan": dma_plan, "module_steps": module_steps, "dac_points": dac_points, "sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
