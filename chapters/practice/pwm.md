@@ -1,6 +1,9 @@
 {#! sources: circuits/circuits.yml (pwm); tools/circuits.py (rc_facts, pwm facts); book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; this manual: generator/background, generator/waveforms, generator/level-module, scope-first/auto-setup, scope-trigger/edge, scope-trigger/modes, scope-measure/readouts, scope-measure/cursors, scope-measure/math-fft, scope-controls/vertical, dmm-functions/dc-voltage, dmm-tools/statistics; release:v0.23.12 !#}
 {% set c = circuits["pwm"].facts %}
 {% set g = ex("pwm-load") %}
+{% set r = ex("tol-10k") %}
+{% set e = ex("tol-1u") %}
+{% set fw = ex("firmware") %}
 A pulsed output does one of two things: it is high, or it is low. Measured slowly, it looks like a
 steady voltage between those two levels. The part of each cycle spent high sets where that voltage sits.
 A resistor and a capacitor smooth the pulses, so that the steady voltage shows up on the capacitor.
@@ -39,7 +42,7 @@ volt of it, when the output goes high into an empty C1. It falls as C1 charges, 
 
 ### Measure it
 
-Resistors of the packs are within a hundredth of their value. The electrolytic capacitor can be a fifth
+The resistors of the pack are within {{ r.tolerance }} of their value. The electrolytic capacitor can be {{ e.tolerance }}
 away from its printed value, and the time it takes to settle moves with it. Treat the figures below as a
 guide, and check them against your own parts.
 
@@ -57,9 +60,12 @@ guide, and check them against your own parts.
 2. Read the low and the high level on channel 1, with channel 1 on DC coupling. The bottom of the square is
    the low level, and the top is the high level. Do not assume the low level is zero volts. Read both with
    {{ ref("scope-measure/readouts", "Automatic measurements") }}.
+   {% if board.id == "zt703s" %}Check: the high level is the one you chose in step 1.{% else %}Check: the difference between
+   the two levels is the amplitude you set in step 1, within the reading's error.{% endif %}
 3. Set the duty to a value in the middle of its range, using the steps in
    {{ ref("generator/waveforms", "Waveform and frequency") }}.
-4. The capacitor settles quickly to its steady level, so there is no rise to see. Set up the trigger first:
+4. The capacitor settles quickly to its steady level, so there is no rise to see. The climb is drawn in
+   {{ figure("pwm-climb", "Expected: channel 2 climbing from the low level towards the steady level, in about five time constants of the circuit, with the trigger level marked. Expected, drawn from the circuit's numbers, not measured.") }} Set up the trigger first:
    channel 2, a rising edge at a level below the steady value, as in
    {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Single") }}. Set the time per
    division so that the climb, which takes about {{ c.five_tau }}, fits across the screen. Then empty C1. Follow the
@@ -79,7 +85,9 @@ guide, and check them against your own parts.
    {{ c.five_tau }} after any change of duty before you read. Turn the meter's statistics on, as in
    {{ ref("dmm-tools/statistics", "Statistics") }}, and read the average once it settles. {{ place("average") }}The steady level is the low
    level plus the duty times the difference between high and low, give or take the ripple. Write the duty as a
-   fraction: 50 % is 0.50. When the reading is taken, lift the meter leads.
+   fraction: a duty of one half is 0.5. When the reading is taken, lift the meter leads.
+   Check: the reading lies within the ripple of the low level plus the duty times the difference between the high and the
+   low level, from step 2 and step 3. If it lies outside that, the duty you set is not the duty the generator gave.
 6. Lift the meter leads, if they are still connected, and press {{ key("MODE") }} to go back to the scope. The climb is captured, and the top line reads {{ says("SINGLE") }}.
    The wobble repeats, so set the trigger for a repeating signal: in the trigger panel, set the type to {{ says("Edge") }}
    and the mode to {{ says("Auto") }}. The top line reads {{ says("TRIG'D") }} when the scope runs and triggers, or
@@ -88,7 +96,8 @@ guide, and check them against your own parts.
    division, as in {{ ref("scope-controls/vertical", "Vertical") }}: fewer volts per division makes the wobble
    look bigger. The wobble comes once every {{ c.period_pwm }}. At half duty it is about {{ c.ripple }} of the
    difference between the high and low levels. Measure it with the cursors, as in
-   {{ ref("scope-measure/cursors", "Cursors") }}.
+   {{ ref("scope-measure/cursors", "Cursors") }}, and compare it with that figure. The wobble is drawn in
+   {{ figure("pwm-wobble", "Expected: channel 2 at its steady level with its small wobble, one period marked, the wobble's height against the difference between the two levels. Expected, drawn from the circuit's numbers, not measured.") }}
 7. Take the spectrum of channel 2 at its steady level, as in
    {{ ref("scope-measure/math-fft", "MATH and FFT") }}. The peak sits at {{ c.pwm_hz }}, the frequency of the
    wobble.
@@ -99,10 +108,10 @@ guide, and check them against your own parts.
 - **Channel 2 shows the same pulses as channel 1.** C1 is not in the ground row, so nothing smooths the pulses.
 - **The meter's reading keeps creeping.** It has not settled. Wait about {{ c.five_tau }} after the change.
 - **Nothing changes when you change the duty.** The output is off. Switch the output on, and check that it reads
-  {{ says("On") }}, as in step 1. A square with the output off is the instrument's 1 kHz reference, not your wave, as
-  {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} explains.
-- **The steady level is not 9 V times the duty.** This circuit is not run from the battery. The level comes
-  from the pulses, which step 2 measures.
+  {{ says("On") }}, as in step 1. A square with the output off is the instrument's {{ fw.reference_hz }} reference, not your
+  wave, as {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} explains.
+- **The steady level is not the battery's voltage times the duty.** This circuit is not run from the battery. The level
+  comes from the pulses, which step 2 measures.
 - **C1 is warm, or smells.** At once, unclip the generator's signal lead from the circuit: switching the output off is not
   enough. Do not touch C1 until it has cooled. Then follow the steps in
   {{ ref("bench/safe", "Stay safe while you build") }}. Where they say to put a resistor across a capacitor, push one of
