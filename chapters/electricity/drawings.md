@@ -47,14 +47,14 @@ The figure shows one loop twice: as the parts on a breadboard, and as a drawing.
 
 ### Measure it
 
-You need the test leads, the battery's clip with its wire ends, a resistor and a breadboard. The battery itself stays off the
-clip, and nothing is joined across the gap where the meter will go later.
+You need the test leads, the battery's two wires, a resistor and a breadboard. No cell is in the holders, or the block stays off its clip,
+and nothing is joined across the gap where the meter will go later.
 
 1. Build the loop of the figure, one part at a time as above, except for that gap. No supply is connected.
 2. With both leads lifted, select continuity and check the speaker symbol, {{ says("Ω") }} and {{ says("COM+V") }}. Touch the
    tips together: it beeps ({{ ref("dmm-first/continuity", "Find a broken wire") }}).
 3. For every joint of the drawing, touch the black tip and then the red tip to the two holes that the drawing joins: a wire
-   end and the leg it meets, or a leg and the end of the clip's wire. Each must beep. Lift the leads between readings.
+   end and the leg it meets, or a leg and the end of the battery's wire. Each must beep. Lift the leads between readings.
 4. Now touch the tips to two points the drawing does not join: the two sides of the gap. It stays silent and shows
    {{ says("OL") }}.
 

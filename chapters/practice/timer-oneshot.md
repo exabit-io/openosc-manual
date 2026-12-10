@@ -83,7 +83,7 @@ Count the chip's leads as {{ ref("chips/pins", "How the leads of a chip are coun
    top line. If it reads {{ says("SGL WAIT") }}, tap the button. If it reads {{ says("SINGLE") }} or {{ says("STOP") }},
    press {{ key("HOLD") }}, and tap the button only when the top line reads {{ says("SGL WAIT") }}. The voltage climbs
    during the pulse and reaches {{ c.two_thirds }}, and then the output goes low. Zoom in on the rising edge of the
-   captured picture to see the climb: {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. Zoom and pan are refused in
+   captured picture to see the climb: {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}. The capture is already still, so skip the first step of that section: {{ key("HOLD") }} would run the scope again and release the capture at once. Zoom and pan are refused in
    Roll, so keep Roll off for this step.
 {{ figure("oneshot-trace", "Expected, the capture of step 5 after the tap on the button (dashed): the output on channel 1 high for one pulse, and the capacitor on channel 2 climbing along a curve to the threshold level, then emptied as the pulse ends. Drawn from the kit's values, not measured.") }}
 
@@ -126,11 +126,11 @@ you have used it, lift its leads and press {{ key("MODE") }} to go back to the s
 - **The trigger does not fire on the pulse.** Check that the trigger is on channel 2 with the falling edge, or on channel
   1 with the rising edge, with the level at about {{ c.level }}. With the pulse-width trigger, its limit must be shorter
   than {{ c.pulse }}.
-- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. At once, take the battery's clip off, and touch the chip only after it has cooled. Then check for 0 V
+- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. At once, take the battery off, and touch the chip only after it has cooled. Then check for 0 V
   as in {{ ref("bench/safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction against the drawing, and the battery's
   wires. Only then connect the battery again. With the multimeter on DC volts and the black lead on the ground row,
   check that pin 8 reads the battery's voltage and pin 1 close to 0 V, and lift both leads. If the chip warms again,
-  take the battery's clip off at once, and stop.
+  take the battery off at once, and stop.
 
 ::: {.callout .try}
 Start with the scope scrolling, as step 7 of "Measure it" leaves it: the top line reads {{ says("ROLL") }}. Tap the

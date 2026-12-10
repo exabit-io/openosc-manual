@@ -50,7 +50,7 @@ We have not examined the ZT-703S, so we cannot say where its buzzer sits.
 The kit has no buzzer, speaker or microphone. The one sound a reader can check with the kit is the continuity beep of the meter.
 
 1. Lift both leads. Put the black lead in **COM** and the red lead in **VΩHz**, then select continuity, and check the three things: the speaker symbol, the unit {{ says("Ω") }}, and the hint {{ says("COM+V") }}.
-2. Touch the two tips together. A beep sounds. If none sounds, a lead is not fully in its jack: push it in and test again, as {{ ref("dmm-first/continuity", "Testing the leads themselves") }} says.
+2. Touch the two tips together. A beep sounds. If none sounds, a lead is not fully in its jack: push it in and test again, as {{ ref("dmm-first/continuity-tests", "Testing the leads themselves") }} says.
 3. Lift the tips. The beep stops.
 
 The check: the tips together give the beep, so the meter's beeper works. A speaker or a microphone is not in the kit. If you have a speaker, its coil reads a small resistance on ohms; the value is not given here, because we have not measured one.

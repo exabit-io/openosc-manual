@@ -10,8 +10,13 @@ current flows.
 {{ figure("ohm-loop", "A battery, a resistor and the multimeter in one loop, drawn first as the parts and then as a drawing.") }}
 
 In the figure a battery drives current through a resistor, and the meter in the loop reads it. For a resistor, the voltage
-across it is the current through it times its resistance: **V = I × R**. The same law reads **I = V ÷ R** and
-**R = V ÷ I**.
+across it is the current through it times its resistance:
+
+$$V = IR$$
+
+The same law reads
+
+$$I = \frac{V}{R} \quad\text{and}\quad R = \frac{V}{I}$$
 
 With {{ ohm.volts }} across {{ ohm.ohms }} the current is {{ ohm.current }}. Ten times the resistance, {{ ohm10.ohms }},
 gives a tenth of the current, {{ ohm10.current }}. The next figure draws both: each line is straight, because twice the
@@ -31,7 +36,7 @@ the manufacturer does not give. A beep means a low resistance, in an intact wire
 ### Why the meter needs the power off
 
 To read a resistance the meter sends a small current of its own through the part, reads the voltage that makes, and
-divides: R = V ÷ I, done for you. Any other source in the circuit adds a current and a voltage of its own, and the answer
+divides: $R = \frac{V}{I}$, done for you. Any other source in the circuit adds a current and a voltage of its own, and the answer
 is wrong. The manufacturer forbids applying voltage in the resistance, continuity and diode functions, so the supplies
 come off first ({{ ref("bench/safe", "Stay safe while you build") }}).
 
@@ -57,24 +62,28 @@ meter lead may: both probes' clips and the generator's ground are joined, and th
 
 ### Measure it
 
-You need the test leads, a 9 V battery with its clip, a resistor of {{ ohm.ohms }}, a short jumper wire and a
+You need the test leads, a 9 V battery, a resistor of {{ ohm.ohms }}, a short jumper wire and a
 breadboard ({{ ref("bench/kit", "What to buy") }}).
 
 1. Read the resistor alone, out of any circuit: select resistance as in
    {{ ref("dmm-first/resistor", "Measure a resistor") }} (the zigzag symbol, a kΩ unit, the hint {{ says("COM+V") }}). It
    should be within a hundredth of its marking. Write it down.
 2. Build the loop of the figure with the jumper wire where the meter will go: the battery's red wire, the resistor, the
-   jumper wire, the battery's black wire. Clip the battery on last.
+   jumper wire, the battery's black wire. Connect the battery last.
 3. Take the voltage across the resistor. With both leads lifted, select DC volts, black lead in COM, red lead in VΩHz,
    and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Put the black lead on the end of the resistor that
    leads to the battery's black wire, then the red lead on the other end. Write the reading down, and work out
-   I = V ÷ R. Then read across the jumper wire: close to 0 V. Lift both leads.
-4. Clip the battery off and check as in {{ ref("bench/safe", "Stay safe while you build") }}, and take the jumper wire out.
+   $I = \frac{V}{R}$. Then read across the jumper wire: close to 0 V. Lift both leads.
+4. Disconnect the battery and check as in {{ ref("bench/safe", "Stay safe while you build") }}, and take the jumper wire out.
    With both leads lifted, move the red lead to mA, select current as in {{ ref("dmm-functions/current", "Current") }}, and
    check {{ says("DC") }}, {{ says("mA") }} and {{ says("COM+mA") }}. Touch the black lead to the resistor side of the gap
-   first, then the red lead to the battery side. Clip the battery on, read, clip it off, lift both leads, and put the red
+   first, then the red lead to the battery side. Connect the battery, read, disconnect it, lift both leads, and put the red
    lead back in VΩHz.
-5. Work out R = V ÷ I from the voltage of step 3 and the current of step 4.
+5. Work out
+
+   $$R = \frac{V}{I}$$
+
+   from the voltage of step 3 and the current of step 4.
 
 **Check.** The R of step 5 agrees with the ohms reading of step 1, and the current of step 3 with the milliamps of step 4,
 to within the accuracy of the readings ({{ ref("reference/specifications", "Reading an accuracy figure") }}). Three readings of one resistor, three ways.

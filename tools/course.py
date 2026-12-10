@@ -9,6 +9,7 @@ from here is typed: change a part, and the question and its answer change togeth
 """
 import math
 from pathlib import Path
+import re
 import sys
 
 import yaml
@@ -20,10 +21,11 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 def ohm(v, entry):
-    """A source and a resistor: Ohm's law and the power in the resistor."""
-    current = v["V"] / v["R"]
-    return {"volts": eng(v["V"], "V"), "ohms": eng(v["R"], "Ω"), "current": eng(current, "A"),
-            "power": eng(v["V"] * current, "W"), "current_value": current, "volts_value": v["V"]}
+    """A source and a resistor: Ohm's law and the power in the resistor. `digits` (default 3): the significant digits
+    the current and the power are printed to, fewer where the figure they come from has fewer."""
+    current, digits = v["V"] / v["R"], entry.get("digits", 3)
+    return {"volts": eng(v["V"], "V"), "ohms": eng(v["R"], "Ω"), "current": eng(current, "A", digits),
+            "power": eng(v["V"] * current, "W", digits), "current_value": current, "volts_value": v["V"]}
 
 
 def rc(v, entry):
@@ -173,6 +175,26 @@ def wave(v, entry):
     return out
 
 
+def wave_seen(v, entry):
+    """A sine as one instrument gave it, from boards/<board>.yml (observed: <name>): its peak to peak and its lowest
+    point, both read as volts from the figure's first number. A sine's middle is its lowest point plus its peak; the
+    AC RMS is the peak over the square root of two with the middle taken out; the RMS with the middle in is the
+    square root of the middle squared plus half the peak squared."""
+    seen = yaml.safe_load((REPO / "boards" / f"{entry['board']}.yml").read_text())["observed"][entry["observed"]]
+
+    def volts(key):
+        found = re.search(r"-?\d+(?:\.\d+)?", str(seen[key]))
+        if found is None:
+            raise SystemExit(f"course: boards/{entry['board']}.yml observed.{entry['observed']}.{key} holds no figure")
+        return float(found.group())
+
+    peak = volts("peak_to_peak") / 2
+    level = volts("lowest") + peak
+    # Two figures: the lowest point is read as "about 0 V", which supports no more.
+    return {"peak_to_peak": eng(2 * peak, "V"), "level": eng(level, "V", 2), "ac_rms": eng(peak / 2 ** 0.5, "V", 2),
+            "total_rms": eng((level ** 2 + peak ** 2 / 2) ** 0.5, "V", 2)}
+
+
 def ladder2(v, entry):
     """The battery through R1 to node A; R2 from A to ground; R3 from A to node B; R4 from B to ground."""
     rb = v["R3"] + v["R4"]
@@ -186,31 +208,36 @@ def ladder2(v, entry):
 
 
 def superposition_node(v, entry):
-    """The battery through R1 to node N, R3 from N to ground; the generator through C1 and R2 to N. Each source by
-    itself: the battery gives the steady part (C1 passes no steady current), the generator the changing part,
-    divided by R2, C1's reactance and R1 in parallel with R3, as a complex ratio. The generator's own resistance is
-    not counted: it is not established, and R2 is large beside it."""
-    import cmath
-    r1, r2, r3, c, f = v["R1"], v["R2"], v["R3"], v["C"], entry["frequency"]
-    steady = v["V"] * r3 / (r1 + r3)
-    rp = r1 * r3 / (r1 + r3)
-    z_c = 1 / (2j * cmath.pi * f * c)
-    gain = abs(rp / (r2 + z_c + rp))
-    vpp = entry["vpp"] * gain
-    return {"steady": eng(steady, "V"), "gain": f"{gain:.3f}", "vpp_gen": eng(entry["vpp"], "V"),
-            "vpp_node": eng(vpp, "V"), "top": eng(steady + vpp / 2, "V"), "bottom": eng(steady - vpp / 2, "V"),
-            "freq": eng(f, "Hz"), "x_c": eng(abs(z_c), "Ω"), "r_parallel": eng(rp, "Ω"),
-            "volts": eng(v["V"], "V"), "ohms": eng(r1, "Ω"), "farads": eng(c, "F"),
-            # The current that sets C1's charge flows through the generator's output (project lead's ruling). Its
-            # bound, for both directions: the node's steady voltage across R2. Charging (battery on, C1 empty, the
-            # generator's lead clipped on): through R2 and the divider behind it, R1 in parallel with R3. Emptying
-            # (battery off, C1 charged, the lead clipped on): through R2 and R3. The generator's own resistance is
-            # not counted (not established), so each figure is the most it can be.
-            "bound": eng(steady / r2, "A"),
-            "charge_peak": eng(steady / (r2 + rp), "A"), "charge_tau": eng((r2 + rp) * c, "s"),
-            "charge_five": eng(5 * (r2 + rp) * c, "s"),
-            "empty_peak": eng(steady / (r2 + r3), "A"), "empty_tau": eng((r2 + r3) * c, "s"),
-            "empty_five": eng(5 * (r2 + r3) * c, "s")}
+    """Two steady sources at one node N: the 9 V battery through R1, the small board's 5 V pin through R2, and R3 from
+    N to ground. Each source by itself has the other's resistor taken from its source to ground (a wire stands for
+    that source's own resistance, which is small beside the resistors and not established); both together are the
+    sum. `pin` is the pin's nominal voltage and `pin_low` the lowest it may be (both given); the pin's currents
+    are the most this circuit asks of it: the pin's own resistance and rating are not established, so none is
+    counted. N stays below the pin while the battery is under pin * (1 + R1 / R3): `battery_limit` is that, at the
+    pin's lowest, and the kind refuses a design whose limit is under twice the battery's nominal voltage; the same for a module
+    set to `module_least` or more, at its output's tolerance `module_tolerance` below the setting."""
+    r1, r2, r3, vb, vp = v["R1"], v["R2"], v["R3"], v["V"], entry["pin"]
+    par = lambda a, b: a * b / (a + b)
+    battery = vb * par(r2, r3) / (r1 + par(r2, r3))
+    pin = vp * par(r1, r3) / (r2 + par(r1, r3))
+    both = (vb / r1 + vp / r2) / (1 / r1 + 1 / r2 + 1 / r3)
+    assert abs(battery + pin - both) < 1e-9 * both
+    limit = entry["pin_low"] * (1 + r1 / r3)
+    assert limit >= 2 * vb, "a fresh battery could lift N above the pin: current would run into it"
+    # The step-down module in the pin's place, set to `module_least` volts or more, its output at the sheet's tolerance
+    # below the setting (ds-lm2596 output_range): the same guard.
+    module = entry["module_least"] * (1 - entry["module_tolerance"]) * (1 + r1 / r3)
+    assert module >= 2 * vb, "a fresh battery could lift N above the module's output: current would run into it"
+    vm = entry["module_least"]
+    module_alone = vm * par(r1, r3) / (r2 + par(r1, r3))
+    module_both = (vb / r1 + vm / r2) / (1 / r1 + 1 / r2 + 1 / r3)
+    return {"volts": eng(vb, "V"), "pin_volts": eng(vp, "V"), "r1": eng(r1, "Ω"), "ohms": eng(r2, "Ω"),
+            "battery_alone": eng(battery, "V"), "pin_alone": eng(pin, "V"), "both": eng(both, "V"),
+            "pin_out_alone": eng((vp - pin) / r2, "A"), "pin_out_both": eng((vp - both) / r2, "A"),
+            "highest": eng(max(battery, pin, both), "V"), "pin_low": eng(entry["pin_low"], "V"),
+            "battery_limit": eng(limit, "V", 2), "module_least": eng(entry["module_least"], "V", 2),
+            "module_limit": eng(module, "V", 2), "module_alone": eng(module_alone, "V"),
+            "module_both": eng(module_both, "V")}
 
 
 def sketch_time(v, entry):
@@ -240,7 +267,8 @@ def base_current(v, entry):
 def logic_level(v, entry):
     """The input level a chip is sure to read as high, or low: a share of its supply, from its sheet."""
     return {"supply": eng(entry["supply"], "V"), "share": f"{entry['share']:g}",
-            "level": eng(entry["supply"] * entry["share"], "V")}
+            "level": eng(entry["supply"] * entry["share"], "V"),
+            "supply_value": entry["supply"], "level_value": entry["supply"] * entry["share"]}
 
 
 def pullup_current(v, entry):
@@ -263,12 +291,12 @@ def bjt_switch(v, entry):
 
 def fet_switch(v, entry):
     """The 2N7000 switching the LED loop: the battery through the drain resistor and the LED to the drain, the source
-    to minus. rds_on, igss and igss_volts are given, from the sheet (ds-2n7000); the LED's drops are parts.yml's
+    to minus. rds_on is given, from the sheet (ds-2n7000); the LED's drops are parts.yml's
     typical figures. The LED current leaves out the transistor's own small drop."""
     i = (v["V"] - v["D_forward"]) / v["A"]
     return {"volts": eng(v["V"], "V"), "drain_ohms": eng(v["A"], "Ω"), "gate_ohms": eng(v["G"], "Ω"), "led_current": eng(i, "A"),
             "rds_on": eng(entry["rds_on"], "Ω"), "vds_on": eng(entry["rds_on"] * i, "V"),
-            "vds_off": eng(v["V"] - v["D_forward_low"], "V"), "gate_min": eng(entry["igss_volts"] / entry["igss"], "Ω")}
+            "vds_off": eng(v["V"] - v["D_forward_low"], "V")}
 
 
 def regulator_loop(v, entry):
@@ -372,7 +400,8 @@ def divider_out(v, entry):
     """A source across two resistors, T on top and B below: the output, the ratio and the current."""
     s = v["T"] + v["B"]
     return {"volts": eng(v["V"], "V"), "top_ohms": eng(v["T"], "Ω"), "bottom_ohms": eng(v["B"], "Ω"),
-            "out_volts": eng(v["V"] * v["B"] / s, "V"), "ratio": f"{s / v['B']:g}", "current": eng(v["V"] / s, "A")}
+            "out_volts": eng(v["V"] * v["B"] / s, "V"), "top_volts": eng(v["V"] * v["T"] / s, "V"),
+            "ratio": f"{s / v['B']:g}", "current": eng(v["V"] / s, "A")}
 
 
 def probe_split(v, entry):
@@ -441,10 +470,11 @@ def reciprocal(v, entry):
 
 
 def _power_of_ten(x):
-    """2e-08 as "2 × 10⁻⁸", with the exponent in superscript digits."""
+    """2e-08 as the inline formula "$2 \\times 10^{-8}$" (MATH.md: a power of ten in running text is a short inline
+    formula; a tool that prints a formula into a section's text prints the notation). The section prints it as it is,
+    in a sentence, never inside another formula."""
     mantissa, exponent = f"{x:.0e}".split("e")
-    sup = str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹")
-    return f"{mantissa} × 10{str(int(exponent)).translate(sup)}"
+    return f"${mantissa} \\times 10^{{{int(exponent)}}}$"
 
 
 def ppm_scale(v, entry):
@@ -455,6 +485,141 @@ def ppm_scale(v, entry):
     f, clock = num(circuits.constant(entry["sketch"], entry["name"])), num(circuits.constant(entry["sketch"], entry["nominal"]))
     return {"set": eng(f, "Hz"), "nominal": eng(clock, "Hz"), "pin": entry["pin"],
             "one": eng(f * 1e-6, "Hz"), "hundred": eng(f * 1e-4, "Hz"), "thousand": eng(f * 1e-3, "Hz")}
+
+
+def _firmware_table(path, name):
+    """The numbers of `name[] = {...}` in one header of the pinned firmware: [20, 40, ...]. Like every constant of the
+    reader, it is found exactly once, or the build stops; each entry is worked out as a C++ number (1'000, 5ULL, 2 * 5)."""
+    import re
+    import openosc
+    text = (openosc.root() / path).read_text()
+    hits = list(re.finditer(rf"\b{name}\[\]\s*=\s*\{{([^}}]*)\}}", text))
+    if len(hits) != 1:
+        raise SystemExit(f"course: firmware: {path}: the table {name}[] is found {len(hits)} times, not once: "
+                         "read the firmware again and correct tools/course.py")
+    body = re.sub(r"//[^\n]*|/\*.*?\*/", "", hits[0].group(1), flags=re.S)
+    entries = [e for e in (e.strip() for e in body.split(",")) if e]  # a trailing comma leaves an empty entry
+    return [float(_cpp_number(e)) for e in entries]
+
+
+def _in_table(value, table, what):
+    if not any(abs(value - n) < 1e-9 * max(1.0, n) for n in table):
+        raise SystemExit(f"course: {what} {value:g} is not one of the firmware's: {', '.join(f'{n:g}' for n in table)}")
+
+
+def _plan(entry, time):
+    """between/*: the sample rate of the record at a time per division (seconds): the run mode's rate at the most, and
+    otherwise the record's points, less one, spread over the screen's columns (src/acquisition/sample_plan.hpp)."""
+    columns = entry["columns"]
+    if abs(1e9 / entry["rate_factor"] - columns) > 1e-9:  # the rule `(points - 1) x 1e8 / timebase` is ten columns' worth
+        raise SystemExit("course: sample_plan: sample_plan.hpp no longer spreads the record over the screen's columns")
+    cap = entry["clock_0"] / entry["divider_0"]  # run mode 0, the default
+    return min(cap, (entry["points"] - 1) / (columns * time)), cap
+
+
+def resolved(ident):
+    """The numbers of one example of course/examples.yml with its firmware keys read ({fw: key}): for a drawing that needs
+    the figures a kind prints as text."""
+    data = yaml.safe_load((REPO / "course/examples.yml").read_text())["examples"][ident]
+    return {k: (_firmware_number(x["fw"]) if isinstance(x, dict) and set(x) == {"fw"} else x) for k, x in data.items()}
+
+
+def sample_plan(v, entry):
+    """between/sampling: the converters' rate in each run mode (the processor's clock over the converter divider,
+    run_mode.hpp) and the rate the instrument uses at a time per division (the cap, or the record's points over the
+    screen's columns times the time). The two times per division must be steps the firmware offers (timebases.hpp)."""
+    times = [n * 1e-9 for n in _firmware_table("include/openosc/acquisition/timebases.hpp", "Values")]
+    for key in ("fast", "slow"):
+        _in_table(entry[key], times, f"sample_plan: the time per division {key}")
+    rates = [entry[f"clock_{i}"] / entry[f"divider_{i}"] for i in range(3)]
+    points, columns = entry["points"], entry["columns"]
+    rate_fast, cap = _plan(entry, entry["fast"])
+    rate_slow, _ = _plan(entry, entry["slow"])
+    if not (rate_fast == cap and rate_slow < cap):
+        raise SystemExit("course: sample_plan: the fast time per division must run at the cap and the slow one below it")
+    cross = (points - 1) / (columns * cap)
+    out = {f"{name}_{i}": text for i in range(3) for name, text in
+           (("clock", eng(entry[f"clock_{i}"], "Hz")), ("divider", f"{entry[f'divider_{i}']:g}"), ("rate", eng(rates[i], "S/s")))}
+    out.update({"points": f"{points:g}", "columns": f"{columns:g}", "fast": eng(entry["fast"], "s"), "slow": eng(entry["slow"], "s"),
+                "rate_fast": eng(rate_fast, "S/s"), "rate_slow": eng(rate_slow, "S/s"), "cap": eng(cap, "S/s"),
+                "gap_fast": eng(1 / rate_fast, "s"), "gap_slow": eng(1 / rate_slow, "s"),
+                "crossover": eng(cross, "s", 2), "per_div": f"{round((points - 1) / columns, -1):.0f}",
+                "signal": eng(entry["signal"], "Hz")})
+    return out
+
+
+def converter_codes(v, entry):
+    """between/to-number: the oscilloscope's converter gives each sample a code between two limits (measurements.hpp), so the
+    bits follow from their count. One code in volts is each unit's own, from its stored calibration: the firmware gives no
+    figure, so none is worked here and the reader reads theirs off a saved record. The two ranges the section uses must be
+    steps of ranges.hpp."""
+    low, high = entry["low"], entry["high"]
+    codes = high - low + 1
+    bits = math.log2(codes)
+    if bits != int(bits) or int(bits) != entry["bits"]:
+        raise SystemExit(f"course: converter_codes: {codes:g} codes are not the {entry['bits']:g} bits the firmware states")
+    ranges = _firmware_table("include/openosc/acquisition/ranges.hpp", "Values")  # mV per division
+    for key in ("capture_mv", "view_mv"):
+        _in_table(entry[key], ranges, f"converter_codes: the volts per division {key}")
+    return {"codes": f"{codes:g}", "bits": f"{int(bits)}", "low": f"{low:g}".replace("-", "−"), "high": f"{high:g}",
+            "capture": eng(entry["capture_mv"] / 1000, "V"), "view": eng(entry["view_mv"] / 1000, "V"),
+            "zoom": f"{entry['capture_mv'] / entry['view_mv']:g}",
+            "amplitude": eng(entry["amplitude"], "V")}
+
+
+def alias(v, entry):
+    """between/limits: a sine above half the sample rate of a slow time per division reads as a slower one: the sine's
+    frequency less the nearest multiple of the rate. The frequency readout states it while it lies between the firmware's
+    two limits of the rate (analysis.hpp: ToneEstimate Lowest and Highest)."""
+    rate, _ = _plan(entry, entry["slow"])
+    times = [n * 1e-9 for n in _firmware_table("include/openosc/acquisition/timebases.hpp", "Values")]
+    _in_table(entry["slow"], times, "alias: the time per division")
+    f = entry["signal"]
+    multiple = round(f / rate)
+    shown = abs(f - multiple * rate)
+    if not f > rate / 2:
+        raise SystemExit("course: alias: the sine is not above half the sample rate")
+    if not entry["lowest"] * rate < shown < entry["highest"] * rate:
+        raise SystemExit("course: alias: the alias lies outside the band in which the readout states a frequency")
+    rate_fast, _ = _plan(entry, entry["fast"])
+    return {"fast": eng(entry["fast"], "s"), "rate_fast": eng(rate_fast, "S/s"),
+            "time": eng(entry["slow"], "s"), "rate": eng(rate, "S/s", 4), "half": eng(rate / 2, "Hz"), "signal": eng(f, "Hz"),  # 4 digits, so that 160 less 131.1 is the 28.9 printed
+            "multiple": f"{multiple:g}", "alias": eng(shown, "Hz"), "per_cycle": f"{rate / shown:.1f}",
+            "edges_below": eng(entry["lowest"] * rate, "Hz", 2), "edge_points": f"{1 / entry['lowest']:g}", "shows_up_to": eng(entry["highest"] * rate, "Hz", 2),
+            "points": f"{entry['points']:g}"}
+
+
+def dma_plan(v, entry):
+    """numbers/moving: what the capture's DMA takes off the processor, and what the instrument shows of it. The converters' rate
+    against the processor's clock (the divider is the clock ticks each sample gets), the four lanes that take turns, the block of
+    at most `segment` transfers each stream counts (a power of two under the 16-bit count of a stream), Roll's ring and how often
+    the instrument takes what the streams wrote, and the meter link's ring against the time a byte of the link takes. The time
+    per division of the Roll measurement must be a step the firmware offers and one at which Roll starts."""
+    clock, divider, lanes, segment = entry["clock"], entry["divider"], int(entry["lanes"]), int(entry["segment"])
+    if segment >= 65536 or segment & (segment - 1):
+        raise SystemExit("course: dma_plan: the longest block is no longer a power of two under a stream's 16-bit count")
+    if entry["meter_dma"] != entry["meter_ring"]:
+        raise SystemExit("course: dma_plan: the meter link's stream counts a different number of bytes than its buffer holds")
+    times = [n * 1e-9 for n in _firmware_table("include/openosc/acquisition/timebases.hpp", "Values")]
+    time = entry["roll_time"]
+    _in_table(time, times, "dma_plan: the time per division")
+    if time * 1e9 < entry["roll_from_ns"]:
+        raise SystemExit("course: dma_plan: Roll does not start at that time per division")
+    rate, byte = clock / divider, 10 / entry["baud"]  # a byte on the link: start, eight data bits, stop
+    hz, columns = entry["hz"], entry["columns"]  # the generator's square wave: above both boards' least frequency
+    if hz < max(entry["least_hz"], entry["least_hz_dac"]):
+        raise SystemExit("course: dma_plan: the generator's frequency is below one of the boards' least")
+    return {"clock": eng(clock, "Hz"), "rate": eng(rate, "S/s"), "ticks": f"{divider:g}", "lanes": f"{lanes}",
+            "lane_rate": eng(rate / lanes, "S/s"), "lane_gap": eng(lanes / rate, "s"),
+            "segment": f"{segment}", "block_points": f"{lanes * segment}", "block_time": eng(lanes * segment / rate, "s", 3),
+            "roll_points": f"{entry['roll_points']:g}", "roll_lane": f"{entry['roll_points'] / lanes:g}",
+            "publish": eng(entry["publish_ms"] * 1e-3, "s"), "publish_count": f"{1000 / entry['publish_ms']:g}",
+            "roll_from": eng(entry["roll_from_ns"] * 1e-9, "s"), "roll_time": eng(time, "s"),
+            "hz": eng(hz, "Hz"), "least_hz": eng(entry["least_hz"], "Hz"), "least_hz_dac": eng(entry["least_hz_dac"], "Hz"),
+            "period": eng(1 / hz, "s"), "periods": f"{columns * time * hz:g}",
+            "pixel": eng(time * columns / entry["plot"], "s", 2),
+            "baud": f"{entry['baud']:g}", "bit": eng(1 / entry["baud"], "s", 3), "byte": eng(byte, "s", 3),
+            "meter_bytes": f"{entry['meter_dma']:g}", "meter_time": eng(entry["meter_dma"] * byte, "s", 3)}
 
 
 def ir_drop(v, entry):
@@ -535,7 +700,11 @@ def firmware_values():
         specs = yaml.safe_load((REPO / "course/firmware.yml").read_text())["constants"]
         _FIRMWARE = {}
         for key, spec in specs.items():
-            groups = [_cpp_number(g) for g in _found(root, key, spec)]
+            if "count" in spec:  # how many times a token stands in the one match: the leads of a run of pins() calls
+                import re
+                groups = [len(re.findall(spec["count"], g)) for g in _found(root, key, spec)]
+            else:
+                groups = [_cpp_number(g) for g in _found(root, key, spec)]
             _FIRMWARE[key] = (spec, groups)
     return _FIRMWARE
 
@@ -573,12 +742,221 @@ def firmware(v, entry):
     return out
 
 
-KINDS = {"firmware": firmware, "ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
+
+def meter_step(v, entry):
+    """between/meter: the step of the meter's last digit on each DC range, two ways: the range's full scale over the
+    meter's counts, and one unit of the last decimal the firmware gives that range (ranges.cpp). Where the two differ, the
+    display's decimals rule: the 1000 V range shows fewer digits than the counts would allow."""
+    out, counts = {"counts": f"{entry['counts']:g}"}, entry["counts"]
+    for k in range(1, 5):
+        full, decimals = entry[f"range_{k}"], int(entry[f"decimals_{k}"])
+        by_counts, by_digit = full / counts, 10.0 ** -decimals
+        out.update({f"range_{k}": eng(full, "V"), f"step_counts_{k}": eng(by_counts, "V"), f"step_digit_{k}": eng(by_digit, "V"),
+                    f"decimals_{k}": f"{decimals}", f"agree_{k}": "yes" if abs(by_counts - by_digit) <= 1e-9 * full else "no"})
+    return out
+
+
+def duty(v, entry):
+    """A PWM's duty from the firmware's compare value and its top: the counter runs 0 to top, top + 1 counts a period,
+    and the output is high for compare of them (between/pulses: the front end's offsets, the ZT-703S's reference)."""
+    period = entry["top"] + 1
+    return {"duty": percent(entry["compare"] / period), "counts": f"{period:g}", "compare": f"{entry['compare']:g}"}
+
+
+def ratio(v, entry):
+    """A set output over the battery's voltage: the output, the input and their ratio (power/step-down)."""
+    out = entry["out"]
+    return {"vout": eng(out, "V"), "vin": eng(v["V"], "V"), "ratio": f"{out / v['V']:.2f}"}
+
+
+def sketch_byte(v, entry):
+    """numbers/binary: one byte a sketch sends, the byte at `index` of its text constant (circuits.constant): its character,
+    its decimal and hex, its bits most significant first as a number is written, and the same bits as they leave the
+    board, least significant first (a UART sends each byte that way)."""
+    from circuits import constant
+    text = constant(entry["sketch"], entry["name"]).strip('"')
+    byte = text.encode("ascii")[int(entry.get("index", 0))]
+    bits = format(byte, "08b")
+    sent = bits[::-1]
+    return {"char": chr(byte), "dec": f"{byte}", "hex": f"{byte:02X}", "bits": f"{bits[:4]} {bits[4:]}",
+            "sent": f"{sent[:4]} {sent[4:]}", "reversed": f"{int(sent, 2):02X}"}
+
+
+def bit_time(v, entry):
+    """numbers/buses and numbers/binary: the time of one bit at a rate, and of a ten-bit byte (a start bit, eight data bits
+    and a stop bit). The rate is a sketch's constant (circuits.number), the board's real rate (`real`: the Uno's UART
+    divider as serial_uart_facts works it), or a firmware number ({fw: ...} arrives here as a number)."""
+    import circuits
+    if entry.get("real"):
+        rate = float(circuits.serial_uart_facts(None)["uart_real"])
+    else:
+        rate = entry["rate"]
+        if isinstance(rate, dict):
+            rate = circuits.number(rate["sketch"], rate["name"])
+    rate = float(rate)
+    bit = 1.0 / rate
+    from circuits import _firmware_time_bases  # the scope's settings: the smallest that holds the frame in ten divisions
+    fit = min(base for base in _firmware_time_bases() if base >= bit * (1 - 1e-9))
+    out = {"rate": f"{rate:g}", "bit": eng(bit, "s", 3), "four": eng(4 * bit, "s", 3), "byte": eng(10 * bit, "s", 3),
+           "fit": eng(fit, "s", 3), "pixel": eng(fit * entry["columns"] / entry["plot"], "s", 2)}  # one pixel: the plot over the divisions
+    if entry.get("real"):  # how far the board's real rate is above the sketch's rate
+        out["fast"] = percent(rate / circuits.number("serial_uart", "BAUD") - 1)
+    return out
+
+
+def sketch_number(v, entry):
+    """numbers/program: an integer constant a sketch sets (circuits.constant), in decimal, in hexadecimal bytes, and in
+    bits as the program holds it in `bits` places (a 16-bit number is written as two bytes, the high one first)."""
+    from circuits import constant
+    value = int(str(constant(entry["sketch"], entry["name"])).rstrip("UuLl"))
+    width = int(entry.get("bits", 16))
+    bits, hexes = format(value, f"0{width}b"), format(value, f"0{width // 4}X")
+    return {"dec": f"{value}", "hex": " ".join(hexes[i:i + 2] for i in range(0, len(hexes), 2)),
+            "bits": " ".join(bits[i:i + 8] for i in range(0, width, 8))}
+
+
+def sketch_period(v, entry):
+    """numbers/program: the period of the square wave a loop makes when its wait at each level is a sketch's constant (in
+    microseconds), and the period once that constant is `to` (the same unit). Two waits make a period, so the period moves by
+    twice the change; the loop's own time is in neither."""
+    from circuits import constant
+    half = int(str(constant(entry["sketch"], entry["name"])).rstrip("UuLl"))
+    period, after = 2 * half * 1e-6, 2 * int(entry["to"]) * 1e-6
+    from circuits import _firmware_time_bases  # the scope's own settings, as timebases.hpp gives them
+    division = max(base for base in _firmware_time_bases() if base <= period / 4 * (1 + 1e-9))  # four divisions a period
+    return {"half": eng(half * 1e-6, "s", 3), "period": eng(period, "s", 3), "freq": eng(1 / period, "Hz", 3),
+            "to": eng(int(entry["to"]) * 1e-6, "s", 3), "after": eng(after, "s", 3), "moved": eng(after - period, "s", 3),
+            "division": eng(division, "s", 3), "pixel": eng(division * entry["columns"] / entry["plot"], "s", 2),
+            "to_us": f"{int(entry['to'])}"}  # one pixel: the plot over the divisions
+
+
+def module_steps(v, entry):
+    """between/to-voltage, the ZT-706S: the module's frame for a sine at `hz`, the way ModuleWave::timing picks it
+    (src/generator/module_wave.cpp): over the counts from least to most, the divisor just below or above clock / (hz x
+    count); the least error in hertz first, then a sine's count on its peaks (a multiple of four), then more points. The
+    clock is the factory's constant: nominal, as the file says. The steps per period are the count. The point limits
+    are ModuleArbitraryLimits' (waveform.hpp: MinimumPoints 20, MaximumPoints 255; gen_module_points_least and most), which
+    the static_assert at module_wave.hpp:70 ties to ModuleWave's own."""
+    from fractions import Fraction
+    from circuits import _firmware_time_bases
+    clock, least, most, hz = int(entry["clock"]), int(entry["least"]), int(entry["most"]), float(entry["hz"])
+    millihertz = round(hz * 1000)
+    best = None
+    for count in range(least, most + 1):
+        floor = clock * 1000 // (millihertz * count)
+        for divisor in (floor, floor + 1):
+            if divisor < 1:
+                continue
+            error = abs(Fraction(clock, count * divisor) - Fraction(millihertz, 1000))
+            key = (error, 0 if count % 4 == 0 else 1, -count)
+            if best is None or key < best[0]:
+                best = (key, count, divisor)
+    _, count, divisor = best
+    step = divisor / clock
+    fit = min(base for base in _firmware_time_bases() if base >= step * (1 - 1e-9))
+    return {"points": f"{count}", "divisor": f"{divisor}", "step": eng(step, "s", 3), "fit": eng(fit, "s", 3),
+            "actual": eng(float(Fraction(clock, count * divisor)), "Hz", 6), "period": eng(1 / hz, "s", 3),
+            "hz": eng(hz, "Hz", 3), "share": percent(math.sin(2 * math.pi / count) / 2),
+            "pixel": eng(fit * entry["columns"] / entry["plot"], "s", 2),
+            "period_fit": eng(min(base for base in _firmware_time_bases() if base >= (1 / hz) / 10 * (1 - 1e-9)), "s", 3)}
+
+
+def dac_points(v, entry):
+    """between/to-voltage, the ZT-703S: the count of points a period holds at `hz`, the one dacPoints picks
+    (src/generator/waveform.cpp). The fastest update at the clock is the clock over minimumDivider (waveform.hpp): 32
+    ticks on the 200 MHz run mode (slow_ticks), else the ceiling of the clock over the update ceiling (top), at least
+    least_ticks. The count from the rate over the frequency is at most `most` (even for a triangle); from there down, the
+    first count whose divider is a whole number of ticks with no error is taken, else the one of least error; the divider
+    stays between the minimum and 65536. The point limits are DacCapabilities' MinimumPoints (least) and MaximumPoints
+    (most).
+
+    The firmware chooses only this count. TimerPlan::calculate then sets the timer from frequency x count, so the divider
+    and the rate printed here are the firmware's only where the chosen count's error is zero, as it is at 10 kHz on both
+    run modes. Anywhere else the build stops, naming the frequency, rather than print a rate the firmware may not use."""
+    from circuits import _firmware_time_bases
+    clock, hz, ref = float(entry["clock"]), float(entry["hz"]), float(entry["run_mode0"])
+    slow, least_ticks, top = int(entry["slow_ticks"]), int(entry["least_ticks"]), float(entry["top"])
+    least, most = int(entry["least"]), int(entry["most"])
+    triangle = entry.get("shape") == "triangle"
+    minimum = slow if clock == ref else max(-(-int(clock) // int(top)), least_ticks)
+    rate = clock / minimum
+    upper = most if hz <= rate / most else int(rate / hz)
+    if triangle:
+        upper &= ~1
+    if upper < least:
+        raise SystemExit(f"course: dac_points: no count of {least} or more points at {hz:g} Hz")
+    selected = upper
+    if clock / (hz * upper) <= 65536:
+        best = float("inf")
+        for count in range(upper, least - 1, -1):
+            if triangle and count & 1:
+                continue
+            divider = int(math.floor(clock / (hz * count) + 0.5))  # lround: halves go up
+            if divider < minimum or divider > 65536:
+                continue
+            error = abs(clock / (divider * count) - hz)
+            if error >= best:
+                continue
+            best, selected = error, count
+            if error == 0:
+                break
+    divider = int(math.floor(clock / (hz * selected) + 0.5))
+    error = abs(clock / (divider * selected) - hz)
+    if divider < minimum or divider > 65536 or error != 0:
+        raise SystemExit(f"course: dac_points: at {hz:g} Hz the count {selected} has an error of {error:g} Hz "
+                         f"(divider {divider}); its rate is not exact, so no rate is printed for this frequency")
+    step = divider / clock
+    fit = min(base for base in _firmware_time_bases() if base >= step * (1 - 1e-9))
+    return {"steps": f"{selected}", "divider": f"{divider}", "rate": eng(clock / divider, "S/s", 3),
+            "step": eng(step, "s", 3), "fit": eng(fit, "s", 3), "ceiling": eng(clock / minimum, "S/s", 3),
+            "minimum": f"{minimum}", "period": eng(1 / hz, "s", 3),
+            "hz": eng(hz, "Hz", 3), "share": percent(math.sin(2 * math.pi / selected) / 2),
+            "pixel": eng(fit * entry["columns"] / entry["plot"], "s", 2),
+            "period_fit": eng(min(base for base in _firmware_time_bases() if base >= (1 / hz) / 10 * (1 - 1e-9)), "s", 3)}
+
+def loader_wait(v, entry):
+    """numbers/starting: the Uno's loader wait, from the figures of course/datasheets.yml. `boot` is the loader's own source
+    and Makefile (optiboot.c, the atmega328 target): its clock, its Timer 1 prescaler, and LED_START_FLASHES (each flash is
+    two toggles of the LED, one Timer 1 overflow of F_CPU/(1024 x 16) whole ticks apart). With no host, the watchdog armed at
+    its setting runs out after its time-out, which `chip` gives (typical at 5.0 V). Each reset that the chip makes, the
+    external one and the watchdog's, is followed by the start-up delay of the fuses (`delay`, Table 9-4): so the wait from
+    the release is two delays, the flashes and the watchdog's time-out. Nothing here is typed: each figure is the sheet's."""
+    import re
+    from circuits import _firmware_time_bases
+    sheets = yaml.safe_load((REPO / "course/datasheets.yml").read_text())["datasheets"]
+    boot = sheets[entry["boot"]]["figures"]
+    chip = sheets[entry["chip"]]["figures"]
+
+    def number(text):
+        return float(re.match(r"\s*([0-9.]+)", text).group(1))
+
+    f_cpu = number(boot["avr_freq"]["text"])
+    prescaler_text = boot["timer_prescaler"]["text"]
+    prescaler = int(number(prescaler_text))
+    ticks = int(f_cpu) // (prescaler * 16)
+    flash = ticks * prescaler / f_cpu
+    flashes = int(number(boot["led_start_flashes"]["text"]))
+    toggles = 2 * flashes
+    start = toggles * flash
+    watchdog = number(chip[entry["watchdog"]]["text"])
+    delay_text = chip[entry["delay"]]["text"]
+    delay = 14 / f_cpu + float(re.search(r"\+\s*([0-9.]+)\s*ms", delay_text).group(1)) / 1000
+    total = delay + start + watchdog + delay
+    span = min(base for base in _firmware_time_bases() if 10 * base >= 1.5 * total * (1 - 1e-9))
+    return {"ticks": f"{ticks}", "toggles": f"{toggles}", "flashes": f"{flashes}", "prescaler": prescaler_text,
+            "flash": eng(flash, "s", 3), "start": eng(start, "s", 3), "delay": eng(delay, "s", 3),
+            "watchdog": eng(watchdog, "s", 2), "total": eng(total, "s", 4), "span": eng(span, "s", 3),
+            "flashes_end": eng(delay + start, "s", 3), "reset_at": eng(delay + start + watchdog, "s", 4),
+            "raw_delay": f"{delay:.6f}", "raw_flash": f"{flash:.6f}", "raw_start": f"{start:.6f}",
+            "raw_watchdog": f"{watchdog:.6f}", "raw_total": f"{total:.6f}"}
+
+
+KINDS = {"loader_wait": loader_wait, "dma_plan": dma_plan, "module_steps": module_steps, "dac_points": dac_points, "sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "ratio": ratio, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
-         "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
+         "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave, "wave_seen": wave_seen,
          "ladder2": ladder2, "superposition_node": superposition_node,
          "sketch_time": sketch_time, "datasheet": datasheet,
-         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step, "feedback": feedback, "divider_out": divider_out, "probe_split": probe_split, "astable_spread": astable_spread, "rc_clock": rc_clock, "gate_count": gate_count, "reciprocal": reciprocal, "ppm_scale": ppm_scale, "ir_drop": ir_drop}
+         "base_current": base_current, "logic_level": logic_level, "pullup_current": pullup_current, "bjt_switch": bjt_switch, "fet_switch": fet_switch, "regulator_loop": regulator_loop, "led_loop": led_loop, "coil_switch": coil_switch, "comparator_levels": comparator_levels, "gain_ratio": gain_ratio, "coil_step": coil_step, "feedback": feedback, "divider_out": divider_out, "probe_split": probe_split, "astable_spread": astable_spread, "rc_clock": rc_clock, "gate_count": gate_count, "reciprocal": reciprocal, "ppm_scale": ppm_scale, "ir_drop": ir_drop, "sample_plan": sample_plan, "converter_codes": converter_codes, "alias": alias}
 
 
 def load(parts):

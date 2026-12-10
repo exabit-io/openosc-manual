@@ -2,6 +2,7 @@
 {% set c = circuits["opamp"].facts %}
 {% set x = ex("ohm-loop-10k") %}
 {% set l = ex("ds-lm358") %}
+{% set g = ex("ds-zoyi-zt706s") %}
 An op-amp is a chip with two inputs and one output. Two resistors around it decide how much bigger its output
 is than its input, and here the wave comes out about {{ c.gain }} times bigger, the same way up. The chip runs
 from one battery, so the wave rides on a middle level, half the supply.
@@ -46,6 +47,8 @@ The generator's lead meets R5, and C1 follows it, so no steady voltage of the ci
 The most that could flow through the output, with C1 shorted, is the supply's {{ x.volts }} over R5's {{ x.ohms }}:
 {{ x.current }}.
 
+The manufacturer's manual for the ZT-706S says of the generator's output: "{{ g.generator_output }}" (page {{ g.generator_output_page }} of its PDF). The ZT-703S manual does not mention it. We have no figure for the output's resistance, or for the current it can take. In this circuit the generator's lead goes on last and comes off first, and the order keeps C1's charge from passing through the output in either direction. The figures that follow are the circuit's own charge, worked from the parts with the output at rest and its own resistance left out. On connection, with the battery on and the lead already clipped on, C1 would charge through R5 and the output: up to {{ c.charge_peak }}, for about {{ c.charge_five }}. On disconnection, with the battery off and the lead still on, C1 would empty back through R5 and the bias resistor: up to {{ c.empty_peak }}, over in about {{ c.empty_five }}. We have no figure for the chip's own input with its supply off, and these figures leave it out. {% if board.observed is defined %}The instrument's own 1 kHz square is a further current: it is on the signal terminal while the output is off, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off, and at the height read once on one ZT-706S ({{ board.observed.probe_reference.peak_to_peak }}) it would drive about {{ c.reference_peak }} through R5 while it is high, worked as one step across R5 with R6 and the bias resistors behind C1.{% else %}The instrument's own 1 kHz square is a further current: it is on the signal terminal while the output is off, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. We have no reading of its height on this model, so we give no figure.{% endif +%}
+
 ### Measure it
 
 1. Set both probes to X1, and the channels to match, as in
@@ -78,7 +81,7 @@ The most that could flow through the output, with C1 shorted, is the supply's {{
    {{ ref("dmm-first/battery#check", "Measure a battery") }}. Put the black lead on the ground row. Then touch the red
    lead to pin 3 and to pin 1. Both should read about {{ c.bias }}. Lift both leads and press {{ key("MODE") }} to go
    back to the scope.
-6. Run a Bode plot as in {{ ref("scope-bode/run", "Run a Bode plot") }}. The low end of the response is about
+6. Run a Bode plot as in {{ ref("scope-bode/run", "Running a sweep") }}. The low end of the response is about
    {{ c.low_cutoff }}, so set Start below it. The top depends on which LM358 you have. Texas Instruments gives a
    typical gain-bandwidth of {{ c.gbw }} for its LM358 and {{ c.gbw_b }} for its LM358B: at this gain, a top of
    about {{ c.bandwidth }} or {{ c.bandwidth_b }}. Other makers' parts differ. Set Stop well above the higher
@@ -102,7 +105,7 @@ signal lead.
 
 For the DC volts readings below, set up the meter as in step 5 of Measure it, with the supplies on. Each time you have used the meter, lift its leads and press {{ key("MODE") }} to go back to the scope.
 
-- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. Take the battery off at once, and unclip the generator's signal lead, and touch the chip only
+- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. Unclip the generator's signal lead and take the battery off at once, and touch the chip only
   after it has cooled. Then follow "Before you change anything" above, and check that its notch is at the top and that
   pins 8 and 4 are on their rails.
 - **Channel 1 is flat.** The output is off with
@@ -120,7 +123,7 @@ For the DC volts readings below, set up the meter as in step 5 of Measure it, wi
 - **The output drifts after power-on,** while C2 charges.
 
 ::: {.callout .try}
-Take the battery off and unclip the generator's signal lead, and empty C2 as under "Before you change anything"
+Unclip the generator's signal lead and take the battery off, and empty C2 as under "Before you change anything"
 above. Lift the meter leads, replace R2 with a plain wire and check the circuit. Press {{ key("MODE") }} to go back to
 the scope, then connect the battery and, last, the generator's lead. The op-amp now copies its input at the same size,
 which is how a follower works. Give channel 2 the same volts per division as channel 1, and compare the two. To put R2

@@ -88,7 +88,7 @@ channel 2 lines up with an edge of channel 1.
 
 ### When it goes wrong
 
-- **Nothing on channel 1.** Check that the battery's clip is on. Then check pin 8 and pin 4 at +9 V and pin 1 at ground. With both leads lifted, select DC volts and check the three things in
+- **Nothing on channel 1.** Check that the battery is on. Then check pin 8 and pin 4 at +9 V and pin 1 at ground. With both leads lifted, select DC volts and check the three things in
   {{ ref("dmm-first/battery#check", "Measure a battery") }} first, with the black lead on the ground row and the red lead on each pin in turn. Then check that the chip is the right way round.
 - **The output stays high or stays low.** Pin 6 and pin 2 are not joined, or C1 is not connected.
 - **The frequency is far off.** A resistor is the wrong value. Disconnect the battery. If the oscilloscope is showing, press
@@ -101,10 +101,10 @@ channel 2 lines up with an edge of channel 1.
   Then reinstall both resistors with the battery still disconnected, check the wiring against the drawing, connect the battery
   last, press {{ key("MODE") }} to go back to the scope, and measure the frequency again.
 - **The picture will not stand still.** The trigger is on channel 2 or its level is outside the signal.
-- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. At once, take the battery's clip off, and touch the chip only after it has cooled. Then check for 0 V
+- **The chip gets warm.** A chip taking far more current than it should can get hot enough to burn. At once, take the battery off, and touch the chip only after it has cooled. Then check for 0 V
   as in {{ ref("bench/safe", "Stay safe while you build") }}. With the battery still off, check the chip's direction
   against the drawing (the notch), and the battery's wires. Only then connect the battery again, and check pins 8 and 4
-  against ground. If the chip warms again, take the battery's clip off at once, and stop.
+  against ground. If the chip warms again, take the battery off at once, and stop.
 
 ::: {.callout .try}
 Disconnect the battery. With both leads lifted, select DC volts and check the three things in

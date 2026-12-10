@@ -62,7 +62,8 @@ the left. Other transistors have a different order, so read the marking on yours
 
 1. Start with channel 1, as in every circuit that uses the generator. Set the channel 2 probe to X10 before you measure,
    as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}. Set a square wave, as in
-   {{ ref("generator/waveforms", "Waveform and frequency") }}, switch the generator's output on, and let Auto Setup find
+   {{ ref("generator/waveforms", "Waveform and frequency") }}, with {{ says("Duty") }} at 50 %, as in
+   {{ ref("generator/waveforms", "Set the duty of a square wave") }}: the instrument keeps a duty you set for another circuit, and with another duty the edges you need may not be there. Switch the generator's output on, and let Auto Setup find
    the picture: {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 2. Set the high level of the wave to about {{ c.drive }}, and check it on channel 1 before you look at the LED. The
    generator's level is not the same on every board, so check the number on the screen, not only in this text.

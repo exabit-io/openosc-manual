@@ -16,14 +16,14 @@ Every number in electronics has a unit, and most have a prefix: a small letter i
 
 ### The prefixes
 
-A power of ten says how many times ten is multiplied by itself. Ten cubed, written 10³, is ten times ten times ten, a thousand. A negative power divides instead: 10⁻³ is one over 10³, a thousandth. Each prefix names one power of ten:
+A power of ten says how many times ten is multiplied by itself. Ten cubed, written $10^3$, is ten times ten times ten, a thousand. A negative power divides instead: $10^{-3}$ is one over $10^3$, a thousandth. Each prefix names one power of ten:
 
-- **pico** (p) is 10⁻¹², a millionth of a millionth.
-- **nano** (n) is 10⁻⁹, a thousandth of a micro, or a thousand-millionth.
-- **micro** (µ) is 10⁻⁶, a millionth.
-- **milli** (m) is 10⁻³, a thousandth.
-- **kilo** (k) is 10³, a thousand.
-- **mega** (M) is 10⁶, a million.
+- **pico** (p) is $10^{-12}$, a millionth of a millionth.
+- **nano** (n) is $10^{-9}$, a thousandth of a micro, or a thousand-millionth.
+- **micro** (µ) is $10^{-6}$, a millionth.
+- **milli** (m) is $10^{-3}$, a thousandth.
+- **kilo** (k) is $10^3$, a thousand.
+- **mega** (M) is $10^6$, a million.
 
 {{ figure("prefix-scale", "The prefixes from pico to mega on one line of powers of ten. Each step to the right multiplies by a thousand.") }}
 

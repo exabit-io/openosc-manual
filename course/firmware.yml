@@ -136,3 +136,49 @@ constants:
   gen_pwm_compare:   {file: include/openosc/generator/waveform.hpp, pattern: 'ARR (\d+),\s*// CCR (\d+);', group: 2}
   # The generator's 1 kHz reference, as the firmware sets it (practice/pwm; writer 2's reading).
   reference_hz: {file: include/openosc/generator/waveform.hpp, pattern: 'frequencyHz = \{(\d+), 1\};', unit: Hz}
+  # Bits kept with the power off (numbers/keeping): the page the firmware checks the external NOR flash by, one page at a time
+  # (src/storage/fat/metadata.cpp, Checker::erasedTail: NOR programs pages in ascending order).
+  nor_page_bytes: {file: src/storage/fat/metadata.cpp, pattern: 'constexpr uint32_t NorPageBytes = (\d+);'}
+  # The sector of the processor's own flash in the update layout (include/openosc/update/layout.hpp): not the NOR flash.
+  update_sector_bytes: {file: include/openosc/update/layout.hpp, pattern: 'constexpr uint32_t SectorBytes = (\d+);'}
+  # The meter's DC volts ranges and their decimals, per board (between/meter): src/measurement/dmm/ranges.cpp, the
+  # row voltsDc of each model's namespace: each range's decimals, then its full scale in volts.
+  dc_decimals_706s_1: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt706s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 1}
+  dc_range_706s_1: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt706s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 2, unit: V}
+  dc_decimals_706s_2: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt706s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 3}
+  dc_range_706s_2: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt706s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 4, unit: V}
+  dc_decimals_706s_3: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt706s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 5}
+  dc_range_706s_3: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt706s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 6, unit: V}
+  dc_decimals_706s_4: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt706s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 7}
+  dc_range_706s_4: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt706s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 8, unit: V}
+  dc_decimals_703s_1: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt703s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 1}
+  dc_range_703s_1: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt703s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 2, unit: V}
+  dc_decimals_703s_2: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt703s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 3}
+  dc_range_703s_2: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt703s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 4, unit: V}
+  dc_decimals_703s_3: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt703s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 5}
+  dc_range_703s_3: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt703s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 6, unit: V}
+  dc_decimals_703s_4: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt703s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 7}
+  dc_range_703s_4: {file: src/measurement/dmm/ranges.cpp, pattern: 'namespace zt703s \{\nconstexpr RangeInfo voltsDc\[\] = \{\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\},\{"V",(\d+),([0-9.]+)\}\};', group: 8, unit: V}
+  # The display's parallel bus (writer 2, numbers/buses): the pins() calls that give leads to the LTDC stand in one run,
+  # found once (a call elsewhere in the file makes a second run and stops the build); `count` counts the GPIO_PIN_ names
+  # in it. The pixel format gives the bits of red, green and blue.
+  display_leads: {file: src/display/panel.cpp, pattern: '((?:\n[ \t]*pins\(GPIO[A-K], [^;]+?, GPIO_AF\d+_LTDC\);)+)', count: 'GPIO_PIN_\d+'}
+  display_bits_red: {file: src/display/panel.cpp, pattern: 'PixelFormat = LTDC_PIXEL_FORMAT_RGB(\d)(\d)(\d);', group: 1}
+  display_bits_green: {file: src/display/panel.cpp, pattern: 'PixelFormat = LTDC_PIXEL_FORMAT_RGB(\d)(\d)(\d);', group: 2}
+  display_bits_blue: {file: src/display/panel.cpp, pattern: 'PixelFormat = LTDC_PIXEL_FORMAT_RGB(\d)(\d)(\d);', group: 3}
+  # edition E, course writer 2 (root-c5 [219a99]): the plot's width in pixels (plot_frame.hpp). One pixel of a division is this over scope_columns (between/to-voltage, numbers/binary, numbers/buses, numbers/program).
+  scope_plot_width: {file: include/openosc/ui/scope/plot_frame.hpp, name: PlotWidth}
+  # edition F, course senior (numbers/moving): the capture's DMA and the meter link's. The capture reads the converters' port with
+  # one stream per lane (capture_lanes.hpp lists the streams: counted), in blocks of at most MaximumSegment transfers (a power of
+  # two under the 16-bit count of a stream); Roll rings through RollRingPoints points and the instrument takes what the streams have
+  # written at most every roll_publish_ms; the meter link's stream rings through meter_dma_block bytes (its buffer's size is read
+  # twice, the tool checks the two agree); Roll starts at roll_from_ns per division; the ZT-706S generator's least frequency.
+  capture_lanes: {file: src/acquisition/capture_lanes.hpp, pattern: 'streams\[\]=\{([^}]*)\}', count: 'DMA\d_Stream\d'}
+  capture_block_most: {file: include/openosc/acquisition/arena.hpp, name: MaximumSegment}
+  roll_ring_points: {file: include/openosc/acquisition/arena.hpp, pattern: 'RollRingPoints = (\d+), RollWindow = (\d+);', group: 1}
+  roll_publish_ms: {file: src/instrument/rolling.cpp, pattern: 'uint32_t\(now-rollingAt_\)<(\d+)', unit: ms}
+  roll_from_ns: {file: include/openosc/acquisition/request.hpp, pattern: 'timebaseNs>=(\d+)'}
+  meter_dma_block: {file: src/measurement/dmm/uart_dma.cpp, pattern: 'DMA1_Stream4->NDTR = (\d+);'}
+  meter_ring_bytes: {file: src/measurement/dmm/uart_dma.cpp, pattern: 'receiveBuffer\[(\d+)\]'}
+  gen_module_least_hz: {file: include/openosc/generator/capabilities.hpp, pattern: 'static constexpr uint64_t MinimumMillihertz = (\d+);', unit: Hz, scale: 0.001}
+  gen_dac_least_hz: {file: include/openosc/generator/waveform.hpp, pattern: 'static constexpr uint64_t MinimumMillihertz = (\d+);', unit: Hz, scale: 0.001}

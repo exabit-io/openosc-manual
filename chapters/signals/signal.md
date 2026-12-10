@@ -12,7 +12,7 @@ A **signal** is a voltage that changes with time, and that carries something by 
 
 {{ shot("scope-square", "A square wave: two levels, with quick edges between them.") }}
 
-A signal need not repeat. A battery clipped on makes a step, a button makes a short burst, a fault makes a single spike. The picture shows these just as well, once the trigger holds still the moment you care about ({{ ref("scope-trigger/edge", "The edge trigger") }}).
+A signal need not repeat. A battery connected makes a step, a button makes a short burst, a fault makes a single spike. The picture shows these just as well, once the trigger holds still the moment you care about ({{ ref("scope-trigger/edge", "The edge trigger") }}).
 
 ### Measure it
 

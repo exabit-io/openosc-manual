@@ -35,7 +35,7 @@ A replacement has the same channel type and ratings no lower than the circuit ne
 The gate is the weak point. A punctured gate conducts to the channel, which the meter on resistance can show, as the Check says.
 
 ::: {.callout .safety}
-Static from our body can ruin the gate with no mark to see. Keep the 2N7000 in its pack until you build. Touch a bare metal object before you pick it up, hold it by its case, and put it in the board before the battery is clipped on. Join the gate leg to a level through a resistor, as the build does.
+Static from our body can ruin the gate with no mark to see. Keep the 2N7000 in its pack until you build. Touch a bare metal object before you pick it up, hold it by its case, and put it in the board before the battery is connected. Join the gate leg to a level through a resistor, as the build does.
 :::
 
 ### Where it sits in the instrument
@@ -44,7 +44,7 @@ Static from our body can ruin the gate with no mark to see. Keep the 2N7000 in i
 
 ### Measure it
 
-You need the test leads, the {{ s.volts }} battery with its clip, the 2N7000, a {{ s.drain_ohms }} and a {{ s.gate_ohms }} resistor, the red LED, a jumper wire and the breadboard ({{ ref("bench/kit", "What to buy") }}). It is the loop of {{ ref("semiconductors/bipolar", "The bipolar transistor") }}, with the 2N7000.
+You need the test leads, the {{ s.volts }} battery, the 2N7000, a {{ s.drain_ohms }} and a {{ s.gate_ohms }} resistor, the red LED, a jumper wire and the breadboard ({{ ref("bench/kit", "What to buy") }}). {{ ref("semiconductors/bipolar", "The bipolar transistor") }} has the same loop, here with the 2N7000.
 
 {{ figure("fet-switch", "The " ~ s.volts ~ " battery feeding a " ~ s.drain_ohms ~ " resistor and the red LED down to the drain of a 2N7000; its source goes to the battery's minus side, and its gate goes through a " ~ s.gate_ohms ~ " resistor to an open circle marked gate, to plus or to minus.") }}
 
@@ -52,15 +52,15 @@ With the gate wire on plus, the loop passes {{ s.led_current }}. The sheet's on-
 
 1. With the battery off, put the transistor in with its legs in three rows, flat face towards you: source, gate, drain. Join the source's row to the ground row. Put the {{ s.drain_ohms }} resistor between the +9 V rail and the LED's longer leg, and the LED's shorter leg in the drain's row.
 2. Put the {{ s.gate_ohms }} resistor between the gate's row and a free row. Join that row to the ground row with the jumper wire: the gate is low. Check every wire against the figure.
-3. With both leads lifted, select DC volts, plug the black lead into COM and the red lead into VΩHz, and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Clip the battery on last. Read the battery first: the black lead on the ground row, then the red lead on the +9 V rail.
-4. Touch the red lead to the drain's row, and write the voltage down: drain to source. Touch the black lead to the drain's row and the red lead to the +9 V rail, and write that down: across the resistor and the LED. Lift both leads, and clip the battery off.
-5. Move the jumper wire from the ground row to the +9 V rail: the gate is high. Clip the battery on last, and read the two as in step 4. The LED lights. Lift both leads, and clip the battery off.
+3. With both leads lifted, select DC volts, plug the black lead into COM and the red lead into VΩHz, and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Connect the battery last. Read the battery first: the black lead on the ground row, then the red lead on the +9 V rail.
+4. Touch the red lead to the drain's row, and write the voltage down: drain to source. Touch the black lead to the drain's row and the red lead to the +9 V rail, and write that down: across the resistor and the LED. Lift both leads, and disconnect the battery.
+5. Move the jumper wire from the ground row to the +9 V rail: the gate is high. Connect the battery last, and read the two as in step 4. The LED lights. Lift both leads, and disconnect the battery.
 
 | Gate wire | Drain to source | Across the resistor and the LED |
 | --- | --- | --- |
 | to ground, low | near the battery's voltage, less the LED's drop at a tiny current: about {{ s.vds_off }} | the rest of the battery's voltage |
 | to plus, high | close to 0 V, about {{ s.vds_on }} by the sheet's on-resistance | near the battery's voltage |
 
-**Check.** In each state the two readings add up to the battery's, within a digit or two. The second way is the gate itself. With the battery off and the transistor out of the breadboard, touch a bare metal object first. Select resistance, and check the three things as in {{ ref("dmm-functions/resistance", "Resistance") }}. Between the gate and the source, and the gate and the drain, the meter shows {{ says("OL") }}, which means above its highest range ({{ ref("dmm-functions/resistance", "Resistance") }} lists the ranges), or else a number of at least {{ s.gate_min }}. That is the sheet's figure, worked at {{ q.igss_condition }} from its leak of {{ q.igss }}. A resistance below it does not match an intact gate. If the LED stays lit with the gate low, check the gate wire, then the legs' order, then the part. Lift both leads.
+**Check.** In each state the two readings add up to the battery's, within a digit or two. The second way is the gate itself. With the battery off and the transistor out of the breadboard, touch a bare metal object first. Select resistance, and check the three things as in {{ ref("dmm-functions/resistance", "Resistance") }}. Between the gate and the source, and the gate and the drain, the meter shows {{ says("OL") }}, which means above its highest range ({{ ref("dmm-functions/resistance", "Resistance") }} lists the ranges). That does not prove the gate sound: the sheet's leakage, {{ q.igss }}, is stated at {{ q.igss_condition }}, and we hold no figure for the meter's test voltage, so it gives no resistance to compare. A number on the display shows a leak: a gross fault. If the LED stays lit with the gate low, check the gate wire, then the legs' order, then the part. Lift both leads.
 
 **Read more.** {{ book() }}.

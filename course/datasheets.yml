@@ -37,6 +37,8 @@ datasheets:
     document: "Microchip, ATmega48A/PA/88A/PA/168A/PA/328/328P Data Sheet Complete, DS40002061A, 2018"
     url: https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061A.pdf
     figures:
+      eeprom_size:  {text: "1 KBytes", page: 16, condition: "the ATmega328P in table 2-1, memory size summary; the EEPROM is addressed from 0 to 1023 (page 31)"}
+      eeprom_endurance: {text: "at least 100,000 write/erase cycles", page: 29, condition: "the EEPROM, section 8.4; the sheet gives no temperature for this figure (the features list, page 1, says the same; its flash figure is 10,000 cycles)"}
       vil:       {text: "0.3 × the supply at most", page: 322, condition: "a supply of 2.4 V to 5.5 V"}
       vih:       {text: "0.6 × the supply at least", page: 322, condition: "a supply of 2.4 V to 5.5 V"}
       input_current: {text: "1 µA at most", page: 323, condition: "a supply of 5.5 V, the pin high or low"}
@@ -48,6 +50,9 @@ datasheets:
       xtal_caps: {text: "equal values, for a crystal and for a resonator alike", page: 38, condition: "the crystal oscillator"}
       rc_factory: {text: "±10 %", page: 313, condition: "the internal RC oscillator at 8.0 MHz, 3 V, 25 °C, factory calibration"}
       rc_user: {text: "±1 %", page: 313, condition: "7.3 MHz to 8.1 MHz, 1.8 V to 5.5 V, −40 °C to 85 °C, user calibration"}
+      watchdog_1s: {text: "1.0 s", page: 64, condition: "typical at VCC 5.0 V, WDP3..0 = 0110 (WDP2 and WDP1 set), Table 11-2 (DS40002061A, 2018)"}
+      reset_delay_crystal: {text: "14 CK + 65 ms", page: 39, condition: "Table 9-4, low-power crystal oscillator, slowly rising power: CKSEL0 1 and SUT 11 (the Uno's low fuses 0xFF, boards.txt line 95), VCC 5.0 V"}
+      watchdog_reset_delay: {text: "the same delay, timed from the falling edge of the watchdog's reset pulse", page: 59, condition: "Section 11.6, Watchdog System Reset"}
       timer_ctc: {text: "the output frequency is the timer's clock over 2 times the prescaler times (1 plus the compare value)", page: 132, condition: "Timer/Counter1 in CTC mode with the output toggled on each compare match"}
   lm358:
     document: "Texas Instruments, LM358 and family, SLOS068AB, revised October 2024"
@@ -95,6 +100,11 @@ datasheets:
       astable_t: {text: "T ≅ 0.693 (RA + 2RB) C", page: 12, condition: "equation 3, the period"}
       astable_f: {text: "f ≅ 1.44 / ((RA + 2RB) C)", page: 12, condition: "equation 4, the frequency"}
       freq_max:  {text: "100 kHz or below", page: 12, condition: "the sheet's advice for the astable, against distortion; for higher frequencies it names the TLC555 CMOS timer"}  # writer 2's reading
+      # The pin functions table (read by the course senior, 2026-12-10), in our words: what each input does to the output.
+      reset_low: {text: "the output held low and the discharge pin pulled low", page: 3, condition: "RESET (pin 4) low, the pin functions table; the sheet adds that RESET can override TRIG, which can override THRES (page 10)"}
+      trig_low:  {text: "the output set high and the discharge pin left open", page: 3, condition: "TRIG (pin 2) below half the voltage on CONT, the pin functions table"}
+      thres_high: {text: "the output set low and the discharge pin pulled low", page: 3, condition: "THRES (pin 6) above the voltage on CONT, the pin functions table"}
+      lead_temp_jg: {text: "300 °C", page: 4, condition: "lead temperature 1.6 mm (1/16 inch) from the case for 60 seconds, the JG package only (the ceramic one); the sheet gives no such row for another package; absolute maximum ratings, revised March 2026"}
       monostable_tw: {text: "tw ≅ 1.1 RA C", page: 11, condition: "monostable operation, the output pulse"}
       thres_5v_range: {text: "2.4 V to 4.2 V", page: 5, condition: "the threshold level, a 5 V supply, 25 °C"}
       thres_15v_range: {text: "8.8 V to 11.2 V", page: 5, condition: "the threshold level, a 15 V supply, 25 °C"}
@@ -219,7 +229,7 @@ datasheets:
       plls:      {text: "three phase-locked loops", page: 16, condition: "one of them makes the system clock"}
       hse:       {text: "4 MHz to 50 MHz", page: 91, condition: "the high-speed external clock"}
   uno_r3:
-    document: "Arduino, Arduino UNO R3 datasheet, A000066, modified 07/12/2026"
+    document: "Arduino, Arduino UNO R3 datasheet, A000066, modified 10/12/2026"
     url: https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
     figures:
       clock_part: {text: "Y1, ECS-160-20-4X-DU Oscillator", page: 6, condition: "the board topology table"}
@@ -265,19 +275,28 @@ datasheets:
     # our fuses stay in board.inside.fuses.
     figures:
       speed:         {text: "fast-acting", page: 1, condition: "the whole series, by the sheet's title"}
-      table_range:   {text: "100 mA to 31.5 A", page: 3, condition: "the table of ratings, rows BFC0100A to BFC2300A, which runs on to page 4"}
+      table_range:   {text: "100 mA to 31.5 A", page: 3, condition: "the table of ratings, rows BFC0100A to BFC2300A, which runs on to page 4"}
+      table_smallest: {text: "100 mA", page: 3, condition: "the first row of the table of ratings, BFC0100A: the smallest rating the table gives"}
       cert_range:    {text: "200 mA to 10 A", page: 3, condition: "the range the agencies' certification covers (UR and C-UR recognised, the others pending), not the series' range"}
-      voltage:       {text: "250 V/125 V", page: 4, condition: "the rated voltage of every row"}
+      voltage:       {text: "250 V/125 V", page: 4, condition: "the rated voltage of every row"}
       drop_500:      {text: "1800 mV", page: 4, condition: "maximum voltage drop, the row BFC0500A (500 mA); the sheet does not state the current it is measured at"}
       i2t_500:       {text: "0.2 A²s", page: 4, condition: "melting integral (I²t), the row BFC0500A (500 mA)"}
       drop_630:      {text: "1500 mV", page: 4, condition: "maximum voltage drop, the row BFC0630A (630 mA); the sheet does not state the current it is measured at, and it has no 600 mA row"}
       i2t_630:       {text: "0.3 A²s", page: 4, condition: "melting integral (I²t), the row BFC0630A (630 mA); the sheet has no 600 mA row"}
-      open_210:      {text: "30 minutes at most", page: 7, condition: "210 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
-      open_275:      {text: "10 ms to 2 s", page: 7, condition: "275 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
-      open_400:      {text: "3 ms to 300 ms", page: 7, condition: "400 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
-      open_1000:     {text: "20 ms at most", page: 7, condition: "1000 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
-      breaking:      {text: "1500 A at 250 V AC", page: 7, condition: "the breaking capacity; the insulation resistance above 0.1 MΩ after the test; ambient 25 °C ± 5 °C"}
-      curves:        {text: "one curve per rating, 200 mA to 10 A", page: 8, condition: "average time-current curves, not limits; none for 600 mA, and none is read for it from the 630 mA curve"}
+      open_210:      {text: "30 minutes at most", page: 7, condition: "210 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_275:      {text: "10 ms to 2 s", page: 7, condition: "275 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_400:      {text: "3 ms to 300 ms", page: 7, condition: "400 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_1000:     {text: "20 ms at most", page: 7, condition: "1000 % of the rated current, the ratings 500 mA to 3.15 A, ambient 25 °C ± 5 °C"}
+      open_275_large: {text: "10 ms to 3 s", page: 7, condition: "the column headed blowing time (4A ~ 6.3A), at 275 %; its other rows are the same as in the column for 500 mA to 3.15 A"}
+      open_ratings:  {text: "500 mA to 3.15 A", page: 7, condition: "the column of table 8.4 headed blowing time (500mA ~ 3.15A), the ratings of the first column of its operating characteristics"}
+      open_ratings_large: {text: "4 A to 6.3 A", page: 7, condition: "the column of table 8.4 headed blowing time (4A ~ 6.3A), the ratings of the second column"}
+      open_ambient:  {text: "25 °C ± 5 °C", page: 7, condition: "the ambient of all the electrical tests, section 8.1 (test condition), which the table of operating characteristics is part of"}
+      multiple_210:  {text: "210 %", page: 7, condition: "the row headed 210%* In in table 8.4, operating characteristics; the sheet's asterisk is not explained on this page"}
+      multiple_275:  {text: "275 %", page: 7, condition: "the row headed 275%* In in table 8.4, operating characteristics"}
+      multiple_400:  {text: "400 %", page: 7, condition: "the row headed 400%* In in table 8.4, operating characteristics"}
+      multiple_1000: {text: "1000 %", page: 7, condition: "the row headed 1000%* In in table 8.4, operating characteristics"}
+      breaking:      {text: "1500 A at 250 V AC", page: 7, condition: "the breaking capacity; the insulation resistance above 0.1 MΩ after the test; ambient 25 °C ± 5 °C"}
+      curves:        {text: "one curve per rating, 200 mA to 10 A", page: 8, condition: "average time-current curves, not limits; none for 600 mA, and none is read for it from the 630 mA curve"}
       mark_speed:    {text: "F, fast-acting", page: 5, condition: "mark 3 of the series' marking scheme"}
       mark_current:  {text: "the rated current, in A or mA", page: 5, condition: "mark 4 of the series' marking scheme"}
       mark_breaking: {text: "H, high breaking capacity", page: 5, condition: "mark 5 of the series' marking scheme; the sheet's own drawing on the same page prints L, so no sentence about what a cap shows rests on this key"}
@@ -324,3 +343,103 @@ datasheets:
       unused_inputs: {text: "tied to the supply or to ground, never left floating", page: 9, condition: "what the sheet asks of every unused input (section 8.4, standard CMOS inputs)"}
       pull_r:      {text: "10 kΩ", page: 9, condition: "the pull-up or pull-down resistor the sheet recommends on an input that is not always driven, which it says will typically meet its requirements (section 8.4)"}
       icc_6v:      {text: "20 µA at most", page: 5, condition: "supply current, a 6 V supply, inputs at the supply or at 0 V, −40 °C to 85 °C (2 µA at 25 °C); the sheet gives it at 6 V only"}
+  optiboot:
+    document: "Arduino AVR Boards 1.8.8, bootloaders/optiboot: optiboot.c, Makefile and the shipped images (the loader's own source, not a maker's data sheet)"
+    figures:
+      led_start_flashes: {text: "3", page: "Makefile, line 221", condition: "the atmega328 target: -DLED_START_FLASHES=3; the shipped optiboot_atmega328.lst has the flash code"}
+      avr_freq: {text: "16000000 Hz", page: "Makefile, line 222", condition: "the atmega328 target"}
+      timer_prescaler: {text: "1024", page: "optiboot.c, line 294", condition: "Timer 1 for the flash timing: TCCR1B set to CS12 and CS10"}
+      half_flash_ticks: {text: "F_CPU divided by 1024 times 16, in whole ticks", page: "optiboot.c, line 633", condition: "one flash: TCNT1 set to minus that, then Timer 1 overflows"}
+      flashes_per_start: {text: "2 times LED_START_FLASHES", page: "optiboot.c, line 323", condition: "the start flashes, before the loader waits for a host"}
+      watchdog_setting: {text: "WATCHDOG_1S", page: "optiboot.c, line 311", condition: "the setting that runs; its comment on line 310 says 500 ms and is out of date"}
+      start_when_not_external: {text: "appStart at once", page: "optiboot.c, line 290", condition: "a reset whose EXTRF flag is clear, as a watchdog reset is, not a button press"}
+      watchdog_reset_on_character: {text: "reset", page: "optiboot.c, line 580", condition: "when a valid character arrives (no framing error)"}
+      watchdog_reset_per_flash: {text: "reset", page: "optiboot.c, line 641", condition: "after each start flash"}
+  zoyi_zt706s:
+    document: "ZOYI, the ZT-706S manual (the manufacturer's own, English)"
+    figures:
+      generator_output: {text: "Do not apply any external voltage to the signal generator output port.", page: 25, condition: "the PDF page, where the printed page is 21; in the notes of the generator pages"}
+  usb20:
+    document: "Universal Serial Bus Specification Revision 2.0, April 27, 2000 (usb_20.pdf, read from usb.org's USB 2.0 document bundle)"
+    url: https://www.usb.org/sites/default/files/usb_20_20250603.zip
+    figures:
+      host_supplies: {text: "the host supplies power for use by USB devices that are directly connected", page: 18, condition: "Section 4.3.1, Power Distribution"}
+      host_initiates: {text: "the host controller initiates all data transfers", page: 18, condition: "Section 4.4, Bus Protocol"}
+      vbus_high_power_port: {text: "4.75 V to 5.25 V", page: 178, condition: "Table 7-7 in Section 7.3.2, high-power port, Note 2: measured at the A receptacle"}
+      vbus_low_power_port: {text: "4.40 V to 5.25 V", page: 178, condition: "Table 7-7 in Section 7.3.2, low-power port, Note 2: measured at the A receptacle"}
+      low_power_function_min: {text: "4.40 V", page: 173, condition: "Section 7.2.1.3, a low-power function drawing up to one unit load, measured at the plug end of the cable"}
+      high_power_function_min: {text: "4.75 V", page: 174, condition: "Section 7.2.1.4, a high-power function at full power (up to five unit loads), measured at the upstream plug end"}
+      low_power_function_in: {text: "100 mA at most", page: 178, condition: "Table 7-7, low-power function (in), Section 7.2.1"}
+  kester_sn63pb37:
+    document: "Kester, Leaded Solid Solder Wire for High Reliability Soldering, technical data sheet, issue 18 May 2021"
+    url: https://www.kester.com/downloads?Command=Core_Download&EntryId=1143
+    figures:
+      melting: {text: "183 °C (361 °F)", page: 2, condition: "Sn63Pb37, the table of melting points (issue 18 May 2021)"}
+  kester_sac305:
+    document: "Kester, SAC305 Technical Data Sheet, issue 23 June 2023"
+    url: https://www.kester.com/DesktopModules/Bring2mind/DMX/API/Entries/Download?Command=Core_Download&EntryId=61810&language=en-US&PortalId=0&TabId=96
+    figures:
+      melting: {text: "217 to 219 °C (423 to 426 °F)", page: 2, condition: "SAC305, the table of technical data, melting point (issue 23 June 2023)"}
+  # job 11 (course senior): the official Uno R3 schematic, read from Arduino's own PDF (A000066-schematics.pdf, two sheets); the
+  # drawn parts are named as printed. The ATmega328P is the chip whose Timer1 makes D9; the schematic prints no designator
+  # beside the resonator.
+  uno_r3_schematic:
+    document: "Arduino, Arduino UNO Rev3 schematic, A000066 (Arduino's own PDF)"
+    url: https://docs.arduino.cc/resources/schematics/A000066-schematics.pdf
+    figures:
+      clock_328p: {text: "a three-terminal ceramic resonator printed CSTCE16M0V53-R0 16MHZ", page: 1, condition: "drawn on the ATmega328P's clock pins; the sheet prints no designator beside it"}
+      clock_16u2: {text: "a crystal, Y1, 16 MHz", page: 1, condition: "drawn on the clock pins of the ATmega16U2, the USB chip"}
+  lm2596:
+    document: "Texas Instruments, LM2596 SIMPLE SWITCHER Power Converter 150-kHz 3-A Step-Down Voltage Regulator, SNVS124G, Rev. G, March 2023"
+    url: https://www.ti.com/lit/ds/symlink/lm2596.pdf
+    figures:
+      supply_range:  {text: "4.5 V to 40 V", page: 5, condition: "operating conditions, Section 7.3: the supply voltage"}
+      supply_max:    {text: "45 V", page: 5, condition: "absolute maximum rating, Section 7.1: the maximum supply voltage"}
+      supply_adj:    {text: "4.5 V to 40 V in, 0.2 A to 3 A out", page: 6, condition: "adjustable version, Section 7.8: the feedback voltage test"}
+      output_range:  {text: "1.2 V to 37 V, ±4% at most over line and load", page: 1, condition: "adjustable version, the features list"}
+      reference:     {text: "1.23 V typical; 1.193 V to 1.267 V at 25 °C; 1.18 V to 1.28 V from −40 °C to 125 °C", page: 6, condition: "feedback voltage V_FB, Section 7.8: output programmed for 3 V, 4.5 V to 40 V in, 0.2 A to 3 A"}
+      output_max:    {text: "37 V", page: 1, condition: "adjustable version, the top of the output range 1.2 V to 37 V, the features list"}
+      vref:          {text: "1.23 V", page: 28, condition: "V_REF in equation 5, Section 9.2.2.2.1: the reference the output is set from"}
+      feedback_bias: {text: "10 nA typical, 50 nA at most at 25 °C; 100 nA at most from −40 °C to 125 °C", page: 7, condition: "feedback bias current, Section 7.9, with V_FB = 1.3 V"}
+      formula:       {text: "V_OUT = V_REF × (1 + R2 / R1), with V_REF = 1.23 V", page: 28, condition: "equation 5, Section 9.2.2.2.1: programming the output voltage"}
+      formula_r2:    {text: "R2 = R1 × (V_OUT / V_REF − 1)", page: 28, condition: "equation 6, the same section: the feedback resistor R2 from R1 and the wanted output"}
+      r1_advice:     {text: "R1 from 240 Ω to 1.5 kΩ; 1 kΩ suggested, 1% resistors", page: 28, condition: "the sheet's advice for R1 in Section 9.2.2.2.1"}
+      frequency:     {text: "150 kHz typical; 127 kHz to 173 kHz at 25 °C; 110 kHz to 173 kHz from −40 °C to 125 °C", page: 7, condition: "oscillator frequency, Section 7.9; the frequency is reduced when the second-stage current limit is active (footnote 3)"}
+      frequency_typ: {text: "150 kHz", page: 7, condition: "typical oscillator frequency, Section 7.9, at 25 °C"}
+      frequency_25c: {text: "127 kHz to 173 kHz", page: 7, condition: "oscillator frequency at 25 °C, Section 7.9"}
+      frequency_range: {text: "110 kHz to 173 kHz", page: 7, condition: "oscillator frequency from −40 °C to 125 °C, Section 7.9"}
+      line_regulation: {text: "the output moves about 0.11 % as the input goes from 6.5 V to 40 V", page: 8, condition: "Figure 7-2, typical, V_OUT = 5 V, I_LOAD = 100 mA, T_J = 25 °C, read by eye; the sheet's loads start at 0.2 A"}
+      current_limit: {text: "4.5 A typical; 3.6 A to 6.9 A at 25 °C; 3.4 A to 7.5 A from −40 °C to 125 °C", page: 7, condition: "peak switch current limit, Section 7.9; no output diode, inductor or capacitor, and the feedback pin held at 0 V (footnotes 4 and 5)"}
+      protection:    {text: "a two-stage, frequency-reducing current limit and an overtemperature shutdown", page: 3, condition: "self-protection features, the features text"}
+      least_load:    {text: "none named", page: 21, condition: "the sheet names no minimum load the regulator needs; a light load runs it discontinuous, which the sheet calls acceptable"}
+      no_load_draw:  {text: "none given", page: 7, condition: "no input current of a running regulator at no load; the quiescent and standby currents below are measured with the switch forced off or the regulator off"}
+      quiescent:     {text: "5 mA typical, 10 mA at most", page: 7, condition: "operating quiescent current, footnote 6: feedback pin held at 12 V, switch forced off"}
+      standby:       {text: "80 µA typical, 200 µA at most at 25 °C; 250 µA at most from −40 °C to 125 °C", page: 7, condition: "ON/OFF pin at 5 V (off), V_IN = 40 V, footnote 7"}
+      efficiency:    {text: "73%", page: 6, condition: "adjustable version, 12 V in, 3 V out, 3 A load"}
+      dropout_graph: {text: "about 1.0 V at −40 °C and about 0.8 V at 125 °C at 1 A; about 1.3 V and 1.23 V at 3 A (read by eye from the graph)", page: 8, condition: "Figure 7-6, input-output differential with the output 50 mV below its regulated value; L = 33 µH, R_IND = 0.04 Ω; no figure below 1 A"}
+      cin:           {text: "voltage rating at least 1.25 times the maximum input voltage", page: 16, condition: "input capacitor, Section 9.1.1"}
+      cout:          {text: "low ESR, with an upper and a lower limit on the ESR", page: 17, condition: "output capacitor, Section 9.1.3"}
+      diode:         {text: "a fast diode, Schottky for its low drop, placed close to the chip with short leads", page: 18, condition: "catch diode, Section 9.1.4"}
+      short_output:  {text: "no output short-circuit current given; the catch diode must not be overstressed by a shorted output", page: 26, condition: "the design example's diode note (Table 9-4 is the diode choice)"}
+  # The course lead, job 11 (2026-12-10), from the senior's reading of Arduino's own schematics (job9/job11/SUPPLY-facts.md).
+  uno_r3_usb:
+    document: "Arduino, UNO R3 schematic, A000066, title block UNO-TH_Rev3e (06/03/19)"
+    url: https://docs.arduino.cc/resources/schematics/A000066-schematics.pdf
+    figures:
+      fuse: {text: "F1, MF-MSMF050-2, printed 500 mA", page: 1, condition: "a resettable fuse on the USB socket's VBUS, before the USBVCC net"}
+      switch: {text: "T1, FDN340P", page: 1, condition: "a P-MOSFET switch from USBVCC to the board's 5 V rail, driven by an LMV358 comparator"}
+  nano_usb:
+    document: "Arduino, Nano schematic, A000005, title block NanoV3.3 (23/01/19)"
+    url: https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf
+    figures:
+      fuse: {text: "F1, MFFSMF050, no rating printed", page: 1, condition: "a resettable fuse on the mini-USB socket's VBUS, before VUSB"}
+      diode: {text: "D1, SS1P3L", page: 1, condition: "a diode from VUSB to the board's 5 V rail, under the label +5V AUTO SELECTOR"}
+  panasonic_alkaline:
+    document: "Panasonic Industry Europe GmbH, Panasonic Alkaline Batteries for Professionals Handbook (2019)"
+    url: https://mediap.industry.panasonic.eu/assets/download-files/import/Panasonic-Alkaline-Batteries-for-Professionals-Handbook.pdf
+    figures:
+      block_cells: {text: "six cylindrical cells in series, spot-welded together", page: 12, condition: "the maker's sentence: Some batteries, like the 9V Alkaline battery, are designed with six cylindrical batteries in series and are spot-welded together to ensure reliable performance during discharge"}
+      z_lr6: {text: "105 mΩ", page: 18, condition: "printed as Average Impedance +/- … @ 1kHz fresh, LR6AD (AA)"}
+      z_lr03: {text: "180 mΩ", page: 15, condition: "printed as Average Impedance +/- … @ 1kHz fresh, LR03AD (AAA)"}
+      z_6lr61: {text: "2.3 Ω", page: 27, condition: "printed as Average Impedance +/- … @ 1kHz fresh, 6LR61AD (9 V)"}
+

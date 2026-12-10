@@ -9,7 +9,7 @@ and scope-step. Not yet proposed to OpenOSC.
 diff --git a/test/ui_screens/main.cpp b/test/ui_screens/main.cpp
 --- a/test/ui_screens/main.cpp
 +++ b/test/ui_screens/main.cpp
-@@ -554,6 +554,40 @@
+@@ -554,6 +554,43 @@
          view.capture(frame, false, 0, DataStatus::Ok);
          view.generatorActive(true);
          shot(display);
@@ -46,6 +46,9 @@ diff --git a/test/ui_screens/main.cpp b/test/ui_screens/main.cpp
 +                view.capture(one, false, 0, DataStatus::Ok);
 +                shot(display);
 +            }
++            // The two-channel record back in the view, as it was before these screens, so that every screen after
++            // them (the Trigger panel's record label among them) draws what it drew without them.
++            view.capture(frame, false, 0, DataStatus::Ok);
 +        }
          begin("scope-trigger");
          ui::TriggerEditor trigger;

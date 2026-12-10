@@ -41,7 +41,7 @@ A switch with contacts rated for less current or voltage than the circuit gives 
 ### Where it sits in the instrument
 
 {% if board.inside is defined %}
-We have not identified which switch belongs to which key, or where it sits on the board. The rubber keypad comes out with the board, and {{ ref("opening/board", "Where the loose parts sit") }} says how it goes back.
+We have not identified which switch belongs to which key, or where it sits on the board. The rubber keypad comes out with the board, and {{ ref("opening/board-back", "Where the loose parts sit") }} says how it goes back.
 {% else %}
 We have not examined the switches of the ZT-703S.
 {% endif %}

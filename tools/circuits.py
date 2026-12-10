@@ -15,6 +15,7 @@ be bought. Nothing else is kept by hand:
 
 The drawings are this project's own. No figure of any book is copied: a book is cited by section and page.
 """
+import itertools
 import math
 from pathlib import Path
 import re
@@ -27,6 +28,10 @@ import openosc  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 INK, MUTED, CH1, CH2, GEN, RED = "#1c2430", "#566273", "#b88a00", "#1d74d0", "#1b7a43", "#b3261e"
+# The lettering beside a channel's marker: small text needs a contrast of 4.5:1 against white (WCAG 2.2, 1.4.3).
+# CH1's yellow is 3.15:1, so its name is set in a darker yellow of the same hue (5.85:1); the dot and the line keep
+# the yellow. CH2 (4.71:1) and GEN (5.37:1) already pass and keep their colour for the lettering.
+LETTERING = {"CH1": "#806000"}
 FONT = "Atkinson Hyperlegible Next"
 
 
@@ -350,6 +355,45 @@ def sine_test(ch1_target, gain, out_limit, reduction):
             "reduction": f"{reduction:.0f}", "gen_start": volts(ch1_target * reduction)}
 
 
+def generator_output(held, charge_r, empty_r, r5, r6, c, emitter=None, reference=None):
+    """What C1's charge asks of the generator's output in the two coupled circuits (R5 to the generator, R6 to ground,
+    C1 into a bias node held at `held` volts), with the output at rest and its own resistance left out (not
+    established). Charging, battery on and C1 empty, the lead going on first: `held` behind `charge_r` (the bias
+    Thevenin resistance) into R5 with R6 side by side. Emptying, the battery off and the lead on: C1's charge goes
+    through `empty_r` (the bias resistor still joined to ground) and R5 with R6. Of the whole current only R6's share
+    of R5 and R6 passes through R5, and so through the output.
+    If `emitter` (the amplifier's R4) is given, the transistor's base junction also carries current while the base is
+    above BASE_EMITTER: the current through R5 starts at `junction_peak` (the junction's and the resistors' together)
+    and the junction stops after `junction_time`, when C1 has fallen to BASE_EMITTER * (1 + par / empty_r) and the
+    resistors alone carry `junction_end`. `empty_peak` and `empty_five` are the resistors alone from the start.
+    If `reference` is given (the height of the instrument's own 1 kHz square, which is on the terminal while the
+    output is off), `reference_peak` is the current through R5 while the square is high: it falls on R5 and on R6
+    side by side with the bias resistance behind C1 (C1 passes only the change, so the bias voltage on its far plate
+    does not enter). Checked by stepping the amplifier's equations with the transistor as an Ebers-Moll junction
+    (beta 100, a 0 to 3.16 V square at 1 kHz, 1 µs steps, from the DC operating point): 289 µA at the peak, against
+    290 µA here."""
+    par = r5 * r6 / (r5 + r6)
+    share = r6 / (r5 + r6)
+    out = {"charge_peak": eng(held / (charge_r + par) * share, "A", 2), "charge_five": eng(5 * (charge_r + par) * c, "s", 2),
+           "empty_peak": eng(held / (empty_r + par) * share, "A", 2), "empty_tau": eng((empty_r + par) * c, "s", 2),
+           "empty_five": eng(5 * (empty_r + par) * c, "s", 2)}
+    if emitter is not None:
+        # While the junction conducts, the base voltage is (Vc + k) / d and the whole current a * Vc + b, linear in
+        # C1's voltage Vc; it stops conducting at Vc = BASE_EMITTER * (1 + par / empty_r).
+        k, d = par * BASE_EMITTER / emitter, 1 + par / empty_r + par / emitter
+        a = (1 / empty_r + 1 / emitter) / d
+        b = k * (1 / empty_r + 1 / emitter) / d - BASE_EMITTER / emitter
+        stop = BASE_EMITTER * (1 + par / empty_r)
+        if held > stop:
+            out["junction_peak"] = eng((a * held + b) * share, "A", 2)
+            rest = -b / a
+            out["junction_time"] = eng(c / a * math.log((held - rest) / (stop - rest)), "s", 2)
+            out["junction_end"] = eng(stop / (empty_r + par) * share, "A", 2)
+    if reference is not None:
+        out["reference_peak"] = eng(reference / (r5 + r6 * charge_r / (r6 + charge_r)), "A", 2)
+    return out
+
+
 def amplifier_facts(v):
     base = v["BT1"] * v["R2"] / (v["R1"] + v["R2"])
     emitter = base - BASE_EMITTER
@@ -360,20 +404,25 @@ def amplifier_facts(v):
     # (the transistor off), whichever comes first; the swing is symmetric until then.
     fully_on = (collector - emitter - v["Q1_saturation"]) / (1 + 1 / gain)
     off = v["BT1"] - collector
-    # The band the resistors' 1 % alone gives (the battery's own voltage and the junction's drop add their spread):
-    # each level at its two worst cases.
+    # The band the resistors' 1 % alone gives: each level at its least and its most over all sixteen corners of the four resistors
+    # (each at its low or its high end). The collector's two ends are not the two corners that give the base's: the collector
+    # is lowest with the divider high and R3 high and R4 low, and highest with the opposite, so every corner is tried.
     t = 0.01
+
     def levels(r1, r2, r3, r4):
-        b_ = v["BT1"] * r2 / (r1 + r2); e_ = b_ - 0.65
+        b_ = v["BT1"] * r2 / (r1 + r2); e_ = b_ - BASE_EMITTER
         return b_, e_, v["BT1"] - e_ / r4 * r3
-    lo = levels(v["R1"] * (1 + t), v["R2"] * (1 - t), v["R3"] * (1 + t), v["R4"] * (1 - t))
-    hi = levels(v["R1"] * (1 - t), v["R2"] * (1 + t), v["R3"] * (1 - t), v["R4"] * (1 + t))
+    corners = [levels(*(v[k] * (1 + t * s) for k, s in zip(("R1", "R2", "R3", "R4"), signs)))
+               for signs in itertools.product((-1, 1), repeat=4)]
     band = {}
     for k, name in enumerate(("base", "emitter", "collector")):
-        band[f"{name}_low"], band[f"{name}_high"] = volts(min(lo[k], hi[k]), 2), volts(max(lo[k], hi[k]), 2)
+        band[f"{name}_low"] = volts(min(c[k] for c in corners), 2)
+        band[f"{name}_high"] = volts(max(c[k] for c in corners), 2)
     return {**sine_test(AMPLIFIER_CH1, gain, 2 * min(fully_on, off), (v["R5"] + v["R6"]) / v["R6"]), **band,
             "base": volts(base), "emitter": volts(emitter), "collector": volts(collector),
-            "current": eng(current, "A", 2), "gain": f"{v['R3'] / v['R4']:.1f}"}
+            "current": eng(current, "A", 2), "gain": f"{v['R3'] / v['R4']:.1f}",
+            **generator_output(base, v["R1"] * v["R2"] / (v["R1"] + v["R2"]), v["R2"], v["R5"], v["R6"], v["C1"], v["R4"],
+                               observed("zt706s", "probe_reference", "peak_to_peak"))}
 
 
 def opamp_facts(v):
@@ -397,6 +446,8 @@ def opamp_facts(v):
             "gbw": eng(v["U1_gbw"], "Hz", 2), "gbw_b": eng(v["U1_gbw_b"], "Hz", 2),  # the two LM358 kinds
             "bandwidth": eng(v["U1_gbw"] / gain, "Hz", 2), "bandwidth_b": eng(v["U1_gbw_b"] / gain, "Hz", 2),
             "low_cutoff": eng(low, "Hz", 2),
+            **generator_output(v["BT1"] / 2, v["R3"] * v["R4"] / (v["R3"] + v["R4"]), v["R4"], v["R5"], v["R6"], v["C1"],
+                               reference=observed("zt706s", "probe_reference", "peak_to_peak")),
             **drain(v["R1"], v["C2"])}  # C2: its only other path is through the unpowered chip
 
 
@@ -532,7 +583,7 @@ def onewire_facts(v):
             "convert_time": eng(ONEWIRE_RESET + 2 * 8 * ONEWIRE_BIT, "s", 1),
             "read_time": eng(ONEWIRE_RESET + (2 + SCRATCHPAD) * 8 * ONEWIRE_BIT, "s", 1),
             "wait": eng(sketch_wait("onewire", "the sensor needs"), "s", 2),
-            "read": f"{number('onewire', 'READ_COMMAND'):02X}"}
+            "read": f"{number('onewire', 'READ_COMMAND'):02X}", "scratchpad": f"{SCRATCHPAD}"}
 
 
 # The NEC remote-control format the decoder reads: the receiver's output is low during a burst of the carrier.
@@ -568,6 +619,16 @@ def infrared_facts(v):
 
 BOARD_CLOCK = 16_000_000  # the ATmega328P board's crystal
 UART_IDLE_LIMIT = 100e-6  # "high for longer than": more than any high inside the burst, so only the idle line passes
+UART_DIVISION = 100e-6    # the time per division that holds one burst, as the serial section sets it
+
+
+def _firmware_time_bases():
+    """The time per division the firmware can set, in seconds: the table Values[] of timebases.hpp, in nanoseconds."""
+    path = openosc.root() / "include/openosc/acquisition/timebases.hpp"
+    table = re.search(r"Values\[\]\s*=\s*\{([^}]*)\}", path.read_text())
+    if not table:
+        raise SystemExit(f"circuits: {path}: the table Values[] is not found")
+    return [int(n) * 1e-9 for n in re.findall(r"\d+", table.group(1))]
 
 
 def serial_uart_facts(v):
@@ -582,11 +643,17 @@ def serial_uart_facts(v):
     longest_high = max(len(run) for run in line.split("0")) / real
     if not 2 * longest_high < UART_IDLE_LIMIT < number("serial_uart", "LINE_MS") / 1000 - burst:
         raise SystemExit("circuits: serial_uart: UART_IDLE_LIMIT no longer tells the idle line from the burst")
+    if burst > (1 - BURST_PRETRIGGER) * 10 * UART_DIVISION:
+        raise SystemExit("circuits: serial_uart: the burst does not fit after the trigger point in ten divisions: "
+                         "UART_DIVISION is too short")
+    if not any(abs(base - UART_DIVISION) < 1e-12 for base in _firmware_time_bases()):
+        raise SystemExit("circuits: serial_uart: UART_DIVISION is not one of the firmware's time bases (timebases.hpp)")
     return {"uart_burst": f"{burst * 1000:.1f} ms",
             "uart_high": eng(longest_high, "s", 2), "uart_idle_limit": eng(UART_IDLE_LIMIT, "s", 2),
             "uart_baud": f"{baud}", "uart_real": f"{round(real, -2):.0f}",
             "uart_line": eng(number("serial_uart", "LINE_MS") / 1000, "s", 2),
-            "uart_text": text, "uart_bytes": " ".join(f"{byte:02X}" for byte in sent)}
+            "uart_text": text, "uart_bytes": " ".join(f"{byte:02X}" for byte in sent),
+            "uart_division": eng(UART_DIVISION, "s", 2), "uart_pretrigger": percent(BURST_PRETRIGGER)}
 
 
 # A clocked bus: a pulse-width trigger, "more than" the idle limit at the clock's idle level, so that only the
@@ -680,7 +747,7 @@ def _elements():
 def tap(d, elm, name, where="right", colour=None, at=None):
     """A place to connect a probe, the generator or a meter lead."""
     colour = colour or {"CH1": CH1, "CH2": CH2, "GEN": GEN}.get(name, INK)
-    dot = elm.Dot(open=True).color(colour).label(name, where, color=colour)
+    dot = elm.Dot(open=True).color(colour).label(name, where, color=LETTERING.get(name, colour))
     if at is not None:
         dot = dot.at(at)
     d += dot

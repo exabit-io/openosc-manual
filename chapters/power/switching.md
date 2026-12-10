@@ -9,7 +9,7 @@ A linear regulator burns the difference between its input and its output as heat
 
 ### A coil's current cannot change at once
 
-A coil's voltage is its inductance times how fast its current changes: V = L × di/dt. The current rises at the voltage across the coil divided by its inductance: with the supply across the kit's {{ x.coil_l }} coil that is {{ x.volts }} over {{ x.coil_l }}. While the switch is closed the current rises. When the switch opens, the coil keeps the current going, and its voltage reverses until a diode carries it. {{ ref("parts/coil", "The coil") }} promised this explanation.
+A coil's voltage is its inductance times how fast its current changes: $V = L\,\frac{\mathrm{d}i}{\mathrm{d}t}$. The current rises at the voltage across the coil divided by its inductance: with the supply across the kit's {{ x.coil_l }} coil that is {{ x.volts }} over {{ x.coil_l }}. While the switch is closed the current rises. When the switch opens, the coil keeps the current going, and its voltage reverses until a diode carries it. {{ ref("parts/coil", "The coil") }} promised this explanation.
 
 ### Two arrangements
 
@@ -47,6 +47,8 @@ While the output is high, the coil's current rises, and channel 2 follows it, be
 The resistor's heat, averaged over the 555's duty of {{ x.duty }}, is at most {{ x.r_heat_avg }}, against its {{ x.r_rating }}. The output carries {{ x.end_current }}, against its limit of {{ n.io_max }}.
 
 **Check.** Read three things. First, channel 2 climbs to a level in {{ x.end_voltage }}: the supply, less the output's drop, over the resistor plus the coil's wire resistance, times the resistor. The sheet gives the drop only at 100 mA, {{ x.drop }} typical ({{ n.voh_5v_condition }}, page {{ n.voh_5v_page }}); at our current it is between that and none, so the level is a range. Second, it reaches 63 % of that level, a level in {{ x.level_63 }}, after L over the resistor plus the coil's wire resistance: {{ x.tau }} for the typical coil, or {{ x.coil_l }} over your own total. The kit's coil has no data sheet, so its inductance is its name. Third, the second way: press {{ key("MODE") }} for the meter. With both leads lifted, select DC volts and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Clip the black lead on the ground row first, then the red lead on the row between the coil and the resistor. The reading is the average, in {{ x.average }}, the duty times the plateau. Lift both leads, and press {{ key("MODE") }} to go back to the scope.
+
+A ready-made step-down module is set and read in {{ ref("power/step-down", "A step-down module: set it, then read it") }}.
 
 ### In the instrument
 

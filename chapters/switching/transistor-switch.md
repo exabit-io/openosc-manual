@@ -32,8 +32,8 @@ While the 555's output is high, the 2N7000 is on, and the drain is close to the 
 to about {{ x.on_current }}, carried by the resistor. When the output goes low, the transistor is off, but the coil's
 current does not stop at once. It goes on through the diode, so the drain is held at the supply plus the diode's drop,
 and the current decays with the coil's time constant, its inductance over its resistance: about {{ x.tau_off }} with
-the typical resistance of {{ x.coil_r }}. The plateau lasts about five of those time constants, or the whole off time
-if that is shorter. The off time of the 555 is {{ x.off_time }}, against {{ x.five_tau_off }} for the typical coil: a
+the typical resistance of {{ x.coil_r }}. That leaves out the diode's drop, which shortens it: five of those time constants is the most the plateau can
+last, or the whole off time if that is shorter. The off time of the 555 is {{ x.off_time }}, against {{ x.five_tau_off }} for the typical coil: a
 margin of {{ x.margin }}. The coil you measure may differ (see the check below).
 
 {{ figure("coil-switch-trace", "The drain's voltage over two periods of the 555. Expected, drawn from the numbers of the section, not measured: near zero while on, a step a little above the supply at turn-off, falling to the supply, then the supply until the next turn-on.") }}
@@ -69,9 +69,9 @@ the kit's coil and resistor, the battery, the meter and the probe. Measure the c
    follow the drain's fall.
 6. Connect the battery last, with its red wire to the supply end of the resistor.
 7. Check: while the drain is low, it reads close to 0 V. At each turn-off it rises to a plateau of about the supply plus
-   the diode's drop. With the resistance R you measured in step 1, the plateau lasts five times {{ x.coil_l }} divided
-   by R, or the whole off time, whichever is shorter. If R is under {{ x.min_coil_r }}, the plateau lasts the whole off
-   time, the drain never reads the supply, and the next turn-on finds current still in the coil. That is what such a
+   the diode's drop. With the resistance R you measured in step 1, the plateau lasts at most five times {{ x.coil_l }} divided
+   by R, or the whole off time, whichever is shorter. If R is under {{ x.min_coil_r }} (no diode drop), the plateau may last the whole off
+   time, the drain may never read the supply, and the next turn-on may find current still in the coil. That is what such a
    coil does, not a fault. Otherwise the drain reads the supply after the plateau.
 8. Check the average. Press {{ key("MODE") }} for the meter. With both leads lifted, select DC volts and check the three
    things, as in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Touch the black lead to the common point first,

@@ -45,7 +45,7 @@ The current is measured in series, so the circuit has to be opened where the met
 2. Plug the black lead into COM and the red lead into the mA jack, as in
    {{ ref("dmm-first/which-jack", "Which jack, which function") }}. Press {{ key("F3") }} for current, then
    {{ key("F4") }} for the mA jack, as in {{ ref("dmm-functions/current", "Current") }}. The top left shows
-   {{ says("DC") }}, the unit is {{ says("mA") }}, and the hint reads {{ says("COM+mA") }}. Before you choose the jack, work out the largest current the loop could carry: {{ c.current }}, and the mA jack's marking is {{ board.markings.ma_jack }}, so the mA jack is the right one. What each jack takes is in {{ ref("safety/limits", "What the inputs can take") }}.
+   {{ says("DC") }}, the unit is {{ says("mA") }}, and the hint reads {{ says("COM+mA") }}. Before you choose the jack, work out the current the loop would carry at the battery's nominal {{ oh.volts }}, if the LED were shorted and only the resistor limited it: about {{ oh.current }}. The LED's expected current is {{ c.current }}. The mA jack's marking is {{ board.markings.ma_jack }}, so the mA jack is the right one. What each jack takes is in {{ ref("safety/limits", "What the inputs can take") }}.
 3. Clip the black lead on row C, then the red lead on row B. Together they close the gap, and the current
    now runs through the meter.
 4. Reconnect the battery's red wire to row A. The LED lights, and the reading shows the current.

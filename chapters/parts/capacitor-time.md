@@ -11,15 +11,23 @@ Put a resistor between a source and an empty capacitor. At the first moment the 
 
 ### The time constant
 
-The **time constant**, written τ (the Greek letter tau), is τ = R × C, with R in ohms and C in farads, and the answer in seconds. {{ x.ohms }} and {{ x.farads }} give {{ x.tau }}. In one time constant the capacitor covers {{ x.share_one }} of the way to the source voltage. In five it has covered {{ x.share_five }}, and we call it full.
+The **time constant**, written τ (the Greek letter tau), is $\tau = RC$, with R in ohms and C in farads, and the answer in seconds. {{ x.ohms }} and {{ x.farads }} give {{ x.tau }}. In one time constant the capacitor covers {{ x.share_one }} of the way to the source voltage. In five it has covered {{ x.share_five }}, and we call it full.
 
 {{ figure("charge-curve", "A capacitor's voltage rising from zero towards the source voltage over five time constants, computed from the time constant of the example above, with one time constant marked.") }}
 
-The curve is computed, not read from any graph: the capacitor's voltage is V × (1 − e^(−t ÷ τ)) at the time t after the source is joined, where e is the number 2.718…, the one that the e^x key of a calculator uses. A smaller R or a smaller C makes τ shorter, and the capacitor fills faster.
+The curve is computed, not read from any graph: the capacitor's voltage at the time t after the source is joined is
+
+$$V\left(1 - e^{-t/\tau}\right)$$
+
+where e is the number 2.718…, the one that the $e^x$ key of a calculator uses. A smaller R or a smaller C makes τ shorter, and the capacitor fills faster.
 
 ### Emptying the same way
 
-A charged capacitor emptied through a resistor follows the mirror image: its voltage is V × e^(−t ÷ τ). After one time constant {{ x.left_one }} is left, and after five {{ x.left_five }}. That is the reason for emptying a capacitor through a resistor for five time constants: {{ d.farads }} through {{ d.ohms }} has τ of {{ d.tau }}, so it is empty, for any practical purpose, after {{ d.five_tau }} ({{ ref("parts/capacitor", "The capacitor") }}).
+A charged capacitor emptied through a resistor follows the mirror image: its voltage is
+
+$$V e^{-t/\tau}$$
+
+After one time constant {{ x.left_one }} is left, and after five {{ x.left_five }}. That is the reason for emptying a capacitor through a resistor for five time constants: {{ d.farads }} through {{ d.ohms }} has τ of {{ d.tau }}, so it is empty, for any practical purpose, after {{ d.five_tau }} ({{ ref("parts/capacitor", "The capacitor") }}).
 
 {{ figure("discharge-curve", "A capacitor's voltage falling from the source voltage towards zero over five time constants, computed from the time constant of the example above, with one time constant marked.") }}
 

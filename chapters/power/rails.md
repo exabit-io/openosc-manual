@@ -6,21 +6,21 @@
 {% if board.inside is defined %}{% set cell = board.inside.cell %}{% endif %}
 A **rail** is a point held at one voltage, with every part that needs that voltage joined to it. On a breadboard it is one of the long rows along the edge, and the battery's red wire goes to it. A rail stays steady only while its source can keep it steady. A source with its own resistance gives less voltage at its terminals as the current it supplies grows. The loss is that current times that resistance, as {{ ref("analysis/source", "A source and its load") }} works out.
 
-A logic level, a reference voltage and the reading of a converter each depend on the rail they are fed from. If the rail moves, each of them moves with it.
+A logic level, a reference voltage and the reading of a converter each depend on the rail they are fed from. If the rail moves, each of them moves with it. A rail made from the optional adjustable module is loaded with the kit's resistors in {{ ref("power/rail-module", "A rail from the module, under load") }}.
 
 {{ figure("rail-load", "A source with its resistance drawn in series, a load across the rail, and the rail's voltage marked at the load's terminals.") }}
 
 ### Measure it: the battery under a load
 
-You need the test leads, the kit's 9 V battery with its clip, two resistors from the kit of {{ oh.ohms }} and {{ lo.ohms }}, two clip leads from {{ ref("bench/kit", "What to buy") }}, and the breadboard. {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held.
+You need the test leads, the kit's 9 V battery, two resistors from the kit of {{ oh.ohms }} and {{ lo.ohms }}, two clip leads from {{ ref("bench/kit", "What to buy") }}, and the breadboard. {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held.
 
 The battery's load in this part is at most {{ oh.current }}, through the {{ oh.ohms }} resistor. That resistor takes {{ oh.power }} as heat, under its rating of {{ h.rating }}.
 
 1. With the battery off, push a jumper wire into row A and another into row B.
 2. With both leads lifted, select DC volts, check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Then clip the black lead on row B and the red lead on row A, and check that rows A and B read close to 0 V.
-3. Clip the battery on last: its red wire to row A and its black wire to row B. Read the voltage, with no load. Write it down.
-4. Clip the battery off, and check as {{ ref("bench/safe", "Stay safe while you build") }} says. Push the {{ oh.ohms }} resistor across rows A and B, and clip the battery on last again. Read the voltage with the load. Write it down, and clip the battery off.
-5. With the battery still off, check as {{ ref("bench/safe", "Stay safe while you build") }} says. Take the {{ oh.ohms }} resistor out, push the {{ lo.ohms }} resistor across rows A and B in its place, clip the battery on last, and read again. Write it down, and clip the battery off.
+3. Connect the battery last: its red wire to row A and its black wire to row B. Read the voltage, with no load. Write it down.
+4. Disconnect the battery, and check as {{ ref("bench/safe", "Stay safe while you build") }} says. Push the {{ oh.ohms }} resistor across rows A and B, and connect the battery last again. Read the voltage with the load. Write it down, and disconnect the battery.
+5. With the battery still off, check as {{ ref("bench/safe", "Stay safe while you build") }} says. Take the {{ oh.ohms }} resistor out, push the {{ lo.ohms }} resistor across rows A and B in its place, connect the battery last, and read again. Write it down, and disconnect the battery.
 
 **Check.** The loaded reading is below the unloaded one, by the drop the battery's own resistance gives at the load's current. Divide each drop by its current: the two answers are the battery's resistance. Where a drop is above the meter's last digit, the two answers should agree within the meter's accuracy. The {{ lo.ohms }} load draws {{ lo.current }}, a tenth of the {{ oh.current }} of the other.
 
@@ -40,7 +40,7 @@ Many power banks switch themselves off at a small load. That is a general proper
 
 - **A flat battery** reads low, and its voltage falls further under a load, because its own resistance has risen. The check above shows it: the drop divided by the current grows.
 - **A power bank that switches off** reads 0 V under a small load, as above.
-- **A short across a rail** leaves only the source's own resistance to limit the current. The wires and the battery then heat quickly. Take the battery's clip off first, and find the short before the battery is clipped on again.
+- **A short across a rail** leaves only the source's own resistance to limit the current. The wires and the battery then heat quickly. Take the battery off first, and find the short before the battery is connected again.
 
 ### Where it sits in the instrument
 
