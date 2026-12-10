@@ -737,8 +737,12 @@ parts:
             sources: [board:inside, src:include/openosc/power/battery.hpp, src:src/ui/components/battery_indicator.cpp]
           - id: alive
             title: Is the processor running?
-            brief: "Recovery as the test that does not depend on the performance profile; the display, the keys, the storage page and the computer, each with its check."
+            brief: "Recovery as the test that does not depend on the performance profile; the display, the keys and the storage page, each with its check."
             sources: [board:observed, src:src/recovery/controller.cpp, src:src/platform/power.cpp, src:src/platform/input.cpp, wiki:Troubleshooting]
+          - id: computer-unseen
+            title: "The computer does not see the instrument"
+            brief: "Split from Is the processor running? (job 11, length): what the computer shows of the instrument, Recovery's USB DISK lines, and what START FAILED does and does not mean."
+            sources: [src:src/recovery/controller.cpp, src:src/usb/device.cpp]
           - id: meter
             title: The multimeter
             brief: "The same source into both meters; a meter chip that does not answer and the firmware's own watchdog; the current jacks and the fuses, with our two readings as seen once."
