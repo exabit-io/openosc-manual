@@ -1,5 +1,7 @@
 {#! sources: wiki:Mod-Larger-NOR-Flash (Before you replace the chip; After the replacement); wiki:Recovery (Hold F2; FORMAT EXTERNAL DISK); wiki:Files-on-the-Device; src:src/storage/nor_probe.cpp (the refusals and the size the firmware takes); src:src/storage/spi_bus.cpp (the bus and its select line); src:src/recovery/fat_screens.cpp (the format screen); src:src/main.cpp (F2 at switch-on); board:inside (pins) !#}
 {#! open: Where the storage chip sits on our board: not identified on our photographs (PLACES question d). The firmware's bus to it is known, and its four processor leads are printed below; the chip itself is not. !#}
+{% if board.inside is defined %}This is work on the board: read {{ ref("opening/before#when", "When the board is worth opening") }} first.{% else %}This is work on the board, for a change you have decided to make. Work on a board out of curiosity can upset the instrument's calibration, and a slip can add a fault that was not there.{% endif +%}
+
 We have not changed the storage chip of an instrument. The steps below are the project's, from its page, and the firmware's own screens and checks.
 
 ### Finding the chip
