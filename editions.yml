@@ -9,6 +9,12 @@
 # `date` is empty until the edition is published: the tag v<version> publishes it (DESIGN.md, "Publishing an
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
+- version: 0.23.20-6
+  date:
+  changes:
+    - "This edition is 0.23.20-5 with one correction and one record. Edition 0.23.20-5 reached the web edition on 10 December 2026, but its PDF files were never released: the release check stopped, because seven screen pictures for each instrument had not been recorded as looked at. They have been looked at and are recorded now."
+    - "Corrected: The fuse, in Electronics from the beginning, said that which jack each fuse serves was traced on photographs and not tested with a meter. It was read on the board with a second meter on ohms, as 0.23.20-4 and Replace a fuse already said. The section now says so, from the same record."
+    - "New for a reader of the files of 0.23.20-4, in short: the part Electronics from the beginning, ten chapters with questions and answers; the practice circuits read again, thirteen of them with the trace to expect; a new section on the voltage across one part with the cell in; the control word bit by bit; two new drawings; and the corrections to the PDFs' caution box and numbered lists. The full list stands under 0.23.20-5."
 - version: 0.23.20-5
   date: 2026-12-10
   changes:
