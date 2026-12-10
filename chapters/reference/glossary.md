@@ -47,6 +47,9 @@ Ampere
 alternate function
 :   A second use of a processor pin, chosen by a setting. The same pin can carry a serial link, a timer or a converter's signal, instead of plain input or output. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
+Amplifier
+:   A circuit whose output is a bigger copy of its input, with the extra power taken from its supply. {{ ref("switching/amplifier", "What gain is") }}
+
 Amplitude
 :   The height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen is the module's nominal figure.{% if board.observed is defined and board.observed.generator_sine is defined %} A 1 kHz sine from one ZT-706S, set to {{ board.observed.generator_sine.setting }}, read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on a second ZT-706S, with only that instrument's probe as the load: what one instrument showed, not a specification.{% endif %} {{ ref("generator/level-module", "Output level") }}
 {% endif %}
@@ -87,6 +90,9 @@ BMP
 boot select
 :   The setting that tells the processor where to start on power-up: from its own program memory, or from the bootloader. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
+Bias
+:   The steady voltage at a transistor's input that holds it between fully on and fully off, so that a wave can swing both ways around it. {{ ref("switching/amplifier", "What gain is") }}
+
 Bipolar transistor
 :   A transistor of two junctions back to back with three legs, the base, the collector and the emitter. A small base current lets a larger collector current pass. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
 
@@ -166,6 +172,9 @@ CMSIS-DAP
 :   The standard language that many debugging probes speak to a computer. OpenOCD can speak it. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
 Circuit drawing
 :   A drawing of how the parts of a circuit are joined, with a symbol for each part and a line for each wire; also called a schematic. It does not show where the parts sit. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
+Clipping
+:   The flattening of a wave's tops or bottoms where a circuit cannot follow it any further, such as an amplifier's output at its supply. {{ ref("switching/amplifier", "What gain is") }}
 
 Coil
 :   A length of wire wound into turns, which opposes a change in the current through it and stores energy in a magnetic field; also called an inductor. {{ ref("parts/coil", "The coil") }}
@@ -267,6 +276,9 @@ DC coupling
 
 DC offset (DC component)
 :   The average voltage of a wave over one whole cycle, above or below 0 V: the steady part the wave rides on, and the part that AC coupling takes away. For a wave that has the same shape above and below its middle, such as a sine, it is halfway between the lowest and the highest point. For a pulse it is not. {{ ref("practice/pwm#average", "A voltage made from pulses") }}
+
+Decibel (dB)
+:   A way of writing a ratio of two voltages: twenty times the logarithm of the ratio. 0 dB means the two are the same size. {{ ref("switching/amplifier", "What gain is") }}
 
 Decompress
 :   Unpacking a compressed file so its original contents come back. {{ ref("files/captures", "Saving waveforms") }}
