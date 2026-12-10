@@ -1,4 +1,5 @@
-{#! sources: circuits/circuits.yml (symbols); circuits/parts.yml (breadboard, wires, battery, hook-clip leads); tools/circuits.py (draw_symbols, tap); board:markings; board:generator_terminals (checked on the ZT-706S, not on the ZT-703S); board:observed.generator_sine; assets/generator-terminals-zt706s.svg; this manual: practice/parts, dmm-first/continuity, dmm-functions/continuity-diode, tour/jacks, safety/battery, safety/usb-not-isolated, computer/usb-modes, practice/divider !#}
+{#! sources: circuits/circuits.yml (symbols); circuits/parts.yml (breadboard, wires, battery, hook-clip leads); course/examples.yml (ohm-loop: the battery's voltage); tools/circuits.py (draw_symbols, tap); board:markings; board:generator_terminals (checked on the ZT-706S, not on the ZT-703S); board:observed.generator_sine; assets/generator-terminals-zt706s.svg; this manual: practice/parts, dmm-first/continuity, dmm-functions/continuity-diode, tour/jacks, safety/battery, safety/usb-not-isolated, computer/usb-modes, practice/divider !#}
+{% set bt = ex("ohm-loop") %}
 A circuit here is a few parts pushed into a breadboard and joined with wires. The breadboard does most of the joining,
 so before you build anything you need to know which of its holes share a connection. This section explains how a
 circuit of this chapter goes together, and how the generator is connected.
@@ -10,13 +11,13 @@ order, and what to do when a circuit does not work.
 ### What you need
 
 - A breadboard and jumper wires, as in {{ ref("bench/kit", "What to buy") }}.
-- A 9 V battery with its clip. Its two bare wire ends go into the breadboard.
+- A {{ bt.volts }} battery with its clip. Its two bare wire ends go into the breadboard.
 - The multimeter with its test leads, and the instrument with its two probes.
 - For the circuits that use the generator: two hook-clip leads, one for the signal and one for the ground.
 
 ### Find which holes are joined
 
-Before you build anything, find out which holes of your breadboard are joined, as in {{ ref("bench/breadboard", "The breadboard") }}. Every circuit assumes the pattern you found.
+Before you build anything, find out which holes of your breadboard are joined, as in {{ ref("bench/breadboard", "The breadboard") }}. Every circuit assumes the pattern you found. The usual pattern is in the figure of {{ ref("bench/breadboard", "The breadboard") }}; the pattern on your board may differ.
 
 ### Read the drawing
 
@@ -49,7 +50,7 @@ put channel 1's hook on the circuit's input instead: the point marked GEN, not t
 The ground lead goes on with the rest of the wiring. The signal lead goes on the point marked GEN last of all: after
 every part, wire, probe and clip, after the check against the drawing, and after the battery or the power bank. That
 holds while the generator's output reads {{ says("Off") }} too: while the output is off, the signal terminal carries a
-1 kHz square, as step 1 of {{ ref("bench/safe", "Stay safe while you build") }} says.
+square wave, as step 1 of {{ ref("bench/safe", "Stay safe while you build") }} says.
 
 {% if board.observed is defined and board.observed.generator_sine is defined %}
 Look at channel 1 first. On this model the wave runs from {{ board.observed.generator_sine.lowest }} up to about the
@@ -97,12 +98,12 @@ steps say otherwise:
    the point the drawing marks for its channel. Leave the generator's signal lead off the circuit.
 5. Check every part, wire, probe and clip against the drawing once more. Nothing is wired after the next step: a
    change after it starts again at "Stay safe while you build".
-6. {{ place("supply") }}Now connect the supplies, and only the ones the drawing shows. A battery: its red wire to the rail for +9 V, its
+6. {{ place("supply") }}Now connect the supplies, and only the ones the drawing shows. A battery: its red wire to the rail for +{{ bt.volts }}, its
    black wire to the ground row. The small computer board: its USB cable to the power bank.
-7. With a battery, measure the +9 V rail. If the oscilloscope is showing, press {{ key("MODE") }} for the meter. With
+7. With a battery, measure the +{{ bt.volts }} rail. If the oscilloscope is showing, press {{ key("MODE") }} for the meter. With
    both meter leads in the air, select DC volts with the black lead in COM and the red lead in VΩHz: the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, and the hint reads {{ says("COM+V") }}, as in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}. Then put the black lead on the ground row and the red lead
-   on the rail. A battery is rarely exactly 9 V, so the reading is close to nine volts, not equal to it. If the reading
+   on the rail. A battery is rarely exactly {{ bt.volts }}, so the reading is close to {{ bt.volts }}, not equal to it. If the reading
    has a minus sign, disconnect the battery at once: its wires are the wrong way round. Lift both leads when you have
    the reading.
 8. Last, if the drawing shows the generator: clip its signal lead to the point marked GEN, as in "Connect the
@@ -122,7 +123,7 @@ steps say otherwise:
   until it has cooled. Then check for 0 V as in {{ ref("bench/safe", "Stay safe while you build") }}, and check that the battery is the
   right way round and that every polarised part is turned as the drawing shows. Put right what you find with the
   supplies still off, then connect them again as in steps 5 to 8 of "Build it".
-- **The reading is far from nine volts.** The battery is flat, or its clip is not pressed onto its wire ends.
+- **The reading in step 7 is not close to {{ bt.volts }}.** The battery is flat, or its clip is not pressed onto its wire ends.
 
 ::: {.callout .try}
 Draw the joined holes of your breadboard on paper, with the short runs, the centre gap and the rails marked. Then build

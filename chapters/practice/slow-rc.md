@@ -1,5 +1,6 @@
-{#! sources: circuits/circuits.yml (slow-rc); tools/circuits.py (slow_rc_facts); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); physics, as the project lead ruled 2026-12-09 (an electrolytic connected the wrong way round passes current and is damaged, and with a strong source it can burst); this manual: dmm-functions/dc-voltage, dmm-tools/analog, dmm-tools/statistics, dmm-tools/logging, scope-controls/vertical, scope-controls/roll, scope-first/probe, safety/limits, practice/building !#}
+{#! sources: circuits/circuits.yml (slow-rc); tools/circuits.py (slow_rc_facts); course/examples.yml (ohm-loop: the battery's voltage); boards/zt706s.yml probe (input_resistance, the X1 input); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); physics, as the project lead ruled 2026-12-09 (an electrolytic connected the wrong way round passes current and is damaged, and with a strong source it can burst); this manual: dmm-functions/dc-voltage, dmm-tools/analog, dmm-tools/statistics, dmm-tools/logging, scope-controls/vertical, scope-controls/roll, scope-first/probe, safety/limits, practice/building !#}
 {% set c = circuits["slow-rc"].facts %}
+{% set bt = ex("ohm-loop") %}
 This is the RC circuit of {{ ref("practice/rc-step", "A capacitor charging through a resistor") }}, made slow enough for
 the multimeter to follow. A large resistor and a large capacitor charge over tens of seconds. A push button across the
 capacitor empties it again.
@@ -17,7 +18,7 @@ You also need the multimeter and its two test leads, and two clip leads from {{ 
 
 ::: {.callout .safety}
 C1 is an electrolytic capacitor, and it has a plus side and a minus side. Check its polarity before you connect the
-battery. An electrolytic connected the wrong way round passes current and is damaged, and with a strong source it can burst. Here the 9 V battery is the source, so the plus leg, the one not beside the stripe, goes to row B, as step 2 shows.
+battery. An electrolytic connected the wrong way round passes current, and with a strong source it can burst. We have not measured how this kit's capacitor behaves reversed, so do not test it. Here the {{ bt.volts }} battery is the source, so the plus leg, the one not beside the stripe, goes to row B, as step 2 shows.
 :::
 
 ### Build it
@@ -29,7 +30,7 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
    row.
 3. Push **R2** in with one leg in row B and its other leg in row D.
 4. Push **SW1** across the centre gap. Its four pins are joined in pairs. Use two diagonally opposite pins: one in
-   row D, on the upper side of the gap, and the other on the lower side, in row C. A button turned a quarter turn is always closed, so C1 would never charge: keep it as set in this step.
+   row D, on the upper side of the gap, and the other on the lower side, in row C. A button turned a quarter turn is always closed, so C1 would never charge: keep the pins as this step sets them, the diagonal pair.
 5. Join the two sides of row C with a jumper wire, so that C1's minus leg, the battery's black wire, the black lead
    and the button all share one ground.
 6. Check every wire against the drawing. Then connect the battery last. Its red wire goes to row A, and its black wire to row C.
@@ -60,7 +61,9 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
    volts per division so that the whole rise fits on the screen.
 2. Set Roll mode as in {{ ref("scope-controls/roll", "Slow signals and Roll mode") }}. Press and release the button as
    before: the trace falls at the press, and rises across the screen as the capacitor charges.
-3. Look at the trace before and after the button, to compare the charge with the discharge.
+3. Look at the trace before and after the button, to compare the charge with the discharge. One time constant after the release, the level should be close to {{ c.one_tau_voltage }}, as the meter gave in step 4 above.
+
+{{ figure("slow-rc-trace", "An expected trace in Roll mode: the voltage falls at the press of the button, then rises along a curve as C1 charges, with the level one time constant after the release marked. Drawn, not captured.") }}
 
 | What | Worked out from the parts |
 | --- | --- |
@@ -81,7 +84,7 @@ may end a little lower than the table, and it may arrive a little sooner.
   drawing, the battery's wires included, and connect the battery last.
 - **The reading starts near the battery's voltage.** C1 was not emptied. Press and hold the button for about a second,
   then release it to start the count.
-- **The reading on the oscilloscope may differ from the table.** The probe is on X1. Set the
+- **The reading on the oscilloscope may differ from the table.** {% if board.probe is defined and board.probe.input_resistance is defined %}The probe is on X1, and its input, {{ board.probe.input_resistance }} (the first figure is the X1 input), loads the junction. {% endif %}Set the
   probe to X10 and the channel to match.
 - **The reading is negative.** The leads are the wrong way round.
 - **The reading takes much longer than the table.** R1, between rows A and B, may be the wrong resistor. Disconnect the

@@ -1,5 +1,6 @@
-{#! sources: circuits/circuits.yml (divider); tools/circuits.py (divider_facts); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: dmm-first/battery, dmm-first/resistor, dmm-first/which-jack, dmm-functions/dc-voltage, dmm-functions/resistance, dmm-functions/millivolts, dmm-tools/ranges, dmm-tools/relative, safety/current-jacks; zoyi:resistance (ZT-703S manual, PDF p30) !#}
+{#! sources: circuits/circuits.yml (divider); tools/circuits.py (divider_facts); course/examples.yml (tol-10k: the kit's resistors' tolerance); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: dmm-first/battery, dmm-first/resistor, dmm-first/which-jack, dmm-functions/dc-voltage, dmm-functions/resistance, dmm-functions/millivolts, dmm-tools/ranges, dmm-tools/relative, safety/current-jacks; zoyi:resistance (ZT-703S manual, PDF p30) !#}
 {% set c = circuits["divider"].facts %}
+{% set t = ex("tol-10k") %}
 Two resistors in a row across a battery share its voltage between them. The point where they meet sits at a
 fraction of the battery's voltage, and that fraction depends only on the two resistors. Many circuits that need
 a steady voltage smaller than the battery's start from a divider like this one.
@@ -24,7 +25,7 @@ battery must not be connected, and no current may flow through the resistor.
    Then select resistance as in {{ ref("dmm-functions/resistance", "Resistance") }}: the top left shows the resistor symbol,
    the unit is Ω, kΩ or MΩ, and the hint reads {{ says("COM+V") }}.
 2. Push **R1** into the breadboard, with one leg in row A and the other in row B. Clip the black lead on row A and the red lead on row B, so that both hands are free, and read the value, as in
-   {{ ref("dmm-first/resistor", "Measure a resistor") }}. A resistor from these packs is within a hundredth of its
+   {{ ref("dmm-first/resistor", "Measure a resistor") }}. A resistor from these packs is within {{ t.tolerance }} of its
    printed value, so the reading should agree closely with the parts list.
 3. Do the same for **R2**, then lift both leads.
 4. If you want the leads' own resistance taken out of the reading, press {{ key("REL") }} with the two leads touching,

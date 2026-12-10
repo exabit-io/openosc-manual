@@ -289,3 +289,38 @@ datasheets:
       element:       {text: "an alloy", page: 6, condition: "the material list"}
       filler:        {text: "silica", page: 6, condition: "the material list"}
       leads:         {text: "tin-plated copper", page: 6, condition: "the material list, the leaded version"}
+  # numbers/logic, read by the course senior, 2026-12-10. One maker's sheet for a 74HC00 (the kit's part, a quad two-input
+  # NAND, is run from the board's 5V pin). The sheet gives its input and output level rows at 2 V, 4.5 V and 6 V and none at
+  # 5 V (its table lists 5 V only as the nominal supply): no figure for 5 V is worked from them; each row is quoted at its
+  # own supply. Pages are the printed ones (= the PDF's).
+  hc00:
+    document: "Texas Instruments, SNx4HC00 Quadruple 2-Input NAND Gates (SN74HC00, SN54HC00), SCLS181H, December 1982, revised August 2021"
+    url: https://www.ti.com/lit/ds/symlink/sn74hc00.pdf   # fetched and read by the course senior, 2026-12-10
+    figures:
+      pins:        {text: "1 1A, 2 1B, 3 1Y, 4 2A, 5 2B, 6 2Y, 7 GND, 8 3Y, 9 3A, 10 3B, 11 4Y, 12 4A, 13 4B, 14 VCC", page: 3, condition: "the 14-pin packages, PDIP included (table 5-1); gate 1 takes 1A and 1B and gives 1Y, and so on"}
+      function:    {text: "Y is low when A and B are both high, and high when A is low or B is low", page: 10, condition: "the function table (table 8-1)"}
+      level_supplies: {text: "2 V, 4.5 V and 6 V", page: 4, condition: "the supplies at which the sheet gives VIH and VIL; it gives no row at 5 V, and its table lists 5 V only as the nominal supply"}
+      vih_2v:      {text: "1.5 V at least", page: 4, condition: "high-level input voltage, a 2 V supply, recommended operating conditions"}
+      vih_4v5:     {text: "3.15 V at least", page: 4, condition: "high-level input voltage, a 4.5 V supply, recommended operating conditions"}
+      vih_6v:      {text: "4.2 V at least", page: 4, condition: "high-level input voltage, a 6 V supply, recommended operating conditions"}
+      vil_2v:      {text: "0.5 V at most", page: 4, condition: "low-level input voltage, a 2 V supply, recommended operating conditions"}
+      vil_4v5:     {text: "1.35 V at most", page: 4, condition: "low-level input voltage, a 4.5 V supply, recommended operating conditions"}
+      vil_6v:      {text: "1.8 V at most", page: 4, condition: "low-level input voltage, a 6 V supply, recommended operating conditions"}
+      voh_2v:      {text: "1.9 V at least", page: 5, condition: "high-level output voltage, a 2 V supply, 20 µA out of the pin, input at VIH or VIL, 25 °C and −40 °C to 85 °C alike"}
+      voh_4v5:     {text: "4.4 V at least", page: 5, condition: "high-level output voltage, a 4.5 V supply, 20 µA out of the pin, input at VIH or VIL, 25 °C and −40 °C to 85 °C alike"}
+      voh_6v:      {text: "5.9 V at least", page: 5, condition: "high-level output voltage, a 6 V supply, 20 µA out of the pin, input at VIH or VIL, 25 °C and −40 °C to 85 °C alike"}
+      voh_4ma:     {text: "3.84 V at least", page: 5, condition: "high-level output voltage, a 4.5 V supply, 4 mA out of the pin, input at VIH or VIL, −40 °C to 85 °C (3.98 V at 25 °C)"}
+      voh_5ma:     {text: "5.34 V at least", page: 5, condition: "high-level output voltage, a 6 V supply, 5.2 mA out of the pin, input at VIH or VIL, −40 °C to 85 °C (5.48 V at 25 °C)"}
+      vol_light:   {text: "0.1 V at most", page: 5, condition: "low-level output voltage, a 2 V, 4.5 V or 6 V supply, 20 µA into the pin, input at VIH or VIL, 25 °C and −40 °C to 85 °C alike"}
+      vol_4ma:     {text: "0.33 V at most", page: 5, condition: "low-level output voltage, a 4.5 V supply, 4 mA into the pin, input at VIH or VIL, −40 °C to 85 °C (0.26 V at 25 °C)"}
+      vol_5ma:     {text: "0.33 V at most", page: 5, condition: "low-level output voltage, a 6 V supply, 5.2 mA into the pin, input at VIH or VIL, −40 °C to 85 °C (0.26 V at 25 °C)"}
+      vcc_max:     {text: "7 V", page: 4, condition: "absolute maximum supply voltage (the lowest it allows is −0.5 V)"}
+      vcc_rec:     {text: "2 V to 6 V", page: 4, condition: "recommended supply voltage; the table's nominal supply is 5 V"}
+      iik_max:     {text: "±20 mA", page: 4, condition: "absolute maximum input clamp current, for an input voltage below −0.5 V or above the supply plus 0.5 V"}
+      iok_max:     {text: "±20 mA", page: 4, condition: "absolute maximum output clamp current, for an output voltage below −0.5 V or above the supply plus 0.5 V"}
+      io_max:      {text: "±25 mA", page: 4, condition: "absolute maximum continuous output current, the output between 0 V and the supply"}
+      icc_pin_max: {text: "±50 mA", page: 4, condition: "absolute maximum continuous current through the supply pin or the ground pin"}
+      tt_4v5:      {text: "500 ns at most", page: 4, condition: "input rise and fall time, a 4.5 V supply, recommended operating conditions; 1000 ns at 2 V and 400 ns at 6 V"}
+      unused_inputs: {text: "tied to the supply or to ground, never left floating", page: 9, condition: "what the sheet asks of every unused input (section 8.4, standard CMOS inputs)"}
+      pull_r:      {text: "10 kΩ", page: 9, condition: "the pull-up or pull-down resistor the sheet recommends on an input that is not always driven, which it says will typically meet its requirements (section 8.4)"}
+      icc_6v:      {text: "20 µA at most", page: 5, condition: "supply current, a 6 V supply, inputs at the supply or at 0 V, −40 °C to 85 °C (2 µA at 25 °C); the sheet gives it at 6 V only"}
