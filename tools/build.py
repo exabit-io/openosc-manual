@@ -444,11 +444,13 @@ class Book:
     def wireless(self, name, caption):
         """One of our own drawings for the Wireless Module chapter (tools/wireless.py): "link", "tips" or "wires". Each
         fact of it carries the line of the firmware's source, the module's README or the wiki that states it, and the
-        build stops when that line no longer says so. {files} in the caption becomes the files the drawing rests on.
-        "tips" draws our own cell and is for a board whose `inside.cell` was read, so only a section for that board uses it."""
+        build stops when that line no longer says so. A caption names the kind of source in words and never its files
+        (the project lead's rule): "{files}" in a caption stops the build. "tips" draws our own cell and is for a board whose `inside.cell` was read, so only a section for that board uses it."""
         wireless.check(name, openosc.root(), openosc.wiki())
         drawing = described(wireless.svg(name, self.board), wireless.alt(name, self.board))
-        caption = caption.replace("{files}", ", ".join(wireless.source_files(name)))
+        if "{files}" in caption:
+            fail(f"wireless({name!r}): a caption names the kind of source in words, never its files; the files belong in "
+                 "the section's sources line")
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
                 f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
 
