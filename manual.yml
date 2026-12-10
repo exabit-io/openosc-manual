@@ -472,6 +472,7 @@ parts:
           - {id: memory, title: "Holding a bit", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "10.4.1", "title": "Devices with memory: flip-flops", "page": "728"}, {"book": "mims", "title": "Sequential logic circuits", "page": "88"}]}
           - {id: buses, title: "Bits one after another, or side by side", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "14.6", "title": "Parallel buses and data links", "page": "1028"}, {"section": "14.7", "title": "Serial buses and data links", "page": "1032"}, {"section": "14.7.8", "title": "Asynchronous serial (RS-232, RS-485)", "page": "1038"}, {"book": "mims", "title": "The binary connection", "page": "81"}]}
           - {id: program, title: "A program is numbers too", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "14.1", "title": "Computer architecture: CPU and data bus", "page": "990"}]}
+          - {id: moving, title: "Moving data without the processor", brief: "Brief: job9/BRIEFS-F.md.", sources: [.team/METHOD.md], read: [{"section": "14.3.10", "title": "Direct memory access", "page": "1010"}]}
           - {id: try, title: "Things to try and to work out", brief: "Questions on the chapter, worked from data; the answers are in the chapter Answers.", sources: [course/examples.yml]}
       - id: between
         title: Between voltages and numbers
@@ -485,6 +486,12 @@ parts:
           - {id: pulses, title: "Pulses as a voltage", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.2.8", "title": "PWM as digital-to-analog converter", "page": "888"}]}
           - {id: limits, title: "What steps and rates do to a reading", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.5.1", "title": "Digitizing: aliasing, sampling rate, and sampling depth", "page": "900-901"}]}
           - {id: try, title: "Things to try and to work out", brief: "Questions on the chapter, worked from data; the answers are in the chapter Answers.", sources: [course/examples.yml]}
+      - id: building
+        title: Building for real
+        brief: "Chapter text: joining with solder, and what to do when a circuit does not work."
+        sources: [.team/METHOD.md]
+        sections:
+          - {id: faults, title: "When a circuit does not work", brief: "Brief: job9/BRIEFS-F.md.", sources: [.team/METHOD.md], read: [{"book": "mims", "title": "100 electronic circuits", "page": "100"}]}
       - id: practice
         title: Practice circuits
         brief: "Why build circuits to learn an instrument, what this chapter needs, and the order to take the circuits in. Every circuit runs from a 9 V battery or from the instrument's own generator."

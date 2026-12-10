@@ -3173,6 +3173,64 @@ DRAWINGS.update({  # edition E, writer 2
 })
 
 
+# ---- edition F (the course senior): numbers/moving ------------------------------------------------------------
+
+def moving_lanes(ex):
+    """numbers/moving: twelve samples in time order (a drawing's choice), each coloured by the stream that copies it, and the
+    streams' own rows of memory below: lane i takes samples i, i + lanes, i + 2 lanes, ... (capture_lanes.hpp: lane i stores the
+    transfers 4n + i). The number of lanes is the firmware's, ex["dma-plan"]."""
+    lanes = int(ex["dma-plan"]["lanes"])
+    shown = 3 * lanes  # three samples to a lane: a drawing's choice
+    colours = [INK, BLUE, RED, MUTED, "#2e7d4f", "#8a5a00"][:lanes]
+    w, left, box, gap = 600, 128, 33, 4
+    top, row = 52, 40
+    h = top + row * (lanes + 1) + 26
+    body = [text(left - 12, top + 16, "samples in time order", size=TEXT, anchor="end", fill=MUTED)]
+
+    def cell(x, y, n):
+        c = colours[n % lanes]
+        return (f'<rect x="{x}" y="{y}" width="{box}" height="26" fill="{WASH}" stroke="{c}" stroke-width="1.6"/>'
+                + text(x + box / 2, y + 18, str(n), size=TEXT, fill=c))
+    for n in range(shown):
+        body.append(cell(left + n * (box + gap), top, n))
+    for lane in range(lanes):
+        y = top + row * (lane + 1) + 6
+        body.append(text(left - 12, y + 18, f"stream {lane}'s memory", size=TEXT, anchor="end", fill=colours[lane]))
+        for k in range(shown // lanes):
+            body.append(cell(left + k * (box + gap), y, lane + k * lanes))
+    body.append(line(left, top - 14, left + shown * (box + gap) - gap, top - 14, MUTED, 1))
+    body.append(text(left + shown * (box + gap) - gap, top - 20, "time", size=TEXT, anchor="end", fill=MUTED))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"moving-lanes": moving_lanes})
+
+
+def faults_shares(ex):
+    """building/faults: the supply of the divider shared between its two parts, as two stacked bars: both resistors 10 kΩ, and
+    the top one a 1 MΩ (fault-ok, fault-top). A bar is the whole supply; each part's share is its resistance over the two, and
+    its label is the volts worked from the parts (divider_out)."""
+    w, h, bar, top, ph = 600, 290, 120, 40, 190
+    cases = [(ex["fault-ok"], 130), (ex["fault-top"], 340)]
+    body = []
+    for case, x in cases:
+        bottom_share = 1 / float(case["ratio"])
+        cut = top + ph * (1 - bottom_share)  # the boundary between the top part (R1) and the bottom part (R2)
+        body.append(f'<rect x="{x}" y="{top}" width="{bar}" height="{cut - top:.1f}" fill="{WASH}" stroke="{BLUE}" stroke-width="1.6"/>')
+        body.append(f'<rect x="{x}" y="{cut:.1f}" width="{bar}" height="{top + ph - cut:.1f}" fill="{WASH}" stroke="{RED}" stroke-width="1.6"/>')
+        body.append(text(x + bar / 2, min(top + 20, (top + cut) / 2 + 4), f"R1, {case['top_ohms']}: {case['top_volts']}", size=TEXT, fill=BLUE))
+        if bottom_share > 0.1:
+            body.append(text(x + bar / 2, (cut + top + ph) / 2 + 4, f"R2, {case['bottom_ohms']}: {case['out_volts']}", size=TEXT, fill=RED))
+        else:  # a sliver: the label stands beside the bar
+            body.append(text(x + bar + 10, top + ph - 2, f"R2, {case['bottom_ohms']}: {case['out_volts']}", size=TEXT, anchor="start", fill=RED))
+        body.append(text(x + bar / 2, top + ph + 24, f"the {case['volts']} supply, shared", size=TEXT, fill=MUTED))
+    body.append(text(w / 2, 22, "the supply is the sum of the parts' voltages; a larger resistance takes a larger share", size=TEXT, fill=MUTED))
+    return frame(w, h, body)
+
+
+DRAWINGS.update({"faults-shares": faults_shares})
+
+
 if __name__ == "__main__":
     parts = yaml.safe_load((REPO / "circuits/parts.yml").read_text())["parts"]
     examples = course.load(parts)
