@@ -47,6 +47,10 @@ BAD_FENCE = re.compile(r"^[ \t]*:{3,}(?!:)(?![ \t]*$)(?![ \t]*\{[^}]*\}[ \t]*$)"
 # the start of a numbered list, even in the middle of a sentence inside a step ("(page 5. and 8.8 V ...", found in
 # print in time/timer, December 2026). Keep the bracket's opening on the same line as the value.
 VALUE_THEN_BRACKET = re.compile(r"^[ \t]*\{\{[^{}]*\}\}\)[ \t]", re.M)
+# A glossary definition that begins with "(1) " or "1. " is read as a numbered list of one item, so its first sense
+# prints as "1." while a "(2)" later in the line stays as typed (the entry Joint, December 2026). Escape the first
+# bracket with a backslash, or word the senses without a number at the start.
+DEFINITION_MARKER = re.compile(r"^:[ \t]+(?:\{%[^%\n]*%\})?\(?\d+[.)][ \t]", re.M)
 
 
 def calls(text, name):
@@ -167,6 +171,9 @@ class Checker:
                 error(f"the sources line cites {cited}, which is not a file of the firmware at {openosc.version()}")
         for twice in doubled(text):
             error(f'"{twice}": the same word twice in a row')
+        for match in DEFINITION_MARKER.finditer(text):
+            error(f"line {text.count(chr(10), 0, match.start()) + 1}: the definition begins with a number in brackets or "
+                  "with a full stop, which the converter reads as a numbered list: escape the first bracket or reword")
         for match in VALUE_THEN_BRACKET.finditer(text):
             error(f"line {text.count(chr(10), 0, match.start()) + 1}: the line begins with a value and a closing bracket; if "
                   "the value is a number the converter starts a numbered list there: rewrap so the bracket opens on this line")
