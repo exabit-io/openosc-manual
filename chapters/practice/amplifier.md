@@ -46,7 +46,7 @@ The generator's lead meets R5, and C1 follows it, so no steady voltage of the ci
 The most that could flow through the output, with C1 shorted, is the supply's {{ x.volts }} over R5's {{ x.ohms }}:
 {{ x.current }}.
 
-The manufacturer's manual for the ZT-706S says of the generator's output: "{{ g.generator_output }}" (page {{ g.generator_output_page }} of its PDF). The ZT-703S manual does not mention it. We have no figure for the output's resistance, or for the current it can take. The order of the build keeps C1's charging current out of the output: the battery goes on first, C1 charges through the bias resistors, and the lead goes on last. With the lead on first, charging would take at most {{ c.charge_peak }} through the output, for about {{ c.charge_five }}. Taking the battery off with the lead still on lets C1 empty back through the output: through the resistors at most {{ c.empty_peak }}, for about {{ c.empty_five }}, and while C1 is above about 0.7 V the transistor's base junction carries current as well, at most {{ c.junction_peak }} in the first {{ c.junction_time }}. These are worked from the parts, with the generator's own resistance left out, and with 0.65 V for a conducting junction.
+The manufacturer's manual for the ZT-706S says of the generator's output: "{{ g.generator_output }}" (page {{ g.generator_output_page }} of its PDF). The ZT-703S manual does not mention it. We have no figure for the output's resistance, or for the current it can take. In this circuit the generator's lead goes on last and comes off first, and the order keeps C1's charge from passing through the output in either direction. On connection, with the battery on and the lead already clipped on, C1 would charge through the output, at most {{ c.charge_peak }} for about {{ c.charge_five }}. On disconnection, with the battery off and the lead still on, C1 would empty back through the output: through the resistors at most {{ c.empty_peak }} for about {{ c.empty_five }}, and while C1 is above about 0.7 V the transistor's base junction would carry current as well, at most {{ c.junction_peak }} in the first {{ c.junction_time }}. These are worked from the parts, with the generator's own resistance left out, and with 0.65 V for a conducting junction.
 
 ### Measure it
 
@@ -91,7 +91,7 @@ The manufacturer's manual for the ZT-706S says of the generator's output: "{{ g.
 
 ### When it goes wrong
 
-Before you move a part or a wire for any of these, disconnect every source, and check for 0 V on DC volts as in
+Before you move a part or a wire for any of these, disconnect every source, the generator's signal lead first and then the battery, and check for 0 V on DC volts as in
 {{ ref("bench/safe", "Stay safe while you build") }}: if the oscilloscope is showing, press {{ key("MODE") }}
 for the multimeter. When you have made the change, check the circuit against the drawing, connect the battery and, last, the generator's
 signal lead. For the DC volts readings below, set up the meter as in
@@ -107,8 +107,8 @@ step 5 above, with the supplies on. Each time you have used the meter, lift its 
 - **Channel 1 shows the wave, channel 2 does not, and the collector reads about {{ c.collector }} on DC volts.** C1
   is not in, so the base gets no signal.
 - **The output is not inverted.** Check the transistor's legs against the description above.
-- **The transistor gets hot.** A transistor taking far more current than it should can get hot enough to burn. Take the battery off at once, and unclip the
-  generator's signal lead, and touch the transistor only after it has cooled. Then check which way round the battery is: its red wire goes to the supply row.
+- **The transistor gets hot.** A transistor taking far more current than it should can get hot enough to burn. Unclip the generator's signal lead and take the
+  battery off at once, and touch the transistor only after it has cooled. Then check which way round the battery is: its red wire goes to the supply row.
 - **Channel 2 looks rounded off at the fast end of a sweep.** The probe's own capacitance can do that at a
   high collector resistance. Try the X10 setting on channel 2, as in
   {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
