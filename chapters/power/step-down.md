@@ -2,9 +2,6 @@
 {% set lm = ex("ds-lm2596") %}
 {% set sdi = ex("step-down-in") %}{% set sdm = ex("step-down-max") %}
 {% set sdl = ex("step-down-load") %}{% set sdd = ex("step-down-duty") %}
-
-### A step-down module: set it, then read it
-
 A step-down module is a small board with a converter chip, a coil, a diode, capacitors and a trimmer that sets its output. It is an optional kit part. Its chip is the LM2596, and the figures below are the chip's, from Texas Instruments' data sheet, each with its page. The module's own parts are not in that sheet.
 
 **This subsection is NOT RUN.** We hold no module, so every reading here is an expectation from the chip's data sheet, not a measurement. Until someone measures one, nothing below is a result.
