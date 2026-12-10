@@ -41,8 +41,6 @@ ADC code
 Ampere
 :   The unit of current, written A. One ampere is one coulomb of charge passing a point each second. {{ ref("electricity/current", "Charge and current") }}
 
-{% if board.id == "zt706s" %}
-
 {% if board.inside is defined %}
 alternate function
 :   A second use of a processor pin, chosen by a setting. The same pin can carry a serial link, a timer or a converter's signal, instead of plain input or output. {{ ref("inside/leads", "The processor's leads") }}
@@ -102,9 +100,6 @@ Bipolar transistor
 
 Block diagram
 :   A drawing of boxes and lines: each box is a group of parts that does one job, and each line is a signal that passes between them. {{ ref("chips/inside", "What is inside a chip") }}
-
-BMP
-:   An older picture format that the viewer can still open. {{ ref("files/screenshots", "Screenshots") }}
 
 Bond wire
 :   A fine wire that joins a pad on a chip's die to a lead of its frame. {{ ref("chips/inside", "What is inside a chip") }}
@@ -228,9 +223,6 @@ Connector
 Contact bounce
 :   The open and close of a switch's contacts several times when they are pressed or released, before they settle. {{ ref("parts/switch", "Switches and push buttons") }}
 
-Continuity
-:   A path of low resistance between two points. The meter beeps when the resistance between its tips is below a threshold, so a beep means a path, and silence means a break or a resistance too high to beep. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
-
 Coulomb
 :   The unit of charge, written C. One coulomb is the charge that one ampere carries past a point in one second. {{ ref("electricity/current", "Charge and current") }}
 
@@ -347,12 +339,6 @@ Diode
 
 DIP
 :   A dual in-line package: a chip with two rows of leads, one along each long side, that fits a breadboard. The DIP-8 has eight leads. {{ ref("chips/pins", "How the leads of a chip are counted") }}, {{ ref("chips/packages", "Packages") }}
-
-Discharge
-:   Letting the charge a capacitor holds leave it, so it is no longer charged. {{ ref("dmm-functions/capacitance", "Capacitance") }}
-
-Doping
-:   Adding a trace of another element to silicon, so that it carries current by electrons (n-type) or by holes (p-type). {{ ref("semiconductors/what", "What a semiconductor is") }}
 
 Drain
 :   The leg of an N-channel field-effect transistor that the current enters, through the channel to the source. {{ ref("semiconductors/fet", "The field-effect transistor") }}
@@ -770,9 +756,6 @@ PNP
 
 Polarised
 :   Having a plus side and a minus side that matter: a polarised part works only one way round. {{ ref("parts/capacitor", "The capacitor") }}
-
-Polarity
-:   The direction of a difference: which of two points is the higher. Reverse the leads of a voltage reading and the size stays the same while the sign changes. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
 
 Pole
 :   One separate circuit that a switch opens and closes. {{ ref("parts/switch", "Switches and push buttons") }}
