@@ -1198,7 +1198,12 @@ def svg(circuit, parts):
     drawing = schemdraw.Drawing(show=False)
     drawing.config(unit=3, fontsize=12.5, font=FONT, lw=1.5, color=INK, margin=0.7)
     DRAWINGS[circuit["drawing"]](drawing, elm, texts(circuit, parts))
-    return drawing.get_imagedata("svg").decode()
+    text = drawing.get_imagedata("svg").decode()
+    # font-family on the root as well as on each text: WeasyPrint does not read the stylesheet's var(--sans) for an SVG,
+    # and a text that carries no face of its own (a label added later) would be set in DejaVu Sans in the PDF.
+    if text.startswith("<svg ") and "font-family=" not in text[:text.index(">")]:
+        text = f'<svg font-family="{FONT}, sans-serif" ' + text[len("<svg "):]
+    return text
 
 
 def main(argv):
