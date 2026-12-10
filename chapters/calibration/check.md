@@ -4,7 +4,7 @@ An instrument is trusted when it has agreed with something you already know. Thi
 
 **When would I use it.** The first time you use it; after a repair; whenever a reading looks strange; and before a calibration ({{ ref("calibration/when", "When to calibrate") }}), because a calibration treats its source as the truth.
 
-**You need:** the {{ board.label }}, two probes, the test leads, a fresh AA or AAA battery, and a 1 kΩ and a 10 kΩ resistor from {{ ref("practice/parts", "What to buy") }}.
+**You need:** the {{ board.label }}, two probes, the test leads, a fresh AA or AAA battery, and a 1 kΩ and a 10 kΩ resistor from {{ ref("bench/kit", "What to buy") }}.
 
 ::: {.callout .jargon}
 **Tolerance** is how far a part may be from the value printed on it. A 1 % resistor marked 1 kΩ is anything from 990 Ω to 1010 Ω, and a reading agrees with it when it falls in that band.
