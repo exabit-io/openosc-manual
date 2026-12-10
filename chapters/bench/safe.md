@@ -1,4 +1,4 @@
-{#! sources: DECISIONS.md R8, R9, R20, R22; zoyi:the ZT-706S manual, "Signal Generator Operation Guide", Notes (PDF p. 25; the ZT-703S manual, pp. 24-25, does not mention it); this manual: dmm-first/battery, settings/device/power/generator-reference, safety/battery, safety/usb-not-isolated, computer/usb-modes. Moved from practice/building (job 9). !#}
+{#! sources: DECISIONS.md R8, R9, R20, R22; zoyi:the ZT-706S manual, Operating Instructions, the signal generator's Notes (PDF p. 25; the ZT-703S manual, pp. 24-25, does not mention it); this manual: dmm-first/battery, settings/device/power/generator-reference, safety/battery, safety/usb-not-isolated, computer/usb-modes. Moved from practice/building (job 9). !#}
 Every circuit in this manual is built and changed the same way. These rules come first, and every circuit refers back to the numbered steps below.
 
 - Use only the 9 V battery, a USB power bank for the small computer board, or the instrument's own generator. No circuit here needs mains, and nothing from a wall socket
