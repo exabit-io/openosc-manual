@@ -223,11 +223,25 @@ datasheets:
     url: https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf
     figures:
       clock_part: {text: "Y1, ECS-160-20-4X-DU Oscillator", page: 6, condition: "the board topology table"}
+      # The header tables on page 10 (read by the course senior, 2026-12-10). The sheet writes each pin as it is printed on the board.
+      pin_sda:   {text: "A4/SDA", page: 10, condition: "table 5.1, row 13: the analog header, the I2C data line"}
+      pin_scl:   {text: "A5/SCL", page: 10, condition: "table 5.1, row 14: the analog header, the I2C clock line"}
+      pin_d2:    {text: "D2", page: 10, condition: "table 5.2, row 3: the digital header"}
+      pin_d3:    {text: "D3", page: 10, condition: "table 5.2, row 4: the digital header"}
+      pin_mosi:  {text: "MOSI", page: 10, condition: "table 5.2, row 12: the digital header, the SPI data out of the main device"}
+      pin_sck:   {text: "SCK", page: 10, condition: "table 5.2, row 14: the digital header, the SPI clock output"}
   nano:
     document: "Arduino, Arduino Nano datasheet, A000005, modified 07/12/2026"
     url: https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf
     figures:
       clock:     {text: "a clock frequency of 16 MHz", page: 7, condition: "section 3.2, the processor"}
+      # The header tables on page 10 (read by the course senior, 2026-12-10).
+      pin_d2:    {text: "D2", page: 10, condition: "table 5.2, row 3: the digital header"}
+      pin_d3:    {text: "D3", page: 10, condition: "table 5.2, row 4: the digital header"}
+      pin_d11:   {text: "D11", page: 10, condition: "table 5.2, row 12: the digital header"}
+      pin_d13:   {text: "D13", page: 10, condition: "table 5.2, row 14: the digital header"}
+      pin_a4:    {text: "A4", page: 10, condition: "table 5.1, row 6: the analog header"}
+      pin_a5:    {text: "A5", page: 10, condition: "table 5.1, row 7: the analog header"}
   crystal16:
     document: "ECS Inc., HC-49USX quartz crystal, Rev. 2017"
     url: https://www.ecsxtal.com/store/pdf/hc-49usx.pdf
