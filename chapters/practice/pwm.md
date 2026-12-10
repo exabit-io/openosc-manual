@@ -61,7 +61,7 @@ guide, and check them against your own parts.
    the low level, and the top is the high level. Do not assume the low level is zero volts. Read both with
    {{ ref("scope-measure/readouts", "Automatic measurements") }}.
    {% if board.id == "zt703s" %}Check: the high level is above the low one, and the same in every period.{% else %}Check: the gap between
-   the two levels is near the amplitude you set in step 1. That amplitude is nominal ({{ ref("generator/level-module", "Output level") }}): a measured unit read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at a setting of a sine of {{ board.observed.generator_sine.setting }}. Use the levels you read.{% endif %}
+   the two levels is near the amplitude you set in step 1. That amplitude is nominal ({{ ref("generator/level-module", "Output level") }}): a measured unit read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at a setting of a sine of {{ board.observed.generator_sine.setting }}. Use the levels you read.{% endif +%}
 3. Set the duty to a value in the middle of its range, using the steps in
    {{ ref("generator/waveforms", "Waveform and frequency") }}.
 4. The capacitor settles quickly to its steady level, so there is no rise to see. The climb is in the first figure below. Set up the trigger first:
