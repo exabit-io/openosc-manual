@@ -1007,6 +1007,9 @@ class Book:
         if print_variant:
             command += ["--lua-filter", str(MANUAL / "assets/footnotes.lua")]
         run(command, cwd=self.out)
+        if print_variant:
+            path = self.out / output
+            path.write_text(number_continued_lists(path.read_text()))
 
     def pdf(self, page):
         label, size = PAGES[page]
@@ -1038,6 +1041,23 @@ class Book:
         elif result.stdout.strip():  # what it put right by itself: page numbers that WeasyPrint left a page behind
             print(f"manual: {self.board['id']}: {label}:\n{result.stdout.rstrip()}")
         return self.out / target
+
+
+# A numbered list that goes on after a paragraph, a box or a heading carries start="N" in the HTML. A browser numbers
+# it from N. WeasyPrint 70.0 does not read the attribute and prints the list from 1, so "repeat steps 9 and 10" pointed
+# at steps the page did not have, and the questions of a chapter no longer matched their answers (found in print by
+# the course team, December 2026; in every edition until 0.23.20-4). The list's counter is therefore set in a style,
+# which WeasyPrint does read, in the print variant only.
+_CONTINUED_LIST = re.compile(r'<ol\b([^>]*?)\bstart="(\d+)"([^>]*)>')
+
+
+def number_continued_lists(text):
+    def numbered(match):
+        before, start, after = match.groups()
+        if "style=" in before + after:
+            fail(f'a numbered list with start="{start}" already carries a style: tools/build.py cannot set its counter')
+        return f'<ol{before}start="{start}"{after} style="counter-reset: list-item {int(start) - 1}">'
+    return _CONTINUED_LIST.sub(numbered, text)
 
 
 def weasyprint_python():
