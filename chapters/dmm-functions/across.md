@@ -20,7 +20,11 @@ A resistor passes a current in proportion to the voltage across it. Divide the v
 3. Touch the black lead to row B, the end of R1 that leads to the LED, and then the red lead to row A, its end toward the battery's red wire.
 4. Read the number. Lift both leads.
 
-The reading should be near {{ c.resistor_drop }}: the battery's {{ c.battery }} less the LED's forward drop of {{ c.forward }}. Divide it by the resistor's value: {{ c.resistor_drop }} ÷ {{ c.resistor }} = {{ c.current }}. That is the current round the whole loop, found without a meter in it. {{ ref("practice/led", "Measure the current") }} measures it with the meter in the loop, and the two should agree to within the small errors of the resistor's value and of the meter. The LED's drop is a typical figure, not a measured one, so yours will differ a little. We worked these numbers out from the parts and have not read them on an instrument.
+The reading should be near {{ c.resistor_drop }}: the battery's {{ c.battery }} less the LED's forward drop of {{ c.forward }}. Divide it by the resistor's value:
+
+$$\frac{ {{ c.resistor_drop | tex }} }{ {{ c.resistor | tex }} } = {{ c.current | tex }}$$
+
+That is the current round the whole loop, found without a meter in it. {{ ref("practice/led", "Measure the current") }} measures it with the meter in the loop, and the two should agree to within the small errors of the resistor's value and of the meter. The LED's drop is a typical figure, not a measured one, so yours will differ a little. We worked these numbers out from the parts and have not read them on an instrument.
 
 A minus sign means the red lead is on the lower end: swap the leads ({{ ref("dmm-functions/dc-voltage", "Polarity") }}). The meter takes a little current to make its reading. That does not matter with ordinary resistors. No page of the manufacturer's gives the input resistance of the voltage function, so with resistors of a megohm or more, take the same reading a second way before you trust it.
 

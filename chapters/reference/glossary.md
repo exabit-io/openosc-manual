@@ -584,7 +584,7 @@ Marking
 
 {% if board.inside is defined %}
 MiB
-:   A mebibyte: 1024 × 1024 bytes. Memory sizes are given in MiB. {{ ref("mods/flash", "A larger storage chip") }}
+:   A mebibyte: $1024 \times 1024$ bytes. Memory sizes are given in MiB. {{ ref("mods/flash", "A larger storage chip") }}
 
 {% endif %}
 Micro

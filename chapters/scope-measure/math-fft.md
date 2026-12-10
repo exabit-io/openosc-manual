@@ -93,17 +93,17 @@ harmonics.
 ### If the spectrum looks odd
 
 - **A tall spike at the far left.** That is the steady part of the signal. A wave that goes from a low level to a high one has one
-  too. Its mean is low + duty × (high − low): with the low at 0 V and 25 % duty, a quarter of the high level. Check that {{ says("FFT remove DC") }} is on.
+  too. Its mean is $\text{low} + \text{duty} \cdot (\text{high} - \text{low})$: with the low at 0 V and 25 % duty, a quarter of the high level. Check that {{ says("FFT remove DC") }} is on.
 - **Even multiples of the frequency.** The duty cycle is not 50 %. On the {{ says("Linear") }} scale of {{ says("FFT scale") }}, at 25 % duty the second spike is about 71 % as tall
   as the first, and the fourth is missing. Set the duty of the square wave as in
   {{ ref("generator/waveforms", "Set the duty of a square wave") }}.
 - **A line in the wrong place.** Frequencies above half the sample rate cannot be shown. They fold back into the
-  spectrum at a lower frequency, and the band close to the top is not shown, because aliases cannot be told apart there. The top quarter of the band is not shown only when the record is decimated (d above 1). With {{ says("FFT full rate") }}
-  on, or a record shorter than twice N points, d is 1.
+  spectrum at a lower frequency, and the band close to the top is not shown, because aliases cannot be told apart there. The top quarter of the band is not shown only when the record is decimated ($d$ above 1). With {{ says("FFT full rate") }}
+  on, or a record shorter than twice $N$ points, $d$ is 1.
   The sample rate is on the Acquisition panel: see {{ ref("scope-controls/horizontal", "Change the time per division") }}.
 - **More detail after zooming.** Zooming a stopped trace adds no samples. The step between lines is the sample rate divided
-  by d × N (N: the points on the top line; d: the decimation). With {{ says("FFT full rate") }} on, d is 1: the sample rate
-  divided by N, 2048 on a long record. With it off, d is the points divided by N, rounded down: about one over the record
+  by $dN$ ($N$: the points on the top line; $d$: the decimation). With {{ says("FFT full rate") }} on, $d$ is 1: the sample rate
+  divided by $N$, 2048 on a long record. With it off, $d$ is the points divided by $N$, rounded down: about one over the record
   length, so 10 ms gives 100 Hz.
 - **Nothing at the frequency you expect.** The screen covers a limited range; change the time per division
   and look again.

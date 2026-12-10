@@ -20,8 +20,11 @@ cycle.
 The simplest filter is a **low-pass filter** made of two parts: a resistor and a capacitor. Put the
 resistor in the wire from the input to the output. Put the capacitor from the output to the ground
 point. Low frequencies pass through almost unchanged. High frequencies are weakened, and the output
-lags further behind. For example, a 1 kΩ resistor and a 100 nF capacitor. The cutoff frequency is 1 ÷ (2π × R × C), which is {{ c.cutoff }}
-for these parts. The default sweep runs from 100 Hz to 100 kHz, so this cutoff falls inside it.
+lags further behind. For example, a 1 kΩ resistor and a 100 nF capacitor. With $R$ the resistance and $C$ the capacitance, the cutoff frequency $f_c$ is:
+
+$$f_c = \frac{1}{2\pi RC}$$
+
+That is {{ c.cutoff }} for these parts. The default sweep runs from 100 Hz to 100 kHz, so this cutoff falls inside it.
 
 ::: {.callout .jargon}
 On a low-pass filter, the point where the gain has fallen by 3 dB is called the **cutoff**, or the −3 dB

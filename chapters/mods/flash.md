@@ -7,7 +7,7 @@ How the chip is changed is in {{ ref("mods/flash-change", "Change the storage ch
 
 ### What the chip holds
 
-The instrument keeps its files on a **NOR flash** chip of 16 MiB. A MiB is 1024 × 1024 bytes. NOR flash is a memory
+The instrument keeps its files on a **NOR flash** chip of 16 MiB. A MiB is $1024 \times 1024$ bytes. NOR flash is a memory
 that keeps what is written in it when the power is off. It is written and erased in blocks, and the erase block here
 is a **sector** of 4 KiB. The instrument reaches the chip over a **SPI** bus, a serial link of a few wires that the
 firmware uses for this chip (`wiki:Mod-Larger-NOR-Flash`; `src/storage/nor_probe.cpp`).

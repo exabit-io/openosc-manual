@@ -102,7 +102,7 @@ CARDS = {
                                                                         S("src/acquisition/capture.cpp", 228, "GPIOD bits 0-7 are CH1, 8-15 CH2")]),
               ("*TIM1* clocks · {PE9}, {PA10} · one clock for\neach converter", [S("src/acquisition/adc_clock.cpp", 44, ("GPIOE,GPIO_PIN_9", "GPIOA,GPIO_PIN_10")),
                                                                               S("src/acquisition/adc_clock.cpp", 23, "Both ADC clocks (CH1 and CH3)")]),
-              ("sample clock per channel: core clock ÷ 2, ÷ 2\nor ÷ 4 = 100, 140 or 90 million a second", [S("include/openosc/settings/run_mode.hpp", 27, "200000000, 80, 2, 5"),
+              ("sample clock per channel: core clock divided by\n2, 2 or 4: 100, 140 or 90 million a second", [S("include/openosc/settings/run_mode.hpp", 27, "200000000, 80, 2, 5"),
                                                                                                     S("include/openosc/settings/run_mode.hpp", 12, "MXT2088")])]),
     "dmm": dict(
         kind="part", title=["meter chip"], sub=["the source's DMM controller, DTM0660"],
@@ -140,7 +140,7 @@ CARDS = {
         kind="function", title=["backlight"], sub=[],
         rows=[("*TIM15* channel 1N · {PA1} · 1 kHz", [S("src/platform/power.cpp", 23, "GPIO_PIN_1"), S("src/platform/power.cpp", 28, "PA1 AF4"),
                                                       S("src/platform/power.cpp", 14, "1 kHz")]),
-              ("brightness = how long each period is high:\nthe setting in percent × 10, out of 1000", [S("src/platform/power.cpp", 11, "percent > 100 ? 100 : percent) * 10")])]),
+              ("brightness = how long each period is high:\nthe setting in percent times 10, out of 1000", [S("src/platform/power.cpp", 11, "percent > 100 ? 100 : percent) * 10")])]),
     "keys": dict(
         kind="function", title=["keys"], sub=[],
         rows=[("*12 inputs* · pull-up · a pressed key reads low\n{PA0}, {PA2}, {PB2}, {PB3},\n{PB4}, {PB6}, {PB7}, {PB14},\n{PC1}, {PC2}, {PC3}, {PC5}",
@@ -177,7 +177,7 @@ CARDS = {
                                                                                                         S("src/storage/spi_bus.cpp", 35, "SPI_PHASE_2EDGE")]),
               ("chip select {PE4}, set by the firmware itself", [S("src/storage/spi_bus.cpp", 26, ("GPIOE", "GPIO_PIN_4")),
                                                                 S("src/storage/spi_bus.cpp", 36, "SPI_NSS_SOFT")]),
-              ("clock: 64 MHz ÷ 8 (÷ 16 in Recovery)", [S("src/storage/spi_bus.cpp", 15, "Fixed64 MHz"), S("src/storage/spi_bus.cpp", 38, "PRESCALER_8"),
+              ("clock: 64 MHz divided by 8 (by 16 in Recovery)", [S("src/storage/spi_bus.cpp", 15, "Fixed64 MHz"), S("src/storage/spi_bus.cpp", 38, "PRESCALER_8"),
                                                        S("src/storage/spi_bus.cpp", 40, "PRESCALER_16")])]),
     "processor": dict(
         kind="processor", title=["processor", "(STM32H7B0, as the", "firmware is built)"], sub=[],
