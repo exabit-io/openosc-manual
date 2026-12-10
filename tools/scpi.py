@@ -778,7 +778,7 @@ def read_docs(source, wiki):
                 continue
             cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
             if header is None:
-                header = [c.lower() for c in cells]
+                header, heads = [c.lower() for c in cells], cells
                 continue
             if set("".join(cells)) <= set("-: "):
                 continue
@@ -788,8 +788,10 @@ def read_docs(source, wiki):
                 continue
             if header[1] in DESCRIPTION_HEADS:
                 words = cells[1]
-            else:   # a table of settings: its other columns are the description, each under its own heading
-                words = "; ".join(f"{head.capitalize()}: {value}" for head, value in zip(header[1:], cells[1:]) if value)
+            else:   # a table of settings: its other columns are the description, each cell under its own heading. The
+                # cells are kept apart: each is quoted on its own, with the table's heading before it and outside the quotation
+                # marks, so that no quotation holds a word the page does not have there.
+                words = tuple((head, value) for head, value in zip(heads[1:], cells[1:]) if value)
             for form, query, setting, span in doc_forms(cells[0]):
                 found.setdefault(form, []).append(dict(doc=doc, line=number, words=words, query=query, set=setting, cell=cells[0], span=span))
     return found
@@ -1001,7 +1003,8 @@ def words_of(row):
             says = " The page lists it as a set: the page says otherwise."
         elif row["kind"] == "set" and any(d["query"] and not d["set"] for d in docs) and not any(d["set"] for d in docs):
             says = " The page lists it as a query: the page says otherwise."
-        out.append(f"“{quote(words)}” ({place}, for {spans}).{says}")
+        said = "; ".join(f"{head} “{quote(value)}”" for head, value in words) if isinstance(words, tuple) else f"“{quote(words)}”"
+        out.append(f"{said} ({place}, for {spans}).{says}")
     return " ".join(out)
 
 
