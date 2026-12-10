@@ -10,7 +10,9 @@ Four numbers describe a pulse train:
 
 - **Width:** the time the pulse stays high.
 - **Period:** the time from the start of one pulse to the start of the next.
-- **Duty:** the width as a share of the period, which is width ÷ period.
+- **Duty:** the width as a share of the period, which is:
+
+  $$\frac{\text{width}}{\text{period}}$$
 - **Rise and fall:** the time an edge takes to climb from a tenth of the height to nine tenths, and to fall back the same way.
 
 ### A pulse train, worked out
