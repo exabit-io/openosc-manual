@@ -56,7 +56,10 @@ by itself show conduction. We have not established the states this diode can be 
 ### The checks
 
 - **The good instrument.** Read the same two ends, with the same two readings to ground, on the good instrument, set up the same way, one
-  instrument after the other, with the first one's leads off and the cell out between. If its figure matches yours, with each board settled, the set-up agrees. A
+  instrument after the other, with the first one's leads off and the cell out between. The good instrument is the meter that read the unit,
+  and it cannot read its own open board: read the good instrument's board with the unit's own meter, once the unit's back is on again and
+  its meter is known to work ({{ ref("faults/meter", "The multimeter") }}), or with a third meter. If you have neither, this check is not
+  available; the other two are. If the good instrument's figure matches the unit's, with each board settled, the set-up agrees. A
   difference is a reason to read again, set up the same way, before the diode is suspected.
 - **The order.** Read the two ends again, the end with the printed lines first this time, with the set-up unchanged, and take the same
   difference: the end nearer the oscilloscope sockets less the end with the printed lines. It should come out the same. If it does not, the board may have changed between the readings, so read
