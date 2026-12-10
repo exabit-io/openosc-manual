@@ -573,7 +573,27 @@ def firmware(v, entry):
     return out
 
 
-KINDS = {"firmware": firmware, "ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
+
+def meter_step(v, entry):
+    """between/meter: the step of the meter's last digit on each DC range, two ways: the range's full scale over the
+    meter's counts, and one unit of the last decimal the firmware gives that range (ranges.cpp). Where the two differ, the
+    display's decimals rule: the 1000 V range shows fewer digits than the counts would allow."""
+    out, counts = {"counts": f"{entry['counts']:g}"}, entry["counts"]
+    for k in range(1, 5):
+        full, decimals = entry[f"range_{k}"], int(entry[f"decimals_{k}"])
+        by_counts, by_digit = full / counts, 10.0 ** -decimals
+        out.update({f"range_{k}": eng(full, "V"), f"step_counts_{k}": eng(by_counts, "V"), f"step_digit_{k}": eng(by_digit, "V"),
+                    f"decimals_{k}": f"{decimals}", f"agree_{k}": "yes" if abs(by_counts - by_digit) <= 1e-9 * full else "no"})
+    return out
+
+
+def duty(v, entry):
+    """A PWM's duty from the firmware's compare value and its top: the counter runs 0 to top, top + 1 counts a period,
+    and the output is high for compare of them (between/pulses: the front end's offsets, the ZT-703S's reference)."""
+    period = entry["top"] + 1
+    return {"duty": percent(entry["compare"] / period), "counts": f"{period:g}", "compare": f"{entry['compare']:g}"}
+
+KINDS = {"firmware": firmware, "meter_step": meter_step, "duty": duty, "ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,
