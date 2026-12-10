@@ -8,7 +8,7 @@ A wire heats as the square of the current through it and its resistance (physics
 
 ### What it looks like
 
-A fuse is a small cylinder with a metal cap at each end. A common size is 5 mm across and 20 mm long, written 5 × 20 mm. The maker's sheet for the BFC series gives its body as {{ ds.body }} ({{ ds.body_condition }}, page {{ ds.body_page }}). Its marking scheme has {{ ds.mark_speed }} for the speed, {{ ds.mark_current }} for the rated current and {{ ds.mark_voltage }} for the rated voltage ({{ ds.mark_speed_condition }}, page {{ ds.mark_speed_page }}).
+A fuse is a small cylinder with a metal cap at each end. A common size is 5 mm across and 20 mm long, written 5 × 20 mm. The body is glass or ceramic. The maker's sheet for the BFC series gives its body as {{ ds.body }} ({{ ds.body_condition }}, page {{ ds.body_page }}). Its marking scheme has {{ ds.mark_speed }} for the speed, {{ ds.mark_current }} for the rated current and {{ ds.mark_voltage }} for the rated voltage ({{ ds.mark_speed_condition }}, page {{ ds.mark_speed_page }}).
 
 {% if board.inside is defined %}
 {% set f = board.inside.fuses %}
@@ -22,6 +22,8 @@ We have not examined the fuses of the ZT-703S, and no source gives their ratings
 ### Its symbol
 
 {{ figure("fuse-pair", "A cylindrical fuse, drawn, beside its symbol. The current and the voltage are printed on its body.") }}
+
+In a circuit drawing a fuse is a narrow rectangle with the line running through it, and one lead from each end to the circuit.
 
 ### How it is specified, and what may replace it
 
@@ -47,7 +49,7 @@ We have not tried what the current function shows with a blown fuse in a jack. D
 ### Where it sits in the instrument
 
 {% if board.inside is defined %}
-Both fuses are in clips on the battery side of the board. The fuse traced to the 10A jack lies along the bottom edge; the one traced to the mA jack stands along the right edge. Which jack each serves was traced on photographs, not tested with a meter: see {{ ref("inside/traced", "What can be followed on the photographs") }}. To change one, see {{ ref("opening/fuse", "Replace a fuse") }}.
+Both fuses are in clips on the battery side of the board. {% if board.inside.measured.a_tab_to_fuse_clip is sameas true and board.inside.measured.ma_tab_to_fuse_clip is sameas true %}The 10A jack's fuse lies along the bottom edge, and the mA jack's stands along the right edge. Which jack each fuse serves we read on the board ({{ board.inside.measured.current_paths_how }}): each jack's tab is joined to a clip of its fuse. The readings are in {{ ref("faults/board-path", "The current path at the jack end") }}.{% else %}The fuse traced to the 10A jack lies along the bottom edge; the one traced to the mA jack stands along the right edge. As far as the photographs show, each lies in the current path of its jack. Which jack each serves was traced on photographs, not tested with a meter: see {{ ref("inside/traced", "What can be followed on the photographs") }}.{% endif %} To change one, see {{ ref("opening/fuse", "Replace a fuse") }}.
 {% else %}
 We do not know where the ZT-703S fuses are. Find them on your own instrument, as {{ ref("safety/current-jacks", "If a fuse has blown") }} says, and choose a replacement by the five ratings above.
 {% endif %}
