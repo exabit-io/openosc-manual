@@ -787,6 +787,7 @@ def module_steps(v, entry):
     return {"points": f"{count}", "divisor": f"{divisor}", "step": eng(step, "s", 3), "fit": eng(fit, "s", 3),
             "actual": eng(float(Fraction(clock, count * divisor)), "Hz", 6), "period": eng(1 / hz, "s", 3),
             "hz": eng(hz, "Hz", 3), "share": percent(math.sin(2 * math.pi / count) / 2),
+            "pixel": eng(fit * entry["columns"] / entry["plot"], "s", 2),
             "period_fit": eng(min(base for base in _firmware_time_bases() if base >= (1 / hz) / 10 * (1 - 1e-9)), "s", 3)}
 
 
@@ -840,6 +841,7 @@ def dac_points(v, entry):
             "step": eng(step, "s", 3), "fit": eng(fit, "s", 3), "ceiling": eng(clock / minimum, "S/s", 3),
             "minimum": f"{minimum}", "period": eng(1 / hz, "s", 3),
             "hz": eng(hz, "Hz", 3), "share": percent(math.sin(2 * math.pi / selected) / 2),
+            "pixel": eng(fit * entry["columns"] / entry["plot"], "s", 2),
             "period_fit": eng(min(base for base in _firmware_time_bases() if base >= (1 / hz) / 10 * (1 - 1e-9)), "s", 3)}
 
 KINDS = {"module_steps": module_steps, "dac_points": dac_points, "sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
