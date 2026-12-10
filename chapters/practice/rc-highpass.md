@@ -47,7 +47,7 @@ filter holds the signal back. Above it, the signal passes.
    {% if board.id == "zt703s" %}The ZT-703S makes its wave from a level profile, and the manufacturer gives no
    voltage for it. Use Dedicated, not Low, which gives less swing. See
    {{ ref("generator/level-dac", "Output level") }}. On the ZT-703S we have no voltage to compare channel 1 with, so keep what it shows here for step 4.
-   {% else %}The ZT-706S amplitude is set in volts, and it is nominal. If channel 2 stays small, set it higher. Channel 1 should be close to the amplitude you set, {{ board.observed.generator_sine.setting }}, within a tenth of it.
+   {% else %}The ZT-706S amplitude is set in volts, and it is nominal. If channel 2 stays small, set it higher. One ZT-706S set to {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} on another instrument; the amplitude on the screen is the module's nominal figure ({{ ref("generator/level-module", "Output level") }}), so use channel 1's own reading below.
    See {{ ref("generator/level-module", "Output level") }}.
    {% endif %}
 4. Compare the two traces. At {{ c.tenth }}, channel 2 is about {{ c.share_tenth }} as high as channel 1.

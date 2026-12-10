@@ -63,7 +63,7 @@ The generator's level depends on its setting, so look at it first.
    {{ ref("generator/level-dac", "Output level") }}, and look at the wave on the screen.
 {% endif %}
 5. Count the divisions the square is tall on channel 1, as in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
-   Multiply that count by the volts per division you set. The result is the level this circuit receives.{% if board.id == "zt706s" %} It should be close to the amplitude you set, {{ board.observed.generator_sine.setting }}, within a tenth of it.{% endif %}
+   Multiply that count by the volts per division you set. The result is the level this circuit receives.{% if board.id == "zt706s" %} One ZT-706S set to {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} on another instrument; the amplitude on the screen is the module's nominal figure ({{ ref("generator/level-module", "Output level") }}), so use channel 1's own reading below.{% endif %}
 
 ### Watch the capacitor charge
 
