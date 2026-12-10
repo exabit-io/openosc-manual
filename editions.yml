@@ -14,6 +14,8 @@
   changes:
     - "This edition is 0.23.20-5 with one correction and one record. Edition 0.23.20-5 reached the web edition on 10 December 2026, but its PDF files were never released: the release check stopped, because seven screen pictures for each instrument had not been recorded as looked at. They have been looked at and are recorded now."
     - "Corrected: two sections of Electronics from the beginning, The fuse and Charge and current, said that which jack each fuse serves was traced on photographs and not tested with a meter. It was read on the board with a second meter on ohms, as 0.23.20-4 and Replace a fuse already said. Both sections now say so, from the same record."
+    - "Corrected: Put the board back said of the flat slotted part that its place in the instrument is not known. Before you open it already said what it is: the insert of the opening for the USB socket and the generator terminals. Put the board back now says the same."
+    - "Corrected: How the parts work together called the three joints at the foot of the block diagram dashed lines. They are drawn as measured, with their readings beside them; only the bare wire, traced and not read, is dashed."
     - "New for a reader of the files of 0.23.20-4, in short: the part Electronics from the beginning, ten chapters with questions and answers; the practice circuits read again, thirteen of them with the trace to expect; a new section on the voltage across one part with the cell in; the control word bit by bit; two new drawings; and the corrections to the PDFs' caution box and numbered lists. The full list stands under 0.23.20-5."
 - version: 0.23.20-5
   date: 2026-12-10
