@@ -1,9 +1,9 @@
-{#! sources: board:inside, src:include/openosc/board/capabilities.hpp, src:src/ui/settings/information.cpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices; board:inside (connectors; parts: leads as the form, does and does_from; editor-3's bill-of-materials rows of job 8) !#}
+{#! sources: board:inside, src:include/openosc/board/capabilities.hpp, src:src/ui/settings/information.cpp, openosc/boards/zt706s.json, platformio.ini, wiki:Mod-FPGA-and-Fast-ADC, wiki:Mod-Larger-NOR-Flash, wiki:Supported-Devices; board:inside (connectors; parts: leads as the form, does and does_from; editor-3's bill-of-materials rows of job 8; the two fuses: maker and series, from the print on their caps and the maker's data sheet, inside.fuses) !#}
 These are the parts whose markings we read on our photographs of {{ board.inside.seen }}. That is one instrument: other units may differ. The board carries {{ board.inside.board.printed }} and is marked {{ board.inside.board.revision }}.
 
 Left, right, above and below are as you see the battery side with the back cover off, the oscilloscope sockets at the top and the meter jacks at the bottom; for the display side, as you see it from the front with the sockets at the top.
 
-Each row gives the marking as it is printed. What a part is, is given only where the firmware's source, the wiki, or the part's shape together with its marking says so; otherwise the table reads "not established".
+Each row gives the marking as it is printed. What a part is, is given only where the firmware's source, the wiki, the part's shape together with its marking, or a series' name printed on the part together with the maker's data sheet for that series says so; otherwise the table reads "not established".
 
 | Marking as printed | Form and leads | Side | Where | Count | What it is |
 | --- | --- | --- | --- | --- | --- |
