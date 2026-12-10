@@ -38,7 +38,9 @@ words for who answers), the names of the function and the anchor line that serve
 `for` or an `if` pattern; the class of their commands, query or set, is read from the code there, not typed), DOCS and
 DESCRIPTION_HEADS (which pages are quoted and which of their table headings mean a description), and the fixed sentences the
 tool prints (the form of a block reply, the board sentence and the plain phrase for what `Levels` and `Amplitude` stand for,
-whose words "DAC" and "module" are the tool's names for the two generator drivers, the note on the order of dispatch).
+whose words "DAC" and "module" are the tool's names for the two generator drivers, the note on the order of dispatch), and
+ESCAPE_NOTES (a source comment line with a C escape is described in the manual's words, not quoted with the escape taken
+out; one such line exists, the layout of a waveform block, and any other stops the build until it is described).
 The names in the "In the source"
 column are the firmware's own function names, given as a reference for a reader of the source.
 
@@ -57,6 +59,15 @@ RECORD = REPO / "openosc.scpi.json"
 BOARDS = ("zt703s", "zt706s")
 LABELS = {"zt703s": "ZT-703S", "zt706s": "ZT-706S"}
 QUOTE_WORDS = 25
+# A source comment line that holds a C escape (`\n`) is never quoted: a quotation in quotation marks has the source's own
+# characters, and a quote with the escape taken out is not that. The lines around it are quoted as they stand, and a line
+# with an escape is described in the manual's own words instead, from this table (the line as the source has it, and what it
+# lays out). A comment line with an escape that is not here stops the build: describe it here, or quote around it.
+ESCAPE_NOTES = {
+    'One block: "seq,channels\\n", "CHANn,<exact preamble>\\n" per displayed channel, then their points.':
+        "a header line with the sequence number and the channel count, then one line for each displayed channel with its "
+        "preamble, then their points",
+}
 
 # ---- the order of the chain: what engine.cpp's dispatch says, re-read on every build -----------------------------------
 
@@ -199,15 +210,16 @@ def classify(condition, after, at=0):
 
 
 def quote(text):
-    """At most about 25 words of a quotation, cut at a sentence or a clause, with an ellipsis where it is cut."""
+    """At most about 25 words of a quotation, cut at a sentence or a clause, with an ellipsis where it is cut. The words are the
+    source's. What is done to them, and all that is done: the markup of a wiki link or of bold type is dropped (`[[Recovery]]`
+    is `Recovery`, a link keeps its text), and a double quotation mark inside the quotation becomes a single one, because
+    a quotation mark inside a quotation mark is not readable. Nothing else is changed: a C escape is never removed or turned
+    into a space (a comment line that has one is not given to this function: see `sayings` and ESCAPE_NOTES). Where a quotation
+    is cut, its line breaks and runs of spaces become single spaces."""
     text = re.sub(r"\[\[([^\]|]+)(?:\|[^\]]+)?\]\]", r"\1", text)
     text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
     text = text.replace("**", "").replace("\\|", "|").strip()
-    # A source comment carries C escapes and its own quotation marks: a quotation reads better with the escapes as spaces and
-    # the nested double quotes as single ones. The words stay as they are. A code span (a reply or a name) is left whole.
-    text = re.sub(r"\\[nt](?=[\"'])", "", text)
-    text = re.sub(r"\\[nt]", " ", text)
-    pieces = text.split("`")
+    pieces = text.split("`")   # a code span (a reply or a name) is left whole
     for index in range(0, len(pieces), 2):
         pieces[index] = pieces[index].replace('"', "'")
     text = "`".join(pieces)
@@ -241,6 +253,23 @@ def comment_block(lines, number):
         words.append(lines[number - 1].strip().lstrip("/ ").strip())
         number += 1
     return " ".join(words)
+
+
+def comment_pieces(lines, number):
+    """The lines of the comment that `branch_comment` read at `number`, one by one: [(text, line number)]. A comment at the
+    end of a code line first, then the `//` lines under it; or the `//` lines themselves."""
+    pieces = []
+    if lines[number - 1].strip().startswith("//"):
+        here = number
+    else:
+        found = comment_part(lines[number - 1])
+        if found:
+            pieces.append((found, number))
+        here = number + 1
+    while here <= len(lines) and lines[here - 1].strip().startswith("//"):
+        pieces.append((lines[here - 1].strip().lstrip("/ ").strip(), here))
+        here += 1
+    return pieces
 
 
 def branch_comment(source, name, start, end):
@@ -871,6 +900,35 @@ def cell(text):
     return "".join(pieces)
 
 
+def sayings(row, text, where):
+    """The sentences that give a source comment: "The source says: “…” (`file:line`)", the comment as it stands. A comment that
+    has a C escape in one of its lines is read line by line (`comment_pieces`): the lines without one are quoted, each run of
+    them with the line it starts at, and a line with one is described from ESCAPE_NOTES, with its own line."""
+    if not re.search(r"\\[nt]", text):
+        return [f"The source says: “{quote(text)}” (`{where}`)"]
+    source = row["_source"]
+    base, number = where.rsplit(":", 1)
+    place = row["file"] if Path(row["file"]).name == base else next(
+        str(path.relative_to(source.firmware)) for path in sorted((source.firmware / "include/openosc/scpi").glob(base)))
+    pieces = comment_pieces(source.lines(place), int(number))
+    if " ".join(t for t, _ in pieces).strip() != text.strip():
+        raise SystemExit(f"scpi: {where} has a C escape in a comment this tool cannot read line by line; describe it in ESCAPE_NOTES")
+    out, run = [], []
+    for words, line in pieces + [(None, None)]:
+        if words is not None and not re.search(r"\\[nt]", words):
+            run.append((words, line))
+            continue
+        if run:
+            out.append(f"The source says: “{quote(' '.join(t for t, _ in run))}” (`{base}:{run[0][1]}`)")
+            run = []
+        if words is not None:
+            if words not in ESCAPE_NOTES:
+                raise SystemExit(f"scpi: the comment at {base}:{line} has a C escape and no description in ESCAPE_NOTES "
+                                 f"(tools/scpi.py): {words!r}. Describe it there; it is not quoted with the escape taken out.")
+            out.append(f"The comment at `{base}:{line}` lays the data out as {ESCAPE_NOTES[words]}")
+    return out
+
+
 def what(row, board):
     """The 'In the source' cell: query or set, what it reaches, whether the reply is a block, the firmware's own words."""
     parts = []
@@ -901,7 +959,7 @@ def what(row, board):
                      f"(`{row['block'][0]}:{row['block'][1]}`)")
     said = [(row["comment"], row["comment_line"])] if row["comment"] else row.get("named", [])
     for text, where in said:
-        parts.append(f"The source says: “{quote(text)}” (`{where}`)")
+        parts.extend(sayings(row, text, where))
     if row.get("refusals"):
         message = error_message(row["_source"], -241) if row.get("_source") else None
         for file, number, condition in row["refusals"]:
