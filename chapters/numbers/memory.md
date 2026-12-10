@@ -43,19 +43,18 @@ use the timing parts of the one-shot, or its LED.
    ground row.
 7. Check every wire against these steps, then switch on.
 
-Read the supply first: select DC volts, and check the three things in
-{{ ref("dmm-first/battery", "Measure a battery") }} with the black lead on the ground row and the red on the supply row. Then:
-
-8. Set channel 1 to DC coupling, at a volts per division that holds the battery's voltage on the screen (the zero can move
+8. Read the supply first: select DC volts, and check the three things in
+   {{ ref("dmm-first/battery", "Measure a battery") }} with the black lead on the ground row and the red on the supply row.
+9. Set channel 1 to DC coupling, at a volts per division that holds the battery's voltage on the screen (the zero can move
    down, as {{ ref("scope-controls/vertical", "Vertical") }} explains), and the time per division to one second, as
    {{ ref("scope-controls/horizontal", "Horizontal") }} shows.
-9. Press the set button and hold it. The output goes high. Let it go: the output stays high. Read it on the meter, as
+10. Press the set button and hold it. The output goes high. Let it go: the output stays high. Read it on the meter, as
    {{ ref("dmm-functions/dc-voltage", "DC voltage") }} shows, and on channel 1, with
    {{ ref("scope-measure/readouts", "Automatic measurements") }}.
-10. Press the reset button and let it go. The output goes low, and stays low.
-11. Press both buttons at once. The output goes low. Let go of the set button first, then the reset button: the output stays
+11. Press the reset button and let it go. The output goes low, and stays low.
+12. Press both buttons at once. The output goes low. Let go of the set button first, then the reset button: the output stays
    low through both. If you let go of the reset first, the set button is still pressed, and the output goes high.
-12. Repeat steps 9 and 10 a few times, pressing the buttons slowly, and read the output each time.
+13. Repeat the set and the reset a few times, pressing the buttons slowly, and read the output each time.
 
 A push button bounces, as {{ ref("practice/bounce", "A push button and its bounce") }} shows. This section does not measure
 the bounce of these buttons.
