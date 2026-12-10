@@ -11,7 +11,7 @@ Put the cell in last and leave the back off. If the supply hole is live with the
 - {{ says("Companion pins or clock unavailable") }}: the instrument could not take its two leads. In its source this has five causes: something already owns the link; a debugger has switched on the processor's debug; the clock line is held high, which a wired programmer still attached may do; the link's timers have no clock that makes its speed; or its interrupts cannot be attached.
 - The foot notice {{ says("Disconnect SWD debugger before enabling") }} shows while the link is not On and has nothing else to report. It does not mean a debugger is attached.
 
-If the module, the board or the cell smells hot or feels hot, hold the red key until the instrument is off and take the cell out. A cell that is hot now has to cool before you touch it: {{ ref("opening/cell-damaged", "A damaged cell") }}.
+If the module, the board or the cell smells hot or feels hot, hold the red key until the instrument is off. If the cell itself is hot, or anything smokes, do not reach in for it: go to {{ ref("opening/cell-hot", "A cell that is hot, smoking or hissing") }}. Otherwise, with the instrument off, take the cell out.
 
 ### Check that it still measures as before
 

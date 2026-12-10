@@ -577,9 +577,13 @@ parts:
             title: Choose a cell, and check the charger
             brief: "A replacement by its specification (R30c): the kind, the charge voltage, the size and the button, protection, capacity, the seller. The charger part as marked (4086B) and what the wiki says of its two versions. How the reader measures what their own charger charges to, with a second meter, and what follows from each answer."
             sources: [board:inside, wiki:Mod-Battery-Charger, src:include/openosc/power/battery.hpp, "zoyi:battery storage and replacement (ZT-706S manual, PDF p34)"]
+          - id: cell-hot
+            title: A cell that is hot, smoking or hissing
+            brief: "The one case in which the case is not opened at once. Only hot: the cable out, outdoors if one can, away from its fumes, never used or charged again. Smoke, hissing or venting: the fire services' rule as theirs (get out, call, even if the smoke stops), then ours for this instrument (one cell in a closed case, no water, let it vent, the door shut). When it may be touched again: our test, said to be ours."
+            sources: [board:inside, "web:NT Police, Fire and Emergency Services, What should I do if my device or battery is smoking or on fire?", "web:Scottish Fire and Rescue Service, Lithium-ion batteries", "zoyi:battery storage and replacement (ZT-706S manual, PDF p34)"]
           - id: cell-damaged
             title: A damaged cell
-            brief: "A swollen, leaking, rusty or overheated cell is taken out by the reader (R30b). The one wait: a cell that is hot now. What to have ready, how it comes out, cleaning up a leak, where it is kept and where it goes, and what to check before the new cell is charged."
+            brief: "A swollen, leaking, rusty or overheated cell is taken out by the reader (R30b). A cell that is hot, smoking or hissing now goes first to the section before. What to have ready, how it comes out, cleaning up a leak, where it is kept and where it goes, and what to check before the new cell is charged."
             sources: [board:inside, "web:US EPA, Used Lithium-Ion Batteries", "web:US EPA, Tip Sheet on damaged and defective batteries (EPA 530-F-26-004)", "zoyi:battery storage and replacement (ZT-706S manual, PDF p34)"]
           - id: fuse
             title: Replace a fuse

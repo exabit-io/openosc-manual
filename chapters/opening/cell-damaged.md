@@ -1,21 +1,13 @@
 {#! sources: web:US EPA, "Used Lithium-Ion Batteries", https://www.epa.gov/recycle/used-lithium-ion-batteries; web:US EPA, "Tip Sheet: End-of-Life Household Small Format Damaged and Defective Batteries" (EPA 530-F-26-004, June 2026), https://www.epa.gov/system/files/documents/2026-05/collecting_household_small_format_damaged_and_defective_batteries.pdf (the signs of damage, gloves, tape over the terminals, one battery to a bag, sand or cat litter in a plastic container, the household hazardous waste site, no air transport); zoyi:battery storage and replacement (ZT-706S manual, page 30, PDF p34); board:inside (case.lever_tool); general practice for handling a damaged lithium cell !#}
 {#! open: A damaged cell: we have not had a damaged cell in this instrument. The steps are the ordinary change of the cell, with the care that the US EPA's two sheets ask for and general practice. Rules for waste differ between countries and towns; the text names the kinds of place and tells the reader to ask. !#}
+If it is hot, smoking or hissing now, read {{ ref("opening/cell-hot", "A cell that is hot, smoking or hissing") }} first.
+
 A cell is damaged if it is swollen, leaks, shows rust or a crust at its ends, smells, or gets hot when nothing is asking
 much of it. A damaged cell is not charged again and not used again, because it can vent or catch fire when it is
 charged. It comes out, a new one goes in, and the old one goes to a place that takes damaged lithium batteries. The manufacturer's manual says it in one sentence: such a battery
 should be removed at once and disposed of (page 30).
 
 The job is the ordinary change of the cell in {{ ref("opening/cell", "Replace the cell") }}, with the differences below.
-
-### If it is hot, smoking or hissing, wait first
-
-This is the one case in which you do not open the case at once.
-
-1. Take out the USB cable.
-2. Carry the instrument outdoors, to a place where nothing can burn: stone, concrete or bare ground, away from
-   buildings and cars. If it is too hot to hold, carry it on a shovel or a metal tray.
-3. Keep away from it and from its smoke, which is poisonous. If it burns, call the fire service.
-4. Leave it until it is cold to the touch and stays cold. Then go on below.
 
 ### What to have ready
 

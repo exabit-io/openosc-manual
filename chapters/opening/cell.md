@@ -46,7 +46,8 @@ In this picture, mark 1 is the coil spring at the end of the holder nearest the 
 3. Take off the test leads, the probes and the generator's leads.
 4. Open the back as in {{ ref("opening/back", "Open the back, and close it again") }}.
 5. Look at the cell before you touch it. If it is swollen, leaking, rusty or hot, go on in
-   {{ ref("opening/cell-damaged", "A damaged cell") }}. If it is hot now, that page says to wait first.
+   {{ ref("opening/cell-damaged", "A damaged cell") }}. If it is hot now, read
+   {{ ref("opening/cell-hot", "A cell that is hot, smoking or hissing") }} first.
 6. Read the print on the sleeve, and see which end lies against the spring.
 7. Push the cell a little toward the spring with a thumb. Slide {{ board.inside.case.lever_tool }} under the plus end and
    lift that end out of the holder. Then take the cell out with your fingers.
