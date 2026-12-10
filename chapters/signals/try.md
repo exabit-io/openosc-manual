@@ -16,5 +16,6 @@ Work these out first, then try them on the instrument. The answers are in
 
 4. Show the 1 kHz reference, count the divisions across one wave, and work out its frequency from the time per
    division. Compare it with the frequency readout. ({{ ref("signals/signal", "A voltage that changes, and its picture") }})
-5. Touch the probe's tip to its own ground clip at the smallest volts per division, then hold the tip in your fingers.
+5. With the USB cable out and nothing else connected, touch the probe's tip to its own ground clip at the smallest volts
+   per division. Then take the clip off, leave it touching nothing, and hold the tip in your fingers.
    Which trace is larger, and why? ({{ ref("signals/noise", "Noise") }})
