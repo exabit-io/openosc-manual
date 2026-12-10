@@ -390,6 +390,9 @@ datasheets:
       formula_r2:    {text: "R2 = R1 × (V_OUT / V_REF − 1)", page: 28, condition: "equation 6, the same section: the feedback resistor R2 from R1 and the wanted output"}
       r1_advice:     {text: "R1 from 240 Ω to 1.5 kΩ; 1 kΩ suggested, 1% resistors", page: 28, condition: "the sheet's advice for R1 in Section 9.2.2.2.1"}
       frequency:     {text: "150 kHz typical; 127 kHz to 173 kHz at 25 °C; 110 kHz to 173 kHz from −40 °C to 125 °C", page: 7, condition: "oscillator frequency, Section 7.9; the frequency is reduced when the second-stage current limit is active (footnote 3)"}
+      frequency_typ: {text: "150 kHz", page: 7, condition: "typical oscillator frequency, Section 7.9, at 25 °C"}
+      frequency_25c: {text: "127 kHz to 173 kHz", page: 7, condition: "oscillator frequency at 25 °C, Section 7.9"}
+      frequency_range: {text: "110 kHz to 173 kHz", page: 7, condition: "oscillator frequency from −40 °C to 125 °C, Section 7.9"}
       current_limit: {text: "4.5 A typical; 3.6 A to 6.9 A at 25 °C; 3.4 A to 7.5 A from −40 °C to 125 °C", page: 7, condition: "peak switch current limit, Section 7.9; no output diode, inductor or capacitor, and the feedback pin held at 0 V (footnotes 4 and 5)"}
       protection:    {text: "a two-stage, frequency-reducing current limit and an overtemperature shutdown", page: 3, condition: "self-protection features, the features text"}
       least_load:    {text: "none named", page: 21, condition: "the sheet names no minimum load the regulator needs; a light load runs it discontinuous, which the sheet calls acceptable"}
