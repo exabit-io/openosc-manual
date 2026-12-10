@@ -9,6 +9,25 @@
 # `date` is empty until the edition is published: the tag v<version> publishes it (DESIGN.md, "Publishing an
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
+- version: 0.23.20-7
+  date: 2026-12-10
+  changes:
+    - "Every formula is now set as mathematics, in the web edition and in both PDFs: a fraction is a fraction and a subscript is a subscript. No formula is written with a division sign any more, in either part of the manual."
+    - "New chapters in Electronics from the beginning, each with things to try and their answers: Numbers (levels, counting in two digits, logic, holding a bit, serial and parallel data, a program as numbers, memory that keeps its content, and what happens when a board starts); Between voltages and numbers (sampling, converting a voltage to a number and back, the meter's counts, pulses as a voltage, and what steps and rates do to a reading); Building for real (joining with solder, and what to do when a circuit you built does not work)."
+    - "The supply of the practice circuits: \"the 9 V battery\" now means six AA or AAA cells in series in plain holders, or a 9 V block. Power for a circuit says how each is joined to the breadboard and what each can put into a short, from one maker's handbook, as upper bounds. The steps say connect and disconnect the battery."
+    - "The exercise with two sources is rebuilt. It now uses the battery and the small board's 5V pin, with the meter alone, and each source is taken out by moving its resistor to ground. It no longer puts a battery's circuit on the generator."
+    - "The generator's output: the practice sections now quote the manufacturer's sentence that no outside voltage may be put on it, and the generator's signal lead goes on last and comes off first. The amplifier and the op-amp sections give the currents their own circuits would otherwise push through the output, worked from the parts."
+    - "New for the ZT-706S: A cell that is hot, smoking or hissing is a section of its own, rewritten. It gives what two fire services say as theirs, and what follows from the instrument's build as ours: no water on the instrument; let the cell vent, outdoors if it can be carried out before it smokes, otherwise behind a shut door."
+    - "New for the ZT-706S: When the board is worth opening, in Before you open it. Work on the board is for an instrument that does not work, or for a change you have decided to make; the sections that work on the open board point to it."
+    - "New, optional: an adjustable step-down converter module built on the LM2596 chip, in two sections written from the chip maker's data sheet (set it and read it; a rail from the module under load). Nobody has run them yet, and both say so."
+    - "New in The instrument and a computer: every remote command in four tables read from the firmware's source, with a section on the programs that use them."
+    - "New in the Wireless Module chapter: three drawings and two soldering steps."
+    - "Two more practice circuits: the I2C bus and the SPI bus from a small computer board. New in Parts: How fast a fuse opens."
+    - "What is on the board (ZT-706S): the parts read on close photographs of the display side, each placed by its neighbours; the generator's two terminals named by their shape; the pad printed NRST placed correctly."
+    - "Corrected after an outside review of 0.23.20-5, each point checked first. Among them: HOLD on a picture that is already held runs the oscilloscope again and releases the picture, so Zoom and Pan and the practice circuits no longer tell you to press it then; a reading of a resistor or a capacitor is compared with the part's tolerance widened by the meter's own accuracy; the charger's 4.25 V line shows only the 4.35 V kind of cell; USB DISK START FAILED no longer sends you to reinstall through the drive that failed; the square wave's duty is set before the circuits that need its edges; the trigger source is set before a runt or pulse trigger."
+    - "The fuse (ZT-706S): What a new fuse has to match now says what the 500 mA choice rests on: the manufacturer asks for the same model and gives no rating, the maker's sheet gives a breaking capacity for AC only, and the case's print and the manufacturer's manual do not agree."
+    - "Is the processor running? gave its last part to a new section, The computer does not see the instrument."
+    - "In the web edition, a photograph with numbered marks takes the whole width of a narrow screen, so the marks do not cover the parts they name."
 - version: 0.23.20-6
   date: 2026-12-10
   changes:
