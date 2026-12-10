@@ -15,6 +15,7 @@ be bought. Nothing else is kept by hand:
 
 The drawings are this project's own. No figure of any book is copied: a book is cited by section and page.
 """
+import itertools
 import math
 from pathlib import Path
 import re
@@ -364,17 +365,20 @@ def amplifier_facts(v):
     # (the transistor off), whichever comes first; the swing is symmetric until then.
     fully_on = (collector - emitter - v["Q1_saturation"]) / (1 + 1 / gain)
     off = v["BT1"] - collector
-    # The band the resistors' 1 % alone gives (the battery's own voltage and the junction's drop add their spread):
-    # each level at its two worst cases.
+    # The band the resistors' 1 % alone gives: each level at its least and its most over all sixteen corners of the four resistors
+    # (each at its low or its high end). The collector's two ends are not the two corners that give the base's: the collector
+    # is lowest with the divider high and R3 high and R4 low, and highest with the opposite, so every corner is tried.
     t = 0.01
+
     def levels(r1, r2, r3, r4):
-        b_ = v["BT1"] * r2 / (r1 + r2); e_ = b_ - 0.65
+        b_ = v["BT1"] * r2 / (r1 + r2); e_ = b_ - BASE_EMITTER
         return b_, e_, v["BT1"] - e_ / r4 * r3
-    lo = levels(v["R1"] * (1 + t), v["R2"] * (1 - t), v["R3"] * (1 + t), v["R4"] * (1 - t))
-    hi = levels(v["R1"] * (1 - t), v["R2"] * (1 + t), v["R3"] * (1 - t), v["R4"] * (1 + t))
+    corners = [levels(*(v[k] * (1 + t * s) for k, s in zip(("R1", "R2", "R3", "R4"), signs)))
+               for signs in itertools.product((-1, 1), repeat=4)]
     band = {}
     for k, name in enumerate(("base", "emitter", "collector")):
-        band[f"{name}_low"], band[f"{name}_high"] = volts(min(lo[k], hi[k]), 2), volts(max(lo[k], hi[k]), 2)
+        band[f"{name}_low"] = volts(min(c[k] for c in corners), 2)
+        band[f"{name}_high"] = volts(max(c[k] for c in corners), 2)
     return {**sine_test(AMPLIFIER_CH1, gain, 2 * min(fully_on, off), (v["R5"] + v["R6"]) / v["R6"]), **band,
             "base": volts(base), "emitter": volts(emitter), "collector": volts(collector),
             "current": eng(current, "A", 2), "gain": f"{v['R3'] / v['R4']:.1f}"}
