@@ -101,6 +101,7 @@ datasheets:
       reset_low: {text: "the output held low and the discharge pin pulled low", page: 3, condition: "RESET (pin 4) low, the pin functions table; the sheet adds that RESET can override TRIG, which can override THRES (page 10)"}
       trig_low:  {text: "the output set high and the discharge pin left open", page: 3, condition: "TRIG (pin 2) below half the voltage on CONT, the pin functions table"}
       thres_high: {text: "the output set low and the discharge pin pulled low", page: 3, condition: "THRES (pin 6) above the voltage on CONT, the pin functions table"}
+      lead_temp_jg: {text: "300 °C", page: 4, condition: "lead temperature 1.6 mm (1/16 inch) from the case for 60 seconds, the JG package only (the ceramic one); the sheet gives no such row for another package; absolute maximum ratings, revised March 2026"}
       monostable_tw: {text: "tw ≅ 1.1 RA C", page: 11, condition: "monostable operation, the output pulse"}
       thres_5v_range: {text: "2.4 V to 4.2 V", page: 5, condition: "the threshold level, a 5 V supply, 25 °C"}
       thres_15v_range: {text: "8.8 V to 11.2 V", page: 5, condition: "the threshold level, a 15 V supply, 25 °C"}
@@ -339,3 +340,13 @@ datasheets:
       unused_inputs: {text: "tied to the supply or to ground, never left floating", page: 9, condition: "what the sheet asks of every unused input (section 8.4, standard CMOS inputs)"}
       pull_r:      {text: "10 kΩ", page: 9, condition: "the pull-up or pull-down resistor the sheet recommends on an input that is not always driven, which it says will typically meet its requirements (section 8.4)"}
       icc_6v:      {text: "20 µA at most", page: 5, condition: "supply current, a 6 V supply, inputs at the supply or at 0 V, −40 °C to 85 °C (2 µA at 25 °C); the sheet gives it at 6 V only"}
+  kester_sn63pb37:
+    document: "Kester, Leaded Solid Solder Wire for High Reliability Soldering, technical data sheet, issue 18 May 2021"
+    url: https://www.kester.com/downloads?Command=Core_Download&EntryId=1143
+    figures:
+      melting: {text: "183 °C (361 °F)", page: 2, condition: "Sn63Pb37, the table of melting points (issue 18 May 2021)"}
+  kester_sac305:
+    document: "Kester, SAC305 Technical Data Sheet, issue 23 June 2023"
+    url: https://www.kester.com/DesktopModules/Bring2mind/DMX/API/Entries/Download?Command=Core_Download&EntryId=61810&language=en-US&PortalId=0&TabId=96
+    figures:
+      melting: {text: "217 to 219 °C (423 to 426 °F)", page: 2, condition: "SAC305, the table of technical data, melting point (issue 23 June 2023)"}
