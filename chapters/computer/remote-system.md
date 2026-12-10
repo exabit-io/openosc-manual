@@ -1,0 +1,16 @@
+{#! sources: src:src/scpi/common.cpp; src:src/scpi/system.cpp; src:src/scpi/settings.cpp; src:src/scpi/upload.cpp; src:src/scpi/menu.cpp (Rows[] and Actions[]); src:src/scpi/engine.cpp (Engine::dispatch); src:src/scpi/header.cpp (how a header is matched); docs/SCPI_DESKTOP.md; wiki:SCPI-Reference (the syntax rules, the tables); the table: tools/scpi.py !#}
+{#! open: Every row is read from the firmware's source by tools/scpi.py, on every build. None of these commands was run against an instrument of ours. Whether a command is a query, a set or both is read from its code; where the code does not make that plain the row says so. The project's words are quoted from its own pages with their file and line. !#}
+This section and the three after it list the commands that the firmware answers, one table to each group of them. We did not type the lists: a program reads them from the firmware's source every time this manual is built, so each row is a command that the instrument of this release recognises. We have run none of them against an instrument.
+
+### How to read a table
+
+A command is written as the firmware writes it, such as `SYSTem:REMote`. The capital letters are its short form, `SYST:REM`; you may send the short form, the whole word, or any spelling in between that keeps the capitals, in capitals or small letters (the wiki gives the same rule, and the firmware's matching is in `header.cpp`). How to send a command, and what a profile is, are in {{ ref("computer/remote", "How the computer connects") }}. A `#` in a name stands for a number, so `CHANnel#:DISPlay` is `CHAN1:DISP` for channel 1. A command with `?` after it is a **query**: it asks and the instrument answers. A command with a value after it is a **set**: it tells the instrument to do something or to change a setting.
+
+Each row has two columns of facts. **In the source** says whether the code treats the command as a query, a set or both, which functions of the firmware it calls, any comment the firmware's own authors left on it, and which profile (the oscilloscope's or the multimeter's) answers it. The names in code style, such as `screenCapture`, are the firmware's own function names, given for anyone who reads the source: they are a reference, and not something to send. The file names and line numbers are those of the firmware this edition is built from, OpenOSC {{ version }}, for anyone who reads its source; a line of a wiki page is a line of that page as this edition has it. "Answers in either profile" means that the command works whichever screen is showing: `*IDN?` is one. Where the code does not make plain whether a command is a query or a set, the row says "not described". **The project's words** quote what the project's own pages say of the command, in at most about 25 words, with the page and line. Where no page describes it, the row says so, and where a page and the source disagree, the row gives the source's fact and says that the page says otherwise.
+
+### Status, system, settings, files and menus
+
+{{ scpi_table("system") }}
+
+A command can also answer with an error on an instrument or in a mode that does not offer what it asks; the table quotes the error where the command's own code gives it, and says nothing where the refusal is made deeper in the firmware.
+

@@ -48,7 +48,9 @@ import inventory  # noqa: E402
 import openosc  # noqa: E402
 import release as releases  # noqa: E402
 import shots  # noqa: E402
+import scpi  # noqa: E402
 import sketches as sketch_check  # noqa: E402
+import wireless  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 MANUAL = REPO
@@ -296,6 +298,7 @@ class Book:
             "shot": self.shot, "key": self.key, "menu": self.menu, "ref": self.ref, "says": self.says,
             "place": self.place, "front": self.front, "photo": self.photo,
             "blocks": self.blocks, "blocks_table": self.blocks_table, "blocks_word": self.blocks_word, "current_path": self.current_path, "package": self.package,
+            "wireless": self.wireless, "scpi_table": self.scpi_table,
             "circuits": self.circuits, "circuit": self.circuit, "bom": self.bom, "book": self.cite, "the_book": self.book,
             # The electronics part (job 9): a part of the board by its id, a worked example, one of our drawings.
             "onboard": self.onboard, "ex": self.ex, "figure": self.figure,
@@ -425,6 +428,27 @@ class Book:
         those marks: {% if board.inside is defined %}. `leads`, a list of lead numbers, draws those leads in red
         and names them in the legend, for a section about them: package("caption", [1, 3, 4, 5])."""
         drawing = described(package.svg(self.board, leads), package.alt(self.board, leads))
+        return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
+                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+
+    def scpi_table(self, group):
+        """The table of one group of SCPI commands for this board (tools/scpi.py): "system", "scope", "meter-generator" or
+        "decoder". Read from the pinned firmware's source on every build; the build stops when the source reads differently
+        from openosc.scpi.json, which the project lead records."""
+        if getattr(self, "_scpi", None) is None:
+            reading = scpi.read(openosc.root(), openosc.wiki())
+            scpi.verify(reading, openosc.root())
+            self._scpi = reading
+        return "\n\n" + scpi.table(self._scpi, group, self.board["id"]) + "\n\n"
+
+    def wireless(self, name, caption):
+        """One of our own drawings for the Wireless Module chapter (tools/wireless.py): "link", "tips" or "wires". Each
+        fact of it carries the line of the firmware's source, the module's README or the wiki that states it, and the
+        build stops when that line no longer says so. {files} in the caption becomes the files the drawing rests on.
+        "tips" draws our own cell and is for a board whose `inside.cell` was read, so only a section for that board uses it."""
+        wireless.check(name, openosc.root(), openosc.wiki())
+        drawing = described(wireless.svg(name, self.board), wireless.alt(name, self.board))
+        caption = caption.replace("{files}", ", ".join(wireless.source_files(name)))
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
                 f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
 

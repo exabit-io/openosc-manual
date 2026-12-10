@@ -1,4 +1,4 @@
-{#! sources: wiki:SCPI-Reference; wiki:Third-Party-Applications; wiki:USB-and-Remote-Mode; docs/SCPI_DESKTOP.md; src:src/application/remote/mode.cpp; src:src/scpi/common.cpp; src:src/scpi/system.cpp; locales/en.json !#}
+{#! sources: wiki:USB-and-Remote-Mode; wiki:SCPI-Reference (the identity, parallel mode); src:src/application/remote/mode.cpp; src:src/scpi/common.cpp; src:src/scpi/system.cpp; locales/en.json !#}
 **SCPI** (Standard Commands for Programmable Instruments) is a plain-text language that a computer uses to talk to an
 instrument. A program sends a line such as `*IDN?` and the instrument answers with `OpenOSC`, a profile name, its serial
 number and its firmware version. Commands can set a range, read a measurement, start a capture or save a file, so a computer can
@@ -21,6 +21,11 @@ carries SCPI and binary waveforms, and is used by programs built on a VISA libra
 serial port that carries the same SCPI commands as text. The serial port needs no driver on current systems.
 Each command line ends with a line feed, or with a carriage return and a line feed. If a command gets no answer in a
 terminal program, set the program to send one of these when you press Enter.
+
+::: {.callout .jargon}
+**VISA** is a standard library that programs use to talk to instruments over USB, Ethernet or serial links. **USBTMC** is
+the USB class that VISA uses for instruments. You need it only if the program you use asks for it.
+:::
 
 Two things matter for a stable connection. Plug the cable straight into the computer, because USB hubs are a known
 cause of disconnects. And the instrument's active screen sets the identity it reports, unless parallel mode is on
@@ -55,43 +60,11 @@ hold only leaves Remote. It does not open Settings, as a held {{ key("MENU") }} 
 go and hold it again. Holding {{ key("REL") }} still switches the instrument off, so do not use that key to leave. After
 power-on the instrument is always in local mode.
 
-### Some commands
-
-A few of the commands in the project's reference show how the language reads:
-
-- `*IDN?` asks for the instrument's identity.
-- `SYST:CAP?` lists what the instrument is and can do.
-- `SYST:REM ON` and `SYST:REM OFF` enter and leave Remote.
-- `DISP:DATA?` returns the screen as a bitmap block of 320 by 240 pixels.
-- `SYST:REC` closes the files and restarts the instrument into {{ ref("install/recovery", "Recovery") }}, where its storage shows as a drive.
-- `MMEM:CAT? "CAPTURES"` lists the files in a folder.
-- `MMEM:DATA? "CAPTURES/NAME"` downloads one file: put a name from that list in place of `NAME`. This is how a program
-  reads screenshots and captures; {{ ref("files", "Screenshots and saved data") }} says what the folders hold.
-
-The full list of commands, with their values and errors, is in the project's SCPI reference at
-https://github.com/bve/OpenOSC/wiki/SCPI-Reference. The desktop extensions for the oscilloscope, the multimeter and
-the generator, such as the measurement fields and the binary waveform blocks, are in the document `docs/SCPI_DESKTOP.md`
-in the firmware's own repository.
-
-::: {.callout .jargon}
-**VISA** is a standard library that programs use to talk to instruments over USB, Ethernet or serial links. **USBTMC** is
-the USB class that VISA uses for instruments. You need it only if the program you use asks for it.
-:::
-
-### Programs that work with the instrument
-
-The following programs are made by other people. The project lists them and links to their pages.
-
-- **OpenOSC Panel** by Fyfar: controls the oscilloscope, the multimeter and the generator from a browser over USB, with Bode
-  sweeps and multimeter logging. It needs a supported desktop browser and OpenOSC 0.21.4 or later.
-- **zoyi_gui** by fletto2: a desktop app for Windows, macOS and Linux, with a live oscilloscope view, measurements and panels
-  for the multimeter and generator. It needs OpenOSC 0.21.9 or later.
-- **OpenOSC Panel Desktop** by HakDavid: a wrapper around the panel, with test builds for Windows, Linux and macOS. The project describes its device communication as awaiting hardware tests.
-- **QtDMM**: plots and logs multimeter readings from the ZT703S in multimeter mode.
-- **ngscopeclient**: oscilloscope acquisition, analysis and decoding on Linux, over USBTMC.
-
-The **Wireless Module**, an optional add-on for either model, provides SCPI over Wi-Fi or Bluetooth LE, and a browser
-file manager: see {{ ref("settings/wireless-module", "Wireless Module") }}.
+The commands that this release of the firmware answers, and the programs that other people have made to drive the instrument, are in {{ ref("computer/remote-commands", "The commands, and the programs that use them") }}. It leads to four tables, one each for
+{{ ref("computer/remote-system", "Remote commands: system, status, files and menus") }},
+{{ ref("computer/remote-scope", "Remote commands: the oscilloscope") }},
+{{ ref("computer/remote-meter-generator", "Remote commands: the multimeter and the generator") }} and
+{{ ref("computer/remote-decoder", "Remote commands: the decoder") }}.
 
 ::: {.callout .try}
 Connect the instrument to a computer. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter. First send `SYST:PAR?` from a terminal or a program. If
@@ -99,5 +72,3 @@ the answer is `1`, a program has left parallel mode on: send `SYST:PAR OFF`, and
 Now send `*IDN?`. The profile in the answer should be `XDM1041`. Press {{ key("MODE") }} for the oscilloscope screen, reconnect,
 and send `*IDN?` again: it should now say `DS1052`.
 :::
-
-For the saved files that a program can download, see {{ ref("files", "Screenshots and saved data") }}.

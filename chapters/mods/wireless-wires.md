@@ -17,6 +17,8 @@ Four wires join the module to the instrument. These are the project's two tables
 | Power for the module | B+, on the S3 board the wiki shows (the README gives 3V3) | 3V3, or 5V | VIN (S3 table), VDD (C3 table) | none |
 | Ground | GND | GND | GND | none |
 
+{{ wireless("wires", "The four wires as the project's two tables join them, drawn from {files}. It shows the joins and says nothing of where the pads lie. We have wired none of them.") }}
+
 ::: {.callout .jargon}
 A **pad** is a patch of bare metal on a circuit board where a wire or a part is soldered. A **lead** of the processor is one of the metal legs of its package; the firmware names each by a letter and a number, such as PA13.{% if board.inside is defined %} {{ ref("inside/leads", "The processor's leads") }} lists them all.{% endif +%}
 :::
