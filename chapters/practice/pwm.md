@@ -103,7 +103,7 @@ guide, and check them against your own parts.
 
 {{ figure("pwm-climb", "Expected: channel 2 climbing from the low level to the steady level over about five time constants of the circuit, with the trigger level marked. Drawn from the circuit's numbers, not measured.") }}
 
-{{ figure("pwm-wobble", "Expected: channel 2 at its steady level with its small wobble, one period marked, against the difference between the two levels. Drawn from the circuit's numbers, not measured.") }}
+{{ figure("pwm-wobble", "Expected: channel 1, the square, and below it channel 2 on its own scale, at its steady level with its small wobble, one period marked. Drawn from the circuit's numbers, not measured.") }}
 
 ### When it goes wrong
 

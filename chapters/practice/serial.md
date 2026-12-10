@@ -79,7 +79,7 @@ again, and build as above, the power bank last: the new letters appear in the ta
 
 **Read more.** {{ book("serial-uart") }}.
 
-{{ figure("serial-uart-wave", "Expected: the TX line on channel 1 for one burst of the sketch's word, each byte's start bit, eight data bits and stop bit marked, the first byte labelled. Drawn from the sketch's message and the baud rate, not measured.") }}
+{{ figure("serial-uart-wave", "Expected: the TX line on channel 1 for one burst of the sketch's word, each byte labelled; below it the first byte zoomed, its start bit, eight data bits and stop bit marked. Drawn from the sketch's message and the baud rate, not measured.") }}
 
 ### The I2C bus
 

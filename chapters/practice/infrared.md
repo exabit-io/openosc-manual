@@ -74,7 +74,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    and command.
 5. Save the picture with the decoded rows as a screenshot: {{ ref("files/screenshots", "Screenshots") }}.
 
-{{ figure("ir-leader", "Expected: one frame of a remote's key on channel 1: the leader, a low burst then a high space, and the first bits, each bit's burst and space marked. Drawn from the NEC timing the section gives, not measured.") }}
+{{ figure("ir-leader", "Expected: one frame of a remote's key on channel 1: the leader, a low burst then a high space, then the first bits, with the burst and the space of the first bit marked. Drawn from the NEC timing the section gives, not measured.") }}
 
 {{ figure("ir-rows", "Expected: the decoder's rows for one key held: a whole frame with its address and command in hexadecimal, then repeat rows marked with no bytes. Drawn from the NEC format, not measured.") }}
 
