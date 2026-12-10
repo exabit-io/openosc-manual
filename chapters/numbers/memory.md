@@ -1,0 +1,71 @@
+{#! sources: datasheet:Texas Instruments, NE555 and family, SLFS022K, revised March 2026 (the pin functions, page 3; the functional block diagram, page 10), read through course/datasheets.yml (ds-ne555: reset_low, trig_low, thres_high); the block drawing ne555-block (tools/figures.py, from the sheet's block diagram, page 10); this manual: practice/timer-oneshot (the chip's build), practice/timer-astable (the control capacitor), practice/bounce (what a push button does), chips/inputs-outputs (what a pin does), numbers/levels (the input limits), dmm-functions/dc-voltage, scope-controls/horizontal, scope-measure/readouts, inside/blocks (the block diagram); book citations are printed by book() from the manual's data !#}
+{% set n = ex("ds-ne555") %}
+A bit is one of two states. A latch is a circuit that holds one: set it, and it stays set; reset it, and it stays reset.
+It changes only when an input tells it to. Memory is many such bits, and some memory keeps its bits with the power off.
+
+The NE555 has a latch inside it. Its inputs act on that latch, and the sheet gives what each one does to the output
+and to the discharge pin, in its pin functions table:
+
+- The trigger, pin 2, when it is pulled low: {{ n.trig_low }} ({{ n.trig_low_condition }}, page {{ n.trig_low_page }}).
+- The reset, pin 4, when it is pulled low: {{ n.reset_low }} ({{ n.reset_low_condition }}, page {{ n.reset_low_page }}).
+- The threshold, pin 6, when it is above the voltage on the control pin: {{ n.thres_high }} ({{ n.thres_high_condition }},
+  page {{ n.thres_high_page }}).
+
+The sheet's block diagram, drawn by us from it, shows the same thing: two comparators, one for the trigger and one for the
+threshold, and a latch that the reset can clear.
+
+{{ figure("ne555-block", "Our block drawing of the NE555 from the sheet's block diagram: the trigger comparator sets the latch, the threshold comparator and the reset clear it, and the latch drives the output and the discharge pin.") }}
+
+### The 555 as a set-reset latch
+
+The trigger sets the latch and the reset clears it. To use only those two, we tie the threshold pin to ground, so the
+threshold comparator never sees a voltage above its level, and the only inputs that act are the two we press. A resistor
+from each of those pins to the supply holds it high while its button is up. Pressing the button pulls the pin low.
+
+The latch keeps its state between presses, so the output stays where the last button put it. The sheet's order matters
+here: the reset overrides the trigger, so pressing both at once leaves the output low.
+
+### Measure it
+
+You need the NE555 on the breadboard, a 9 V battery with its clip, two push buttons, two resistors of the value R1 has in
+{{ ref("practice/timer-oneshot", "One pulse from a push button") }}, a capacitor of the value C2 has on the control pin in
+{{ ref("practice/timer-astable", "A 555 timer that runs by itself") }}, the clip leads, the meter and the probe. We do not
+use the timing parts of the one-shot, or its LED.
+
+1. Push the NE555 across the centre gap of the breadboard, with pin 1 in the ground row, as
+   {{ ref("practice/timer-oneshot", "Build it") }} does for the chip.
+2. Connect the battery: its plus to the supply row, its minus to the ground row. Connect pin 8 to the supply row. Check
+   the battery's polarity against the chip's pins before the leads touch anything.
+3. The reset: a resistor from pin 4 to the supply row, and a push button from pin 4 to the ground row.
+4. The set: a resistor from pin 2 to the supply row, and a push button from pin 2 to the ground row.
+5. Pin 6 to the ground row. The capacitor from pin 5 to the ground row. Pin 7 is left open.
+6. The output, pin 3, to the meter's red lead and to channel 1's probe. The black lead and the probe's ground clip go to the
+   ground row.
+7. Check every wire against these steps, then switch on.
+
+Read the supply first: select DC volts, and check the three things in
+{{ ref("dmm-first/battery", "Measure a battery") }} with the black lead on the ground row and the red on the supply row. Then:
+
+8. Set channel 1 to DC coupling, and the time per division to one second, as
+   {{ ref("scope-controls/horizontal", "Horizontal") }} shows.
+9. Press the set button and hold it. The output goes high. Let it go: the output stays high. Read it on the meter, as
+   {{ ref("dmm-functions/dc-voltage", "DC voltage") }} shows, and on channel 1, with
+   {{ ref("scope-measure/readouts", "Automatic measurements") }}.
+10. Press the reset button and let it go. The output goes low, and stays low.
+11. Press both buttons at once, then let both go. The output is low, because the reset overrides the set.
+12. Repeat steps 9 and 10 a few times, pressing the buttons slowly, and read the output each time.
+
+A push button bounces, as {{ ref("practice/bounce", "A push button and its bounce") }} shows. The latch should not chatter with it:
+the first contact sets or resets it, and the later bounces change nothing. Watch the output at the moment of the press to see
+whether that holds on your board.
+
+**Check.** The output stays where the last button put it: after the set button it reads high and stays high once the button is let
+go; after the reset button it reads low and stays low. The meter and channel 1 show the same state. The check is about the
+state. This section does not quote a level for the output.
+
+### In the instrument
+
+{% if board.inside is defined %}The instrument keeps its bits in two places, as {{ ref("inside/blocks", "the block diagram") }} names. Its external NOR flash keeps
+its bits with the power off. The processor's own memory is volatile: it loses what it holds when the power goes.{% else %}We have not examined the board of the ZT-703S, so we do not say what its memory holds.{% endif +%}
+
+**Read more.** {{ book() }}.
