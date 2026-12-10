@@ -44,7 +44,7 @@ Static from our body can ruin the gate with no mark to see. Keep the 2N7000 in i
 
 ### Measure it
 
-You need the test leads, the {{ s.volts }} battery with its clip, the 2N7000, a {{ s.drain_ohms }} and a {{ s.gate_ohms }} resistor, the red LED, a jumper wire and the breadboard ({{ ref("bench/kit", "What to buy") }}). It is the loop of {{ ref("semiconductors/bipolar", "The bipolar transistor") }}, with the 2N7000.
+You need the test leads, the {{ s.volts }} battery with its clip, the 2N7000, a {{ s.drain_ohms }} and a {{ s.gate_ohms }} resistor, the red LED, a jumper wire and the breadboard ({{ ref("bench/kit", "What to buy") }}). {{ ref("semiconductors/bipolar", "The bipolar transistor") }} has the same loop, here with the 2N7000.
 
 {{ figure("fet-switch", "The " ~ s.volts ~ " battery feeding a " ~ s.drain_ohms ~ " resistor and the red LED down to the drain of a 2N7000; its source goes to the battery's minus side, and its gate goes through a " ~ s.gate_ohms ~ " resistor to an open circle marked gate, to plus or to minus.") }}
 
