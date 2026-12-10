@@ -1,6 +1,8 @@
-{#! sources: circuits/circuits.yml (rc-highpass); tools/circuits.py (rc-highpass facts); course/examples.yml (gen-r1: the generator's level over R1); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: scope-bode/run, scope-controls/vertical, scope-trigger/edge, generator/waveforms, generator/background, scope-controls/horizontal, scope-measure/cursors, scope-measure/readouts, scope-first/auto-setup, scope-first/probe, dmm-functions/dc-voltage, generator/level-dac, generator/level-module !#}
+{#! sources: circuits/circuits.yml (rc-highpass); tools/circuits.py (rc-highpass facts); course/examples.yml (gen-r1: the generator's level over R1; tol-10k and tol-104: the kit's resistor and ceramic capacitor tolerances); book: The Art of Electronics (book citations are printed by book() from the manual's data; the writer of this amendment opened neither book; nothing is copied); this manual: scope-bode/run, scope-controls/vertical, scope-trigger/edge, generator/waveforms, generator/background, scope-controls/horizontal, scope-measure/cursors, scope-measure/readouts, scope-first/auto-setup, scope-first/probe, dmm-functions/dc-voltage, generator/level-dac, generator/level-module !#}
 {% set c = circuits["rc-highpass"].facts %}
 {% set g = ex("gen-r1") %}
+{% set tr = ex("tol-10k") %}
+{% set tc = ex("tol-104") %}
 A high-pass filter is the low-pass filter turned round. It lets quick changes through and holds back slow ones,
 so a steady level does not come through at all.
 
@@ -44,8 +46,8 @@ filter holds the signal back. Above it, the signal passes.
 3. Look at channel 1 first. It is the only check of the level you have.
    {% if board.id == "zt703s" %}The ZT-703S makes its wave from a level profile, and the manufacturer gives no
    voltage for it. Use Dedicated, not Low, which gives less swing. See
-   {{ ref("generator/level-dac", "Output level") }}.
-   {% else %}The ZT-706S amplitude is set in volts, and it is nominal. If channel 2 stays small, set it higher.
+   {{ ref("generator/level-dac", "Output level") }}. On the ZT-703S we have no voltage to compare channel 1 with, so keep what it shows here for step 4.
+   {% else %}The ZT-706S amplitude is set in volts, and it is nominal. If channel 2 stays small, set it higher. Channel 1 should be close to the amplitude you set, {{ board.observed.generator_sine.setting }}, within a tenth of it.
    See {{ ref("generator/level-module", "Output level") }}.
    {% endif %}
 4. Compare the two traces. At {{ c.tenth }}, channel 2 is about {{ c.share_tenth }} as high as channel 1.
@@ -59,6 +61,8 @@ filter holds the signal back. Above it, the signal passes.
    {{ ref("scope-bode/run", "Run a Bode plot") }}.
 2. Read the curve from left to right. It starts low, rises past the cutoff and stays level. Points marked
    {{ says("low CH2") }} at the left are what the curve should show.
+
+{{ figure("rc-highpass-bode", "An expected Bode curve of the high-pass filter: low at the left, rising past the cutoff, and level at the right. Drawn, not captured.") }}
 
 ### See the edge
 
@@ -82,6 +86,8 @@ A sharp edge makes the filter's output spike and then die away.
 7. Measure one spike's height, as in {{ ref("scope-measure/cursors", "Measure a height") }}, or with the
    readouts, as in {{ ref("scope-measure/readouts", "Choose the readouts") }}. Expect it to be about the whole
    step of channel 1's square wave.
+
+{{ figure("rc-highpass-spike", "An expected trace of a square wave through the filter: channel 1 the square, channel 2 a spike at each edge, falling back toward zero. Drawn, not captured.") }}
 
 ### A steady level disappears
 
@@ -126,16 +132,18 @@ last, and press {{ key("MODE") }} to go back to the scope. The steps are in {{ r
 - **Only one spike shows in the wide view.** The duty is not {{ c.edges_duty }}, so the other edge is off the screen.
   Set the duty, as in {{ ref("generator/waveforms", "Set the duty of a square wave") }}.
 - **Channel 1 shows a square wave of a frequency you did not set.** The generator's output is off, and the instrument is
-  sending its 1 kHz reference square to the signal terminal. With the output off, that square is the reference, not a fault: it
+  sending its reference square to the signal terminal. With the output off, that square is the reference, not a fault: it
   is there while the oscilloscope is in use and {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is on, and it
   is absent when that setting is off. Switch the output on, as in {{ ref("generator/background", "Keeping the output on") }}.
 
 ::: {.callout .try}
 Set the generator to a square wave of {{ c.ten_times }}, and look at channel 2 against channel 1. The edges
-stay sharp, and the flat tops slope a little toward zero.
+stay sharp, and the flat tops slope a little toward zero. If your picture differs, check the generator's setting and the probe's ratio first.
 :::
 
-The numbers are exact only as far as the parts are: a resistor is within a hundredth of its value, but a
-ceramic capacitor can be a fifth away, and the cutoff moves with it.
+{{ figure("rc-highpass-try", "An expected trace of the square through the filter at the try setting: the edges sharp, and the flat tops sloping a little toward zero. Drawn, not captured.") }}
+
+The numbers are exact only as far as the parts are: a resistor is within {{ tr.tolerance }} of its value, but a
+ceramic capacitor can be {{ tc.tolerance }} away, and the cutoff moves with it.
 
 **Read more.** {{ book("rc-highpass") }}.
