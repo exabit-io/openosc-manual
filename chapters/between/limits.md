@@ -8,7 +8,7 @@ A wave that goes through more than half a cycle between two samples is read as a
 
 {{ figure("alias-wave", "A fast sine, the moments at which it is taken marked, and the slower wave that passes through every mark. Drawn, not measured.") }}
 
-Take the sine of {{ a.signal }} that the measurement below uses. At {{ a.time }} per division the rate is {{ a.rate }}, and half of that is {{ a.half }}, so the sine is above it. The nearest multiple of the rate is {{ a.multiple }} times it, and the alias is {{ a.signal }} less {{ a.rate }}: {{ a.alias }}. The samples fall {{ a.per_cycle }} to each cycle of that slower wave.
+Take the sine of {{ a.signal }} that the measurement below uses. At {{ a.time }} per division the rate is {{ a.rate }}, and half of that is {{ a.half }}, so the sine is above it. The nearest multiple of the rate is {{ a.multiple }} times it, and the alias is {{ a.signal }} less {{ a.multiple }} times {{ a.rate }}: {{ a.alias }}. The samples fall {{ a.per_cycle }} to each cycle of that slower wave.
 
 The firmware says where the frequency readout stops. It works the frequency from the record, not from the counter ({{ ref("time/counting", "Counting and dividing") }}). With {{ a.edge_points }} points to a cycle or more it takes the frequency of the edges, which at this rate is up to {{ a.edges_below }}. Between that and {{ a.shows_up_to }} it looks for a tone in the record. Above {{ a.shows_up_to }} it states nothing: an input above half the rate cannot be told from its alias, as on any sampling instrument.
 
@@ -29,6 +29,6 @@ You need the generator's signal and ground terminals and the probe, set up as in
 
 ### In the instrument
 
-{% if board.inside is defined %}Two blocks of our drawing of the ZT-706S stand behind this ({{ ref("inside/blocks", "How the parts work together") }}). The **ADC (MXT2088)** takes the samples at the rate set in {{ ref("between/sampling", "Taking a voltage at moments") }}, and the **processor** works the readout from the record they make: it finds the edges and, where it must, the tone. Neither can see between two samples, so the readout can only report what the record holds.{% else %}We have not examined the board of the ZT-703S.{% endif %}
+{% if board.inside is defined %}Two blocks of our drawing of the ZT-706S stand behind this ({{ ref("inside/blocks", "How the parts work together") }}). The **ADC (MXT2088)** takes the samples at the rate set in {{ ref("between/sampling", "Taking a voltage at moments") }}, and the **processor** works the readout from the record they make: it finds the edges and, where it must, the tone. Neither can see between two samples, so the readout can only report what the record holds.{% else %}We have not examined the board of the ZT-703S.{% endif +%}
 
 **Read more.** {{ book() }}.

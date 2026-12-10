@@ -458,14 +458,18 @@ def ppm_scale(v, entry):
 
 
 def _firmware_table(path, name):
-    """The numbers of `name[] = {...}` in one header of the pinned firmware: [20, 40, ...]."""
+    """The numbers of `name[] = {...}` in one header of the pinned firmware: [20, 40, ...]. Like every constant of the
+    reader, it is found exactly once, or the build stops; each entry is worked out as a C++ number (1'000, 5ULL, 2 * 5)."""
     import re
     import openosc
     text = (openosc.root() / path).read_text()
-    found = re.search(rf"\b{name}\[\]\s*=\s*\{{([^}}]*)\}}", text)
-    if not found:
-        raise SystemExit(f"course: firmware: {path}: the table {name}[] is not found")
-    return [float(n) for n in re.findall(r"\d+", found.group(1))]
+    hits = list(re.finditer(rf"\b{name}\[\]\s*=\s*\{{([^}}]*)\}}", text))
+    if len(hits) != 1:
+        raise SystemExit(f"course: firmware: {path}: the table {name}[] is found {len(hits)} times, not once: "
+                         "read the firmware again and correct tools/course.py")
+    body = re.sub(r"//[^\n]*|/\*.*?\*/", "", hits[0].group(1), flags=re.S)
+    entries = [e for e in (e.strip() for e in body.split(",")) if e]  # a trailing comma leaves an empty entry
+    return [float(_cpp_number(e)) for e in entries]
 
 
 def _in_table(value, table, what):
