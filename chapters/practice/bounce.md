@@ -56,7 +56,9 @@ capacitor is added in the second part, after the first part is built and measure
    {{ ref("scope-measure/xy-reference", "XY mode, reference traces and persistence") }}, and press several times. Each press
    bounces a little differently, and the overlaid picture shows where the bounces fall. Check: the overlaid traces start at
    the high level and end at the low level you read in step 1, and the bounces fall within the span
-   of the two cursors you set in step 4. The expected picture is drawn in {{ figure("bounce-press", "Expected: one press of the button, the node falling from the high level to the low level through several bounces. Expected, drawn from the circuit's numbers, not measured.") }}
+   of the two cursors you set in step 4. The expected picture is in the figure below.
+
+{{ figure("bounce-press", "Expected: one press of the button, the node falling from the high level to the low level through several bounces. Drawn from the circuit's numbers, with the bounce times an illustration, not measured.") }}
 
 ### Build it: the second part
 
@@ -72,7 +74,7 @@ capacitor is added in the second part, after the first part is built and measure
 
 1. Press the button. The node still drops at once, because the button empties C1 directly, with no resistor between.
    Let it go. The node now rises in one slow curve, from {{ c.low_level }} to {{ c.high_level }} in about {{ c.rise }}. The
-   bounces are smoothed into that one curve, as {{ figure("bounce-smooth", "Expected: the node after the button is let go, with the bounces of the first part smoothed into one slow rise between the two levels. Expected, drawn from the circuit's numbers, not measured.") }} shows.
+   bounces are smoothed into that one curve, as the figure below shows.
 2. The levels in the next step are a tenth and nine tenths of a new battery's voltage. If the node's upper level read
    lower in the first part, a used battery is the cause: set the low level to a tenth and the high level to nine
    tenths of what it read.
@@ -84,6 +86,8 @@ capacitor is added in the second part, after the first part is built and measure
 4. Set the time per division so that about {{ c.rise }} fills a few divisions: the whole rise must fit in the record, as in
    {{ ref("scope-controls/horizontal", "Time per division") }}. Then set the pretrigger so that the rise sits near the middle
    of the picture: {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}.
+
+{{ figure("bounce-smooth", "Expected: the node after the button is let go, the bounces of the first part smoothed into one slow rise between the two levels. Drawn from the circuit's numbers, not measured.") }}
 
 ### When it goes wrong
 

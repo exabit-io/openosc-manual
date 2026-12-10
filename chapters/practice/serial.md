@@ -2,6 +2,8 @@
 {% set u = circuits["serial-uart"].facts %}
 {% set i = circuits["serial-i2c"].facts %}
 {% set s = circuits["serial-spi"].facts %}
+{% set b = ex("ds-uno-r3") %}
+{% set n = ex("ds-nano") %}
 A small computer board talks to other chips over three buses: serial, I2C and SPI. This section
 builds and decodes each one, as in
 {{ ref("scope-decode/what-decoding", "What decoding does") }}.
@@ -60,8 +62,8 @@ Check both against the drawing, then connect the USB power bank to the board wit
 4. Read the table. The word {{ u.uart_text }} comes out as {{ u.uart_bytes }} in hex, and each line repeats
    once every {{ u.uart_line }}. For the wave view, set {{ says("View") }} to
    {{ says("Wave + annotations") }}: {{ ref("scope-decode/uart", "See each byte on the wave") }}. The wave of one burst is
-   drawn in {{ figure("serial-uart-wave", "Expected: the TX line on channel 1 for one burst of the sketch's word, each byte's start bit, eight data bits and stop bit marked, the first byte labelled. Expected, drawn from the sketch's message and the baud rate, not measured.") }}.
-   Check: the decoded word is the word the sketch sends, in step 4 of its section.
+   in the figure below.
+   Check: the decoded word is the word printed in this step.
 5. The board really sends at about {{ u.uart_real }} baud, and the decoder copes: its word still reads as in step 4. For nonsense rows, press
    {{ says("Detect baud") }}, as in {{ ref("scope-decode/uart", "Let it find the speed") }}.
 
@@ -77,6 +79,8 @@ again, and build as above, the power bank last: the new letters appear in the ta
 
 **Read more.** {{ book("serial-uart") }}.
 
+{{ figure("serial-uart-wave", "Expected: the TX line on channel 1 for one burst of the sketch's word, each byte's start bit, eight data bits and stop bit marked, the first byte labelled. Drawn from the sketch's message and the baud rate, not measured.") }}
+
 ### The I2C bus
 
 **What it is.** I2C uses two wires: a clock, and a data line that both ends share. The sketch calls two
@@ -86,13 +90,13 @@ addresses, and no device is fitted at either. Its clock runs at {{ i.i2c_clock }
 
 {{ bom("serial-i2c") }}
 
-**Build it.** Place the board as in {{ ref("practice/building#board", "How to build a circuit") }}, and join its data pin (A4) and clock pin (A5) to rows of their own.
+**Build it.** Place the board as in {{ ref("practice/building#board", "How to build a circuit") }}, and join its data pin ({{ b.pin_sda }}) and clock pin ({{ b.pin_scl }}) to rows of their own.
 
 Before you fit a part, follow {{ ref("bench/safe", "Stay safe while you build") }}: the board unplugged from
 the computer and from the power bank.
 
-1. Put **R1** between the row of the 5V pin and the row of the data pin, A4.
-2. Put **R2** between the row of the 5V pin and the row of the clock pin, A5.
+1. Put **R1** between the row of the 5V pin and the row of the data pin, {{ b.pin_sda }}.
+2. Put **R2** between the row of the 5V pin and the row of the clock pin, {{ b.pin_scl }}.
 3. Clip the channel 1 probe to the data row, and the channel 2 probe to the clock row.
 4. Clip **both** ground clips to the row of the GND pin.
 5. Check the wiring against the drawing. Then connect the USB power bank to the board with its cable.
@@ -115,8 +119,9 @@ The devices on an I2C line can only pull it low. The two resistors raise it agai
    {{ ref("scope-decode/i2c-spi", "Worked example 1: an I2C sensor") }}.
 4. Read the table. Each row is one call: the address in hex, then W for a write. The first row reads
    {{ i.i2c_first }}W, and the second {{ i.i2c_second }}W. Each shows {{ says("NAK") }}: no device answered. A NAK after a read's last byte is normal; the decoder flags one only when
-another byte follows. Check: both rows show NAK, as nothing is fitted at either address. One call is drawn in
-{{ figure("i2c-calls", "Expected: the data and clock lines for one call, the address bits and the acknowledge bit marked, with a NAK in place of the acknowledge. Expected, drawn from the sketch's calls, not measured.") }}.
+another byte follows. Check: both rows show NAK, as nothing is fitted at either address. One call is in the figure below.
+
+{{ figure("i2c-calls", "Expected: the data and clock lines for one call, the address bits and the acknowledge bit marked, with a NAK in place of the acknowledge. Drawn from the sketch's calls, not measured.") }}
 
 **When it goes wrong.**
 
@@ -136,8 +141,7 @@ another byte follows. Check: both rows show NAK, as nothing is fitted at either 
 {{ bom("serial-spi") }}
 
 **Build it.** No parts. With the board unplugged from the computer and from the power bank, plug the channel 1 probe
-tip onto the MOSI pin, marked D11, and the channel 2 probe tip onto the SCK pin, marked D13. Clip both ground clips to
-the GND pin. Check all of them against the drawing, then connect the USB power bank to the board with its cable.
+tip onto the data pin, {{ b.pin_mosi }} on an Uno and {{ n.pin_d11 }} on a Nano, and the channel 2 probe tip onto the clock pin, {{ b.pin_sck }} on an Uno and {{ n.pin_d13 }} on a Nano. Both are the same rows of the digital header on page {{ b.pin_mosi_page }} of the Arduino sheets: row 12 for the data pin and row 14 for the clock pin, on either board. Clip both ground clips to the GND pin. Check all of them against the drawing, then connect the USB power bank to the board with its cable.
 
 **Measure it.**
 
@@ -153,8 +157,9 @@ the GND pin. Check all of them against the drawing, then connect the USB power b
    {{ s.spi_history }} of idle clock comes before the trigger, longer than the limit, and the three bytes follow it. The
    clock runs at {{ s.spi_clock }}.
 4. Read the table. Each byte is one row, in hex: {{ s.spi_message }}. The rows come apart because the sketch
-   pauses {{ s.spi_pause }} after each byte. Check: the three rows match that message, byte for byte. The three bytes are drawn in
-   {{ figure("spi-bytes", "Expected: the data and clock lines for the three bytes, with the pause between them marked. Expected, drawn from the sketch's message and clock, not measured.") }}.
+   pauses {{ s.spi_pause }} after each byte. Check: the three rows match that message, byte for byte. The three bytes are in the figure below.
+
+{{ figure("spi-bytes", "Expected: the data and clock lines for the three bytes, with the pause between them marked. Drawn from the sketch's message and clock, not measured.") }}
 
 **When it goes wrong.**
 

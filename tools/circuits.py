@@ -565,6 +565,15 @@ UART_IDLE_LIMIT = 100e-6  # "high for longer than": more than any high inside th
 UART_DIVISION = 100e-6    # the time per division that holds one burst, as the serial section sets it
 
 
+def _firmware_time_bases():
+    """The time per division the firmware can set, in seconds: the table Values[] of timebases.hpp, in nanoseconds."""
+    path = openosc.root() / "include/openosc/acquisition/timebases.hpp"
+    table = re.search(r"Values\[\]\s*=\s*\{([^}]*)\}", path.read_text())
+    if not table:
+        raise SystemExit(f"circuits: {path}: the table Values[] is not found")
+    return [int(n) * 1e-9 for n in re.findall(r"\d+", table.group(1))]
+
+
 def serial_uart_facts(v):
     baud = number("serial_uart", "BAUD")
     text = constant("serial_uart", "MESSAGE").strip('"')
@@ -577,6 +586,11 @@ def serial_uart_facts(v):
     longest_high = max(len(run) for run in line.split("0")) / real
     if not 2 * longest_high < UART_IDLE_LIMIT < number("serial_uart", "LINE_MS") / 1000 - burst:
         raise SystemExit("circuits: serial_uart: UART_IDLE_LIMIT no longer tells the idle line from the burst")
+    if burst > (1 - BURST_PRETRIGGER) * 10 * UART_DIVISION:
+        raise SystemExit("circuits: serial_uart: the burst does not fit after the trigger point in ten divisions: "
+                         "UART_DIVISION is too short")
+    if not any(abs(base - UART_DIVISION) < 1e-12 for base in _firmware_time_bases()):
+        raise SystemExit("circuits: serial_uart: UART_DIVISION is not one of the firmware's time bases (timebases.hpp)")
     return {"uart_burst": f"{burst * 1000:.1f} ms",
             "uart_high": eng(longest_high, "s", 2), "uart_idle_limit": eng(UART_IDLE_LIMIT, "s", 2),
             "uart_baud": f"{baud}", "uart_real": f"{round(real, -2):.0f}",

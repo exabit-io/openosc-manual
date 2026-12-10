@@ -54,18 +54,17 @@ guide, and check them against your own parts.
 {% if board.id == "zt703s" %}
    On the ZT-703S, keep the square at this frequency.
 {% else %}
-   On the ZT-706S, the amplitude sets the high level; see
+   On the ZT-706S, the amplitude sets the height of the square; see
    {{ ref("generator/level-module", "The amplitude on the ZT-706S") }}.
 {% endif %}
 2. Read the low and the high level on channel 1, with channel 1 on DC coupling. The bottom of the square is
    the low level, and the top is the high level. Do not assume the low level is zero volts. Read both with
    {{ ref("scope-measure/readouts", "Automatic measurements") }}.
-   {% if board.id == "zt703s" %}Check: the high level is the one you chose in step 1.{% else %}Check: the difference between
-   the two levels is the amplitude you set in step 1, within the reading's error.{% endif %}
+   {% if board.id == "zt703s" %}Check: the high level is above the low one, and the same in every period.{% else %}Check: the gap between
+   the two levels is near the amplitude you set in step 1. That amplitude is nominal ({{ ref("generator/level-module", "Output level") }}): a measured unit read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at a setting of {{ board.observed.generator_sine.setting }}. Use the levels you read.{% endif %}
 3. Set the duty to a value in the middle of its range, using the steps in
    {{ ref("generator/waveforms", "Waveform and frequency") }}.
-4. The capacitor settles quickly to its steady level, so there is no rise to see. The climb is drawn in
-   {{ figure("pwm-climb", "Expected: channel 2 climbing from the low level towards the steady level, in about five time constants of the circuit, with the trigger level marked. Expected, drawn from the circuit's numbers, not measured.") }} Set up the trigger first:
+4. The capacitor settles quickly to its steady level, so there is no rise to see. The climb is in the figure below. Set up the trigger first:
    channel 2, a rising edge at a level below the steady value, as in
    {{ ref("scope-trigger/edge", "The edge trigger") }}, and the mode {{ says("Single") }}. Set the time per
    division so that the climb, which takes about {{ c.five_tau }}, fits across the screen. Then empty C1. Follow the
@@ -86,8 +85,9 @@ guide, and check them against your own parts.
    {{ ref("dmm-tools/statistics", "Statistics") }}, and read the average once it settles. {{ place("average") }}The steady level is the low
    level plus the duty times the difference between high and low, give or take the ripple. Write the duty as a
    fraction: a duty of one half is 0.5. When the reading is taken, lift the meter leads.
-   Check: the reading lies within the ripple of the low level plus the duty times the difference between the high and the
-   low level, from step 2 and step 3. If it lies outside that, the duty you set is not the duty the generator gave.
+   Check: read the duty on channel 1's duty readout, as {{ ref("scope-measure/readouts", "Choose the readouts") }} explains, and use that duty in the sum:
+   the reading lies within the ripple of the low level plus that duty times the difference between the high and the low level,
+   from step 2. Only if it does not, look for a fault.
 6. Lift the meter leads, if they are still connected, and press {{ key("MODE") }} to go back to the scope. The climb is captured, and the top line reads {{ says("SINGLE") }}.
    The wobble repeats, so set the trigger for a repeating signal: in the trigger panel, set the type to {{ says("Edge") }}
    and the mode to {{ says("Auto") }}. The top line reads {{ says("TRIG'D") }} when the scope runs and triggers, or
@@ -96,11 +96,14 @@ guide, and check them against your own parts.
    division, as in {{ ref("scope-controls/vertical", "Vertical") }}: fewer volts per division makes the wobble
    look bigger. The wobble comes once every {{ c.period_pwm }}. At half duty it is about {{ c.ripple }} of the
    difference between the high and low levels. Measure it with the cursors, as in
-   {{ ref("scope-measure/cursors", "Cursors") }}, and compare it with that figure. The wobble is drawn in
-   {{ figure("pwm-wobble", "Expected: channel 2 at its steady level with its small wobble, one period marked, the wobble's height against the difference between the two levels. Expected, drawn from the circuit's numbers, not measured.") }}
+   {{ ref("scope-measure/cursors", "Cursors") }}, and compare it with that figure. The wobble is in the figure below.
 7. Take the spectrum of channel 2 at its steady level, as in
    {{ ref("scope-measure/math-fft", "MATH and FFT") }}. The peak sits at {{ c.pwm_hz }}, the frequency of the
    wobble.
+
+{{ figure("pwm-climb", "Expected: channel 2 climbing from the low level to the steady level over about five time constants of the circuit, with the trigger level marked. Drawn from the circuit's numbers, not measured.") }}
+
+{{ figure("pwm-wobble", "Expected: channel 2 at its steady level with its small wobble, one period marked, against the difference between the two levels. Drawn from the circuit's numbers, not measured.") }}
 
 ### When it goes wrong
 
