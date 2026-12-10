@@ -35,7 +35,7 @@ A replacement has the same channel type and ratings no lower than the circuit ne
 The gate is the weak point. A punctured gate conducts to the channel, which the meter on resistance can show, as the Check says.
 
 ::: {.callout .safety}
-Static from our body can ruin the gate with no mark to see. Keep the 2N7000 in its pack until you build. Touch a bare metal object before you pick it up, hold it by its case, and put it in the board before the battery is clipped on. Join the gate leg to a level through a resistor, as the build does.
+Static from our body can ruin the gate with no mark to see. Keep the 2N7000 in its pack until you build. Touch a bare metal object before you pick it up, hold it by its case, and put it in the board before the battery is connected. Join the gate leg to a level through a resistor, as the build does.
 :::
 
 ### Where it sits in the instrument
