@@ -12,8 +12,7 @@ metal tabs of the jacks inside the case, and the clips and the pads on the board
 
 Set the meter to continuity, the beeper, as {{ ref("dmm-functions/continuity-diode", "Continuity") }} describes, for the beep rows. Set it to ohms, as {{ ref("dmm-functions/resistance", "Resistance") }} describes, for the rows that give a figure in ohms. In either, lift both leads, check the symbol and the unit on the screen before you touch the board, put the black tip on the first point and the red tip on the second, and lift both again when the reading is taken.
 
-Before the first reading, touch the two tips together. On continuity the meter beeps; on ohms it shows the leads' own resistance, the floor that every
-reading below must rise above. If it does not show a near-zero figure, the leads or the function are wrong, and no reading
+Before the first reading, touch the two tips together. On continuity the meter beeps; on ohms it shows the leads' own resistance, the floor that every ohms reading below must rise above. If it does not show a near-zero figure, the leads or the function are wrong, and no reading
 after it is trustworthy yet. A capacitor on the board can keep a little charge for a while after the cell comes out, and that upsets an ohms
 reading: if a figure drifts while the tips are still, wait a minute and read again.
 

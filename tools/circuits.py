@@ -1269,7 +1269,39 @@ def svg(circuit, parts):
     drawing = schemdraw.Drawing(show=False)
     drawing.config(unit=3, fontsize=12.5, font=FONT, lw=1.5, color=INK, margin=0.7)
     DRAWINGS[circuit["drawing"]](drawing, elm, texts(circuit, parts))
-    return drawing.get_imagedata("svg").decode()
+    text = drawing.get_imagedata("svg").decode()
+    # font-family on the root as well as on each text: WeasyPrint does not read the stylesheet's var(--sans) for an SVG,
+    # and a text that carries no face of its own (a label added later) would be set in DejaVu Sans in the PDF.
+    if text.startswith("<svg ") and "font-family=" not in text[:text.index(">")]:
+        text = f'<svg font-family="{FONT}, sans-serif" ' + text[len("<svg "):]
+    # The face has the Greek mu (U+03BC) and not the micro sign (U+00B5), which the PDF would set in DejaVu Sans, one letter at a
+    # time; the two look the same, so the drawing names the one the face has.
+    text = text.replace("\u00b5", "\u03bc")
+    return text
+
+
+# ---- The first team's, for dmm-functions/across -----------------------------------------------------------------------
+# The LED circuit with the multimeter's two leads across R1, the loop closed by a jumper wire. New, in front of main() so that it is
+# registered before the command line runs; nothing above it is changed, and it shares only the helpers that every drawing uses.
+
+def draw_led_across(d, elm, t):
+    source = cell(d, elm, t, "up", 4, plus="end")
+    d += elm.Line().right().length(1)
+    d += (battery_end := elm.Dot())  # the end of R1 toward the battery, where the red lead goes
+    d += elm.Resistor().right().label(label(t, "R1"))
+    d += (led_end := elm.Dot())  # the end of R1 toward the LED, where the black lead goes
+    d += elm.Line().right().length(3.4).label("jumper wire", "bottom", color=MUTED)
+    d += elm.Line().right().length(1.2)
+    d += (light := elm.LED().down().length(4).label(label(t, "D1"), "bottom"))
+    _long_leg(d, elm, light.start, -1.2, -1.3)
+    d += elm.Line().left().tox(source.start)
+    d += elm.Line().at(battery_end.center).up().length(1.4)
+    tap(d, elm, "red lead\n(V\u03a9Hz jack)", "top", RED)
+    d += elm.Line().at(led_end.center).up().length(1.4)
+    tap(d, elm, "black lead\n(COM jack)", "top")
+
+
+DRAWINGS["led-across"] = draw_led_across
 
 
 def main(argv):

@@ -73,7 +73,7 @@ its steps from the first, with the red lead in the jack you worked on, and read 
 reading, look at the list "What can go wrong" on that page, and then at the fuse again: is it the one you meant to
 change, and does it sit in both clips?
 
-To learn whether the fuse you took out had blown, test it as in {{ ref("dmm-first/continuity", "Testing a fuse") }}. A fuse
+To learn whether the fuse you took out had blown, test it as in {{ ref("dmm-first/continuity-tests", "Testing a fuse and the leads") }}. A fuse
 that blew did so for a reason. Find out what the jack was connected to before you measure there again:
 {{ ref("safety/current-jacks", "Measuring current, step by step") }}.
 
