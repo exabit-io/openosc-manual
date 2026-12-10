@@ -760,7 +760,47 @@ def sketch_period(v, entry):
             "division": eng(division, "s", 3)}
 
 
-KINDS = {"sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
+def module_steps(v, entry):
+    """between/to-voltage, the ZT-706S: the module's frame for a sine at `hz`, the way ModuleWave::timing picks it
+    (src/generator/module_wave.cpp): over the counts from least to most, the divisor just below or above clock / (hz x
+    count); the least error in hertz first, then a sine's count on its peaks (a multiple of four), then more points. The
+    clock is the factory's constant: nominal, as the file says. The steps per period are the count."""
+    from fractions import Fraction
+    from circuits import _firmware_time_bases
+    clock, least, most, hz = int(entry["clock"]), int(entry["least"]), int(entry["most"]), float(entry["hz"])
+    millihertz = round(hz * 1000)
+    best = None
+    for count in range(least, most + 1):
+        floor = clock * 1000 // (millihertz * count)
+        for divisor in (floor, floor + 1):
+            if divisor < 1:
+                continue
+            error = abs(Fraction(clock, count * divisor) - Fraction(millihertz, 1000))
+            key = (error, 0 if count % 4 == 0 else 1, -count)
+            if best is None or key < best[0]:
+                best = (key, count, divisor)
+    _, count, divisor = best
+    step = divisor / clock
+    fit = min(base for base in _firmware_time_bases() if base >= step * (1 - 1e-9))
+    return {"points": f"{count}", "divisor": f"{divisor}", "step": eng(step, "s", 3), "fit": eng(fit, "s", 3),
+            "actual": eng(float(Fraction(clock, count * divisor)), "Hz", 6), "period": eng(1 / hz, "s", 3)}
+
+
+def dac_steps(v, entry):
+    """between/to-voltage, the ZT-703S: the processor's converter streams one code a step at the update rate, which is at
+    most the timer clock over the ticks per update and at most the stream's ceiling (gen_dac_rate_top). The firmware sets
+    the rate for a frequency with the points between its least and most (waveform.hpp), so a period holds from least to
+    the lower of most and the ceiling over the frequency: a range, not one number."""
+    from circuits import _firmware_time_bases
+    clock, ticks, top = float(entry["clock"]), float(entry["ticks"]), float(entry["top"])
+    ceiling = min(clock / ticks, top)
+    hz, least, most = float(entry["hz"]), int(entry["least"]), int(entry["most"])
+    fit = min(base for base in _firmware_time_bases() if base >= (1 / ceiling) * (1 - 1e-9))
+    return {"ceiling": eng(ceiling, "S/s", 3), "step": eng(1 / ceiling, "s", 3), "fit": eng(fit, "s", 3),
+            "steps_low": f"{least}", "steps_high": f"{min(most, ceiling / hz):.0f}", "period": eng(1 / hz, "s", 3)}
+
+
+KINDS = {"module_steps": module_steps, "dac_steps": dac_steps, "sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,

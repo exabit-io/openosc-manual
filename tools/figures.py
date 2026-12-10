@@ -2985,7 +2985,39 @@ def numbers_program_loop(ex):
     return frame(w, h, body)
 
 
+def between_to_voltage_steps(ex):
+    """between/to-voltage: one period of the ZT-706S module's sine as its points: each point held for its share of the
+    period (the staircase), over the smooth sine it approximates. The count and the codes are the module's
+    (ModuleWave::samples, Sine, the top byte 255), and the count is ex["module-sine"]'s."""
+    from math import pi, sin
+    s = ex["module-sine"]
+    n = int(s["points"])
+    w, h, left, top, pw, ph = 600, 270, 70, 40, 480, 170
+
+    def y_of(code):
+        return top + ph * (1 - code / 255)
+
+    def code_of(i, count):
+        return round(255 * (1 + sin(2 * pi * i / count)) / 2)
+
+    stairs = []
+    for i in range(n):
+        y = y_of(code_of(i, n))
+        stairs += [(left + pw * i / n, y), (left + pw * (i + 1) / n, y)]
+    smooth = [(left + pw * k / 200, y_of(255 * (1 + sin(2 * pi * k / 200)) / 2)) for k in range(201)]
+    body = [line(left, top, left + pw, top, colour=RULE, width=0.8, dash="4 3"),
+            line(left, top + ph, left + pw, top + ph, colour=RULE, width=0.8, dash="4 3"),
+            path(smooth, colour=RULE, width=5.0), path(stairs, colour=BLUE, width=1.1)]
+    body.append(text(left - 8, top + 4, "255", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left - 8, top + ph + 4, "0", size=TEXT, anchor="end", fill=MUTED))
+    body.append(text(left, top + ph + 30, f"one period: {n} points, each held {s['step']}", size=TEXT, anchor="start", fill=INK))
+    body.append(text(left, top + ph + 50, "grey: the smooth sine the points approximate", size=TEXT, anchor="start", fill=MUTED))
+    body.append(text(left + pw / 2, 22, "the module's sine as its table of points", size=TEXT, fill=MUTED))
+    return frame(w, h, body)
+
+
 DRAWINGS.update({  # edition E, writer 2
+    "between-to-voltage-steps": between_to_voltage_steps,
     "numbers-binary-byte": numbers_binary_byte,
     "numbers-buses-frame": numbers_buses_frame, "numbers-buses-lines": numbers_buses_lines,
     "numbers-program-loop": numbers_program_loop,
