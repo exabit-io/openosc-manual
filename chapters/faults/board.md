@@ -10,7 +10,7 @@ With the cell out, nothing on the board is powered.
 **Before each reading.** Keep the USB cable out, and nothing plugged into any jack or socket. The probe tips touch the
 metal tabs of the jacks inside the case, and the clips and the pads on the board. They do not go into the jacks.
 
-Set the meter to continuity, the beeper, as {{ ref("dmm-functions/continuity-diode", "Continuity") }} describes, for the beep rows. Set it to ohms, as {{ ref("dmm-functions/resistance", "Resistance") }} describes, for the row that gives a figure. In either, lift both leads, check the symbol and the unit on the screen before you touch the board, put the black tip on the first point and the red tip on the second, and lift both again when the reading is taken.
+Set the meter to continuity, the beeper, as {{ ref("dmm-functions/continuity-diode", "Continuity") }} describes, for the beep rows. Set it to ohms, as {{ ref("dmm-functions/resistance", "Resistance") }} describes, for the rows that give a figure in ohms. In either, lift both leads, check the symbol and the unit on the screen before you touch the board, put the black tip on the first point and the red tip on the second, and lift both again when the reading is taken.
 
 Before the first reading, touch the two tips together. On continuity the meter beeps; on ohms it shows the leads' own resistance, the floor that every
 reading below must rise above. If it does not show a near-zero figure, the leads or the function are wrong, and no reading

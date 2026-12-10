@@ -16,7 +16,7 @@ resistor in series; and how the current in a loop follows from the battery's vol
 {{ bom("led") }}
 
 You also need the multimeter and its two test leads, and two clip leads from {{ ref("bench/kit", "What to buy") }}. {{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }} shows how the tips are held. The LED has a flat side on its rim. The flat side is the
-cathode, which goes toward the battery's negative side. A shorter leg on that side marks it too.
+cathode, which goes toward the battery's negative side. A shorter leg on that side marks it too; {{ ref("semiconductors/led", "The light-emitting diode") }} draws the flat side and the two leads.
 
 ### Build it
 
@@ -32,7 +32,7 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
    cathode of **D1**.
 
 ::: {.callout .safety}
-A reversed LED can be damaged: the battery's {{ oh.volts }} is above the reverse limit of {{ d.vr_max }}, {{ d.vr_max_condition }} ({{ d.document }}, page {{ d.vr_max_page }}). Check the LED's direction before you connect the battery; a reversed LED does not light.
+A reversed LED can be damaged: the battery's {{ oh.volts }} is above the reverse limit of {{ d.vr_max }}, {{ d.vr_max_condition }} ({{ d.document }}, page {{ d.vr_max_page }}), one maker's figure: the kit's LED names no maker, and another's may differ. Check the LED's direction before you connect the battery; a reversed LED does not light.
 :::
 
 ### Measure the current
@@ -70,7 +70,8 @@ To measure the drop, first close the gap with a jumper wire between rows B and C
 Then reconnect the battery's red wire to row A, with the red lead in VΩHz. The LED lights. With both leads lifted, set DC volts as in
 {{ ref("dmm-first/battery#check", "Measure a battery") }} (the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, the hint reads
 {{ says("COM+V") }}), and touch the black test lead to row D, the cathode, then the red test lead to row C, the anode. The reading is the LED's
-forward drop. Lift both leads, then disconnect the battery and take the jumper wire out. The diode test is used with the power off ({{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}), so take the battery off before you test anything with it. Use it on the LED alone, with the battery disconnected and checked as in
+forward drop. Compare it with {{ c.forward }} in the table below: at this current it should be close to that figure. A reading far from that figure points to an LED of another kind. Lift both leads, then disconnect the battery and take the jumper wire out. The diode test puts its own voltage on the points it touches. On a circuit with its battery connected, that is a second
+voltage added to the battery's, so take the battery off before you test anything with it ({{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}). Use it on the LED alone, with the battery disconnected and checked as in
 {{ ref("bench/safe", "Stay safe while you build") }}. For the test, see
 {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}.
 

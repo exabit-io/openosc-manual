@@ -147,6 +147,9 @@ def drain(resistor, capacitor):
             "drain_wait": f"{seconds} second{'s' if seconds > 1 else ''}"}
 
 
+TEN_TIMES = 10  # ten times the cutoff: the try setting's square wave, and the facts that name it
+
+
 def rc_facts(v):
     """A resistor into a capacitor: the step response and the low-pass filter."""
     tau = v["R1"] * v["C1"]
@@ -155,14 +158,15 @@ def rc_facts(v):
     def share(ratio):  # how much of the input a low-pass lets through at ratio times the cutoff frequency
         return percent(1 / math.sqrt(1 + ratio ** 2))
 
+    square_hz = 1 / (20 * tau)  # the rc-lowpass square wave, a twentieth of a period per time constant
     return {"tau": eng(tau, "s"), "five_tau": eng(5 * tau, "s"), "rise": eng(2.2 * tau, "s", 2),
-            "cutoff": eng(cutoff, "Hz"), "cutoff_hz": cutoff,
-            "tenth": eng(cutoff / 10, "Hz", 2), "ten_times": eng(cutoff * 10, "Hz", 2),
-            "share_tenth": share(0.1), "share_cutoff": share(1), "share_ten_times": share(10),
+            "cutoff": eng(cutoff, "Hz"), "cutoff_hz": cutoff, "square_hz": square_hz,
+            "tenth": eng(cutoff / 10, "Hz", 2), "ten_times": eng(cutoff * TEN_TIMES, "Hz", 2),
+            "share_tenth": share(0.1), "share_cutoff": share(1), "share_ten_times": share(TEN_TIMES),
             "lag_cutoff": "45°", "bigger_r_cutoff": eng(cutoff / 10, "Hz"),
             # For the step: the fastest square wave whose half period still lasts five time constants,
             # the one the section uses, and how far the capacitor has got after one and after five.
-            "square_max": eng(1 / (10 * tau), "Hz", 2), "square": eng(1 / (20 * tau), "Hz", 2),
+            "square_max": eng(1 / (10 * tau), "Hz", 2), "square": eng(square_hz, "Hz", 2),
             "one_tau_share": percent(1 - math.exp(-1)), "five_tau_share": percent(1 - math.exp(-5)),
             **drain(v["R1"], v["C1"])}  # C1: with the generator off the circuit, nothing empties it
 
@@ -195,9 +199,11 @@ def highpass_facts(v):
     if not (min(apart, rest) > 5 * tau and apart + 5 * tau <= after * wide and 5 * tau <= after * close and close < wide):
         raise SystemExit("circuits: rc-highpass: the two views no longer show the spikes of these parts at this frequency")
 
-    return {"tau": eng(tau, "s"), "five_tau": eng(5 * tau, "s"), "cutoff": eng(cutoff, "Hz"), "cutoff_hz": cutoff,
-            "tenth": eng(cutoff / 10, "Hz", 2), "ten_times": eng(cutoff * 10, "Hz", 2),
-            "share_tenth": share(0.1), "share_cutoff": share(1), "share_ten_times": share(10),
+    ten = TEN_TIMES * cutoff  # the try setting's square wave: the try figure takes it, and the droop is worked at it
+    return {"tau": eng(tau, "s"), "five_tau": eng(5 * tau, "s"), "cutoff": eng(cutoff, "Hz"), "cutoff_hz": cutoff, "square_hz": square, "ten_times_hz": ten,
+            "droop": percent(math.tanh(math.pi * cutoff / (2 * ten))),  # a square at the try frequency, 50 % duty
+            "tenth": eng(cutoff / 10, "Hz", 2), "ten_times": eng(ten, "Hz", 2),
+            "share_tenth": share(0.1), "share_cutoff": share(1), "share_ten_times": share(TEN_TIMES),
             "lead_cutoff": "45°", "bigger_r_cutoff": eng(cutoff / 10, "Hz"),
             "edges_duty": percent(EDGES_DUTY), "edges_apart": eng(apart, "s", 2), "edges_division": eng(wide, "s", 2),
             "edges_pretrigger": percent(EDGES_PRETRIGGER), "close_division": eng(close, "s", 2), **drain(v["R1"], v["C1"])}

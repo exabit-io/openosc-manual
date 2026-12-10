@@ -2041,6 +2041,292 @@ DRAWINGS.update({
 })
 
 
+# ---- practice second pass, writer 1 ------------------------------------------------------------------------------
+# Expected traces of the practice sections, drawn from the circuits' own values (the parts' numbers, as
+# circuits.values gives them) and the formulas their facts use (tools/circuits.py). A shape that is not data (a slow turn
+# of the knob, a press held about a second) is said where it is drawn. Text is 10.5 or larger at the usual width of 600,
+# so nothing prints under 8 pt.
+PS = 10.5
+
+
+def _values(ident):
+    """The numbers of one circuit's parts (ohms, farads, volts), by reference, as its facts get them."""
+    import circuits as cs
+    data, parts, _, _ = cs.load()
+    return cs.values(data[ident], parts)
+
+
+def _yaxis(left, top, ph, ymin, ymax, ticks):
+    """A vertical axis with the ticks given as (value, label)."""
+    body = [line(left, top, left, top + ph)]
+    for value, label in ticks:
+        y = top + ph * (1 - (value - ymin) / (ymax - ymin))
+        body += [line(left - 5, y, left, y), text(left - 8, y + 4, label, size=PS, anchor="end")]
+    return body
+
+
+def _xaxis(left, bottom, pw, xmax, ticks):
+    """A horizontal axis with the ticks given as (value, label)."""
+    body = [line(left, bottom, left + pw, bottom)]
+    for value, label in ticks:
+        x = left + pw * value / xmax
+        body += [line(x, bottom, x, bottom + 5), text(x, bottom + 19, label, size=PS)]
+    return body
+
+
+def _pct(share):
+    """A share as a whole percent, for the axes of these drawings."""
+    return f"{round(share * 100)} %"
+
+
+def _rc_square(times, t_ref, half, tau):
+    """A 50 % square of 0 and 1 that rises at t_ref and every two halves after it, through one resistor into one
+    capacitor, worked exactly: each half period starts where the last one ended and moves toward its level with tau.
+    Returns (input, capacitor voltage) at each time asked for."""
+    m_lo = math.floor((min(times) - t_ref) / half) - 12  # twelve halves of settling before the first one shown
+    m_hi = math.floor((max(times) - t_ref) / half) + 1
+    start, value = {}, 0.5
+    for m in range(m_lo, m_hi + 1):
+        level = 1.0 if m % 2 == 0 else 0.0
+        t0 = t_ref + m * half
+        start[m] = (t0, value, level)
+        value = level + (value - level) * math.exp(-half / tau)
+    out = []
+    for t in times:
+        t0, v0, level = start[math.floor((t - t_ref) / half)]
+        out.append((level, level + (v0 - level) * math.exp(-(t - t0) / tau)))
+    return out
+
+
+def pot_roll_trace(ex):
+    """practice/pot: the middle leg's voltage in Roll mode, as the knob goes from one end of its travel to the other and
+    back. The top is pot_facts' top reading (the battery through R1 and the whole potentiometer); the bottom is 0 V.
+    The sixteen seconds are a shape, a slow turn of the knob, not a figure of the parts."""
+    import circuits as cs
+    v = _values("pot")
+    top = v["BT1"] * v["RV1"] / (v["R1"] + v["RV1"])
+    span, w, h, left, pt, pw, ph = 16.0, 600, 320, 84, 30, 490, 220
+    vmax = top * 1.1
+    sweep = lambda t: top * (t / 8.0 if t <= 8.0 else (16.0 - t) / 8.0)
+    y_top = pt + ph * (1 - top / vmax)
+    body = _yaxis(left, pt, ph, 0, vmax, [(0, "0 V"), (top, cs.volts(top))])
+    body.append(line(left, y_top, left + pw, y_top, MUTED, 1, "4 3"))
+    body.append(path([(left + pw * k / 600, pt + ph * (1 - sweep(span * k / 600) / vmax)) for k in range(601)], BLUE, 2.2))
+    body += [line(left, pt + ph, left + pw, pt + ph)] + [line(left + pw * k * 4.0 / span, pt + ph, left + pw * k * 4.0 / span, pt + ph + 5) for k in range(5)]
+    body += [text(left + 8, y_top - 8, "the top reading, knob at the top", size=PS, anchor="start", fill=MUTED),
+             text(left + pw / 2, pt + ph + 44, "time, knob turned slowly", size=PS),
+             text(w / 2, h - 10, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
+    return frame(w, h, body)
+
+
+def slow_rc_trace(ex):
+    """practice/slow-rc: the capacitor's voltage in Roll mode: the battery's voltage until the button is pressed, the fall
+    to pressed_voltage through R2 at the press, and the rise after the release toward the battery's voltage with
+    tau = R1 x C1 (slow_rc_facts). The press at one second and the release at two are a shape, not data."""
+    import circuits as cs
+    v = _values("slow-rc")
+    tau, vb = v["R1"] * v["C1"], v["BT1"]
+    vp = vb * v["R2"] / (v["R1"] + v["R2"])
+    tau_d = v["R2"] * v["C1"]
+    press, release = 1.0, 2.0
+    span = release + 5 * tau
+
+    def cap(t):
+        if t < press:
+            return vb
+        if t < release:
+            return vp + (vb - vp) * math.exp(-(t - press) / tau_d)
+        v_release = vp + (vb - vp) * math.exp(-(release - press) / tau_d)
+        return vb - (vb - v_release) * math.exp(-(t - release) / tau)
+
+    w, h, left, pt, pw, ph = 600, 320, 84, 30, 490, 220
+    vmax = vb * 1.1
+    t1, y1 = release + tau, vb * (1 - math.exp(-1))
+    x1, y1p = left + pw * t1 / span, pt + ph * (1 - y1 / vmax)
+    body = _yaxis(left, pt, ph, 0, vmax, [(0, "0 V"), (vb, cs.volts(vb))])
+    body.append(path([(left + pw * k / 600, pt + ph * (1 - cap(span * k / 600) / vmax)) for k in range(601)], BLUE, 2.2))
+    body += [line(x1, pt, x1, pt + ph, MUTED, 1, "4 3"), line(left, y1p, x1, y1p, MUTED, 1, "4 3"),
+             text(x1 + 6, y1p - 6, "one time constant: " + cs.volts(y1), size=PS, anchor="start", fill=MUTED)]
+    body += [text(left + pw * press / span + 6, pt + 14, "press", size=PS, anchor="start"), text(left + pw * release / span + 6, pt + 30, "release", size=PS, anchor="start")]
+    body += _xaxis(left, pt + ph, pw, span, [(k * 10.0, eng(k * 10.0, "s")) for k in range(6)])
+    body += [line(left + pw * m / span, pt + ph, left + pw * m / span, pt + ph + 6, INK, 1.2) for m in (press, release)]
+    body += [text(left + pw / 2, pt + ph + 44, "time, in Roll mode", size=PS),
+             text(w / 2, h - 10, "expected, from the circuit's numbers; the press is a shape, not measured", size=PS, fill=MUTED)]
+    return frame(w, h, body)
+
+
+def rc_step_charge(ex):
+    """practice/rc-step: channel 2, the capacitor charging through R1 after the square's step, with one time constant
+    (63 %) marked, and the rise from a tenth to nine tenths of its height: a short dashed line from the axis to each
+    crossing, a mark dropped from each crossing to the time axis, and a bracket between the two marks labelled with the
+    rise (2.2 tau, the rc_facts' rise). The heights are shares of the square's own height, since the generator's level
+    differs from board to board."""
+    import circuits as cs
+    v = _values("rc-step")
+    tau = v["R1"] * v["C1"]
+    span = 5 * tau
+    w, h, left, pt, pw, ph = 600, 340, 84, 30, 490, 220
+    vmax = 1.1
+    Y = lambda share: pt + ph * (1 - share / vmax)
+    X = lambda t: left + pw * t / span
+    body = _yaxis(left, pt, ph, 0, vmax, [(0, _pct(0)), (1, _pct(1))])
+    body.append(path([(left + pw * k / 600, Y(1 - math.exp(-span * k / 600 / tau))) for k in range(601)], RED, 2.2))
+    # one time constant: 63 %
+    share63, x1 = 1 - math.exp(-1), X(tau)
+    body += [line(left, Y(share63), x1, Y(share63), MUTED, 1, "4 3"), line(x1, pt, x1, pt + ph, MUTED, 1, "4 3"),
+             text(x1 + 10, Y(share63) + 16, "one time constant: " + _pct(share63), size=PS, anchor="start", fill=MUTED)]
+    # the rise: where the charge reaches a tenth and nine tenths, a mark from each down to the time axis
+    xa, xb = X(-tau * math.log(0.9)), X(-tau * math.log(0.1))
+    for share, x_mark in ((0.1, xa), (0.9, xb)):
+        body += [line(left, Y(share), x_mark, Y(share), MUTED, 1, "2 3"), line(x_mark, Y(share), x_mark, pt + ph, MUTED, 1, "2 3")]
+    body += [text(xa + 8, pt + ph - 8, "a tenth", size=PS, anchor="start", fill=MUTED),
+             text(left + 8, Y(0.9) - 8, "nine tenths", size=PS, anchor="start", fill=MUTED)]
+    # the bracket between the two marks, under the time axis, labelled with the rise (2.2 tau)
+    by = pt + ph + 34
+    body += [line(xa, by, xb, by, INK, 1), line(xa, by - 6, xa, by, INK, 1), line(xb, by - 6, xb, by, INK, 1),
+             text((xa + xb) / 2, by + 16, "rise, " + eng(2.2 * tau, "s", 2), size=PS)]
+    body += _xaxis(left, pt + ph, pw, span, [(k * tau, eng(k * tau, "s")) for k in range(6)])
+    body += [text(left + pw / 2, pt + ph + 68, "time after the step", size=PS),
+             text(w / 2, h - 8, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
+    return frame(w, h, body)
+
+
+def rc_lowpass_xy(ex):
+    """practice/rc-lowpass: the filter in XY, channel 1 across and channel 2 up, at a tenth of the cutoff and at the cutoff.
+    Channel 2's height and lag are the filter's own: A = 1 / sqrt(1 + (f/fc)^2) and a lag of atan(f/fc), with
+    fc = 1 / (2 pi R C) from the parts."""
+    import circuits as cs
+    v = _values("rc-lowpass")
+    fc = 1 / (2 * math.pi * v["R1"] * v["C1"])
+    w, h, r, cy = 600, 330, 96, 170
+    panels = ((fc / 10, "a tenth of the cutoff, " + eng(fc / 10, "Hz", 2)), (fc, "the cutoff, " + eng(fc, "Hz", 2)))
+    body = []
+    for index, (f, title) in enumerate(panels):
+        cx = 160 + index * 300
+        amp = 1 / math.sqrt(1 + (f / fc) ** 2)
+        lag = math.atan(f / fc)
+        pts = [(cx + r * math.sin(2 * math.pi * k / 360), cy - r * amp * math.sin(2 * math.pi * k / 360 - lag)) for k in range(361)]
+        body += [line(cx - r - 10, cy, cx + r + 10, cy, RULE, 1), line(cx, cy - r - 10, cx, cy + r + 10, RULE, 1),
+                 path(pts, BLUE, 2.2), text(cx, cy - r - 24, title, size=PS, fill=INK),
+                 text(cx, cy + r + 28, "channel 1, across", size=PS, fill=BLUE), vertical(cx - r - 18, cy, "channel 2, up")]
+    body.append(text(w / 2, h - 10, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED))
+    return frame(w, h, body)
+
+
+def rc_lowpass_square(ex):
+    """practice/rc-lowpass: one square wave through the filter at the frequency the section sets (rc_facts' square), channel 1
+    the wave going in and channel 2 the capacitor's voltage: the corners rounded, worked exactly from R1 and C1."""
+    v = _values("rc-lowpass")
+    import circuits as cs
+    tau = v["R1"] * v["C1"]
+    f = cs.rc_facts(v)["square_hz"]  # the frequency the section sets, from rc_facts
+    half = 1 / (2 * f)
+    span = 4 * half
+    times = [span * k / 600 for k in range(601)]
+    samples = _rc_square(times, 0.0, half, tau)
+    w, h, left, pw, ph = 600, 360, 84, 490, 100
+    top1, top2 = 44, 190
+    body = _yaxis(left, top1, ph, 0, 1.2, [(0, "low"), (1, "high")])
+    body += _yaxis(left, top2, ph, 0, 1.2, [(0, "low"), (1, "high")])
+    body.append(path([(left + pw * k / 600, top1 + ph * (1 - x / 1.2)) for k, (x, _) in enumerate(samples)], BLUE, 2.2))
+    body.append(path([(left + pw * k / 600, top2 + ph * (1 - y / 1.2)) for k, (_, y) in enumerate(samples)], RED, 2.2))
+    body += [text(left + 6, top1 - 10, "channel 1: the wave going in", size=PS, anchor="start", fill=BLUE),
+             text(left + 6, top2 - 10, "channel 2: the capacitor", size=PS, anchor="start", fill=RED)]
+    body += _xaxis(left, top2 + ph, pw, span, [(k * half, eng(k * half, "s")) for k in range(5)])
+    body += [text(left + pw / 2, top2 + ph + 44, "time", size=PS),
+             text(w / 2, h - 10, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
+    return frame(w, h, body)
+
+
+def rc_highpass_bode(ex):
+    """practice/rc-highpass: the gain against frequency, a Bode plot of a capacitor into a resistor with the output across
+    the resistor: |H| = f / sqrt(f^2 + fc^2), with fc = 1 / (2 pi R C) from the parts, on a logarithmic frequency scale."""
+    import circuits as cs
+    v = _values("rc-highpass")
+    fc = 1 / (2 * math.pi * v["R1"] * v["C1"])
+    f0, f1 = fc / 100, fc * 100
+    w, h, left, pt, pw, ph = 600, 320, 84, 28, 480, 220
+    X = lambda f: left + pw * (math.log10(f) - math.log10(f0)) / (math.log10(f1) - math.log10(f0))
+    Y = lambda share: pt + ph * (1 - share)
+    body = [line(left, pt + ph, left + pw, pt + ph), line(left, pt, left, pt + ph), vertical(30, pt + ph / 2, "channel 2 as a share of channel 1")]
+    for share in (0.0, 0.5, 1.0):
+        body += [line(left - 5, Y(share), left, Y(share)), text(left - 8, Y(share) + 4, _pct(share), size=PS, anchor="end")]
+    for f in (fc / 10, fc, fc * 10):
+        body += [line(X(f), pt + ph, X(f), pt + ph + 5), text(X(f), pt + ph + 19, eng(f, "Hz", 2), size=PS)]
+    body.append(path([(X(f), Y(f / math.sqrt(f * f + fc * fc))) for f in (f0 * (f1 / f0) ** (k / 400) for k in range(401))], BLUE, 2.2))
+    body += [line(X(fc), pt, X(fc), pt + ph, MUTED, 1, "4 3"),
+             text(X(fc) - 8, pt + 14, "the cutoff, " + eng(fc, "Hz", 2), size=PS, anchor="end", fill=MUTED),
+             text(left + pw / 2, pt + ph + 44, "frequency, on a logarithmic scale", size=PS),
+             text(w / 2, h - 10, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
+    return frame(w, h, body)
+
+
+def rc_highpass_spike(ex):
+    """practice/rc-highpass: channel 1 the square wave at a tenth of the cutoff, at the duty the section sets, and channel 2
+    across the resistor: a spike at each edge that dies away in one time constant. The frequency is highpass_facts' (the
+    cutoff's tenth to two figures); the span is the wide view the section's facts choose (time_per_division); the
+    trigger point is at EDGES_PRETRIGGER of the span. Both panels have the same scale per volt: channel 2's is twice as tall."""
+    import circuits as cs
+    v = _values("rc-highpass")
+    tau = v["R1"] * v["C1"]
+    square = cs.highpass_facts(v)["square_hz"]  # highpass_facts' square wave, to two figures
+    half = 1 / (2 * square)
+    apart = cs.EDGES_DUTY / square
+    after = (1 - cs.EDGES_PRETRIGGER) * cs.SCREEN_DIVISIONS
+    wide = cs.time_per_division((apart + 5 * tau) / after)
+    span = wide * cs.SCREEN_DIVISIONS
+    t_ref = cs.EDGES_PRETRIGGER * span
+    times = [span * k / 600 for k in range(601)]
+    samples = _rc_square(times, t_ref, half, tau)
+    w, h, left, pw, ph, ph2 = 600, 470, 84, 490, 100, 200
+    top1, top2 = 44, 190
+    body = _yaxis(left, top1, ph, 0, 1.2, [(0, "low"), (1, "high")])
+    body += _yaxis(left, top2, ph2, -1.2, 1.2, [(0, "0")])
+    body.append(path([(left + pw * k / 600, top1 + ph * (1 - x / 1.2)) for k, (x, _) in enumerate(samples)], BLUE, 2.2))
+    body.append(path([(left + pw * k / 600, top2 + ph2 * (1 - ((x - y) + 1.2) / 2.4)) for k, (x, y) in enumerate(samples)], RED, 2.2))
+    body += [text(left + 6, top1 - 10, "channel 1: the square wave", size=PS, anchor="start", fill=BLUE),
+             text(left + 6, top2 - 10, "channel 2: across the resistor", size=PS, anchor="start", fill=RED)]
+    body += _xaxis(left, top2 + ph2, pw, span, [(k * wide, eng(k * wide, "s", 2)) for k in range(0, cs.SCREEN_DIVISIONS + 1, 2)])
+    body += [text(left + pw / 2, top2 + ph2 + 44, "time", size=PS),
+             text(w / 2, h - 8, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
+    return frame(w, h, body)
+
+
+def rc_highpass_try(ex):
+    """practice/rc-highpass: the try setting, a square at ten times the cutoff through the same filter: the edges sharp and
+    the flat tops sloping toward zero, worked exactly from R1 and C1 (the frequency is highpass_facts' ten_times_hz). The
+    time ticks fall on whole cycles, three figures each; both panels share one scale per volt."""
+    import circuits as cs
+    v = _values("rc-highpass")
+    tau = v["R1"] * v["C1"]
+    f = cs.highpass_facts(v)["ten_times_hz"]
+    half = 1 / (2 * f)
+    period = 1 / f
+    span = 3 * period
+    times = [span * k / 600 for k in range(601)]
+    samples = _rc_square(times, 0.0, half, tau)
+    w, h, left, pw, ph, ph2 = 600, 470, 84, 490, 100, 200
+    top1, top2 = 44, 190
+    body = _yaxis(left, top1, ph, 0, 1.2, [(0, "low"), (1, "high")])
+    body += _yaxis(left, top2, ph2, -1.2, 1.2, [(0, "0")])
+    body.append(path([(left + pw * k / 600, top1 + ph * (1 - x / 1.2)) for k, (x, _) in enumerate(samples)], BLUE, 2.2))
+    body.append(path([(left + pw * k / 600, top2 + ph2 * (1 - ((x - y) + 1.2) / 2.4)) for k, (x, y) in enumerate(samples)], RED, 2.2))
+    body += [text(left + 6, top1 - 10, "channel 1: the square wave", size=PS, anchor="start", fill=BLUE),
+             text(left + 6, top2 - 10, "channel 2: across the resistor", size=PS, anchor="start", fill=RED)]
+    body += _xaxis(left, top2 + ph2, pw, span, [(k * period, eng(k * period, "s", 3)) for k in range(4)])
+    body += [text(left + pw / 2, top2 + ph2 + 44, "time", size=PS),
+             text(w / 2, h - 8, "expected, from the circuit's numbers, not measured", size=PS, fill=MUTED)]
+    return frame(w, h, body)
+
+
+DRAWINGS.update({  # practice second pass, writer 1
+    "pot-roll-trace": pot_roll_trace, "slow-rc-trace": slow_rc_trace, "rc-step-charge": rc_step_charge,
+    "rc-lowpass-xy": rc_lowpass_xy, "rc-lowpass-square": rc_lowpass_square, "rc-highpass-bode": rc_highpass_bode,
+    "rc-highpass-spike": rc_highpass_spike, "rc-highpass-try": rc_highpass_try,
+})
+
+
+
 def placeholder(ident):
     w, h = 560, 120
     body = [f'<rect x="4" y="4" width="{w - 8}" height="{h - 8}" fill="{WASH}" stroke="{RED}" stroke-width="1.5" '
