@@ -10,7 +10,8 @@ The method is in {{ ref("opening/live", "Measure on the open board while it runs
 
 The end with the printed lines across it is the stripe end. Our diode test, made with the cell out, read {{ board.inside.measured.ss34_diode_test }}
 with {{ board.inside.measured.ss34_diode_test_leads }}, and {{ board.inside.measured.ss34_diode_test_reversed }} with the leads the other way round.
-That is a diode test, with the meter's own small current and the cell out. It is not the reading this section asks for, and it is
+So the diode conducts from the end nearer the oscilloscope sockets to the end with the printed lines: the first is its anode, the second its
+cathode. That is a diode test, with the meter's own small current and the cell out. It is not the reading this section asks for, and it is
 not a value to compare with it.
 
 ### Two readings to the same ground
@@ -21,19 +22,22 @@ the oscilloscope sockets, then on the end with the printed lines across it. The 
 oscilloscope sockets less the reading on the end with the printed lines, whichever you take first.
 
 Why it is done this way: on a breadboard both leads go on the part ({{ ref("dmm-functions/across", "The voltage across one part") }}); on a
-crowded board, with one lead fixed and one hand free, two readings to the same ground give the same figure.
+crowded board, with one lead fixed and one hand free, two readings to the same ground give the same figure, as near as the meter's own load on the board allows.
 
-1. Switch off, take out the USB cable, take the cell out, and open the back as {{ ref("opening/back", "Open the back, and close it again") }} says.
+1. Switch off, take out the USB cable, take off the test leads, the probes and the generator's leads, take the cell out, and open the back as {{ ref("opening/back", "Open the back, and close it again") }} says.
 2. Clip the black lead on the ground point that {{ ref("opening/live-ground", "Where the black lead goes") }} gives, before the cell goes in,
-   and leave it there. Its first choice is the generator's ground terminal, outside the case, away from the cell. Its second is the edge of
+   and leave it there. Its first choice, where its continuity check found it joined to the spring, is the generator's ground terminal, outside
+   the case, away from the cell. Its second is the edge of
    the metal shield on the battery side, which lies by the cell holder: with the clip there, the caution below applies. Set the second
    instrument to DC volts with the red lead in the VΩHz jack, and check its three things, before the cell goes in.
-3. Put the cell in last, switch on, and check the three things once more, as the method says. With the sleeved red tip, touch the end
+3. If the clip is on the shield by the cell holder, read the caution below before the cell goes in. Put the cell in last, switch on, and check
+   the three things once more, as the method says. With the sleeved red tip, touch the end
    nearer the oscilloscope sockets and read the voltage: that is the first reading. The other hand works the instrument's switch
    while the tip hand stays still.
 4. Lift the tip, touch the end with the printed lines across it, and read again: that is the second reading. Keep the instrument in the same
-   state for both readings: the same function and range, and the cell in throughout.
-5. Then take the cell out, lift the tip and unclip the lead, as the method says.
+   state for both readings: the same function and range, and the cell in throughout. The board must not change between them either: let
+   each reading settle before you lift the tip. A reading that keeps moving means the board is changing, and the difference then means little.
+5. Then switch off, take the cell out, lift the tip and unclip the lead, as the method says.
 
 :::: {.callout .safety}
 A metal bridge across the two ends of the cell shorts it, and a lithium cell that is shorted can heat and catch fire. The black lead's
@@ -43,8 +47,7 @@ That is why the cell goes in last.
 
 ### What the reading shows
 
-Nobody has yet made this reading on our board, with the cell in, so we print no figure for it. The diode test above is a different reading,
-made with the cell out, and it is not a value to compare with this one.
+Nobody has yet made this reading on our board, with the cell in, so we print no figure for it.
 
 A forward-conducting diode, with the end nearer the oscilloscope sockets at the higher voltage, gives a small positive difference. A negative
 difference means the diode is reverse-biased in its circuit, or the difference was taken the other way round. A positive difference does not
@@ -53,10 +56,10 @@ by itself show conduction. We have not established the states this diode can be 
 ### The checks
 
 - **The good instrument.** Read the same two ends, with the same two readings to ground, on the good instrument, set up the same way, one
-  instrument after the other, with the first one's leads off and the cell out between. Two readings that match mean the set-up agrees. A
+  instrument after the other, with the first one's leads off and the cell out between. If its figure matches yours, with each board settled, the set-up agrees. A
   difference is a reason to read again, set up the same way, before the diode is suspected.
 - **The order.** Read the two ends again, the end with the printed lines first this time, with the set-up unchanged, and take the same
-  difference: the end nearer the oscilloscope sockets less the end with the printed lines. It should come out the same. If it does not, read
+  difference: the end nearer the oscilloscope sockets less the end with the printed lines. It should come out the same. If it does not, the board may have changed between the readings, so read
   again, and check that the clip is on the ground point and the tip is on the end you meant.
 - **The supply.** If the figure is larger than the cell's own (read under {{ menu("Display", "Battery") }}, set to volts), check the
   set-up first. We have not established what feeds this diode, so a large figure is not on its own a fault.
