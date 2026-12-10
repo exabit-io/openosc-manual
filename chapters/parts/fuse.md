@@ -56,7 +56,7 @@ We do not know where the ZT-703S fuses are. Find them on your own instrument, as
 
 ### Measure it
 
-Test a fuse out of its circuit, with every supply off, as {{ ref("bench/safe", "Stay safe while you build") }} says. Use the continuity test of {{ ref("dmm-first/continuity-tests#testing-a-fuse", "Testing a fuse") }}, and touch the tips together before the fuse and again after: the meter must beep both times. Test a known good fuse of the same kind first, so that you know the test works.
+Test a fuse out of its circuit, with every supply off, as {{ ref("bench/safe", "Stay safe while you build") }} says. Use the continuity test of {{ ref("dmm-first/continuity-tests", "Testing a fuse") }}, and touch the tips together before the fuse and again after: the meter must beep both times. Test a known good fuse of the same kind first, so that you know the test works.
 
 {% if board.inside is defined %}
 We read the fuses of ours on ohms, {{ board.inside.fuses.resistance_read }}: {{ board.inside.fuses.a_jack.resistance_seen }} for the fuse of the 10A jack and {{ board.inside.fuses.ma_jack.resistance_seen }} for the fuse of the mA jack. These readings are not a specification.
