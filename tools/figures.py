@@ -3226,7 +3226,7 @@ def numbers_usb_roles(ex):
     w, h = 600, 260
     body = [text(w / 2, 22, "the host starts every transfer; the device answers", size=TEXT, fill=MUTED)]
     body.append(frame_box(40, 60, 170, 70, "host: the computer"))
-    body.append(frame_box(390, 60, 170, 70, "device: the instrument"))
+    body.append(frame_box(390, 60, 170, 70, "device: board or instrument"))
     body.append(frame_box(390, 170, 170, 52, "power bank: power only"))
     body.append(line(210, 80, 390, 80, colour=BLUE, width=2.4))
     body.append(text(300, 72, "power (VBUS)", size=TEXT, fill=INK))
@@ -3236,7 +3236,7 @@ def numbers_usb_roles(ex):
     body.append(text(300, 146, "answer, from the device", size=TEXT, fill=MUTED))
     body.append(line(475, 170, 475, 130, colour=BLUE, width=2.4))
     body.append(text(468, 152, "power only: no transfer", size=TEXT, anchor="end", fill=MUTED))
-    body.append(text(w / 2, 246, "the data lines carry the request and the answer; the power bank has no host role",
+    body.append(text(w / 2, 246, "the data lines carry the request and the answer",
                      size=TEXT, fill=MUTED))
     return frame(w, h, body)
 

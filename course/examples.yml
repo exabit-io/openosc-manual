@@ -216,3 +216,5 @@ examples:
   # edition F, writer 2 (numbers/starting): the Uno's Optiboot loader (course/datasheets.yml, optiboot) and the chip's
   # watchdog time-out at 5.0 V (atmega328p, watchdog_1s): the wait from the release of the reset to the first edge.
   loader-wait:     {kind: loader_wait, boot: optiboot, chip: atmega328p, watchdog: watchdog_1s, delay: reset_delay_crystal}
+  # edition F, writer 2 (numbers/usb-roles): the USB 2.0 specification's figures, from course/datasheets.yml (usb20).
+  ds-usb20: {kind: datasheet, datasheet: usb20}

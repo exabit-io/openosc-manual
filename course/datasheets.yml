@@ -347,7 +347,7 @@ datasheets:
     document: "Universal Serial Bus Specification Revision 2.0, April 27, 2000 (usb_20.pdf, read from usb.org's USB 2.0 document bundle)"
     url: https://www.usb.org/sites/default/files/usb_20_20250603.zip
     figures:
-      host_supplies: {text: "the host supplies power for the devices connected directly to it", page: 18, condition: "Section 4.3.1, Power Distribution"}
+      host_supplies: {text: "the host supplies power for use by USB devices that are directly connected", page: 18, condition: "Section 4.3.1, Power Distribution"}
       host_initiates: {text: "the host controller initiates all data transfers", page: 18, condition: "Section 4.4, Bus Protocol"}
       vbus_high_power_port: {text: "4.75 V to 5.25 V", page: 178, condition: "Table 7-7 in Section 7.3.2, high-power port, Note 2: measured at the A receptacle"}
       vbus_low_power_port: {text: "4.40 V to 5.25 V", page: 178, condition: "Table 7-7 in Section 7.3.2, low-power port, Note 2: measured at the A receptacle"}
