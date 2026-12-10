@@ -8,6 +8,13 @@
 examples:
   ohm-loop:     {kind: ohm, parts: {V: bt-9v, R: r-1k}}
   ohm-loop-10k: {kind: ohm, parts: {V: bt-9v, R: r-10k}}
+  # power/step-down: the module's input, the kit's battery; the output at its maximum, 37 V (ds-lm2596 output_max, page 1,
+  # given here as the same figure), into a kit resistor of 1 kΩ, rated at a quarter watt; the module set to 5 V into 1 kΩ
+  step-down-in:   {kind: ohm, parts: {V: bt-9v, R: r-1k}}
+  step-down-max:  {kind: resistor_power, given: {V: 37.0, R: 1000.0}, rating: 0.25}
+  step-down-load: {kind: ohm, given: {V: 5.0, R: 1000.0}}
+  # power/step-down: the duty for a set output out of the battery: the output over the input
+  step-down-duty: {kind: ratio, parts: {V: bt-9v}, out: 5.0}
   # practice/pwm: what flows through the output. No data of ours gives the generator's highest level, so the bound is
   # per volt of the high level the reader reads in step 2: R1 passes this current for each volt.
   pwm-load:     {kind: ohm, parts: {R: r-10k}, given: {V: 1.0}}

@@ -735,6 +735,12 @@ def duty(v, entry):
     return {"duty": percent(entry["compare"] / period), "counts": f"{period:g}", "compare": f"{entry['compare']:g}"}
 
 
+def ratio(v, entry):
+    """A set output over the battery's voltage: the output, the input and their ratio (power/step-down)."""
+    out = entry["out"]
+    return {"vout": eng(out, "V"), "vin": eng(v["V"], "V"), "ratio": f"{out / v['V']:.2f}"}
+
+
 def sketch_byte(v, entry):
     """numbers/binary: one byte a sketch sends, the byte at `index` of its text constant (circuits.constant): its character,
     its decimal and hex, its bits most significant first as a number is written, and the same bits as they leave the
@@ -917,7 +923,7 @@ def loader_wait(v, entry):
             "raw_watchdog": f"{watchdog:.6f}", "raw_total": f"{total:.6f}"}
 
 
-KINDS = {"loader_wait": loader_wait, "dma_plan": dma_plan, "module_steps": module_steps, "dac_points": dac_points, "sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
+KINDS = {"loader_wait": loader_wait, "dma_plan": dma_plan, "module_steps": module_steps, "dac_points": dac_points, "sketch_byte": sketch_byte, "bit_time": bit_time, "sketch_number": sketch_number, "sketch_period": sketch_period,"firmware": firmware, "meter_step": meter_step, "duty": duty,"ohm": ohm, "ratio": ratio, "rc": rc, "tolerance": tolerance, "colour_code": colour_code, "code3": code3,
          "divider_pot": divider_pot, "resistor_power": resistor_power, "cells": cells, "ppm": ppm, "part": part, "code4": code4, "series2": series2,
          "parallel2": parallel2, "joint3": joint3, "loaded_divider": loaded_divider, "source_load": source_load, "wave": wave,
          "ladder2": ladder2, "superposition_node": superposition_node,

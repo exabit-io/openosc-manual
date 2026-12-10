@@ -385,6 +385,7 @@ datasheets:
       supply_adj:    {text: "4.5 V to 40 V in, 0.2 A to 3 A out", page: 6, condition: "adjustable version, Section 7.8: the feedback voltage test"}
       output_range:  {text: "1.2 V to 37 V, ±4% at most over line and load", page: 1, condition: "adjustable version, the features list"}
       reference:     {text: "1.23 V typical; 1.193 V to 1.267 V at 25 °C; 1.18 V to 1.28 V from −40 °C to 125 °C", page: 6, condition: "feedback voltage V_FB, Section 7.8: output programmed for 3 V, 4.5 V to 40 V in, 0.2 A to 3 A"}
+      output_max:    {text: "37 V", page: 1, condition: "adjustable version, the top of the output range 1.2 V to 37 V, the features list"}
       vref:          {text: "1.23 V", page: 28, condition: "V_REF in equation 5, Section 9.2.2.2.1: the reference the output is set from"}
       feedback_bias: {text: "10 nA typical, 50 nA at most at 25 °C; 100 nA at most from −40 °C to 125 °C", page: 7, condition: "feedback bias current, Section 7.9, with V_FB = 1.3 V"}
       formula:       {text: "V_OUT = V_REF × (1 + R2 / R1), with V_REF = 1.23 V", page: 28, condition: "equation 5, Section 9.2.2.2.1: programming the output voltage"}
