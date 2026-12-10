@@ -28,5 +28,6 @@ again.
 8. Build question 4's chain on the breadboard and measure the voltage across each resistor, with nothing taken out
    ({{ ref("electricity/resistance", "The voltage across one part") }}). Do the two add up to the battery's reading?
 9. Measure question 5's pair on resistance, out of any circuit. Is the reading less than either resistor alone?
-10. Hold the probe tips in your two hands with the meter on resistance, then wet your fingers and hold them again. What
+10. With the USB cable out and nothing else connected to the leads, hold the probe tips in your two hands with the
+    meter on resistance, then wet your fingers and hold them again. What
     changes, and why? ({{ ref("electricity/materials", "Conductors and insulators") }})
