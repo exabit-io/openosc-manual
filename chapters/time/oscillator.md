@@ -46,7 +46,11 @@ A short through the instrument and the computer can damage both. The instrument'
 4. Show the counter on channel 1, as in {{ ref("scope-measure/counter", "Show the counter on the waveform") }}. Leave {{ says("Clock correction") }} at zero. Wait until no {{ says("?") }} follows the number.
 5. Read the counter, and write down every digit it shows with its unit. Read the {{ says("f") }} readout beside it, as in {{ ref("scope-measure/readouts", "Automatic measurements") }}, and write that down too.
 6. Read the counter again every minute, until the reading stops moving in one direction. Write down the lowest and the highest reading.
-7. Work out the difference: the reading less {{ k.set }}, over {{ k.set }}, times a million. At {{ k.set }}, 1 ppm is {{ k.one }}, 100 ppm is {{ k.hundred }} and 1000 ppm is {{ k.thousand }}.
+7. Work out the difference, where $f$ is the reading:
+
+   $$\frac{f - {{ k.set | tex }}}{ {{ k.set | tex }} } \times 10^6$$
+
+   At {{ k.set }}, 1 ppm is {{ k.one }}, 100 ppm is {{ k.hundred }} and 1000 ppm is {{ k.thousand }}.
 
 **Check.** The counter and the {{ says("f") }} readout agree as far as the readout's digits go. The difference you found is the two clocks together, the board's and the instrument's, and neither has been checked against a standard. The counter's {{ says("Clock correction") }} row, left at zero here, is for someone who owns a better reference. A small difference does not show that both clocks are exact, because their errors can cancel. If the board's clock is a ceramic resonator, a difference of thousands of parts per million is within what a sheet allows: the one we read gives {{ rs.tolerance }} ({{ rs.tolerance_condition }}, page {{ rs.tolerance_page }}), which on 16 MHz is {{ rp.ppm }} parts per million, {{ rp.off }} either way. A difference far beyond the crystal's tolerance ({{ ref("time/crystal", "The crystal and the ceramic resonator") }}) does not come from that tolerance alone. The part you looked at is the evidence for which clock the board has: the number only agrees with it, or does not.
 
