@@ -316,7 +316,7 @@ inside:
     # document and is never committed; figures are in our words with page and condition. Its printed page numbers
     # are its PDF pages.
     maker: "Reomax Electronics"
-    maker_full: "Dongguan Reomax Electronics Co., Ltd"   # as the sheet's first page names it
+    maker_full: "Dongguan Reomax Electronics Co., LTD"   # as the sheet's first page names it
     series: "BFC"
     series_is: "its fast-acting ceramic tube fuses of 5 × 20 mm"
     series_is_from: "the title of the maker's data sheet, page 1"
@@ -346,9 +346,17 @@ inside:
       # current it is taken at.
       - {what: "Largest voltage across the fuse", figure: "1500 mV for 630 mA, 1800 mV for 500 mA, 200 mV for 10 A", condition: "a maximum; the current is not stated", page: "3 and 4"}
       - {what: "Size", figure: "caps 5.2 mm ± 0.2 across, 20 mm ± 0.5 long", condition: "the version without leads", page: "5"}
-      - {what: "Working temperature", figure: "−55 °C to +125 °C", condition: "outside 20 °C to 30 °C the rating is to be taken from the sheet's curve", page: "8 and 9"}
+      - {what: "Working temperature", figure: "−55 °C to +125 °C", condition: "outside 20 °C to 30 °C the sheet says to consider the effect on the rating, and refers to its curve", page: "8 and 9"}
     sheet_has_600ma: false                       # pages 3 and 4: 500 mA (BFC0500A), then 630 mA (BFC0630A)
     sheet_ratings_ma: [100, 125, 160, 200, 250, 315, 400, 500, 630, 800]   # the table's mA rows; then 1 A to 31.5 A
+    # Other makers' sheets, read on their own site by editor-4 on 2026-12-10 (job 10), for what a buyer meets. The
+    # large makers' pages (Littelfuse 235 and 216, Eaton GMA and S501, Schurter SP, Mersen 5HF) refused automated
+    # reading and are not read: nothing is printed of them. A figure here is that sheet's, in our words.
+    catalogues_read:
+      - {maker: "OptiFuse", series: "FCD", sheet: "5 x 20 mm Fast-Acting Ceramic Tube Fuse, Rev O, 12/2025", body: ceramic, standard: "IEC 60127", near_600ma: "500 mA and 630 mA, no 600 mA", has_600ma: false, breaking: "1500 A at 250 V AC"}
+      - {maker: "OptiFuse", series: "FSD", sheet: "5 x 20 mm Fast-Acting Glass Tube Fuse, Rev I, 12/2025", body: glass, standard: "IEC 60127", near_600ma: "500 mA and 630 mA, no 600 mA", has_600ma: false, breaking: "35 A at 250 V AC, or ten times the rating if that is more"}
+      - {maker: "OptiFuse", series: "FSC", sheet: "5 x 20 mm Fast-Acting Glass Tube Fuse, Rev E, 06/2026", body: glass, standard: "UL 248-14", near_600ma: "500 mA, 600 mA and 630 mA", has_600ma: true, breaking: "35 A at 250 V AC", breaking_range: "its ratings from 32 mA to 1 A"}
+    catalogues_read_on: "10 December 2026"
     # The stamp BFC is the speed marking (the owner, 2026-12-10: "the photographs of our fuses show BFC stamped on
     # them"): the series' name, and the series is the maker's fast-acting one. The sheet calls BFC the series' name
     # and does not read it letter by letter; neither does the manual. The sheet's example print also shows separate
@@ -358,7 +366,7 @@ inside:
     # The series' figure, reached through the same stamp. No letter for it is printed on our caps (and the sheet
     # contradicts itself on that letter: not to be printed, the brief of job 10).
     breaking_capacity: "1500 A at 250 V AC"
-    breaking_capacity_from: "the series' figure in the maker's data sheet, page 7"
+    breaking_capacity_from: "the maker's data sheet, page 7"
     breaking_capacity_printed: false             # no letter for it on our caps
   # Every part whose marking was read on a photograph, one row of the printed table each. `marking` is what
   # is printed on the part. `what` is there only where something says what the part is, and `known_from`
