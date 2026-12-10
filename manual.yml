@@ -456,6 +456,14 @@ parts:
           - {id: oscillator, title: "A clock from a crystal", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "7.1.6", "title": "Quartz-crystal oscillators", "page": "443"}, {"section": "13.13", "title": "Phase-locked loops", "page": "955"}]}
           - {id: counting, title: "Counting and dividing", brief: "Brief: job9/BRIEFS-D.md.", sources: [.team/METHOD.md], read: [{"section": "10.4.2", "title": "Clocked flip-flops", "page": "734"}, {"section": "10.5.2", "title": "Counters", "page": "741"}, {"book": "mims", "title": "Sequential logic circuits", "page": "88"}]}
           - {id: try, title: "Things to try and to work out", brief: "Questions on the chapter, worked from data; the answers are in the chapter Answers.", sources: [course/examples.yml]}
+      - id: between
+        title: Between voltages and numbers
+        brief: "Chapter text: sampling, codes, the meter's counts, numbers made into voltages, pulses, the limits."
+        sources: [.team/METHOD.md]
+        sections:
+          - {id: sampling, title: "Taking a voltage at moments", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.5.1", "title": "Digitizing: aliasing, sampling rate, and sampling depth", "page": "900"}]}
+          - {id: to-number, title: "A voltage becomes a number", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.1.1", "title": "The basic performance parameters", "page": "879"}, {"section": "13.5.1", "title": "Digitizing: aliasing, sampling rate, and sampling depth", "page": "900"}]}
+          - {id: limits, title: "What steps and rates do to a reading", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.5.1", "title": "Digitizing: aliasing, sampling rate, and sampling depth", "page": "900-901"}]}
       - id: practice
         title: Practice circuits
         brief: "Why build circuits to learn an instrument, what this chapter needs, and the order to take the circuits in. Every circuit runs from a 9 V battery or from the instrument's own generator."
