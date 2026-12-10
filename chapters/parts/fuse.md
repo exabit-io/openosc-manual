@@ -8,7 +8,7 @@ A wire heats as the square of the current through it and its resistance (physics
 
 ### What it looks like
 
-A fuse is a small cylinder with a metal cap at each end. A common size is 5 mm across and 20 mm long, written 5 × 20 mm. The maker's sheet for the BFC series gives its body as {{ ds.body }} ({{ ds.body_condition }}, page {{ ds.body_page }}). Its marking scheme has {{ ds.mark_speed }} for the speed, {{ ds.mark_current }} for the rated current and {{ ds.mark_voltage }} for the rated voltage ({{ ds.mark_speed_condition }}, page {{ ds.mark_speed_page }}).
+A fuse is a small cylinder with a metal cap at each end. A common size is 5 mm across and 20 mm long, written 5 × 20 mm. The maker's sheet for the BFC series gives its body as {{ ds.body }} ({{ ds.body_condition }}, page {{ ds.body_page }}). Its marking scheme has {{ ds.mark_speed }} for the speed, {{ ds.mark_current }} for the rated current and {{ ds.mark_voltage }} for the rated voltage ({{ ds.mark_speed_condition }}, page {{ ds.mark_speed_page }}).
 
 {% if board.inside is defined %}
 {% set f = board.inside.fuses %}
@@ -27,10 +27,10 @@ We have not examined the fuses of the ZT-703S, and no source gives their ratings
 
 A fuse has five ratings: current, voltage, speed, size and breaking capacity. The replacement must match the old fuse in all five. The steps are in {% if board.inside is defined %}{{ ref("opening/fuse-choice", "Choose a fuse") }}{% else %}{{ ref("safety/current-jacks", "If a fuse has blown") }}{% endif %}; here is what each rating means.
 
-- **Current.** The largest current the fuse carries for a long time without opening. The replacement is the same value, or the next lower one, never higher. A higher rating lets more current pass before the fuse opens, so the wire or the instrument can heat first. The sheet's table has no row for 600 mA, so no figure in this section is for a 600 mA fuse.
+- **Current.** The largest current the fuse carries for a long time without opening. The replacement is the same value, or the next lower one, never higher. A higher rating lets more current pass before the fuse opens, so the wire or the instrument can heat first. {% if board.inside is defined %}The sheet's table has no row for 600 mA, so no figure in this section is for a 600 mA fuse.{% endif +%}
 - **Voltage.** The highest voltage at which the fuse can open the circuit without an arc carrying on across it. The replacement is the same or higher. The series is rated {{ ds.voltage }} ({{ ds.voltage_condition }}, page {{ ds.voltage_page }}).
 - **Speed.** A quick-acting fuse, marked F, opens soon after its current is passed. A time-delay fuse, marked T, tolerates a short surge. {% if board.inside is defined %}Our caps name their series, {{ board.inside.fuses.series }}, and the title of the maker's sheet calls that series {{ ds.speed }} (page {{ ds.speed_page }}). So choose quick acting, as {{ ref("opening/fuse-choice", "Choose a fuse") }} says.{% else %}Read the letter on your own fuse, and choose the same speed.{% endif +%}
-- **Size.** The same 5 × 20 mm, so that it fits its clips.
+- **Size.** The same 5 × 20 mm, so that it fits its clips.
 - **Breaking capacity.** The largest fault current the fuse can switch off without failing. Catalogues mark a high one H and a low one L. A fault can draw far more than the rating, and a low-breaking fuse can burst. Choose H. The series' figure is {{ ds.breaking }} ({{ ds.breaking_condition }}, page {{ ds.breaking_page }}).{% if board.inside is defined and board.inside.fuses.breaking_capacity_printed is sameas false %} No letter for it is printed on our caps; the figure is the series', from its sheet, not a print on ours.{% endif +%}
 
 How fast a fuse opens, at each multiple of its rating, is in {{ ref("parts/fuse-speed", "How fast a fuse opens") }}.
