@@ -737,7 +737,7 @@ def bit_time(v, entry):
 
 def sketch_number(v, entry):
     """numbers/program: an integer constant a sketch sets (circuits.constant), in decimal, in hexadecimal bytes, and in
-    bits as the program holds it in `bits` places (a 16-bit number is two bytes, the high one first)."""
+    bits as the program holds it in `bits` places (a 16-bit number is written as two bytes, the high one first)."""
     from circuits import constant
     value = int(str(constant(entry["sketch"], entry["name"])).rstrip("UuLl"))
     width = int(entry.get("bits", 16))
@@ -757,7 +757,7 @@ def sketch_period(v, entry):
     division = max(base for base in _firmware_time_bases() if base <= period / 4 * (1 + 1e-9))  # four divisions a period
     return {"half": eng(half * 1e-6, "s", 3), "period": eng(period, "s", 3), "freq": eng(1 / period, "Hz", 3),
             "to": eng(int(entry["to"]) * 1e-6, "s", 3), "after": eng(after, "s", 3), "moved": eng(after - period, "s", 3),
-            "division": eng(division, "s", 3)}
+            "division": eng(division, "s", 3), "pixel": eng(division / 30, "s", 2)}  # 300 plot pixels, ten divisions
 
 
 def module_steps(v, entry):

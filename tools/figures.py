@@ -2976,10 +2976,13 @@ def numbers_program_loop(ex):
     for k, label in enumerate(steps):
         body.append(frame_box(40, 46 + k * 42, 250, 30, label))
     body.append(text(330, 34, "the same loop as numbers", size=TEXT, anchor="start", fill=MUTED))
-    rows = ["D9 high: 1", f"wait: {n['dec']} = {n['hex']} in hexadecimal", f"  = {n['bits']} in bits (two bytes)",
-            "D9 low: 0", f"wait: {n['dec']} = {n['hex']} in hexadecimal"]
-    for k, label in enumerate(rows):
-        body.append(text(330, 64 + k * 26, label, size=TEXT, anchor="start", fill=INK))
+    rows = {0: ["D9 high: 1"], 1: [f"wait: {n['dec']} = {n['hex']} in hexadecimal", f"= {n['bits']} in bits (two bytes)"],
+            2: ["D9 low: 0"], 3: [f"wait: {n['dec']} = {n['hex']} in hexadecimal", f"= {n['bits']} in bits (two bytes)"]}
+    for k, lines in rows.items():  # each row beside its step box, centred on it
+        centre = 46 + k * 42 + 15
+        for j, label in enumerate(lines):
+            y = centre + 4 - (len(lines) - 1) * 7 + j * 14
+            body.append(text(330, y, label, size=TEXT, anchor="start", fill=INK))
     body.append(text(w / 2, h - 16, f"the period is two waits: {p['period']}, a frequency of {p['freq']}, plus the loop's own time",
                      size=TEXT, fill=INK))
     return frame(w, h, body)
