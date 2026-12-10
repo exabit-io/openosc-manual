@@ -461,7 +461,10 @@ parts:
         brief: "Chapter text: high and low, base two, gates, holding a bit, buses, a program as numbers."
         sources: [.team/METHOD.md]
         sections:
+          - {id: levels, title: "High and low", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "10.1.2", "title": "Logic states", "page": "704"}, {"section": "12.1.2", "title": "Input and output characteristics", "page": "794"}, {"book": "mims", "title": "Digital integrated circuits", "page": "80"}]}
           - {id: binary, title: "Counting with two digits", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "10.1.3", "title": "Number codes", "page": "705"}, {"book": "mims", "title": "The binary connection", "page": "81"}]}
+          - {id: logic, title: "Deciding with two levels", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "10.1.4", "title": "Gates and truth tables", "page": "708"}, {"book": "mims", "title": "Digital integrated circuits", "page": "80"}]}
+          - {id: memory, title: "Holding a bit", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "10.4.1", "title": "Devices with memory: flip-flops", "page": "728"}, {"book": "mims", "title": "Sequential logic circuits", "page": "88"}]}
           - {id: buses, title: "Bits one after another, or side by side", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "14.6", "title": "Parallel buses and data links", "page": "1028"}, {"section": "14.7", "title": "Serial buses and data links", "page": "1032"}, {"section": "14.7.8", "title": "Asynchronous serial (RS-232, RS-485)", "page": "1038"}, {"book": "mims", "title": "The binary connection", "page": "81"}]}
           - {id: program, title: "A program is numbers too", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "14.1", "title": "Computer architecture: CPU and data bus", "page": "990"}]}
       - id: between
@@ -471,7 +474,9 @@ parts:
         sections:
           - {id: sampling, title: "Taking a voltage at moments", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.5.1", "title": "Digitizing: aliasing, sampling rate, and sampling depth", "page": "900"}]}
           - {id: to-number, title: "A voltage becomes a number", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.1.1", "title": "The basic performance parameters", "page": "879"}, {"section": "13.5.1", "title": "Digitizing: aliasing, sampling rate, and sampling depth", "page": "900"}]}
+          - {id: meter, title: "The meter's counts", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.8", "title": "ADCs III: integrating", "page": "912"}]}
           - {id: to-voltage, title: "A number becomes a voltage", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.2", "title": "Digital-to-analog converters", "page": "881"}]}
+          - {id: pulses, title: "Pulses as a voltage", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.2.8", "title": "PWM as digital-to-analog converter", "page": "888"}]}
           - {id: limits, title: "What steps and rates do to a reading", brief: "Brief: job9/BRIEFS-E.md.", sources: [.team/METHOD.md], read: [{"section": "13.5.1", "title": "Digitizing: aliasing, sampling rate, and sampling depth", "page": "900-901"}]}
       - id: practice
         title: Practice circuits
