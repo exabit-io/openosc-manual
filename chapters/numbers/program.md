@@ -21,7 +21,7 @@ This sketch is NOT RUN. Its host check compiles it against stand-ins, and we hav
 
 1. Set the time per division to {{ p.division }}, which shows four divisions a period, and the channel to 2 V per division, so that the pin's whole swing fits the screen. Set the trigger on the rising edge of channel 1, as {{ ref("scope-trigger/edge", "The edge trigger") }} describes, so that the trace starts at the same point each time.
 2. Put the two cursors on two rising edges one period apart, and read the period. It should be {{ p.period }} plus the loop's own time.
-3. Change the constant to {{ p.to }} in the sketch, load it again the same way, and read the period.
+3. Change HALF_US to {{ p.to_us }} (microseconds) in the sketch, load it again the same way, and read the period.
 
 **Check.** Subtract the first period from the second. The difference must be {{ p.moved }}, to within the cursor's step: each reading is good to a pixel, {{ p.pixel }}, so the difference is good to about two. It is twice the change in the wait: the wait goes from {{ p.half }} to {{ p.to }}, and two waits make a period. The loop's own time is the same in both readings, so it cancels. If the difference is half of {{ p.moved }}, the cursors were half a period apart, not a whole one.
 

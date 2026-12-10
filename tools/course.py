@@ -757,7 +757,8 @@ def sketch_period(v, entry):
     division = max(base for base in _firmware_time_bases() if base <= period / 4 * (1 + 1e-9))  # four divisions a period
     return {"half": eng(half * 1e-6, "s", 3), "period": eng(period, "s", 3), "freq": eng(1 / period, "Hz", 3),
             "to": eng(int(entry["to"]) * 1e-6, "s", 3), "after": eng(after, "s", 3), "moved": eng(after - period, "s", 3),
-            "division": eng(division, "s", 3), "pixel": eng(division * entry["columns"] / entry["plot"], "s", 2)}  # one pixel: the plot over the divisions
+            "division": eng(division, "s", 3), "pixel": eng(division * entry["columns"] / entry["plot"], "s", 2),
+            "to_us": f"{int(entry['to'])}"}  # one pixel: the plot over the divisions
 
 
 def module_steps(v, entry):
