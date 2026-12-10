@@ -73,7 +73,7 @@ on its battery, with its USB cable out, for every measurement here.
   held low, a leg against the ground row, or a sensor that stops answering before the read all give this message. Before you
   touch a leg or R1, disconnect every supply the drawing shows, as in
   {{ ref("bench/safe", "Stay safe while you build") }}. Then check the legs against the drawing and R1.
-- **"Read error" in the Serial Monitor.** The check byte failed, which points to a loose leg or a missing R1. Nine zero bytes
+- **"Read error" in the Serial Monitor.** The check byte failed, which points to a loose leg or a missing R1. {{ c.scratchpad }} zero bytes
   after the sensor has answered give this message too. A data wire held low gives "No sensor found" instead. Disconnect the
   supplies as above, then check the legs and R1.
 - **No rows in the decoder.** The data wire is not on channel 1, or the reset is not on the screen. Check the

@@ -24,7 +24,7 @@ does not show their signals, and the 1-Wire sketch was not tried with a sensor.
 
 Every build of this manual also compiles the sketches on a computer, against stand-ins for the Arduino core and the three
 libraries, with warnings as errors. The 1-Wire sketch is run there against a simulated sensor: no sensor, a wire held low,
-a sensor that goes away, and nine zero bytes after the sensor answered.
+a sensor that goes away, and {{ onewire.scratchpad }} zero bytes after the sensor answered.
 
 ::: {.callout .jargon}
 To **upload** a sketch is to copy it from the computer into the board. The board keeps it, and runs it every time
