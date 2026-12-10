@@ -264,12 +264,12 @@ def bjt_switch(v, entry):
 
 def fet_switch(v, entry):
     """The 2N7000 switching the LED loop: the battery through the drain resistor and the LED to the drain, the source
-    to minus. rds_on, igss and igss_volts are given, from the sheet (ds-2n7000); the LED's drops are parts.yml's
+    to minus. rds_on is given, from the sheet (ds-2n7000); the LED's drops are parts.yml's
     typical figures. The LED current leaves out the transistor's own small drop."""
     i = (v["V"] - v["D_forward"]) / v["A"]
     return {"volts": eng(v["V"], "V"), "drain_ohms": eng(v["A"], "Ω"), "gate_ohms": eng(v["G"], "Ω"), "led_current": eng(i, "A"),
             "rds_on": eng(entry["rds_on"], "Ω"), "vds_on": eng(entry["rds_on"] * i, "V"),
-            "vds_off": eng(v["V"] - v["D_forward_low"], "V"), "gate_min": eng(entry["igss_volts"] / entry["igss"], "Ω")}
+            "vds_off": eng(v["V"] - v["D_forward_low"], "V")}
 
 
 def regulator_loop(v, entry):
