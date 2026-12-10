@@ -17,7 +17,8 @@ not a value to compare with it.
 
 No lead goes on the diode. The black lead stays where {{ ref("opening/live-ground", "Where the black lead goes") }} puts it, on the board's
 ground. The voltage across the diode comes from two readings, each taken from the sleeved tip to that same ground: first on the end nearer
-the oscilloscope sockets, then on the end with the printed lines across it. The voltage across the diode is the first reading less the second.
+the oscilloscope sockets, then on the end with the printed lines across it. The voltage across the diode is the reading on the end nearer the
+oscilloscope sockets less the reading on the end with the printed lines, whichever you take first.
 
 Why it is done this way: on a breadboard both leads go on the part ({{ ref("dmm-functions/across", "The voltage across one part") }}); on a
 crowded board, with one lead fixed and one hand free, two readings to the same ground give the same figure.
@@ -46,7 +47,7 @@ Nobody has yet made this reading on our board, with the cell in, so we print no 
 made with the cell out, and it is not a value to compare with this one.
 
 A forward-conducting diode, with the end nearer the oscilloscope sockets at the higher voltage, gives a small positive difference. A negative
-difference means the diode is reverse-biased in its circuit, or the two readings were taken the other way round. A positive difference does not
+difference means the diode is reverse-biased in its circuit, or the difference was taken the other way round. A positive difference does not
 by itself show conduction. We have not established the states this diode can be in.
 
 ### The checks
@@ -54,8 +55,8 @@ by itself show conduction. We have not established the states this diode can be 
 - **The good instrument.** Read the same two ends, with the same two readings to ground, on the good instrument, set up the same way, one
   instrument after the other, with the first one's leads off and the cell out between. Two readings that match mean the set-up agrees. A
   difference is a reason to read again, set up the same way, before the diode is suspected.
-- **The order.** Read the two ends again in the other order, with the set-up unchanged. The figure should keep its size and change its sign,
-  because the first and second readings have swapped places. If the size changes, read again, and check that the clip is on the ground point
-  and the tip is on the end the step names.
+- **The order.** Read the two ends again, the end with the printed lines first this time, with the set-up unchanged, and take the same
+  difference: the end nearer the oscilloscope sockets less the end with the printed lines. It should come out the same. If it does not, read
+  again, and check that the clip is on the ground point and the tip is on the end you meant.
 - **The supply.** If the figure is larger than the cell's own (read under {{ menu("Display", "Battery") }}, set to volts), check the
   set-up first. We have not established what feeds this diode, so a large figure is not on its own a fault.
