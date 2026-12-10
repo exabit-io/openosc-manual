@@ -363,7 +363,10 @@ def generator_output(held, charge_r, empty_r, r5, r6, c, emitter=None, reference
     resistors alone carry `junction_end`. `empty_peak` and `empty_five` are the resistors alone from the start.
     If `reference` is given (the height of the instrument's own 1 kHz square, which is on the terminal while the
     output is off), `reference_peak` is the current through R5 while the square is high: it falls on R5 and on R6
-    side by side with the bias resistance behind C1."""
+    side by side with the bias resistance behind C1 (C1 passes only the change, so the bias voltage on its far plate
+    does not enter). Checked by stepping the amplifier's equations with the transistor as an Ebers-Moll junction
+    (beta 100, a 0 to 3.16 V square at 1 kHz, 1 µs steps, from the DC operating point): 289 µA at the peak, against
+    290 µA here."""
     par = r5 * r6 / (r5 + r6)
     share = r6 / (r5 + r6)
     out = {"charge_peak": eng(held / (charge_r + par) * share, "A", 2), "charge_five": eng(5 * (charge_r + par) * c, "s", 2),
