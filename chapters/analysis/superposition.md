@@ -26,9 +26,9 @@ The same holds when one source is steady and the other changes, a battery and a 
 
 ### Measure it
 
-You need the test leads, the 9 V battery with its clip, a {{ x.r1 }} resistor and two of {{ x.ohms }}, the small board with its USB cable, a USB power bank, a jumper wire and a breadboard ({{ ref("bench/kit", "What to buy") }}).
+You need the test leads, the 9 V battery, a {{ x.r1 }} resistor and two of {{ x.ohms }}, the small board with its USB cable, a USB power bank, a jumper wire and a breadboard ({{ ref("bench/kit", "What to buy") }}).
 
-1. Plug the board into the power bank, not into a computer ({{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}). With the battery clip off the battery, build the circuit of the figure, and put the battery's minus wire and the board's GND on the ground row. Check every wire against the figure.
+1. Plug the board into the power bank, not into a computer ({{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}). With the battery off, build the circuit of the figure, and put the battery's minus wire and the board's GND on the ground row. Check every wire against the figure.
 2. With both leads lifted, select DC volts, check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}, and put the black lead on the ground row first, then the red lead on the board's 5V pin, as in {{ ref("numbers/levels", "High and low") }}. Write the reading down, and lift both leads.
 3. **Both.** Clip the battery on last. Put the black lead on the ground row first, then the red lead on the row where R1 meets the battery's plus, and write down the battery's voltage. Then put the red lead on N, and write that down. Lift both leads.
 4. **The battery alone.** Clip the battery off. Move R2's free leg from the 5V pin to the ground row, clip the battery on last, and read N as in step 3. Lift both leads, and clip the battery off.
