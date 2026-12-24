@@ -1,4 +1,4 @@
-{#! sources: README.md; wiki:Installation; wiki:Supported-Devices; wiki:Releases-and-Versioning; src:locales/languages.json; release:v0.23.8; release:v0.23.10; web:ZOYI UK, Official ZOYI UK Stores, https://zoyi.co.uk/content/9-official-stores; web:ZOYI, Product Downloads, https://zotektools.com/?support/ !#}
+{#! sources: README.md; wiki:Installation; wiki:Supported-Devices; wiki:Releases-and-Versioning; src:locales/languages.json; release:v0.23.8; release:v0.23.10; release:v0.24.3; web:ZOYI UK, Official ZOYI UK Stores, https://zoyi.co.uk/content/9-official-stores; web:ZOYI, Product Downloads, https://zotektools.com/?support/ !#}
 {% set files = namespace() %}
 {% for name in release_files %}
 {% if board.name in name and name.endswith(".ZTK") %}{% set files.recovery = name %}{% endif %}
@@ -18,17 +18,19 @@ is the one it came with.
 
 ::: {.callout .safety}
 OpenOSC is in active development. If you need the factory firmware's established behaviour, keep it.
-The author takes no responsibility for bricked or damaged devices: you install OpenOSC entirely at
-your own risk.
+The project says it plainly: you install the firmware at your own risk.
 :::
 
 **Test status of the {{ board.label }}.** {{ board.status }}
+For this release, {{ version }}, the author writes that the firmware was tried on a ZT703S, and that the ZT706S firmware and
+both Recovery files were checked without an instrument.
 
 ### Check which model you have
 
 Look at the label on your instrument. This manual is for the **{{ board.name }}**. Each model has its
-own files, and Recovery refuses a file made for the other one. A clone takes the files of the model
-it is based on.
+own files, and Recovery refuses a file made for the other one. A case or a screen that looks alike does not show that a clone
+has the same board inside: if you are not sure which model yours is, ask in the project's
+[Discussions](https://github.com/bve/OpenOSC/discussions) before you install anything.
 
 ### What you need
 

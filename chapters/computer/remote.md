@@ -1,4 +1,4 @@
-{#! sources: wiki:USB-and-Remote-Mode; wiki:SCPI-Reference (the identity, parallel mode); src:src/application/remote/mode.cpp; src:src/scpi/common.cpp; src:src/scpi/system.cpp; locales/en.json !#}
+{#! sources: wiki:USB-and-Remote-Mode; wiki:SCPI-Reference (the identity, parallel mode); src:src/application/remote/mode.cpp; src:src/scpi/common.cpp; src:src/scpi/system.cpp; src:docs/SCPI_DESKTOP.md (identity and profile; released waveform records, error -230); locales/en.json !#}
 **SCPI** (Standard Commands for Programmable Instruments) is a plain-text language that a computer uses to talk to an
 instrument. A program sends a line such as `*IDN?` and the instrument answers with `OpenOSC`, a profile name, its serial
 number and its firmware version. Commands can set a range, read a measurement, start a capture or save a file, so a computer can
@@ -35,10 +35,12 @@ the connection and check the answer to `*IDN?`.
 
 The profile name is not the model of your instrument. It is `DS1052` for the oscilloscope profile and `XDM1041` for the
 multimeter profile, names that existing programs recognise. To read the model and the firmware version, send
-`SYST:CAP?` and look for `MODEL=` and `FW=` in the answer.
+`SYST:CAP?` and look for `MODEL=` and `FW=` in the answer. `SYST:PROF?` answers with the profile name alone. A saved setting,
+`SYST:SET "usb.legacy_identity",OFF`, makes `*IDN?` put the model (`ZT706S` or `ZT703S`) where the profile name was; a program
+written for the profile names may then not recognise the instrument, and `ON` brings them back.
 
 {{ place("parallel") }}A program can also turn on **parallel mode** with `SYST:PAR ON`. The oscilloscope, the multimeter and the
-generator are then served in one connection: changing screens does not reconnect it, and `*IDN?` keeps the profile name
+generator are then served in one connection: changing screens does not reconnect it, and `SYST:PROF?` keeps the profile name
 that was in force when parallel mode was turned on. `SYST:PAR?` answers `1` or `0`, and `SYST:PAR OFF` turns it off.
 Then the identity follows the screen again, which can reconnect the link.
 
@@ -46,10 +48,18 @@ Parallel mode changes the instrument too. Outside it, the oscilloscope captures 
 In it, both keep running, and the oscilloscope captures as its run and trigger state allow. The screen does not show
 which of the two you have. Parallel mode is off after every start of the instrument, and only a program turns it on.
 
+### Using the instrument while a computer reads
+
+Outside Remote mode (below), the keys keep working while a program reads waveforms, measurements or pictures from the
+instrument. A record that a program is still reading is held in memory, and when something done on the instrument needs that
+memory, the instrument takes it back. The program is told: a reply not yet complete is filled out with zeros, or comes as
+`NAN`, and `SYST:ERR?` reports error -230: ask for that reading again.
+
 ### Remote mode
 
 The computer can take control of the instrument. Choose {{ menu("Settings", "Files & USB", "USB", "USB Remote") }}, or send
-`SYST:REM ON`. In Remote:
+`SYST:REM ON`. The instrument refuses while the Recorder is open, or while a screenshot or a waveform is still
+being saved. In Remote:
 
 - the computer has control, and the local keys are locked;
 - the screen stays on and keeps showing live data;
@@ -69,6 +79,6 @@ The commands that this release of the firmware answers, and the programs that ot
 ::: {.callout .try}
 Connect the instrument to a computer. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter. First send `SYST:PAR?` from a terminal or a program. If
 the answer is `1`, a program has left parallel mode on: send `SYST:PAR OFF`, and reopen the connection if it drops.
-Now send `*IDN?`. The profile in the answer should be `XDM1041`. Press {{ key("MODE") }} for the oscilloscope screen, reconnect,
-and send `*IDN?` again: it should now say `DS1052`.
+Now send `SYST:PROF?`. The answer should be `XDM1041`. Press {{ key("MODE") }} for the oscilloscope screen, reconnect,
+and send `SYST:PROF?` again: it should now say `DS1052`.
 :::

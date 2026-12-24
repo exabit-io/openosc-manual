@@ -114,20 +114,20 @@ SOURCE_COMMENTS = {
     ("SOURce:ARBitrary:SRATe", "arbitrary.cpp:10"): "what it accepts and returns: the sample rate, and its limits on each model",
     ("SOURce:ARBitrary:POINts", "arbitrary.cpp:12"): "what it returns: the number of points, and what 0 means",
     ("SOURce:ARBitrary:SOURce", "arbitrary.cpp:13"): "what it returns: the three sources a waveform can come from",
-    ("SYSTem:MEMory", "common.cpp:104"): "what it returns: the fields of the reply, in order, and what it gives with no display",
-    ("SYSTem:KEY", "common.cpp:121"): "what it accepts: a key name and a time in ms, and the default time",
-    ("SYSTem:BOOT", "common.cpp:148"): "what it returns: the boot stages timed, in order",
-    ("SYSTem:CALibration:FACTory", "common.cpp:153"): "what it returns: the fields of the record, in order",
-    ("SYSTem:CALibration:ZERO", "common.cpp:159"): "what it accepts: HARDware or SOFTware",
-    ("SYSTem:CALibration:GAIN", "common.cpp:165"): "what it accepts: three fields, and what fewer or more do",
-    ("SYSTem:CALibration:INTerleave", "common.cpp:192"): "what it accepts: the three offsets it sets",
-    ("SYSTem:CALibration:STATe", "common.cpp:198"): "what it returns: the fields of the reply, in order",
-    ("SYSTem:CALibration:FACTory:FORMat", "common.cpp:211"): "what it returns: the two fields of the reply",
-    ("OUTPut:STARtup", "generator.cpp:18"): "what it accepts: OFF or RESTore, and which is the default",
-    ("SYSTem:DMM:HOLD:STATe", "meter.cpp:78"): "what it returns: the four fields, and the phases the first can name",
-    ("SYSTem:DMM:PACKet", "meter.cpp:140"): "what it returns: the newest raw packet, in hex",
-    ("SYSTem:DMM:STATistics", "meter.cpp:166"): "what it returns: the six fields, in order, and what it gives with no reading",
-    ("SYSTem:DMM:RANGe:LIST", "meter.cpp:180"): "what it returns: the full scales of the current function, in the order of the range index",
+    ("SYSTem:MEMory", "common.cpp:113"): "what it returns: the fields of the reply, in order, and what it gives with no display",
+    ("SYSTem:KEY", "common.cpp:130"): "what it accepts: a key name and a time in ms, and the default time",
+    ("SYSTem:BOOT", "common.cpp:158"): "what it returns: the boot stages timed, in order",
+    ("SYSTem:CALibration:FACTory", "common.cpp:163"): "what it returns: the fields of the record, in order",
+    ("SYSTem:CALibration:ZERO", "common.cpp:169"): "what it accepts: HARDware or SOFTware",
+    ("SYSTem:CALibration:GAIN", "common.cpp:177"): "what it accepts: three fields, and what fewer or more do",
+    ("SYSTem:CALibration:INTerleave", "common.cpp:213"): "what it accepts: the three offsets it sets",
+    ("SYSTem:CALibration:STATe", "common.cpp:219"): "what it returns: the fields of the reply, in order",
+    ("SYSTem:CALibration:FACTory:FORMat", "common.cpp:232"): "what it returns: the two fields of the reply",
+    ("OUTPut:STARtup", "generator.cpp:27"): "what it accepts: OFF or RESTore, and which is the default",
+    ("SYSTem:DMM:HOLD:STATe", "meter.cpp:86"): "what it returns: the four fields, and the phases the first can name",
+    ("SYSTem:DMM:PACKet", "meter.cpp:148"): "what it returns: the newest raw packet, in hex",
+    ("SYSTem:DMM:STATistics", "meter.cpp:174"): "what it returns: the six fields, in order, and what it gives with no reading",
+    ("SYSTem:DMM:RANGe:LIST", "meter.cpp:188"): "what it returns: the full scales of the current function, in the order of the range index",
     ("ACQuire:SETTings", "scope.cpp:30"): "what it returns: the other read-only replies, as one line",
     ("TIMebase:VERNier", "scope.cpp:102"): "what it accepts and returns: steps only, the query is 0, ON and OFF are taken with no effect",
     ("ACQuire:MDEPth", "scope.cpp:108"): "what it accepts: a depth per channel, and which record budget it picks",
@@ -136,40 +136,37 @@ SOURCE_COMMENTS = {
     ("TRIGger:VIDeo:STANdard", "scope.cpp:152"): "what it accepts: the video standards",
     ("TRIGger:VIDeo:SYNC", "scope.cpp:160"): "what it accepts: the sync choices, each said in words",
     ("SYSTem:SET", "settings.cpp:44"): "what it accepts: a settings path and a value, and what a query takes",
-    ("SYSTem:POWer:TIMeout", "backend.hpp:227"): "what it accepts: the Settings menu's idle choices",
-    ("MMEMory:CATalog", "system.cpp:80"): "what it accepts and returns: a folder, and the fields of the reply",
-    ("MMEMory:DATA", "system.cpp:94"): "what it accepts and returns: a path, and the file as a definite block",
+    ("SYSTem:POWer:TIMeout", "backend.hpp:237"): "what it accepts: the Settings menu's idle choices",
+    ("MMEMory:CATalog", "system.cpp:79"): "what it accepts and returns: a folder, and the fields of the reply",
+    ("MMEMory:DATA", "system.cpp:93"): "what it accepts and returns: a path, and the file as a definite block",
     ("MMEMory:UPLoad:DATA", "upload.cpp:5"): (
         "what it accepts: a name, an offset and 1 to 512 bytes",
         ['MMEMory:UPLoad:DATA "<name>",<offset>,<block> 1 to 512 bytes at <offset> of <name>.TMP'],
         "The block's bytes are taken in as they arrive, and the command writes them to the file"),
     ("MMEMory:UPLoad:END", "upload.cpp:6"): (
         "what it returns: the byte count and the checksum", ["MMEMory:UPLoad:END? closes and publishes it: <bytes>,<crc32>"], None),
-    ("SYSTem:MODE", "common.cpp:226"): "what it does: choosing a different measurement reconnects USB (one whole sentence, as it stands)",
-    ("SYSTem:PARallel", "common.cpp:237"): (
+    ("SYSTem:MODE", "common.cpp:247"): "what it does: choosing a different measurement reconnects USB (one whole sentence, as it stands)",
+    ("SYSTem:PARallel", "common.cpp:258"): (
         "what on and off mean (every sentence names internal commands or is longer than a quotation may be: in our words)", [],
-        "Parallel mode is off by default. While it is on, the profile in force stays, with `*IDN?` and the unprefixed commands, until "
+        "Parallel mode is off by default. While it is on, the profile in force stays, with `SYST:PROF?` and the unprefixed commands, until "
         "it is turned off; once it is off, the profile follows the measurement again, and a different measurement ends the USB "
         "session, as `SYST:MODE` does"),
-    ("DISPlay:DATA", "backend.hpp:175"): (
+    ("DISPlay:DATA", "backend.hpp:177"): (
         "what it returns: the copy of the screen is refused when there is no display or its buffer is in use (the comment's words "
         "are internal: in ours)", [],
         "The firmware refuses to copy the screen when there is no display, or when the buffer that holds the copy is in use"),
-    ("HCOPy:DATA", "backend.hpp:175"): (
+    ("HCOPy:DATA", "backend.hpp:177"): (
         "the same command as DISPlay:DATA", [],
         "The firmware refuses to copy the screen when there is no display, or when the buffer that holds the copy is in use"),
-    ("DECode:DATA", "engine.hpp:190"): (
+    ("DECode:DATA", "engine.hpp:204"): (
         "what it returns: a definite block, measured first (the comment's words are internal: in ours)", [],
         "The decoded data is measured first, and then sent as a definite block"),
-    ("WAVeform:POINts", "waveform.cpp:359"): "what it accepts: 0 for every point, or a count",
-    ("WAVeform:POINts:MODE", "waveform.cpp:362"): "what it accepts: STRide or PEAK, and what each gives",
-    ("WAVeform:KEY", "waveform.cpp:370"): "what it returns: the record's full key, and what it is matched with",
-    ("WAVeform:MEASure", "waveform.cpp:379"): "what it accepts and returns: SCReen or RECord, and the readouts in order",
-    ("WAVeform:EVENt", "waveform.cpp:420"): "what it returns: the comparator event, in points from the trigger point",
-    ("WAVeform:DATA", "engine.hpp:138"): "what it returns: stride samples, or a min/max pair per bucket",
-    ("WAVeform:FRAMe", "waveform.cpp:458"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
-    ("WAVeform:ENVelope", "waveform.cpp:458"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
-    ("WAVeform:VIEW", "waveform.cpp:458"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
+    ("WAVeform:POINts", "waveform.cpp:406"): "what it accepts: 0 for every point, or a count",
+    ("WAVeform:KEY", "waveform.cpp:419"): "what it returns: the record's full key, and what it is matched with",
+    ("WAVeform:EVENt", "waveform.cpp:477"): "what it returns: the comparator event, in points from the trigger point",
+    ("WAVeform:FRAMe", "waveform.cpp:513"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
+    ("WAVeform:ENVelope", "waveform.cpp:513"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
+    ("WAVeform:VIEW", "waveform.cpp:513"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
 }
 # The errors that a row reports when its own code gives them (found by following the flow for its header: `follow` records each
 # `error(code` that a path meets). Only the execution errors that tell the reader why the command could not do what it was
@@ -186,10 +183,10 @@ KIND_NOTES = {
 # Two comments quoted under a table, not in a row, and why: neither says what a command accepts or returns, each says which
 # model or which profile answers which commands.
 OTHER_COMMENTS = {
-    "generator.cpp:27": "which commands belong to which model's generator",
-    "engine.cpp:267": "which commands answer in parallel mode",
+    "generator.cpp:36": "which commands belong to which model's generator",
+    "engine.cpp:283": "which commands answer in parallel mode",
 }
-# What a generator capability stands for (and its verb), in the words of generator.cpp:27 ("Level profiles and DAC codes are the ZT703S DAC's;
+# What a generator capability stands for (and its verb), in the words of generator.cpp:36 ("Level profiles and DAC codes are the ZT703S DAC's;
 # a volt amplitude is the ZT706S module's"), and the two drivers in the words the manual uses.
 FLAG_WORDS = {"Levels": ("level profiles", "belong"), "Amplitude": ("volt amplitude", "belongs")}
 DRIVER_WORDS = {"DacCapabilities": "DAC", "ModuleCapabilities": "module"}

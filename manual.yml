@@ -772,7 +772,7 @@ parts:
             sources: [board:inside, openosc/boards/zt706s.json, platformio.ini, "web:STMicroelectronics, STM32H7B0xB data sheet DS13196 Rev 7, Table 7"]
       - id: mods
         title: Modifying the hardware
-        brief: "Chapter text. What a modification is, and the four the OpenOSC project documents (wiki:Hardware-Mods): what each gives, the project's word on its state and the date of that page, and that we have done none of them. The rule every section keeps: the cell out before the iron is on (R24, R30)."
+        brief: "Chapter text. What a modification is, and the five the OpenOSC project documents (wiki:Hardware-Mods): what each gives, the project's word on its state and the date of that page, and that we have done none of them. The rule every section keeps: the cell out before the iron is on (R24, R30)."
         sections:
           - id: wireless
             title: "The Wireless Module: what it takes"

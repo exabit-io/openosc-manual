@@ -1,4 +1,4 @@
-{#! sources: README.md (Step 1); wiki:Installation; wiki:Recovery; issue:298; zoyi:panel keys (ZT-703S and ZT-706S manuals, PDF p11), formatting (ZT-703S manual, PDF p20) !#}
+{#! sources: wiki:Installation; wiki:Recovery; issue:298; zoyi:panel keys (ZT-703S and ZT-706S manuals, PDF p11), formatting (ZT-703S manual, PDF p20) !#}
 {% set files = namespace() %}
 {% for name in release_files %}
 {% if board.name in name and name.endswith(".ZTK") %}{% set files.recovery = name %}{% endif %}

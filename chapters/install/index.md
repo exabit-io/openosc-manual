@@ -1,4 +1,4 @@
-{#! sources: README.md (How it works, Installation, Going back); wiki:Installation !#}
+{#! sources: README.md (Installation); wiki:Installation !#}
 OpenOSC replaces the program your {{ board.label }} came with. It goes on in two steps: first a small
 program called **Recovery**, then the firmware itself, which Recovery installs for you. The OpenOSC
 documentation says you can go back to the manufacturer's firmware afterwards, because OpenOSC never

@@ -29,13 +29,13 @@ The module can also act as a wireless programmer. A program on a computer, OpenO
 **Readout protection** is a setting of the processor that decides what the outside may read or change in its memory. At level 0 nothing is restricted; at higher levels the processor restricts it. The project calls a unit at level 0 RDP0 and one at level 1 RDP1.
 :::
 
-The link's own jobs work at both levels. **Does your instrument offer the programmer?** Only at level 0. The instrument tests the level, and the module reads it again before it opens its port. In the firmware's source the panel is built once, the first time you open it after the instrument starts. If the level is not 0 it has two rows fewer: {{ says("Wireless SWD") }}, the second row, after {{ says("Power") }}, and {{ says("Development Mode") }}, the last. Open {{ menu("Settings", "Wireless Module") }} and look. The two rows mean level 0. Without them the module works as a link only.
+The link's own jobs work at both levels. **Does your instrument offer the programmer?** Only at level 0. The instrument tests the level, and the module reads it again before it opens its port. In the firmware's source the panel is built once, the first time you open it after the instrument starts. If the level is not 0 it has one row fewer: the last, {{ says("Development") }}, which opens a page with {{ says("Development Mode") }} and {{ says("Wireless SWD") }}. Open {{ menu("Settings", "Wireless Module") }} and look. That row means level 0. Without it the module works as a link only.
 
-Two things can mislead you. While the module is not on, every row but {{ says("Power") }} and the three time rows is a line of text: you can read it, and pressing it does nothing. And the foot notice {{ says("Disconnect SWD debugger before enabling") }} shows while the module is not on and has nothing else to report. It is not a test for a debugger.
+Two things can mislead you. While the module is not on, you can still open the pages under {{ says("Wi-Fi options") }}, {{ says("Bluetooth") }}, {{ says("Time") }} and {{ says("Development") }}, but apart from {{ says("Power") }} and the rows about time, a row is only a line of text: pressing it does nothing. And the foot notice {{ says("Disconnect SWD debugger before enabling") }} shows while the module is not on and has nothing else to report. It is not a test for a debugger.
 
 {% if m is not none %}
 {% if m.wireless_swd_row is not none %}
-On ours, {{ says("Wireless SWD") }} {{ "was" if m.wireless_swd_row else "was not" }} the second row. No source says whether a retail ZT-706S is at level 0.
+On ours, {{ says("Wireless SWD") }} {{ "was" if m.wireless_swd_row else "was not" }} in the menu. No source says whether a retail ZT-706S is at level 0.
 {% else %}
 We have not looked on ours, and no source says whether a retail ZT-706S is at level 0.
 {% endif %}
@@ -45,6 +45,6 @@ No source says whether a retail ZT-703S is at level 0.
 
 ### Development Mode
 
-A unit at level 0 has one more setting, **Development Mode**. It is off by default and is kept on the module. Turn it on with {{ says("Development Mode") }}, the last row of {{ menu("Settings", "Wireless Module") }}, or under Services in the module's web page. The web page can do it only while the instrument has confirmed level 0.
+A unit at level 0 has one more setting, **Development Mode**. It is off by default and is kept on the module. Turn it on with {{ says("Development Mode") }} under {{ menu("Settings", "Wireless Module") }}, {{ says("Development") }}, or under Services in the module's web page. The web page can do it only while the instrument has confirmed level 0.
 
 With it on, the module starts Wi-Fi as soon as it has power. It joins the saved network, or makes its own if none is saved. It skips the idle sleep, and it ignores {{ says("Power") }} when you choose it off: the instrument then shows {{ says("Development Mode keeps power on") }}. The web page stays available while the instrument restarts; afterwards choose {{ says("Power") }} to reconnect the link. When the instrument is in Recovery, or the link is disconnected, the web page can start the programmer itself, under Services. The module reads the level before it opens the port. If the instrument ever reports a level other than 0, the module clears the setting (we read this in its source). Turn it off to get manual and idle sleep back.

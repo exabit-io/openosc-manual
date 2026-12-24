@@ -1,4 +1,4 @@
-{#! sources: src:src/esp32/README.md (the Wireless SWD programmer, "Recover an instrument that cannot start OpenOSC", the GPIO5, GPIO6 and GPIO7 paragraphs); src:src/esp32/main/main.cpp (the standalone start); src:src/esp32/main/swd/dap_limits.hpp (the one check on a command); wiki:Installation (the boot block and "this unit's own calibration"); wiki:Memory-and-Flash-Layout; wiki:Mod-ESP32-C3-Wireless-Module (Development Mode; the rule to keep a wired programmer disconnected); board:inside (parts[220]: the NRST print by the coil; traced: nothing joins that pad to the processor) !#}
+{#! sources: src:src/esp32/README.md (the Wireless SWD programmer, "Recover an instrument that cannot start OpenOSC", the GPIO5, GPIO6 and GPIO7 paragraphs); src:src/esp32/main/main.cpp (the standalone start); src:src/esp32/main/swd/dap_limits.hpp (the one check on a command); src:src/esp32/main/portal_page.hpp (Services, the check of the wires); release:v0.24.3; wiki:Installation (the boot block and "this unit's own calibration"); wiki:Memory-and-Flash-Layout; wiki:Mod-ESP32-C3-Wireless-Module (Development Mode; the rule to keep a wired programmer disconnected); board:inside (parts[220]: the NRST print by the coil; traced: nothing joins that pad to the processor) !#}
 {#! open: Using the wireless programmer: from the project's pages and the module's source; none of it was run on an instrument of ours. The README's recovery route reads the module's USB console while the wiki forbids a cable in that socket once the module is wired: the two are not reconciled. The sentence on the standalone start not checking the protection level is our reading of main.cpp; the README does not say it. !#}
 {% if board.inside is defined %}
 **We have not run the programmer, or fitted a module to the board we took apart.** What follows is the project's, from the module's README and its source.
@@ -8,10 +8,10 @@
 
 ### Running it
 
-To run it you need what is not in this book. One is OpenOCD in a version that has the CMSIS-DAP TCP backend: stock 0.12.0 predates it. The others are two files of the project's source tree, at the version of your module, `src/esp32/zt703s-swd.cfg` (named for the ZT-703S and used for both) and `src/esp32/swd_probe.py`. The project's read-only check, over Wi-Fi, is this one:
+To run it you need what is not in this book. One is OpenOCD in a version that has the CMSIS-DAP TCP backend: stock 0.12.0 predates it. The others are two files of the project's source tree, at the version of your module, `src/esp32/zt703s-swd.cfg` (named for the ZT-703S and used for both) and `src/esp32/swd_probe.py`. Run both from the top folder of the source. The project's check that the connection works, over Wi-Fi, is this one, for the instrument's own processor:
 
 ```
-OPENOSC_DAP_HOST=192.168.4.1 openocd -f zt703s-swd.cfg -c 'init; targets; shutdown'
+OPENOSC_DAP_HOST=192.168.4.1 openocd -f src/esp32/zt703s-swd.cfg -c 'init; targets; shutdown'
 ```
 
 Use the address the instrument shows; 192.168.4.1 is the module's own network. When you are done, close the session, then choose {{ says("Power") }} to reconnect the instrument's link:
@@ -19,6 +19,8 @@ Use the address the instrument shows; 192.168.4.1 is the module's own network. W
 ```
 python src/esp32/swd_probe.py --wifi 192.168.4.1 --close
 ```
+
+If the programmer does not start from the module's web page, open **Services** there again: it shows which check failed. The module first tries at a lower clock speed by itself. The page also shows what the module's chip read on the two wires as it drove each one low and then high: `SWCLK 0/1` and `SWDIO 0/1` are what you expect. A reading of `0/0` or `1/1` says to look at that wire for a short to another wire or for something else driving it. A good reading does not show that the wire reaches the processor.
 
 ### What it costs
 

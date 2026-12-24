@@ -1,4 +1,4 @@
-{#! sources: README.md (Going back to the stock firmware, factory block backup); wiki:Recovery; wiki:Installation; src:src/recovery/backup.cpp; web:ZOYI UK, Official ZOYI UK Stores, https://zoyi.co.uk/content/9-official-stores; web:ZOYI, Product Downloads, https://zotektools.com/?support/ !#}
+{#! sources: wiki:Recovery; wiki:Installation (Going back to the stock firmware; the boot block); src:src/recovery/backup.cpp; web:ZOYI UK, Official ZOYI UK Stores, https://zoyi.co.uk/content/9-official-stores; web:ZOYI, Product Downloads, https://zotektools.com/?support/ !#}
 The OpenOSC documentation says you can return to the manufacturer's firmware at any time, because OpenOSC
 replaces only the program part of the instrument. It never changes the factory bootloader, which runs
 before OpenOSC every time you switch on and still takes the manufacturer's updates.

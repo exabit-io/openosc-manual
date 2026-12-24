@@ -31,6 +31,15 @@ The following programs are made by other people. The project lists them and link
 - **OpenOSC Panel Desktop** by HakDavid: a wrapper around the panel, with test builds for Windows, Linux and macOS. The project describes its device communication as awaiting hardware tests.
 - **QtDMM**: plots and logs multimeter readings from the ZT703S in multimeter mode.
 - **ngscopeclient**: oscilloscope acquisition, analysis and decoding on Linux, over USBTMC.
+- **OpenOSC** for iPhone and iPad: live waveforms, the oscilloscope, multimeter and generator controls, and export of
+  measurements. It needs iOS or iPadOS 17 or later, and for live use a Wireless Module on the same Wi-Fi network.
+- **OpenOSC Android** by smokkelaar: the same controls with Bode sweeps and decoding, on Android 8.0 or later, over a USB
+  cable or the Wireless Module. The project calls it experimental: most of it awaits tests on hardware.
+- **OpenOSC skill for Claude Code** by randomodbuild: lets Claude, an AI assistant for programmers, log readings, capture
+  waveforms and set the generator over Wi-Fi or USB. The project calls it experimental.
+
+For the CSV files that the instrument saves from the multimeter and the Recorder, the project also lists **OpenOSC Log Viewer**
+by Nikonist, which plots them on Windows.
 
 The **Wireless Module**, an optional add-on for either model, provides SCPI over Wi-Fi or Bluetooth LE, and a browser
 file manager: see {{ ref("settings/wireless-module", "Wireless Module") }}.

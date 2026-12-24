@@ -1,4 +1,4 @@
-{#! sources: wiki:Screenshots-and-Captures; wiki:Third-Party-Applications; src:src/data/recorders.cpp; src:src/data/csv.cpp; src:include/openosc/data/csv.hpp; src:src/application/captures.cpp; src:src/application/instruments/scope_keys.cpp; locales/en.json; src:src/data/fat_file.cpp; src:src/application/instruments/service.cpp; src:src/storage/fat_time.cpp !#}
+{#! sources: wiki:Screenshots-and-Captures; wiki:Third-Party-Applications; src:src/data/recorders.cpp; src:src/data/csv.cpp; src:include/openosc/data/csv.hpp; src:src/application/captures.cpp; src:src/application/instruments/scope_keys.cpp; locales/en.json; src:src/data/fat_file.cpp; src:src/application/instruments/service.cpp; src:src/storage/fat_time.cpp; build inventory (Analyze, Save waveform; Settings, Files & USB, Clear files) !#}
 A **saved waveform** is a file holding a copy of the oscilloscope's record: the numbers behind the picture on the screen, not the
 picture itself. Use one when you want to measure a trace on a computer, compare two saved waveforms, or keep a signal for later.
 The instrument saves it in a compressed form.
@@ -10,10 +10,11 @@ decompression tool and a spreadsheet.
 
 1. Set up the oscilloscope so the waveform you want is on the screen. The record the screen shows is the one that is saved, so the
    trace you see is the trace in the file.
-2. On the oscilloscope, press {{ key("F4") }} to open the **ANALYZE** panel, when no cursor is on the screen. (With cursors
+2. On the oscilloscope, press {{ key("F4") }} to open the **ANALYZE** menu, when no cursor is on the screen. (With cursors
    shown, {{ key("F4") }} works on the cursor lines instead.) {{ ref("tour/panels", "How every menu works") }}
-   explains how the panels open.
-3. Choose **Save waveform CSV.gz** for a spreadsheet-friendly file, or **Save waveform RAW.gz** for the raw samples.
+   explains how menus open.
+3. Open **Save waveform** and choose {{ menu("Analyze", "Save waveform", "Save CSV.gz") }} for a spreadsheet-friendly
+   file, or {{ menu("Analyze", "Save waveform", "Save RAW.gz") }} for the raw samples.
 4. Wait until the save is finished. The instrument writes the file while it runs, and a second save cannot start until the
    first one has finished.
 
@@ -25,8 +26,8 @@ The file goes into the **CAPTURES** folder, `/openosc/CAPTURES`. Its name has a 
 
 | Choice | File name |
 | --- | --- |
-| Save waveform CSV.gz | `CAPnnnnn.CSV.GZ` |
-| Save waveform RAW.gz | `CAPnnnnn.RAW.GZ` |
+| Save CSV.gz | `CAPnnnnn.CSV.GZ` |
+| Save RAW.gz | `CAPnnnnn.RAW.GZ` |
 
 The file's date and time are set as a screenshot's are, only when the instrument has had the time from a
 {{ ref("settings/wireless-module", "Wireless Module") }} since it was switched on.
@@ -70,7 +71,8 @@ waveforms with their names and sizes. Select a file with
 the arrow keys, press {{ key("F3") }} to ask to delete it, then press {{ key("↓") }} to choose the delete answer, and
 {{ key("MENU") }} to confirm. {{ key("F4") }} goes back to {{ menu("Settings", "Files & USB") }}.
 
-The {{ menu("Settings", "Files & USB", "Clear files", "Clear waveforms") }} row is separate from the Waveforms list, as the next row of Files & USB. It deletes all the saved waveforms and asks first. Its
+To delete every saved waveform at once, use {{ menu("Settings", "Files & USB", "Clear files", "Clear waveforms") }}, which
+is on the Clear files page and not in the list. It asks first. Its
 question opens on Cancel, so a stray press does not delete anything: press {{ key("↓") }} and then {{ key("MENU") }} to confirm.
 While the clear runs, {{ key("F4") }} stops it, and the files already deleted stay deleted.
 

@@ -62,7 +62,7 @@ The drive is too damaged for this repair. A format **erases the drive**, so use 
 
 1. Copy every file you can still read to your computer first. If one you cannot replace will not copy, do not
    format: stop and ask, as above.
-2. Eject the drive. In Recovery, choose {{ says("FORMAT EXTERNAL DISK") }} and press
+2. Eject the drive. In Recovery, choose {{ says("FORMAT EXTERNAL DISK") }}, set apart at the bottom in red, and press
    {{ key("MENU") }}. If it asks {{ says("DISCONNECT USB DISK?") }}, press {{ key("F3") }} first.
 3. Read the warning, {{ says("ALL FILES AND USER ZERO WILL BE LOST") }}, and press {{ key("F3") }}.
 4. Wait for {{ says("FORMAT COMPLETE") }} and press {{ key("MENU") }}. The drive now has the

@@ -1,4 +1,4 @@
-{#! sources: wiki:Mod-ESP32-C3-Wireless-Module (the page as it stood on 7 December 2026, its last change); wiki:Hardware-Mods; wiki:Supported-Devices; src:src/esp32/README.md; src:include/openosc/board/zt706s.hpp; src:include/openosc/board/capabilities.hpp; release:v0.23.19 (the note on the ESP32-S3); release:v0.23.20 (the note on the test); board:inside (the print on the pads) !#}
+{#! sources: wiki:Mod-ESP32-C3-Wireless-Module (the page as it stood on 16 December 2026, its last change); wiki:Hardware-Mods; wiki:Supported-Devices; src:src/esp32/README.md; src:include/openosc/board/zt706s.hpp; src:include/openosc/board/capabilities.hpp; release:v0.23.19 (the note on the ESP32-S3); release:v0.23.20 (the note on the test); release:v0.24.3; board:inside (the print on the pads) !#}
 {#! open: Wireless Module: nothing in this section was done on an instrument of ours. The four connections are the project's two tables. The ZT-706S column rests on the wiki and the README alone, and on one photograph in the wiki of an ESP32-S3 on a ZT-706S marked V2.7, which we do not print. No source says which of the two chips suits the ZT-706S. !#}
 {% if board.inside is defined %}
 **We have not fitted a Wireless Module, to the ZT-706S we took apart or to any other instrument.** Nothing in this chapter is a step we have done. The wiring is the project's: its wiki page for the module, as it stood on {{ wiki_date }}, and the README of the module's firmware. Where a step rests on the wiki alone, we say so. What is ours is a look at our own board: we found the four holes that the wiki's names point to and described them ({{ ref("mods/wireless-holes", "The four holes for the module") }}). The project's own hardware test was on a ZT-703S, not on a ZT-706S.
@@ -26,7 +26,7 @@ Fitted and switched on, the module gives remote control with the same commands a
 
 The sources do not rank the two chips. What they say of each, and who says it:
 
-- **ESP32-C3 on a ZT-703S: tested.** The wiki's table of modifications says "ZT703S hardware tested". The release notes for 0.23.19 and 0.23.20 say it was tested on a ZT-703S with an ESP32-C3, with offline checks for both models.
-- **ESP32-C3 on a ZT-706S: "build checked".** The same table says that, and does not say what it covers.
-- **ESP32-S3 on either:** the 0.23.19 release note says it "works with both the ZT703S and the ZT706S" and names no test. The wiki shows a photograph of an ESP32-S3 fitted to a ZT-706S. A photograph shows a fit, not a test.
-Those statements are the project's, as of {{ wiki_date }} for the wiki and as of the two releases for the notes.
+- **ESP32-C3 on a ZT-703S: tested.** For {{ version }} the release notes say the author tested the application on a ZT-703S with this module.
+- **ESP32-C3 on a ZT-706S: supported, not tested in this release.** The notes say the ZT-706S application was checked without an instrument.
+- **ESP32-S3 on either: supported.** The wiki's table of modifications says of the two modules that both support the ZT-703S and the ZT-706S, and it names no test for the S3. The wiki shows a photograph of an ESP32-S3 fitted to a ZT-706S. A photograph shows a fit, not a test.
+Those statements are the project's, as of {{ wiki_date }} for the wiki and as of {{ version }} for the notes.
