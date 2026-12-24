@@ -37,6 +37,8 @@ While the picture is stopped, you can change the scale without losing it. If the
 {{ key("→") }} for time per division. The frozen record is drawn again at the new scale, with the same
 samples. Use this to look more closely at a part of a stopped wave.
 
+A change of position made while the picture is stopped stays when you press {{ key("HOLD") }} to run again. That is true of the arrows on the {{ says("Position") }} card: up and down move a channel's zero, and left and right move the picture in time. Zoom & Pan is different: it looks around the stopped record, and RUN comes back to the view you had before it.
+
 ### Zoom in on a stopped picture
 
 A stopped picture can be zoomed with {{ ref("scope-controls/zoom-pan", "Zoom & Pan") }}.

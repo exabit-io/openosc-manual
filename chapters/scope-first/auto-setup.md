@@ -69,7 +69,7 @@ Auto Setup gives a short notice when it cannot finish. The notices are these:
 After any of these, the instrument goes back to the settings it had before you pressed
 {{ key("AUTO") }}, and you can change the scale by hand.
 
-To stop Auto Setup while it is running, tap {{ key("AUTO") }} again. The notice reads
+To stop Auto Setup while it is running, tap {{ key("AUTO") }} again, or press {{ key("F4") }} or {{ key("HOLD") }}. The notice reads
 {{ says("Auto cancelled") }} and the previous settings come back. Changing the volts per division or the
 time per division by hand also cancels it.
 

@@ -10,7 +10,7 @@ crystal-driven clock. It keeps counting even while the screen is stopped with {{
 ### Show the counter on the waveform
 
 1. Press {{ key("F4") }} to open {{ says("ANALYZE") }}.
-2. Choose {{ says("Display") }}, then {{ says("Frequency counter") }}.
+2. Choose {{ says("Measurements") }}, then {{ says("Frequency counter") }}.
 3. Set {{ says("Counter") }} to {{ says("CH1") }} or {{ says("CH2") }}.
 4. Press {{ key("F4") }} until you are back on the waveform.
 

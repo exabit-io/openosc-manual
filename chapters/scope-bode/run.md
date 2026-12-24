@@ -66,15 +66,15 @@ sweep ends.
 
 ### The setup rows
 
-The setup rows keep their values when you switch off.
+The setup rows keep their values when you switch off. {{ says("Drive") }} and {{ says("Sampling") }} are pages of their own: press {{ key("MENU") }} on the row to open one, and {{ key("F4") }} to come back.
 
 | Row | What it sets | Default |
 | --- | --- | --- |
 | {{ says("Start") }}, {{ says("Stop") }} | The lowest and highest frequency, from the steps 1, 2 and 5 times a power of ten (for example 10 kHz, 20 kHz or 50 kHz). The top is limited by the highest frequency the generator can play. | 100 Hz, 100 kHz |
 | {{ says("Points/decade") }} | How many points are measured in each factor of ten: 5, 10, 20 or 50. | 10 |
-| {{ says("Settle") }} | How long to wait after each frequency change before measuring: 0, 20, 50, 100, 200, 500, 1000 or 2000 ms. Give slow circuits more time. | 50 ms |
-| {{ says("Averages") }} | How many records are averaged at each point: 1, 3 or 10. | 1 |
-| {{ says("Drive") }} | The level of the sine wave. The first choice is the generator's own level, shown as GEN with that level. | GEN |
+| {{ says("Settle") }} | On the {{ says("Sampling") }} page: how long to wait after each frequency change before measuring: 0, 20, 50, 100, 200, 500, 1000 or 2000 ms. Give slow circuits more time. | 50 ms |
+| {{ says("Averages") }} | On the {{ says("Sampling") }} page: how many records are averaged at each point: 1, 3 or 10. | 1 |
+| {{ says("Drive") }} | A page with the level of the sine wave. The first choice is the generator's own level, shown as GEN with that level. | GEN |
 {% if board.id == "zt703s" %}
 | {{ says("Custom low code") }}, {{ says("Custom high code") }} | Shown only when Drive is Custom. DAC codes from 0 to 4095. | 0 and 1600 |
 {% endif %}

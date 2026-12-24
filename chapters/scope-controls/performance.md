@@ -63,7 +63,7 @@ See {{ ref("generator/background", "Keeping the output on") }}.
 ### Interleave CH1
 
 Interleave CH1 is a second way to get a faster sample rate on channel 1. It samples channel 1 with both converters in
-turn, so the rate doubles. It works only when channel 1 is the only channel on. Choosing Interleave does not switch channel 2 off for you.
+turn, so the rate doubles. It works only when channel 1 is the only channel on. Choosing Interleave does not switch channel 2 off for you. The same row is also on the Analyze screen, under Acquisition.
 
 1. Hold {{ key("MENU") }} to open Settings.
 2. Choose {{ menu("Settings", "Device", "Performance", "Interleave CH1") }} and give {{ key("MENU") }} a short press to open the list.

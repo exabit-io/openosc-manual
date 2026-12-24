@@ -3,7 +3,7 @@
 {{ ref("scope-measure/eye", "The eye diagram") }} needs to know where each bit begins. That is the clock, and it is the setting that
 matters most. The rest decides how much you see and what counts as good.
 
-All of it is on one page: press {{ key("F4") }}, then choose {{ says("Eye diagram") }}.
+All of it is under one row, on two pages: press {{ key("F4") }}, then choose {{ says("Eye diagram") }}.
 
 {{ shot("meas-eye-panel", "The first page of the eye's settings. Here the clock is taken from the falling edges of channel 2.") }}
 
@@ -18,8 +18,9 @@ All of it is on one page: press {{ key("F4") }}, then choose {{ says("Eye diagra
 {{ says("Data input") }} says which channel carries the data; the clock choices then name the other one. Both channels must be
 switched on for them.{% if board.id == "zt706s" %} When channel 1 uses both converters for more samples (the Interleave CH1 setting), channel 2 has none left, so the clock choices need it off.{% endif +%}
 
-If a UART, RS-232 or SPI decoder is already set up, opening the eye from {{ says("Analyze") }} takes the input, the clock
-and the frame from it. A rate that the eye's list does not hold within 3 % becomes {{ says("Auto") }}.
+If a UART, RS-232 or SPI decoder is already set up, opening the eye from {{ says("Analyze") }} takes the input and the clock
+from it, and for UART and RS-232 the bit rate and the frame too. A rate that the eye's list does not hold within 3 % becomes
+{{ says("Auto") }}.
 
 {{ shot("meas-eye-clock", "Data on channel 1 and its clock, in blue, on channel 2. The dashed line is the clock edge at which the data is read. tsu and th stand where J and Q were.") }}
 
@@ -52,7 +53,7 @@ the later bits of the frame drift, and the crossings grow wide on one side.
 - {{ says("History") }}: {{ says("Infinite") }} keeps every bit until you clear it. With 1 s or 5 s the old bits fade, so you see at
   once what a change to the circuit does.
 - {{ says("Clear history and reference") }} starts the eye again. So does any change of the data input, clock, rate, threshold, window or
-  frame, and of the volts per division, the position, the sample rate or the channel. Zoom and pan keep it.
+  frame, and of the volts per division, the position, the sample rate, the record length or the channel. Zoom and pan keep it.
 
 ### Masks
 

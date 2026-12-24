@@ -71,7 +71,7 @@ The width is what the jitter leaves of one bit:
 
 $$W = 1 - \frac{J_{\mathrm{pp}}}{\mathrm{UI}}$$
 
-**<** before a value means "at most this", **>** means "at least this". Both appear when an edge falls between two samples.
+**<** before a value means "at most this", **>** means "at least this". Both appear when an edge takes less time than two samples.
 Shorten the time per division, and the instrument samples faster.
 
 ### What the eye cannot tell you {.checks}

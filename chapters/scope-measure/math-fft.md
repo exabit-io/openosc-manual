@@ -14,14 +14,13 @@ two points: the two clips are joined inside the instrument, so that can short th
 :::
 
 1. Switch on both channels. See {{ ref("scope-controls/vertical", "Volts per division") }}.
-2. Press {{ key("F4") }}, choose {{ says("Display") }}, then {{ says("View") }}.
-3. Set {{ says("MATH") }} to {{ says("CH1+CH2") }} or {{ says("CH1-CH2") }}.
+2. Press {{ key("F4") }}, choose {{ says("Display") }}, then {{ says("MATH") }}.
+3. On that page, set {{ says("MATH") }} to {{ says("CH1+CH2") }} or {{ says("CH1-CH2") }}.
 4. Press {{ key("F4") }} until you are back on the waveform.
 
-A third trace appears. It reads
-{{ says("MATH N/A") }} if one channel is off. To change its size, press {{ key("F1") }} until the
-MATH trace is selected, then {{ key("↑") }} or {{ key("↓") }}. {{ says("MATH coupling") }} in the
-same panel removes its steady offset with {{ says("Remove DC") }}. The difference is made from two inputs that share one
+A third trace appears, or {{ says("MATH N/A") }} if one channel is off. To change its size, press {{ key("F1") }} until the
+MATH trace is selected, then {{ key("↑") }} or {{ key("↓") }}. {{ says("MATH coupling") }} on the
+same page removes its steady offset with {{ says("Remove DC") }}. The difference is made from two inputs that share one
 ground. Count the farthest each input gets from zero, either way, spikes included, as in
 {{ ref("safety/limits", "What the inputs can take") }}, and keep it within that input's limit, even when the difference on the
 screen is small.
@@ -45,16 +44,14 @@ Use the instrument's own test signal ({{ ref("scope-first/first-signal", "Put a 
 
 1. Get the square wave on screen.
 2. Press {{ key("F4") }} and choose {{ says("FFT spectrum") }}, then press {{ key("MENU") }}. The
-   screen switches to the FFT view and the FFT settings open.
-3. Check that {{ says("FFT source") }} names the channel with the signal, then press
-   {{ key("F4") }} until you are back on the picture.
+   screen switches to the FFT view, unless it already shows the spectrum, and the FFT settings open.
+3. Check that {{ says("FFT source") }} names the channel with the signal. Press {{ key("F4") }} to close the settings,
+   and again until you are back on the picture.
 
-{{ shot("meas-fft", "A spectrum from the simulator. The tall spike near the left is the main frequency, shown above the grid as Pk. The dashed lines a and b are level cursors.") }}
+{{ shot("meas-fft", "A spectrum from the simulator, on the readouts page. The tallest spike is near the left edge; the dashed lines a and b are level cursors.") }}
 
-The dashed lines in the picture are {{ ref("scope-measure/cursors", "cursors") }}.
-
-The top line names the channel, window and number of points. The boxes above show {{ says("Pk") }}, the frequency of the tallest
-spike, and the frequency covered by one division. Count the spikes: on a good square wave they sit
+The top line names the channel, window and number of points. The first page of the boxes above shows {{ says("Pk") }}, the frequency of the tallest
+spike, and the frequency covered by one division. {{ key("REL") }} turns to the readouts page in the picture: frequency and peak to peak voltage. Count the spikes: on a good square wave they sit
 at odd multiples of the first one.
 
 The FFT settings are:
@@ -76,15 +73,15 @@ To see waveform and spectrum at once, press {{ key("F4") }}, choose {{ says("Dis
 
 {{ shot("meas-ytfft", "Waveforms and spectrum together: the spectrum is the green trace along the bottom.") }}
  To leave the FFT, set
-{{ says("FFT source") }} to {{ says("Off") }} or {{ says("View") }} to {{ says("Y-T") }}.
+{{ says("FFT source") }} to {{ says("Off") }} or {{ says("View") }} to {{ says("Y-T") }}. {{ says("View") }} also offers {{ says("Waterfall") }}: {{ ref("scope-measure/waterfall", "The FFT waterfall") }}.
 
 ### Read the distortion
 
-The THD readout gives the total harmonic distortion of the spectrum's peak: how much of its size is in its
-harmonics.
+The THD readout gives the total harmonic distortion of the spectrum's peak: how much of its size is in its harmonics.
 
-1. Press {{ key("F4") }}, choose {{ says("Display") }}, then {{ says("FFT") }}, and set {{ says("THD") }} to
-   {{ says("On") }}.
+1. Press {{ key("F4") }} and choose {{ says("FFT settings") }}. That row reads {{ says("FFT settings") }} only on a view that
+   already shows the spectrum: FFT, Y-T plus FFT or the waterfall. On Y-T or X-Y it reads {{ says("FFT spectrum") }}, and
+   choosing it switches the view to FFT first. Set {{ says("THD") }} to {{ says("On") }}.
 2. Read the readout. It gives the percentage and the harmonic range it covers, from H2 up to H5 at most. Only
    the second harmonic may be measured, and then it reads H2 alone. Noise is not counted.
 3. A dash means there is no estimate. That happens for a weak or noisy tone, a peak at full scale, a peak too

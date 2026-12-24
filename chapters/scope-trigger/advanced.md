@@ -6,7 +6,7 @@ section until you need it.
 ### How to choose a type
 
 1. If the {{ says("Trigger") }} card is not lit, press {{ key("F3") }} once. Then press {{ key("MENU") }}.
-2. Change {{ says("Type") }}. The panel shows only the rows that type needs.
+2. Change {{ says("Type") }}. The panel shows the rows that type needs. For pulse width, runt and rise/fall, the {{ says("Timing") }} row opens a page with {{ says("Time") }}, {{ says("Lower limit") }} and {{ says("Upper limit") }}: press {{ key("MENU") }} on it. The video type has its own {{ says("Video") }} row.
 3. Set the rows below, from the top down, and close the panel with {{ key("F4") }}.
 4. Use Normal or Single mode if you want to see *only* matching events. Auto mode may still draw
    the screen without one. See {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}.
@@ -57,7 +57,7 @@ a {{ says("Lower limit") }} a little longer than a good edge takes.
 Fires on the timing marks (sync pulses) in a composite video signal, so a TV-style picture signal
 holds still. *Example:* a composite output from an old camera. Set {{ says("Polarity") }} to
 {{ says("Negative") }} for standard video, and put the level halfway between the tips of the sync
-pulses and the blanking level just above them. Choose {{ says("Standard") }}: {{ says("PAL/SECAM") }}
+pulses and the blanking level just above them. On its page, choose {{ says("Standard") }}: {{ says("PAL/SECAM") }}
 or {{ says("NTSC") }}. Under {{ says("Sync on") }} pick {{ says("Any field") }},
 {{ says("Field 1") }}, {{ says("Field 2") }}, {{ says("Any line") }} or {{ says("Line") }}, and with
 {{ says("Line") }} the line number. Video needs a sample rate of at least 1 MS/s, and at fast time

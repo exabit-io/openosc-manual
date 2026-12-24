@@ -67,7 +67,7 @@ While the meter is on the screen the oscilloscope captures nothing, so an event 
 behind it. Back on the scope, a Single is as you left it. The {{ key("F3") }} mode step, the volts-per-division and time-per-division keys, and {{ says("Center trigger") }} leave it stopped.
 :::
 
-The {{ says("ANALYZE") }} panel ({{ key("F4") }}) also has {{ says("Rearm Single") }}, which waits for the next
+The {{ says("Trigger") }} panel and the {{ says("ANALYZE") }} panel ({{ key("F4") }}) both have {{ says("Rearm Single") }}, which waits for the next
 single shot.
 
 ::: {.callout .try}

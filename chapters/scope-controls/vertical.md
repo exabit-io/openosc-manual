@@ -19,11 +19,11 @@ steady voltage the signal sits on. **AC coupling** blocks the steady part, so on
 1. If the F1 card at the bottom left is not lit, press {{ key("F1") }} once to select the scale.
 2. Press {{ key("↑") }} or {{ key("↓") }}. The number on the card changes, and the wave grows or shrinks.
 3. Keep pressing until the whole wave fits the grid, with room above and below it.
-4. Press {{ key("F1") }} again to switch to the other channel, if both are on.
+4. Press {{ key("F1") }} again to switch to the other channel, if both are on, and to {{ says("MATH") }} when it is shown.
 
 Holding an arrow on the Scale card repeats the step about twice a second. Each tap still takes one step at once.
 
-The range runs from 20 mV to 10 V per division. The probe ratio multiplies the number: with a 10:1 probe
+The range runs from 20 mV to 10 V per division on the usual 1-2-5 steps. Under {{ menu("Settings", "Keys & tips", "Scope shortcuts", "V/div steps") }}, set to {{ says("All") }}, the keys also stop at 40 mV and 2.5 V. The probe ratio multiplies the number: with a 10:1 probe
 set on the instrument, the scale shows ten times as many volts. See
 {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 
@@ -40,7 +40,7 @@ The number at the left edge marks where that channel's zero is. A flat trace at 
 
 The other settings for a channel are in its panel. Select the scale or the position, then press
 {{ key("MENU") }}. The panel has these rows, from the top: {{ says("Channel") }}, {{ says("Enabled") }}, {{ says("Coupling") }},
-{{ says("Probe") }}, {{ says("Scale / div") }}, {{ says("Analog zero") }}, {{ says("Invert") }}, {{ says("Trace brightness") }} and {{ says("Density") }}.
+{{ says("Probe") }}, {{ says("Scale / div") }}, {{ says("Analog zero") }}, {{ says("Invert") }}, {{ says("Trace") }} and {{ says("Digital adjustments") }}. The {{ says("Trace") }} row opens a page with {{ says("Trace brightness") }} and {{ says("Density") }}, which {{ ref("scope-controls/trace", "How the trace is drawn") }} explains.
 
 1. Press {{ key("MENU") }} to open the panel for the selected channel.
 2. Press {{ key("↑") }} or {{ key("↓") }} to move from row to row.

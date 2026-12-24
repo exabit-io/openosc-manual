@@ -14,7 +14,7 @@ fit on one page.
 
 1. Press {{ key("F4") }} to open {{ says("ANALYZE") }}. If {{ ref("scope-measure/cursors", "cursors") }} are on, {{ key("F4") }} selects
    the {{ says("Cursor") }} card instead; then press {{ key("MENU") }}.
-2. Choose {{ says("Measurements") }} and press {{ key("MENU") }}.
+2. Choose {{ says("Measurements") }} and press {{ key("MENU") }}. The {{ says("Channel") }} row says which channel the readout rows below it edit.
 3. Choose a row such as {{ says("CH1 readout 1") }} and press {{ key("MENU") }}.
 4. Pick a measurement and press {{ key("MENU") }}. Choose {{ says("Off") }} to leave a place empty.
 5. Press {{ key("F4") }} twice: once back to {{ says("ANALYZE") }}, once to the waveform.

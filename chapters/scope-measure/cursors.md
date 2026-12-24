@@ -8,18 +8,18 @@ which part that is.
 two level lines, {{ says("a") }} and {{ says("b") }}.
 
 Both pairs of cursors share one colour. Its lines, their letters and their readouts are drawn in the colour of the
-{{ says("Cursors") }} element, which you set in {{ menu("Analyze", "Colors") }}.
+{{ says("Cursors") }} element, which you set in {{ menu("Analyze", "Display", "Colors") }}.
 
 ### Measure with time cursors
 
 1. Get the signal on screen. {{ key("HOLD") }} keeps it still while you measure.
-2. Hold {{ key("F4") }}. The {{ says("Cursors") }} settings open. (This is what holding
+2. Hold {{ key("F4") }}. The {{ says("Cursor settings") }} page opens. (This is what holding
    {{ key("F4") }} does unless you changed it in {{ menu("Settings", "Keys & tips", "Scope shortcuts", "F4 hold") }}.)
 3. Choose {{ says("Channel") }}, then switch {{ says("Time cursors") }} on with {{ key("MENU") }}.
 4. Press {{ key("F4") }} to go back. The {{ says("Cursor") }} card opens on {{ says("Time A") }}.
 5. Press {{ key("←") }} or {{ key("→") }} to move line A to the start of what you measure. A short
    press moves it a little, holding moves it faster.
-6. Press {{ key("F4") }} to select line B, and move it to the end.
+6. Press {{ key("F4") }} to select line B, and move it to the end. {{ says("F4 pairs A/B") }}, on the same page, is off by default. When it is on, one press of {{ key("F4") }} selects A or B on both kinds of cursor at once; it works only with both time and voltage cursors on.
 7. Read the bottom left of the grid: {{ says("dT") }} is the time between the lines, and
    {{ says("1/dT") }} is one divided by it. If the lines are exactly one repeat apart,
    {{ says("1/dT") }} is the frequency.
@@ -44,7 +44,7 @@ at {{ says("Cursors") }}; choose {{ says("Off") }}. The same row offers {{ says(
 
 ### What can go wrong
 
-- **No cursors in X-Y.** The message says {{ says("Cursors need a Y-T or FFT view") }}.
+- **No cursors in X-Y, the Waterfall or the eye diagram.** The message says {{ says("Cursors need a Y-T or FFT view") }}.
 - **The numbers look wrong by a factor of ten.** The probe ratio does not match the switch on the
   probe. See {{ ref("scope-first/probe", "The probe") }}.
 - **On a spectrum view** the lines are called frequency and level cursors, and read

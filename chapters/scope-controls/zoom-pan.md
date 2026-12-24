@@ -44,14 +44,14 @@ picture you already have.
 3. Which way the arrows move depends on the {{ says("Pan direction") }} setting at
    {{ menu("Settings", "Keys & tips", "Scope shortcuts", "Pan direction") }}. Its choices are {{ says("Move waveform") }} and {{ says("Move view") }}.
 
-When the view is back at the position where the trigger was, the word {{ says("PAN") }} on the plot goes away.
+While the view is away from the trigger, the plot shows the delay label {{ says("D") }} with the time from the trigger. When the view is back at the trigger, the label goes away. Its setting is at {{ menu("Analyze", "Display", "Zoom & pan", "Delay label (D)") }}: {{ says("Off") }}, {{ says("Auto") }} (the default, shown only while the view is away from the trigger) or {{ says("Always on") }}.
 
 ### Leave Zoom & Pan
 
 1. Press {{ key("F4") }} to go back to the control you used before. Your zoom and pan stay as they are.
 2. Press {{ key("F1") }}, {{ key("F2") }} or {{ key("F3") }} to select another control. Press
    {{ key("MENU") }} to open the panel of the control you were using.
-3. To reset the view, hold {{ key("F2") }}. What the reset does depends on the {{ says("F2 hold") }} setting, at
+3. To reset the view, hold {{ key("F2") }}. What the hold does depends on the {{ says("F2 hold") }} setting, at
    {{ menu("Settings", "Keys & tips", "Scope shortcuts", "F2 hold") }}. The default, {{ says("Home view") }}, centres both
    channels and resets the zoom and the pan. {{ says("Reset zoom & pan") }} keeps where each channel's zero is.
 

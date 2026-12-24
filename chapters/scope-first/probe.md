@@ -18,13 +18,14 @@ The limits for the probe are in {{ ref("safety/limits", "What the inputs can tak
 
 ### Set the probe ratio
 
-The instrument starts each channel at {{ says("1:1") }}, which is the same as X1. The list offers 1:1, 10:1, 50:1,
-100:1, 500:1, 1000:1 and 10000:1. The Position card on the screen shows the current ratio with a lower
+The instrument starts each channel at {{ says("1:1") }}, which is the same as X1. The list offers 1:1, 10:1, 20:1, 50:1,
+100:1, 200:1, 500:1, 1000:1 and 10000:1. The Position card on the screen shows the current ratio with a lower
 case x: {{ says("x1") }} for 1:1, and {{ says("x10") }} for 10:1.
 
 1. Look at the switch on the probe. Note whether it is at **X1** or **X10**.
-2. Hold {{ key("F1") }} for a moment. This opens the probe list for the selected channel directly. The
-   same list opens from {{ key("MENU") }} on the scale, then the channel panel, then the {{ says("Probe") }} row.
+2. Hold {{ key("F1") }} for a moment. By default this opens the probe list for the selected channel directly. The
+   same list opens from {{ key("MENU") }} on the scale, then the channel panel, then the {{ says("Probe") }} row, or from
+   {{ key("F2") }} in the channel panel.
 3. Choose the ratio that matches the switch: {{ says("1:1") }} for X1, or {{ says("10:1") }} for X10. Use {{ key("↑") }} or
    {{ key("↓") }} to move through the list.
 4. Press {{ key("MENU") }} to keep it. If the channel panel is still open, press {{ key("F4") }} to close it.

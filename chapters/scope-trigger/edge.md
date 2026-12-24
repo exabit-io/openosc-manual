@@ -33,12 +33,12 @@ The badge at the top left reads {{ says("TRIG'D") }} and the picture stands stil
 
 {{ shot("trig-edge-just-right", "A level inside the wave: the picture stands still and the badge reads TRIG'D.") }}
 
-The small triangle above the grid marks the moment of the trigger. This simulator picture has it at
+The small triangle at the top edge of the grid marks the moment of the trigger. This simulator picture has it at
 the left edge. On your instrument it starts a quarter of the way across, and you can move it: see
 {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}.
 
 ::: {.callout .tip}
-Hold {{ key("F3") }} to set the level to the middle of the signal in one go. It also moves the
+By default, holding {{ key("F3") }} sets the level to the middle of the signal in one go. It also moves the
 trigger point to the middle of the screen. The signal has to be captured first.
 :::
 
