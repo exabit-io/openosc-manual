@@ -11,6 +11,7 @@
 #include "openosc/ui/editors/generator_editor.hpp"
 #include "openosc/ui/editors/measurement_editor.hpp"
 #include "openosc/ui/editors/meter_appearance_properties.hpp"
+#include "openosc/ui/editors/meter_current_loop_properties.hpp"
 #include "openosc/ui/editors/meter_hold_properties.hpp"
 #include "openosc/ui/editors/meter_log_properties.hpp"
 #include "openosc/ui/editors/meter_properties.hpp"
@@ -148,6 +149,8 @@ int main() {
     panel("meter/appearance", "", appearance);
     MeterLogProperties log;
     panel("meter/session-log", "", log);
+    MeterCurrentLoopProperties loop; // Measurement > 4-20 mA loop (v0.23.30): its constructor takes the defaults.
+    panel("meter/current-loop", "", loop);
 
     // ---- The oscilloscope: F4 opens ANALYZE, whose pages are Display, Measurements, Layout, Colors,
     // Acquisition and Decoder; F1 opens Channel and F3 Trigger.
@@ -184,18 +187,23 @@ int main() {
     // ---- The generator: the Wave panel on the scope screen and the generator screen's own rows.
     generator::Settings signal;
     GeneratorEditor wave;
-    wave.begin(signal, true);
+    wave.begin(signal, GeneratorEditor::Page::Wave);
     variants("generator/wave", wave, 0);
-    // The generator screen's own rows do not start with the shape: one dump per shape set from outside.
+    // The generator screen's own rows do not start with the shape: one dump per shape set from outside. Since
+    // v0.24 the editor has a third page, Sweep / Burst, on a board whose generator can do them; it has no rows on
+    // the other board, and a panel without rows is not dumped.
     for (unsigned shape = 0; shape < wave.options(0); ++shape) {
         GeneratorEditor chosen;
-        chosen.begin(signal, true);
+        chosen.begin(signal, GeneratorEditor::Page::Wave);
         if (!chosen.choose(0, shape)) continue;
         char name[96] = "";
         chosen.optionName(0, shape, name, sizeof name);
         GeneratorEditor parameters;
-        parameters.begin(chosen.settings(), false);
+        parameters.begin(chosen.settings(), GeneratorEditor::Page::Parameters);
         panel("generator/parameters", name, parameters);
+        GeneratorEditor program;
+        program.begin(chosen.settings(), GeneratorEditor::Page::Program);
+        if (program.count()) panel("generator/program", name, program);
     }
     // Limits and constants of the firmware that no row shows but the text has to state. Each is read from the
     // firmware's own header here, so the manual never types one: {{ constant("voltage_warning.min_volts") }}.

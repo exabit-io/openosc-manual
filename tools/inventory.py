@@ -120,6 +120,7 @@ def dump_settings(model, out):
 # Panel classes of the firmware that panels_dump.cpp leaves out on purpose, and why.
 NOT_PANELS = {
     "ScopeEditor": "the common base of the Channel and Acquisition panels",
+    "MappedList": "the common base of the menus that show another panel's rows in pages (Analyze, Channel, the meter's)",
     "ZeroProgress": "the progress page of a zero calibration: nothing to set",
     "GainProgress": "the progress page of a gain calibration: nothing to set",
     "GainMatchProgress": "the progress page of the channel match: nothing to set",
@@ -184,11 +185,19 @@ def settings_rows_per_page():
     view builds (`const PropertyRows page{firstY, 24, 22, 4};`). A property panel has no such fixed number: it
     shows three, four or five rows, by the notice above them."""
     source = (openosc.root() / "src/ui/settings/view.cpp").read_text()
-    found = re.search(r"PropertyRows\s+page\{[^{}]*,\s*(\d+)\s*\}", source)
+    found = re.search(r"PropertyRows\s+page\{[^{}]*,\s*(\d+|SettingsMenu::PageRows)\s*\}", source)
     if not found:
         raise SystemExit("inventory: src/ui/settings/view.cpp no longer builds its page as PropertyRows page{..., rows}: "
                          "read it and correct settings_rows_per_page()")
-    return int(found.group(1))
+    if found.group(1).isdigit():
+        return int(found.group(1))
+    # Since v0.24 the number has a name, and the menu's own header gives it.
+    header = (openosc.root() / "include/openosc/ui/settings/menu.hpp").read_text()
+    named = re.findall(r"\bPageRows\s*=\s*(\d+)\s*[;,]", header)
+    if len(named) != 1:
+        raise SystemExit("inventory: include/openosc/ui/settings/menu.hpp does not give SettingsMenu::PageRows as one "
+                         "number: read it and correct settings_rows_per_page()")
+    return int(named[0])
 
 
 def panel_rows(panels, features):
@@ -241,6 +250,11 @@ def settings_features(tree):
             if action in ("Back", "Close"):
                 continue
             name = text_ids[row["name_id"]]
+            if name == "Count" and not row["name"] and "child" not in row:
+                # A row with no text of its own: the page fills it in while it is open (the Key guide lists the
+                # shortcuts of the instrument in front, v0.24). It is no feature to document by itself; the page
+                # is, and the number of such rows is part of the page's fingerprint.
+                continue
             child_id, child_path = f"{ident}/{slug(name)}", [*path, row["name"]]
             if "child" in row:
                 kind = "information" if row["child"]["information"] else "page"
