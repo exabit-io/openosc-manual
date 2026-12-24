@@ -54,7 +54,7 @@ Always set the instrument to match the switch.
 
 The manufacturer's manual recommends a compensation check when you first connect a probe to the
 oscilloscope. Probes that have not been compensated, or that have compensation deviations, may give
-measurement errors. The check uses a 1 kHz square wave. If {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off, set your generator to a 1 kHz square wave, as in {{ ref("generator/what-for", "What a signal generator is for") }}.
+measurement errors. The check uses a 1 kHz square wave. If {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off, set your generator to a 1 kHz square wave, as in {{ ref("generator/what-for", "What a signal generator is for") }}.
 
 {% if board.probe is defined %}Before you adjust, set the probe switch to X10 and the channel to 10:1, as the leaflet asks for the
 X10 position. {% else %}Before you adjust, set the probe switch and the channel's ratio to the same value, as described above. {% endif +%}
@@ -81,16 +81,16 @@ the top of the square wave is flat.
 {% if board.id == "zt706s" %}
 {% if board.generator_terminals is defined %}
 On this model the 1 kHz square wave comes from the signal terminal, {{ board.generator_terminals.signal }}, one of two
-bare terminals under the rubber cover marked **{{ board.markings.generator }}** and USB, while the generator output is off, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off,
+bare terminals under the rubber cover marked **{{ board.markings.generator }}** and USB, while the generator output is off, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off,
 as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The OpenOSC maintainer tested this on a ZT-703S. We have seen it on one ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off, read through a probe at {{ board.observed.probe_reference.probe_switch }}.
 {% else %}
-On this model the 1 kHz square wave comes from the signal generator output port (marked **{{ board.markings.generator }}**, under the rubber cover on the right side) while the generator output is off, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off,
+On this model the 1 kHz square wave comes from the signal generator output port (marked **{{ board.markings.generator }}**, under the rubber cover on the right side) while the generator output is off, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off,
 as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. The OpenOSC maintainer tested this on a ZT-703S. We have seen it on one ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off, read through a probe at {{ board.observed.probe_reference.probe_switch }}.
 {% endif %}
 {% endif %}
 
 {% if board.id == "zt703s" %}
-On this model the 1 kHz square wave comes from the signal generator output port while the generator output is off, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off,
+On this model the 1 kHz square wave comes from the signal generator output port while the generator output is off, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off,
 as described in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
 {% endif %}
 

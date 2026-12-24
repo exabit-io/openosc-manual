@@ -422,7 +422,7 @@ Forward voltage
 :   The voltage a diode needs across it in order to conduct, with the current passing the way the diode allows. {{ ref("semiconductors/diode", "The diode") }}
 
 FPS
-:   Frames per second: how many times the screen is redrawn each second. {{ ref("settings/display/top-bar-counter", "Top bar counter") }}
+:   Frames per second: how many times the screen is redrawn each second. {{ ref("settings/display/status-bar/top-bar-counter", "Top bar counter") }}
 
 {% if board.inside is defined %}
 frame buffer

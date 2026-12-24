@@ -70,7 +70,7 @@ waveforms with their names and sizes. Select a file with
 the arrow keys, press {{ key("F3") }} to ask to delete it, then press {{ key("↓") }} to choose the delete answer, and
 {{ key("MENU") }} to confirm. {{ key("F4") }} goes back to {{ menu("Settings", "Files & USB") }}.
 
-The {{ menu("Settings", "Files & USB", "Clear waveforms") }} row is separate from the Waveforms list, as the next row of Files & USB. It deletes all the saved waveforms and asks first. Its
+The {{ menu("Settings", "Files & USB", "Clear files", "Clear waveforms") }} row is separate from the Waveforms list, as the next row of Files & USB. It deletes all the saved waveforms and asks first. Its
 question opens on Cancel, so a stray press does not delete anything: press {{ key("↓") }} and then {{ key("MENU") }} to confirm.
 While the clear runs, {{ key("F4") }} stops it, and the files already deleted stay deleted.
 

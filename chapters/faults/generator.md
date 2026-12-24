@@ -5,7 +5,7 @@ The terminals are on the side of the case, under the rubber cover marked {{ boar
 
 ### No square wave on the terminal, with the reference on and the output off
 
-1. On the unit, put its oscilloscope on screen with {{ key("MODE") }}, switch on its 1 kHz reference, as in {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}, and make sure its generator output is off. The reference is made only then. On the meter screen, or while a zero calibration runs, there is none, so no square wave there is no finding.
+1. On the unit, put its oscilloscope on screen with {{ key("MODE") }}, switch on its 1 kHz reference, as in {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }}, and make sure its generator output is off. The reference is made only then. On the meter screen, or while a zero calibration runs, there is none, so no square wave there is no finding.
 2. On the good oscilloscope, set the probe's switch and the channel's probe setting to match, X10 and 10:1 for instance. Connect the probe tip to the signal terminal, and the ground clip to the ground terminal.
 3. Read the picture. It should be a square wave at 1 kHz, with half of each cycle high, at about 3.0 V, the firmware's nominal level.
 

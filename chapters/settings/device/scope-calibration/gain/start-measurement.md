@@ -16,7 +16,7 @@ negative voltage are in {{ ref("calibration/how#gain", "Running the calibrations
 
 The run switches the generator output off, and it stays off. Once the run is over, while the oscilloscope is in use,
 the instrument can put its 1 kHz square back on the generator's signal terminal, unless
-{{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
+{{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off.
 
 1. {{ place("steps") }}Hold {{ key("MENU") }} to open Settings.
 2. Choose {{ menu("Device", "Scope calibration", "Gain", "Start measurement") }}, on the {{ row_page("settings/device/scope-calibration/gain/start-measurement") }} page of its list, and press {{ key("MENU") }}.

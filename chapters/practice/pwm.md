@@ -116,7 +116,7 @@ guide, and check them against your own parts.
 - **The meter's reading keeps creeping.** It has not settled. Wait about {{ c.five_tau }} after the change.
 - **Nothing changes when you change the duty.** The output is off. Switch the output on, and check that it reads
   {{ says("On") }}, as in step 1. A square with the output off is the instrument's {{ fw.reference_hz }} reference, not your
-  wave, as {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} explains.
+  wave, as {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} explains.
 - **The steady level is not the battery's voltage times the duty.** This circuit is not run from the battery. The level
   comes from the pulses, which step 2 measures.
 - **C1 is warm, or smells.** At once, unclip the generator's signal lead from the circuit: switching the output off is not

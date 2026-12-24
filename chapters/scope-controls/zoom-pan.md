@@ -17,7 +17,7 @@ and pan moves the window along the record.
 
 1. If the top line reads {{ says("RUN") }}, {{ says("TRIG'D") }}, {{ says("AUTO") }} or {{ says("WAIT") }}, press {{ key("HOLD") }} once to stop the picture, so the record stays still. If it reads {{ says("STOP") }}, or {{ says("SINGLE") }} after a single capture, leave {{ key("HOLD") }} alone: a press runs the scope again, and the captured picture is released.
 2. Hold {{ key("AUTO") }} for two seconds. This opens Zoom & Pan when the {{ says("AUTO key") }} setting is {{ says("Quick: tap setup") }}, which is
-   the default. The setting is at {{ menu("Settings", "Display", "Scope shortcuts", "AUTO key") }}.
+   the default. The setting is at {{ menu("Settings", "Keys & tips", "Scope shortcuts", "AUTO key") }}.
 3. Read the card at the bottom right. Its title is {{ says("Back") }}. Under it, the card shows the word Zoom and
    the zoom factor, such as 1x for no zoom.
 
@@ -42,7 +42,7 @@ picture you already have.
 2. A short press moves the window by one division. Holding the key speeds it up: the step doubles every eight
    repeats, up to eight times the first step.
 3. Which way the arrows move depends on the {{ says("Pan direction") }} setting at
-   {{ menu("Settings", "Display", "Pan direction") }}. Its choices are {{ says("Move waveform") }} and {{ says("Move view") }}.
+   {{ menu("Settings", "Keys & tips", "Scope shortcuts", "Pan direction") }}. Its choices are {{ says("Move waveform") }} and {{ says("Move view") }}.
 
 When the view is back at the position where the trigger was, the word {{ says("PAN") }} on the plot goes away.
 
@@ -52,7 +52,7 @@ When the view is back at the position where the trigger was, the word {{ says("P
 2. Press {{ key("F1") }}, {{ key("F2") }} or {{ key("F3") }} to select another control. Press
    {{ key("MENU") }} to open the panel of the control you were using.
 3. To reset the view, hold {{ key("F2") }}. What the reset does depends on the {{ says("F2 hold") }} setting, at
-   {{ menu("Settings", "Display", "Scope shortcuts", "F2 hold") }}. The default, {{ says("Home view") }}, centres both
+   {{ menu("Settings", "Keys & tips", "Scope shortcuts", "F2 hold") }}. The default, {{ says("Home view") }}, centres both
    channels and resets the zoom and the pan. {{ says("Reset zoom & pan") }} keeps where each channel's zero is.
 
 The words `ZOOM all` mean the whole record is visible. When you zoom out and the record is not long

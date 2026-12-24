@@ -49,7 +49,7 @@ it at {{ c.gen_bound_per_volt }} for each volt of the generator's highest level.
    {% endif +%}
 5. Unclip the generator's signal lead from GEN. Switching the output off is not enough: while the oscilloscope
    is in use, the instrument can still put a 1 kHz square on the signal terminal, unless
-   {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
+   {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off.
 6. Push **C2** in with one leg in the row of R3's other leg and the other leg in the input row, its plus leg where step 4
    said.
 7. Push **R2** from the input row to the ground row.
@@ -88,7 +88,7 @@ Check before you go on: C2's plus leg is where step 4 said.
    {% endif %}
 4. Unclip the generator's signal lead from the point marked GEN. Switching the output off is not enough: while the oscilloscope
    is in use, the instrument can still put a 1 kHz square on the signal terminal, unless
-   {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
+   {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off.
 5. Discharge both capacitors. C1 empties through R1 by itself. C2 does not, once its lead is off: its free side leads nowhere.
    Push a {{ c.drain_r }} resistor across C2, one leg in each of its rows, leave it for at least {{ c.drain_wait }}, then take it out. If the oscilloscope is showing, press {{ key("MODE") }} for the multimeter.
    Select DC volts, as in {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and check the three things in
@@ -153,10 +153,10 @@ with its stripe on the output row, and clip the lead on last.
   and clip the lead back on last.
 - **Channel 1 shows a square wave where you expect your sine.** The generator's output is off, and the instrument is sending
   its 1 kHz reference square to the signal terminal. With the output off, that square is the reference, not a fault: it is
-  there while the oscilloscope is in use and {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is on, and
+  there while the oscilloscope is in use and {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is on, and
   it is absent when that setting is off. Switch the output on, as in {{ ref("generator/background", "Keeping the output on") }}.
 - **Channel 2 stays near zero.** If channel 1 is flat too, nothing reaches the circuit: the signal lead is off, or the output is
-  off and the {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Otherwise the peaks do not reach
+  off and the {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off. Otherwise the peaks do not reach
   the diode's drop, about {{ c.diode_drop }}. Raise the level, as in step 1.
 - **The DC reading is close to zero.** Check the three things: the top left reads {{ says("DC") }}, the unit beside the number
   is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. Use DC volts to read the mean of the output. If it stays close to zero, check the

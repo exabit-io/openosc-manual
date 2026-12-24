@@ -18,6 +18,6 @@ wants to contribute to OpenOSC: knowing the hardware that it runs on is the firs
 
 You do not need to read it in order. If you only want to check a battery, go to
 {{ ref("dmm-first/battery", "Measure a battery") }}. If you want the square wave the instrument puts out to check a probe, go to
-{{ ref("generator/background", "Keeping the output on") }}, and {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} to switch it off.
+{{ ref("generator/background", "Keeping the output on") }}, and {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} to switch it off.
 To feed the signal generator into the oscilloscope, go to {{ ref("generator/what-for", "What a signal generator is for") }}. If you have just unpacked the instrument, read
 {{ ref("safety", "Stay safe") }} first. It is short.

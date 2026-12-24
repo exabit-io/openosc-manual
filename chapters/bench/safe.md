@@ -18,7 +18,7 @@ wire, or test a circuit that has been powered with continuity, resistance, diode
 1. Disconnect every supply the drawing shows: first unclip the generator's signal lead from the circuit, then take the
    battery off and unplug the small computer board's USB cable from the power bank or the computer. Switching
    the generator's output off is not enough. While the output is off, the instrument puts a 1 kHz square on the signal
-   terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
+   terminal, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off.
 2. If the oscilloscope is showing, press {{ key("MODE") }} for the meter. With both meter leads in the air, select DC
    volts and check it as in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Hold the meter leads across
    each capacitor in the circuit, the red one on the leg marked + if it has one, and then across the supply rails. Each

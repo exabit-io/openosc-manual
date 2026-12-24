@@ -48,7 +48,7 @@ which of the two you have. Parallel mode is off after every start of the instrum
 
 ### Remote mode
 
-The computer can take control of the instrument. Choose {{ menu("Settings", "Files & USB", "USB Remote") }}, or send
+The computer can take control of the instrument. Choose {{ menu("Settings", "Files & USB", "USB", "USB Remote") }}, or send
 `SYST:REM ON`. In Remote:
 
 - the computer has control, and the local keys are locked;

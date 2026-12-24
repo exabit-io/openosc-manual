@@ -126,7 +126,7 @@ last, and press {{ key("MODE") }} to go back to the scope. The steps are in {{ r
 - **Channel 2 looks like channel 1 at every frequency.** R1 is not on the ground row, or both legs of C1 are in
   one row, which shorts C1.
 - **Channel 2 is a flat line.** If channel 1 is flat too, nothing reaches the circuit: the signal lead is off, or the output is
-  off and the {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Otherwise, before you move a leg, unclip the generator's signal lead, as in
+  off and the {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off. Otherwise, before you move a leg, unclip the generator's signal lead, as in
   {{ ref("bench/safe", "Stay safe while you build") }}. Both legs of R1 may be in one row, which shorts R1, or the channel 2 probe is not on
   the row where C1 and R1 meet, or the lead is not on C1.
 - **The readings are ten times off.** The probe's switch and the scope's setting do not match. See
@@ -137,7 +137,7 @@ last, and press {{ key("MODE") }} to go back to the scope. The steps are in {{ r
   Set the duty, as in {{ ref("generator/waveforms", "Set the duty of a square wave") }}.
 - **Channel 1 shows a square wave of a frequency you did not set.** The generator's output is off, and the instrument is
   sending its reference square to the signal terminal. With the output off, that square is the reference, not a fault: it
-  is there while the oscilloscope is in use and {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is on, and it
+  is there while the oscilloscope is in use and {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is on, and it
   is absent when that setting is off. Switch the output on, as in {{ ref("generator/background", "Keeping the output on") }}.
 
 ::: {.callout .try}

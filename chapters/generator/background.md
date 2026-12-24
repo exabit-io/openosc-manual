@@ -34,7 +34,7 @@ To turn the output on or off, open the generator screen, then press {{ key("F4")
 ### What happens when you switch the instrument on
 
 By default the output is off after you switch the instrument on. You can change that in
-{{ menu("Settings", "Device", "Power", "Generator at startup") }}.
+{{ menu("Settings", "Device", "Power", "Generator", "Generator at startup") }}.
 
 - **{{ says("Off") }}** is the default. The output is off after power-on.
 - **{{ says("Restore last") }}** turns the output on again if you last switched it on before you turned the
@@ -43,7 +43,7 @@ By default the output is off after you switch the instrument on. You can change 
 ### The probe reference square wave
 
 While the oscilloscope is in use and the generator output is off, the instrument puts a 1 kHz square on the generator's
-signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. It is
+signal terminal, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off. It is
 there so that you can check a probe, and it is not the wave you set. The two models do this in the way described in
 {{ ref("scope-first/first-signal", "Put a signal on the screen") }}.
 If you see a square wave on the output when you did not turn the output on, this is the reference, not a fault. No
@@ -76,7 +76,7 @@ shows the note {{ says("GEN on DAC: Scope max sample rate /2 while it runs") }} 
   bar being gone shows only that your signal is off. If there is no square at all with the output off, that is normal
   when the reference setting is off, the oscilloscope is not in use, a zero calibration runs, or the multimeter's serial
   output is on.
-- **The output is on after you switched the instrument on.** Check {{ menu("Settings", "Device", "Power", "Generator at startup") }}.
+- **The output is on after you switched the instrument on.** Check {{ menu("Settings", "Device", "Power", "Generator", "Generator at startup") }}.
   It may be set to {{ says("Restore last") }}.
 
 ::: {.callout .try}

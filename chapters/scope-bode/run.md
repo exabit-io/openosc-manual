@@ -176,7 +176,7 @@ clears the points on the screen.
   include the circuit's cutoff. Change {{ says("Start") }} and {{ says("Stop") }} in the setup rows.
 - **{{ says("no CH1 reference") }}** in the table: CH1 did not see the signal. Check that the signal generator output port is wired to CH1, as in the wiring list.
   While the oscilloscope is in use and the generator output is off, the instrument puts a 1 kHz square on the generator's signal
-  terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. A 1 kHz square with the output off is that reference, not your signal.
+  terminal, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off. A 1 kHz square with the output off is that reference, not your signal.
 
 ::: {.callout .try}
 Change {{ says("Points/decade") }} to 5 and run the sweep again. The table gets shorter.

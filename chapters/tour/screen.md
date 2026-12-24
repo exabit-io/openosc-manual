@@ -16,7 +16,7 @@ Their items differ, so each has its own part below.
 - On the second line, at the right, **{{ says("AUTO") }}** and the top of the range show the range. The
   unit follows the function you have chosen, such as V, A or Ω. The range is chosen for you.
   {{ ref("dmm-tools/ranges", "Auto and manual range") }} explains the choice.
-- The **battery** icon sits in the top right corner. {{ ref("settings/display/battery", "Battery") }}
+- The **battery** icon sits in the top right corner. {{ ref("settings/display/status-bar/battery", "Battery") }}
   changes it to show volts or a percentage instead.
 - A small **wireless** icon appears near the battery once a Wireless Module has been fitted and has answered.
   See {{ ref("settings/wireless-module", "Wireless Module") }}.
@@ -45,10 +45,10 @@ Their items differ, so each has its own part below.
   record the picture uses. The bar shows which part of the record is on the screen. A label such as
   {{ says("<512K") }} means the record used fewer points than its budget.
 - **The counter** shows frames per second, or the sample rate, or nothing at all. Which one is set in
-  {{ ref("settings/display/top-bar-counter", "Top bar counter") }}.
+  {{ ref("settings/display/status-bar/top-bar-counter", "Top bar counter") }}.
 - **A letter**, {{ says("L") }}, {{ says("M") }} or {{ says("H") }}, shows the speed profile the
   oscilloscope is using: 200, 280 or 360 MHz. It only appears when
-  {{ ref("settings/display/clock-indicator", "Clock indicator") }} is On.
+  {{ ref("settings/display/status-bar/clock-indicator", "Clock indicator") }} is On.
 - **Small icons** show the state of the rest of the instrument. A USB icon shows that a computer is
   connected. A generator icon shows that the signal generator's output is on. A wireless icon appears once a
   {{ ref("settings/wireless-module", "Wireless Module") }} has been fitted and has answered, on the oscilloscope, the multimeter
@@ -62,8 +62,8 @@ Their items differ, so each has its own part below.
 ### Pop-ups over the picture
 
 When a key changes a setting, a short pop-up can appear over the picture with the new value. The multimeter and the
-oscilloscope each have their own choice, under {{ menu("Settings", "Display", "Adjustment pop-ups") }}. The choice is
-Off by default. {{ ref("settings/display/adjustment-popups", "Adjustment pop-ups") }} lists the choices.
+oscilloscope each have their own choice, under {{ menu("Settings", "Keys & tips", "Adjustment pop-ups") }}. The choice is
+Off by default. {{ ref("settings/keys-and-tips/adjustment-popups", "Adjustment pop-ups") }} lists the choices.
 
 ### When the word changes
 

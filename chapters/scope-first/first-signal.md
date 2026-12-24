@@ -16,7 +16,7 @@ Where the square wave comes from depends on the model. Read the part for your {{
 {% if board.id == "zt703s" %}
 ### The ZT-703S test signal
 
-While the generator output is {{ says("Off") }}, the oscilloscope screen drives the signal generator output port with a 1 kHz square wave at 50 % duty, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. It is the signal used to adjust the X10 probes. The port is on the right-hand side of the instrument, below the USB interface (manufacturer's manual, page 3). After you switch the instrument on, the generator
+While the generator output is {{ says("Off") }}, the oscilloscope screen drives the signal generator output port with a 1 kHz square wave at 50 % duty, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off. It is the signal used to adjust the X10 probes. The port is on the right-hand side of the instrument, below the USB interface (manufacturer's manual, page 3). After you switch the instrument on, the generator
 output is off by default. It comes on again only if **Generator at startup** is set to {{ says("Restore last") }}
 and the output was on when you last switched the instrument off.
 
@@ -40,11 +40,11 @@ The ZT-706S has its own 1 kHz square wave for probe checks. OpenOSC's documentat
 signal works on this model again from version 0.22.11. {% if board.generator_terminals is defined %}
 The firmware sends the square wave out of the signal terminal, {{ board.generator_terminals.signal }}. The two bare
 terminals sit under the rubber cover marked **{{ board.markings.generator }}** and USB. The square wave is sent
-while the generator output is {{ says("Off") }} and the oscilloscope is the screen in use, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. It is a 1 kHz, 50 % square wave.
+while the generator output is {{ says("Off") }} and the oscilloscope is the screen in use, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off. It is a 1 kHz, 50 % square wave.
 {% else %}
 The firmware sends the square wave out of the signal generator
 output port, which is under the rubber cover on the right side of the instrument and marked **{{ board.markings.generator }}**,
-while the generator output is {{ says("Off") }} and the oscilloscope is the screen in use, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. It is a 1 kHz, 50 % square wave.
+while the generator output is {{ says("Off") }} and the oscilloscope is the screen in use, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off. It is a 1 kHz, 50 % square wave.
 {% endif %}
 The firmware's source gives its amplitude as nominally 3.0 V.
 The OpenOSC maintainer tested this on a ZT-703S. We have seen it on one ZT-706S: about {{ board.observed.probe_reference.peak_to_peak }} peak to peak at {{ board.observed.probe_reference.frequency }}, with the generator output off. The probe's switch was at {{ board.observed.probe_reference.probe_switch }} and the channel was set to {{ board.observed.probe_reference.channel_setting }}, so the screen read {{ board.observed.probe_reference.screen_read }}, a tenth of it.
@@ -86,7 +86,7 @@ oscilloscope probe (page 28): mind which wire is which.
   {{ ref("scope-first/what-it-shows", "What the grid means") }}. A 1 kHz square with the output off is the reference, not a
   fault. No square with the output off is normal when the {{ says("1 kHz reference") }} setting is off, the oscilloscope is
   not the instrument in use, a zero calibration is running, or the multimeter's serial output is on: see
-  {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}.
+  {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }}.
 - **The square wave looks rounded or has a bump at each corner.** The probe may not be adjusted to the
   channel. Compensating the probe is covered in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 - **The screen shows the multimeter.** Press {{ key("MODE") }} to switch to the oscilloscope.

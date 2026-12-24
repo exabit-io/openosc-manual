@@ -26,7 +26,7 @@ An instrument is trusted when it has agreed with something you already know. Thi
 
 ### 3. The time per division, the cursors and the counter, on the 1 kHz reference
 
-1. Switch the reference on ({{ ref("settings/device/power/generator-reference", "1 kHz reference") }}), keep the generator output off and the oscilloscope on screen. Put the probe on it as {{ ref("scope-first/first-signal", "Put a signal on the screen") }} and {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }} say, with the switch and the channel's ratio matched.
+1. Switch the reference on ({{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }}), keep the generator output off and the oscilloscope on screen. Put the probe on it as {{ ref("scope-first/first-signal", "Put a signal on the screen") }} and {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }} say, with the switch and the channel's ratio matched.
 2. Press {{ key("AUTO") }}, then set the time per division to 500 µs ({{ ref("scope-controls/horizontal", "Time per division") }}). One repeat of 1 kHz lasts 1 ms, which is two divisions at 500 µs. Count the divisions from one rising edge to the next: about two.
 3. Put the two time cursors on two rising edges one repeat apart ({{ ref("scope-measure/cursors", "Cursors") }}). {{ says("dT") }} reads about 1 ms and {{ says("1/dT") }} about 1 kHz.
 4. Switch the hardware counter on for this channel ({{ ref("scope-measure/counter", "The frequency counter") }}). It reads about 1 kHz.

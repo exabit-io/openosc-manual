@@ -20,7 +20,7 @@ signal on an input can stop the run.
    {{ key("↓") }} to select {{ says("Stop GEN / calibrate") }}, then press {{ key("MENU") }}.
 4. Wait while the run measures every range. The generator output is switched off and stays off. Once the run is
    over, while the oscilloscope is in use, the instrument can put its 1 kHz square back on the generator's signal terminal, unless
-   {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
+   {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off.
 
 **How to undo it.** Choose {{ menu("Device", "Scope calibration", "Use factory zero") }}. It turns off both the
 hardware zero and the software zero. The values stay in the files.

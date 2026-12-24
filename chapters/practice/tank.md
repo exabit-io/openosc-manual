@@ -111,7 +111,7 @@ Before you check any lead or part, disconnect every supply the drawing shows, as
   well away from the figure. Find the peak and use it. The figure is a guide.
 - **Channel 1 is a square wave, not your sine.** The generator's output is off. While the oscilloscope is in use and the
   output is off, the instrument puts a 1 kHz square on the generator's signal terminal, unless
-  {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. That square is the reference,
+  {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off. That square is the reference,
   not your signal. Switch the output on, and check the top bar again, as in step 1 of the measurements.
 
 ::: {.callout .try}

@@ -24,7 +24,7 @@ The meter's ranges are listed in {{ ref("dmm-functions/dc-voltage", "DC volts") 
 
 You need the probe, the 9 V battery, a {{ x.top_ohms }} and a {{ x.bottom_ohms }} resistor, the test leads, two clip leads ({{ ref("bench/breadboard#clip-leads", "Hold the meter's tips with clip leads") }}) and the breadboard.
 
-1. With the generator's output off, the instrument puts a 1 kHz square wave on the signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Connect the probe to channel 1 and its hook to the signal terminal, as {{ ref("scope-first/first-signal", "Put a signal on the screen") }} says. Set the probe's switch to X10 and the channel to {{ says("1:1") }}, and read the peak-to-peak height.
+1. With the generator's output off, the instrument puts a 1 kHz square wave on the signal terminal, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off. Connect the probe to channel 1 and its hook to the signal terminal, as {{ ref("scope-first/first-signal", "Put a signal on the screen") }} says. Set the probe's switch to X10 and the channel to {{ says("1:1") }}, and read the peak-to-peak height.
 2. Set the channel to {{ says("10:1") }}, and read it again.
 3. Set the probe's switch to X1 and the channel to {{ says("1:1") }}, and read it again.
 {% if p is not none %}

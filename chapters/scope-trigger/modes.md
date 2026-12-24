@@ -39,7 +39,7 @@ trigger in Auto, and that timebase or slower. See {{ ref("scope-controls/roll", 
 
 Suppose you want to see what a signal does at the moment you connect it.
 
-1. Connect the probe to the instrument's own test signal first, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off (then use a 1 kHz square
+1. Connect the probe to the instrument's own test signal first, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off (then use a 1 kHz square
    wave from your generator, as in {{ ref("generator/what-for", "What a signal generator is for") }}), and set up the
    {{ ref("scope-trigger/edge", "edge trigger") }} so that the picture stands still. This puts the
    level in the right place.

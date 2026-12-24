@@ -14,7 +14,7 @@ line or nothing you can count. Press {{ key("AUTO") }}, a tap or a hold as the A
 The {{ key("AUTO") }} key works in one of two ways, and the setting decides which one.
 
 1. Hold {{ key("MENU") }} for about a second to open Settings.
-2. Choose {{ menu("Settings", "Display", "Scope shortcuts", "AUTO key") }} and press {{ key("MENU") }} (a short press).
+2. Choose {{ menu("Settings", "Keys & tips", "Scope shortcuts", "AUTO key") }} and press {{ key("MENU") }} (a short press).
 3. Read the list. It shows {{ says("Quick: tap setup") }} and {{ says("Classic: hold setup") }}, and marks
    the current choice with <. {{ says("Quick: tap setup") }} is the default.
 4. Press {{ key("F4") }} to go back.
@@ -40,7 +40,7 @@ It changes the settings the picture depends on, so you can see what it chose:
   three divisions on the standard grid, and less on the {{ says("Square grid") }}. On {{ says("Keep 0 V") }} it instead fits the signal into the room your zero line leaves above and below it.
 - **Time per division.** It picks the smallest time scale in the list that shows at least three waves of the
   signal across the whole grid.
-- **The zero.** It depends on {{ ref("settings/display/scope-shortcuts/auto-offset", "AUTO vertical offset") }}. On
+- **The zero.** It depends on {{ ref("settings/keys-and-tips/scope-shortcuts/auto-offset", "AUTO vertical offset") }}. On
   {{ says("Auto") }}, the default, it sets each channel's zero afresh: in the middle of the grid, or away from the middle
   so that a signal riding on a steady voltage fits better. On {{ says("Keep 0 V") }}, each channel keeps its zero line
   where you placed it, and Auto Setup changes only the volts per division around that line.
@@ -48,7 +48,7 @@ It changes the settings the picture depends on, so you can see what it chose:
   in the middle of the signal. The slope is kept: an edge trigger on the falling slope stays falling. A trigger of another
   kind, such as a pulse-width trigger, becomes an edge trigger with a rising slope.
 - **The view.** A successful Auto Setup brings the view back to normal. The pan is reset, and the zoom is reset too,
-  unless {{ ref("settings/display/scope-shortcuts/keep-scope-zoom", "Keep zoom") }} is on.
+  unless {{ ref("settings/keys-and-tips/scope-shortcuts/keep-scope-zoom", "Keep zoom") }} is on.
 
 Read the scale on the first card at the bottom left, as shown in
 {{ ref("scope-first/what-it-shows", "What the grid means") }}.
@@ -59,7 +59,7 @@ Auto Setup gives a short notice when it cannot finish. The notices are these:
 
 - {{ says("Auto: no signal") }}. It found nothing it could use. Check the probe and the connection. If the probe is on a circuit, disconnect its supply first, as in {{ ref("bench/safe", "Stay safe while you build") }}. If the probe is on the
   generator's signal terminal and the output is off, the 1 kHz reference is the signal you should see, unless it is switched
-  off or the oscilloscope is not in use: see {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}.
+  off or the oscilloscope is not in use: see {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }}.
 - {{ says("Auto: signal outside range") }}. The signal is outside the range the instrument can show.
 - {{ says("Auto: no stable capture / timeout") }}. The instrument did not get a steady picture in time.
 - {{ says("Auto needs factory calibration") }}. Auto Setup cannot run until the instrument has its factory

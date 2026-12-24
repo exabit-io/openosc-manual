@@ -35,7 +35,7 @@ per division is the second number.
 2. Press {{ key("←") }} or {{ key("→") }}. The picture pans in time.
 
 The setting {{ says("Pan direction") }} in Settings decides which way the arrows move. It is at
-{{ menu("Settings", "Display", "Pan direction") }}. Its two choices are {{ says("Move waveform") }} and {{ says("Move view") }}.
+{{ menu("Settings", "Keys & tips", "Scope shortcuts", "Pan direction") }}. Its two choices are {{ says("Move waveform") }} and {{ says("Move view") }}.
 
 ### How much the instrument keeps
 

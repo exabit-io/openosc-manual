@@ -20,7 +20,7 @@ saved in `scope_gain.json` when you save the match. The V/div row of this page i
   point. With a source of your own, you must know which point that is and that the source is separated from mains,
   or leave it unconnected: see {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}.
 - While the oscilloscope is in use and the generator output is off, the instrument puts a 1 kHz square on the
-  generator's signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is
+  generator's signal terminal, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is
   switched off.
 - Set the same probe ratio on both channels.
 - Turn both channels on, set DC coupling and the same V/div on both. The match is refused in Roll, and when

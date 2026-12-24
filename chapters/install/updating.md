@@ -64,7 +64,7 @@ with the font pack that language needs, and Recovery installs the fonts with the
 ### Going to an older version
 
 Before you install a version earlier than 0.22.0 while the USB controller is set to **Auto**: choose
-{{ menu("Settings", "Files & USB", "USB controller") }} and set it to **Enabled** or **Disabled**,
+{{ menu("Settings", "Files & USB", "USB", "USB controller") }} and set it to **Enabled** or **Disabled**,
 then {{ menu("Settings", "Device", "Performance", "Restart device") }} to save it.
 
 ::: {.callout .try}

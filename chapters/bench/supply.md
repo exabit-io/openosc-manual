@@ -61,7 +61,7 @@ schematic says what it carries.
 The generator is a source too: it makes the signal that many circuits are fed with. How its leads are connected, and
 why its signal lead goes on last, is in {{ ref("practice/building", "Connect the generator") }}. While the
 oscilloscope is in use and the generator's output is off, the instrument puts a 1 kHz square on the generator's
-signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off.
+signal terminal, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off.
 So switching the output off does not take that source away: unclip the signal lead.
 
 ### The order

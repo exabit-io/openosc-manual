@@ -47,7 +47,7 @@ one step per press. If a
 menu has more rows than fit on the screen, **{{ says("More ↓") }}** appears under the last row.
 
 Settings has one row that changes what the arrow keys do in menus:
-{{ ref("settings/display/left-key-in-menus", "Left key in menus") }}.
+{{ ref("settings/keys-and-tips/left-key-in-menus", "Left key in menus") }}.
 
 ### When a change takes effect
 

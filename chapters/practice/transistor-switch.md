@@ -131,7 +131,7 @@ for the multimeter. When you have made the change, check the circuit against the
 signal lead. Each time you have used the meter, lift its leads and press {{ key("MODE") }} to go back to the scope.
 
 - **Channel 1 shows a 1 kHz square whatever you set.** The generator's output is off, and that square is the
-  {{ ref("settings/device/power/generator-reference", "1 kHz reference") }}, not a fault. Switch the output on.
+  {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }}, not a fault. Switch the output on.
 - **Channel 1 is flat.** The output is off with 1 kHz reference switched off, or the signal lead is not on the
   terminal or not on R1.
 - **The LED stays dark, and channel 1 shows your square.** The high level is too low for the base to turn the

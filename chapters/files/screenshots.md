@@ -58,7 +58,7 @@ the files; the keys then work like this:
 The instrument can open the older BMP pictures as well as the PNG files.
 
 {{ ref("files", "Screenshots and saved data") }} lists the other folders where the instrument keeps data. To remove every
-screenshot at once, use {{ menu("Settings", "Files & USB", "Clear screenshots") }}. It asks first, and the message reads
+screenshot at once, use {{ menu("Settings", "Files & USB", "Clear files", "Clear screenshots") }}. It asks first, and the message reads
 {{ says("CLEAR SCREENSHOTS?") }}.
 
 A question about deleting opens on **Cancel**, so press {{ key("↓") }} to choose the delete answer, then press

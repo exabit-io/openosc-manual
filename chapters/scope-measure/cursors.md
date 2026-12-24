@@ -14,7 +14,7 @@ Both pairs of cursors share one colour. Its lines, their letters and their reado
 
 1. Get the signal on screen. {{ key("HOLD") }} keeps it still while you measure.
 2. Hold {{ key("F4") }}. The {{ says("Cursors") }} settings open. (This is what holding
-   {{ key("F4") }} does unless you changed it in {{ menu("Settings", "Display", "Scope shortcuts", "F4 hold") }}.)
+   {{ key("F4") }} does unless you changed it in {{ menu("Settings", "Keys & tips", "Scope shortcuts", "F4 hold") }}.)
 3. Choose {{ says("Channel") }}, then switch {{ says("Time cursors") }} on with {{ key("MENU") }}.
 4. Press {{ key("F4") }} to go back. The {{ says("Cursor") }} card opens on {{ says("Time A") }}.
 5. Press {{ key("←") }} or {{ key("→") }} to move line A to the start of what you measure. A short

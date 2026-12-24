@@ -7,7 +7,7 @@ It takes one **18650** lithium battery (manufacturer's manual, page 31).
 ### Reading the indicator
 
 The battery indicator sits at the right of the top bar. Choose how it is shown with
-{{ menu("Settings", "Display", "Battery") }}:
+{{ menu("Settings", "Display", "Status bar", "Battery") }}:
 
 Icon
 :   A small battery whose bars show the level. A **+** means charging, **?** that the level is not
@@ -116,6 +116,6 @@ loose wire, which can short the battery.
 {% endif %}
 
 ::: {.callout .try}
-Change {{ menu("Settings", "Display", "Battery") }} to **Volts** and note the number. Charge for ten
+Change {{ menu("Settings", "Display", "Status bar", "Battery") }} to **Volts** and note the number. Charge for ten
 minutes, unplug, and look again. Switch back to **Icon** if you prefer it.
 :::

@@ -20,7 +20,7 @@ The same warning is in {{ ref("safety/usb-not-isolated", "The USB port is not is
 
 ### The three choices
 
-Open {{ menu("Settings", "Files & USB", "USB controller") }}. The row offers three choices:
+Open {{ menu("Settings", "Files & USB", "USB", "USB controller") }}. The row offers three choices:
 
 | Choice | What it does | When to use it |
 |------------|----------------------------------------------|----------------------------------------|

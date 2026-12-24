@@ -9,7 +9,7 @@ which voltage (**level**).
 ### Set up an edge trigger
 
 You need a repeating signal on channel 1. The instrument's own test signal is ideal. While the oscilloscope is in use and the generator output is off, the instrument
-puts a 1 kHz square on the generator's signal terminal, unless {{ ref("settings/device/power/generator-reference", "1 kHz reference") }} is switched off. Then set a 1 kHz square wave on your generator, as in
+puts a 1 kHz square on the generator's signal terminal, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off. Then set a 1 kHz square wave on your generator, as in
 {{ ref("generator/what-for", "What a signal generator is for") }}.
 
 1. Press {{ key("F3") }} once. The {{ says("Trigger") }} card at the bottom of the screen lights up

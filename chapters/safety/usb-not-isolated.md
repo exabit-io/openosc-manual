@@ -74,7 +74,7 @@ different potentials.
    {{ ref("safety/mains", "Mains electricity") }}.
 
 Turning off USB data does **not** help. Setting
-{{ menu("Settings", "Files & USB", "USB controller") }} to **Disabled** switches off the data side
+{{ menu("Settings", "Files & USB", "USB", "USB controller") }} to **Disabled** switches off the data side
 only. The cable still connects power and ground.
 
 ::: {.callout .tip}
