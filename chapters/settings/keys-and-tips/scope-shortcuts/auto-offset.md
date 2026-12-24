@@ -1,4 +1,4 @@
-{#! fingerprint: 6da78b027f185737 !#}
+{#! fingerprint: 43706cc02818c989 !#}
 {#! sources: src:include/openosc/settings/scope_keys.hpp; src:src/ui/settings/properties.cpp; src:src/application/instruments/auto_setup.cpp; src:src/acquisition/auto_setup.cpp; src:src/acquisition/auto_setup_vertical.cpp; src:src/i18n/catalog.cpp; docs/SCPI_DESKTOP.md; release:v0.23.6; locales/en.json !#}
 AUTO vertical offset decides what Auto Setup does with each channel's 0 V line. How Auto Setup works is in
 {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
@@ -13,7 +13,7 @@ AUTO vertical offset decides what Auto Setup does with each channel's 0 V line. 
 want Auto Setup to move it.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Scope shortcuts", "AUTO vertical offset") }} (Scope shortcuts is on the {{ row_page("settings/keys-and-tips/scope-shortcuts") }} page of the Display list) and press {{ key("MENU") }}. The choices
+2. Choose {{ menu("Keys & tips", "Scope shortcuts", "AUTO vertical offset") }} (Scope shortcuts is on the {{ row_page("settings/keys-and-tips/scope-shortcuts") }} page of the Keys & tips list) and press {{ key("MENU") }}. The choices
    open as a list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the choice you want.
 4. Press {{ key("MENU") }} to choose it.

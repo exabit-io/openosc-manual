@@ -11,8 +11,8 @@ channel 1 on a 10:1 probe: after the confirmation, Offset, In force and Saved al
 your own instrument's.
 
 **Before you start.** The measurement runs only when the setup is right, and the
-{{ ref("settings/device/performance/interleave-ch1", "Interleave CH1") }} row must read {{ says("Auto, active") }} (or
-{{ says("On, active") }}, if you chose On).
+{{ ref("settings/device/performance/interleave-ch1", "Interleave CH1") }} row must read **Auto, active** (or
+**On, active**, if you chose On).
 
 1. Disconnect channel 1 from any circuit, and clip the probe tip to its own ground clip.
 2. Hold {{ key("MENU") }} to open Settings. Set {{ menu("Device", "Performance", "Run mode") }} to **280/140**:

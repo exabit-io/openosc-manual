@@ -1,4 +1,4 @@
-{#! fingerprint: 55943638e87dc498 !#}
+{#! fingerprint: ffd6af795c73b3b9 !#}
 {#! sources: src:src/application/instruments/layout_keys.cpp; src:include/openosc/settings/preferences.hpp; src:locales/en.json; wiki:Controls; wiki:Settings-Menu !#}
 Generator layout is not a choice. It opens a panel, GENERATOR LAYOUT, in which you set the order of the
 blocks on the generator screen: the frequency, the preview of the waveform, and the buttons. The default order
@@ -7,7 +7,7 @@ is frequency, preview, buttons.
 **When to change it.** Change it when you want the control you use most at the top of the generator screen.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Generator layout") }}, on the {{ row_page("settings/display/appearance/generator-layout") }} page of the Display list ({{ key("↓") }}), and press {{ key("MENU") }}. The panel
+2. Choose {{ menu("Display", "Appearance", "Generator layout") }}, on the {{ row_page("settings/display/appearance/generator-layout") }} page of the Display list ({{ key("↓") }}), and press {{ key("MENU") }}. The panel
    {{ says("GENERATOR LAYOUT") }} opens. Its rows are the positions, Position 1 and so on.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach a position, then press {{ key("MENU") }}. The blocks open as
    a list.

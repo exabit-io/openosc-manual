@@ -1,4 +1,4 @@
-{#! fingerprint: 366639f83676c97d !#}
+{#! fingerprint: 80e580d8cd5c70b8 !#}
 {#! sources: src:src/ui/settings/catalog.cpp; src:src/ui/settings/properties.cpp; src:include/openosc/application/generator_startup.hpp; src:src/application/data_actions.cpp; locales/en.json; wiki:Settings-Menu !#}
 Generator at startup decides whether the signal generator's output comes back on when the instrument
 is switched on.
@@ -9,7 +9,7 @@ without a key press. Keep the default, Off, when you want the output to stay off
 The choices are {{ says("Off") }} (the default) and {{ says("Restore last") }}.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Device", "Power", "Generator at startup") }}, on the {{ row_page("settings/device/power/generator/generator-at-startup") }} page of its list (Power itself is on the {{ row_page("settings/device/power") }} page of Device), and press {{ key("MENU") }}. The choices
+2. Choose {{ menu("Device", "Power", "Generator", "Generator at startup") }}, on the {{ row_page("settings/device/power/generator/generator-at-startup") }} page of its list (Power itself is on the {{ row_page("settings/device/power") }} page of Device), and press {{ key("MENU") }}. The choices
    open as a list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the choice you want.
 4. Press {{ key("MENU") }} to choose it.

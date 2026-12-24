@@ -1,4 +1,4 @@
-{#! fingerprint: 9978cf8c2f0e9eb1 !#}
+{#! fingerprint: 22c3a1e998f844ed !#}
 {#! sources: src:include/openosc/settings/tooltips.hpp; src:src/ui/settings/properties.cpp; src:locales/en.json; wiki:Settings-Menu !#}
 Critical alerts are the notices that must always show. The row says {{ says("Always on") }}, and it cannot
 be changed.

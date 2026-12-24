@@ -1,4 +1,5 @@
-{#! sources: zoyi:specifications (ZT-703S manual, PDF p35-39; ZT-706S manual, PDF p35-39), overview and run modes (both manuals, PDF p5, p23), signal generator output (ZT-703S manual, PDF p25); wiki:Supported-Devices; wiki:Oscilloscope; wiki:Performance-Profiles; wiki:Signal-Generator; wiki:Multimeter; wiki:FAQ; src:include/openosc/generator/capabilities.hpp; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/record_codec.cpp; README.md (Recovery); src:include/openosc/storage/block_journal.hpp !#}
+{#! sources: src:src/measurement/dmm/ranges.cpp; src:include/openosc/acquisition/record_depths.hpp; zoyi:specifications (ZT-703S manual, PDF p35-39; ZT-706S manual, PDF p35-39), overview and run modes (both manuals, PDF p5, p23), signal generator output (ZT-703S manual, PDF p25); wiki:Supported-Devices; wiki:Oscilloscope; wiki:Performance-Profiles; wiki:Signal-Generator; wiki:Multimeter; wiki:FAQ; src:include/openosc/generator/capabilities.hpp; src:src/measurement/dmm/ranges.cpp; src:src/measurement/dmm/record_codec.cpp; README.md (Recovery); src:include/openosc/storage/block_journal.hpp !#}
+{#! open: the figures of an instrument whose processor was replaced by a GD32H737: only the record length is given here, from the firmware's source; we have not checked one. !#}
 Look here when you want to know what the instrument can do, or whether a difference between two
 readings is bigger than the instrument's own uncertainty.
 
@@ -65,6 +66,8 @@ From the manufacturer's manual, page 31.
 
 AC voltage and AC current are specified from 40 Hz to 1 kHz.
 
+The 4-20 mA loop reading is taken on the milliamps ranges above. We have not found a separate accuracy figure for the loop.
+
 From the manufacturer's manual, page 32 (voltage) and page 33 (current).
 
 | Function | Range | Step | Accuracy |
@@ -110,6 +113,8 @@ From the manufacturer's manual, page 33 (resistance) and page 34 (capacitance).
 | | 250.00 mA | 0.01 mA | ±(0.8%+3) |
 
 AC voltage and AC current are specified from 40 Hz to 1 kHz.
+
+The 4-20 mA loop reading is taken on the milliamps ranges above. We have not found a separate accuracy figure for the loop.
 
 From the manufacturer's manual, page 32 (voltage) and page 33 (current).
 
@@ -177,7 +182,7 @@ The largest voltage the inputs may take is in
 | CH1 interleave, CH1 alone | {{ board.scope.interleave }}; up to 200, 280 or 180 MS/s |
 | Record | Up to 512K points, shared by the channels that are on |
 
-As OpenOSC sets it.
+As OpenOSC sets it. An instrument whose processor has been replaced by a GD32H737 ({{ ref("mods/gd32", "Another processor: the GD32H737") }}) holds up to 128K points, says the firmware's source.
 
 The profiles are explained in {{ ref("scope-controls/performance", "Performance profiles") }}. The
 360/90 profile runs the processor beyond its rated clock: use it at your own risk.

@@ -13,9 +13,12 @@ read their rows. A row that opens one of them is in its tree, and the panel behi
 | `[Off | On]` | The row is a switch |
 | a number | The row holds a number that you step up or down |
 | action | The row does something when you press {{ key("MENU") }}; some ask a question first |
-| `→` | The row opens another page, shown indented below it or as a tree of its own |
+| `→` | The row opens another page, shown indented below it |
+| `→ (the X tree)` | The row opens a page that is a tree of its own, named X |
+| `→ (in the X tree)` | The row opens a page that is one of the pages of the tree X |
 | shown, not set | The row only shows a value |
 | with ...: | Rows the panel has only with that choice made in its first row |
+| (not with ...) | The row is not on the panel when the first row has one of the choices named |
 
 ### Settings
 
@@ -45,19 +48,21 @@ The Trigger panel. What it offers depends on the trigger type in its first row. 
 
 {{ panel("scope/trigger") }}
 
-{{ says("Display") }} is a list of six pages:
+{{ says("Display") }} is a list. Its first row, {{ says("View") }}, chooses the kind of view. The other rows are pages of their own, among them {{ says("Layout") }} and {{ says("Colors") }}:
 
 {{ panel("scope/display") }}
 
-{{ says("Measurements") }}, {{ says("Acquisition") }} and {{ says("Colors") }}:
+{{ says("Measurements") }} and {{ says("Acquisition") }}:
 
 {{ panel("scope/measurements") }}
 
 {{ panel("scope/acquisition") }}
 
+{{ says("Colors") }} is the page of Display that sets the colours of the screen. It opens this panel:
+
 {{ panel("scope/colors") }}
 
-The Decoder panel. The rows after the first five depend on the protocol. See
+The Decoder panel. Its first rows choose the protocol. The rows of each protocol are on its Protocol settings page, and its thresholds are on Thresholds. See
 {{ ref("scope-decode/what-decoding", "What a decoder does") }}.
 
 {{ panel("scope/decoder") }}
@@ -72,17 +77,23 @@ shows at the foot. The rows below are in the order you meet them. The chapters
 
 {{ panel("meter/measurement") }}
 
-Four of its rows open pages of their own. {{ says("Hold") }}, which has the same rows for each mode:
+Several of its rows open pages of their own: Logging, Statistics, Alerts, Temperature, Appearance and Function keys. {{ says("Hold") }} has the same rows for each mode:
 
 {{ panel("meter/hold") }}
 
-{{ says("Voltage warning") }}, {{ says("Appearance") }} and {{ says("Session log") }}:
+{{ says("Voltage warning") }} is one row of Alerts, and {{ says("Session log") }} is one row of Logging. Their panels:
 
 {{ panel("meter/voltage-warning") }}
 
+{{ panel("meter/session-log") }}
+
+{{ says("Appearance") }} opens this panel:
+
 {{ panel("meter/appearance") }}
 
-{{ panel("meter/session-log") }}
+The 4-20 mA loop is a row of the root. It is not shown when its F4 switch is off:
+
+{{ panel("meter/current-loop") }}
 
 ### Signal generator
 
@@ -92,6 +103,12 @@ The generator has a Wave panel and a Params panel. What each offers depends on t
 {{ panel("generator/wave") }}
 
 {{ panel("generator/parameters") }}
+
+{% if board.id == "zt703s" %}The ZT-703S has a Sweep / Burst page as well:
+
+{{ panel("generator/program") }}
+
+{% endif +%}
 
 ### Recovery
 

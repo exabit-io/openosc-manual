@@ -1,4 +1,4 @@
-{#! fingerprint: 09defd30b4424181 !#}
+{#! fingerprint: 75b8aaf9207b2174 !#}
 {#! sources: src:src/ui/editors/property_navigator.cpp; src:src/ui/settings/properties.cpp; src:include/openosc/settings/preferences.hpp; src:locales/en.json; wiki:Controls; wiki:Settings-Menu !#}
 Left key in menus decides what the left arrow does inside menus and lists. By default it goes back, like
 {{ key("F4") }}. With Step, it moves to the previous choice instead, and it can switch a setting off.
@@ -9,7 +9,7 @@ menu. Keep Back, the default, if the left arrow should leave a menu.
 The choices are {{ says("Back") }} (the default) and {{ says("Step") }}.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Left key in menus") }} and press {{ key("MENU") }}. The choices open as a list.
+2. Choose {{ menu("Keys & tips", "Left key in menus") }} and press {{ key("MENU") }}. The choices open as a list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach {{ says("Step") }} or {{ says("Back") }}.
 4. Press {{ key("MENU") }} to choose it.
 

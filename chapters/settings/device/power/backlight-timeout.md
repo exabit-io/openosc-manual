@@ -6,7 +6,7 @@ time runs out, the screen moves to the idle level set by {{ menu("Device", "Powe
 **When to change it.** Set a time to save battery, or when the instrument stands on a bench and the
 screen does not need to stay bright. Leave it Off if the screen should always stay at its working brightness.
 
-The choices are {{ says("Off") }} (the default), 30 s, 60 s and 120 s.
+The choices are {{ says("Off") }} (the default), 30 s, 60 s, 120 s, 5 min, 10 min and 30 min.
 
 1. Hold {{ key("MENU") }} to open Settings.
 2. Choose {{ menu("Device", "Power", "Backlight timeout") }} (Power is on the {{ row_page("settings/device/power") }} page of Device) and press {{ key("MENU") }}. The choices

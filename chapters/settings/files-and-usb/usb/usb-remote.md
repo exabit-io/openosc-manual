@@ -1,4 +1,4 @@
-{#! fingerprint: ada74ff1a31978d3 !#}
+{#! fingerprint: 694f7c844f350826 !#}
 {#! sources: wiki:USB-and-Remote-Mode; src:src/application/settings/actions.cpp; src:src/application/controller.cpp; src:locales/en.json !#}
 Lets a computer control the instrument over USB, by sending it commands in SCPI, a standard command language for
 test instruments. While USB Remote runs, the keys do nothing, with two exceptions: holding {{ key("MENU") }} leaves it, and
