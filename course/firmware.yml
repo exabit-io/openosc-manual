@@ -139,11 +139,13 @@ constants:
   # Bits kept with the power off (numbers/keeping): the page the firmware checks the external NOR flash by, one page at a time
   # (src/storage/fat/metadata.cpp, Checker::erasedTail: NOR programs pages in ascending order).
   nor_page_bytes: {file: src/storage/fat/metadata.cpp, pattern: 'constexpr uint32_t NorPageBytes = (\d+);'}
+  # The block the firmware erases that flash by (include/openosc/storage/nor_flash.hpp; src/storage/nor_io.cpp refuses an
+  # address that is not a multiple of it).
+  nor_erase_bytes: {file: include/openosc/storage/nor_flash.hpp, pattern: 'uint16_t eraseSize = (\d+);'}
   # The sector of the processor's own flash in the update layout (include/openosc/update/layout.hpp): not the NOR flash.
   # Since v0.24 the file has two layouts: one for a board whose processor was changed for a GD32H737 (a modification,
   # built by separate targets), and the one for the processor the instruments are sold with, after `#else`. This
-  # reads the second. (Project lead, 2026-12-24, at the move to v0.24.3: the value is the one it was, 8192. The
-  # course team confirms the sentence that prints it.)
+  # reads the second. numbers/keeping says which processor it means.
   update_sector_bytes: {file: include/openosc/update/layout.hpp, pattern: '#else\nconstexpr uint32_t FactoryBase = 0x08000000;\nconstexpr uint32_t LoaderBase = 0x08020000;\nconstexpr uint32_t SectorBytes = (\d+);'}
   # The meter's DC volts ranges and their decimals, per board (between/meter): src/measurement/dmm/ranges.cpp, the
   # row voltsDc of each model's namespace: each range's decimals, then its full scale in volts.
@@ -181,7 +183,7 @@ constants:
   capture_block_most: {file: include/openosc/acquisition/arena.hpp, name: MaximumSegment}
   # Since v0.24 the ring is written as half a bank, and the bank's size differs for a board with a GD32H737. This
   # reads the bank of the processor the instruments are sold with (after `#else`) and stops matching if the ring is
-  # no longer half of it. (Project lead, 2026-12-24: the value is the one it was, 65536. The course team confirms.)
+  # no longer half of it.
   roll_ring_points: {file: include/openosc/acquisition/arena.hpp, pattern: '#else\n    static constexpr uint32_t BankBytes = (\d+);\n#endif\n(?:.*\n){1,12}?    static constexpr uint32_t RollRingPoints = BankBytes / 2, RollWindow = BankBytes / 2;', group: 1, divide: 2}
   roll_publish_ms: {file: src/instrument/rolling.cpp, pattern: 'uint32_t\(now-rollingAt_\)<(\d+)', unit: ms}
   roll_from_ns: {file: include/openosc/acquisition/request.hpp, pattern: 'timebaseNs>=(\d+)'}

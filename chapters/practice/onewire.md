@@ -52,8 +52,8 @@ on its battery, with its USB cable out, for every measurement here.
    lasts about {{ c.reset }}. Check: with two cursors on the reset of your capture, the low part is about
    {{ c.reset }}, the time the library holds the line low.
 2. Set the source to channel 1 first, as in {{ ref("scope-trigger/edge", "Set up an edge trigger") }}. Then set the trigger to a pulse that is low for longer than the sensor's answer, as in
-   {{ ref("scope-trigger/advanced", "Pulse width") }}: polarity {{ says("Negative") }}, time
-   {{ says("More than") }} with the lower limit at {{ c.reset_limit }}, and the level in the middle of the swing.
+   {{ ref("scope-trigger/advanced", "Pulse width") }}: polarity {{ says("Negative") }}, the level in
+   the middle of the swing, and, on the {{ says("Timing") }} page, time {{ says("More than") }} with the lower limit at {{ c.reset_limit }}.
    The sensor's answer is shorter than the limit, and the reset is at least {{ c.reset }}, so only the reset fires.
 3. Choose {{ says("Normal") }} mode, as in {{ ref("scope-trigger/modes", "The trigger modes") }}. The trigger fires
    at the end of the reset, so set the pretrigger, as in {{ ref("scope-trigger/pretrigger", "Pretrigger") }}, so

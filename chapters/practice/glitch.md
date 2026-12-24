@@ -39,16 +39,16 @@ its battery, with its USB cable out, for every measurement here.
    {{ c.width }}, and the pulses come every {{ c.period }}. A full pulse reaches {{ c.full }}, and a runt reaches
    {{ c.runt }}.
 2. Find the runt. Set the source to channel 1 first, as in {{ ref("scope-trigger/edge", "Set up an edge trigger") }}. Then set the trigger to the runt type, as in {{ ref("scope-trigger/advanced", "Runt") }}: polarity
-   positive, {{ says("Low level") }} at {{ c.runt_low }}, {{ says("High level") }} at {{ c.runt_high }}, and time
-   {{ says("Any") }}. The runt crosses the low level but not the high one, so the trigger fires on it. Check: the runt is
+   positive, {{ says("Low level") }} at {{ c.runt_low }}, {{ says("High level") }} at {{ c.runt_high }}, and, on the
+   {{ says("Timing") }} page, time {{ says("Any") }}. The runt crosses the low level but not the high one, so the trigger fires on it. Check: the runt is
    caught, and a full pulse, which crosses both levels, is not. The two are in the first figure below.
 3. Choose {{ says("Normal") }} mode, as in {{ ref("scope-trigger/modes", "The trigger modes") }}, so that the
    picture only changes when a fault happens. Faults are rare: the pattern repeats every {{ c.fault_every }},
    and inside it one pulse is a runt and one is short.
 4. Show the pulses before the fault, as in {{ ref("scope-trigger/pretrigger", "Pretrigger") }}.
 5. Find the short pulse. Set the trigger to pulse width, as in
-   {{ ref("scope-trigger/advanced", "Pulse width") }}: polarity positive, the level at {{ c.runt_high }}, time
-   {{ says("Less than") }}, and the upper limit at {{ c.width_limit }}. A pulse of {{ c.short }} is caught, and a
+   {{ ref("scope-trigger/advanced", "Pulse width") }}: polarity positive, the level at {{ c.runt_high }}, and, on the
+   {{ says("Timing") }} page, time {{ says("Less than") }} with the upper limit at {{ c.width_limit }}. A pulse of {{ c.short }} is caught, and a
    normal one of {{ c.width }} is not. The short pulse is in the second figure below.
 6. To look at one fault in a long record, stop the picture, as in
    {{ ref("scope-first/run-stop", "Stop and start") }}, and open Zoom & Pan, as in

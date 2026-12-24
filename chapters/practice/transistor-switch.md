@@ -87,8 +87,8 @@ the left. Other transistors have a different order, so read the marking on yours
    {{ ref("scope-controls/vertical", "Volts per division") }}. Channel 2 is the opposite of channel 1: when the base is high,
    the collector is low.
 {% if board.id == "zt703s" %}
-   - At this rate the Dedicated square is made with PWM, which uses no DAC codes. Changing DAC max does not change it, so
-     read its high level on channel 1 again.
+   - At this rate the Dedicated square is made with PWM, which uses no DAC codes, so it has a high level of its own.
+     Read it on channel 1 again. With Custom, the square is still made from the codes you set.
 {% endif %}
 5. Read the collector's two levels, as in {{ ref("scope-measure/readouts", "Automatic measurements") }}, or with the cursors.
 

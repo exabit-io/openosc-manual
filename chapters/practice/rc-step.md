@@ -56,11 +56,11 @@ The generator's level depends on its setting, so look at it first.
 4. Set the level until the square is clear. Set the volts per division for channel 1 as in
    {{ ref("scope-controls/vertical", "Volts per division") }}, so that the square fills about half the screen.
 {% if board.id == "zt706s" %}
-   On this model the level is an amplitude in volts. Open the Wave panel and set the Amplitude row, as in
+   On this model the level is an amplitude in volts. Open the Params panel and set the Amplitude row, as in
    {{ ref("generator/level-module", "Output level") }}.
 {% else %}
-   On this model the level is a profile of DAC codes, not volts. Choose a profile as in
-   {{ ref("generator/level-dac", "Output level") }}, and look at the wave on the screen.
+   On this model the level is a range of DAC codes, and the volts the Params panel shows for it are an estimate. Choose a
+   level as in {{ ref("generator/level-dac", "Output level") }}, and look at the wave on the screen.
 {% endif %}
 5. Count the divisions the square is tall on channel 1, as in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
    Multiply that count by the volts per division you set. The result is the level this circuit receives.{% if board.id == "zt706s" %} One ZT-706S set to a sine of {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on another instrument; the amplitude on the screen is the module's nominal figure ({{ ref("generator/level-module", "Output level") }}), so use channel 1's own reading below.{% endif +%}

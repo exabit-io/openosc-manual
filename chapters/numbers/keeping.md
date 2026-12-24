@@ -1,4 +1,4 @@
-{#! sources: src:src/storage/fat/metadata.cpp (NorPageBytes; an erased byte reads 0xff), src:include/openosc/update/layout.hpp (SectorBytes), read through course/firmware.yml (nor_page_bytes, update_sector_bytes); datasheet:Microchip, ATmega48A/PA/88A/PA/168A/PA/328/328P Data Sheet Complete, DS40002061A, 2018 (the features, page 1; table 2-1, page 16; the EEPROM, section 8.4, page 29), read through course/datasheets.yml (ds-atmega328p: eeprom_size, eeprom_endurance); circuits/sketches/keeping (compiled on a computer only, not run on a board); this manual: inside/blocks (the block diagram), practice/sketches (loading a sketch), safety/usb-not-isolated (the board comes off the computer before a probe goes on); book citations are printed by book() from the manual's data !#}
+{#! sources: src:src/storage/fat/metadata.cpp (NorPageBytes; an erased byte reads 0xff), src:include/openosc/update/layout.hpp (SectorBytes), src:include/openosc/storage/nor_flash.hpp (NorGeometry: eraseSize), read through course/firmware.yml (nor_page_bytes, nor_erase_bytes, update_sector_bytes); datasheet:Microchip, ATmega48A/PA/88A/PA/168A/PA/328/328P Data Sheet Complete, DS40002061A, 2018 (the features, page 1; table 2-1, page 16; the EEPROM, section 8.4, page 29), read through course/datasheets.yml (ds-atmega328p: eeprom_size, eeprom_endurance); circuits/sketches/keeping (compiled on a computer only, not run on a board); this manual: inside/blocks (the block diagram), practice/sketches (loading a sketch), safety/usb-not-isolated (the board comes off the computer before a probe goes on); book citations are printed by book() from the manual's data !#}
 {% set ds = ex("ds-atmega328p") %}
 {% set f = ex("firmware") %}
 {% set blink = ex("keeping-blink") %}
@@ -10,9 +10,10 @@ memory wears out after a number of erasures. Each kind of memory on the instrume
 
 The instrument's external NOR flash is checked a page at a time: the firmware's checker of stored files compares {{ f.nor_page_bytes }} bytes
 at once, and its NOR programs pages in ascending order. An erased byte reads 0xFF, all ones, and the checker accepts a tail of
-erased pages after the part it has already matched. The firmware does not give the NOR part's erase block, so we do not give one.
+erased pages after the part it has already matched. The firmware erases that flash in blocks of {{ f.nor_erase_bytes }} bytes.
 
-The processor's own flash is divided, in the update layout, into sectors of {{ f.update_sector_bytes }} bytes.
+The flash inside the processor the instrument is sold with is divided, in the update layout, into sectors of
+{{ f.update_sector_bytes }} bytes.
 
 The kit's board has an EEPROM of {{ ds.eeprom_size }} ({{ ds.eeprom_size_condition }}, page {{ ds.eeprom_size_page }}). Unlike the NOR flash above, where a page is written and a block erased, its single bytes
 can be read and written on their own, and it has an endurance of {{ ds.eeprom_endurance }} ({{ ds.eeprom_endurance_condition }}, page

@@ -47,7 +47,7 @@ Check both against the drawing, then connect the USB power bank to the board wit
 1. Set up the decoder as in {{ ref("scope-decode/uart", "The serial line") }}: protocol
    {{ says("UART (TTL)") }}, line on channel 1, and baud {{ u.uart_baud }}, the speed the sketch sets.
 2. Set the trigger to channel 1, the pulse-width type, as in {{ ref("scope-trigger/advanced#idle-high-bus", "Pulse width") }}: polarity
-   {{ says("Positive") }}, because the line idles high, and time {{ says("More than") }} with the lower limit at {{ u.uart_idle_limit }}. No high
+   {{ says("Positive") }}, because the line idles high, and, on the {{ says("Timing") }} page, time {{ says("More than") }} with the lower limit at {{ u.uart_idle_limit }}. No high
    part inside a burst lasts that long (the longest is {{ u.uart_high }}), but the pause between bursts does, so the trigger fires on the first falling edge
    after the long idle: the start of the first byte. Use the {{ says("Normal") }} mode, as in
    {{ ref("scope-trigger/modes", "The trigger modes") }}.
@@ -60,8 +60,8 @@ Check both against the drawing, then connect the USB power bank to the board wit
    {{ says("Wave + annotations") }}: {{ ref("scope-decode/uart", "See each byte on the wave") }}. The wave of one burst is
    in the figure below.
    Check: the decoded word is the word printed in this step.
-5. The board really sends at about {{ u.uart_real }} baud, and the decoder copes: its word still reads as in step 4. For nonsense rows, press
-   {{ says("Detect baud") }}, as in {{ ref("scope-decode/uart", "Let it find the speed") }}.
+5. The board really sends at about {{ u.uart_real }} baud, and the decoder copes: its word still reads as in step 4. For nonsense rows, choose
+   {{ says("Detect baud") }} on the decoder's {{ says("Protocol settings") }} page, as in {{ ref("scope-decode/uart", "Let it find the speed") }}.
 
 {{ figure("serial-uart-wave", "Expected: the TX line on channel 1 for one burst of the sketch's word, each byte labelled; below it the first byte zoomed, its start bit, eight data bits and stop bit marked. Drawn from the sketch's message and the baud rate, not measured.") }}
 

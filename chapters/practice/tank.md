@@ -49,7 +49,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    Then look at channel 1 first: its height and shape are what the generator really puts out, whatever
    its screen says.
 {% if board.id == "zt703s" %}
-   On the ZT-703S, the level is a profile of DAC codes; see
+   On the ZT-703S, the level is a range of DAC codes, and the volts shown for it are an estimate; see
    {{ ref("generator/level-dac", "The level on the ZT-703S") }}.
 {% else %}
    On the ZT-706S, the amplitude is set in volts; see

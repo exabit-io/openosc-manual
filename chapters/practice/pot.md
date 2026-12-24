@@ -45,7 +45,7 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 
 ### Watch the change
 
-1. With the leads still on the circuit, reset the statistics at {{ menu("Measurement", "Reset statistics") }}, as in
+1. With the leads still on the circuit, reset the statistics at {{ menu("Measurement", "Statistics", "Reset statistics") }}, as in
    {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}. Turn the knob slowly from one end to the other,
    pausing for a few seconds at each end so that the meter takes several readings there. The minimum and the maximum
    should match the two ends.

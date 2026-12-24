@@ -56,7 +56,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    must hold both: {{ c.after_trigger }} lie after the leader. Set the mode to {{ says("Single") }}, as in
    {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. Set the trigger to channel 1 on the falling edge, at the
    middle of the swing, halfway between the high and low levels. The pretrigger is set in step 2: {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. To catch the leader alone, a pulse-width
-   trigger does the job: polarity negative, time more than {{ c.leader_limit }}, as in
+   trigger does the job: polarity negative and, on the {{ says("Timing") }} page, time more than {{ c.leader_limit }}, as in
    {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}.
 3. Read the top line before you make the event. If it reads {{ says("SGL WAIT") }}, the scope is armed. If it reads {{ says("SINGLE") }}
    or {{ says("STOP") }}, press {{ key("HOLD") }} to arm it, and wait until the top line reads {{ says("SGL WAIT") }}. Then point the remote
@@ -66,7 +66,7 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    of about {{ c.leader_low }}, then a high space of about {{ c.leader_high }}. These leader and repeat times are NEC's. A short repeat has a shorter space. A remote that sends the whole frame again keeps the ordinary leader. Each bit starts with a burst of about
    {{ c.bit_low }}. Use two cursors on the leader, as in {{ ref("scope-measure/cursors", "Cursors") }}, to read it. Check:
    the leader you measure is close to {{ c.leader_low }} low and {{ c.leader_high }} high. The leader is in the first figure below.
-4. Decode the frame. Open the decoder, set the protocol to {{ says("IR remote") }}, and set the channel to channel 1. The same
+4. Decode the frame. Open the decoder, set the protocol to {{ says("IR remote") }}, and set the line to channel 1 on the {{ says("Protocol settings") }} page. The same
    setting also reads RC-5 and RC-6 frames, and an RC-5 or mode-0 RC-6 row shows its own address and command: see
    {{ ref("scope-decode/what-decoding", "Open the decoder") }} and {{ ref("scope-decode/others", "The other decoders") }}.
    Each whole frame row shows the address and the command, in hexadecimal. The rows of one held key are in the second figure below. A short repeat shows as a row marked

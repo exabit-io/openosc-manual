@@ -345,23 +345,23 @@ shots:
   scope-sine:
     tool: screens
     screen: scope-sine
-    alt: The oscilloscope screen with channel 1 alone, a yellow sine wave, four periods across the grid, centred on the channel's zero line and about one and a half divisions high. The scale card reads 500mV 200us; the readouts at the top show dashes.
+    alt: The oscilloscope screen with channel 1 alone, a yellow sine wave, four periods across the grid, centred on the channel's zero line and about one and a half divisions high. The scale card reads 500mV 200us. The boxes above the grid give channel 1's settings, CH1 DC x1 500mV, and read CH2 Off.
   scope-square:
     tool: screens
     screen: scope-square
-    alt: The oscilloscope screen with channel 1 alone, a yellow square wave, four periods across the grid, jumping between a level above the zero line and one below it and staying on each for half of each period. The readouts at the top show dashes.
+    alt: The oscilloscope screen with channel 1 alone, a yellow square wave, four periods across the grid, jumping between a level above the zero line and one below it and staying on each for half of each period. The boxes above the grid give channel 1's settings, CH1 DC x1 500mV, and read CH2 Off.
   scope-triangle:
     tool: screens
     screen: scope-triangle
-    alt: The oscilloscope screen with channel 1 alone, a yellow triangle wave, four periods across the grid, rising and falling in straight lines about the zero line. The readouts at the top show dashes.
+    alt: The oscilloscope screen with channel 1 alone, a yellow triangle wave, four periods across the grid, rising and falling in straight lines about the zero line. The boxes above the grid give channel 1's settings, CH1 DC x1 500mV, and read CH2 Off.
   scope-pulses:
     tool: screens
     screen: scope-pulses
-    alt: The oscilloscope screen with channel 1 alone, a train of four short yellow pulses across the grid, each high for a quarter of its period and low for the rest. The readouts at the top show dashes.
+    alt: The oscilloscope screen with channel 1 alone, a train of four short yellow pulses across the grid, each high for a quarter of its period and low for the rest. The boxes above the grid give channel 1's settings, CH1 DC x1 500mV, and read CH2 Off.
   scope-noise:
     tool: screens
     screen: scope-noise
-    alt: The oscilloscope screen with channel 1 alone, a thick ragged yellow band along the zero line, about a third of a division high, with no shape that repeats. The readouts at the top show dashes.
+    alt: The oscilloscope screen with channel 1 alone, a thick ragged yellow band along the zero line, a little over half a division high, with no shape that repeats. The boxes above the grid give channel 1's settings, CH1 DC x1 500mV, and read CH2 Off.
   scope-step:
     tool: screens
     screen: scope-step

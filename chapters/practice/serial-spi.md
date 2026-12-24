@@ -36,7 +36,7 @@ tip onto the data pin, {{ b.pin_mosi }} on an Uno and {{ n.pin_d11 }} on a Nano,
 1. Set the decoder to SPI, with the clock on channel 2 and the data on channel 1, as in
    {{ ref("scope-decode/i2c-spi", "Worked example 2: an SPI display") }}.
 2. Set the trigger to channel 2, the clock, the pulse-width type, as in {{ ref("scope-trigger/advanced#idle-high-bus", "Pulse width") }},
-   but with polarity {{ says("Negative") }}, because this clock idles low: time {{ says("More than") }} with the lower limit at
+   but with polarity {{ says("Negative") }}, because this clock idles low. On the {{ says("Timing") }} page, set time {{ says("More than") }} with the lower limit at
    {{ s.spi_idle_limit }}. The pause after each byte, {{ s.spi_pause }}, is shorter than that, and the pause between messages,
    {{ s.spi_rest }}, is longer, so the trigger fires on the first rising edge of the clock after the long pause: the first of the
    three bytes. Use the {{ says("Normal") }} mode.
@@ -51,10 +51,10 @@ tip onto the data pin, {{ b.pin_mosi }} on an Uno and {{ n.pin_d11 }} on a Nano,
 
 **When it goes wrong.**
 
-- **The three bytes merge into one row.** The Pause row, the {{ row_number("panel/scope/decoder/decoder-pause") }} row of the decoder panel (press {{ key("↓") }} until it
+- **The three bytes merge into one row.** The Pause row, the {{ row_number("panel/scope/decoder/decoder-pause") }} row of the decoder's {{ says("Protocol settings") }} page (press {{ key("↓") }} until it
   shows), is set longer than the sketch's pause of
   {{ s.spi_pause }}. Set it back to its starting value, as in the worked example.
-- **No rows.** The data and clock wires are the other way round for the decoder. Change the {{ says("SCLK / data") }} row.
+- **No rows.** The data and clock wires are the other way round for the decoder. Change the {{ says("SCLK / data") }} row, on the same page.
 - **The top line reads {{ says("WAIT") }} and nothing appears.** The board has no power (the power bank is not
   connected, or has switched itself off), or the trigger is not set as in step 2.
 

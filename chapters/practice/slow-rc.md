@@ -40,14 +40,15 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 1. With both leads lifted, select DC volts, as in {{ ref("dmm-functions/dc-voltage", "DC voltage") }}, and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }} before the leads touch anything: the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, and the hint reads {{ says("COM+V") }}. Plug the black lead into COM
    and the red lead into VΩHz. Then connect the black lead to row C first, and the red lead to row B.
-2. Start the log, as in {{ ref("dmm-tools/logging", "Logging to a file") }}, and switch to the analog view, as in
+2. Start a session log, as in {{ ref("dmm-tools/logging", "Logging to a file") }}, and switch to the analog view, as in
    {{ ref("dmm-tools/analog", "The analog dial") }}, before you press the button. Clip the black lead on row C, and the red lead on row B, so that your hands are free for the button.
 3. Press the button and hold it for about a second, to empty C1. The reading drops to about {{ c.pressed_voltage }}.
    Release it. The release starts the count, and the needle climbs from it.
 4. One time constant after the release, {{ c.tau }} later, the reading should be close to {{ c.one_tau_voltage }}.
    After five time constants ({{ c.five_tau }}), it is close to the battery's voltage.
-5. When the reading is steady, stop the log.
-6. Reset the statistics at {{ menu("Measurement", "Reset statistics") }}, as in
+5. When the reading is steady, stop the log: press {{ key("REL") }} briefly on the meter's screen. While the status word
+   shows REC, that key stops the recording and does not change the reading.
+6. Reset the statistics at {{ menu("Measurement", "Statistics", "Reset statistics") }}, as in
    {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}. Press the button, hold it for about a second, and
    release it. The minimum ends near {{ c.pressed_voltage }}, and the maximum is the final voltage, close to the
    battery's voltage. Wait until the reading is steady again before you read the maximum.

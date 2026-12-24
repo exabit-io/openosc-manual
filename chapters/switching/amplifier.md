@@ -47,7 +47,7 @@ builds the circuit says what flows through the generator's output, in numbers.
 You need the amplifier of {{ ref("practice/amplifier", "A one-transistor amplifier") }}, both probes, the meter and the
 generator. Build it as that section says, with the generator connected last, and set the sine to {{ c.f_test }}.
 
-1. {% if board.id == "zt703s" %}On the ZT-703S, whose level is a profile of codes with no volts, start with Low, as
+1. {% if board.id == "zt703s" %}On the ZT-703S, whose level in volts is an estimate, start with Low, as
    {{ ref("practice/amplifier", "A one-transistor amplifier") }} does.{% else %}On the ZT-706S, start from the amplitude of
    {{ c.gen_start }}, as {{ ref("practice/amplifier", "A one-transistor amplifier") }} does.{% endif %} Set channel 1 to {{ c.ch1_division }} per division, and channel 2 to {{ c.out_division }} per division, so that each wave
    fits the screen. The gain is a ratio, so the input need not be any one height. Keep channel 2 below its clipping limit,

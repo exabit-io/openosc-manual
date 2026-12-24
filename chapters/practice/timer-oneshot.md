@@ -88,8 +88,8 @@ Count the chip's leads as {{ ref("chips/pins", "How the leads of a chip are coun
 {{ figure("oneshot-trace", "Expected, the capture of step 5 after the tap on the button (dashed): the output on channel 1 high for one pulse, and the capacitor on channel 2 climbing along a curve to the threshold level, then emptied as the pulse ends. Drawn from the kit's values, not measured.") }}
 
 6. To catch the pulse with a trigger rather than by hand, use a pulse-width trigger on channel 1: set the polarity to
-   positive, the level at about {{ c.level }}, between the output's low and its high, the time condition to more than, and the lower limit
-   to {{ c.pulse_limit }}. Use Normal or Single mode; in Single, read the top line before you tap the button, as in step 3. The pulse-width trigger
+   positive, the level at about {{ c.level }}, between the output's low and its high, and, on the panel's {{ says("Timing") }} page, the time
+   condition to more than and the lower limit to {{ c.pulse_limit }}. Use Normal or Single mode; in Single, read the top line before you tap the button, as in step 3. The pulse-width trigger
    fires when the pulse ends, so the pulse lies before the trigger point. Keep the time per division, and set the
    pretrigger to {{ c.pretrigger_end }}: that share of the screen then lies before the trigger point, which holds
    the whole pulse. The edge triggers of steps 3 and 5 fire where the pulse starts, so there {{ c.pretrigger }} left the rest

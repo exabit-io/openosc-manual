@@ -58,8 +58,8 @@ The manufacturer's manual for the ZT-706S says of the generator's output: "{{ g.
    {{ ref("scope-controls/vertical", "Change the volts per division") }}.
 2. Set the generator to a sine wave of {{ c.f_test }}, as in
    {{ ref("generator/waveforms", "Waveform and frequency") }}.
-   {% if board.id == "zt703s" %}The ZT-703S makes its wave from a level profile, and the manufacturer gives no
-   voltage for it. Start with Low. See {{ ref("generator/level-dac", "Output level") }}.
+   {% if board.id == "zt703s" %}The volts the ZT-703S shows for its level are an estimate, and the manufacturer gives
+   no voltage for it. Start with Low. See {{ ref("generator/level-dac", "Output level") }}.
    {% else %}The ZT-706S sets its amplitude in volts, and the amplitude is nominal on this model. R5 and R6 make the
    signal about {{ c.reduction }} times smaller, so start with an amplitude of about {{ c.gen_start }}. See
    {{ ref("generator/level-module", "Output level") }}.
@@ -68,8 +68,8 @@ The manufacturer's manual for the ZT-706S says of the generator's output: "{{ g.
 3. Look at channel 1 first. It is the reduced signal, the wave going into pin 3. Read its peak-to-peak height, as in
    {{ ref("scope-measure/readouts", "Choose the readouts") }}, and adjust the generator while you read it, until it is
    about {{ c.ch1_target }} peak to peak; it need not be exact.
-   {% if board.id == "zt703s" %}The ZT-703S has no amplitude knob: change the profile or set Custom codes. If you
-   cannot get close, use the figure channel 1 reads. If a wave runs off the grid, give its channel more volts per
+   {% if board.id == "zt703s" %}On the ZT-703S, change the Amplitude row on the Params panel a step at a time: the
+   level then reads Custom. If you cannot get close, use the figure channel 1 reads. If a wave runs off the grid, give its channel more volts per
    division.
    {% endif %}
 4. Look at channel 2. The output sits on the middle level, about {{ c.bias }}, and it is the same shape as channel 1,

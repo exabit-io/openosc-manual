@@ -44,7 +44,7 @@ The devices on an I2C line can only pull it low. The two resistors raise it agai
 **Measure it.**
 
 1. Set the trigger to channel 2, the clock, the pulse-width type, as in {{ ref("scope-trigger/advanced#idle-high-bus", "Pulse width") }}:
-   polarity {{ says("Positive") }}, because the clock idles high, and time {{ says("More than") }} with the lower limit at
+   polarity {{ says("Positive") }}, because the clock idles high, and, on the {{ says("Timing") }} page, time {{ says("More than") }} with the lower limit at
    {{ i.i2c_idle_limit }}. The gap between the two calls, {{ i.i2c_gap }}, is shorter than that, and the pause between pairs,
    {{ i.i2c_rest }}, is longer, so the trigger fires on the first falling edge of the clock after the long pause: the first
    call. Use the {{ says("Normal") }} mode, as in {{ ref("scope-trigger/modes", "The trigger modes") }}.
@@ -64,7 +64,7 @@ another byte follows. Check: both rows show NAK, as nothing is fitted at either 
 **When it goes wrong.**
 
 - **No rows at all.** The data and clock wires are the wrong way round in the decoder. Change the
-  {{ says("SDA / SCL") }} row.
+  {{ says("SDA / SCL") }} row, on the decoder's {{ says("Protocol settings") }} page.
 - **The top line reads {{ says("WAIT") }} and nothing appears.** The board has no power (the power bank is not
   connected, or has switched itself off), or the trigger is not set as in step 1.
 

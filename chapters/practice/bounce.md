@@ -80,7 +80,7 @@ capacitor is added in the second part, after the first part is built and measure
    tenths of what it read.
 3. Set the trigger to the rise-time type, as in {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}:
    Type {{ says("Rise/fall time") }}, Source set to channel 1, {{ says("Slope") }} {{ says("Rise") }}, {{ says("Low level") }}
-   {{ c.low_level }}, {{ says("High level") }} {{ c.high_level }}, and {{ says("Time") }} {{ says("More than") }} with a
+   {{ c.low_level }}, {{ says("High level") }} {{ c.high_level }}, and, on the panel's {{ says("Timing") }} page, {{ says("Time") }} {{ says("More than") }} with a
    {{ says("Lower limit") }} of {{ c.rise_limit }}. The trigger fires on the slow rise, not on the sharp edge that
    comes before it.
 4. Set the time per division so that about {{ c.rise }} fills a few divisions: the whole rise must fit in the record, as in

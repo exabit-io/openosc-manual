@@ -48,9 +48,9 @@ filter holds the signal back. Above it, the signal passes.
 2. Let Auto Setup find the picture, as in {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}. Give both
    channels the same volts per division, as in {{ ref("scope-controls/vertical", "Change the volts per division") }}.
 3. Look at channel 1 first. It is the only check of the level you have.
-   {% if board.id == "zt703s" %}The ZT-703S makes its wave from a level profile, and the manufacturer gives no
-   voltage for it. Use Dedicated, not Low, which gives less swing. See
-   {{ ref("generator/level-dac", "Output level") }}. On the ZT-703S we have no voltage to compare channel 1 with, so keep what it shows here for step 4.
+   {% if board.id == "zt703s" %}The volts the ZT-703S shows for its level are an estimate, and the manufacturer gives
+   no voltage for it. Use Dedicated, not Low, which gives less swing. See
+   {{ ref("generator/level-dac", "Output level") }}. We have no measured voltage to compare channel 1 with, so keep what it shows here for step 4.
    {% else %}The ZT-706S amplitude is set in volts, and it is nominal. If channel 2 stays small, set it higher. One ZT-706S set to a sine of {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on another instrument; the amplitude on the screen is the module's nominal figure ({{ ref("generator/level-module", "Output level") }}), so use channel 1's own reading below.
    See {{ ref("generator/level-module", "Output level") }}.
    {% endif %}
