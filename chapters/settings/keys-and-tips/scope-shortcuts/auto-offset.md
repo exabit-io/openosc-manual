@@ -3,7 +3,7 @@
 AUTO vertical offset decides what Auto Setup does with each channel's 0 V line. How Auto Setup works is in
 {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 
-**The choices.** {{ choices("settings/display/scope-shortcuts/auto-offset") }}. The default is {{ default("settings/display/scope-shortcuts/auto-offset") }}.
+**The choices.** {{ choices("settings/keys-and-tips/scope-shortcuts/auto-offset") }}. The default is {{ default("settings/keys-and-tips/scope-shortcuts/auto-offset") }}.
 
 - {{ says("Auto") }}: Auto Setup moves a channel's 0 V line when that lets the waveform be drawn bigger.
 - {{ says("Keep 0 V") }}: each channel keeps its 0 V line where you placed it. Auto Setup changes only the volts per
@@ -13,7 +13,7 @@ AUTO vertical offset decides what Auto Setup does with each channel's 0 V line. 
 want Auto Setup to move it.
 
 1. Hold {{ key("MENU") }} to open Settings.
-2. Choose {{ menu("Display", "Scope shortcuts", "AUTO vertical offset") }} (Scope shortcuts is on the {{ row_page("settings/display/scope-shortcuts") }} page of the Display list) and press {{ key("MENU") }}. The choices
+2. Choose {{ menu("Display", "Scope shortcuts", "AUTO vertical offset") }} (Scope shortcuts is on the {{ row_page("settings/keys-and-tips/scope-shortcuts") }} page of the Display list) and press {{ key("MENU") }}. The choices
    open as a list.
 3. Press {{ key("↑") }} or {{ key("↓") }} to reach the choice you want.
 4. Press {{ key("MENU") }} to choose it.
