@@ -60,14 +60,15 @@ order (`language.english`, `language.name`, `language.code`; `languages | length
 
 **What a row offers is not typed either.** `tools/inventory.py` reads every panel of the firmware: the
 Settings pages, the multimeter's menu and its pages, the oscilloscope's panels, the generator's two
-panels. `build/<board>/inventory.json` has them under `panels` (as the firmware builds them) and `rows`
-(one entry per row, with an id). In a section:
+panels. `build/<board>/inventory.json` has them under `panels` (as the firmware builds them), `pages` (the menus
+as the keys show them, one page at a time) and `rows` (one entry per row, with an id). In a section:
 
 | Write | To print |
 | --- | --- |
 | `{{ choices("settings/display/adjustment-popups") }}` | the row's choices as the screen names them: Off, DMM, Scope, Both |
 | `{{ default("settings/device/power/generator-reference") }}` | what a Settings row is set to on an instrument nobody has changed |
-| `{{ panel("scope/trigger") }}` | the whole panel as a tree (the menu map is made of these) |
+| `{{ panel("scope/trigger") }}` | the whole menu as a tree, page inside page, as the keys show it (the menu map is made of these) |
+| `{{ row_path("panel/scope/decoder/decoder-baud") }}` | the way to a row of a menu that a key opens: Analyze › Protocol decoder › Protocol settings › Baud. Use it instead of a typed `menu(...)` where the row is likely to move |
 | `{{ settings_tree() }}` | the whole Settings menu as a tree |
 
 When a release adds a choice to a row, the text that prints its choices follows by itself, and
@@ -118,7 +119,7 @@ against them: `{#! sources: wiki:Multimeter; src:src/ui/settings/catalog.cpp; sc
 | Write | To get |
 | --- | --- |
 | `{{ key("MENU") }}` | a key as printed on the case |
-| `{{ menu("Settings", "Display", "Brightness") }}` | a path through menus |
+| `{{ menu("Settings", "Display", "Brightness") }}` | a path through menus. Start it at the menu's name: Settings, or one of the menus the keys open (Analyze, Channel, Trigger, Measurement, Wave, Params). `tools/check.py` then follows it page by page on the board it checks, and names the nearest right path when it is wrong |
 | `{{ says("HOLD") }}` | text exactly as the screen shows it |
 | `{{ shot("dmm-vdc", "Caption.") }}` | a numbered screenshot from `shots.yml` |
 | `{{ ref("dmm-first/battery", "Measure a battery") }}` | a link to a section (`chapter/section`) or chapter; the PDF adds the page. When the text is the title of a `###` or `####` heading inside that section, the link lands on that heading: write `ref("dmm-tools/ranges", "When the range is overloaded")` and the reader arrives at the subsection. To send the reader to the head of the section, give the section's own title as the text |
@@ -126,7 +127,7 @@ against them: `{#! sources: wiki:Multimeter; src:src/ui/settings/catalog.cpp; sc
 | `{{ edition }}`, `{{ revision }}`, `{{ downloads }}`, `{{ corrections }}` | the edition (`0.23.19-2`), the manual's revision of that OpenOSC release (`2`), the address where the newest edition, the sketches and the list of changes are published, and the address where a reader reports a mistake in this manual. The two addresses are empty while the repository is private: write `{% if downloads %}...{% else %}...{% endif %}` and never type an address |
 | `{{ attached_sketches }}` | the names of the sketch files that every PDF carries inside it as attachments. Text about them is for the PDF only: put it in `[...]{.print-only}` |
 | `{{ sketch_test }}` | what was done with the sketches on the Arduino tools and on a real board: `.date`, `.tool`, `.core`, `.library`, `.compiled_for`, `.run_on`, `.sketches.<name>.seen` (`circuits/sketches/tested.yml`). Say nothing about a sketch on a board that is not in it |
-| `{{ row_number("panel/meter/measurement/meter-session-log") }}`, `{{ says(row_after("...")) }}`, `{{ row_page("settings/device/memory") }}` | where a row stands in its list, counted in the firmware's own list: "fifteenth", the name of the row just above it, and for a Settings row the page it is on ("second"). Never type a position: a release moves rows. `row_page()` is for Settings rows only (a panel shows three, four or five rows a page, by the notice above them). The build stops for a row whose place depends on another row's choice: word that one by its neighbour in the case you describe. Row ids: `python3 tools/inventory.py --board zt706s --print` |
+| `{{ row_number("panel/meter/measurement/meter-session-log") }}`, `{{ says(row_after("...")) }}`, `{{ row_page("settings/device/memory") }}` | where a row stands in its list, counted in the firmware's own list: "fifteenth", the name of the row just above it, and for a Settings row the page it is on ("second"). For a row of a menu the list is the page that shows the row, which another row may open: name that page as well, with `row_path()` or `menu()`. The first row of a page has no `row_after()`. Never type a position: a release moves rows. `row_page()` is for Settings rows only (a panel shows three, four or five rows a page, by the notice above them). The build stops for a row whose place depends on another row's choice: word that one by its neighbour in the case you describe. Row ids: `python3 tools/inventory.py --board zt706s --print` |
 | `{{ panels_elsewhere() }}` | for the menu map: the panels that its trees do not show, each with the sections that describe it (`panels_elsewhere` in `manual.yml`, checked against the firmware) |
 | `{% if board.front_panel is defined %}{{ front("The front of the instrument.") }}{% endif %}` | our own drawing of the front: screen, keys and jacks with the words on the case, from the board file. Only the ZT-706S has one: nobody on the manual has seen the front of a ZT-703S |
 | `{{ place("save") }}` and `{{ ref("scope-bode/run#save", "Save the sweep") }}` | a link to a place inside a section: `place()` marks it at the start of a step or paragraph and prints nothing. Use it when the step is more than a page after the section's heading, so that the page the PDF prints is the right one |

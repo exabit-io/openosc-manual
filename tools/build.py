@@ -215,7 +215,7 @@ TREE_WIDTH, TREE_NAME = 100, 30  # a line of a `wide` code block; where the dots
 def tree_offers(row):
     """What a row of a panel offers, in the notation of the menu map: [a | b] are choices."""
     if row.get("offers"):
-        return row["offers"]  # put together from the variants of the panel (Book.panel)
+        return row["offers"]  # put together from the variants of the panel (Book.page_lines)
     options = row.get("options") or []
     if row["kind"] == "choice" and len(options) > 8:
         return f"[{len(options)} choices: {options[0]} … {options[-1]}]"
@@ -223,8 +223,9 @@ def tree_offers(row):
             "page": "→", "information": "shown, not set"}[row["kind"]]
 
 
-def tree_rows(rows, indent, closes):
-    """The rows of one panel or page as lines of a tree; `closes`: the last row ends the branch."""
+def tree_rows(rows, indent, closes, inner=None):
+    """The rows of one panel or page as lines of a tree; `closes`: the last row ends the branch. `inner(row, indent)`
+    gives the lines of the page that a row opens, to print under it."""
     out = []
     for index, row in enumerate(rows):
         prefix = indent + ("└── " if index == len(rows) - 1 and closes else "├── ")
@@ -237,6 +238,8 @@ def tree_rows(rows, indent, closes):
                 current = below + " " * (len(head) - len(below))
             current += word + " "
         out.append(current.rstrip())
+        if inner:
+            out += inner(row, below)
     return out
 
 
@@ -321,6 +324,7 @@ class Book:
             "constant": self.constant, "panels_elsewhere": self.panels_elsewhere,
             # Where a row stands in its list, counted in the firmware's own list.
             "row_number": self.row_number, "row_after": self.row_after, "row_page": self.row_page,
+            "row_path": self.row_path,
         }
 
     # ---- what a section can call ----------------------------------------------------------------
@@ -601,8 +605,14 @@ class Book:
         rows = self.inventory()["rows"]
         if ident not in rows:
             fail(f"{ident!r} is not a row of the firmware on {self.board['id']}: the ids are in "
-                 f"build/{self.board['id']}/inventory.json under \"rows\"")
+                 f"build/{self.board['id']}/inventory.json under \"rows\"" + self.row_moved(ident))
         return rows[ident]
+
+    def row_moved(self, ident):
+        """For an id that is no row: the rows of other panels with the same last part, where the row may be now."""
+        name = ident.rsplit("/", 1)[-1]
+        same = [other for other in self.inventory()["rows"] if other.rsplit("/", 1)[-1] == name]
+        return f". Of that name there are: {', '.join(same)}" if same else ""
 
     def choices(self, ident):
         """What a row lets you choose, as the screen names it: choices("settings/display/adjustment-popups")
@@ -647,11 +657,19 @@ class Book:
             page = [feature for feature in features if feature["id"].rsplit("/", 1)[0] == ident.rsplit("/", 1)[0]]
             index = [feature["id"] for feature in page].index(ident)
             values = {index if what == "index" else (page[index - 1]["label"] if index else None)}
+        elif ident in rows and "shown" in rows[ident]:
+            # A row of a menu: its place is its place on the page that shows it, not in the flat list behind the
+            # menu. A page as some choice leaves it counts only for a row that no page starts with.
+            shown = rows[ident]["shown"]
+            if not shown:
+                fail(f"{self.current_file}: {asked}({ident!r}): no page of the instrument's menus shows this row (the "
+                     "firmware keeps it for its remote control)" + self.row_moved(ident))
+            values = {place[what] for place in [place for place in shown if "when" not in place] or shown}
         elif ident in rows:
             values = {place[what] for place in rows[ident].get("places", [])}
         else:
             fail(f"{asked}({ident!r}): the inventory has no such row. Row ids: tools/inventory.py --board "
-                 f"{self.board['id']} --print")
+                 f"{self.board['id']} --print" + self.row_moved(ident))
         if len(values) != 1:
             fail(f"{self.current_file}: {asked}({ident!r}): the row has {len(values)} different answers, by the choice made "
                  f"in another row ({', '.join(sorted(map(str, values)))}). Say where it is in words that hold for the case "
@@ -659,8 +677,9 @@ class Book:
         return next(iter(values))
 
     def row_number(self, ident):
-        """Which row of its list a row is, as a word: {{ row_number("panel/meter/measurement/meter-session-log") }}
-        prints "fifteenth". Counted in the firmware's own list, so a release that moves the row moves the word."""
+        """Which row of its page a row is, as a word: {{ row_number("panel/meter/measurement/meter-statistics") }}
+        prints "sixth". Counted on the page that shows it, so a release that moves the row moves the word. The page
+        may be one that another row opens: say with row_path() how the reader gets there."""
         index = self._row_places(ident, "row_number", "index")
         if index >= len(self.ORDINALS):
             fail(f"row_number({ident!r}): row {index + 1} is further down than the build has words for")
@@ -673,11 +692,27 @@ class Book:
             fail(f"{self.current_file}: row_after({ident!r}): it is the first row of its list")
         return after
 
+    def row_path(self, ident):
+        """The way to a row of a menu, as menu() prints it: {{ row_path("panel/scope/decoder/decoder-baud") }} prints
+        Analyze › Protocol decoder › Protocol settings › Baud. The shortest way from the menu of a key; the build
+        stops when two are equally short."""
+        self.row(ident)
+        paths = [entry["path"] for entry in self.inventory()["menu_paths"]
+                 if entry["row"] == ident and entry["path"][0] in inventory.MENU_ROOTS]
+        paths = [path for path in paths if len(path) == min(map(len, paths))]
+        if len(paths) != 1:
+            fail(f"{self.current_file}: row_path({ident!r}): " + ("no menu of the instrument shows this row" if not paths
+                 else "several ways are equally short: " + "; ".join(" › ".join(path) for path in paths)
+                 + ". Write the one you mean with menu()"))
+        return self.menu(*paths[0])
+
     def row_page(self, ident):
         """Which page of a Settings list a row is on, as a word. Only for rows of Settings: a page there always
         shows the same number of rows (read from the firmware). A panel shows three, four or five rows by what
         stands above them, so for a panel's row use row_number() and row_after()."""
         if not any(feature["id"] == ident for feature in self.inventory()["features"]):
+            if ident not in self.inventory()["rows"]:
+                fail(f"{self.current_file}: row_page({ident!r}): the inventory has no such row" + self.row_moved(ident))
             fail(f"{self.current_file}: row_page({ident!r}): a panel's page has no fixed number of rows; use "
                  "row_number() and row_after()")
         index = self._row_places(ident, "row_page", "index")
@@ -711,49 +746,115 @@ class Book:
         return "\n".join(lines)
 
     def panel(self, ident):
-        """A panel of the instrument as a tree, read from the firmware: every row with what it offers. Rows
-        that only some variants of the panel have (a trigger type, a protocol, a wave shape) follow under
-        the variant. For the menu map, where a typed tree would go out of date with the next release."""
-        panels = [panel for panel in self.inventory()["panels"] if panel["id"] == ident]
-        if not panels:
+        """A menu of the instrument as a tree, read from the firmware: every row with what it offers, as the keys
+        show it, and under a row that opens a page of the same menu that page. Rows that only some variants of a
+        page have (a trigger type, a protocol, a wave shape) follow under the variant, and rows that a choice brings
+        under the choice. For the menu map, where a typed tree would go out of date with the next release."""
+        pages = self.inventory()["pages"]
+        if not any(page["id"] == ident for page in pages):
             fail(f"panel({ident!r}): the firmware has no such panel on {self.board['id']}; it has "
-                 + ", ".join(sorted({panel["id"] for panel in self.inventory()["panels"]})))
-        first = panels[0]
-        text = [first["title"]]
-        variants = [panel for panel in panels if panel["variant"]]
-        # A panel that is a list of pages (Display) comes first without a variant, then once per page.
-        pages = not first["variant"] and len(variants) >= 2
-        if len(variants) < 2:
-            text += tree_rows(first["rows"], "", True)
-        else:
-            names = [[row["name"] for row in panel["rows"]] for panel in variants]
-            common = [dict(row) for row in variants[0]["rows"] if all(row["name"] in listed for listed in names)]
-            shared = {row["name"] for row in common}
-            # A row every variant has may still offer something else in one of them: the generator's Duty is
-            # a number with Square and only shown with every other shape. The row then says which is which,
-            # the smaller groups by name and the largest as "otherwise".
-            for row in common:
-                groups = {}
-                for panel in variants:
-                    same = next(found for found in panel["rows"] if found["name"] == row["name"])
-                    groups.setdefault(tree_offers(same), []).append(panel["variant"])
-                if len(groups) > 1:
-                    ordered = sorted(groups.items(), key=lambda item: len(item[1]))
-                    row["offers"] = "; ".join([f"with {', '.join(names)}: {offer}" for offer, names in ordered[:-1]]
-                                              + [f"otherwise {ordered[-1][0]}"])
-            own = [(panel["variant"], [row for row in panel["rows"] if row["name"] not in shared]) for panel in variants]
-            own = [(variant, rows) for variant, rows in own if rows]
-            # Variants with the same rows of their own share one branch: "with Sine, Square, Triangle:".
-            merged = {}
-            for variant, rows in own:
-                merged.setdefault(tuple((row["name"], tree_offers(row)) for row in rows), ([], rows))[0].append(variant)
-            own = [(", ".join(names), rows) for names, rows in merged.values()]
-            text += tree_rows(common, "", not own)
-            for index, (variant, rows) in enumerate(own):
-                final = index == len(own) - 1
-                text.append(("└── " if final else "├── ") + (f"{variant} →" if pages else f"with {variant}:"))
-                text += tree_rows(rows, "    " if final else "│   ", True)
-        return "\n\n```{.wide}\n" + "\n".join(text) + "\n```\n\n"
+                 + ", ".join(sorted({page["panel"] for page in pages})))
+        title = next(page["title"] for page in pages if page["id"] == ident)
+        return "\n\n```{.wide}\n" + "\n".join([title, *self.page_lines(ident, "")]) + "\n```\n\n"
+
+    def page_opens(self, ident, row):
+        """What stands behind a row that opens something: (the note printed on its line, whether its page is printed
+        under it). A page is printed in the tree of its own menu; one that no page of its own menu opens (the
+        frequency counter), where it is opened."""
+        if "elsewhere" in row:
+            return f"→ ({row['elsewhere']})", False
+        pages = {}
+        for page in self.inventory()["pages"]:
+            pages.setdefault(page["id"], page)
+        opened, here = pages[row["opens"]], pages[ident]["panel"]
+        if opened["id"] == opened["panel"]:
+            return f"→ (the {opened['title']} tree)", False
+        openers = {page["panel"] for page in self.inventory()["pages"] for other in page["rows"]
+                   if other.get("opens") == opened["id"]}
+        if opened["panel"] == here or opened["panel"] not in openers:
+            return "→", True
+        return f"→ (in the {pages[opened['panel']]['title']} tree)", False
+
+    def page_lines(self, ident, indent, scope=()):
+        """The rows of one page of a menu, and of the pages below it, as lines of a tree. `scope`: the variants of
+        the page above that the tree has come to ("with Runt:"); a page with the same variants is shown for those."""
+        shown = [page for page in self.inventory()["pages"] if page["id"] == ident]
+        shown = [page for page in shown if page["variant"] in scope] or shown
+        panels = [dict(page, rows=[dict(row) for row in page["rows"]]) for page in shown]
+        for page in panels:
+            for row in page["rows"]:
+                if "opens" in row or "elsewhere" in row:
+                    note, row["below"] = self.page_opens(ident, row)
+                    row["offers"] = f"action {note}" if row["kind"] == "action" else note
+        variants = [page for page in panels if "when" not in page]
+        # A row that some choice takes away says so. A choice of many that do is told in short.
+        for start in variants:
+            for row in start["rows"]:
+                lost = {}
+                for page in panels:
+                    if "when" in page and page["variant"] == start["variant"] \
+                            and all(other["name"] != row["name"] for other in page["rows"]):
+                        lost.setdefault(page["when"]["row"], []).extend(page["when"]["options"])
+                if lost:
+                    row["offers"] = tree_offers(row) + " (not with " + ", ".join(
+                        f"{choice}: {' or '.join(options)}" if len(options) <= 4 else f"every {choice}"
+                        for choice, options in lost.items()) + ")"
+
+        def inside(having):
+            return lambda row, below: self.page_lines(row["opens"], below, having) if row.get("below") else []
+
+        def named(having):
+            """The variants of a branch in words: all but the few that lack it, when those are fewer."""
+            lacking = [panel["variant"] for panel in variants if panel["variant"] not in having]
+            return f"all but {', '.join(lacking)}" if len(lacking) <= 2 and len(having) > 3 else ", ".join(having)
+
+        names = [[row["name"] for row in panel["rows"]] for panel in variants]
+        common = [row for row in variants[0]["rows"] if all(row["name"] in listed for listed in names)]
+        shared = {row["name"] for row in common}
+        # A row every variant has may still offer something else in one of them: the generator's Duty is
+        # a number with Square and only shown with every other shape. The row then says which is which,
+        # the smaller groups by name and the largest as "otherwise".
+        for row in common:
+            groups = {}
+            for panel in variants:
+                same = next(found for found in panel["rows"] if found["name"] == row["name"])
+                groups.setdefault(tree_offers(same), []).append(panel["variant"])
+            if len(groups) > 1:
+                ordered = sorted(groups.items(), key=lambda item: len(item[1]))
+                row["offers"] = "; ".join([f"with {', '.join(names)}: {offer}" for offer, names in ordered[:-1]]
+                                          + [f"otherwise {ordered[-1][0]}"])
+        # Branches with the same rows of their own share one: "with Sine, Square, Triangle:". What a choice
+        # brings is told once for all the variants in which it brings the same.
+        merged = {}
+        for panel in variants:
+            rows = [row for row in panel["rows"] if row["name"] not in shared]
+            if rows:
+                key = ("", tuple((row["name"], tree_offers(row)) for row in rows))
+                merged.setdefault(key, ([], rows))[0].append(panel["variant"])
+        gained = {}
+        for panel in panels:
+            if "when" not in panel:
+                continue
+            start = next(page for page in variants if page["variant"] == panel["variant"])
+            had = {row["name"] for row in start["rows"]}
+            rows = [row for row in panel["rows"] if row["name"] not in had]
+            # The choices of one row that bring the same rows are one branch.
+            key = (panel["variant"], panel["when"]["row"], tuple((row["name"], tree_offers(row)) for row in rows))
+            if rows:
+                gained.setdefault(key, ([], rows))[0].extend(panel["when"]["options"])
+        for (variant, chosen, same), (options, rows) in gained.items():
+            merged.setdefault((f"{chosen}: {' or '.join(options)}", same), ([], rows))[0].append(variant)
+        branches = []
+        for (choice, _), (having, rows) in merged.items():
+            everywhere = len(having) == len(variants)
+            words = [] if choice and everywhere else [named(having)]
+            branches.append((" and ".join([*words, *([choice] if choice else [])]), rows, having))
+        text = tree_rows(common, indent, not branches, inside([panel["variant"] for panel in variants]))
+        for index, (words, rows, having) in enumerate(branches):
+            final = index == len(branches) - 1
+            text.append(f"{indent}{'└── ' if final else '├── '}with {words}:")
+            text += tree_rows(rows, indent + ("    " if final else "│   "), True, inside(having))
+        return text
 
     def settings_tree(self):
         """The whole Settings menu as a tree, page inside page, every row with what it offers."""
