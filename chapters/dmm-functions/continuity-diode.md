@@ -71,7 +71,7 @@ Do not rely on the beep alone for a diode: read the number too.
 ### Diode tones
 
 The Measurement list has one more diode option on this model: {{ menu("Measurement", "Alerts", "Diode tones") }}. Press {{ key("MENU") }} briefly
-to open the Alerts page, and go to the {{ row_number("panel/meter/measurement/meter-diode-tones") }} row of that page. If you turn the row on without the Wireless Module on, the screen says {{ says("Diode tones need the Wireless Module on") }}, and no tone sounds. When it is on, a connected Wireless Module plays a sound for each diode reading through its buzzer. The module has to be wired to the buzzer first, by a fifth wire through a small circuit that the project describes: a change to the instrument's own circuit. {{ ref("mods/wireless-wires", "The four connections, and what you need") }} says what the project says of it. We have not opened a ZT-703S, and we give no step for it.
+to open the Alerts page, and go to the {{ row_number("panel/meter/measurement/meter-diode-tones") }} row of that page. If you turn the row on without the Wireless Module on, the screen says {{ says("Diode tones need the Wireless Module on") }}, the row reads {{ says("No module") }}, and no tone sounds. When it is on, a connected Wireless Module plays a sound for each diode reading through its buzzer. The module has to be wired to the buzzer first, by a fifth wire through a small circuit that the project describes: a change to the instrument's own circuit. {{ ref("mods/wireless-wires", "The four connections, and what you need") }} says what the project says of it. We have not opened a ZT-703S, and we give no step for it.
 
 With a diode reading, the sounds are these. The bands are approximate.
 

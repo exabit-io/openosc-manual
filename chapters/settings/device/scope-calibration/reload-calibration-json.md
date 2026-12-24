@@ -15,7 +15,9 @@ run. Each kind of calibration is undone in its own way: see
 
 1. Hold {{ key("MENU") }} to open Settings.
 2. Choose {{ menu("Device", "Scope calibration", "Reload calibration JSON") }}, on the {{ row_page("settings/device/scope-calibration/reload-calibration-json") }} page of its list, and press {{ key("MENU") }}.
-3. Read the message on the screen.
+3. The screen asks {{ says("RELOAD CALIBRATION JSON?") }} and {{ says("Apply to subsequent captures?") }}, with
+   {{ says("Cancel") }} selected. Press {{ key("↓") }} to select {{ says("Reload") }}, then press {{ key("MENU") }}.
+4. Read the message on the screen.
 
 The message says {{ says("Calibration loaded for new captures") }} when all went well.
 

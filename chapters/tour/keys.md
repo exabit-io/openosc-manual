@@ -48,6 +48,18 @@ Holding a function key often does a second thing. On the oscilloscope, for examp
 {{ ref("scope-first", "Your first waveform") }}. To see what each key does when it is tapped and held, on the screen
 Settings was opened from, open {{ menu("Settings", "Keys & tips", "Key guide") }}.
 
+While a menu is open, the same labels are the quickest way about. On the first page of each menu they are:
+
+| Menu | F1 | F2 | F3 | F4 |
+| --- | --- | --- | --- | --- |
+| Channel | {{ says("Measure") }} | Probe, its list of ratios | Settings | Back |
+| Trigger | {{ says("Measure") }} | {{ says("Level 50%") }} | Settings | Back |
+| Analyze | {{ says("Measure") }} | Cursors | Settings | Back |
+| Measurement, on the multimeter | {{ says("Log") }}, the page Logging | {{ says("Digits") }}, their size | Settings | Back |
+| Settings | {{ says("Prev page") }} | {{ says("Next page") }} | the list of languages | Back |
+
+If you go to Settings with {{ key("F3") }}, {{ key("F4") }} brings you back to the row you came from.
+
 ### Short press and hold
 
 A **short press** is a quick tap. A **hold** is pressing a key and keeping it down until the time in

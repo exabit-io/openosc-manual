@@ -47,6 +47,10 @@ type. Both ask for confirmation, with **Cancel** selected. Stop the recording of
 files, and {{ key("F4") }} stops a clearing that is under way; files already deleted stay deleted. You can also clear each
 type under {{ menu("Settings", "Files & USB", "Clear files") }}.
 
+If the screen says {{ says("Cannot delete log") }}, the drive may be read-only:
+{{ ref("troubleshooting/read-only", "The drive is read-only, or files are gone") }}. A file that answers {{ says("Invalid DMM CSV") }}
+when you open it has no header line of the meter, or no row that can be read.
+
 ### What a session file holds
 
 A session file, `SESnnnnn.CSV`, is plain text with a few lines that begin with `#`. They give the mode, the interval or

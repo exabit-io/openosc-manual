@@ -40,7 +40,7 @@ The number at the left edge marks where that channel's zero is. A flat trace at 
 
 The other settings for a channel are in its panel. Select the scale or the position, then press
 {{ key("MENU") }}. The panel has these rows, from the top: {{ says("Channel") }}, {{ says("Enabled") }}, {{ says("Coupling") }},
-{{ says("Probe") }}, {{ says("Scale / div") }}, {{ says("Analog zero") }}, {{ says("Invert") }}, {{ says("Trace") }} and {{ says("Digital adjustments") }}. The {{ says("Trace") }} row opens a page with {{ says("Trace brightness") }} and {{ says("Density") }}, which {{ ref("scope-controls/trace", "How the trace is drawn") }} explains.
+{{ says("Probe") }}, {{ says("Scale / div") }}, {{ says("Analog zero") }}, {{ says("Invert") }}, {{ says("Trace") }} and {{ says("Digital adjustments") }}. The {{ says("Trace") }} row opens a page with {{ says("Trace brightness") }} and {{ says("Density") }}, which {{ ref("scope-controls/trace", "How the trace is drawn") }} explains. The {{ says("Analog zero") }} row is the channel's position as a number: it moves the input's zero itself, so it changes what the next captures can hold, and after a STOP it applies when you run again. The {{ says("Digital adjustments") }} row opens a page with a gain and an offset that change only the drawing: they make a trace larger or move it, while the record and the trigger stay as they are.
 
 1. Press {{ key("MENU") }} to open the panel for the selected channel.
 2. Press {{ key("↑") }} or {{ key("↓") }} to move from row to row.

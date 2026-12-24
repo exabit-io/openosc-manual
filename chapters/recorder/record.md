@@ -42,7 +42,8 @@ to go back to that instrument and tap {{ key("HOLD") }} there, so that it runs a
 {{ shot("recorder-recording", "The Recorder while it records. The REC badge is red at the top left, the file REC00001.CSV is named at the bottom left, and the key under F3 reads Stop HOLD.") }}
 
 A recording also stops by itself when the file reaches about 4 MiB, or when the storage runs low. If the file cannot be
-written, the Recorder stays open and shows the error.
+written, the Recorder stays open and shows the error. If the screen says {{ says("Not enough memory for Recorder") }} instead of
+opening it, switch the instrument off and on, and open the Recorder first.
 
 ### How often the graph updates
 

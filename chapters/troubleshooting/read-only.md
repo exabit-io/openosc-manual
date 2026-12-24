@@ -57,7 +57,8 @@ Recovery and the firmware each make their own checks, so update both ({{ ref("in
 2. Eject the drive. In Recovery choose {{ says("CHECK / REPAIR FAT") }}. The check only reads. Read the report before you
    confirm a repair: a repair writes to the drive, and frees what nothing lists any more.
    {{ ref("install/empty-drive", "If the drive looks empty") }} takes you through the report, one choice at a time.
-3. If the report says {{ says("REPAIR ON PC REQUIRED") }}, the repair cannot do it. {{ says("FORMAT EXTERNAL DISK") }}
+3. If the report says {{ says("REPAIR ON PC REQUIRED") }}, or the repair ends with {{ says("DISK REMAINS READ ONLY") }}, the
+   repair cannot do it. {{ says("FORMAT EXTERNAL DISK") }}
    makes a new drive and **erases every file**, the font pack too, so copy first.
 4. When the drive is whole again, copy your saved files back. For another language, install your localised `.OSC` again.
 
