@@ -45,6 +45,22 @@ shots:
     tool: screens
     screen: scope-ytfft-gen
     alt: The Y-T plus FFT view, stopped. A yellow sine wave and a blue square wave fill the grid, and a green spectrum with spikes lies along the bottom of the same grid, scaled from 0Hz to 384kHz.
+  meas-eye:
+    tool: screens
+    screen: scope-eye
+    alt: An eye diagram. Two flat lines at the top and bottom of the grid cross in an X near the left and near the right, coloured from blue through green and yellow to red. In the open middle stands a red six-sided outline, and a green box at the top left reads PASS. The readings above are H 2.77V, W 0.98UI, J 400ps and Q 39.2. The strip below reads 10Mb/s, 28 Sa/UI, 14k UI and 20ns/div.
+  meas-eye-uart:
+    tool: screens
+    screen: scope-eye-uart-page2
+    alt: An eye diagram of a serial line with wide green crossings. The readings above are tr and tf, both with a less-than sign, X 48% and Baud +1.50%. A line of text over the grid reads Edges faster than the sampling, shorten the time/div. The strip below reads 1Mb/s, 50 Sa/UI, 4.12k UI and 200ns/div.
+  meas-eye-clock:
+    tool: screens
+    screen: scope-eye-clock
+    alt: An eye diagram in green and yellow with a clock trace in blue behind it and an upright dashed line in the middle. The readings above are H, W, tsu 29.7ns and th 89.8ns.
+  meas-eye-panel:
+    tool: screens
+    screen: display-eye-1
+    alt: The panel Eye diagram, page 1 of 2, with the rows Data input CH1, Clock CH2 falling, Bit rate Auto, Threshold Auto and Window 2 UI. The only soft key shown is Back.
   scope-first-hold:
     keys: "m,h"
     alt: The oscilloscope screen stopped with HOLD. The status word at the top left reads STOP and the two traces stay still.
