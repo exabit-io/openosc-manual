@@ -14,7 +14,11 @@ firmware source ──► inventory ──► outline ──► work list ──
 ```
 
 1. **Inventory** (`tools/inventory.py`). Host programs compiled against the firmware's own tables print
-   what the instrument offers on each board: id, label, menu path, kind and a fingerprint.
+   what the instrument offers on each board: id, label, menu path, kind and a fingerprint. The menus of the
+   keys are read twice: as the flat lists the firmware keeps (`panels`), and page by page as the keys show
+   them (`pages`), where a row that opens a page names it. From the pages come the paths a reader can walk
+   (`menu_paths`), against which `tools/check.py` holds every `menu(...)`, and the trees of the menu map. A row
+   keeps its id when it moves to another page of its menu, and `shown` says on which page it is now.
 2. **Outline** (`tools/build.py`, `derive:` in `manual.yml`). Derived chapters take their sections from
    the inventory. Hand-written chapters (safety, first steps, concepts) are few and listed in
    `manual.yml`.
@@ -129,7 +133,8 @@ releases of a private repository open only for its members.
 | Page check: every page of every PDF is searched for text or pictures beyond the page (`tools/pdf.py`); the build fails and names page and section | works |
 | Screenshots from the emulator (`keys:`) and from the firmware's screen test (`tool: screens`), declared in `shots.yml` | works: meter and scope screens by keys; 31 fixture screens per board at v0.23.19 (trigger panel, FFT, decoder, generator, Bode, thermocouple, voltage warning, notice). The screen test draws views without the controller, so `patches/0007` sets F1 to F4 in each fixture the way the controller would, and adds a finished Bode sweep and the warning sign on a low voltage |
 | Inventory of the Settings menu, per board | works (85 features on the ZT706S at v0.23.19) |
-| Inventory of every panel: rows, kinds, choices, defaults (`panels_dump.cpp`); `choices()`, `default()`, `panel()`, `settings_tree()` for templates; the menu map is printed from it | works (67 panels, 251 rows on the ZT706S) |
+| Inventory of every panel: rows, kinds, choices, defaults (`panels_dump.cpp`); `choices()`, `default()`, `panel()`, `settings_tree()` for templates; the menu map is printed from it | works (92 panels, 398 rows on the ZT706S at v0.24.3) |
+| Inventory of the menus as the keys show them, nested pages included, and the pages each choice changes; `row_path()` for templates; `menu(...)` paths checked in every menu | works (39 pages on the ZT706S, 40 on the ZT703S) |
 | Inventory of every firmware text (`locales/en.json`) and of the languages; `languages` and `release_files` for templates | works |
 | Derived Settings chapter, work list, stale detection | works |
 | Release tracking: `tools/release.py`, `openosc.accepted.json`, `reviews/<tag>.yml` | works; first used for v0.23.3 to v0.23.19 (142 items) |
@@ -156,7 +161,10 @@ releases of a private repository open only for its members.
 1. **More dumpers.** Done for the panels: `tools/inventory/panels_dump.cpp` opens every panel class of
    the firmware (`ui::PropertyList`) and prints its rows, kinds, choices and, for a setting, the default.
    A panel class the firmware adds is reported (`unwalked`, a `panel` item of `tools/release.py`) until
-   it is opened in that file. Not read yet: the Bode analyzer's setup rows, the Layout pages, the range
+   it is opened in that file. Which page a row opens is not in the firmware's lists (its controller decides),
+   so the dumper has a function per menu that says it, and stops at a row of the kind Page that has no answer.
+   A page is tried with each choice of its own, one choice at a time: a row that needs two choices at once is
+   not found. Not read yet: the Bode analyzer's setup rows, the Layout pages, the range
    of a number row, and the SCPI command tree. The derived Settings chapter could print each row's
    choices and default under its heading by itself; today a section calls `choices()` and `default()`.
 2. **Screenshots per feature.** Drive the firmware's views to each inventory item and capture it, so a
