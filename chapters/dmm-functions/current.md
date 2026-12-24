@@ -39,7 +39,7 @@ push; current tells you the flow, and the flow is what drains a battery.
    top right is A, and the hint reads {{ says("COM+10A") }}. DC alone is not enough: the voltage functions show it too. The current
    group at the bottom is highlighted.
 6. For the milliamp jack, press {{ key("F4") }} while the current group is shown. Check the three things again: the top left reads
-   {{ says("DC") }}, the unit is mA, and the hint reads COM+mA. Press {{ key("F4") }} again for AC milliamps. To go back to amps, press {{ key("F3") }}: that gives DC
+   {{ says("DC") }}, the unit is mA, and the hint reads COM+mA. Press {{ key("F4") }} again for AC milliamps. With the 4-20 mA row on (see {{ ref("dmm-tools/function-keys", "What F2 and F4 offer") }}), one more press gives the loop described in {{ ref("dmm-functions/current-loop", "A 4-20 mA current loop") }}. To go back to amps, press {{ key("F3") }}: that gives DC
    amps, and a further press gives AC amps.
 7. With the battery still off, fix the meter across the gap, so that the current has to pass through it. Connect the black
    lead to one side of the gap first, then the red lead to the other. Use a clip lead from each probe tip to its side of the gap,

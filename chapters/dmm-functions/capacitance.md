@@ -59,6 +59,8 @@ one millifarad, the reading switches to microfarads, while the range label besid
 The ranges on the {{ board.label }} are the same kind of range as the other functions: the meter chooses one for you.
 For the range label and how the meter chooses, see {{ ref("dmm-tools/ranges", "Auto and manual range") }}.
 
+**Wake on measurement.** When the display has dimmed or switched off, the Wake on measurement setting wakes it as soon as the probes make contact in this function, if that setting is on. A brief overload flicker in the same range does not wake it. The setting is {{ menu("Settings", "Device", "Power", "Wake on measurement") }}.
+
 ### What can go wrong
 
 - **The reading settles slowly or keeps moving.** Wait longer, and keep the probes still. The manufacturer's manual

@@ -63,8 +63,9 @@ not for this function.
 
 ### The third press
 
-{{ place("third") }}A third press of {{ key("F4") }} goes to the thermocouple temperature. The temperature uses the junction set in the
-panel, which starts at 25.0 °C for a manual junction. The temperature section explains the junction and the probe.
+{{ place("third") }}A third press of {{ key("F4") }} goes to the thermocouple temperature, but only while the F4 Temperature row is on
+(see {{ ref("dmm-tools/function-keys", "What F2 and F4 offer") }}) and the junction is set. The temperature uses the junction set in the
+Temperature page, which holds the manual junction in its own row. The temperature section explains the junction and the probe.
 
 ::: {.callout .jargon}
 **Volt** is the unit of voltage. **Milli** means one thousandth: 1 V is 1000 mV, and 0.1234 V is 123.4 mV.

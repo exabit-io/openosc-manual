@@ -100,27 +100,67 @@ shots:
     alt: "The multimeter screen on DC volts with a negative reading of -12.345 V, with the minus sign in front of the digits."
   dmm-statistics:
     keys: "a,d"
-    alt: The multimeter screen with the statistics view.
+    alt: "The multimeter screen on DC volts with MIN, MAX and AVG under the reading, on the main screen."
   dmm-tc-manual:
     tool: screens
     screen: dmm-thermocouple-manual
-    alt: "The Measurement panel on its fifth page, with Junction source set to Manual, Manual junction at -10.0 °C, and Temp units set to °C."
+    alt: "The Temperature page with Manual junction selected. Its value reads -10.0 °C, with the range B 0..100 beside it."
   dmm-tc-mcu:
     tool: screens
     screen: dmm-thermocouple-mcu
-    alt: "The Measurement panel with Junction source set to Live, showing the processor's live junction temperature of -10.0 °C and the range B 0..100."
+    alt: "The Temperature page with Junction source set to Live: the row reads Live -10.0 °C, B 0..100, and the processor's junction temperature is the value used."
   dmm-tc-menu:
     tool: screens
     screen: dmm-thermocouple
-    alt: "The Measurement panel on its fourth page, with Reset statistics, CSV logging off, Session log, Thermocouple type set to B, and a More arrow at the bottom."
+    alt: "The Temperature page: Thermocouple type B, Junction source Manual, Manual junction -10.0 °C, and Temp units °C. The line under the title reads Resistance, because the picture was made with a resistance reading."
   dmm-tc-warning:
     tool: screens
     screen: dmm-thermocouple-warning
-    alt: "The Measurement panel with a note at its foot that reads Type B: junction 0..100 °C."
+    alt: "The Temperature page with a note at its foot that reads Type B: junction 0..100 °C."
+  dmm-current-loop:
+    tool: screens
+    screen: dmm-current-loop
+    alt: "The meter on the 4-20 mA loop: 12.000 mA in the large digits, 50.0% below, with the 4-20 mA sign on the function row, the COM+mA hint, and a bar graph from 0 to 100 %."
+  dmm-current-loop-panel:
+    tool: screens
+    screen: dmm-current-loop-panel
+    alt: "The 4-20 mA LOOP page, page 1 of 3: Preset Custom, 4 mA value -40.0, 20 mA value 100.0 and Unit Auto, with More at the foot."
+  dmm-current-loop-namur:
+    tool: screens
+    screen: dmm-current-loop-namur
+    alt: "The meter reading 21.500 mA on the 4-20 mA span with NAMUR NE43 on: FAULT HI shows under the reading at 109.4%."
+  dmm-current-loop-scaled:
+    tool: screens
+    screen: dmm-current-loop-scaled
+    alt: "The 4-20 mA loop with Large digits set to Scaled: 122.0 °F in the large digits, and 12.000 mA with 50.0% below."
+  dmm-measurement-1:
+    tool: screens
+    screen: dmm-measurement-1
+    alt: "The MEASUREMENT list, page 1 of 3: Range Auto, Hold Manual, Relative off, Display Primary and More at the foot. The soft keys read Log, Digits, Settings and Back."
+  dmm-function-keys-1:
+    tool: screens
+    screen: dmm-function-keys-1
+    alt: "The FUNCTION KEYS page: Remember function off, F2 priority Default, F4 Temperature on and F4 4-20 mA on."
+  dmm-logging-1:
+    tool: screens
+    screen: dmm-logging-1
+    alt: "The LOGGING page: Session log, Saved sessions and DMM CSV logs, each with an arrow to the next page."
+  dmm-appearance-1:
+    tool: screens
+    screen: dmm-appearance-1
+    alt: "The APPEARANCE page, page 1 of 2: Base colors Dark, Base digits IBM, Customize with an arrow, and Reading digits size Large."
+  dmm-appearance-2:
+    tool: screens
+    screen: dmm-appearance-2
+    alt: "The APPEARANCE page, page 2 of 2: Layout with an arrow, Bar graph on and Bar scale unit on."
+  dmm-statistics-menu-1:
+    tool: screens
+    screen: dmm-statistics-menu-1
+    alt: "The STATISTICS page: Show statistics on and Reset statistics below it."
   dmm-voltage-warning-row:
     tool: screens
     screen: dmm-voltage-warning-row
-    alt: "The Measurement panel on its third page, with Voltage warning selected and set to On, below Bar scale unit, Relative and Hold."
+    alt: "The Alerts page with its one row, Voltage warning, selected and set to On. The line under the title reads Resistance, because the picture was made with a resistance reading."
   dmm-voltage-warning:
     tool: screens
     screen: dmm-voltage-warning

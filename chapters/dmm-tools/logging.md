@@ -1,40 +1,74 @@
-{#! sources: wiki:Multimeter; src:src/application/instruments/meter_log.cpp; src:src/data/recorders.cpp; src:include/openosc/data/csv.hpp; src:src/application/instruments/meter_keys.cpp; src:src/measurement/dmm/serial_output.cpp; src:include/openosc/board/zt703s.hpp; zoyi:measurement (ZT-703S manual, PDF p32); docs/DMM_SESSION_LOGGING.md !#}
-**Logging** writes the multimeter's readings to a file on the instrument's storage, so you can analyse them later on a
-computer. **CSV logging** writes every reading the meter sends. The **session log** records a timed run. Both write
-plain text that a spreadsheet can open.
+{#! sources: docs/DMM_SESSION_LOGGING.md; src:src/application/instruments/meter_log.cpp; src:src/data/recorders.cpp; src:include/openosc/data/csv.hpp; src:src/measurement/dmm/serial_output.cpp; src:include/openosc/board/zt703s.hpp; src:src/application/remote/menus.cpp; zoyi:measurement (ZT-703S manual, PDF p32) !#}
+{#! open: The remote commands that start and stop the per-packet CSV file are from the firmware's documentation. We have not sent them to an instrument, and we have not checked how large that file can grow. !#}
+**Logging** writes the multimeter's readings to files on the instrument's storage, so you can study them later on a
+computer. There are two kinds of file. The **session log** is started on the instrument, from the menu, and records a
+timed run as one **SES** file. The **per-packet CSV file** records every reading the meter sends, one line for each. A
+computer starts it over the remote commands; the instrument's menu does not start it. To open and delete the files, see
+{{ ref("dmm-tools/saved-logs", "Read and delete saved readings") }}.
 
 **You need:** the {{ board.label }}, the test leads, and the thing to record, such as a battery with a load on it. To
 copy the files off later, see {{ ref("files", "Screenshots and saved data") }}.
 
-### CSV logging: every reading
+### The session log: a timed run
 
-Press {{ key("MENU") }} briefly to open the Measurement panel, and go down to {{ menu("Measurement", "CSV logging") }}, on the fourth
-page (More ↓ at the foot of a page means more rows below). Press {{ key("MENU") }} briefly or {{ key("→") }} to turn it on. While it runs, the status word at the top of the screen ends with **REC**, for example
-{{ says("LIVE") }} followed by REC.
+1. Press {{ key("MENU") }} briefly to open the Measurement list. On its first page, {{ key("F1") }} (Log) opens the
+   Logging page at once.
+2. Go to {{ menu("Measurement", "Logging", "Session log") }}, the {{ row_number("panel/meter/measurement/meter-session-log") }} row of the Logging page.
 
-The meter writes one line for each reading, about three a second. The first line names the columns:
+{{ shot("dmm-logging-1", "The LOGGING page: Session log, Saved sessions and DMM CSV logs. The per-packet file is not started from this page.") }}
+
+The session records in the background while the multimeter screen shows, and writes one **SES** file to the
+`/openosc/LOGS` folder. Its rows are:
+
+- **Start session** starts the run on the current reading; **Stop session** ends it. The reading must be of a known
+  function, so start the session once the meter shows a value, or {{ says("OL") }}.
+- **Mode** chooses {{ choices("panel/meter/session-log/mode") }}. Interval mode writes one row for each period of fixed
+  length; event mode writes a row only when the reading moves beyond a band.
+- **Interval** (interval mode only) sets how long each row covers: {{ choices("panel/meter/session-log/log-interval-row") }}.
+  Each row gives the count of valid readings in it, and their first, last, minimum, maximum and average values.
+- **Duration** sets when the session stops by itself: {{ choices("panel/meter/session-log/log-duration") }}.
+- **Event band** (event mode only) sets how far a reading may move before a new row starts, as a percentage of the
+  reading: {{ choices("panel/meter/session-log/log-event-band") }}. A row is written each time the reading leaves its band.
+- **Estimate** shows how many rows the plan will write, and whether the file will fit.
+- **Saved sessions** opens the list of sessions, described in {{ ref("dmm-tools/saved-logs", "Read and delete saved readings") }}.
+
+A running session keeps the settings it started with, so a change applies to the next session. While a session runs, the
+instrument does not switch itself off for being idle.
+
+A session ends, and its file is completed, when you select **Stop session**; when you tap {{ key("REL") }}/POWER on the
+multimeter screen while {{ says("REC") }} shows; when its duration is reached; when you switch to another instrument with
+{{ key("MODE") }}; when the instrument is switched off or restarted; when the file reaches its size limit of 4 MiB; or when
+the storage reports an error. If the power fails first, the file stays unfinished and is kept.
+
+### The per-packet CSV file
+
+A computer starts this file with the remote command `SYST:DMM:CONT LOGGING,1` and stops it with
+`SYST:DMM:CONT LOGGING,0`. It writes one file, `DMMnnnnn.CSV`, to the same folder, and it can run alongside a session.
+Tapping {{ key("REL") }}/POWER while {{ says("REC") }} shows stops both files and saves them.
+
+The first line of the file names the columns, and each following line is one reading, about three a second:
 
 ```{.wide}
-timestamp_us,sequence,status,quantity,value_si,unit,display,packet_hold,user_hold,peer_relative
+timestamp_us,sequence,status,quantity,value_si,unit,display,packet_hold,user_hold,peer_relative,loop_percent,loop_value,loop_unit,loop_state
 ```
 
-The file is named **DMM** with a number, and it is kept in the **LOGS** folder, `/openosc/LOGS`. A log stops when you turn
-the row off, or when the file reaches its size limit of 1 MiB. Each time you turn it on, it starts a new file.
+The last four are filled only while the 4-20 mA mode shows: {{ ref("dmm-functions/current-loop", "A 4-20 mA current loop") }} explains them.
 
 {% if board.id == "zt703s" %}
 ### Send readings to a computer
 
-The ZT-703S can send each reading out of its serial port to a program on a computer. Nothing is written on the instrument.
+The ZT-703S can also send each reading out of its serial port to a program on a computer. Nothing is written on the
+instrument.
 
-1. Press {{ key("MENU") }} briefly to open the Measurement panel.
-2. Go down to {{ menu("Measurement", "Serial 115200") }}, the {{ row_number("panel/meter/measurement/meter-serial") }} row, after {{ says(row_after("panel/meter/measurement/meter-serial")) }}, and press {{ key("MENU") }} briefly to switch it on.
-3. Connect the signal generator output port to the computer, and set the program to 115200 baud. The manufacturer does not
-   describe the wiring, so this manual does not name a cable or an adapter.
+1. Press {{ key("MENU") }} briefly to open the Measurement list, and go to {{ menu("Measurement", "Logging") }}.
+2. Go to {{ menu("Measurement", "Logging", "Serial 115200") }}, the last row of the Logging page, the
+   {{ row_number("panel/meter/measurement/meter-serial") }} row, and press {{ key("MENU") }} briefly to switch it on.
+3. Connect the signal generator output port to the computer, and set the program to 115200 baud. The manufacturer does
+   not describe the wiring, so this manual does not name a cable or an adapter.
 
-The port is the one the signal generator uses, so the row refuses to start while the generator output is on. The screen says
-{{ says("Serial output busy; turn GEN off") }}. Turn the generator output off, then switch the row on again. The port only
-sends. The instrument sends the reading each
-time a new one arrives, and no more often than about three times a second.
+The port is the one the signal generator uses, so the row refuses to start while the generator output is on. The screen
+says {{ says("Serial output busy; turn GEN off") }}. Turn the generator output off, then switch the row on again. The port
+only sends: the instrument sends each reading as it arrives, and no more often than about three times a second.
 
 ::: {.callout .safety}
 The manufacturer's manual says (page 28):
@@ -43,72 +77,25 @@ The manufacturer's manual says (page 28):
 measure circuit waveforms synchronously when connecting the upper computer to the serial port, as there is a risk of damaging
 the equipment."
 
-In that sentence, "upper computer" means the computer.
-
-Do not apply any external voltage to the signal generator output port.
-
-Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} for what a computer's ground does to the
+In that sentence, "upper computer" means the computer. Do not apply any external voltage to the signal generator output
+port. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} for what a computer's ground does to the
 measurement inputs.
 :::
 {% endif %}
 
-### The session log: a timed run
-
-The session log is the **Session log** row of the Measurement list. To reach it, press {{ key("MENU") }} briefly to open the list,
-and go down past {{ says(row_after("panel/meter/measurement/meter-session-log")) }}: Session log is the row after it, the {{ row_number("panel/meter/measurement/meter-session-log") }} row of the list (More ↓ at the foot of a page means more
-rows below). A long press of {{ key("MENU") }} opens Settings instead. It records in the background
-while the multimeter screen shows, and writes one **SES** file to the same folder. Its settings are:
-
-- **Start session** starts the run on the current reading; **Stop session** ends it. The reading must be a known function,
-  so start the session once the meter shows a value, or OL.
-- **Mode** chooses **Interval** or **Event**.
-- **Interval** (interval mode only) sets how long each row covers: 1, 2, 5, 10 or 30 seconds, or 1, 2, 5 or 10 minutes.
-  Each row gives its count of valid readings, and their first, last, minimum, maximum and average values.
-- **Event band** (event mode only) sets how far a reading may move before a new row starts: a percentage from 0.1 to 50.
-  A row is written each time the reading leaves its band.
-- **Duration** sets when the session stops by itself: from 1 minute to 7 days.
-- **Estimate** shows how many rows the plan will write, and how large the file will be.
-
-The defaults are Interval, one second, one hour and 5.0 %. A running session keeps the settings it started with, so a change
-applies to the next session.
-
-A session ends when you stop it, when its duration is reached, when you switch with {{ key("MODE") }}, when the instrument is
-switched off, when the file is full, or on a storage error. An unfinished session is kept and marked as unfinished.
-
-### Reading the session file
-
-A session file starts with a few lines beginning with `#`, which give the mode, the function and the board. Its times run
-from the start of the session, because the instrument has no clock that survives a power cycle. The table follows, with
-the header below.
-
-```{.wide}
-index,start_s,end_s,status,trigger,readings,first,last,min,max,avg,overloads
-```
-
-In interval mode the **trigger** column is empty. Times are seconds from the start of the session, with up to six decimals.
-
-A row's status says what the meter received: `ok`, `overload`, `no_reading`, `held`, `other_function` or `no_data`
-(no packets). Only `ok` rows have values.
-
-To get real times, write down when you start the session, then add the seconds to it in the spreadsheet.
-
-### Viewing a session on the instrument
-
-Open {{ menu("Measurement", "Session log", "Saved sessions") }}, under the {{ row_number("panel/meter/measurement/meter-session-log") }} row of the list, to list the sessions. An unfinished session can still be
-opened. An opened session shows a trend: {{ key("←") }} and {{ key("→") }} move the cursor, {{ key("↑") }} and
-{{ key("↓") }} zoom about it, and {{ key("F1") }} and {{ key("F2") }} also zoom. {{ key("F4") }} goes back to the list, and
-{{ key("F3") }} deletes a session after asking.
-
 ### What can go wrong
 
-- **The log does not start.** The screen says {{ says("Cannot start CSV logging") }} when the file cannot be created.
-  Check the storage, then try again. A session needs a reading first: if the screen says
-  {{ says("Session needs a DMM reading first") }}, wait for a value on the screen and start it again.
-- **The session ends with storage full.** The session file reached its size limit of 4 MiB. Use a shorter duration, or a longer interval.
-- **The times look wrong in the spreadsheet.** The instrument has no clock. Add the start time yourself, as described above.
+- **The session does not start.** If the screen says {{ says("Session needs a DMM reading first") }}, wait for a value on
+  the screen, then start it again.
+- **The file cannot be created.** The screen says {{ says("Cannot start CSV logging") }}. Check the storage, then try again.
+- **The session ends with the storage full.** Its file reached the 4 MiB limit. Use a shorter duration, or a longer interval.
+- **The times look wrong in the spreadsheet.** The instrument has no clock that survives a power cycle, so every time in
+  a session counts from its start. To get real times, write down when you started, and add the seconds to that time.
 
 ::: {.callout .try}
-Log a battery for one minute with CSV logging, stop it, then run a one-minute session with a one-second interval and look at its rows.
+Start a session on a battery at a one-second interval, let it run for one minute, stop it, then open it under
+{{ menu("Measurement", "Logging", "Saved sessions") }} and look at its rows.
 :::
 
-For the readings on the screen rather than in a file, see {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}.
+For the readings on the screen rather than in a file, see {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}. To
+watch a long measurement grow on the screen while it is saved, see {{ ref("recorder/what-for", "What the Recorder is for") }}.

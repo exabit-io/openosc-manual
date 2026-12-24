@@ -17,8 +17,8 @@ Use the dial when you are adjusting something and want to see which way it moves
 
 ### How to show the dial
 
-Press {{ key("→") }} until the dial appears, or choose **Analog** in {{ menu("Measurement", "Display") }}, the second row of the Measurement list. The Display
-row lists the views in the order Primary, Statistics (only when its setting is off), Trend and Analog.
+Press {{ key("→") }} until the dial appears, or choose **Analog** in the {{ menu("Measurement", "Display") }} row of the Measurement list,
+the {{ row_number("panel/meter/measurement/analyze-display") }} row. That row offers {{ choices("panel/meter/measurement/analyze-display") }}.
 
 {{ shot("dmm-analog", "The analog dial: a red needle on the scale of the range it is on. MIN, MAX and AVG sit between the dial and the large reading.") }}
 
@@ -42,20 +42,35 @@ For diode readings, the dial uses a scale from 0 to 3.3 V on both models, the sa
 
 ### Layout and colours
 
-The analog view has its own layout. Its rows and blocks can be arranged in {{ menu("Measurement", "Layout") }}, the {{ row_number("panel/meter/measurement/analyze-layout") }} row of the Measurement list, which is
-separate from the digital layout. The colours of the dial come from {{ menu("Measurement", "Appearance") }}, the {{ row_number("panel/meter/measurement/appearance") }} row.
+The analog view has its own layout, separate from the digital one. Its rows and blocks can be arranged in
+{{ menu("Measurement", "Appearance", "Layout") }}, the {{ row_number("panel/meter/measurement/analyze-layout") }} row of the Appearance
+page. The colours of the dial come from the Appearance page, which is the
+{{ row_number("panel/meter/measurement/appearance") }} row of the Measurement list.
 
-The **Base colors** row of the same panel offers {{ says("Dark") }}, {{ says("Amber") }} and {{ says("Paper") }}. Amber and
+{{ shot("dmm-appearance-1", "The APPEARANCE page, page 1 of 2: Base colors Dark, Base digits IBM, Customize with an arrow, and Reading digits size Large.") }}
+
+The **Base colors** row of the Appearance page offers {{ choices("panel/meter/measurement/meter-base-colors") }}. Amber and
 Paper colour the top status bar and the F1–F4 cards as well as the reading area. Dark follows the instrument's theme.
 
-The **Preset** row of Appearance has two choices:
+The **Customize** row opens its own list. Its **Preset** row offers {{ choices("panel/meter/appearance/preset") }}:
 
 - **Custom** is your own look.
 - **Hybrid** is a fixed look: a dark background, a white scale, an orange needle and amber digits. Choosing Hybrid keeps your
   Custom look, so choosing Custom brings it back. Changing the look while Hybrid is shown makes that look your new Custom one.
 
-**Reset element** and **Reset all** in the same panel return the colours to the base look. The meter shows a message
-when a reset is done.
+Customize changes one part at a time: **Element** chooses the part, such as the reading, the needle or the dial's ticks,
+and **Color** chooses its colour from {{ choices("panel/meter/appearance/color") }}. **Font** chooses the
+typeface, from {{ choices("panel/meter/appearance/font") }}. **Reset element** and **Reset all** return the colours to the
+base look. 
+{{ shot("dmm-appearance-2", "The APPEARANCE page, page 2 of 2: Layout with an arrow, Bar graph on and Bar scale unit on.") }}
+
+### Reading digits size
+
+Reading digits size chooses how the reading's unit, such as V or mV, sits beside its digits: {{ choices("panel/meter/measurement/reading-digits-size") }}.
+Normal keeps the unit on the same line as the digits. Large gives the digits the full width of the screen and
+puts the unit above them. The row is {{ menu("Measurement", "Appearance", "Reading digits size") }}, and on the first page of the
+Measurement list {{ key("F2") }} (Digits) opens its list at once.
+The analog dial shows its number and unit centred either way.
 
 ::: {.callout .jargon}
 **Peak** is the highest value in a run of values, and **null** is the point where a value is zero. Adjusting a part to a
@@ -66,7 +81,7 @@ peak or a null is a common way of tuning a circuit, and the needle shows which w
 
 - **The needle is at one end of the scale.** The value is beyond the range the scale shows. The scale follows the range, so
   check the range label, then the reading. An overload shows {{ says("OL") }}.
-- **The colours are hard to read.** Choose Hybrid, or reset the element to the base look, from the Appearance panel.
+- **The colours are hard to read.** Choose Hybrid, or reset the element to the base look, on the Customize page.
 
 ::: {.callout .try}
 Use a 10 kΩ trimmer (a small adjustable resistor with three pins). A trimmer of a very low value across a battery gets

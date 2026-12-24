@@ -10,8 +10,9 @@ something you did not expect to be high.
 
 ### Set the warning
 
-1. Press {{ key("MENU") }} briefly to open the Measurement panel. Go down to {{ menu("Measurement", "Voltage warning") }}, the
-   {{ row_number("panel/meter/measurement/voltage-warning-row") }} row, after {{ says(row_after("panel/meter/measurement/voltage-warning-row")) }} (More ↓ at the foot of a page means more rows below), and press {{ key("MENU") }} briefly. The panel
+1. Press {{ key("MENU") }} briefly to open the Measurement list. Go down to {{ menu("Measurement", "Alerts") }}, and press
+   {{ key("MENU") }} briefly to open the Alerts page. Its first row is {{ menu("Measurement", "Alerts", "Voltage warning") }}, the
+   {{ row_number("panel/meter/measurement/voltage-warning-row") }} row of that page. Press {{ key("MENU") }} briefly again. The panel
    {{ says("VOLTAGE WARNING") }} opens. A long press of {{ key("MENU") }} opens Settings instead.
 2. Choose a row, and set it:
    - {{ says("Enabled") }}: {{ says("On") }} or {{ says("Off") }}.
@@ -22,7 +23,7 @@ something you did not expect to be high.
 3. Left and right change a threshold in small steps, and up and down in larger ones. A threshold stays between
    {{ constant("voltage_warning.min_volts") }} V and {{ constant("voltage_warning.max_volts") }} V.
 
-{{ shot("dmm-voltage-warning-row", "The Measurement panel, page three: Voltage warning is selected, and it is set to On.") }}
+{{ shot("dmm-voltage-warning-row", "The Alerts page with Voltage warning selected and set to On.") }}
 
 {{ shot("dmm-voltage-warning", "The Voltage warning panel with its thresholds and the reading colour. The thresholds on this picture are the defaults.") }}
 

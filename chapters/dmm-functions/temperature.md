@@ -25,34 +25,34 @@ or the supplier's data.
 1. Switch the instrument on, and press {{ key("MODE") }} once if the screen shows a waveform grid.
 2. Plug the thermocouple into **COM** and the **V** jack. The probe's own label shows which wire is positive: that wire goes to
    the V side, and the other wire to COM.
-3. Press {{ key("MENU") }} briefly to open the Measurement panel. Go down to {{ menu("Measurement", "Thermocouple type") }}, the
-   {{ row_number("panel/meter/measurement/meter-thermocouple-type") }} row, after {{ says(row_after("panel/meter/measurement/meter-thermocouple-type")) }} (More ↓ at the foot of a page means more rows below); a long press of {{ key("MENU") }} opens Settings instead. Choose the type
-   that matches your probe.
-   The types are B, E, J, K, N, R, S and T. The default is K.
-4. Go down to {{ menu("Measurement", "Junction source") }}, the {{ row_number("panel/meter/measurement/meter-junction-source") }} row, and choose it. The default is **Manual**, with a manual junction of 25.0 °C.
+3. Press {{ key("MENU") }} briefly to open the Measurement list. Go down to {{ menu("Measurement", "Temperature") }}. This row
+   appears only while the F4 Temperature row is on (see {{ ref("dmm-tools/function-keys", "What F2 and F4 offer") }}). Press
+   {{ key("MENU") }} to open it. In {{ menu("Measurement", "Temperature", "Thermocouple type") }}, the first row of the
+   page, choose the type that matches your probe. The types are {{ choices("panel/meter/measurement/meter-thermocouple-type") }}.
+4. Go down to {{ menu("Measurement", "Temperature", "Junction source") }}, the {{ row_number("panel/meter/measurement/meter-junction-source") }} row of the page, and choose it. The default is **Manual**, with a manual junction of 25.0 °C, which is set in the row below it.
    Set it to the temperature where the probe's wires meet the instrument's leads, between −50.0 °C and 100.0 °C. The
    other two choices, **MCU at startup** and **MCU live**, use the temperature inside the instrument's processor instead.
 5. Press {{ key("F4") }} to close the panel. Then press {{ key("F1") }} to return to the voltage group: the top left reads {{ says("DC") }}
    and the hint reads {{ says("COM+V") }}. Press {{ key("F4") }} until the thermometer symbol appears: the thermocouple is the third
-   press of {{ key("F4") }} in that group, as in {{ ref("dmm-functions/millivolts#third", "The third press") }}. The unit is set in {{ menu("Measurement", "Temp units") }}, the {{ row_number("panel/meter/measurement/meter-temperature-units") }} row:
-   °C or °F.
+   press of {{ key("F4") }} in that group, as in {{ ref("dmm-functions/millivolts#third", "The third press") }}, and it comes only
+   once the junction is set. The unit is set in {{ menu("Measurement", "Temperature", "Temp units") }}, the
+   {{ row_number("panel/meter/measurement/meter-temperature-units") }} row of the page: {{ choices("panel/meter/measurement/meter-temperature-units") }}.
 6. Touch the tip of the probe to the place you want to measure, and read the number. Then lift the tip away from it.
 
-These are the thermocouple rows of the Measurement panel. The first picture is page four, and the others are page five.
+The Temperature page has four rows. The pictures below were made with a resistance reading, so the line under its title
+reads Resistance. With a thermocouple reading, that line names the thermocouple function.
 
-{{ shot("dmm-tc-menu", "The Measurement panel, page four: Reset statistics, CSV logging off, Session log, and Thermocouple type B. More arrow at the foot.") }}
+{{ shot("dmm-tc-menu", "The Temperature page: Thermocouple type B, Junction source Manual, Manual junction -10.0 °C, and Temp units °C. The line under the title reads Resistance, because the picture was made with a resistance reading.") }}
 
-{{ shot("dmm-tc-manual", "Page five: Junction source is Manual, the Manual junction is -10.0 °C, and Temp units is °C. This picture shows -10.0 °C; a new instrument starts at 25.0 °C.") }}
+{{ shot("dmm-tc-manual", "The Temperature page with Manual junction selected. Its value here reads -10.0 °C, with the range B 0..100 beside it; a new instrument starts at 25.0 °C.") }}
 
 With Junction source set to **MCU live**, the same row shows the processor's temperature instead of a value you typed:
 
-{{ shot("dmm-tc-mcu", "Junction source set to MCU live: the row reads Live, with the processor's junction temperature, here -10.0 °C, and the range B 0..100.") }}
+{{ shot("dmm-tc-mcu", "Junction source set to Live: the row reads Live -10.0 °C, B 0..100, and the processor's junction temperature is the value used.") }}
 
-If the junction is outside the window of the type you chose, the panel shows a note at its foot:
+If the junction is outside the window of the type you chose, the page shows a note at its foot:
 
-{{ shot("dmm-tc-warning", "The note at the foot of the panel: Type B: junction 0..100 °C.") }}
-
-The line under the word MEASUREMENT names the function in use. These pictures were made with a resistance reading, so that line reads Resistance; with a temperature reading it names the thermocouple function.
+{{ shot("dmm-tc-warning", "The Temperature page with a note at its foot that reads Type B: junction 0..100 °C.") }}
 
 ### What the number is
 

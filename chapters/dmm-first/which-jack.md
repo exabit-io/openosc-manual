@@ -10,8 +10,9 @@ check them before you touch a circuit.
 
 The function keys are {{ key("F1") }} to {{ key("F4") }} under the screen. Each key has a group of functions, and each
 press moves on to the next function in its group. Press the key until the function you want shows; do not count presses,
-because the count depends on the function you were using before. With {{ says("DMM: remember function") }} on, a group key
-returns to the function you last used in that group, so the same rule holds. On a current function, {{ key("F4") }} selects
+because the count depends on the function you were using before. With Remember function on, a group key
+returns to the function you last used in that group, so the same rule holds. The rows that change these keys are in
+{{ ref("dmm-tools/function-keys", "What F2 and F4 offer") }}. On a current function, {{ key("F4") }} selects
 milliamps rather than millivolts, so press {{ key("F1") }} first to get back to a voltage group.
 
 | What you measure | Press until it shows | Red lead in | Hint at the top of the screen |
@@ -24,7 +25,7 @@ milliamps rather than millivolts, so press {{ key("F1") }} first to get back to 
 | Capacitance | {{ key("F2") }} until the capacitor symbol shows | V | {{ says("COM+V") }} |
 | DC millivolts | {{ key("F4") }} until the unit reads mV and {{ says("DC") }} shows | V | {{ says("COM+V") }} |
 | AC millivolts | {{ key("F4") }} until the unit reads mV and {{ says("AC") }} shows | V | {{ says("COM+V") }} |
-| Temperature (thermocouple) | {{ key("F4") }} past AC millivolts, once the junction is set | V | {{ says("COM+V") }} |
+| Temperature (thermocouple) | {{ key("F4") }} past AC millivolts, with F4 Temperature on and the junction set | V | {{ says("COM+V") }} |
 | DC current | {{ key("F3") }} until {{ says("DC") }} shows | 10A | {{ says("COM+10A") }} |
 | AC current | {{ key("F3") }} until {{ says("AC") }} shows | 10A | {{ says("COM+10A") }} |
 | DC milliamps | {{ key("F3") }}, then {{ key("F4") }} until {{ says("DC") }} shows with the unit mA | mA | {{ says("COM+mA") }} |
@@ -43,7 +44,7 @@ On the ZT-703S, {{ key("F1") }} goes DC then AC only, as the manufacturer's manu
 anti-interference position on this model.
 {% endif %}
 
-{{ key("F4") }} reaches temperature only after AC millivolts, and only when the junction is set. Without the junction, the next press of {{ key("F4") }} from AC millivolts goes back to DC millivolts.
+{{ key("F4") }} reaches temperature only after AC millivolts, and only when F4 Temperature is on and the junction is set. Without the junction, the next press of {{ key("F4") }} from AC millivolts goes back to DC millivolts. With F4 4-20 mA on, one more press of {{ key("F4") }} after mA AC gives the 4-20 mA loop, described in {{ ref("dmm-functions/current-loop", "A 4-20 mA current loop") }}.
 {{ ref("dmm-functions/temperature", "Temperature") }} explains the probe and the junction setting.
 
 {{ shot("dmm-vdc", "Voltage: the hint at the top reads COM+V, so the red lead goes in the V jack.") }}

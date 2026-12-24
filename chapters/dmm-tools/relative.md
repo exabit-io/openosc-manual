@@ -39,6 +39,9 @@ The reference's own value is shown on the screen as well, so you can see what th
 records a run of readings on the instrument, keeps the live readings without the offset from {{ key("REL") }}, as
 {{ ref("dmm-tools/logging", "Logging to a file") }} explains.
 
+While {{ says("REC") }} shows on the screen, a tap of {{ key("REL") }}/POWER does not change the reference. It stops the
+recordings and saves their files instead, so the reference stays as it was. Outside a recording, the tap toggles REL as above.
+
 Setting a reference restarts the statistics, so the MIN, MAX and AVG values begin again from the new reference. The
 statistics are described in {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}.
 

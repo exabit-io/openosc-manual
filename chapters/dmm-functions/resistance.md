@@ -58,6 +58,8 @@ The status word at the top then ends with {{ says("REL") }}.
 
 If there is no valid reading to take as the reference, the meter refuses and says so.
 
+**Wake on measurement.** When the display has dimmed or switched off, the Wake on measurement setting wakes it as soon as the probes make contact in this function, if that setting is on. A brief overload flicker in the same range does not wake it. The setting is {{ menu("Settings", "Device", "Power", "Wake on measurement") }}.
+
 ### What can go wrong
 
 - **A reading that is too low.** Something else is connected to the part, or the part is not out of its circuit. See

@@ -70,8 +70,8 @@ Do not rely on the beep alone for a diode: read the number too.
 {% if board.id == "zt703s" %}
 ### Diode tones
 
-The Measurement panel has one more diode option on this model: {{ menu("Measurement", "Diode tones") }}. Press {{ key("MENU") }} briefly
-to open the panel; it is the {{ row_number("panel/meter/measurement/meter-diode-tones") }} row, after {{ says(row_after("panel/meter/measurement/meter-diode-tones")) }} (More ↓ at the foot of a page means more rows below). When it is on, a connected Wireless Module plays a sound for each diode reading through its buzzer. The module has to be wired to the buzzer first, by a fifth wire through a small circuit that the project describes: a change to the instrument's own circuit. {{ ref("mods/wireless-wires", "The four connections, and what you need") }} says what the project says of it. We have not opened a ZT-703S, and we give no step for it.
+The Measurement list has one more diode option on this model: {{ menu("Measurement", "Alerts", "Diode tones") }}. Press {{ key("MENU") }} briefly
+to open the Alerts page, and go to the {{ row_number("panel/meter/measurement/meter-diode-tones") }} row of that page. If you turn the row on without the Wireless Module on, the screen says {{ says("Diode tones need the Wireless Module on") }}, and no tone sounds. When it is on, a connected Wireless Module plays a sound for each diode reading through its buzzer. The module has to be wired to the buzzer first, by a fifth wire through a small circuit that the project describes: a change to the instrument's own circuit. {{ ref("mods/wireless-wires", "The four connections, and what you need") }} says what the project says of it. We have not opened a ZT-703S, and we give no step for it.
 
 With a diode reading, the sounds are these. The bands are approximate.
 
@@ -80,6 +80,8 @@ With a diode reading, the sounds are these. The bands are approximate.
 - One beep for a reading from 450 mV to 900 mV, which suggests a silicon junction.
 - An overload (OL) gets the next sound ready. A reading above 900 mV plays nothing.
 {% endif %}
+
+**Wake on measurement.** When the display has dimmed or switched off, the Wake on measurement setting wakes it as soon as the probes make contact in this function, if that setting is on. A brief overload flicker in the same range does not wake it. The setting is {{ menu("Settings", "Device", "Power", "Wake on measurement") }}.
 
 ### What can go wrong
 

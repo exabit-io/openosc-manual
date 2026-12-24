@@ -14,11 +14,13 @@ needs: when MIN and MAX are in different units from the reading, each shows its 
 
 {{ shot("dmm-vdc", "The reading with its statistics row underneath: MIN, MAX and AVG, in the default view.") }}
 
-The row is controlled by the **Statistics** row, {{ menu("Measurement", "Statistics") }}, the {{ row_number("panel/meter/measurement/meter-statistics") }} row of the list. When that
-row is on, the values stay on the main screen. When it is off, the values are hidden there, and the Statistics view
+The row is controlled by the **Show statistics** switch, {{ menu("Measurement", "Statistics", "Show statistics") }}, the
+{{ row_number("panel/meter/measurement/meter-show-statistics") }} row of the Statistics page. When that switch is on, the values stay on the main screen. When it is off, the values are hidden there, and the Statistics view
 becomes available in its place, as described in the next section.
 
-{{ shot("dmm-statistics", "The Statistics view: the reading with MIN, MAX and AVG under it. It is shown on its own when the Statistics setting is off.") }}
+{{ shot("dmm-statistics-menu-1", "The STATISTICS page: Show statistics is on, and Reset statistics is the row below it.") }}
+
+{{ shot("dmm-statistics", "The reading on DC volts with MIN, MAX and AVG under it, on the main screen.") }}
 
 With the Statistics row and the bar graph both off, the reading grows to fill the free lines of the screen. That is the
 easiest view to read from across a bench.
@@ -41,7 +43,7 @@ The views loop: from the last one, a press of {{ key("→") }} returns to the fi
 
 The statistics run on from the moment the meter starts, until something starts them again. These things do:
 
-- the **Reset statistics** row, {{ menu("Measurement", "Reset statistics") }}, the {{ row_number("panel/meter/measurement/meter-reset-statistics") }} row;
+- the **Reset statistics** row, {{ menu("Measurement", "Statistics", "Reset statistics") }}, the {{ row_number("panel/meter/measurement/meter-reset-statistics") }} row of the Statistics page;
 - a change of function, such as from DC volts to AC volts, or from volts to ohms;
 - a change to the reference set with {{ key("REL") }}, as described in {{ ref("dmm-tools/relative", "Relative measurement") }}.
 
@@ -49,9 +51,17 @@ Reset the statistics before a test, so that the MIN and MAX belong only to the t
 
 ### The trend chart
 
-Press {{ key("→") }} until the trend chart appears, or choose it in the Display row of the Measurement panel. The chart
-draws the reading as a line over its time window. The window runs from ten seconds to one hour, and the default is one minute.
-Press {{ key("↑") }} to lengthen the window and {{ key("↓") }} to shorten it, while the trend is on the screen.
+Press {{ key("→") }} until the trend chart appears, or choose Trend in the {{ menu("Measurement", "Display") }} row of the
+Measurement list. That row offers {{ choices("panel/meter/measurement/analyze-display") }}.
+The chart draws the reading as a line over its time window. The window runs from 10 seconds to 24 hours, and the
+default is one minute. The windows are 10 seconds, 30 seconds, one, two, five, ten and thirty minutes, and one, three,
+six, twelve and 24 hours.
+Press {{ key("↑") }} to lengthen the window, and {{ key("↓") }} to shorten it, while the trend is on the screen. At
+the live end the chart stays at the live end; once you have scrolled back, it zooms about the middle of the window.
+
+The trend keeps the readings from before the window you are looking at. Press {{ key("←") }} to look back through them, and
+{{ key("→") }} to scroll forward again. A press of {{ key("→") }} at {{ says("Now") }} returns to the live reading, and a further
+press changes the view.
 
 {{ shot("dmm-trend", "The trend chart: the reading at the top, its highest and lowest values on the scale, and the time axis from one minute ago to now.") }}
 
@@ -102,7 +112,7 @@ overload is left out of the statistics, and it shows as a gap in the trend. A re
 
 - **MIN or MAX looks wrong.** The statistics include readings from before your test. Reset them, then repeat the test.
 - **The statistics row is missing.** The Statistics setting is off, and the Statistics view is the place to find it. Turn
-  the setting on in the Measurement panel to see the row on Primary again.
+  the Show statistics switch on, on the Statistics page of the Measurement list, to see the row on Primary again.
 - **The trend is empty.** The meter has no valid reading yet, or it has been held. Wait for a number, and release the hold.
 - **The trend line jumps.** An overload or an invalid reading broke the line. This is correct: the chart does not invent a
   value.
