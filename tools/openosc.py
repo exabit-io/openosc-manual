@@ -83,7 +83,11 @@ def wiki_repository():
 @cache
 def wiki():
     """A clone of the project's wiki, the main source of the manual's facts: OPENOSC_WIKI, or ./openosc-wiki.
-    Nothing is checked out at a fixed commit; callers read pages with `git show <commit>:<Page>.md`."""
+    Its files are the pages of the commit that openosc.lock pins. Some tools read a page as a file and cite it by
+    line (tools/blocks.py, tools/scpi.py, tools/wireless.py), and the wiki moves between a pin and a build: a
+    clone left on its newest commit would have them read pages the manual was not written against. Our own clone
+    is put on the pinned commit. A clone given by OPENOSC_WIKI is used as it is, like OPENOSC_ROOT, and the tools
+    stop if it is on another commit. To read a page of another commit: `git show <commit>:<Page>.md`."""
     given = os.environ.get("OPENOSC_WIKI")
     path = Path(given).resolve() if given else REPO / "openosc-wiki"
     if not (path / ".git").exists():
@@ -91,6 +95,13 @@ def wiki():
     for commit in {lock().get("wiki"), accepted().get("wiki") if ACCEPTED.exists() else None} - {None}:
         if git(path, "cat-file", "-e", f"{commit}^{{commit}}", check=False).returncode != 0:
             git(path, "fetch", "--quiet", "origin")
+    pinned = lock().get("wiki")
+    here = git(path, "rev-parse", "HEAD").stdout.strip()
+    if pinned and here != pinned:
+        if given:
+            raise SystemExit(f"openosc: OPENOSC_WIKI ({path}) is on {here[:10]}, and openosc.lock pins the wiki at "
+                             f"{pinned[:10]}: check that commit out there, or unset OPENOSC_WIKI")
+        git(path, "checkout", "--quiet", "--detach", pinned)
     return path
 
 
