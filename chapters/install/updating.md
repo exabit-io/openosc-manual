@@ -25,6 +25,11 @@ A new version of OpenOSC is installed through Recovery. You do not need to insta
 6. Carry on with steps 6 to 10 of {{ ref("install/firmware", "Step 2: install the firmware") }}: choose
    {{ says("UPDATE FIRMWARE") }}, pick your file and confirm.
 
+The first start after an update can take noticeably longer than you are used to: the instrument checks its whole drive, and on a
+drive that Recovery's {{ says("FORMAT EXTERNAL DISK") }} made it also saves copies of the most important files. Leave the power on
+until the screen you know is there. {{ ref("troubleshooting/read-only", "The drive is read-only, or files are gone") }} says what
+the copies are for.
+
 Your settings, themes and calibration files are on the storage, and an update keeps them. A new
 option starts at its default. A file the new version cannot read is renamed to `.bad` and replaced
 with defaults. An update does not change the drive's layout either: see

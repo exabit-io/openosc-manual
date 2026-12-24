@@ -6,6 +6,7 @@ when you have changed many settings and want a clean start.
 **What it changes.** Every value in the settings file goes back to its default. That covers the
 display, scope, generator, power and language settings, and the time zone of the
 {{ ref("settings/wireless-module", "Wireless Module") }}. The language returns to English, and the time zone to UTC.
+The instrument also forgets which waveform file of yours to load at the start; the file itself stays on the drive.
 
 **What it does not change.** The scope calibration corrections are kept in their own files, so this
 does not remove them. Your own theme file is not deleted either, but the screen goes back to the
