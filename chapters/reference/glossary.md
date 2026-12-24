@@ -6,6 +6,9 @@ Every term this manual explains in a box, in alphabetical order. Each term links
 :   A size code printed on a cylindrical cell. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }}
 {% endif %}
 
+4-20 mA loop
+:   A current loop in which a transmitter reports its reading as a current between 4 and 20 mA, where 4 mA is the bottom of its span and 20 mA the top; the meter shows that current as a percentage or a value in units you choose. {{ ref("dmm-functions/current-loop", "A 4-20 mA current loop") }}
+
 Absolute maximum
 :   The highest figure a maker gives for a part, beyond which the part may be damaged. It is not a range to work in. {{ ref("chips/inside", "What is inside a chip") }}
 
@@ -23,6 +26,7 @@ Access point
 :   A Wi-Fi network that a device makes itself, so that other devices join it directly. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
 
 {% endif %}
+
 Accuracy
 :   A figure written ±(0.5%+3) means the true value is within 0.5 % of the number you see, plus 3 steps of its last digit. {{ ref("reference/specifications", "Specifications") }}
 
@@ -31,6 +35,7 @@ acknowledge
 :   A reply that says a message was received. Without it, the sender cannot tell whether it arrived. {{ ref("inside/blocks-leads", "The leads of each block") }}
 
 {% endif %}
+
 Across
 :   Between two points, with the meter's leads on them. Across a part means across its two ends. {{ ref("electricity/series-parallel", "Series and parallel") }}
 
@@ -48,6 +53,7 @@ alternate function
 :   A second use of a processor pin, chosen by a setting. The same pin can carry a serial link, a timer or a converter's signal, instead of plain input or output. {{ ref("inside/leads", "The processor's leads") }}
 
 {% endif %}
+
 Amplifier
 :   A circuit whose output is a bigger copy of its input, with the extra power taken from its supply. {{ ref("switching/amplifier", "What gain is") }}
 
@@ -56,11 +62,11 @@ Amplitude
 :   The height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen is the module's nominal figure.{% if board.observed is defined and board.observed.generator_sine is defined %} A 1 kHz sine from one ZT-706S, set to {{ board.observed.generator_sine.setting }}, read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on a second ZT-706S, with only that instrument's probe as the load: what one instrument showed, not a specification.{% endif %} {{ ref("generator/level-module", "Output level") }}
 
 {% endif %}
+
 {% if board.inside is defined %}
 analog
 :   A lead setting: the lead is connected to an analog block of the processor, not to its digital input and output. {{ ref("inside/leads", "The processor's leads") }}
 {% endif %}
-
 
 Anode
 :   The lead of a diode at the end without the stripe. The name stays with the lead whichever way the diode is connected. Current flows through the diode from the anode to the cathode, when the anode is the more positive. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
@@ -79,8 +85,12 @@ backup domain
 :   The part of the processor that keeps running from a small backup supply when the main supply is off, so that it can keep a few values. {{ ref("inside/leads", "The processor's leads") }}
 
 {% endif %}
+
 Base
 :   The leg of a bipolar transistor that a small current goes into to control a larger one between the collector and the emitter. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
+Baseband
+:   The pulses alone, as a receiver module gives them. {{ ref("scope-decode/dcf77", "The DCF77 time signal") }}
 
 Battery
 :   Several cells joined to give more voltage or more current; a 9 V block is a battery. In everyday speech, a single cell too. {{ ref("parts/cell", "Cells and batteries") }}. Six AA or AAA cells in series are a battery in the same sense, and this manual's 9 V battery is either six such cells or a 9 V block: {{ ref("bench/supply", "Power for a circuit") }}.
@@ -99,6 +109,7 @@ boot select
 :   The setting that tells the processor where to start on power-up: from its own program memory, or from the bootloader. {{ ref("inside/leads", "The processor's leads") }}
 
 {% endif %}
+
 Bias
 :   The steady voltage at a transistor's input that holds it between fully on and fully off, so that a wave can swing both ways around it. {{ ref("switching/amplifier", "What gain is") }}
 
@@ -114,6 +125,9 @@ Bond wire
 Bootloader
 :   A small program that runs first when you switch something on, and decides what runs next. {{ ref("install/recovery", "Step 1: install Recovery") }}
 
+Break (SDI-12)
+:   A long pulse, at least 12 ms on SDI-12, that wakes the sensors. {{ ref("scope-decode/sdi-12", "SDI-12") }}
+
 {% if board.inside is defined %}
 Breaking capacity
 :   The largest current a fuse can interrupt at its rated voltage. Catalogues mark a high one H and a low one L. {{ ref("opening/fuse-choice", "Choose a fuse") }}
@@ -121,6 +135,14 @@ Breaking capacity
 
 Breakpoint
 :   A place in a program at which a debugger stops the processor, so that its state can be looked at. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
+
+Build (a program)
+:   To turn source code into the files a chip runs. {{ ref("mods/gd32", "Another processor: the GD32H737") }}
+
+{% if board.id == "zt703s" %}
+Burst
+:   A few cycles of a wave followed by a pause, repeated as a group. {{ ref("generator/sweep-burst", "Sweeps and bursts") }}
+{% endif %}
 
 Bus
 :   The wire, or set of wires, that carries the data. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
@@ -145,8 +167,14 @@ Capacity
 Carrier (infrared)
 :   The frequency at which a remote control switches its infrared light on and off. A receiver listens for one carrier and ignores the rest. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
 
+Carrier (radio)
+:   A steady high-frequency wave that a transmitter switches or weakens to send data. {{ ref("scope-decode/dcf77", "The DCF77 time signal") }}
+
 Cathode
 :   The lead of a diode at the end with the stripe. The name stays with the lead whichever way the diode is connected. {{ ref("dmm-functions/continuity-diode", "Continuity and diode test") }}
+
+CCC (common command code)
+:   Common command code, a command every I3C device understands. {{ ref("scope-decode/i3c", "I3C") }}
 
 {% if board.inside is defined %}
 Cell
@@ -180,11 +208,15 @@ chip select
 :   A lead that selects one chip on a shared bus. It is held low while that chip is to listen, and the other chips ignore the bus while it is high. {{ ref("inside/blocks-leads", "The leads of each block") }}
 
 {% endif %}
+
 CMSIS-DAP
 :   The standard language that many debugging probes speak to a computer. OpenOCD can speak it. {{ ref("mods/wireless-pins", "Job two: the programmer") }}
 
 Circuit drawing
 :   A drawing of how the parts of a circuit are joined, with a symbol for each part and a line for each wire; also called a schematic. It does not show where the parts sit. {{ ref("electricity/drawings", "How a circuit drawing is read") }}
+
+CJTAG
+:   Compact JTAG, the two-wire form of the JTAG test port, TCKC and TMSC. {{ ref("scope-decode/debug-ports", "SWD and cJTAG") }}
 
 Clipping
 :   The flattening of a wave's tops or bottoms where a circuit cannot follow it any further, such as an amplifier's output at its supply. {{ ref("switching/amplifier", "What gain is") }}
@@ -205,6 +237,7 @@ core clock
 :   The clock of the processor's main core. The other clocks are divided from it. {{ ref("inside/blocks-leads", "The leads of each block") }}
 
 {% endif %}
+
 Continuity
 :   A path of low resistance between two points, and the meter's test for one: it beeps when the resistance between its tips is below a threshold, so a beep means a path and silence means a break or a resistance too high to beep, and its ohms show the resistance. {{ ref("electricity/resistance", "Resistance and Ohm's law") }} {{ ref("dmm-functions/continuity-diode", "Continuity") }}
 
@@ -268,6 +301,14 @@ DAC code
 :   A step number for the digital-to-analog converter that makes the output. Code 0 is the lowest step and code 4095 the highest. {{ ref("generator/level-dac", "Output level") }}
 {% endif %}
 
+{% if board.id == "zt703s" %}
+DAC min and DAC max
+:   The lowest and the highest code of a Custom level, which set the range the output moves over. {{ ref("generator/level-dac", "Output level") }}
+{% endif %}
+
+Data recorder
+:   On SDI-12, the box that wakes the sensors and asks them. {{ ref("scope-decode/sdi-12", "SDI-12") }}
+
 Data sheet
 :   The maker's document for a part. It gives the ratings and figures, each with the conditions it holds under and its page. {{ ref("chips/datasheet", "How a data sheet is read") }}
 
@@ -286,14 +327,26 @@ DC coupling
 DC offset (DC component)
 :   The average voltage of a wave over one whole cycle, above or below 0 V: the steady part the wave rides on, and the part that AC coupling takes away. For a wave that has the same shape above and below its middle, such as a sine, it is halfway between the lowest and the highest point. For a pulse it is not. {{ ref("practice/pwm#average", "A voltage made from pulses") }}
 
+DCF77
+:   The German radio time signal on 77.5 kHz that European radio clocks set themselves by. {{ ref("scope-decode/dcf77", "The DCF77 time signal") }}
+
+Debug port
+:   A few pins through which a programmer loads, stops and reads a processor. {{ ref("scope-decode/debug-ports", "SWD and cJTAG") }}
+
 Decibel (dB)
 :   A way of writing a ratio of two voltages: twenty times the logarithm of the ratio. 0 dB means the two are the same size. {{ ref("switching/amplifier", "What gain is") }}
 
 Decompress
 :   Unpacking a compressed file so its original contents come back. {{ ref("files/captures", "Saving waveforms") }}
 
+Delay label (D)
+:   The time from the trigger, shown on the plot while the view is moved away from the trigger. {{ ref("scope-controls/zoom-pan", "Zoom and pan") }}
+
 Demodulator
 :   The part of an infrared receiver that takes the burst out of the carrier, so that the output follows the remote control's bursts. {{ ref("semiconductors/light-sensing", "Diodes that answer to light") }}
+
+Density
+:   How often each place on the grid was reached in recent records, drawn as shading on the trace (off by default). {{ ref("scope-controls/trace", "How the trace is drawn") }}
 
 Die
 :   The small square of silicon inside a chip's package, on which its parts are made. {{ ref("chips/inside", "What is inside a chip") }}
@@ -327,6 +380,16 @@ ESP32
 :   A family of processors with Wi-Fi and Bluetooth built in. The Wireless Module carries one of two of them. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
 
 {% endif %}
+
+Dynamic address
+:   An address the bus controller gives a device after power-up, instead of one fixed in the chip. {{ ref("scope-decode/i3c", "I3C") }}
+
+Envelope (of a carrier)
+:   The outline of a carrier's strength, the pulses with the carrier taken out. {{ ref("scope-decode/dcf77", "The DCF77 time signal") }}
+
+Envelope (trace style)
+:   A trace style that draws the highest and the lowest sample in each column of the grid as a band. {{ ref("scope-controls/trace", "How the trace is drawn") }}
+
 {% if board.inside is defined %}
 esptool
 :   The program that writes a firmware file into a module's flash memory, over its USB serial port. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
@@ -340,6 +403,7 @@ EXTI
 :   External interrupt: a lead set so that a change on it makes the processor stop what it is doing and run a short routine at once. {{ ref("inside/blocks-leads", "The leads of each block") }}
 
 {% endif %}
+
 Doping
 :   Adding a trace of another element to silicon, so that it carries current by electrons (n-type) or by holes (p-type). {{ ref("semiconductors/what", "What a semiconductor is") }}
 
@@ -372,6 +436,18 @@ Electron
 
 Emitter
 :   The leg of a bipolar transistor that the larger current leaves (for an NPN). {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
+Event band
+:   The percentage a reading may move from its reference before event mode writes a new row. {{ ref("dmm-tools/logging", "Logging to a file") }}
+
+Event mode (session log)
+:   A session mode in which a row is written only when the reading moves beyond the event band, and nothing while it stays inside. {{ ref("dmm-tools/logging", "Logging to a file") }}
+
+Eye diagram
+:   A picture of a digital line in which thousands of bits are laid over each other. An open space in the middle means that a receiver can tell high from low. {{ ref("scope-measure/eye", "The eye diagram") }}
+
+F2 priority
+:   A setting that makes a press of F2 from another group start on a chosen function of the resistance group, even when Remember function is on. {{ ref("dmm-tools/function-keys", "What F2 and F4 offer") }}
 
 Factory block
 :   The first 128 KiB of the processor's own memory. It holds the factory bootloader and this unit's calibration and settings. {{ ref("install/back-to-stock", "Going back to the factory firmware") }}
@@ -429,11 +505,17 @@ frame buffer
 :   A part of memory that holds one whole picture, which the display controller reads out line by line. {{ ref("inside/blocks-leads", "The leads of each block") }}
 
 {% endif %}
+
 Frequency
 :   How many complete waves happen in one second. It is one divided by the period. {{ ref("scope-first/what-it-shows", "What the grid means") }}
 
 Frequency divider
 :   A counter that gives one output edge for every so many input edges, so its output's frequency is the input's divided by that number. {{ ref("time/counting", "Counting and dividing") }}
+
+{% if board.id == "zt703s" %}
+Full scale
+:   The voltage that the ZT-703S DAC gives at code 4095, set by you from a measurement; the volts on the screen follow from it and are estimates until then. {{ ref("generator/level-dac", "Output level") }}
+{% endif %}
 
 Fuse
 :   A part that melts and opens the path when too much current flows. {{ ref("safety/current-jacks", "The current jacks") }}
@@ -455,6 +537,7 @@ GPIO
 :   General-purpose input and output: a chip pin that the program switches on or off, or reads. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
 
 {% endif %}
+
 Gain (transistor)
 :   The ratio of a bipolar transistor's collector current to its base current. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
 
@@ -470,8 +553,14 @@ Gzip
 Henry
 :   The unit of inductance, written H. A coil of one henry has one volt across it when the current through it changes at one ampere each second. {{ ref("parts/coil", "The coil") }}
 
+HEX file
+:   A file holding programs together with the addresses they go to. {{ ref("mods/gd32", "Another processor: the GD32H737") }}
+
 Hexadecimal
 :   A way of writing a byte with two characters, from 00 to FF. 41 in hex stands for the letter A in the common ASCII code. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
+
+Hold time
+:   How long the data stays steady after the clock edge that reads it. {{ ref("scope-measure/eye-settings", "Eye diagram: the clock, the window and the masks") }}
 
 {% if board.inside is defined %}
 HSE
@@ -481,11 +570,20 @@ HSE
 Hole
 :   A gap in silicon where an electron is missing. A neighbouring electron can step into it, so the hole moves the other way, as if it were a positive charge. {{ ref("semiconductors/what", "What a semiconductor is") }}
 
+Hot-Join
+:   A device announcing that it has just joined the bus. {{ ref("scope-decode/i3c", "I3C") }}
+
 Hysteresis
 :   Two switching levels instead of one, one for a rising input and one for a falling one, so that noise near the level does not make the output chatter. {{ ref("switching/comparator", "Switching levels, and hysteresis") }}{% if board.inside is defined %} The instrument's battery gauge has one: {{ ref("faults/power", "Power, start and charging") }}.{% endif +%}
 
+I3C
+:   The newer two-wire sensor bus (SDA, SCL), faster than I2C, with addresses handed out at start-up. {{ ref("scope-decode/i3c", "I3C") }}
+
 Impedance
 :   The opposition a part gives to a signal that changes, measured in ohms. A speaker's impedance is written in ohms. {{ ref("parts/sound", "Buzzers, speakers and microphones") }}
+
+In-band interrupt
+:   A device asking for attention over the data line. {{ ref("scope-decode/i3c", "I3C") }}
 
 Inductance
 :   How strongly a coil opposes a change in its current, measured in henries. {{ ref("parts/coil", "The coil") }}
@@ -505,6 +603,9 @@ Input
 Insulator
 :   A material that does not let current pass. It keeps the current on its way in a wire. {{ ref("parts/wire", "Wire, cable and connectors") }}
 
+Interval mode (session log)
+:   A session mode in which each row covers a fixed period, such as one second, and holds the count, first, last, minimum, maximum and average of the readings in it. {{ ref("dmm-tools/logging", "Logging to a file") }}
+
 Isolated
 :   Two things are isolated when no current can pass directly between them. This instrument's measurement side and its USB side are not. {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}
 
@@ -512,6 +613,9 @@ Isolated
 JEDEC ID
 :   The three bytes that a memory chip gives when asked: its maker's code, its kind and its size. {{ ref("mods/flash", "A larger storage chip") }}
 {% endif %}
+
+Jitter
+:   How far the edges of a signal come from the moment they should come. {{ ref("scope-measure/eye", "The eye diagram") }}
 
 {% if board.inside is defined %}
 latch pulse
@@ -563,6 +667,14 @@ Load
 Logarithmic
 :   A taper in which the resistance changes unevenly with the turn, as a volume control needs. {{ ref("parts/potentiometer", "The potentiometer") }}
 
+{% if board.id == "zt703s" %}
+Logarithmic sweep
+:   A sweep in which the frequency rises by the same ratio each moment, not by the same amount. {{ ref("generator/sweep-burst", "Sweeps and bursts") }}
+{% endif %}
+
+LQFP100
+:   A flat square chip package with 100 leads, 25 on each side. {{ ref("mods/gd32", "Another processor: the GD32H737") }}
+
 mAh
 :   Milliamp-hour: the charge a current of one milliamp carries in one hour. The unit of a cell's capacity. {{ ref("parts/cell", "Cells and batteries") }}
 
@@ -582,11 +694,15 @@ Marking
 :   The text printed on a part. This manual writes a marking as it is printed, and says what the part is beyond its marking only with its source. {{ ref("inside/parts", "What is on the board") }}
 {% endif %}
 
+Mask (eye diagram)
+:   A shape in the middle of an eye diagram that no trace should enter. {{ ref("scope-measure/eye-settings", "Eye diagram: the clock, the window and the masks") }}
+
 {% if board.inside is defined %}
 MiB
 :   A mebibyte: $1024 \times 1024$ bytes. Memory sizes are given in MiB. {{ ref("mods/flash", "A larger storage chip") }}
 
 {% endif %}
+
 Micro
 :   The prefix µ, a millionth: 1 µF is a millionth of a farad. {{ ref("electricity/numbers", "Numbers, units and how exact a reading is") }}
 
@@ -607,6 +723,9 @@ MOSFET
 
 MS/s
 :   Millions of samples per second. {{ ref("scope-controls/performance", "Performance profiles") }}
+
+NAMUR NE43
+:   A set of current limits for fault indication in a 4-20 mA loop; with NAMUR on, the meter shows FAULT LO and FAULT HI outside its normal band. {{ ref("dmm-functions/current-loop", "A 4-20 mA current loop") }}
 
 {% if board.inside is defined %}
 
@@ -675,6 +794,9 @@ Open
 Open-drain
 :   An output that can only pull its pin down to ground. A pull-up resistor raises the pin when the output lets go. {{ ref("chips/inputs-outputs", "Inputs and outputs of a chip") }}
 
+OpenOSC Panel
+:   A page, served by the Wireless Module, that controls the instrument. {{ ref("mods/wireless-first", "The module's first start, on its own") }}
+
 Oscillator
 :   A circuit that keeps itself ringing at a frequency. A chip's clock is one, and a crystal often sets its frequency. {{ ref("parts/crystal", "The crystal") }}
 
@@ -717,6 +839,9 @@ Peak
 Peak to peak (Vpp)
 :   The height of a wave: the distance from its lowest point to its highest. {{ ref("scope-first/what-it-shows", "What the grid means") }}
 
+PEC (packet error code)
+:   Packet error code, one extra byte at the end of an SMBus message, a CRC-8 worked out from the bytes before it. {{ ref("scope-decode/smbus", "SMBus") }}
+
 Period
 :   The time one complete wave takes. {{ ref("scope-first/what-it-shows", "What the grid means") }}
 
@@ -725,8 +850,18 @@ peripheral
 :   A block of the processor that does one job of its own, such as a timer or a serial block, with leads of its own. {{ ref("inside/blocks", "How the parts work together") }}
 
 {% endif %}
+
+Per-packet CSV file
+:   A file in which the meter writes one line for every reading it sends, started by a computer over the remote commands; its name is DMM with a number. {{ ref("dmm-tools/logging", "Logging to a file") }}
+
 Phase
 :   How far the output is shifted from the input in time, given in degrees of one cycle. The output can lag, coming later, or lead, coming earlier. {{ ref("scope-bode/what-for", "What a Bode plot tells you") }}
+
+Phosphor
+:   A Density mode that brightens the trace where more samples landed in the same acquisition, as a phosphor screen glows where the beam lands most. {{ ref("scope-controls/trace", "How the trace is drawn") }}
+
+Pillow
+:   A free add-on for Python that reads and writes pictures. {{ ref("files/startup-picture", "A startup picture of your own") }}
 
 {% if board.inside is defined %}
 Pin
@@ -738,6 +873,7 @@ Plated hole
 :   A hole in a board whose wall is coated with metal, so that copper on one side connects to copper on the other. {{ ref("mods/wireless-holes", "Where they are") }}
 
 {% endif %}
+
 Polarity
 :   The direction of a difference: which of two points is the higher. Reverse the leads of a voltage reading and the size stays the same while the sign changes. {{ ref("electricity/voltage", "Voltage: a difference between two points") }}
 
@@ -759,11 +895,17 @@ Piezo
 Pitch
 :   The distance from one lead of a package to the next. {{ ref("chips/packages", "Packages") }}
 
+PlatformIO
+:   The program that builds the firmware from its source code. {{ ref("mods/gd32", "Another processor: the GD32H737") }}
+
 PNG
 :   A picture format that keeps every pixel exactly, so a screenshot is never blurred by saving. {{ ref("files/screenshots", "Screenshots") }}
 
 PNP
 :   A bipolar transistor whose emitter is its most positive leg, and whose base current leaves the base. The mirror kind is NPN. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}
+
+Points (trace style)
+:   A trace style that draws one dot for each sample, with gaps between them at fast time per division or high zoom. {{ ref("scope-controls/trace", "How the trace is drawn") }}
 
 Polarised
 :   Having a plus side and a minus side that matter: a polarised part works only one way round. {{ ref("parts/capacitor", "The capacitor") }}
@@ -833,6 +975,9 @@ Push-pull
 PWM
 :   Pulse-width modulation: a train of pulses whose on-time is set by a number. Filtered, it gives a steady voltage. Here the offsets and the backlight are set this way. {{ ref("settings/device/scope-calibration/hardware-zero-pwm", "Hardware zero (PWM)") }}
 
+Python
+:   A free programming language; the reader only runs a program already written in it. {{ ref("files/startup-picture", "A startup picture of your own") }}
+
 Quartz
 :   A mineral that is piezoelectric: it bends when a voltage is applied, and makes a voltage when it is bent. A slice of it rings at a frequency set by its size. {{ ref("parts/crystal", "The crystal") }}
 
@@ -847,11 +992,17 @@ Readout protection
 Rail
 :   A point held at one voltage, with every part that needs that voltage joined to it; on a breadboard, one of the long rows along the edge. {{ ref("power/rails", "A supply rail") }}
 
+Read-only drive
+:   A drive that can still be read but takes no new writing. {{ ref("troubleshooting/read-only", "The drive is read-only, or files are gone") }}
+
 Recommended operating range
 :   The supply and the other figures within which a maker states that a part works as its data sheet describes. {{ ref("chips/inside", "What is inside a chip") }}
 
 Record
 :   One capture: the block of samples the instrument took in one go. The picture on the screen is a record drawn as a wave. {{ ref("scope-first/run-stop", "Freeze and look") }}
+
+Recorder
+:   A full-screen plot of one measurement over time, which can also be written to a file on the instrument. {{ ref("recorder/what-for", "What the Recorder is for") }}
 
 regulation voltage
 :   The voltage that a charger or a regulator holds its output at. {{ ref("mods/charger", "A charger that stops at 4.2 V") }}
@@ -861,6 +1012,7 @@ regulator
 :   A circuit that holds an output voltage at a set level while the input or the load changes. {{ ref("mods/wireless-supply", "Check the reading a second way") }}
 
 {% endif %}
+
 Rectifier
 :   A diode made to pass current one way, for turning alternating current into direct current. {{ ref("semiconductors/diode-kinds", "Kinds of diode") }}
 
@@ -872,6 +1024,9 @@ REL
 
 Relay
 :   A switch worked by an electromagnet: a small current in a coil opens or closes separate contacts. {{ ref("parts/relay", "The relay") }}
+
+Remember function
+:   The multimeter setting that makes each of the F1 to F4 groups return to the function you last used in it, until the instrument is switched off. {{ ref("settings/keys-and-tips/dmm-function-keys", "DMM function keys") }}
 
 Repetition frequency
 :   The sample rate of the generator divided by the number of points: the shape repeats that many times a second. {{ ref("generator/awg", "Your own waveforms") }}
@@ -886,6 +1041,7 @@ RGB565
 :   A way of storing one pixel's colour in 16 bits: five for red, six for green and five for blue. {{ ref("inside/blocks-leads", "The leads of each block") }}
 
 {% endif %}
+
 Resistance
 :   How hard a path makes it for current to flow, measured in ohms. {{ ref("electricity/resistance", "Resistance and Ohm's law") }}
 
@@ -901,6 +1057,9 @@ Rise time
 RMS
 :   Root mean square. For a steady DC voltage it is the size of the voltage, without its sign. For an AC voltage it is the steady voltage that heats the same resistor just as much. {{ ref("dmm-functions/ac-voltage", "AC voltage") }}
 
+Root directory
+:   The list at the top of the drive, from which every folder is found. {{ ref("troubleshooting/read-only", "The drive is read-only, or files are gone") }}
+
 Sample
 :   One point of the shape. {{ ref("generator/awg", "Your own waveforms") }}
 
@@ -909,6 +1068,7 @@ sample clock
 :   The clock that sets when each sample of the input is taken. {{ ref("inside/blocks-leads", "The leads of each block") }}
 
 {% endif %}
+
 Sample rate
 :   How many voltage readings the instrument takes each second. {{ ref("scope-controls/horizontal", "Time per division") }}
 
@@ -924,10 +1084,14 @@ Schottky diode
 SCPI
 :   The command language that a computer uses to send commands to the instrument over USB. {{ ref("computer/remote", "Remote control") }}
 
+SDI-12
+:   A slow one-wire bus for field sensors, 1200 baud, idling low. {{ ref("scope-decode/sdi-12", "SDI-12") }}
+
 {% if board.inside is defined %}
 Sector
 :   The smallest part of a flash chip that can be erased at once. The chip in the instrument erases 4 KiB at a time. {{ ref("mods/flash", "A larger storage chip") }}
 {% endif %}
+
 {% if board.inside is defined %}
 
 {% if board.inside is defined %}
@@ -939,17 +1103,28 @@ Serial port
 :   The name a computer gives to a USB link that sends data one bit after another. On Linux a name such as /dev/ttyACM0, on Windows COM3. {{ ref("mods/wireless-load", "Load the module before it is wired") }}
 
 {% endif %}
+
 Semiconductor
 :   A material that carries less current than a conductor and more than an insulator, and whose current can be controlled. Silicon is the one in diodes, transistors and chips. {{ ref("semiconductors/what", "What a semiconductor is") }}
 
 Series
 :   Measuring in series means the meter sits in the path of the current, like a link added to a chain. {{ ref("safety/current-jacks", "The current jacks") }}
 
+SES file
+:   The file a session log writes on the instrument, kept in the LOGS folder; an unfinished session has no end line. {{ ref("dmm-tools/saved-logs", "Read and delete saved readings") }}
+
+Session log
+:   A timed run that the meter records on the instrument itself, into one SES file, from a start to a stop, a duration or a mode change. {{ ref("dmm-tools/logging", "Logging to a file") }}
+
+Setup time
+:   How long the data was steady before the clock edge that reads it. {{ ref("scope-measure/eye-settings", "Eye diagram: the clock, the window and the masks") }}
+
 {% if board.inside is defined %}
 SFDP
 :   Serial Flash Discoverable Parameters: a table inside a flash chip that gives the chip's own size and commands. {{ ref("mods/flash", "A larger storage chip") }}
 
 {% endif %}
+
 SHA-256
 :   A checksum like CRC32: a short number computed from a file, so that a copy which differs from the original shows up. {{ ref("troubleshooting/recovery-screens", "Recovery") }}
 
@@ -963,11 +1138,18 @@ shift clock
 :   The clock line of a serial bus. It sets the moment at which each bit is moved. {{ ref("inside/leads", "The processor's leads") }}
 
 {% endif %}
+
 Short
 :   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }} {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
 
+SMBus
+:   The bus of battery packs, chargers and power boards; I2C wiring with named messages, a time limit and an optional check byte. {{ ref("scope-decode/smbus", "SMBus") }}
+
 SOIC
 :   A surface-mounted package with two rows of leads. SOIC-8 has eight leads. {{ ref("chips/packages", "Packages") }}
+
+Solder wick
+:   Copper braid that soaks up solder. {{ ref("mods/gd32", "Another processor: the GD32H737") }}
 
 SOT-23
 :   A small surface-mounted package with three leads. {{ ref("chips/packages", "Packages") }}
@@ -1001,6 +1183,9 @@ Spudger
 :   A flat lever of plastic, for prising parts apart. Plastic does not conduct, so its tip cannot short what it touches, and it does not scratch. {{ ref("opening/before", "Before you open it") }}
 {% endif %}
 
+Span (of a transmitter)
+:   The range of readings a transmitter reports; the default span runs from 4 mA at 0 % to 20 mA at 100 %. {{ ref("dmm-functions/current-loop", "A 4-20 mA current loop") }}
+
 {% if board.id == "zt703s" %}
 Spur
 :   A small unwanted peak in a spectrum or a trace. {{ ref("settings/device/scope-calibration/interleave-gain-and-timing", "Interleave gain & timing") }}
@@ -1026,6 +1211,7 @@ Track
 :   A thin strip of copper on a board, which carries a signal or a current from one point to another. {{ ref("mods/wireless-holes", "Where they are") }}
 
 {% endif %}
+
 Step-down converter
 :   A switching converter whose output is lower than its input: the switch joins the supply to the coil, and a diode carries the coil's current on when the switch opens. {{ ref("power/switching", "The switching converter") }}
 
@@ -1040,6 +1226,14 @@ Suppressor diode
 
 Surface-mounted
 :   Soldered to the surface of a board, with no hole for its leads. {{ ref("chips/packages", "Packages") }}
+
+SWD
+:   Serial Wire Debug, Arm's two-wire debug port, SWCLK and SWDIO. {{ ref("scope-decode/debug-ports", "SWD and cJTAG") }}
+
+{% if board.id == "zt703s" %}
+Sweep
+:   A steady change of frequency from one value to another over a time you set. {{ ref("generator/sweep-burst", "Sweeps and bursts") }}
+{% endif %}
 
 Switch
 :   A part that opens and closes a path for current by hand. {{ ref("parts/switch", "Switches and push buttons") }}
@@ -1092,6 +1286,9 @@ Transformer
 Trend
 :   Direction over time. A trend chart is a picture of how a value has moved, so a slow drop or a sudden step shows at a glance. {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}
 
+Trend window
+:   The time span that the trend chart shows, from 10 seconds to 24 hours, with one minute as the default. {{ ref("dmm-tools/statistics", "Statistics and the trend chart") }}
+
 Triac
 :   A switch for alternating current in both directions, with a gate. {{ ref("semiconductors/older", "Older switching parts") }}
 
@@ -1131,6 +1328,9 @@ Unmarked
 :   A part with no marking that could be read. This manual describes it by its leads and where it sits, and names it only with a source. {{ ref("inside/parts", "What is on the board") }}
 {% endif %}
 
+Unit interval (UI)
+:   The length of one bit on a line. At 1 Mb/s it is 1 µs. {{ ref("scope-measure/eye", "The eye diagram") }}
+
 {% if board.inside is defined %}
 
 {% if board.inside is defined %}
@@ -1147,6 +1347,7 @@ USB OTG HS
 :   The processor's USB block, with On-The-Go and High Speed: it can work as a device or as a host, at high speed. {{ ref("inside/blocks-leads", "The leads of each block") }}
 
 {% endif %}
+
 Value code
 :   The digits and the letter or multiplier printed on a part to give its value, such as 202 for 2 kΩ on a chip resistor. {{ ref("parts/resistor-codes", "Reading a resistor's value") }}
 
@@ -1167,6 +1368,9 @@ Voltage divider
 
 Voltage drop
 :   The voltage across a part that a current passes through, counted in the direction of the current. {{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}
+
+Waterfall
+:   The FFT over time, one coloured row for each record, written from the top down until the plot is full. {{ ref("scope-measure/waterfall", "The FFT waterfall") }}
 
 Watt
 :   The unit of power, written W. One watt is one joule of energy each second. {{ ref("electricity/power", "Power in a resistor") }}

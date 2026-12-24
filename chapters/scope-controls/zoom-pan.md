@@ -1,4 +1,4 @@
-{#! sources: wiki:Oscilloscope; wiki:Controls; wiki:Settings-Menu; locales/en.json !#}
+{#! sources: wiki:Oscilloscope; wiki:Controls; wiki:Settings-Menu; locales/en.json; src:src/application/instruments/analyze_keys.cpp (Position & reset) !#}
 Zoom & Pan lets you look inside one picture that is already on the screen. You make the visible part of the
 record smaller, so the wave fills the grid with more detail, and you move that window along the record to see
 the part you want. The picture is not taken again: the instrument already has all of it.
@@ -54,6 +54,11 @@ While the view is away from the trigger, the plot shows the delay label {{ says(
 3. To reset the view, hold {{ key("F2") }}. What the hold does depends on the {{ says("F2 hold") }} setting, at
    {{ menu("Settings", "Keys & tips", "Scope shortcuts", "F2 hold") }}. The default, {{ says("Home view") }}, centres both
    channels and resets the zoom and the pan. {{ says("Reset zoom & pan") }} keeps where each channel's zero is.
+
+The page {{ menu("Analyze", "Position & reset") }} holds the same resets as rows, for when you would rather read a name than hold a
+key: {{ says("Reset pan") }}, {{ says("Center channels") }}, {{ says("Center trigger") }}, {{ says("Trigger 50%") }} and
+{{ says("Reset zoom & pan") }}. That last row does more than its name says: it centres both channels too, unless
+{{ says("F2 hold") }} is set to {{ says("Reset zoom & pan") }}.
 
 The words `ZOOM all` mean the whole record is visible. When you zoom out and the record is not long
 enough to fill the view, the picture shows the whole record.

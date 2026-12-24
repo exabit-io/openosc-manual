@@ -16,7 +16,7 @@ if you do not know which point that is, or that the circuit is separated from ma
 
 ### Tell whether the output is on
 
-The output has two signs:
+The output has three signs:
 
 - On the generator screen, the word at the top left reads {{ says("Off") }} or {{ says("On") }}. The word follows the
   display language you chose in {{ menu("Settings", "Language") }}. The Output card under the F4 key does too, and both
@@ -24,6 +24,9 @@ The output has two signs:
 - On the oscilloscope screen, a small orange sine symbol appears in the top bar while the generator output is on. It
   sits just left of the memory label. When the output is off, the symbol is not there. The symbol shows only your
   output. It does not show the 1 kHz reference, which can be on the terminal while the output is off.
+- On the grid of the oscilloscope, at the top right, a line such as **GEN Square 10kHz** gives the shape and the frequency
+  while the output is on. To keep that part of the grid free, set {{ menu("Analyze", "Display", "Generator details") }} to
+  {{ says("Off") }}. The symbol in the top bar stays.
 
 To turn the output on or off, open the generator screen, then press {{ key("F4") }}. {{ key("HOLD") }} does the same.
 

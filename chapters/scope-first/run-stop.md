@@ -37,6 +37,9 @@ While the picture is stopped, you can change the scale without losing it. If the
 {{ key("→") }} for time per division. The frozen record is drawn again at the new scale, with the same
 samples. Use this to look more closely at a part of a stopped wave.
 
+A record cannot be stretched past its own samples. When the frozen picture cannot follow the scale you chose, the title of the F1
+card reads **Next** and that scale. The instrument uses it from the moment you press {{ key("HOLD") }} to run again.
+
 A change of position made while the picture is stopped stays when you press {{ key("HOLD") }} to run again. That is true of the arrows on the {{ says("Position") }} card: up and down move a channel's zero, and left and right move the picture in time. Zoom & Pan is different: it looks around the stopped record, and RUN comes back to the view you had before it.
 
 ### Zoom in on a stopped picture

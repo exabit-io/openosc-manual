@@ -4,7 +4,7 @@
 The language of the menus and the messages. Which languages you can choose depends on the firmware file you
 installed. The standard firmware file holds English only. A localised firmware file holds English and one
 other language: {% for language in others %}{{ language.english }}{% if loop.revindex > 2 %}, {% elif loop.revindex == 2 %} or {% endif %}{% endfor %}.
-Each is written in its own language, such as {{ others[0].name }} or {{ others[-1].name }}. The list shows only the
+The list shows each one in its own language and in English, such as {{ others[0].name }} / {{ others[0].english }}, and only the
 languages in your file.
 
 **When to change it.** When your firmware file holds a language you read better than English. The screens
