@@ -1,5 +1,7 @@
 {#! sources: circuits/circuits.yml (transistor-switch, led); circuits/parts.yml (q-npn, led-red, r-10k, r-1k); tools/circuits.py (switch facts, draw_switch); course/examples.yml (ohm-loop-10k: the battery over R1); book citations are printed by book() from the manual's data, and the writer of this amendment opened neither book; this manual: practice/building, generator/waveforms, generator/level-dac, generator/level-module, scope-first/auto-setup, scope-first/probe, scope-trigger/edge, scope-controls/vertical, scope-controls/horizontal, scope-measure/readouts, scope-measure/cursors, dmm-functions/continuity-diode !#}
 {% set c = circuits["transistor-switch"].facts %}
+{% set drive = c.drive_dac if board.id == "zt703s" else c.drive %}
+{% set base_current = c.base_current_dac if board.id == "zt703s" else c.base_current %}
 {% set led = circuits["led"].facts %}
 {% set x = ex("ohm-loop-10k") %}
 {% set q = ex("ds-2n3904") %}
@@ -65,16 +67,17 @@ the left. Other transistors have a different order, so read the marking on yours
    {{ ref("generator/waveforms", "Waveform and frequency") }}, with {{ says("Duty") }} at 50 %, as in
    {{ ref("generator/waveforms", "Set the duty of a square wave") }}: the instrument keeps a duty you set for another circuit, and with another duty the edges you need may not be there. Switch the generator's output on, and let Auto Setup find
    the picture: {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
-2. Set the high level of the wave to about {{ c.drive }}, and check it on channel 1 before you look at the LED. The
+2. Set the high level of the wave to about {{ drive }}, and check it on channel 1 before you look at the LED. The
    generator's level is not the same on every board, so check the number on the screen, not only in this text.
 
 {% if board.id == "zt703s" %}
    - On this model, the level is set by the Level row. Choose Dedicated, and read its high level on channel 1 at the slow
-     rate of step 3. If it is far from {{ c.drive }}, choose Custom and move DAC max until channel 1 reads about that. At the slow
-     rate, the square is made from DAC codes, so DAC max changes it. Check channel 1 again after each change of rate:
+     rate of step 3. If it is far from {{ drive }}, choose Custom and move DAC max until channel 1 reads about that, or as
+     high as it goes. By the firmware's own scale the highest code gives {{ ex("firmware").gen_dac_full_scale }}: that figure comes from one instrument, and
+     we have not measured it. At the slow rate, the square is made from DAC codes, so DAC max changes it. Check channel 1 again after each change of rate:
      {{ ref("generator/level-dac", "Output level") }}.
 {% else %}
-   - On this model, the level is the amplitude. Raise the Amplitude until channel 1's high level reads about {{ c.drive }}:
+   - On this model, the level is the amplitude. Raise the Amplitude until channel 1's high level reads about {{ drive }}:
      {{ ref("generator/level-module", "Output level") }}.
 {% endif %}
    - The figures below assume that level. Whether it turns your transistor fully on, the collector's low level in
@@ -100,10 +103,10 @@ the left. Other transistors have a different order, so read the marking on yours
 - With the transistor on, the LED carries about {{ c.led_current }}, from the supply, through R2 and the LED, into the
   collector. The figure assumes a forward voltage of {{ led.forward }} for the LED. Your LED may differ: compare with
   what the diode test showed before you built the circuit.
-- With the transistor on, the base carries about {{ c.base_current }} through R1. That figure assumes the high level of
-  about {{ c.drive }} from step 2.
+- With the transistor on, the base carries about {{ base_current }} through R1. That figure assumes the high level of
+  about {{ drive }} from step 2.
 - The collector's low level depends on your transistor. Write down what yours reads. The sheet gives {{ q.vce_sat }}
-  ({{ q.vce_sat_condition }}, page {{ q.vce_sat_page }}). Our base current is smaller for the collector current, {{ c.base_current }} for {{ c.led_current }}, so
+  ({{ q.vce_sat_condition }}, page {{ q.vce_sat_page }}). Our base current is smaller for the collector current, {{ base_current }} for {{ c.led_current }}, so
   yours can read above that. If it is far above {{ c.collector_on }} while the signal is high, the transistor is not fully on.
 - The collector does not reach the full supply when the transistor is off. The LED still drops part of the supply, even
   at the tiny current the probe takes, so the collector reads about {{ c.collector_off }}.
@@ -135,7 +138,7 @@ signal lead. Each time you have used the meter, lift its leads and press {{ key(
 - **Channel 1 is flat.** The output is off with 1 kHz reference switched off, or the signal lead is not on the
   terminal or not on R1.
 - **The LED stays dark, and channel 1 shows your square.** The high level is too low for the base to turn the
-  transistor on. Check the high level on channel 1 again: it should be about {{ c.drive }}. Check that R1 is in the
+  transistor on. Check the high level on channel 1 again: it should be about {{ drive }}. Check that R1 is in the
   base row and that the LED's longer leg is towards R2.
 - **The transistor is warm, or at the slow rate the LED never goes out.** A transistor taking far more current than it should can get hot enough to burn. Take the
   battery off and unclip the generator's signal lead at once, and touch the transistor only after it has cooled. Then

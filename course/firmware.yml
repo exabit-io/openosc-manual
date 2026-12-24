@@ -122,6 +122,9 @@ constants:
   # 200 MHz, 10 MS/s at 280 and 360 (waveform.hpp, DacCapabilities::minimumDivider). The highest frequency of a shape follows
   # as update rate / points to a period (at least gen_dac_points_least), and not above the shape's own limit below.
   gen_dac_code_top:  {file: include/openosc/generator/waveform.hpp, pattern: 'MaximumCode = (\d+);\s+static constexpr uint32_t MinimumSamplesPerSecond = 1, MaximumSamplesPerSecond = DacCapabilities'}
+  # The voltage the firmware takes for the highest code, unless the user enters another (one instrument's, upstream #666): an
+  # estimate. practice/transistor-switch; DRIVE_DAC in tools/circuits.py rests on it.
+  gen_dac_full_scale: {file: include/openosc/generator/dac_scale.hpp, pattern: 'uint16_t Default = (\d+),', unit: V, scale: 0.001}
   gen_dac_rate_top:  {file: include/openosc/generator/waveform.hpp, pattern: 'MaximumSamplesPerSecond = (\d+), MinimumTimerTicks = (\d+), SlowProfileTimerTicks = (\d+);', group: 1, unit: S/s}
   gen_dac_ticks_least: {file: include/openosc/generator/waveform.hpp, pattern: 'MaximumSamplesPerSecond = (\d+), MinimumTimerTicks = (\d+), SlowProfileTimerTicks = (\d+);', group: 2}
   gen_dac_ticks_slow:  {file: include/openosc/generator/waveform.hpp, pattern: 'MaximumSamplesPerSecond = (\d+), MinimumTimerTicks = (\d+), SlowProfileTimerTicks = (\d+);', group: 3}

@@ -164,7 +164,7 @@ with its stripe on the output row, and clip the lead on last.
 - **The output falls a long way between its peaks at {{ c.f_slow }}.** That is the wobble at a low frequency,
   not a fault. See step 9.
 
-The kit's resistors are {{ tr.tolerance }} (its shopping list says so); a ceramic C1 can be {{ tcn.tolerance }} off its mark, which moves the wobble. {% if board.id == "zt703s" %}The ZT-703S level is a caption and has not been measured, so the peak of
+The kit's resistors are {{ tr.tolerance }} (its shopping list says so); a ceramic C1 can be {{ tcn.tolerance }} off its mark, which moves the wobble. {% if board.id == "zt703s" %}The volts the ZT-703S shows for its level are an estimate, and we have not measured it, so the peak of
 channel 1 is the only measure of the level you have.
 {% else %}The ZT-706S amplitude is nominal, so the peak of channel 1 is the only measure of the level you have.
 {% endif %}

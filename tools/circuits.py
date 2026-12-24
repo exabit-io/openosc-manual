@@ -314,11 +314,15 @@ def oneshot_facts(v):
 
 BASE_EMITTER = 0.65  # volts: a silicon transistor's base-emitter voltage when it conducts, typical
 DRIVE = 3.0  # volts: the high level the transistor-switch section tells the reader to set, and to check on channel 1
+# The same on the ZT-703S, whose slow square is made from DAC codes 0 to 4000 (Dedicated): by the firmware's default scale,
+# 2.54 V at code 4095 (course/firmware.yml, gen_dac_full_scale), that is 2.48 V. An estimate, not measured.
+DRIVE_DAC = 2.5
 BLINK_HZ, SWITCH_SCOPE_HZ = 2.0, 1000.0  # its square wave: slow enough to see the LED blink, then for the scope
 
 
 def switch_facts(v):
     return {"drive": volts(DRIVE), "base_current": eng((DRIVE - BASE_EMITTER) / v["R1"], "A", 2),
+            "drive_dac": volts(DRIVE_DAC), "base_current_dac": eng((DRIVE_DAC - BASE_EMITTER) / v["R1"], "A", 2),
             "base_emitter": volts(BASE_EMITTER, 2),
             "blink": eng(BLINK_HZ, "Hz", 2), "scope_rate": eng(SWITCH_SCOPE_HZ, "Hz", 2),
             "led_current": eng((v["BT1"] - v["D1_forward"] - v["Q1_saturation"]) / v["R2"], "A", 2),

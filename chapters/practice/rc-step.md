@@ -95,7 +95,7 @@ much.
 
 1. Try a rise-time trigger on channel 2, as in {{ ref("scope-trigger/advanced", "Rise/fall time") }}. Set the slope to
    {{ says("Rise") }}, and {{ says("Source") }} to {{ says("CH2") }}. Set the {{ says("Low level") }} at a tenth of its
-   height and the {{ says("High level") }} at nine tenths, and {{ says("Time") }} to {{ says("More than") }} with a
+   height and the {{ says("High level") }} at nine tenths, and, on the panel's {{ says("Timing") }} page, {{ says("Time") }} to {{ says("More than") }} with a
    {{ says("Lower limit") }} a little below the rise time you measured. Then set {{ says("Source") }} back to
    {{ says("CH1") }} and the type to the edge trigger.
 2. Read the frequency of channel 1 in {{ ref("scope-measure/readouts", "Automatic measurements") }}. It should match
