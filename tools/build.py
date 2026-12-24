@@ -256,6 +256,7 @@ class Book:
         self.out = REPO / "build" / board
         self.catalog = shots.load_catalog(board)
         self.used_shots, self.stubs, self.stale = set(), [], []
+        self.broken = []  # sections that do not render against this firmware (a draft build goes on past them)
         self.used_photos = set()
         self.open_notes = []  # what a section could not establish: `open:` in manual.yml, {#! open: ... !#} in a file
         self.outside = []  # per page size: what tools/pdf.py found beyond the page
@@ -1043,8 +1044,17 @@ class Book:
                 try:
                     marked, starts = mark_blocks((MANUAL / "chapters" / template).read_text())
                     body = self.env.from_string(marked).render(self.context)
-                except jinja2.TemplateError as error:
-                    fail(f"chapters/{template}: {error}")
+                except (jinja2.TemplateError, BuildError) as error:
+                    # After a firmware release a section can name a row, a text or a section that is no longer
+                    # there. A release build stops at the first; a draft build lists them all in the work list and
+                    # prints a marked stub in the section's place, so that one build shows the whole of the work.
+                    message = str(error) if isinstance(error, BuildError) else f"manual: chapters/{template}: {error}"
+                    if self.release:
+                        raise BuildError(message) from None
+                    self.broken.append({"file": f"chapters/{template}", "error": message.removeprefix("manual: ")})
+                    marked, starts = "", []
+                    body = ("::: {.callout .stub}\nThis section does not build against OpenOSC "
+                            f"{self.version} yet.\n:::\n")
                 body, glued = lost_blank_lines(body, starts)
                 self.glued += [f"chapters/{template}:{line}" for line in glued]
                 body = self.anchor_subsections(body)
@@ -1072,7 +1082,12 @@ class Book:
         import json
         (self.out / "worklist.json").write_text(json.dumps(
             {"board": self.board["id"], "version": self.version, "missing": self.stubs, "stale": self.stale,
-             "open": self.open_notes}, indent=1, ensure_ascii=False) + "\n")
+             "broken": self.broken, "open": self.open_notes}, indent=1, ensure_ascii=False) + "\n")
+        if self.broken:
+            print(f"manual: {self.board['id']}: {len(self.broken)} section(s) do not build against this firmware "
+                  f"({self.out / 'worklist.json'}, \"broken\"):")
+            for entry in self.broken:
+                print(f"  {entry['error']}")
         if self.unfinished_figures:
             print(f"manual: {self.board['id']}: {len(self.unfinished_figures)} drawing(s) still to be made: "
                   + ", ".join(sorted(self.unfinished_figures)))

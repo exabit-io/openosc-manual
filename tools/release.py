@@ -356,6 +356,8 @@ class Delta:
                                "open": True})
             return
         self.rows(board, json.loads((out / "inventory.json").read_text()))
+        for entry in worklist.get("broken", []):
+            self.add("section", f"{board}: {entry['file']}", f"does not build: {entry['error']}")
         for entry in worklist["missing"]:
             if entry.get("feature"):
                 self.add("section", f"{board}: {entry['file']}", f"no section for {' › '.join(entry['feature']['path'])}")
