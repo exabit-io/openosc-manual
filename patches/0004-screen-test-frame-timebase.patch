@@ -1,12 +1,13 @@
 Screen test: ask for the time base of the fixture frame.
 Same reason as 0002: the scope screens showed the application default as a pending "Next 1ms" on the time base card.
+The eye diagram's records have a time base of their own (20 us), so those screens ask for that one.
 Not yet proposed to OpenOSC.
 
 diff --git a/test/ui_screens/main.cpp b/test/ui_screens/main.cpp
-index 2287b3c..8f1cc4a 100644
+index a3639f2..5cde7d2 100644
 --- a/test/ui_screens/main.cpp
 +++ b/test/ui_screens/main.cpp
-@@ -298,6 +298,9 @@ int main(int argc, char **argv) {
+@@ -1069,6 +1069,9 @@ int main(int argc, char **argv) {
          clipped = 0;
          const auto fresh = [&] { view.build(theme); view.battery({4, true, false, false, false}); };
          ApplicationState state;
@@ -16,3 +17,19 @@ index 2287b3c..8f1cc4a 100644
          // Scope: the record, its Trigger panel, the FFT.
          fresh();
          begin("scope");
+@@ -1195,6 +1198,7 @@ int main(int argc, char **argv) {
+         const auto eyeShot = [&](const char *screen, const EyeRecord &record, plot::EyeOptions eye, unsigned records) {
+             fresh();
+             begin(screen);
++            state.scope.timebaseNs = record.metadata.timebaseNs; // This record's own, as above.
+             view.measurement(state);
+             auto shown = view.waveform().options();
+             shown.mode = plot::Mode::Eye;
+@@ -1235,6 +1239,7 @@ int main(int argc, char **argv) {
+             eyeControls.open(plot::Controls::EyeClockSource);
+             panel("display-eye", ui::DisplayProperties(eyeControls));
+         }
++        state.scope.timebaseNs = metadata.timebaseNs; // Back to the common record.
+         // The decoder over the record: its table and strip, then its panel.
+         fresh();
+         begin("decoder");

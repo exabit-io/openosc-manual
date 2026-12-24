@@ -7,9 +7,10 @@ draws it with the firmware's own scope view as scope-sine, scope-square, scope-t
 and scope-step. Not yet proposed to OpenOSC.
 
 diff --git a/test/ui_screens/main.cpp b/test/ui_screens/main.cpp
+index f53b947..46623dd 100644
 --- a/test/ui_screens/main.cpp
 +++ b/test/ui_screens/main.cpp
-@@ -554,6 +554,43 @@
+@@ -1111,6 +1111,43 @@ int main(int argc, char **argv) {
          view.capture(frame, false, 0, DataStatus::Ok);
          view.generatorActive(true);
          shot(display);

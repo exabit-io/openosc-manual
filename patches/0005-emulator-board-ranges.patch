@@ -7,6 +7,7 @@ The reading now takes the unit and decimals of the range dmm::Ranges::choose pic
 both boards. Raised in review of bve/OpenOSC#344.
 
 diff --git a/tools/emulator/main.cpp b/tools/emulator/main.cpp
+index 742fa67..fa55eda 100644
 --- a/tools/emulator/main.cpp
 +++ b/tools/emulator/main.cpp
 @@ -8,6 +8,7 @@
@@ -17,7 +18,7 @@ diff --git a/tools/emulator/main.cpp b/tools/emulator/main.cpp
  #include "openosc/settings/theme_json.hpp"
  #include "openosc/ui/application_view.hpp"
  #include "openosc/ui/screens/meter_context.hpp"
-@@ -140,20 +141,21 @@
+@@ -140,20 +141,21 @@ bool writePng(FILE *file) {
  struct Mode {
      const char *name;
      dmm::Kind kind;
@@ -47,7 +48,7 @@ diff --git a/tools/emulator/main.cpp b/tools/emulator/main.cpp
  };
  constexpr unsigned ModeCount = sizeof Modes / sizeof *Modes;
  enum ModeIndex { VDc, VAc, Ohm, Continuity, Diode, Capacitance, ADc, MvDc };
-@@ -257,7 +259,9 @@
+@@ -257,7 +259,9 @@ struct Emulator {
          loadTheme(true);
      }
  
@@ -58,7 +59,7 @@ diff --git a/tools/emulator/main.cpp b/tools/emulator/main.cpp
      dmm::Result reading(double si) const {
          const Mode &m = Modes[mode];
          dmm::Result r;
-@@ -265,21 +269,27 @@
+@@ -265,21 +269,27 @@ struct Emulator {
          r.kind = m.kind;
          r.range = m.ranged ? dmm::RangeMode::Auto : dmm::RangeMode::Unknown;
          r.currentInput = m.current;

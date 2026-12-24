@@ -5,17 +5,18 @@ Arbitrary with no file loaded and draws the same panel again as generator-wave-a
 OpenOSC.
 
 diff --git a/test/ui_screens/main.cpp b/test/ui_screens/main.cpp
+index 5cde7d2..fba9f01 100644
 --- a/test/ui_screens/main.cpp
 +++ b/test/ui_screens/main.cpp
-@@ -740,6 +740,13 @@
-         wave.begin(output.requested, true);
-         view.properties(wave, 0);
-         shot(display);
-+        // The same panel with the generator set to Arbitrary and no file loaded.
+@@ -1732,6 +1732,13 @@ int main(int argc, char **argv) {
+             view.properties(wave, 1);
+             shot(display);
+         }
++        // The Wave panel with the generator set to Arbitrary and no file loaded.
 +        begin("generator-wave-arbitrary");
 +        output.requested.shape = generator::Shape::Arbitrary;
 +        view.generator(output);
-+        wave.begin(output.requested, true);
++        wave.begin(output.requested, ui::GeneratorEditor::Page::Wave);
 +        view.properties(wave, 0);
 +        shot(display);
          // Bode: the plot, its results, its table.

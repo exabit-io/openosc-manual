@@ -3,7 +3,7 @@ The manual takes the trigger, FFT, decoder, generator, Bode and thermocouple scr
 Not yet proposed to OpenOSC.
 
 diff --git a/scripts/test_ui_screens.py b/scripts/test_ui_screens.py
-index cb6a8bd..83937bb 100644
+index bf35411..b7385a4 100644
 --- a/scripts/test_ui_screens.py
 +++ b/scripts/test_ui_screens.py
 @@ -4,6 +4,7 @@ AddressSanitizer and UndefinedBehaviorSanitizer:
@@ -12,9 +12,9 @@ index cb6a8bd..83937bb 100644
    python3 scripts/test_ui_screens.py --screenshots   # also write build/tests/ui_screens/<code>-<screen>.bmp
 +  python3 scripts/test_ui_screens.py --board 706     # the ZT706S views (build/tests/ui_screens-706)
  
- The Scope (time and FFT), its Trigger panel, the DMM (digital, analog and live trend), the generator
- and its Wave panel, the Bode plot, results and table, the decoder's panel, table and strip, and a notice, drawn in
-@@ -25,17 +26,22 @@ import cmsis_dsp  # noqa: E402
+ The Scope (time, FFT and waterfall), its Trigger and Analyze panels, the DMM (digital, analog, live trend
+ and menus), the generator and its panels, the Bode plot, results and table, the decoder's panels,
+@@ -27,11 +28,9 @@ import cmsis_dsp  # noqa: E402
  import ui_sources  # noqa: E402
  
  BUILD = ROOT / "build/tests/ui_screens"
@@ -26,6 +26,11 @@ index cb6a8bd..83937bb 100644
 +# Sources a board's views need beyond the shared lists (as in scripts/emulator.py): the ZT706S generator
 +# editor reads its amplitude limit from the serial module's wave model, which encodes a frame to find it.
 +BOARDS = {"703": [], "706": ["src/generator/module_wave.cpp", "src/generator/frame_codec.cpp"]}
+ 
+ 
+ def prerequisites(text):
+@@ -43,10 +42,17 @@ def prerequisites(text):
+     return [re.sub(r"\\([ \t#])", r"\1", name).replace("$$", "$") for name in re.findall(r"(?:\\.|[^\s\\])+", rule[1])]
  
  
 -def compile_one(command, source):
@@ -44,7 +49,7 @@ index cb6a8bd..83937bb 100644
      depends, stamp = output.with_suffix(".d"), output.with_suffix(".cmd")
      digest = hashlib.sha256("\0".join(command).encode()).hexdigest()
      if output.exists() and depends.exists() and stamp.exists() and stamp.read_text() == digest:
-@@ -52,15 +58,22 @@ def compile_one(command, source):
+@@ -65,15 +71,22 @@ def compile_one(command, source):
  def main(argv=None):
      parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
      parser.add_argument("--screenshots", action="store_true", help="write every screen as a BMP")
