@@ -9,6 +9,23 @@
 # `date` is empty until the edition is published: the tag v<version> publishes it (DESIGN.md, "Publishing an
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
+- version: 0.24.3-1
+  date:
+  changes:
+    - "This edition describes OpenOSC v0.24.3. The edition before it described v0.23.20, and sixteen releases of the firmware lie between the two. Every section was checked against the new firmware and every picture of the screen was made again: the oscilloscope's grid is now ten divisions by six, and square."
+    - "The menus as the firmware now has them. Settings opens by holding MENU and has new pages; the Analyze, Channel, Trigger and Measurement lists, the decoder and the generator's panels have pages of their own. Every path to a row in the manual was moved to its new place, and the menu map and the key sheet were made again. What F1 to F4 do in each menu is now a table in The keys."
+    - "New part, The Recorder: one measurement of the oscilloscope or the multimeter drawn over time across the whole screen and kept in a file. What it is for, making a recording, looking back through one, and the files on the drive."
+    - "New in the oscilloscope: How the trace is drawn (Vectors, Points, Envelope, Density and the three phosphor modes); The FFT waterfall; The eye diagram, in two sections, with its clock, its readings, its masks and every message."
+    - "New decoders, each with a worked reading: SMBus; I3C; SWD and cJTAG; SDI-12; the DCF77 time signal. The decoder's settings are described on their new pages, Protocol settings and Thresholds."
+    - "New in the multimeter: A 4-20 mA current loop, with its tags, its settings and its columns in the file; Read and delete saved readings; What F2 and F4 offer. Logging to a file is rewritten for the two kinds of file the firmware now writes."
+    - "New for the ZT-703S: Sweeps and bursts of the generator. The generator's level is now described as the firmware shows it, in volts as an estimate, with its full scale."
+    - "New: A startup picture of your own. New in Troubleshooting: The drive is read-only, or files are gone, on the firmware's new protection of the drive and what to do when it stops writing. New in Modifying the hardware: Another processor, the GD32H737, the fifth modification the project documents."
+    - "Settings: thirteen new pages, among them the multimeter's appearance, the oscilloscope's colours and layout, the function keys, the oscilloscope's shortcuts and the Key guide. Two rows have left Settings for other pages, and their sections went with them."
+    - "The instrument and a computer: the tables of every remote command were read again from the source of v0.24.3."
+    - "Corrected: Reload settings JSON and Reload calibration JSON ask before they run. Corrected in Electronics from the beginning: Bits kept with the power off said the firmware does not give the erase block of the storage chip; it does, 4,096 bytes."
+    - "Electronics from the beginning and the practice circuits: every step that names a key or a row of a menu follows the new firmware. On the ZT-703S, A transistor as a switch now asks the generator for 2.5 V, because the firmware's own full scale for it is 2.54 V."
+    - "Not tried on an instrument: the five new decoders, the eye diagram, the 4-20 mA loop, the Recorder, sweeps and bursts, the startup picture, the steps for a read-only drive and the change of processor. They are written from the firmware's source, the project's documentation and the pictures the firmware's own screen test draws, and each section says so."
+    - "The glossary has 57 more terms."
 - version: 0.23.20-8
   date: 2026-12-10
   changes:
