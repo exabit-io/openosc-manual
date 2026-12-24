@@ -87,9 +87,17 @@ jobs:
       - name: File the issue
         if: steps.latest.outputs.behind == 'true' && steps.latest.outputs.known == '0'
         run: |
-          gh issue create --repo "$GITHUB_REPOSITORY" \
+          # One open issue at a time: the list for the newest release covers every release since the pinned one,
+          # so an older issue of this kind says nothing that the new one does not. It is closed with a pointer.
+          older=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "is out: what it changes for the manual"' --json number --jq '.[].number')
+          new=$(gh issue create --repo "$GITHUB_REPOSITORY" \
             --title "OpenOSC ${{ steps.latest.outputs.tag }} is out: what it changes for the manual" \
-            --body-file build/release/issue.md
+            --body-file build/release/issue.md)
+          echo "$new"
+          for number in $older; do
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --reason "not planned" \
+              --comment "Superseded by $new: OpenOSC ${{ steps.latest.outputs.tag }} is the newest release, and its list covers this one."
+          done
 
       - name: Upload the list and the draft manuals
         if: steps.latest.outputs.behind == 'true' && steps.latest.outputs.known == '0'
