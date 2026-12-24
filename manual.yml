@@ -223,6 +223,10 @@ parts:
           - {id: capacitance, title: Capacitance, brief: "Discharge first. Slow readings on large capacitors. Units from pF to mF.", sources: [wiki:Multimeter], open: ["How to discharge a capacitor: the manufacturer's manual says to discharge it and gives no method.", "How long a reading takes to settle: not in the sources."]}
           - {id: current, title: Current, brief: "The meter goes in series, not across. Step by step with a battery, a resistor and an LED, the meter held in the loop by clip leads or wound jumper wire. The jack and the fuse.", sources: [wiki:Multimeter, zoyi:current], open: ["The milliamp screen and its COM+mA hint: no picture, because the emulator's F4 selects millivolts."]}
           - {id: current-reading, title: "Reading the current, and what can go wrong", brief: "Split from Current (job 10, length): what the reading shows, its sign, DC and AC; the charge counter in mAh and Ah; what can go wrong and what to do.", sources: [wiki:Multimeter, zoyi:current], open: ["The charge counter: no picture. Described from the wiki and src/measurement/dmm/charge.hpp."]}
+          - id: current-loop
+            title: A 4-20 mA current loop
+            brief: "What a 4-20 mA loop is and where it is met; the meter in the loop; scaling to the sensor's unit, the presets, 0-20 mA, square root, NAMUR NE43 fault bands, the read-out, what a log holds."
+            sources: [docs/DMM_CURRENT_LOOP.md, src:src/ui/editors/meter_current_loop_properties.cpp, src:src/application/instruments/meter_current_loop.cpp]
           - {id: temperature, title: Temperature, brief: "Thermocouple types and choosing the right one, the cold junction in one paragraph, what accuracy to expect.", sources: [wiki:Multimeter], open: ["Accuracy of the thermocouple readings: no source gives it.", "The temperature reading screen (the thermometer symbol and the °C value): no picture. The screen test draws the Measurement panel rows, not a temperature reading.", "How to identify a probe's type from its markings: not in the sources.", "Neither manufacturer's manual describes a thermocouple: the connection (COM and the V jack) and the junction setting come from the firmware only."]}
       - id: dmm-tools
         title: Getting more from a reading
@@ -234,6 +238,14 @@ parts:
           - {id: statistics, title: Statistics and the trend chart, brief: "MIN MAX AVG, the trend window, catching an intermittent fault.", sources: [wiki:Multimeter], open: ["The Statistics, Reset statistics and Display rows: the MENU panel cannot be reached in the emulator.", "Up and Down on the trend (the window length): the emulator's Up and Down change the simulated value, so there is no picture of another window."]}
           - {id: analog, title: The analog dial, brief: "Why a needle is better for peaking and nulling. Layout and appearance presets.", sources: [wiki:Multimeter], open: ["The Hybrid preset and the analog Layout panel: the MENU panels cannot be reached in the emulator. Described from the wiki and src/application/instruments/layout_keys.cpp."]}
           - {id: logging, title: Logging to a file, brief: "CSV session logging, where the file lands, opening it in a spreadsheet.", sources: [wiki:Multimeter, docs/DMM_SESSION_LOGGING.md], open: ["CSV logging and session log screens (the REC word, the Session log rows, Saved sessions and its trend): the MENU panel cannot be reached in the emulator. Described from the source and docs/DMM_SESSION_LOGGING.md, not from a picture.", "The file contents (the DMM CSV columns and the session file) are from the firmware source and the documentation, not from a file written by a board.", "ZT-703S serial output: the manufacturer does not describe the wiring, so no cable or adapter is named; no source names one. The text of each line and its end-of-line character are not confirmed on a board; the text states only the value, the baud rate, the jack and the rate the source sets. The row is not offered on the ZT-706S (include/openosc/board/zt706s.hpp: dmmSerialOutput is false)."]}
+          - id: saved-logs
+            title: Read and delete saved readings
+            brief: "The lists of saved sessions and of CSV logs on the instrument: open one, move through its trend, delete one or all; where the files are."
+            sources: [docs/DMM_SESSION_LOGGING.md, src:src/application/instruments/meter_log.cpp]
+          - id: function-keys
+            title: What F2 and F4 offer
+            brief: "The Function keys page of the meter's menu: Remember function, F2 priority, the F4 switches for temperature and the 4-20 mA loop."
+            sources: [docs/MENU_SHORTCUTS.md, src:src/application/instruments/meter_keys.cpp, src:src/ui/editors/meter_menu.cpp]
 
   - title: The oscilloscope
     chapters:
@@ -251,6 +263,10 @@ parts:
           - {id: vertical, title: Volts per division, brief: "Scale and position per channel, coupling AC DC, channel on and off.", sources: [wiki:Oscilloscope, wiki:Controls, zoyi:vertical (ZT-706S manual, PDF p16), zoyi:vertical (ZT-703S manual, PDF p16), zoyi:probe (ZT-703S manual, PDF p14), zoyi:specifications (ZT-703S manual, PDF p39), src:include/openosc/acquisition/ranges.hpp, src:include/openosc/ui/scope/display_scale.hpp, locales/en.json], open: ["The channel panel's rows and their order are the firmware's own (tools/inventory.py reads the panel). No picture shows the panel: the emulator cannot reach it."]}
           - {id: horizontal, title: Time per division, brief: "Time base, position, sample rate and record length in plain words, the memory label.", sources: [wiki:Oscilloscope, wiki:Performance-Profiles, wiki:Controls, src:include/openosc/acquisition/timebases.hpp, src:include/openosc/acquisition/sample_plan.hpp, locales/en.json], open: ["The emulator cannot change the time per square or the record memory, so no picture shows this section. The record memory choices (64K, 128K, 256K, 512K) are from the wiki; their screen text has not been seen.", "The Deep memory choices are from the wiki. The label <512K is from the wiki and the status bar, not from a picture."]}
           - {id: zoom-pan, title: Zoom and pan, brief: "Looking inside one capture.", sources: [wiki:Oscilloscope, wiki:Controls, wiki:Settings-Menu, locales/en.json], open: ["The emulator cannot reach Zoom and Pan, so no picture shows the card, the zoom note or the F2 reset. Their words come from locales/en.json and the wiki.", "The text ZOOM all is from the wiki; the screen text was not seen."]}
+          - id: trace
+            title: How the trace is drawn
+            brief: "Points, Vectors, Envelope; Density and its three Phosphor modes, what each shows and what takes priority over them; where the choices are."
+            sources: [src:src/ui/editors/channel_editor.cpp, docs/MENU_SHORTCUTS.md, wiki:Scope-Display]
           - {id: roll, title: Slow signals and Roll mode, brief: "When the sweep is slower than you can wait.", sources: [wiki:Oscilloscope, wiki:Controls, src:include/openosc/acquisition/timebases.hpp, locales/en.json], open: ["The status word ROLL / GAP appears in the source, but the sources do not say when it appears or what a gap means.", "The emulator does not draw a rolling picture, so no picture shows Roll."]}
           - {id: performance, title: Performance profiles, brief: "The three profiles, what each trades, interleave on this model.", sources: [wiki:Performance-Profiles, wiki:Supported-Devices, wiki:Oscilloscope, src:include/openosc/board/capabilities.hpp, src:src/ui/settings/properties.cpp, locales/en.json], open: ["The Run mode and Interleave CH1 lists are not in any picture; the Performance page is one screenshot from one ZT-706S running OpenOSC 0.23.19, and its words come from locales/en.json and the wiki.", "The ZT-706S automatic interleave rule (10 or 25 ns per square, 280 MHz profile) is from the wiki and a source comment. The maintainer has not measured it on a ZT-706S.", "The 360/90 profile warning is the wiki statement. No hardware test is cited for it."]}
       - id: scope-trigger
@@ -268,13 +284,45 @@ parts:
           - {id: cursors, title: Cursors, brief: "Time and voltage cursors as rulers.", sources: [wiki:Oscilloscope], open: ["No screenshot of time cursors or voltage cursors on a waveform; only level cursors appear, on the FFT screen picture"]}
           - {id: counter, title: The frequency counter, brief: "Hardware counter versus on-screen estimate.", sources: [wiki:Oscilloscope], open: ["No screenshot of the counter overlay or the FC readout", "Whether the hardware counter needs the trigger level inside the signal (src/acquisition/frontend.cpp sets one comparator reference from the trigger level); no source says, so the text does not"]}
           - {id: math-fft, title: MATH and FFT, brief: "Adding and subtracting channels; what a spectrum is and one worked example.", sources: [wiki:Oscilloscope, release:v0.23.11, src:src/acquisition/spectrum_thd.cpp], open: ["The label on the screen that names the MATH trace is in neither the firmware text nor the wiki, so the text does not give it.", "No screenshot of the MATH trace or of the FFT settings panel: neither the emulator nor the screen test draws them"]}
+          - id: waterfall
+            title: The FFT waterfall
+            brief: "What a waterfall shows that one spectrum does not; turning it on, the time span and the colours, reading a line's history."
+            sources: [docs/SCOPE_WATERFALL.md]
           - {id: xy-reference, title: "XY mode, reference traces and persistence", brief: "What each is for, one example each.", sources: [wiki:Oscilloscope], open: ["No screenshot of XY, a reference trace or persistence: the emulator cannot select them"]}
+          - id: eye
+            title: The eye diagram
+            brief: "What an eye diagram shows and what it is for; the first eye from a data signal; what an open and a closed eye mean; the readings."
+            sources: [docs/EYE_DIAGRAM.md]
+          - id: eye-settings
+            title: "Eye diagram: the clock, the window and the masks"
+            brief: "Recovered clock, the other channel as the clock, UART frames; threshold and window; masks and what a pass does not prove; every message and what to do."
+            sources: [docs/EYE_DIAGRAM.md]
       - id: scope-decode
         title: Reading digital buses
         sections:
           - {id: what-decoding, title: What a decoder does, brief: "From wiggles to bytes. Which bus is which, by what you are likely to meet (Arduino serial, I2C sensors, SPI displays).", sources: [wiki:Protocol-Decoders, release:v0.23.6], open: ["The status codes and details lines are read from src/decode/table_text.cpp; only the table and split view appear on screen pictures", "The split-view picture is a screen-test fixture: its keys are the instrument's own (patches/0007), and DONE 8 ev is a test literal"]}
           - {id: uart, title: Serial (UART), brief: "Wiring, baud rate detection, a decoded line of text.", sources: [wiki:Protocol-Decoders, wiki:USB-and-Remote-Mode, release:v0.23.6, src:src/ui/components/decode_strip.cpp], open: ["The five new Detect baud messages and their reasons are read from the firmware source; no screen of them is in the manual.", "No screenshot of Detect baud or of a UART detail view"]}
           - {id: i2c-spi, title: I2C and SPI, brief: "Two worked examples.", sources: [wiki:Protocol-Decoders, docs/DECODER_RS485_DMX512.md], open: ["No screenshot of an I2C or SPI result; the screen test's table is generic data"]}
+          - id: smbus
+            title: SMBus
+            brief: "SMBus beside I2C: what differs, the settings, the packet error check, one worked reading."
+            sources: [wiki:Protocol-Decoders, src:include/openosc/decode/settings.hpp]
+          - id: i3c
+            title: I3C
+            brief: "I3C SDR: what it is, what the decoder reads and what it does not, the settings."
+            sources: [wiki:Protocol-Decoders, src:include/openosc/decode/settings.hpp]
+          - id: debug-ports
+            title: SWD and cJTAG
+            brief: "The two-wire debug ports of processors: what they are, how the probes go on, the settings, what the table shows."
+            sources: [wiki:Protocol-Decoders, src:include/openosc/decode/settings.hpp]
+          - id: sdi-12
+            title: SDI-12
+            brief: "The sensor bus SDI-12: what it is, the settings, a worked reading."
+            sources: [wiki:Protocol-Decoders, src:include/openosc/decode/settings.hpp]
+          - id: dcf77
+            title: The DCF77 time signal
+            brief: "The radio time signal: what it carries, the receiver output (baseband) or the AM form, what the decoder shows after a minute."
+            sources: [wiki:Protocol-Decoders, src:include/openosc/decode/settings.hpp]
           - {id: others, title: The other decoders, brief: "CAN, LIN, 1-Wire, Modbus, DMX512, WS2812, infrared, MDIO: one paragraph and the settings that matter for each.", sources: [wiki:Protocol-Decoders, docs/DECODER_RS485_DMX512.md, wiki:USB-and-Remote-Mode], open: ["The WS2812B-V5 latch note is from the firmware header; no bench capture of a V5 strip is shown.", "1-Wire, Modbus RTU, WS2812, IR remote and MDIO are not in the wiki; their paragraphs follow the firmware source only, and no source says how well they were tested"]}
       - id: scope-bode
         title: The Bode analyzer
@@ -322,6 +370,11 @@ parts:
             open:
               - "The module's output was read once, on one ZT-706S (boards/zt706s.yml, observed): one reading under one load, no specification. The amplitude on the screen is nominal, as the source says; the wiki says the levels are nominal pending hardware tests."
               - "The highest-sine table is from a source comment, not from a measurement. It is nominal."
+          - id: sweep-burst
+            title: Sweeps and bursts
+            boards: [zt703s]
+            brief: "What a frequency sweep and a burst are for; setting them up on Params, Sweep / Burst; start, stop, direction, linear or logarithmic; what the limits say."
+            sources: [docs/GENERATOR_SWEEP_BURST.md, src:src/ui/editors/generator_editor.cpp]
           - {id: background, title: Keeping the output on, brief: "Background output while you use the scope or meter, and start-up behaviour.", sources: [wiki:Signal-Generator, wiki:Controls, src:src/ui/application_view.cpp, src:include/openosc/generator/module_output.hpp, locales/en.json, screenshot generator-on-scope], open: ["ZT703S: the generator terminals are described from the owner's report but not checked on a ZT-703S.", "The Generator at startup row in Settings is not pictured: its choices come from locales/en.json and the wiki."]}
           - id: awg
             title: Your own waveforms
@@ -331,6 +384,30 @@ parts:
               - "ZT-706S: the arbitrary output has not been run on hardware yet (docs/AWG.md). Its sample rates and levels are nominal."
               - "The file list (AWG FILES) and the AWG file row once a file is loaded are not pictured. Their words come from locales/en.json."
               - "The sample-rate editor for Arbitrary is not pictured."
+
+  - title: The Recorder
+    chapters:
+      - id: recorder
+        title: Recording a measurement over time
+        brief: "What the chapter covers: the full-screen plot of one measurement over time, from the multimeter or the oscilloscope."
+        sources: [docs/RECORDER.md]
+        sections:
+          - id: what-for
+            title: What the Recorder is for
+            brief: "A plot of one measurement over minutes or hours; when to use it rather than the trend, the log or roll mode."
+            sources: [docs/RECORDER.md]
+          - id: record
+            title: Make a recording
+            brief: "HOLD + MODE; choosing the source and the scope measurement; start, stop, what HOLD does; what stops a recording."
+            sources: [docs/RECORDER.md, src:src/application/instruments/recorder.cpp]
+          - id: review
+            title: Look back through a recording
+            brief: "The cursor, zoom and pan; reading a value and a time; what the plot keeps."
+            sources: [docs/RECORDER.md, src:src/application/instruments/recorder.cpp]
+          - id: saved
+            title: The recordings on the drive
+            brief: "Saving as CSV, the file list, deleting one or all, reading a file on the computer."
+            sources: [docs/RECORDER.md, src:src/application/instruments/recorder.cpp]
 
   - title: Electronics from the beginning
     chapters:
@@ -557,6 +634,10 @@ parts:
         sections:
           - {id: screenshots, title: Screenshots, brief: "Taking one, viewing on the instrument, copying to a computer.", sources: [wiki:Screenshots-and-Captures, wiki:Files-on-the-Device], open: ["The screenshot viewer (Settings, Files & USB, Screenshots), Clear screenshots and the Image saved as notice: the emulator cannot reach Settings, so there is no picture. Described from src/application/images.cpp and src/application/screenshot.cpp.", "The Saving screenshot progress notice: no picture; the emulator takes its own screenshots without the notice.", "A file's date and time are read from src/storage/fat_time.cpp. No file from an instrument was looked at for its date."]}
           - {id: captures, title: Saving waveforms, brief: "CSV and RAW captures, opening one in a spreadsheet.", sources: [wiki:Screenshots-and-Captures], open: ["The ANALYZE panel and its Save waveform rows: no picture, because the emulator has no MENU key. The route to ANALYZE is from src/application/instruments/scope_keys.cpp.", "The Waveforms list, Clear waveforms and the free-space messages: Settings cannot be reached in the emulator. Described from src/application/captures.cpp and locales/en.json.", "The CSV and RAW file contents are from src/data/csv.cpp and src/data/recorders.cpp. No sample file from a board is in the sources.", "A file's date and time are read from src/storage/fat_time.cpp. No file from an instrument was looked at for its date."]}
+          - id: startup-picture
+            title: A startup picture of your own
+            brief: "BOOT.RGB: making it from a PNG or JPEG with the project's script, copying it to the drive, what happens when it is refused, taking it away again."
+            sources: [src:scripts/make_boot_splash.py]
       - id: computer
         title: Connecting to a computer
         sections:
@@ -758,6 +839,10 @@ parts:
             title: Change the storage chip
             brief: "The work itself, for both boards from the project's page and for the ZT-706S on our board: finding the chip (on the ZT-706S, by continuity from the processor's four storage-bus leads, which we have not done), what to copy off first, the change, Recovery's FORMAT EXTERNAL DISK afterwards and the check that the new size shows, and where the old chip goes."
             sources: [board:inside, board:observed, wiki:Mod-Larger-NOR-Flash, wiki:Recovery, src:src/storage/spi_bus.cpp]
+          - id: gd32
+            title: "Another processor: the GD32H737"
+            brief: "What the project documents about replacing the processor by a GD32H737VMT6, what it takes, what changes for the reader; we have not done it."
+            sources: [wiki:Mod-GD32H737-MCU-Replacement, src:platformio.ini]
 
   - title: When something goes wrong
     chapters:
@@ -766,6 +851,10 @@ parts:
         sections:
           - {id: symptoms, title: Symptoms and fixes, brief: "A table from symptom to cause to fix, grouped by instrument, each fix linking to the section that explains it.", sources: [wiki:Troubleshooting, wiki:FAQ], open: ["No cause is given for the power-off when the button is released, and the OpenOSC documentation gives only the fix. The Factory calibration unavailable row goes no further than the wiki. The INVALID reading row uses the firmware comment in meter.hpp, not a screen.", "The ZT-703S file-name row comes from wiki:Troubleshooting only: the ZT-703S manual does not mention boot version 1.0.15."]}
           - {id: recovery-screens, title: Recovery, brief: "Each Recovery menu item and message.", sources: [wiki:Recovery], open: ["Recovery cannot be pictured in the emulator. Every item, message and key comes from the literals in src/recovery and src/update, not from a screen; the wiki screenshots were not used.", "wiki:Recovery gives FAT VOLUME OR DIRECTORIES NOT READY for a backup failure; that text is not in the firmware and is left out. Its NOT ENOUGH SPACE figure is about 130 KiB; the firmware needs 128 KiB plus 8 KiB.", "REPAIR ON PC REQUIRED: the sources do not say how the repair is done on a computer.", "The FORMAT INTERRUPTED line and the journal are from src/storage/block_journal.cpp and README.md; neither was tried on an instrument.", "The failed-copy paragraph (0.23.20) is read from vendor/usb/Class/MSC/Src/usbd_msc_bot.c and the release note; no write was interrupted on an instrument."]}
+          - id: read-only
+            title: The drive is read-only, or files are gone
+            brief: "What protects the files at power-on, what read-only then means, what to do; the factory bootloader's rewrite of the root directory; what we saw once."
+            sources: [release:v0.23.32]
 
       - id: faults
         title: Finding a fault with a second instrument
