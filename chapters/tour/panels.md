@@ -1,4 +1,4 @@
-{#! sources: wiki:Controls (Panels and menus); wiki:Settings-Menu; wiki:Troubleshooting; src:src/application/settings_actions.cpp; src:src/ui/settings/properties.cpp !#}
+{#! sources: wiki:Controls (Panels and menus); wiki:Settings-Menu; wiki:Troubleshooting; src:src/application/settings_actions.cpp; src:src/ui/settings/properties.cpp; src:src/ui/editors/property_navigator.cpp; release:v0.24.3 !#}
 Most of what you change on the {{ board.label }} is changed in a menu. Settings and the menus of each
 screen work the same way, so you only learn it once. This page explains it. Other pages say which
 rows to pick and what to set them to.
@@ -36,11 +36,26 @@ kinds below. A few rows only show information, such as {{ menu("Settings", "Devi
 2. Press {{ key("MENU") }} to act on the row. A choice opens its list, a switch flips, a number starts
    to change, an action runs and a sub-page opens.
 3. For a choice, press {{ key("↑") }} or {{ key("↓") }} to pick an option, then press
-   {{ key("MENU") }} to keep it. Press {{ key("F4") }} to close the list without a change.
-4. For a number, press {{ key("←") }} or {{ key("→") }} to step the value. Press {{ key("MENU") }} to
-   keep it. Press {{ key("F4") }} to put back the value it had before you started.
+   {{ key("MENU") }} to keep it. Press {{ key("F4") }} to close the list without a change. A small
+   {{ says("<") }} beside an option marks the value in force.
+4. For a number, press {{ key("←") }} or {{ key("→") }} to step the value by one. {{ key("↑") }} and {{ key("↓") }} step it
+   by more. Press {{ key("MENU") }} to keep it. Press {{ key("F4") }} to put back the value it had before you started.
 5. Press {{ key("F4") }} to go back one level. At the top level of Settings, {{ key("F4") }} closes
    Settings.
+
+### The labels under the screen in a menu
+
+The four labels above {{ key("F1") }} to {{ key("F4") }} change with the menu. On the first page of each menu they read:
+
+| Menu | F1 | F2 | F3 | F4 |
+| --- | --- | --- | --- | --- |
+| Channel | Measure | Probe | Settings | Back |
+| Trigger | Measure | Level 50% | Settings | Back |
+| Analyze | Measure | Cursors | Settings | Back |
+| Measurement (the multimeter) | Log | Digits | Settings | Back |
+| Settings, first level | Previous page | Next page | Language | Back |
+
+{{ key("F3") }} Settings opens that menu's settings page. {{ key("F4") }} Back then returns to the menu, on the row it came from.
 
 {{ key("→") }} also opens a sub-page, selects the next choice or flips a switch. Choices and switches take
 one step per press. If a

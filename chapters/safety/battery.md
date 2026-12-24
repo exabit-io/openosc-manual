@@ -15,7 +15,12 @@ Icon
 
 Volts or Percent
 :   An estimated voltage or charge, in place of the icon. It normally reads {{ says("CHG") }} while charging
-    and turns red when the battery is low. Both figures are estimates worked out from the voltage.
+    and turns red when the battery is low. In Percent, the number replaces {{ says("CHG") }} when the charge reads 100 %.
+    Both figures are estimates worked out from the voltage.
+
+Battery color
+:   The colour of the figure in Volts or Percent, chosen from {{ choices("settings/display/status-bar/battery-color") }}.
+    The icon and the low warning keep their own colours.
 
 ### Charge it
 

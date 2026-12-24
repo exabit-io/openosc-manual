@@ -1,4 +1,4 @@
-{#! sources: wiki:Controls (Status bar); wiki:Oscilloscope (memory label); wiki:Multimeter; zoyi:Oscilloscope Mode Main Interface (PDF pp. 8-10); src:src/ui/screens/scope_status.cpp; src:src/ui/application_view.cpp; src:include/openosc/companion/wireless_glyph.hpp; src:src/application/instruments/scope_adjustments.cpp; release:v0.23.11; release:v0.23.16; release:v0.23.20; screenshot dmm-vdc; screenshot scope-first-look !#}
+{#! sources: wiki:Controls (Status bar); wiki:Oscilloscope (memory label); wiki:Multimeter; zoyi:Oscilloscope Mode Main Interface (PDF pp. 8-10); src:src/ui/screens/scope_status.cpp; src:src/ui/application_view.cpp; src:include/openosc/companion/wireless_glyph.hpp; src:src/application/instruments/scope_adjustments.cpp; src:src/ui/components/battery_indicator.cpp; release:v0.23.11; release:v0.23.16; release:v0.23.20; release:v0.24.3; screenshot dmm-vdc; screenshot scope-first-look !#}
 The top line of the screen is the **status bar**. It tells you what the instrument is doing right now:
 whether it is live or frozen, whether the oscilloscope is waiting for a trigger, and what the battery
 is doing. Read it before you read the numbers. This page covers the multimeter and oscilloscope screens.
@@ -57,13 +57,15 @@ Their items differ, so each has its own part below.
   to join or a join has failed. It has faint arcs while it joins or scans for a network. It is in the accent colour when it is connected, or when
   the module runs its own network.
 - **The battery** is at the top right, as on the multimeter. While the battery charges, the icon shows a
-  plus sign, and the text modes show {{ says("CHG") }}.
+  plus sign, and the text modes show {{ says("CHG") }}, except Percent at 100 %, which shows the number. The colour of
+  the number is set in {{ menu("Settings", "Display", "Status bar", "Battery color") }}.
 
 ### Pop-ups over the picture
 
 When a key changes a setting, a short pop-up can appear over the picture with the new value. The multimeter and the
 oscilloscope each have their own choice, under {{ menu("Settings", "Keys & tips", "Adjustment pop-ups") }}. The choice is
-Off by default. {{ ref("settings/keys-and-tips/adjustment-popups", "Adjustment pop-ups") }} lists the choices.
+Off by default. With Off, changing the coupling of a channel with its shortcut still shows a short message, such as
+CH1 DC. {{ ref("settings/keys-and-tips/adjustment-popups", "Adjustment pop-ups") }} lists the choices.
 
 ### When the word changes
 

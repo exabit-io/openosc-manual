@@ -1,6 +1,6 @@
-{#! sources: wiki:Signal-Generator; board:observed (generator_sine, one ZT-706S, read by a second one); wiki:Supported-Devices; src:include/openosc/generator/capabilities.hpp; src:include/openosc/generator/module_wave.hpp; src:src/generator/module_wave.cpp:20-31; locales/en.json; screenshot generator-wave-706 !#}
+{#! sources: wiki:Signal-Generator; board:observed (generator_sine, one ZT-706S, read by a second one); wiki:Supported-Devices; src:include/openosc/generator/capabilities.hpp; src:include/openosc/generator/module_wave.hpp; src:src/generator/module_wave.cpp:20-31; src:src/ui/editors/generator_editor.cpp; locales/en.json; screenshot generator-params-706 !#}
 On the ZT-706S, the output level is an amplitude: the height of the wave, set in volts. You set it in steps of
-0.1 V. The instrument shows the amplitude on the Wave panel and in the Params card, and the figures on the screen
+0.1 V. The instrument shows the amplitude on the Params panel and in the Params card, and the figures on the screen
 are the module's nominal values.
 
 {{ board.status }}
@@ -10,7 +10,7 @@ are the module's nominal values.
 **When would I use it.** You need a particular input level for a circuit or a probe check, rather than just any
 signal.
 
-{{ shot("generator-wave-706", "The Wave panel of the generator on the ZT-706S. Amplitude reads 3.0 V (max 5.0) nominal.") }}
+{{ shot("generator-params-706", "The PARAMETERS panel of the generator on the ZT-706S. Amplitude reads 3.0 V (max 5.0) nominal.") }}
 
 ::: {.callout .jargon}
 {{ says("Amplitude") }} is the height of the wave, from its lowest point to its highest, set in volts. The amplitude on the screen
@@ -23,7 +23,7 @@ from the oscilloscope.
 
 ### Set the amplitude
 
-1. Press {{ key("F1") }} to open the Wave panel.
+1. Press {{ key("F3") }} to open the Params panel.
 2. Choose the {{ says("Amplitude") }} row with {{ key("↑") }} or {{ key("↓") }}.
 3. Press {{ key("MENU") }} to start editing the number.
 4. Press {{ key("←") }}, {{ key("→") }}, {{ key("↑") }} or {{ key("↓") }} to step the value. Each step is 0.1 V.
@@ -74,7 +74,7 @@ says so with the note {{ says("Amplitude clamped to shape limit") }}.
 
 ### Duty
 
-The Duty row is in the Wave panel and in the Params panel, for a square wave. The steps are in
+The Duty row is on the Params panel, for a square wave. The steps are in
 {{ ref("generator/waveforms", "Waveform and frequency") }}.
 
 ### When it goes wrong

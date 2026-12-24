@@ -26,25 +26,25 @@ shots:
     alt: The multimeter screen with the bar graph and statistics off, so the reading fills the screen.
   scope-first-look:
     keys: "m"
-    alt: The oscilloscope screen with a yellow sine wave on channel 1 and a blue square wave on channel 2.
+    alt: The oscilloscope screen with a yellow sine wave on channel 1 and a blue square wave on channel 2. Above the grid, the measurement boxes read f -- and Vpp -- for each channel.
   trig-edge-just-right:
     keys: "m,Down,Down,Down,Down,Down,Down"
-    alt: The oscilloscope screen with a steady yellow sine wave on channel 1 and a blue square wave on channel 2, both standing still. The status badge at the top left reads TRIG'D. A small yellow triangle on the right edge marks the trigger level, and a small yellow triangle above the grid marks the trigger point.
+    alt: The oscilloscope screen with a steady yellow sine wave on channel 1 and a blue square wave on channel 2, both standing still. The status badge at the top left reads TRIG'D. A small yellow triangle on the right edge marks the trigger level, and a small yellow triangle at the top edge of the grid marks the trigger point.
   safety-current-a:
     keys: "3"
-    alt: The multimeter screen set to DC current on the large jack. The line above the reading, next to DC, names the jacks to use, COM and 10A.
+    alt: The multimeter screen on DC current, with the large jack. The line above the reading, next to DC, names the jacks to use, COM+10A. Under the reading are MIN, MAX and AVG, and a bar with a scale from 0 to 6.6 A.
   trig-panel:
     tool: screens
     screen: scope-trigger
-    alt: The TRIGGER panel, page 1 of 2, with the rows Type set to Edge, Source CH1, Edge Rising, Level 0V and Mode Auto, and More at the bottom. Its only soft key shown is Back.
+    alt: The TRIGGER panel, page 1 of 2, with the rows Source CH1, Type Edge, Edge Rising, Level 0V and Trigger 50%, and More at the bottom. Its soft keys read Measure, Level 50%, Settings and Back.
   meas-fft:
     tool: screens
     screen: scope-fft-gen
-    alt: The FFT view, stopped. Thin spikes stand along the bottom, the tallest near the left. A line near the top reads FFT CH1 DC Hann N2048, with 0Hz at the left and 384kHz at the right, and a level scale from 0 to -80. The boxes above read Pk 8kHz and 38.4kHz/div. Two dashed level lines are marked a and b, and the reading dL -40dB is at the bottom left.
+    alt: The FFT view, stopped, on its readouts page. Thin spikes stand along the bottom, the tallest near the left edge. A line near the top reads FFT CH1 DC Hann N2048, with 0Hz at the left and 384kHz at the right, and a level scale from 0 to -80. The boxes above read f -- and Vpp --. Two dashed level lines are marked a and b, and the reading dL -40dB is at the bottom left.
   meas-ytfft:
     tool: screens
     screen: scope-ytfft-gen
-    alt: The Y-T plus FFT view, stopped. A yellow sine wave and a blue square wave fill the grid, and a green spectrum with spikes lies along the bottom of the same grid, scaled from 0Hz to 384kHz.
+    alt: The Y-T plus FFT view, stopped. A yellow sine wave and a blue square wave fill the grid, and a green spectrum with spikes lies along the bottom of the same grid, scaled from 0Hz to 384kHz. The readout boxes above read RMS -- and Duty --.
   meas-eye:
     tool: screens
     screen: scope-eye
@@ -61,6 +61,10 @@ shots:
     tool: screens
     screen: display-eye-1
     alt: The panel Eye diagram, page 1 of 2, with the rows Data input CH1, Clock CH2 falling, Bit rate Auto, Threshold Auto and Window 2 UI. The only soft key shown is Back.
+  scope-waterfall:
+    tool: screens
+    screen: scope-waterfall
+    alt: The Waterfall view with a steady test signal. Coloured marks stand in a band at the top of the grid, one short row for each record, with a white line under them where the next row goes. The strip under the grid reads 0Hz at the left and 384kHz at the right, with CH1 DC Hann N2048 between them. The badge at the top left reads TRIG'D.
   scope-first-hold:
     keys: "m,h"
     alt: The oscilloscope screen stopped with HOLD. The status word at the top left reads STOP and the two traces stay still.
@@ -181,7 +185,76 @@ shots:
     tool: screens
     screen: generator
     boards: [zt703s]
-    alt: The generator screen with the output off. The top left reads Off. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. A sine wave is drawn in the middle, with the line DAC 600-3600, factory label 2.5V under it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (Dedicated) and Output (Off). The Wave card is the one highlighted, because this picture was made on a computer with Wave selected.
+    alt: The generator screen with the output off. The top left reads Off. Below it are SET FREQUENCY, the frequency 1.00000 kHz, and a line that reads Applied 1kHz. Four small boxes read Wave Sine, Level Dedicated, Amplitude 1.86 V and Offset 1.30 V. Under them is the preview line, DAC 0.37-2.23 V, with a sine wave drawn below it. The four cards along the bottom read Wave (Sine), Frequency (1kHz), Params (Dedicated) and Output (Off). The Wave card is the one highlighted, because this picture was made on a computer with Wave selected.
+  generator-params-703:
+    tool: screens
+    screen: generator-parameters
+    boards: [zt703s]
+    alt: The PARAMETERS panel of the generator on the ZT-703S, page 1 of 3. The rows are Level (Dedicated), Amplitude (1.86 V) and Offset (1.30 V), with More at the bottom. A sine wave is drawn below the rows. The four cards along the bottom are Wave (Sine), Frequency (1kHz), Params (Dedicated) and Back (Main).
+  generator-params-706:
+    tool: screens
+    screen: generator-parameters
+    boards: [zt706s]
+    alt: The PARAMETERS panel of the generator on the ZT-706S, page 1 of 2. The rows are Amplitude (3.0 V (max 5.0) nom.), Duty (Not available) and Preset (1kHz), with More at the bottom. A sine wave is drawn below the rows. The four cards along the bottom are Wave (Sine), Frequency (1kHz), Params (3.0 V) and Back (Main).
+  generator-level-703:
+    tool: screens
+    screen: generator-choice-level
+    boards: [zt703s]
+    alt: The Level list on the PARAMETERS panel of the ZT-703S, with the four choices Dedicated, Low, High and Custom. Dedicated is marked with a small arrow, <, as the value in force. A sine wave is drawn to the right of the list.
+  generator-program-703:
+    tool: screens
+    screen: generator-program
+    boards: [zt703s]
+    alt: The PARAMETERS panel of the ZT-703S, page 3 of 4. Preset reads 1kHz, Square out reads DAC, and Sweep / Burst reads Sweep Linear. More is at the bottom.
+  generator-sweep-703:
+    tool: screens
+    screen: generator-sweep
+    boards: [zt703s]
+    alt: The Sweep / Burst page of the ZT-703S, page 1 of 2. Sweep is set to Linear, Burst is off, Sweep start reads 100Hz and Sweep stop reads 10kHz, with More at the bottom. A sine wave is drawn below the rows. The four cards along the bottom are Wave (Sine), Frequency (1kHz), Params (Dedicated) and Back (Params).
+  generator-burst-703:
+    tool: screens
+    screen: generator-burst
+    boards: [zt703s]
+    alt: The Sweep / Burst page of the ZT-703S with Burst switched on. Sweep is Off, Burst shows its switch on, Burst cycles reads 3 and Burst idle reads 4. Below the rows, a sine wave shows three cycles of wave followed by a flat pause.
+  generator-choice-drive-703:
+    tool: screens
+    screen: generator-choice-drive
+    boards: [zt703s]
+    alt: 'The Square out list on the PARAMETERS panel of the ZT-703S, with the choices "Factory: DAC <1kHz", marked with a small arrow as the value in force, and PWM always. A square wave is drawn to the right of the list.'
+  generator-fullscale-703:
+    tool: screens
+    screen: generator-calibration
+    boards: [zt703s]
+    alt: The last page of the PARAMETERS panel of the ZT-703S, page 4 of 4. Its one row, Full scale, reads 2.54 V, and Layout is below it with an arrow.
+  generator-browser-703:
+    tool: screens
+    screen: generator-browser
+    boards: [zt703s]
+    alt: 'The AWG FILES list on the ZT-703S, page 1 of 3, under the folder /openosc/AWG/Signals. Three files are listed with their sizes: a file whose name begins Sweep_8.192kSps at 5 KiB, Square.csv at 124 B and Bad.csv at 32 B. The first is highlighted, and a box to its right draws its curve, with 20 pts under it.'
+  recorder-ready:
+    tool: screens
+    screen: recorder-ready
+    alt: The Recorder screen before anything is recorded. The LIVE badge at the top left sits beside the title Recorder, and the graph shows the Vpp of CH1 with its highest and lowest labels. The word Ready is at the bottom right, and the keys read Source CH1, Field Vpp, Run HOLD and Back Scope.
+  recorder-source-held:
+    tool: screens
+    screen: recorder-source-held
+    alt: The Recorder with HOLD still held on the instrument. A notice in the middle of the screen reads F4, then release HOLD. The keys read Source CH1, Field Vpp, Run HOLD and Back Scope.
+  recorder-recording:
+    tool: screens
+    screen: recorder-recording
+    alt: The Recorder while it records. The REC badge is red at the top left, the file REC00001.CSV is named at the bottom left, and the key under F3 reads Stop HOLD.
+  recorder-held:
+    tool: screens
+    screen: recorder-held
+    alt: The Recorder with HOLD on, looking back at a finished recording. A dashed cursor line stands in the middle of the graph at 0:30.0, and the value there, 3.141V, is large at the top right. The keys read Zoom -, Zoom +, Live HOLD and Back Scope.
+  recorder-files:
+    tool: screens
+    screen: recorder-files
+    alt: The Recorder file list, under the folder /openosc/LOGS. It lists REC00001.CSV and REC00002.TMP, with the second one highlighted. The keys read Open MENU, Delete All, Delete and Back LIVE.
+  recorder-delete-all:
+    tool: screens
+    screen: recorder-delete-all
+    alt: The question Delete all in the Recorder, with the words "2 files" and REC#####.CSV / .TMP under it. The key under F1 reads Delete All, and the key under F4 reads Cancel.
   generator-screen-706:
     tool: screens
     screen: generator
@@ -191,22 +264,22 @@ shots:
     tool: screens
     screen: generator-wave-arbitrary
     boards: [zt706s]
-    alt: The Wave panel of the generator on the ZT-706S, page 1 of 2, with Arbitrary chosen and no file loaded. The top left reads Off. The rows are Wave (Arbitrary), Duty (Not available) and Amplitude (Codes 0-4095 as 8-bit), with a More arrow below. The four cards along the bottom are Wave (AWG), Sample rate (1.024MS/s), Params (Codes 8-bit) and Back (Main), under F1 to F4. Back is the key that returns to the generator screen, where F4 is Output.
+    alt: 'The WAVEFORM panel of the generator on the ZT-706S, with Arbitrary chosen and no file loaded. The rows are Wave (Arbitrary), Sample rate (1.024MS/s) and AWG file (None: MENU to load), and the words No AWG waveform loaded sit in the middle. The four cards along the bottom are Wave (AWG), Sample rate (1.024MS/s), Params (Codes 8-bit) and Back (Main).'
   generator-wave-arbitrary-703:
     tool: screens
     screen: generator-wave-arbitrary
     boards: [zt703s]
-    alt: The Wave panel of the generator on the ZT-703S, page 1 of 2, with Arbitrary chosen and no file loaded. The top left reads Off. The rows are Wave (Arbitrary), Duty (Not available) and Level (DAC codes 0-4095), with a More arrow below. The four cards along the bottom are Wave (AWG), Sample rate (1.024MS/s), Params (DAC codes) and Back (Main), under F1 to F4. Back is the key that returns to the generator screen, where F4 is Output.
+    alt: 'The WAVEFORM panel of the generator on the ZT-703S, with Arbitrary chosen and no file loaded. The rows are Wave (Arbitrary), Sample rate (1.024MS/s) and AWG file (None: MENU to load), and the words No AWG waveform loaded sit in the middle. The four cards along the bottom are Wave (AWG), Sample rate (1.024MS/s), Params (DAC codes) and Back (Main).'
   generator-wave-703:
     tool: screens
     screen: generator-wave
     boards: [zt703s]
-    alt: The Wave panel of the generator on the ZT-703S, page 1 of 2. The top left reads Off. The rows are Wave (Sine), Duty (Not available) and Level (Dedicated). A More arrow shows there is another page. A sine wave is drawn below the rows. The four cards along the bottom are Wave (Sine), Frequency (1 kHz), Params (Dedicated) and Back (Main), under F1 to F4. Back is the key that returns to the generator screen, where F4 is Output.
+    alt: 'The WAVEFORM panel of the generator on the ZT-703S, page 1 of 1. The rows are Wave (Sine), Frequency (1kHz (max 344kHz)) and AWG file (None: MENU to load). A sine wave is drawn below the rows. The four cards along the bottom are Wave (Sine), Frequency (1kHz), Params (Dedicated) and Back (Main).'
   generator-wave-706:
     tool: screens
     screen: generator-wave
     boards: [zt706s]
-    alt: The Wave panel of the generator on the ZT-706S, page 1 of 2. The top left reads Off. The rows are Wave (Sine), Duty (Not available) and Amplitude (3.0 V (max 5.0) nom.). A More arrow shows there is another page. A sine wave is drawn below the rows. The four cards along the bottom are Wave (Sine), Frequency (1 kHz), Params (3.0 V) and Back (Main), under F1 to F4. Back is the key that returns to the generator screen, where F4 is Output.
+    alt: 'The WAVEFORM panel of the generator on the ZT-706S, page 1 of 1. The rows are Wave (Sine), Frequency (1kHz (max 10MHz)) and AWG file (None: MENU to load). A sine wave is drawn below the rows. The four cards along the bottom are Wave (Sine), Frequency (1kHz), Params (3.0 V) and Back (Main).'
   # A finished Bode sweep to compare one's own with (patches/0007): an ideal RC low-pass, 1 kΩ and 100 nF,
   # calculated, not measured. The markers and results are the firmware's own analysis of those points. The
   # values are those of practice/rc-lowpass (circuits.yml: r-1k, c-100n): if that circuit changes, change the
@@ -292,4 +365,4 @@ shots:
   scope-step:
     tool: screens
     screen: scope-step
-    alt: The oscilloscope screen with channel 1 alone, four periods of a wave that rises along a curve towards a level above the zero line, flattens, then falls along a curve towards a level below it and flattens again, as a capacitor charges and empties through a resistor. The readouts at the top show dashes.
+    alt: The oscilloscope screen with channel 1 alone, four periods of a wave that rises along a curve towards a level above the zero line, flattens, then falls along a curve towards a level below it and flattens again, as a capacitor charges and empties through a resistor. The boxes at the top read CH1 DC x1 500mV and CH2 Off.

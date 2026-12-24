@@ -29,6 +29,9 @@ measures around one wire without becoming part of the circuit. Within that bound
 **10A** jack when you are not sure how big the current is, then
 choose the jack and range from what you read.
 
+The multimeter's **4-20 mA loop** reads a sensor that sends its reading as a current between 4 and 20 mA over two wires.
+That reading also uses the **mA** jack, so the same limit applies to it.
+
 The limit of the **mA** jack is what is printed beside it on your instrument.{% if board.markings_seen == "instrument" %} On
 the {{ board.label }} we photographed for this manual it reads {{ board.markings.ma_jack }}.{% else %} The manufacturer's
 drawing shows {{ board.markings.ma_jack }}.{% endif %}{% if board.id == "zt706s" %} The
@@ -42,7 +45,7 @@ mA measurements well below the marking.{% endif +%}
 The screen tells you which jacks the selected function uses: {{ says("COM+10A") }} for the large
 jack, {{ says("COM+mA") }} for the small one, and {{ says("COM+V") }} for everything else.
 
-{{ shot("safety-current-a", "DC current on the large jack. The line above the reading, next to DC, names the jacks to use.") }}
+{{ shot("safety-current-a", "DC current on the large jack. The line above the reading, next to DC, names the jacks to use: COM+10A.") }}
 
 ### Measuring current, step by step
 
@@ -51,7 +54,8 @@ jack, {{ says("COM+mA") }} for the small one, and {{ says("COM+V") }} for everyt
 3. Plug the black lead into **COM** and the red lead into **10A**, or into **mA** only if the largest current you
    worked out above is well below the marking beside the **mA** jack.
 4. If the oscilloscope is showing, press {{ key("MODE") }} for the meter. Press {{ key("F3") }} for current. For the
-   **mA** jack, press {{ key("F4") }} after that.
+   **mA** jack, press {{ key("F4") }} after that. While {{ menu("Measurement", "Function keys", "F4 4-20 mA") }}
+   is on, as it is on a new installation, {{ key("F4") }} also steps to the 4-20 mA loop after mA AC.
    Pressing the same key again switches between DC and AC. Check that the screen names the same jacks
    as the ones you plugged into.
 5. Open the circuit: disconnect one wire where you want to measure.

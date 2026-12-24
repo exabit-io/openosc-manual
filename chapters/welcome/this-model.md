@@ -1,4 +1,4 @@
-{#! sources: wiki:Supported-Devices; zoyi:Overview (ZT-703S manual, PDF p. 5); boards/zt703s.yml; boards/zt706s.yml; src:include/openosc/board/capabilities.hpp; src:src/ui/settings/properties.cpp; wiki:Mod-ESP32-C3-Wireless-Module; release:v0.23.19; release:v0.23.20 !#}
+{#! sources: wiki:Supported-Devices; zoyi:Overview (ZT-703S manual, PDF p. 5); boards/zt703s.yml; boards/zt706s.yml; src:include/openosc/board/capabilities.hpp; src:src/ui/settings/properties.cpp; wiki:Mod-ESP32-C3-Wireless-Module; release:v0.23.19; release:v0.23.20; release:v0.24.3 !#}
 OpenOSC runs on two instruments, the ZT-703S and the ZT-706S. They share the screen, the keys, the
 storage and most of the hardware. They differ in the details in the table below. If you have a manual
 or a video about the other model, the table tells you which parts of it apply to yours.
@@ -8,8 +8,8 @@ or a video about the other model, the table tells you which parts of it apply to
 | Test status | The main development and test device of OpenOSC. | Runs on users' units. Many features are untested on this model. |
 | Oscilloscope | 2 channels. CH1 interleave: Off, On or Auto. OpenOSC's documentation calls it experimental on this model. | 2 channels. CH1 interleave: Off, On or Auto. |
 | Multimeter scale | 25,000 counts | 66,000 counts |
-| Signal generator | Built-in DAC output. Square waves also by PWM. | External generator module, up to 10 MHz for sine waves. |
-| Generator level | DAC level profiles: Low, High and Custom codes | Amplitude in volts, in 0.1 V steps |
+| Signal generator | Built-in DAC output, with sweeps and bursts. Square waves also by PWM. | External generator module, up to 10 MHz for sine waves. |
+| Generator level | DAC level profiles (Dedicated, Low, High and Custom) and a Full scale setting for the volts | Amplitude in volts, in 0.1 V steps |
 | File names | Contain `ZT703S` | Contain `ZT706S` |
 | Optional Wireless Module | See the chip list below | See the chip list below |
 
@@ -33,8 +33,8 @@ The module itself is described in {{ ref("settings/wireless-module", "Wireless M
 
 ### What the OpenOSC maintainer tested
 
-The maintainer's release note for v{{ version }} says: "Tested on a ZT703S with ESP32-C3 and ran offline checks for both
-models." That is the project's own check of the release. It is separate from anything we did.
+The maintainer's release note for v{{ version }} says: "I tested the application on a ZT703S and ran offline checks for both
+models and both Wireless Module packages." That is the project's own check of the release. It is separate from anything we did.
 
 {% if board.observed is defined %}
 ### What we saw on one ZT-706S

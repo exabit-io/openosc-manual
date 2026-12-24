@@ -1,4 +1,4 @@
-{#! sources: wiki:Signal-Generator; wiki:Controls; wiki:Bode-Analyzer; zoyi:generator (ZT-706S manual, PDF p25); zoyi:generator (ZT-703S manual, PDF p7, PDF p24); zoyi:serial-output (ZT-703S manual, PDF p32); locales/en.json; src:include/openosc/generator/capabilities.hpp; src:src/ui/screens/generator_screen.cpp; release:v0.23.12; screenshot generator-screen-706; screenshot generator-screen-703 !#}
+{#! sources: wiki:Signal-Generator; wiki:Controls; wiki:Bode-Analyzer; zoyi:generator (ZT-706S manual, PDF p25); zoyi:generator (ZT-703S manual, PDF p7, PDF p24); zoyi:serial-output (ZT-703S manual, PDF p32); locales/en.json; src:include/openosc/generator/capabilities.hpp; src:src/ui/screens/generator_screen.cpp; release:v0.24.3; screenshot generator-screen-706; screenshot generator-screen-703 !#}
 A signal generator makes a signal you choose: a sine, a square wave or another shape, at a frequency you set.
 You feed that signal into something and look at what comes out. Because you know what went in, a difference
 tells you something about the thing in between, or about your oscilloscope and probe.
@@ -44,7 +44,7 @@ The generator keeps its output running while you look at the other screens. This
 {{ photo("instrument-generator-opened", "The generator screen as one ZT-706S running OpenOSC " ~ board.observed.on_firmware ~ " showed it after it was opened, with nothing else pressed: a screenshot the instrument saved itself. The " ~ board.observed.generator_screen.card_lit_when_opened ~ " card is lit. The picture above was made on a computer with Wave selected.") }}
 
 {% endif %}{% if board.id == "zt703s" %}
-{{ shot("generator-screen-703", "The generator screen with the output off, made on a computer with Wave selected. The sine preview line reads DAC 600-3600, factory label 2.5V.") }}
+{{ shot("generator-screen-703", "The generator screen with the output off, made on a computer with Wave selected. The preview line reads DAC 0.37-2.23 V, the volts that the codes of a Dedicated sine reach at the default Full scale.") }}
 {% endif %}
 
 The four cards along the bottom of the generator screen are labelled {{ says("Wave") }}, {{ says("Frequency") }},

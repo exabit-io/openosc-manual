@@ -32,7 +32,7 @@ the others, depending on what you measure.
 | --- | --- | --- |
 | **COM** | Black | Every measurement. It is the return path for the current. |
 | **VΩHz** | Red | Voltage, resistance, capacitance, frequency, continuity and diode. A thermocouple also goes here, with COM. |
-| **mA** | Red | Small currents. |
+| **mA** | Red | Small currents, and the 4-20 mA current loop. |
 | **10A** | Red | Large currents. |
 
 ::: {.callout .safety}

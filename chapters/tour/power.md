@@ -1,7 +1,8 @@
-{#! sources: zoyi:Panel Function Keys (ZT-706S and ZT-703S manuals, PDF p. 11); zoyi:Battery Charging (PDF p. 33); wiki:Controls; wiki:Settings-Menu; wiki:Troubleshooting; src:include/openosc/input/gestures.hpp; src:include/openosc/settings/preferences.hpp; src:locales/en.json !#}
+{#! sources: zoyi:Panel Function Keys (ZT-706S and ZT-703S manuals, PDF p. 11); zoyi:Battery Charging (PDF p. 33); wiki:Controls; wiki:Settings-Menu; wiki:Troubleshooting; src:include/openosc/input/gestures.hpp; src:include/openosc/settings/preferences.hpp; src:src/application/power_policy.cpp; src:src/application/instruments/meter_keys.cpp; src:locales/en.json !#}
 The red {{ key("POWER") }} key is also {{ ref("dmm-tools/relative", "REL") }}. A short press is {{ key("REL") }}.
-Holding the key is how you switch the {{ board.label }} on and off. Switching off is the
-moment the instrument saves its settings, so it matters how you do it.
+While the multimeter writes a logging file or a session, a short press stops it and finishes its files. Holding the key is
+how you switch the {{ board.label }} on and off. Switching off is the moment the instrument saves its settings, so it
+matters how you do it.
 
 ### Switching on
 
@@ -38,8 +39,8 @@ key before you remove the battery, or before you reset the instrument.
 
 Settings can switch the instrument off after a period with no use. The row is
 {{ ref("settings/device/power/auto-power-off", "Auto power off") }}. Its choices are Off, or 15, 30 or
-60 minutes of inactivity. Off is the default. An active USB host, an active generator output or a recording
-keeps the instrument on.
+60 minutes of inactivity. Off is the default. An active USB host, an active generator output, a Recorder recording
+or a multimeter log keeps the instrument on.
 
 When the battery runs low, the instrument warns you with {{ says("Low battery: power off in 20 seconds") }}
 and then switches itself off. The battery chapter explains what to do:

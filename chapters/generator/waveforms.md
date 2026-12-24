@@ -1,4 +1,4 @@
-{#! sources: wiki:Signal-Generator; wiki:Controls; src:include/openosc/generator/waveform.hpp; src:include/openosc/generator/capabilities.hpp:18-19; src:src/ui/editors/generator_editor.cpp:133; src:src/application/instruments/generator_keys.cpp; locales/en.json; screenshot generator-wave-706; screenshot generator-wave-703 !#}
+{#! sources: wiki:Signal-Generator; wiki:Controls; src:include/openosc/generator/waveform.hpp; src:include/openosc/generator/capabilities.hpp:18-19; src:src/ui/editors/generator_editor.cpp; src:src/application/instruments/generator_keys.cpp; docs/GENERATOR_SWEEP_BURST.md; locales/en.json; screenshot generator-wave-706; screenshot generator-wave-703 !#}
 The generator makes six built-in shapes, and you choose the shape and the frequency. The shape is chosen in the
 Wave panel. The frequency is set with the Frequency editor, one digit at a time. Duty is the share of each cycle
 that a square wave spends high, and it is set in the Params panel.
@@ -39,15 +39,14 @@ The six shapes are named on the screen as {{ says("Sine") }}, {{ says("Square") 
 On the generator screen itself, {{ key("←") }} and {{ key("→") }} step the frequency along a fixed list: 1, 2 to 9,
 then 10 times larger, and so on. So 900 Hz is followed by 1 kHz, then 2 kHz.
 
-The generator screen shows the frequency it is making, after the word {{ says("Applied") }}. The frequency you set and the
+The generator screen shows the frequency it is making, after the word Applied. The frequency you set and the
 frequency applied can differ when the instrument cannot make your value exactly.
 
 ### Set the duty of a square wave
 
 Duty is set only for a square wave. For the other shapes the Duty row reads {{ says("Not available") }}.
 
-1. Press {{ key("F1") }} to open the Wave panel, or {{ key("F3") }} to open the Params panel. Both have a
-   {{ says("Duty") }} row.
+1. Press {{ key("F3") }} to open the Params panel. Its {{ says("Duty") }} row is there. The Wave panel has no Duty row.
 2. Choose the {{ says("Duty") }} row and press {{ key("MENU") }} to start editing.
 3. Press {{ key("←") }}, {{ key("→") }}, {{ key("↑") }} or {{ key("↓") }} to change the value.
 4. Press {{ key("MENU") }} to keep it, or {{ key("F4") }} to put back the value you had.
@@ -61,7 +60,8 @@ On the ZT-703S, the duty of a square wave can be set from 0 % to 100 %, and each
 
 ### How high the frequency can go
 
-{{ place("highest") }}Each shape has a highest frequency. The instrument will not go above it.
+{{ place("highest") }}Each shape has a highest frequency. The instrument will not go above it. The Frequency row of the Wave
+panel shows the highest frequency of the shape in brackets, as the pictures above show.
 
 {% if board.id == "zt706s" %}
 | Shape | Highest frequency on the ZT-706S |

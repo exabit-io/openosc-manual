@@ -1,4 +1,4 @@
-{#! sources: wiki:Signal-Generator; wiki:Controls; src:include/openosc/generator/waveform.hpp (referenceSettings); src:src/ui/application_view.cpp; src:include/openosc/generator/module_output.hpp; src:src/ui/screens/generator_screen.cpp; locales/en.json; release:v0.23.12; screenshot generator-on-scope !#}
+{#! sources: wiki:Signal-Generator; wiki:Controls; docs/AWG.md; src:include/openosc/generator/waveform.hpp (referenceSettings); src:src/ui/application_view.cpp; src:include/openosc/generator/module_output.hpp; src:src/ui/screens/generator_screen.cpp; locales/en.json; release:v0.23.12; screenshot generator-on-scope !#}
 The generator does not stop when you leave its screen. Its output keeps running while you use the oscilloscope or
 the multimeter, so a signal can be going out while you look at something else. This section explains how to tell
 whether it is running, and what the instrument does when it starts.
@@ -33,12 +33,14 @@ To turn the output on or off, open the generator screen, then press {{ key("F4")
 
 ### What happens when you switch the instrument on
 
-By default the output is off after you switch the instrument on. You can change that in
-{{ menu("Settings", "Device", "Power", "Generator", "Generator at startup") }}.
+The output is off after you switch the instrument on, unless you change
+{{ menu("Settings", "Device", "Power", "Generator", "Generator at startup") }}. Its default is
+{{ default("settings/device/power/generator/generator-at-startup") }}.
 
-- **{{ says("Off") }}** is the default. The output is off after power-on.
+- **{{ says("Off") }}** leaves the output off after power-on.
 - **{{ says("Restore last") }}** turns the output on again if you last switched it on before you turned the
-  instrument off.
+  instrument off. An Arbitrary waveform loaded from a file comes back only when the file passes its check: see
+  {{ ref("generator/awg", "Your own waveforms") }}.
 
 ### The probe reference square wave
 

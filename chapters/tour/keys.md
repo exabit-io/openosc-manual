@@ -1,4 +1,4 @@
-{#! sources: wiki:Controls; zoyi:Panel Function Keys (PDF p. 11); src:include/openosc/platform/input.hpp; src:include/openosc/input/gestures.hpp; src:src/application/settings_actions.cpp; src:include/openosc/input/scope_scale_repeat.hpp; release:v0.23.9 !#}
+{#! sources: wiki:Controls; zoyi:Panel Function Keys (PDF p. 11); src:include/openosc/platform/input.hpp; src:include/openosc/input/gestures.hpp; src:src/application/settings_actions.cpp; src:src/application/instruments/meter_keys.cpp; src:src/ui/settings/key_guide.cpp; src:include/openosc/input/scope_scale_repeat.hpp; docs/RECORDER.md; release:v0.24.3 !#}
 The {{ board.label }} has nine keys and four arrow keys. Both models have the same keys. Most keys do
 more than one thing, so this page lists them all. Other pages point back here.
 
@@ -18,10 +18,14 @@ The case prints two of the names in full: **HOLD / SAVE** and **AUTO / RANGE**. 
 | {{ key("F1") }} to {{ key("F4") }} | Depends on the screen. See below. | Depends on the screen. See below. |
 | {{ key("←") }} {{ key("→") }} {{ key("↑") }} {{ key("↓") }} | Change the selected value. In menus, move between rows. | Repeat. See below. |
 
+**Two keys together.** On the oscilloscope or the multimeter, press {{ key("HOLD") }} and {{ key("MODE") }} together to open
+the {{ ref("recorder", "Recorder") }}. Either key may go down first.
+
 ### The red key: REL and power
 
 A short press on the red key is {{ key("REL") }} in the multimeter. On the oscilloscope it changes
-the measurements page.
+the measurements page. While the multimeter is writing a logging file or a session, a short press stops it and finishes
+its files.
 
 To switch off, hold the key. After half a second the screen shows {{ says("Hold to power off") }}
 with a bar that fills. Keep holding until the bar is full, and the instrument switches off and saves
@@ -41,7 +45,8 @@ tells you to press {{ key("F2") }}, look at the label above {{ key("F2") }} on y
 
 Holding a function key often does a second thing. On the oscilloscope, for example, holding
 {{ key("F2") }} resets the view. The oscilloscope chapter explains each one when you reach it:
-{{ ref("scope-first", "Your first waveform") }}.
+{{ ref("scope-first", "Your first waveform") }}. To see what each key does when it is tapped and held, on the screen
+Settings was opened from, open {{ menu("Settings", "Keys & tips", "Key guide") }}.
 
 ### Short press and hold
 
