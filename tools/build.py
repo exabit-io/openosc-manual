@@ -1044,12 +1044,13 @@ class Book:
                 try:
                     marked, starts = mark_blocks((MANUAL / "chapters" / template).read_text())
                     body = self.env.from_string(marked).render(self.context)
-                except (jinja2.TemplateError, BuildError) as error:
+                except (jinja2.TemplateError, SystemExit) as error:
                     # After a firmware release a section can name a row, a text or a section that is no longer
-                    # there. A release build stops at the first; a draft build lists them all in the work list and
-                    # prints a marked stub in the section's place, so that one build shows the whole of the work.
-                    message = str(error) if isinstance(error, BuildError) else f"manual: chapters/{template}: {error}"
-                    if self.release:
+                    # there, and a tool a section calls can find the source changed under it (each stops with a
+                    # message). A release build stops at the first; a draft build lists them all in the work list
+                    # and prints a marked stub in the section's place, so that one build shows the whole of the work.
+                    message = f"manual: chapters/{template}: {error}" if isinstance(error, jinja2.TemplateError) else str(error)
+                    if self.release or not message.strip() or message.strip().isdigit():
                         raise BuildError(message) from None
                     self.broken.append({"file": f"chapters/{template}", "error": message.removeprefix("manual: ")})
                     marked, starts = "", []
