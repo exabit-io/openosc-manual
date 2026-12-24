@@ -6,11 +6,13 @@
   python3 tools/check.py --board zt703s               # names are checked against this board (default zt706s)
   python3 tools/check.py --errors                     # without the warnings
 
-Errors (exit status 1): a top heading, a key that is not on the instrument, a Settings path the firmware
-does not have, a menu item that is not a text of the firmware, a cited source file the firmware does not
+Errors (exit status 1): a top heading, a key that is not on the instrument, a path through Settings or through
+one of the menus of the keys (inventory.MENU_ROOTS: Analyze, Channel, Trigger, Measurement, Wave, Params) that the
+instrument does not have, a menu item that is not a text of the firmware, a cited source file the firmware does not
 have, a derived section without its fingerprint line, a missing sources line, a word written twice in a
 row, leftover template or to-do markers. Warnings: screen text that is not in the firmware's English
-catalogue, a section far outside the length range. A warning is a prompt to look, not a verdict.
+catalogue, a section far outside the length range, a menu path that starts inside a menu instead of at its
+name and fits no menu or more than one. A warning is a prompt to look, not a verdict.
 
 The build itself (tools/build.py) already fails on an unknown shot() or ref() and on template errors.
 """
@@ -20,6 +22,7 @@ from pathlib import Path
 import re
 import sys
 
+import jinja2
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -96,16 +99,45 @@ def words(text):
     return len(re.findall(r"[A-Za-z0-9'’-]+", text))
 
 
+class Blank(jinja2.ChainableUndefined):
+    """Stands for every helper and fact that the checker does not have when it reads a section as one board's edition."""
+    def __call__(self, *_arguments, **_named):
+        return self
+
+
 class Checker:
     def __init__(self, board):
         self.board = yaml.safe_load((REPO / "boards" / f"{board}.yml").read_text())
         self.keys = set(map(str, self.board["keys"]))
-        features = inventory.build(board)["features"]
+        found = inventory.build(board)
+        features = found["features"]
         self.settings_paths = {tuple(f["path"]) for f in features}
-        self.settings_prefixes = {path[:n] for path in self.settings_paths for n in range(1, len(path) + 1)}
+        # Every path through the menus: Settings, and the menus of the keys page by page (inventory.menu_paths()).
+        self.menu_prefixes = {path[:n] for path in self.settings_paths | {tuple(entry["path"]) for entry in found["menu_paths"]}
+                              for n in range(1, len(path) + 1)}
+        self.roots = {path[0] for path in self.menu_prefixes}
+        self.labels = {path[-1] for path in self.menu_prefixes}
         self.derived = {f["id"]: f for f in features}
+        # The chapters and sections of manual.yml that this board's edition does not have.
+        manifest = yaml.safe_load((REPO / "manual.yml").read_text())
+        applies = lambda node: board in node.get("boards", [board])  # noqa: E731
+        self.left_out, self.derives = set(), set()
+        for part in manifest["parts"]:
+            for chapter in part["chapters"]:
+                if not (applies(part) and applies(chapter)):
+                    self.left_out.add(chapter["id"])
+                if "derive" in chapter:
+                    self.derives.add(chapter["id"])
+                self.left_out |= {f"{chapter['id']}/{section['id']}" for section in chapter.get("sections", [])
+                                  if not applies(section)}
+        self.templates = jinja2.Environment(undefined=Blank, comment_start_string="{#!", comment_end_string="!#}")
         catalogue = json.loads((openosc.root() / "locales/en.json").read_text())["strings"]
         self.texts = {variant for entry in inventory.texts(catalogue).values() for variant in entry["variants"]}
+        # A narrow row shows a shorter wording of its name, and a section may quote that one.
+        self.wordings = {}
+        for entry in inventory.texts(catalogue).values():
+            for variant in entry["variants"]:
+                self.wordings.setdefault(variant, set()).add(entry["text"])
         self.firmware = set(release.tree(openosc.root(), "HEAD"))
 
         def leaves(node):  # the catalogue nests some groups of texts
@@ -141,6 +173,60 @@ class Checker:
         parts = path.relative_to(REPO / "chapters").with_suffix("").parts
         ident = "/".join(parts[:-1] if parts[-1] == "index" else parts)
         return self.derived.get(ident)
+
+    def edition_has(self, path):
+        """Whether this board's edition prints a section file."""
+        ident = path.relative_to(REPO / "chapters").with_suffix("").as_posix()
+        chapter = ident.split("/")[0]
+        if chapter in self.left_out or ident in self.left_out:
+            return False
+        if chapter not in self.derives or path == REPO / "chapters" / chapter / "index.md":
+            return True
+        feature = self.feature_of(path)     # a file about a row or a page of another board, or of no board any more
+        return feature is not None and (feature["kind"] == "row") == (path.stem != "index")
+
+    def menus_named(self, text):
+        """The menu(...) calls that this board's edition prints: those inside {% if board.id == ... %} for the other
+        board are not this board's to check. Every call of the file, when the section cannot be read that way."""
+        named = []
+        try:
+            self.templates.from_string(text).render(board=self.board, menu=lambda *path: named.append(path) or "")
+        except Exception:  # noqa: BLE001  a condition on something the checker does not have
+            return [tuple(arguments) for arguments in calls(text, "menu") if arguments]
+        return named
+
+    def same(self, written, label):
+        return written == label or label in self.wordings.get(written, ())
+
+    def fits(self, written, path):
+        return len(written) == len(path) and all(map(self.same, written, path))
+
+    def nearest(self, written):
+        """The paths of the menus that end in the last item of a wrong path, best first: those of the same menu,
+        then those that have more of the written items. Or that no menu has such a row."""
+        ends = [path for path in self.menu_prefixes if len(path) > 1 and self.same(written[-1], path[-1])]
+        if not ends:
+            return f"no menu has a row {written[-1]}"
+        mine = [path for path in ends if path[0] == written[0]] or ends
+        mine.sort(key=lambda path: (-sum(item in path for item in written), len(path), path))
+        return "the nearest: " + "; ".join(" > ".join(path) for path in mine[:3])
+
+    def menu_path(self, written, error, warn):
+        """A menu(...) call against the menus of the instrument. One that starts at the name of a menu has to be a
+        path of it. One that starts inside a menu ("Device", "Power", ... in the chapter about Settings) is only a
+        warning, because nothing in the call says which menu is meant: when it fits none, or several."""
+        shown = f"menu({', '.join(map(repr, written))})"
+        if written[0] in self.roots:
+            if not any(self.fits(written, path) for path in self.menu_prefixes):
+                error(f"{shown} is not a path of the instrument's menus; {self.nearest(written)}")
+            return
+        size = len(written)
+        inside = {path[:-size] for path in self.menu_prefixes if len(path) > size and self.fits(written, path[-size:])}
+        if not inside:
+            warn(f"{shown} does not start at the name of a menu, and it fits inside none; {self.nearest(written)}")
+        elif len({path[0] for path in inside}) > 1:
+            warn(f"{shown} does not start at the name of a menu, and it fits inside several: "
+                 + "; ".join(" > ".join(path) for path in sorted(inside)) + ": start it at the menu's name")
 
     def check(self, path):
         text = path.read_text()
@@ -178,9 +264,9 @@ class Checker:
             for key in arguments:
                 if key not in self.keys:
                     error(f'key("{key}") is not a key of the instrument: {", ".join(sorted(self.keys))}')
+        for written in dict.fromkeys(self.menus_named(text)) if self.edition_has(path) else ():
+            self.menu_path(written, error, warn)
         for arguments in calls(text, "menu"):
-            if arguments and arguments[0] == "Settings" and tuple(arguments) not in self.settings_prefixes:
-                error(f"menu{tuple(arguments)} is not a path of the firmware's Settings menu")
             for item in arguments:
                 if item not in self.texts:
                     error(f'menu(... "{item}" ...): the firmware has no text "{item}" (locales/en.json): a menu path '
