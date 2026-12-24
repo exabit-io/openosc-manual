@@ -11,6 +11,7 @@ Recovery is a small program in the instrument for installing firmware. It starts
 2. Read the status line at the bottom of the screen.
    - {{ says("USB DISK AVAILABLE") }} means Recovery started, read the storage, and started the USB drive.
    - {{ says("USB DISK START FAILED") }} means Recovery started and read the storage, but the USB drive did not start.
+   - {{ says("USB READ ONLY. CHECK FAT") }} means Recovery started, read the storage and started the drive, but the file system did not pass its check, so the computer can read it and not write to it ({{ ref("troubleshooting/read-only", "The drive is read-only, or files are gone") }}).
    - {{ says("STORAGE NOT AVAILABLE") }}, or another message about the storage in that place, means Recovery started but could not read the storage, the flash chip that holds the instrument's files.
 3. Switch off again.
 

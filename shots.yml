@@ -198,11 +198,23 @@ shots:
   decode-panel:
     tool: screens
     screen: decoder-panel
-    alt: The DECODER panel, page 1 of 2. A line says Decoder off, the Scope as it is. The rows are Protocol set to Off, View Decoder only, Update Complete and Hysteresis Auto, 10 % of swing, with More at the bottom.
+    alt: The DECODER panel, page 1 of 1. A line says Decoder off, the Scope as it is. The rows are Protocol set to Off, View Decoder only, Update Complete and Thresholds with an arrow.
   decode-table:
     tool: screens
     screen: decoder
-    alt: The oscilloscope screen split in two. The waveforms are at the top. Below is a table headed t0,us with the words DONE 8 ev, and rows each giving a time, a pair of dashes, a number and ok. One row is highlighted and marked with an arrow. The four soft keys at the bottom read Protocol, View, Jump HOLD only and Scope.
+    alt: The oscilloscope screen split in two. The waveforms are at the top. Below is a table headed t0,us with the words DONE 8 ev, and rows each giving a time, a pair of dashes, a number and ok. One row is highlighted and marked with an arrow. The four soft keys at the bottom read Protocol UART (TTL), View Split, Jump HOLD only and Off Decoder.
+  decode-uart-settings:
+    tool: screens
+    screen: decoder-uart-options-1
+    alt: The UART (TTL) page, 1 of 3. The rows are RX line set to CH1, Baud 115200 bd, Detect baud and Data bits 8, with More at the bottom.
+  decode-swd-settings:
+    tool: screens
+    screen: decoder-swd-options-1
+    alt: The SWD page, 1 of 1. The rows are SWCLK line set to CH2, Turnaround cycles 1 and WAIT/FAULT data Off.
+  decode-i3c-settings:
+    tool: screens
+    screen: decoder-i3c-options-1
+    alt: The I3C page, 1 of 1, with one row, SDA / SCL, set to SDA CH2, SCL CH1.
   bode-plot:
     tool: screens
     screen: bode

@@ -1,9 +1,10 @@
 {#! open: MAVLink, SBUS, CRSF, DShot, RC-5 and RC-6: not decoded on an instrument by us. Written from the decoders' source (include/openosc/decode/protocols/*.hpp, src/decode/table_text.cpp, src/ui/editors/decoder_properties.cpp, src/decode/machine.cpp); no picture shows them. !#}
-{#! open: MAVLink, SBUS and CRSF: from the source, the channel row and the threshold rows carry no word before "line" and "thr" (lineRole has no case for them), and the second line of the details names the SBUS polarity and the DShot bidirectional mode from the UART's Idle level setting, not from their own row. The text says so in one sentence at the end of the SBUS paragraph and one at the end of the DShot paragraph (the project lead's ruling of 2026-12-10), marked as read in the source. Not seen on an instrument; nothing is reported to the firmware's project. !#}
-{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; src:include/openosc/decode/protocols/onewire.hpp; src:include/openosc/decode/protocols/ws2812.hpp; src:include/openosc/decode/protocols/ir.hpp; src:include/openosc/decode/protocols/mavlink.hpp; src:include/openosc/decode/protocols/sbus.hpp; src:include/openosc/decode/protocols/crsf.hpp; src:include/openosc/decode/protocols/dshot.hpp; src:src/decode/protocols/mavlink.cpp; src:src/decode/protocols/crsf.cpp; src:src/decode/machine.cpp (lines 74 and 84: the SBUS and DShot decoders take their options from their own rows); src:src/decode/job.cpp; docs/DECODER_RS485_DMX512.md; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/decode/table_text.cpp (lines 586-601: the second details line of SBUS and of DShot reads the UART's setting); locales/en.json; release:v0.23.20 !#}
+{#! open: MAVLink, SBUS and CRSF: from the source, the channel row and the threshold rows carry no word before "line" and "thr" (lineRole has no case for them). Not seen on an instrument; nothing is reported to the firmware's project. !#}
+{#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; src:include/openosc/decode/protocols/onewire.hpp; src:include/openosc/decode/protocols/ws2812.hpp; src:include/openosc/decode/protocols/ir.hpp; src:include/openosc/decode/protocols/mavlink.hpp; src:include/openosc/decode/protocols/sbus.hpp; src:include/openosc/decode/protocols/crsf.hpp; src:include/openosc/decode/protocols/dshot.hpp; src:src/decode/protocols/mavlink.cpp; src:src/decode/protocols/crsf.cpp; src:src/decode/machine.cpp (lines 74 and 84: the SBUS and DShot decoders take their options from their own rows); src:src/decode/job.cpp; docs/DECODER_RS485_DMX512.md; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/decode/table_text.cpp (the second details line of SBUS and of DShot reads its own row); src:src/decode/table_history.cpp (the RS-485 table's recent rows); locales/en.json; release:v0.23.20 !#}
 Choose any of these as {{ says("Protocol") }} in the decoder panel. See
 {{ ref("scope-decode/what-decoding", "What a decoder does") }} for the views and keys. Each paragraph
-says what the bus is and which settings matter.
+says what the bus is and which settings matter; the settings are on {{ says("Protocol settings") }} and the levels on
+{{ says("Thresholds") }}. SMBus, I3C, SWD, cJTAG, SDI-12 and DCF77 have sections of their own.
 
 ::: {.callout .safety}
 Measuring a circuit with another ground potential, such as mains-powered equipment, a car or anything
@@ -21,7 +22,9 @@ voltages, so set the channel to DC coupling. The settings are those of UART, exc
 **RS-485** carries serial characters on a pair of wires. Speed, parity and so on are those of UART,
 and {{ says("Detect baud") }} works. Set both channels to DC coupling. If the difference between the
 channels is negative while the line is idle, set {{ says("Polarity") }} to
-{{ says("Inverted (idle low)") }}.
+{{ says("Inverted (idle low)") }}. In {{ says("Decoder only") }} while the picture runs, the table also keeps up to 12 recent rows from
+earlier pictures, marked {{ says("hist") }}; a message cut off by the picture gives a warning. {{ key("AUTO") }} then sets up a
+capture that begins at the next message's first start bit. Held pictures and saved files show only the current one.
 
 ::: {.callout .safety}
 **Connecting to an RS-485 pair.** The probe ground clips set the reference for both channels, and they
@@ -99,7 +102,7 @@ instrument, and there is no practice circuit for them: what follows is read from
 one line. Put the probe tip on the signal pin of the connector and the ground clips on the ground pin of the same
 connector, and put no probe tip or ground clip on a battery lead or a motor wire. Before the probe goes on, find the
 signal's voltage against that ground, spikes included, in the equipment's documents, as in step 3 of the RS-485 box; if
-you cannot, stop. The row below {{ says("Update") }} chooses the channel, and the threshold starts at 1.65 V, as for UART.
+you cannot, stop. The first row of {{ says("Protocol settings") }} chooses the channel, and the threshold starts at 1.65 V, as for UART.
 
 **MAVLink** is the language in which a drone's flight controller talks to a ground station, over a serial port or a
 telemetry radio. The decoder reads 8N1 characters (eight data bits, no parity, one stop bit, least significant bit
@@ -121,7 +124,7 @@ The data column shows the first four channels in decimal, and the details show e
 18, frame lost and failsafe. {{ says("FS") }} marks a frame with the failsafe flag, which the decoder does not count as an
 error of the line. A parity error reads {{ says("PE") }} and a framing error {{ says("FE") }}. The speed is fixed, so
 there is no {{ says("Baud") }} row. {{ says("Idle level") }} starts on {{ says("Inverted (idle low)") }}, the standard
-signal; choose {{ says("Normal (idle high)") }} for a tap where the signal is not inverted. In this release the word that the second line of the details gives for the polarity, "inv" or "norm", follows the Idle level setting of the UART and not this row, so it can disagree with the row you chose. The row is what the decoder uses. We read this in the firmware's source and have not seen it on an instrument.
+signal; choose {{ says("Normal (idle high)") }} for a tap where the signal is not inverted.
 
 **CRSF** is the link between a Crossfire or ExpressLRS radio receiver and a flight controller. It is a serial line at
 420000 baud, 8N1, idling high. A frame is an address byte, a length byte, a type byte, the payload and a check byte (CRC).
@@ -144,7 +147,7 @@ The {{ says("Mode") }} row has two choices, {{ says("Unidirectional") }}, the st
 answers on the same wire. The decoder shows each answer as a row of its own: the motor's speed in eRPM (electrical
 revolutions per minute) and the period behind it, or an extended-telemetry quantity such as a temperature, a voltage or a
 current, or "stopped". Choose {{ says("Bidirectional") }} only for a controller whose telemetry is on, and
-{{ says("Unidirectional") }} for plain DShot. In this release the word "bidir" on the second line of the details follows the Idle level setting of the UART and not the {{ says("Mode") }} row, so it can show when you chose {{ says("Unidirectional") }} and be missing when you chose {{ says("Bidirectional") }}. The row is what the decoder uses. We read this in the firmware's source and have not seen it on an instrument.
+{{ says("Unidirectional") }} for plain DShot.
 
 ### If the table stays empty
 

@@ -20,33 +20,35 @@ between bytes are counted.
 
 ### Set up the decoder
 
-1. Press {{ key("F4") }}, choose {{ says("Decoder") }}, then {{ says("Protocol") }} and pick
+1. Press {{ key("F4") }}, choose {{ says("Protocol decoder") }}, then {{ says("Protocol") }} and pick
    {{ says("UART (TTL)") }}.
-2. Set {{ says("RX line") }} to the channel your probe is on.
-3. Set the speed. The starting values are 115200 baud, 8 data bits, no parity, 1 stop bit, least
-   significant bit first and idle level high. Change the ones that differ for your device.
+2. Open {{ menu("Analyze", "Protocol decoder", "Protocol settings") }} and set {{ says("RX line") }} to the channel your probe is on.
+3. Set the speed, on the same page. The starting values are 115200 baud, 8 data bits, no parity, 1 stop bit, least
+   significant bit first and idle level high. Change the ones that differ for your device. {{ says("Data format") }} is
+   {{ says("Hex") }} at the start; {{ says("ASCII") }} shows the letters.
 
    ::: {.callout .tip}
-   {{ says("Baud") }} is the {{ row_number("panel/scope/decoder/decoder-baud") }} row of the decoder panel: press {{ key("↓") }} until it is highlighted
-   (More ↓ at the foot of a page means more rows below). Press {{ key("MENU") }}: {{ key("↑") }} and {{ key("↓") }} step
+   {{ says("Baud") }} is the second row of the page. Press {{ key("MENU") }} on it: {{ key("↑") }} and {{ key("↓") }} step
    through the standard rates, {{ key("←") }} and {{ key("→") }} make fine changes.
    :::
 
-4. Press {{ key("F4") }} twice: once back to {{ says("ANALYZE") }}, once to the table. Do not press it
-   a third time, because on the table {{ key("F4") }} switches the decoder off.
+4. Press {{ key("F4") }} three times: back to the panel, to {{ says("ANALYZE") }}, then to the table. Do not press it
+   a fourth time, because on the table {{ key("F4") }} switches the decoder off.
+
+{{ shot("decode-uart-settings", "The first page of the UART settings. The other rows are below.") }}
 
 ### Let it find the speed
 
 1. Press {{ key("HOLD") }} to stop on a picture that contains some data.
 2. On the table or split view, press {{ key("F1") }} to open the decoder panel. Do not press
-   {{ key("F4") }} here: on this screen it switches the decoder off. {{ says("Detect baud") }} is the {{ row_number("panel/scope/decoder/decoder-detect-baud") }} row,
-   right after {{ says(row_after("panel/scope/decoder/decoder-detect-baud")) }}: press {{ key("↓") }} until it is highlighted (More ↓ at the foot of a page means more rows below). Press
-   {{ key("MENU") }}. It is offered for UART, RS-232 and RS-485 only.
+   {{ key("F4") }} here: on this screen it switches the decoder off. Choose {{ says("Protocol settings") }} and press
+   {{ key("MENU") }}; {{ says("Detect baud") }} is the third row, after {{ says("Baud") }}. Press {{ key("MENU") }} on it. It is offered for
+   UART, RS-232 and RS-485 only.
 3. It says {{ says("measuring") }} with a percentage, then offers a rate with a question mark and
    {{ says("MENU") }}.
 4. Press {{ key("MENU") }} again to accept it. Nothing is changed until you do. If it cannot be sure,
    it says {{ says("no sure rate") }}.
-5. Press {{ key("F4") }} once to return to the table.
+5. Press {{ key("F4") }} twice to return to the table: once to the panel, once more.
 
 If Detect baud cannot give a rate, or cannot start, the screen says why. The first line of the message names the problem:
 
@@ -68,7 +70,8 @@ a status. A word sent in one go is one row, for example {{ says("48 65 6C 6C 6F"
 spells **Hello**. A character with an error gets a row of its own. A row too long for the table ends in
 {{ says("~") }}.
 
-To see every byte with its letter, select the row with {{ key("↑") }} or {{ key("↓") }} and press
+With {{ says("Data format") }} on {{ says("ASCII") }} the table shows the characters; a byte that is not a printable character
+shows as \\n, \\r, \\t, \\0 or \\x and two hex digits. To see every byte with its letter, select the row with {{ key("↑") }} or {{ key("↓") }} and press
 {{ key("MENU") }}. The details start with the timing and the settings used. Press {{ key("↓") }} until
 you reach the bytes at the end, eight to a line with their characters beside them.
 
@@ -85,10 +88,10 @@ stay visible. A 9-bit value shows three hex digits. A character too narrow for a
 ### When it reads rubbish
 
 - **Every byte is wrong.** The speed or the format does not match. Try {{ says("Detect baud") }}.
-- **Everything is inverted.** Set {{ says("Idle level") }} to {{ says("Low (inverted)") }}.
+- **Everything is inverted.** Set {{ says("Idle level") }}, on {{ says("Protocol settings") }}, to {{ says("Low (inverted)") }}.
 - **Nothing at all.** Check the line row. The threshold, the voltage that separates low from high, starts
-  at 1.65 V. If your signal never crosses it, change the threshold row in the decoder panel. It is further down
-  the panel: press {{ key("↓") }} until the row labelled {{ says("RX thr CH1") }} shows for channel 1 (More ↓ at the foot of a page means more rows below).
+  at 1.65 V. If your signal never crosses it, press {{ key("F1") }}, open {{ says("Thresholds") }} and change
+  {{ says("RX thr CH1") }} (for channel 1).
 
 ::: {.callout .try}
 Make your board send the same word over and over, stop on it with {{ key("HOLD") }}, open the details

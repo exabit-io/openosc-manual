@@ -17,11 +17,10 @@ whether it reads or writes.
    starting arrangement.
 2. Switch on both channels and get the traffic on screen. See
    {{ ref("scope-trigger/edge", "The edge trigger") }}.
-3. Press {{ key("F4") }}, choose {{ says("Decoder") }}, then {{ says("Protocol") }} and pick
-   {{ says("I2C") }}.
-4. If your wires are the other way round, change {{ says("SDA / SCL") }}.
-5. Press {{ key("F4") }} twice: once back to {{ says("ANALYZE") }}, once to the table. A third press
-   would switch the decoder off.
+3. Press {{ key("F4") }}, choose {{ says("Protocol decoder") }}, then {{ says("Protocol") }} and pick
+   {{ says("I2C") }}. If your device speaks SMBus, choose {{ ref("scope-decode/smbus", "SMBus") }} instead.
+4. If your wires are the other way round, open {{ says("Protocol settings") }} and change {{ says("SDA / SCL") }}.
+5. Press {{ key("F4") }} until the table shows, and no further: one more press switches the decoder off.
 
 Each row of the table is one transaction. The identifier column shows the address in hex followed by
 {{ says("R") }} for read or {{ says("W") }} for write, for example {{ says("68W") }}. The data column
@@ -39,8 +38,8 @@ the chip-select wire, so the panel says {{ says("SPI without CS: words from paus
    can be changed.
 2. Get the traffic on screen.
 3. Choose {{ says("SPI") }} as the protocol.
-4. Check these rows against your device's documentation. The first, {{ says("SCLK / data") }}, is the {{ row_number("panel/scope/decoder/decoder-sclk-data") }} row of the
-   decoder panel, and the others follow it: press {{ key("↓") }} to reach them (More ↓ at the foot of a page means more rows below).
+4. Open {{ says("Protocol settings") }} and check these rows against your device's documentation. {{ says("SCLK / data") }} is
+   the first, and the others follow it: press {{ key("↓") }} to reach them.
 
 | Row | Starting value | What it is |
 |---|---|---|

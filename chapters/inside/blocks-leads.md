@@ -52,8 +52,8 @@ What we know of the charging part on our board is in {{ ref("opening/cell-choice
 
 ### How far the firmware's statement goes
 
-The file that names the two pins of this board, the power key and the charge status (zt706s.hpp), says of itself: "Not yet run on hardware." The wiki says of the
-ZT-706S: "Runs on users' units; many features untested on this model." One ZT-706S of ours ran OpenOSC
+The file that names the two pins of this board, the power key and the charge status (zt706s.hpp), says of itself: "Not yet run on hardware." The wiki calls the
+ZT-706S "Supported with a separate firmware image" and asks its owners to report what works. One ZT-706S of ours ran OpenOSC
 {{ board.observed.on_firmware }}. So the drawing is what a firmware that starts on this board sets up. It does not say
 that each line was tried.
 

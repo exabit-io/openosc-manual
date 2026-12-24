@@ -84,7 +84,7 @@ lift both leads. Then press {{ key("MODE") }} to go back to the oscilloscope.
 9. The screen asks you to apply the reference. Move only the tip, to the output you measured, then choose
    {{ says("Reference applied") }} and press {{ key("MENU") }}.
 10. The review shows the measured span, the correction and the gain in force. Choose {{ says("Save") }} to keep
-   the result, or {{ says("Cancel") }} to discard it. A correction must be between 0.8 and 1.25.
+   the result, or {{ says("Cancel") }} to discard it. The Gain page then shows again. A correction must be between 0.8 and 1.25.
 
 A new gain applies to new captures. A held capture keeps the scale it was taken with. Before you rely on it, check
 it: measure a second voltage that you know on the same V/div, on a new capture.
@@ -192,7 +192,8 @@ A new result replaces the old one. Switching a correction off does not bring bac
 ### Reloading and switching corrections off
 
 - After you edit a calibration file on a computer, choose
-  {{ ref("settings/device/scope-calibration/reload-calibration-json", "Reload calibration JSON") }}. It reads the
+  {{ ref("settings/device/scope-calibration/reload-calibration-json", "Reload calibration JSON") }}. It asks
+  {{ says("RELOAD CALIBRATION JSON?") }} first, with Cancel selected: choose {{ says("Reload") }}, and it reads the
   zero, PWM, gain and interleave-offset files again. It does not reread the ZT-703S gain-and-timing profile.
 - {{ ref("settings/device/scope-calibration/use-factory-zero", "Use factory zero") }} switches off both zero
   corrections. {{ ref("settings/device/scope-calibration/gain/use-factory-gain", "Use factory gain") }} switches

@@ -68,5 +68,5 @@ by itself show conduction. We have not established the states this diode can be 
 - **The order.** Read the two ends again, the end with the printed lines first this time, with the set-up unchanged, and take the same
   difference: the end nearer the oscilloscope sockets less the end with the printed lines. It should come out the same. If it does not, the board may have changed between the readings, so read
   again, and check that the clip is on the ground point and the tip is on the end you meant.
-- **The supply.** If the figure is larger than the cell's own (read under {{ menu("Display", "Battery") }}, set to volts), check the
+- **The supply.** If the figure is larger than the cell's own (read under {{ menu("Settings", "Display", "Status bar", "Battery") }}, set to volts), check the
   set-up first. We have not established what feeds this diode, so a large figure is not on its own a fault.
