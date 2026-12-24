@@ -24,7 +24,9 @@ ratio each moment, so a sweep from 100 Hz to 10 kHz spends as much time between 
 2. Press {{ key("F3") }} to open the Params panel. Choose the {{ says("Sweep / Burst") }} row and press {{ key("MENU") }}.
 3. Choose {{ says("Sweep") }}, press {{ key("MENU") }}, pick {{ says("Linear") }} or {{ says("Log") }} with
    {{ key("↑") }} or {{ key("↓") }}, and press {{ key("MENU") }} to keep it.
-4. Choose {{ says("Sweep start") }} and {{ says("Sweep stop") }}, and set the two frequencies. They move in steps of the
+4. Choose {{ says("Sweep start") }} and {{ says("Sweep stop") }}, and set the two frequencies. Every row of this page is changed
+   as in step 3, the way of every menu ({{ ref("tour/panels", "Moving around") }}): {{ key("MENU") }} opens the row, the arrow
+   keys change it, {{ key("MENU") }} keeps it and {{ key("F4") }} gives the change up. The two frequencies move in steps of the
    1-2-5 series.
 5. Choose {{ says("Sweep time") }} to set how long one pass takes, from 0.1 s to 600 s.
 6. Choose {{ says("Direction") }}: {{ says("Up") }}, {{ says("Down") }} or {{ says("Up-down") }}. Up-down takes twice the
@@ -54,17 +56,19 @@ Enabling a burst turns the sweep off, and enabling a sweep turns the burst off. 
 switch back without setting them again.
 
 ::: {.callout .try}
-Set a Linear sweep from 100 Hz to 10 kHz with a sweep time of 10 seconds, and start it. Put CH1 on the oscilloscope and
-watch the wave become denser as the frequency rises. Then turn Burst on with 3 cycles and 4 idle periods. At 1 kHz the
+Set a Linear sweep from 100 Hz to 10 kHz with a sweep time of 10 seconds, and start it. Connect the generator's output to
+CH1 and tap {{ key("MODE") }} for the oscilloscope, as in {{ ref("generator/what-for", "Feed the signal into the oscilloscope") }}:
+the generator keeps running. Watch the wave become denser as the frequency rises. Then turn Burst on with 3 cycles and 4 idle periods. At 1 kHz the
 group is 3 ms of signal and 4 ms of pause, repeating every 7 ms.
 :::
 
 ### What the limits say
 
-- **The highest frequency.** A sweep or a burst runs on the DAC. At the 200 MHz timer clock, sine and positive sine go no
+- **The highest frequency.** A sweep or a burst runs on the DAC, and its limit depends on the processor's clock, which
+  {{ ref("settings/device/performance/run-mode", "Run mode") }} sets and shows. At the 200 MHz clock, sine and positive sine go no
   higher than 223.214 kHz. At 280 or 360 MHz, sine reaches 344 kHz and positive sine 294 kHz. Half sine reaches 129 kHz,
   and the other shapes reach 100 kHz at all three clocks. The list stops at the highest frequency of the shape and clock.
-- **A slower profile.** If you change to a clock profile that cannot play the saved sweep, the output stops. Reduce
+- **A slower profile.** If you change Run mode to a clock that cannot play the saved sweep, the output stops. Reduce
   {{ says("Sweep stop") }}, or return to a profile that can play it, before you start again.
 - **Steps.** The sweep moves in steps. The timer advances about every 10 ms, and the frequency readout updates about every
   100 ms. A busy screen or a file operation can delay a step, so some frequencies can be skipped. That is how the sweep is

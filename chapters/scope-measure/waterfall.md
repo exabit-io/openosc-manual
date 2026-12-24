@@ -25,10 +25,11 @@ oldest rows.
 {{ shot("scope-waterfall", "The Waterfall view with a steady test signal. Coloured marks stand in a band at the top of the grid, one short row for each record, with a white line under them where the next row goes.") }}
 
 The strip below the rows shows the frequency at the left and right edges, the FFT source, its coupling and window, and the
-length of the transform. A tick marks each division when the grid is on. The footer shows the peak frequency and the
-frequency span of one division.
+length of the transform. A tick marks each division when the grid is on. The first page of the boxes above the grid shows
+{{ says("Pk") }}, the frequency of the tallest spike, and the frequency covered by one division, as in the FFT view
+({{ ref("scope-measure/math-fft", "MATH and FFT") }}). {{ key("REL") }} turns the pages; the picture shows the readouts page.
 
-The colours mean amplitude. With the dBFS scale, they run from black at minus 80 dBFS through blue, cyan, green, yellow and
+The colours mean amplitude. With the dBFS scale, which counts downwards from the largest signal the instrument can record, they run from black at minus 80 dBFS through blue, cyan, green, yellow and
 red to white at 0 dBFS. With the linear scale, they run from zero to the full-scale amplitude of the converter, so a colour
 means the same amplitude in every row.
 

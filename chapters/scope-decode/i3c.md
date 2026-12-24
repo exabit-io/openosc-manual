@@ -24,7 +24,7 @@ device asking for attention over the data line. **Hot-Join** is a device announc
 5. Use a fast time per division ({{ ref("scope-controls/horizontal", "Time per division") }}): a fast bus needs several
    samples in each bit.
 
-{{ shot("decode-i3c-settings", "The I3C settings page: one row, which channel is which.") }}
+{{ shot("decode-i3c-settings", "The I3C settings page: one row, which channel is which. Here it is set the other way round from step 1: SDA on CH2 and SCL on CH1.") }}
 
 ### Read the table
 

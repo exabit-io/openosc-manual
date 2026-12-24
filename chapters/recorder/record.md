@@ -9,7 +9,8 @@ Opening the Recorder does not start a recording: it starts a live preview only.
 1. Be on the oscilloscope or the multimeter screen.
 2. Press {{ key("HOLD") }} and {{ key("MODE") }} together. Either key may go down first. Press the second one before the
    first has been held long enough for its own action.
-3. The Recorder opens with the {{ says("LIVE") }} badge. Nothing is written to the instrument yet.
+3. The Recorder opens with the {{ says("LIVE") }} badge, on the source you came from: the multimeter from the multimeter
+   screen, a channel from the oscilloscope. Nothing is written to the instrument yet.
 
 If the screen was dark, let go of both keys and press them together again.
 
@@ -56,6 +57,6 @@ that has been silent for two seconds.
 
 ::: {.callout .try}
 Set the multimeter to DC voltage, with the red lead in the **V** jack and the black lead in **COM**, and touch the leads
-across a small battery. Then open the Recorder with {{ key("HOLD") }} and {{ key("MODE") }}. Press {{ key("HOLD") }} and leave it for a minute. Then press {{ key("HOLD") }} again and look at the whole
-recording.
+across a small battery. Then open the Recorder from the multimeter screen with {{ key("HOLD") }} and {{ key("MODE") }}. Tap {{ key("HOLD") }} once and
+let the recording run for a minute. Then tap {{ key("HOLD") }} again and look at the whole recording.
 :::

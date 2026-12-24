@@ -66,5 +66,6 @@ bit and the two data bytes.
 
 - **Nothing decodes.** Swap the channels in {{ says("SDA / SCL") }}, or move the threshold inside the signal's swing.
 - **Every message reads {{ says("PEC") }}.** The device may send none. Set {{ says("Checksum") }} to {{ says("Off") }}.
-- **Marked doubtful or {{ says("CUT") }}.** Use a faster time per division for the first, a slower one for the second, or
+- **Rows marked {{ says("?") }}, {{ says("Fs?") }} or {{ says("CUT") }}.** The first two say that the timing is uncertain: use a faster time per
+  division. {{ says("CUT") }} says that the message runs off the edge of the record: use a slower one, or
   move the trigger ({{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}).

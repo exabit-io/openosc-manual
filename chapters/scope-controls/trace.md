@@ -43,7 +43,7 @@ The phosphor modes work in the Y-T view and in Y-T plus FFT.
   train it shows the two levels, with the transitions faint.
 
 {{ says("Density duration") }} appears for {{ says("Colors") }}: it sets how long old records still count. {{ says("Auto") }}
-follows {{ says("Persistence") }}, or 1 s when Persistence is off; the other choices are fixed times. {{ says("Density color") }}
+follows {{ says("Persistence") }} ({{ ref("scope-measure/xy-reference", "Persistence") }}), or 1 s when Persistence is off; the other choices are fixed times. {{ says("Density color") }}
 appears for {{ says("Mono") }} and the three phosphor modes: it sets the colour of the shading.
 
 Averaging takes priority over the phosphor modes. With {{ says("HD mean") }} set on {{ says("Samples") }}, or frame averaging

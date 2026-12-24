@@ -6,8 +6,8 @@ the maths trace, the reference, the cursors, the trigger marker and the readouts
 **The choices.** {{ says("Scheme") }} sets a starting set of colours: {{ says("Current") }} (the default, the colours the
 screen has now), {{ says("High contrast") }}, {{ says("Daylight") }} and {{ says("Amber") }}. {{ says("Element") }} chooses one
 part of the screen. {{ says("Color") }} then sets that part's colour: {{ says("Default") }} keeps the scheme's colour, and the
-other choices are the sixteen colours from White to Paper. {{ says("Red") }}, {{ says("Green") }} and {{ says("Blue") }} set the
-amounts of the colour you chose.
+other choices are the sixteen colours from White to Paper. The rows {{ says("Red") }}, {{ says("Green") }} and {{ says("Blue") }} then set
+how much red, green and blue the colour you chose is mixed from.
 
 **What can go wrong.** A colour that is hard to see can be put back. {{ says("Reset element") }} takes back your change
 to the chosen element, and {{ says("Reset all") }} takes back every change.

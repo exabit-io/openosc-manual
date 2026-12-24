@@ -88,7 +88,8 @@ measurement inputs.
 - **The session does not start.** If the screen says {{ says("Session needs a DMM reading first") }}, wait for a value on
   the screen, then start it again.
 - **The file cannot be created.** The screen says {{ says("Cannot start CSV logging") }}. Check the storage, then try again.
-- **The session ends with the storage full.** Its file reached the 4 MiB limit. Use a shorter duration, or a longer interval.
+- **The session ends with the words {{ says("storage full") }}.** That is what the firmware says when the session's file reaches its
+  limit of 4 MiB; the drive need not be full. Use a shorter duration, or a longer interval.
 - **The times look wrong in the spreadsheet.** The instrument has no clock that survives a power cycle, so every time in
   a session counts from its start. To get real times, write down when you started, and add the seconds to that time.
 

@@ -20,10 +20,11 @@ uses **Pillow**, a free add-on for Python that reads and writes pictures.
    `make_boot_splash.py`, in the folder named `scripts`.
 2. Install Pillow, version 9.1 or later, with `python3 -m pip install Pillow`. On Windows, type `python` where we write
    `python3`. Some Linux systems refuse this command; on Debian 12, or Ubuntu 24.04 and later, install the system's own
-   package `python3-pil` instead.
+   package instead, with `sudo apt install python3-pil`.
 3. Put your picture in the folder with the program, open a terminal in that folder and run
    `python3 make_boot_splash.py my-picture.png`, with your file's name in place of `my-picture.png`.
-4. A file named `BOOT.RGB` appears in the same folder. It is 153,616 bytes long.
+4. A file named `BOOT.RGB` appears in the same folder. It is 153,616 bytes long: 16 bytes that say what the file is and
+   carry a checksum, then two bytes for each of the 320 by 240 pixels.
 
 The screen is 320 pixels wide and 240 high. The program makes your picture as large as fits inside that without stretching
 it, and fills what is left at the sides, or above and below, with black. Transparent parts become black too. Colours are

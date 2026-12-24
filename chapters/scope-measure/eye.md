@@ -5,7 +5,7 @@ signal into pieces of that length and lays thousands of them on top of each othe
 pieces fall on the same few lines, and an empty space stays open in the middle. That space is the eye. Where levels
 vary or edges come early and late, the lines spread, and the eye closes.
 
-{{ shot("meas-eye", "An open eye, from the firmware's own test signal at 10 Mb/s. Red is where most traces run, blue where few do. The red outline in the middle is a mask, and PASS says that no trace crossed it.") }}
+{{ shot("meas-eye", "An open eye on a data line at 10 Mb/s. The firmware's own screen test drew it, from a signal it makes up: it is not the instrument's test signal, and not taken from an instrument. Red is where most traces run, blue where few do. The red outline in the middle is a mask, and PASS says that no trace crossed it.") }}
 
 **For:** finding out why a data line loses bits now and then. One bit on the ordinary screen looks right; the one bad
 bit in ten thousand is what makes the errors, and the eye keeps it on the screen. Use it on a long cable, on a line

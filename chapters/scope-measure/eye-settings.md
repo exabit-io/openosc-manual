@@ -42,7 +42,7 @@ has moved that reading by
 
 $$9.5 \times 0.015 \approx 0.14$$
 
-of a bit, and the receiver still reads near the middle. At 5 % it is almost half a bit, and the receiver reads the wrong one. The eye shows it:
+of a bit, and the receiver still reads near the middle. At 5 % it is almost half a bit: the receiver reads at the very edge of the bit, and the least jitter makes it read the next one. The eye shows it:
 the later bits of the frame drift, and the crossings grow wide on one side.
 
 ### Threshold, window and history

@@ -21,7 +21,9 @@ keeps the data that was already saved, and the file list can open its complete r
 2. Choose the file with {{ key("↑") }} or {{ key("↓") }}.
 3. Press {{ key("F1") }}, {{ key("MENU") }} or {{ key("HOLD") }} to open it. It opens in the view described in
    {{ ref("recorder/review", "Look back through a recording") }}.
-4. Press {{ key("F4") }} or {{ key("MODE") }} to go back to the preview.
+4. To leave the list without opening a file, press {{ key("F4") }} or {{ key("MODE") }}: you are back on the preview. From an
+   opened recording, {{ key("HOLD") }} or {{ key("F3") }} goes back to the preview, and {{ key("F4") }} or {{ key("MODE") }} leaves the
+   Recorder.
 
 {{ shot("recorder-files", "The Recorder file list, under the folder /openosc/LOGS. It lists REC00001.CSV and REC00002.TMP, with the second one highlighted. The keys read Open MENU, Delete All, Delete and Back LIVE.") }}
 

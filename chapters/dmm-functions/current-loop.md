@@ -25,11 +25,11 @@ supplies the loop, and that the supply is separated from mains, do not connect.
 
 ### How to measure
 
-1. Plug the black lead into **COM** and the red lead into the **mA** jack. Check that the hint at the top reads
-   {{ says("COM+mA") }}.
-2. Press {{ key("F3") }} for the current group, then {{ key("F4") }} to step through the modes. The order is mA DC, mA AC,
-   and then the 4-20 mA loop. The loop is offered while the row F4 4-20 mA is on, as it is on a new installation
-   ({{ ref("dmm-tools/function-keys", "What F2 and F4 offer") }}).
+1. Plug the black lead into **COM** and the red lead into the **mA** jack.
+2. Press {{ key("F3") }} for the current group. While a current function shows, {{ key("F4") }} steps through the milliamp
+   functions: press it for mA DC, again for mA AC, and a third time for the 4-20 mA loop. The loop is offered while the row
+   F4 4-20 mA is on, as it is on a new installation ({{ ref("dmm-tools/function-keys", "What F2 and F4 offer") }}). Check that
+   the hint at the top now reads {{ says("COM+mA") }}.
 3. Open the loop's settings, described below, and check the span and the unit.
 4. Put the meter in series with the loop, and read the screen.
 5. When you finish, lift both leads, and move the red lead back to the **V** jack, as in {{ ref("dmm-functions/current", "Return the red lead to V") }}.
@@ -37,6 +37,9 @@ supplies the loop, and that the supply is separated from mains, do not connect.
 ### The screen
 
 {{ shot("dmm-current-loop", "The 4-20 mA loop at 12.000 mA: 12.000 mA in the large digits and 50.0% below, with the 4-20 mA sign on the function row.") }}
+
+These pictures are drawn by the firmware's own screen test. MIN, MAX and AVG read the same in all of them and do not belong
+to the reading shown.
 
 At 12.000 mA the default view shows **12.000 mA** in the large digits and **50.0%** below them. Choose **Large digits**,
 below, to show the scaled value in the large digits instead, for example 122.0 °F with the 32 to 212 °F preset. REL shows
@@ -62,8 +65,7 @@ the scaled value are not shown, but the current still is. On the linear scale, 3
 
 ### The settings
 
-Open {{ menu("Measurement", "4-20 mA loop") }}, the {{ row_number("panel/meter/measurement/current-loop-row") }} row of the
-Measurement list. On the 0-20 mA input the page is titled 0-20 mA loop. The changes save themselves.
+Open {{ menu("Measurement", "4-20 mA loop") }}, a row further down the Measurement list, past {{ says("More ↓") }} at the foot of a page. On the 0-20 mA input the page is titled 0-20 mA loop. The changes save themselves.
 
 {{ shot("dmm-current-loop-panel", "The 4-20 mA LOOP page, page 1 of 3: Preset Custom, the 4 mA value, the 20 mA value and Unit Auto, with More at the foot.") }}
 
@@ -77,7 +79,9 @@ Measurement list. On the 0-20 mA input the page is titled 0-20 mA loop. The chan
 - **Input span** is {{ choices("panel/meter/current-loop/current-loop-input") }}: the current at the bottom of the span.
 - **Transfer** is {{ choices("panel/meter/current-loop/current-loop-transfer") }}. Use square root for a linear
   differential-pressure signal: at 8 mA on a 4–20 mA input it gives 50 %.
-- **NAMUR NE43** turns on the {{ says("FAULT LO") }} and {{ says("FAULT HI") }} tags. It applies to the 4-20 mA span only.
+- **NAMUR NE43** turns on the {{ says("FAULT LO") }} and {{ says("FAULT HI") }} tags. NAMUR NE43 is a recommendation of the
+  process industry: a transmitter that finds a fault in itself says so with a current well outside the span. Turn the row
+  on when the transmitter's data sheet says it signals its faults that way. It applies to the 4-20 mA span only.
 - **Large digits** chooses {{ choices("panel/meter/current-loop/current-loop-readout") }} for the large digits.
 - **Reset to 0-100%** restores the default linear 4–20 mA scale, with 0 to 100 % and NAMUR off, and mA in the large digits.
 
@@ -89,8 +93,8 @@ and the bar graph and the analog dial cover 0 to 100 % of the span.
 A per-packet CSV file, described in {{ ref("dmm-tools/logging", "Logging to a file") }}, ends with four columns that are filled
 while the 4-20 mA mode shows: `loop_percent`, the percentage after the transfer; `loop_value`, the mapped value at the resolution set; `loop_unit`,
 the unit; and `loop_state`, one of `in_span`, `low`, `high`, `open`, `fault_low`, `fault_high` or `overload`. With the loop open, only
-`loop_state` is filled. In every other function the four columns are empty. The same settings can be read and written over the remote commands, as the
-`SYST:DMM:CONT` rows.
+`loop_state` is filled. In every other function the four columns are empty. The same settings can be read and written over the remote commands: they are the
+commands that begin `SYST:DMM:CONT` in {{ ref("computer/remote-commands", "The commands, and the programs that use them") }}.
 
 ### What can go wrong
 

@@ -10,8 +10,8 @@ returning to a group brings you back to that group's first function. The remembe
 instrument is switched off. The choices are {{ says("Off") }} (the default) and {{ says("On") }}.
 
 **When to change it.** Turn it on when you switch between groups and want each group to return to where you left it.
-For example, with both leads lifted, press F2 for the Diode group, then F1 for voltage; pressing F2 again then returns
-to Diode, not to that group's first function.
+For example, with both leads lifted, press F2 until the diode function shows, then F1 for voltage; pressing F2 again then
+returns to the diode function, not to that group's first function.
 
 **F2 priority.** The function that F2 starts on when it is pressed from another key's group. Its choices are Default,
 then Resistance, Continuity, Diode and Capacitance.

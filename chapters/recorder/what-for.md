@@ -8,7 +8,7 @@ it, not only a number. The instrument has other ways to keep an eye on a value, 
 - The oscilloscope's {{ ref("scope-controls/roll", "Roll mode") }} shows a slow signal as it moves across the screen. It
   does not save a file.
 - The multimeter's {{ ref("dmm-tools/logging", "logging") }} writes readings to files in the background, as a table of numbers.
-  Use it when you want every reading, and the numbers, in a spreadsheet.
+  Use it when you want the numbers themselves, in a spreadsheet.
 
 The Recorder follows one source at a time: one channel of the oscilloscope, or the multimeter's current function. It shows
 one measurement of that source, such as its peak-to-peak voltage, its frequency or its average.

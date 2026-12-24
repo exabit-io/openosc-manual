@@ -58,8 +58,10 @@ Recovery and the firmware each make their own checks, so update both ({{ ref("in
    confirm a repair: a repair writes to the drive, and frees what nothing lists any more.
    {{ ref("install/empty-drive", "If the drive looks empty") }} takes you through the report, one choice at a time.
 3. If the report says {{ says("REPAIR ON PC REQUIRED") }}, or the repair ends with {{ says("DISK REMAINS READ ONLY") }}, the
-   repair cannot do it. {{ says("FORMAT EXTERNAL DISK") }}
-   makes a new drive and **erases every file**, the font pack too, so copy first.
-4. When the drive is whole again, copy your saved files back. For another language, install your localised `.OSC` again.
+   repair cannot do it. The first message speaks of a PC, but a computer cannot write to this drive either while it is
+   read-only, so what is left is the format: {{ says("FORMAT EXTERNAL DISK") }} makes a new drive and **erases every file**,
+   the font pack too, so copy first. Its steps are in {{ ref("install/empty-drive", "If it says REPAIR ON PC REQUIRED") }}.
+4. When the drive is whole again, copy your saved files back. For a language other than English, install the firmware file
+   of your language again, the localised `.OSC`, as in {{ ref("install/updating", "Updating later") }}.
 
 We have not tried these steps on a read-only instrument.
