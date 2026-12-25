@@ -417,7 +417,7 @@ class Book:
         file. Only for a board whose front was read off an instrument: {% if board.front_panel is defined %}."""
         drawing = described(front.svg(self.board), front.alt(self.board))
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
-                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+                f'<figcaption>{_caption(caption)}</figcaption>\n</figure>\n```\n\n')
 
     def blocks(self, caption):
         """Our own block diagram of how the firmware connects the processor to the other blocks (tools/blocks.py).
@@ -432,7 +432,7 @@ class Book:
             fail("blocks(): a caption names the kind of source in words, never its files; the files belong in the "
                  "section's sources line")
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
-                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+                f'<figcaption>{_caption(caption)}</figcaption>\n</figure>\n```\n\n')
 
     def package(self, caption, leads=()):
         """Our own drawing of the processor's package, to find lead 1 and count the leads (tools/package.py), from
@@ -441,7 +441,7 @@ class Book:
         and names them in the legend, for a section about them: package("caption", [1, 3, 4, 5])."""
         drawing = described(package.svg(self.board, leads), package.alt(self.board, leads))
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
-                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+                f'<figcaption>{_caption(caption)}</figcaption>\n</figure>\n```\n\n')
 
     def scpi_table(self, group):
         """The table of one group of SCPI commands for this board (tools/scpi.py): "system", "scope", "meter-generator" or
@@ -464,7 +464,7 @@ class Book:
             fail(f"wireless({name!r}): a caption names the kind of source in words, never its files; the files belong in "
                  "the section's sources line")
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
-                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+                f'<figcaption>{_caption(caption)}</figcaption>\n</figure>\n```\n\n')
 
     def blocks_table(self):
         """The table under the block diagram: how the firmware connects the processor to each block, with the pins
@@ -478,7 +478,7 @@ class Book:
         ZT-706S: {% if board.inside is defined %}."""
         drawing = described(blocks.path_svg(self.board), blocks.path_alt(self.board))
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
-                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+                f'<figcaption>{_caption(caption)}</figcaption>\n</figure>\n```\n\n')
 
     def blocks_word(self, which):
         """One of the three tables of the control word, bit by bit (tools/blocks.py): "words" (what the firmware writes), "bits"
@@ -502,7 +502,7 @@ class Book:
         entry = self._circuit(name)
         drawing = described(circuits.svg(entry, self.parts), entry["alt"])
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
-                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+                f'<figcaption>{_caption(caption)}</figcaption>\n</figure>\n```\n\n')
 
     def bom(self, name):
         """The parts list of a circuit: every part by its name in the drawing, and the pack it comes in."""
@@ -581,7 +581,7 @@ class Book:
             self.unfinished_figures.add(ident)
         drawing = described(drawing, self.figures[ident]["alt"])
         return (f'\n\n```{{=html}}\n<figure class="circuit">\n{drawing}\n'
-                f'<figcaption>{html.escape(caption, quote=False)}</figcaption>\n</figure>\n```\n\n')
+                f'<figcaption>{_caption(caption)}</figcaption>\n</figure>\n```\n\n')
 
     def sketch(self, name):
         """A sketch for the small computer board, printed from its file circuits/sketches/<name>/<name>.ino,
@@ -1169,6 +1169,7 @@ class Book:
         run(command, cwd=self.out)
         path = self.out / output
         page, formulas = maths.set_formulas(path.read_text())
+        page = _TWO_MARKS.sub(r"\1", page)
         glossary_terms(page, self.board["id"])
         page_checks(page, self.board["id"], self.release)
         if print_variant:
@@ -1242,7 +1243,8 @@ def number_continued_lists(text):
 def glossary_terms(page, board):
     """Stops the build when the glossary has a definition without a term of its own. A term line that follows a
     definition with no blank line between prints as the tail of that definition, and its own definition then stands
-    under the term before it (52 terms of the ZT-706S edition did, until an outside review counted them)."""
+    under the term before it (52 terms of the ZT-706S edition did, until an outside review counted them). Also when
+    the terms are not in alphabetical order, which the page promises, or when one stands twice."""
     start = page.find('id="sec-reference-glossary"')
     if start < 0:
         return
@@ -1254,10 +1256,28 @@ def glossary_terms(page, board):
     if terms != definitions:
         fail(f"{board}: the glossary has {terms} terms for {definitions} definitions: a term line needs a blank line "
              "above it (chapters/reference/glossary.md), also where a tag line stands between")
+    names = [_text(name) for name in re.findall(r"<dt[^>]*>(.*?)</dt>", part, flags=re.S)]
+    for one, next_one in zip(names, names[1:]):
+        if one.casefold() > next_one.casefold():
+            fail(f"{board}: the glossary is not in alphabetical order: \"{one}\" stands before \"{next_one}\" "
+                 "(chapters/reference/glossary.md; capitals and small letters count alike)")
+        if one.casefold() == next_one.casefold():
+            fail(f"{board}: the glossary has the term \"{one}\" twice")
 
 
 _NOT_TEXT = re.compile(r"<(script|style|pre|code|svg)\b.*?</\1>", re.S)
 _LEFTOVER = re.compile(r":::|\{\{|\}\}|\{%|%\}|\{#|#\}|\*\*\w|(?:^|(?<=>))\s*#{2,6} \w")
+_UNSET = re.compile(r"\$[^$\s][^$]{0,80}\$")   # a formula between dollar signs that nothing set
+# A sentence's full stop after words that end in their own mark: the screen's text ("RESTART DEVICE?", "... ARE
+# KEPT.") or a section's title that is a question. The quoted words are exact, so the second mark is the one to go.
+_TWO_MARKS = re.compile(r'(<span class="screen-text[^"]*">[^<]*[.?!]</span>|<a [^>]*class="xref"[^>]*>[^<]*[?!]</a>)\.(?![.\w])')
+
+
+def _caption(text):
+    """A caption as HTML. A caption does not pass through Pandoc, so a formula between dollar signs is handed on
+    here in the form Pandoc gives one, and tools/maths.py sets it with the others."""
+    return re.sub(r"\$([^$\s][^$]*)\$", lambda found: f'<span class="math inline">\\({found.group(1)}\\)</span>',
+                  html.escape(text, quote=False))
 _GLUED = re.compile(r"[a-z)]\.(?:\d{1,2}\. |[-*] )[A-Z]")
 
 
@@ -1274,7 +1294,8 @@ def page_checks(page, board, release):
     found = []
     for node in re.findall(r">([^<>]+)<", prose):
         node = html.unescape(node)
-        for rule, what in ((_LEFTOVER, "markup printed as text"), (_GLUED, "a list item glued to a sentence")):
+        for rule, what in ((_LEFTOVER, "markup printed as text"), (_GLUED, "a list item glued to a sentence"),
+                           (_UNSET, "a formula printed as text")):
             hit = rule.search(node)
             if hit:
                 found.append(f"{what}: ...{' '.join(node[max(0, hit.start() - 50):hit.end() + 40].split())}...")

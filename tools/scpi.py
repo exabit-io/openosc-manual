@@ -1578,7 +1578,7 @@ def table(reading, group, board):
         for (name, line, words, listed), _ in described.items():
             listed = listed.replace("\\|", "|")
             label, _ = label_and_segments(words)
-            text += f"The project's one description of the ones that its page lists, {listed}, is: {label} ({page_place(name)}, line {line}). "
+            text += f"The project's page describes {listed} with one line: {label} ({page_place(name)}, line {line}). "
         if not described:
             text += "No page describes them. "
         if unlisted and described:
@@ -1602,7 +1602,7 @@ def table(reading, group, board):
                 message = error_message(reading["source"], int(code)) if code else None
                 if above and f"{Path(file).name}:{number - 1}" not in OTHER_COMMENTS:
                     raise SystemExit(f"scpi: the comment above {Path(file).name}:{number} is not where OTHER_COMMENTS (tools/scpi.py) says")
-                text += (f"\n\nOn the {LABELS[board]} the instrument does not answer {names}. The firmware answers {'it' if len(heads) == 1 else 'them'}"
+                text += (f"\n\nOn the {LABELS[board]} the firmware refuses {names}"
                          + (f" with error {code.replace('-', '−')}" if code else "")
                          + (f" (“{message[0]}”, `errors.cpp:{message[1]}`)" if message else "")
                          + f", because {capability_words(reading, flag, board)}."
