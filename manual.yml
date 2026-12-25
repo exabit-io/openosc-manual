@@ -227,6 +227,10 @@ parts:
             title: A 4-20 mA current loop
             brief: "What a 4-20 mA loop is and where it is met; the meter in the loop; scaling to the sensor's unit, the presets, 0-20 mA, square root, NAMUR NE43 fault bands, the read-out, what a log holds."
             sources: [docs/DMM_CURRENT_LOOP.md, src:src/ui/editors/meter_current_loop_properties.cpp, src:src/application/instruments/meter_current_loop.cpp]
+          - id: clamp
+            title: Current with a clamp
+            brief: "What a current clamp with a voltage output is and when it beats opening the circuit; choosing the scale printed on it; the jacks, one conductor through the jaws, the zero; what then changes on the screen, in the limits, the logs and over SCPI; back to Off. Neither the author of the firmware nor we have tried it with a clamp."
+            sources: [docs/DMM_CURRENT_CLAMP.md, src:include/openosc/measurement/dmm/current_clamp.hpp]
           - {id: temperature, title: Temperature, brief: "Thermocouple types and choosing the right one, the cold junction in one paragraph, what accuracy to expect.", sources: [wiki:Multimeter], open: ["Accuracy of the thermocouple readings: no source gives it.", "The temperature reading screen (the thermometer symbol and the °C value): no picture. The screen test draws the Measurement panel rows, not a temperature reading.", "How to identify a probe's type from its markings: not in the sources.", "Neither manufacturer's manual describes a thermocouple: the connection (COM and the V jack) and the junction setting come from the firmware only."]}
       - id: dmm-tools
         title: Getting more from a reading
@@ -246,6 +250,14 @@ parts:
             title: What F2 and F4 offer
             brief: "The Function keys page of the meter's menu: Remember function, F2 priority, the F4 switches for temperature and the 4-20 mA loop."
             sources: [docs/MENU_SHORTCUTS.md, src:src/application/instruments/meter_keys.cpp, src:src/ui/editors/meter_menu.cpp]
+          - id: qc-check
+            title: Sort parts with a pass/fail check
+            brief: "QC check: what it is for; one worked batch; limits as a nominal value with a tolerance or as Min and Max, set by measuring a reference; checking a series and when a part counts; the beep; ending it; what it cannot see; every message."
+            sources: [docs/DMM_QC_CHECK.md]
+          - id: qc-statistics
+            title: The statistics of a check, and its files
+            brief: "Mean, standard deviation, Cp and Cpk and the histogram, for the running check or a saved log: what each says, how many parts it takes, the instrument's own sentences; the QC log files and what is in them."
+            sources: [docs/DMM_QC_CHECK.md]
 
   - title: The oscilloscope
     chapters:
@@ -284,6 +296,14 @@ parts:
           - {id: cursors, title: Cursors, brief: "Time and voltage cursors as rulers.", sources: [wiki:Oscilloscope], open: ["No screenshot of time cursors or voltage cursors on a waveform; only level cursors appear, on the FFT screen picture"]}
           - {id: counter, title: The frequency counter, brief: "Hardware counter versus on-screen estimate.", sources: [wiki:Oscilloscope], open: ["No screenshot of the counter overlay or the FC readout", "Whether the hardware counter needs the trigger level inside the signal (src/acquisition/frontend.cpp sets one comparator reference from the trigger level); no source says, so the text does not"]}
           - {id: math-fft, title: MATH and FFT, brief: "Adding and subtracting channels; what a spectrum is and one worked example.", sources: [wiki:Oscilloscope, release:v0.23.11, src:src/acquisition/spectrum_thd.cpp], open: ["The label on the screen that names the MATH trace is in neither the firmware text nor the wiki, so the text does not give it.", "No screenshot of the MATH trace or of the FFT settings panel: neither the emulator nor the screen test draws them"]}
+          - id: math-functions
+            title: "MATH: multiply, integrate and filter"
+            brief: "The operations beyond sum and difference: product, ratio, integral, derivative, low-pass, high-pass, 50 and 60 Hz notch, average: what each is for, its unit, its rows, its limits; the messages in place of the trace."
+            sources: [docs/SCOPE_MATH.md]
+          - id: fft-levels
+            title: Levels and distortion in a spectrum
+            brief: "The FFT scale in dBV and dBu: what each is measured against and when to use which; THD, THD+N and SINAD: what each counts, one worked reading, when there is no value."
+            sources: [src:src/acquisition/spectrum_thd.cpp, src:src/acquisition/spectrum.cpp, "issue:706", "issue:708"]
           - id: waterfall
             title: The FFT waterfall
             brief: "What a waterfall shows that one spectrum does not; turning it on, the time span and the colours, reading a line's history."
@@ -297,6 +317,10 @@ parts:
             title: "Eye diagram: the clock, the window and the masks"
             brief: "Recovered clock, the other channel as the clock, UART frames; threshold and window; masks and what a pass does not prove; every message and what to do."
             sources: [docs/EYE_DIAGRAM.md]
+          - id: waveform-clone
+            title: "Waveform clone: replay a captured signal"
+            brief: "One period, the screen or the part between the cursors becomes a repeating waveform for the generator or an AWG file: what it is for, the capture, the choices, sending, saving; what is not reproduced; every refusal and what to do."
+            sources: [docs/WAVEFORM_CLONE.md]
       - id: scope-decode
         title: Reading digital buses
         sections:
