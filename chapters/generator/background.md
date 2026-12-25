@@ -43,7 +43,8 @@ The output is off after you switch the instrument on, unless you change
 - **{{ says("Off") }}** leaves the output off after power-on.
 - **{{ says("Restore last") }}** turns the output on again if you last switched it on before you turned the
   instrument off. An Arbitrary waveform loaded from a file comes back only when the file passes its check: see
-  {{ ref("generator/awg", "Your own waveforms") }}.
+  {{ ref("generator/awg", "Your own waveforms") }}. A wave cloned from the oscilloscope comes back only if you saved it as
+  a file straight after sending it, or loaded that file later: see {{ ref("scope-measure/waveform-clone", "Waveform clone") }}.
 
 ### The probe reference square wave
 

@@ -80,6 +80,9 @@ back down and it carries on.
 
 - **The screen looks frozen.** Read the badge. {{ says("WAIT") }} means nothing has triggered since
   the picture you see. {{ says("STOP") }} means you pressed {{ key("HOLD") }}.
+- **The picture moves although the badge reads {{ says("WAIT") }}.** While the scope waits ({{ says("SGL WAIT") }} too), changing
+  the time per division or moving sideways stretches or moves the old capture and its trigger marker at once. It holds no
+  new detail until the next trigger. Roll is different: it has no trigger.
 - **A slow signal in Normal mode** can show {{ says("WAIT") }} between triggers. That is correct: it
   is waiting.
 - **You changed the mode while stopped.** The new mode applies when you press {{ key("HOLD") }} to

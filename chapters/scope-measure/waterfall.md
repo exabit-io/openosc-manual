@@ -26,11 +26,14 @@ oldest rows.
 
 The strip below the rows shows the frequency at the left and right edges, the FFT source, its coupling and window, and the
 length of the transform. A tick marks each division when the grid is on. The first page of the boxes above the grid shows
-{{ says("Pk") }}, the frequency of the tallest spike, and the frequency covered by one division, as in the FFT view
-({{ ref("scope-measure/math-fft", "MATH and FFT") }}). {{ key("REL") }} turns the pages; the picture shows the readouts page.
+{{ says("Pk") }}, the frequency of the tallest spike, on the dB scales with its level, and the frequency covered by one
+division, as in the FFT view
+({{ ref("scope-measure/math-fft", "MATH and FFT") }}). {{ key("REL") }} turns the pages; the picture shows the first page.
 
 The colours mean amplitude. With the dBFS scale, which counts downwards from the largest signal the instrument can record, they run from black at minus 80 dBFS through blue, cyan, green, yellow and
-red to white at 0 dBFS. With the linear scale, they run from zero to the full-scale amplitude of the converter, so a colour
+red to white at 0 dBFS. {{ says("dBV") }} and {{ says("dBu") }} only relabel that scale
+({{ ref("scope-measure/fft-levels", "Levels and distortion in a spectrum") }}): a change among the three keeps the rows and
+their colours. With the linear scale, they run from zero to the full-scale amplitude of the converter, so a colour
 means the same amplitude in every row.
 
 The time between rows follows the acquisition. It depends on the time per division, the record length, the trigger and the
@@ -40,9 +43,10 @@ other work the instrument is doing. Triggered records can have gaps between them
 
 The rows are cleared when the frequency axis or the colours would change their meaning:
 
-- another FFT source, window, scale, Remove DC or Full rate setting;
+- another FFT source, window, Remove DC or Full rate setting;
+- a change between the {{ says("Linear") }} scale and a dB scale;
 - another zoom, pan or square grid setting;
-- another time per division, sample rate or bin spacing;
+- another time per division, record length, sample rate or bin spacing;
 - another input range, coupling, probe setting or calibration for the FFT source;
 - another view, or {{ menu("Analyze", "Display", "History", "Clear history and reference") }}.
 

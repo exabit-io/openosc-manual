@@ -43,7 +43,7 @@ between bytes are counted.
 2. On the table or split view, press {{ key("F1") }} to open the decoder panel. Do not press
    {{ key("F4") }} here: on this screen it switches the decoder off. Choose {{ says("Protocol settings") }} and press
    {{ key("MENU") }}; {{ says("Detect baud") }} is the third row, after {{ says("Baud") }}. Press {{ key("MENU") }} on it. It is offered for
-   UART, RS-232 and RS-485 only.
+   UART, RS-232, RS-485 and CRSF only.
 3. It says {{ says("measuring") }} with a percentage, then offers a rate with a question mark and
    {{ says("MENU") }}.
 4. Press {{ key("MENU") }} again to accept it. Nothing is changed until you do. If it cannot be sure,

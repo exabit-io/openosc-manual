@@ -55,7 +55,7 @@ The level has to be a voltage that your signal actually passes through.
 **Too high.** The triangle sits above the top of the wave. The signal never gets there, so there is
 no trigger. In Auto mode the oscilloscope draws anyway: the badge reads {{ says("AUTO") }} and the
 picture slides or flickers. In Normal mode the badge reads {{ says("WAIT") }} and the last picture
-stays frozen.
+stays on the screen. It still follows the time per division and sideways moves, without new detail.
 
 **Too low.** The triangle sits below the bottom of the wave. The same thing happens, for the same
 reason.

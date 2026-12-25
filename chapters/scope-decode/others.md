@@ -1,5 +1,4 @@
 {#! open: MAVLink, SBUS, CRSF, DShot, RC-5 and RC-6: not decoded on an instrument by us. Written from the decoders' source (include/openosc/decode/protocols/*.hpp, src/decode/table_text.cpp, src/ui/editors/decoder_properties.cpp, src/decode/machine.cpp); no picture shows them. !#}
-{#! open: MAVLink, SBUS and CRSF: from the source, the channel row and the threshold rows carry no word before "line" and "thr" (lineRole has no case for them). Not seen on an instrument; nothing is reported to the firmware's project. !#}
 {#! sources: wiki:Protocol-Decoders; wiki:USB-and-Remote-Mode; src:include/openosc/decode/protocols/onewire.hpp; src:include/openosc/decode/protocols/ws2812.hpp; src:include/openosc/decode/protocols/ir.hpp; src:include/openosc/decode/protocols/mavlink.hpp; src:include/openosc/decode/protocols/sbus.hpp; src:include/openosc/decode/protocols/crsf.hpp; src:include/openosc/decode/protocols/dshot.hpp; src:src/decode/protocols/mavlink.cpp; src:src/decode/protocols/crsf.cpp; src:src/decode/machine.cpp (lines 74 and 84: the SBUS and DShot decoders take their options from their own rows); src:src/decode/job.cpp; docs/DECODER_RS485_DMX512.md; src:include/openosc/decode/settings.hpp; src:src/ui/editors/decoder_properties.cpp; src:src/decode/table_text.cpp (the second details line of SBUS and of DShot reads its own row); src:src/decode/table_history.cpp (the RS-485 table's recent rows); locales/en.json; release:v0.23.20 !#}
 Choose any of these as {{ says("Protocol") }} in the decoder panel. See
 {{ ref("scope-decode/what-decoding", "What a decoder does") }} for the views and keys. Each paragraph
@@ -102,7 +101,9 @@ instrument, and there is no practice circuit for them: what follows is read from
 one line. Put the probe tip on the signal pin of the connector and the ground clips on the ground pin of the same
 connector, and put no probe tip or ground clip on a battery lead or a motor wire. Before the probe goes on, find the
 signal's voltage against that ground, spikes included, in the equipment's documents, as in step 3 of the RS-485 box; if
-you cannot, stop. The first row of {{ says("Protocol settings") }} chooses the channel, and the threshold starts at 1.65 V, as for UART.
+you cannot, stop. For MAVLink, SBUS and CRSF the first row of {{ says("Protocol settings") }}, {{ says("RX line") }}, chooses
+the channel, and the threshold row is {{ says("RX thr CH1") }} (for channel 1). For DShot they are {{ says("SIG line") }} and
+{{ says("SIG thr CH1") }}. The threshold starts at 1.65 V, as for UART.
 
 **MAVLink** is the language in which a drone's flight controller talks to a ground station, over a serial port or a
 telemetry radio. The decoder reads 8N1 characters (eight data bits, no parity, one stop bit, least significant bit
@@ -126,14 +127,19 @@ error of the line. A parity error reads {{ says("PE") }} and a framing error {{ 
 there is no {{ says("Baud") }} row. {{ says("Idle level") }} starts on {{ says("Inverted (idle low)") }}, the standard
 signal; choose {{ says("Normal (idle high)") }} for a tap where the signal is not inverted.
 
-**CRSF** is the link between a Crossfire or ExpressLRS radio receiver and a flight controller. It is a serial line at
-420000 baud, 8N1, idling high. A frame is an address byte, a length byte, a type byte, the payload and a check byte (CRC).
+**CRSF** is the link between a Crossfire or ExpressLRS radio receiver and a flight controller, and between a handset and
+its transmitter module. It is a serial line, 8N1: from the receiver it usually runs at 420000 baud and idles high. A frame
+is an address byte, a length byte, a type byte, the payload and a check byte (CRC).
 The identifier column shows the type in hex. The data column shows the type's name, for the common types such as
 RC_CHANNELS, LINK_STATS and BATTERY, and any other as "t" and its number. For an RC_CHANNELS frame the first four channel
 values follow. The details name the address: FC, TX, handset, RX, VTX, voltage/current sensor or broadcast. A wrong check
-value reads {{ says("CRC") }}, and a frame that the record cuts off reads {{ says("CUT") }}. The speed is fixed, so there
-is no {{ says("Baud") }} row. {{ says("Idle level") }} starts on {{ says("High") }}; choose {{ says("Low (inverted)") }} for
-a tap where the line is inverted.
+value reads {{ says("CRC") }}, and a frame that the record cuts off reads {{ says("CUT") }}. {{ says("Protocol settings") }}
+has four rows: {{ says("RX line") }}, {{ says("Baud") }}, {{ says("Detect baud") }} and {{ says("Idle level") }}.
+{{ says("Baud") }} belongs to CRSF alone and starts at 420000. Press {{ key("MENU") }} on it: {{ key("↑") }} and
+{{ key("↓") }} step through the common rates and {{ key("←") }} and {{ key("→") }} make fine changes, between 50000 and
+6000000. {{ says("Detect baud") }} works as in {{ ref("scope-decode/uart", "Serial (UART)") }}. A handset talks to its module
+at 115200 to 5250000 baud, and may use one inverted wire for both directions. {{ says("Idle level") }} starts on
+{{ says("High") }}; choose {{ says("Low (inverted)") }} for a line that is inverted.
 
 **DShot** is the digital throttle signal from a flight controller to the speed controller (ESC) of a motor. It has no
 clock and no characters: each bit is a pulse whose length says 0 or 1, and a frame is 16 bits, an 11-bit throttle value,

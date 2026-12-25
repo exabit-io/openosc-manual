@@ -23,7 +23,8 @@ see 0.5 ms before the trigger and 1.5 ms after it.
    shows {{ says("Pretrigger") }} followed by the new percentage.
 3. Press {{ key("←") }} for more *after* the trigger.
 
-A short press changes the value by 1 %; holding the key changes it by 5 % at a time. At the ends, the
+A short press changes the value by 1 %; holding the key changes it by 5 % at a time. While the oscilloscope runs, the
+triangle moves with every step, also while you hold the key, without waiting for a new capture. At the ends, the
 message reads {{ says("Pretrigger at 0%") }} or {{ says("Pretrigger at 100%") }}.
 
 You can also set it in the trigger panel. With the card lit, press {{ key("MENU") }} and go down to
