@@ -136,7 +136,7 @@ SOURCE_COMMENTS = {
     ("TRIGger:VIDeo:STANdard", "scope.cpp:152"): "what it accepts: the video standards",
     ("TRIGger:VIDeo:SYNC", "scope.cpp:160"): "what it accepts: the sync choices, each said in words",
     ("SYSTem:SET", "settings.cpp:44"): "what it accepts: a settings path and a value, and what a query takes",
-    ("SYSTem:POWer:TIMeout", "backend.hpp:237"): "what it accepts: the Settings menu's idle choices",
+    ("SYSTem:POWer:TIMeout", "backend.hpp:247"): "what it accepts: the Settings menu's idle choices",
     ("MMEMory:CATalog", "system.cpp:79"): "what it accepts and returns: a folder, and the fields of the reply",
     ("MMEMory:DATA", "system.cpp:93"): "what it accepts and returns: a path, and the file as a definite block",
     ("MMEMory:UPLoad:DATA", "upload.cpp:5"): (
@@ -151,22 +151,22 @@ SOURCE_COMMENTS = {
         "Parallel mode is off by default. While it is on, the profile in force stays, with `SYST:PROF?` and the unprefixed commands, until "
         "it is turned off; once it is off, the profile follows the measurement again, and a different measurement ends the USB "
         "session, as `SYST:MODE` does"),
-    ("DISPlay:DATA", "backend.hpp:177"): (
+    ("DISPlay:DATA", "backend.hpp:187"): (
         "what it returns: the copy of the screen is refused when there is no display or its buffer is in use (the comment's words "
         "are internal: in ours)", [],
         "The firmware refuses to copy the screen when there is no display, or when the buffer that holds the copy is in use"),
-    ("HCOPy:DATA", "backend.hpp:177"): (
+    ("HCOPy:DATA", "backend.hpp:187"): (
         "the same command as DISPlay:DATA", [],
         "The firmware refuses to copy the screen when there is no display, or when the buffer that holds the copy is in use"),
     ("DECode:DATA", "engine.hpp:204"): (
         "what it returns: a definite block, measured first (the comment's words are internal: in ours)", [],
         "The decoded data is measured first, and then sent as a definite block"),
-    ("WAVeform:POINts", "waveform.cpp:406"): "what it accepts: 0 for every point, or a count",
-    ("WAVeform:KEY", "waveform.cpp:419"): "what it returns: the record's full key, and what it is matched with",
-    ("WAVeform:EVENt", "waveform.cpp:477"): "what it returns: the comparator event, in points from the trigger point",
-    ("WAVeform:FRAMe", "waveform.cpp:513"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
-    ("WAVeform:ENVelope", "waveform.cpp:513"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
-    ("WAVeform:VIEW", "waveform.cpp:513"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
+    ("WAVeform:POINts", "waveform.cpp:430"): "what it accepts: 0 for every point, or a count",
+    ("WAVeform:KEY", "waveform.cpp:443"): "what it returns: the record's full key, and what it is matched with",
+    ("WAVeform:EVENt", "waveform.cpp:501"): "what it returns: the comparator event, in points from the trigger point",
+    ("WAVeform:FRAMe", "waveform.cpp:537"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
+    ("WAVeform:ENVelope", "waveform.cpp:537"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
+    ("WAVeform:VIEW", "waveform.cpp:537"): "what it returns: the layout of the block (described in the manual's words, ESCAPE_NOTES)",
 }
 # The errors that a row reports when its own code gives them (found by following the flow for its header: `follow` records each
 # `error(code` that a path meets). Only the execution errors that tell the reader why the command could not do what it was

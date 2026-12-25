@@ -69,7 +69,7 @@ at under a magnifier, the cell back in and the instrument closed.
 1. Hold **F2** while you switch the instrument on. That opens Recovery (`src/main.cpp`, line 24; `wiki:Recovery`).
 2. Select **FORMAT EXTERNAL DISK** and confirm. The screen asks "FORMAT EXTERNAL DISK?", warns that all files will be
    lost, and says that the factory, Recovery and application are kept. It also says to keep the power on until the
-   format is complete (`src/recovery/fat_screens.cpp`, lines 36 to 40). Keep the power on until the screen says it is
+   format is complete (`src/recovery/fat_screens.cpp`, lines 38 to 42). Keep the power on until the screen says it is
    done.
 3. Copy your files back over USB, to the same folders.
 4. Open {{ menu("Settings", "Device", "Storage") }}. It shows the new size (`wiki:Mod-Larger-NOR-Flash`, step 4). Check that figure

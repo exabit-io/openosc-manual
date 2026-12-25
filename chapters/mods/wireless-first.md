@@ -1,4 +1,4 @@
-{#! sources: wiki:Mod-ESP32-C3-Wireless-Module (step 4 of the C3 steps; the module may sleep until the instrument wakes it); src:src/esp32/README.md (Use from the instrument, lines 74 to 80; Build and install, line 59); src:src/esp32/main/main.cpp (app_main, lines 536 to 541: when the module sleeps at start-up; recoveryRequested, line 52 to 58); src:include/openosc/companion/protocol.hpp (the default password); src:src/esp32/main/network_identity.cpp (the password rule); src:src/esp32/README.md (Web interface language; the transports; Bluetooth LE); release:v0.24.3 !#}
+{#! sources: wiki:Mod-ESP32-C3-Wireless-Module (step 4 of the C3 steps; the module may sleep until the instrument wakes it); src:src/esp32/README.md (Use from the instrument, lines 74 to 80; Build and install, line 59); src:src/esp32/main/main.cpp (app_main, lines 538 to 543: when the module sleeps at start-up; recoveryRequested, line 52 to 58); src:include/openosc/companion/protocol.hpp (the default password); src:src/esp32/main/network_identity.cpp (the password rule); src:src/esp32/README.md (Web interface language; the transports; Bluetooth LE); release:v0.24.3; release:v0.24.4 !#}
 This is the module's first start, with nothing else connected to it. You have written the file. The module is still
 alone, with no wire to the instrument, so the instrument cannot wake it yet. Check the load with what the computer
 tells you, as below.
@@ -27,7 +27,7 @@ module: take the file for your chip from the same release, which the README says
 
 On its own, the module does not start its network. The firmware's start-up sends it back to sleep unless the instrument woke
 it, Development Mode was saved, a browser update is being resumed, or GPIO5 is held to ground at reset (`src/esp32/main/main.cpp`,
-lines 536 to 541). So a missing network after the load is
+lines 538 to 543). So a missing network after the load is
 what the firmware does, and it is not a failed load. The network is checked later, when the instrument can wake the
 module. {% if board.inside is defined %}That is in {{ ref("mods/wireless-switch-on", "Switch on with the module fitted") }}, after
 the module is wired.{% else %}We have not wired a module to a ZT-703S, so we give no step for that check on that
@@ -52,9 +52,10 @@ join the network can reach the web page, which opens without a login. The steps,
 
 The page can be read in English, German, Spanish, French, Italian, Russian, Ukrainian or Simplified Chinese: choose in
 its header, and the module keeps the choice. The module
-files carry **OpenOSC Panel** 0.55.1, a page that controls the instrument: turn on
+files carry **OpenOSC Panel** 0.56.0, a page that controls the instrument: turn on
 {{ says("Wi-Fi SCPI") }} under {{ says("Wi-Fi options") }} on the instrument, then open **OpenOSC Panel** in the web
-page. Your own programs reach the remote commands at TCP port 5025 of the {{ says("IPv4 address") }}.
+page. Your own programs reach the remote commands at TCP port 5025 of the {{ says("IPv4 address") }}. The module's name on
+the network, `openosc`, can be changed in the web page too ({{ ref("settings/wireless-module", "Wireless Module") }}).
 
 **Bluetooth LE** stays off until you turn it on under {{ says("Bluetooth") }}, and the module keeps that choice too.
 Pairing asks for the {{ says("BLE PIN") }}.

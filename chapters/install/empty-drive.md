@@ -58,7 +58,10 @@ instrument.
 
 ### If it says REPAIR ON PC REQUIRED
 
-The drive is too damaged for this repair. A format **erases the drive**, so use it only as a last resort.
+The drive is too damaged for this repair. A Recovery older than {{ version }} also says so of some drives that the new one
+can repair. If yours is older, save your files, update it
+({{ ref("install/updating", "When Recovery needs updating too") }}) and run the check again. A format **erases the drive**,
+so use it only as a last resort.
 
 1. Copy every file you can still read to your computer first. If one you cannot replace will not copy, do not
    format: stop and ask, as above.

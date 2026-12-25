@@ -1,4 +1,4 @@
-{#! sources: wiki:Mod-ESP32-C3-Wireless-Module (First-time USB installation; Wiring; ESP32-S3 SuperMini on the ZT703S and ZT706S); src:src/esp32/README.md (the table of release files; Build and install; Use from the instrument); src:src/esp32/main/network_identity.cpp (the password rule); src:src/esp32/main/portal_page.hpp (the Access point password form); src:src/application/companion/menu.cpp (the AP password row); src:include/openosc/companion/protocol.hpp (the default password); wiki:USB-and-Remote-Mode (the instrument's USB port is not isolated) !#}
+{#! sources: wiki:Mod-ESP32-C3-Wireless-Module (First-time USB installation; Wiring; ESP32-S3 SuperMini on the ZT703S and ZT706S); src:src/esp32/README.md (the table of release files; Build and install; Use from the instrument); src:src/esp32/main/ota/web_page.hpp (the two update buttons); src:src/esp32/main/ota/recovery.cpp (the name it answers at, the two minutes); release:v0.24.4; src:src/esp32/main/network_identity.cpp (the password rule); src:src/esp32/main/portal_page.hpp (the Access point password form); src:src/application/companion/menu.cpp (the AP password row); src:include/openosc/companion/protocol.hpp (the default password); wiki:USB-and-Remote-Mode (the instrument's USB port is not isolated) !#}
 {#! open: We have not loaded a Wireless Module. Both esptool forms below are the sources' own. They disagree on the esptool version and on the command's spelling, and we have run neither. !#}
 {% if board.inside is defined %}**We have not loaded a module.**{% else %}**We have not opened a ZT-703S, and we have not loaded a module.** The project's status table says that both modules support both instruments (`wiki:Hardware-Mods`), and its release notes name a test of the C3 module on a ZT-703S. Nothing in the steps below depends on which instrument the module goes to.{% endif %} What follows is the project's own procedure, from its wiki and its README, written
 out here so that the job needs neither of them. One file serves both instruments: the same image works on the ZT-703S and the
@@ -77,5 +77,26 @@ step 4).
 
 What the computer shows after the load, the default password and the module's sleep are in
 {{ ref("mods/wireless-first", "The module's first start, on its own") }}.
+
+### Updating a fitted module
+
+A module that is already wired is updated over Wi-Fi, never by its USB socket. It holds two programs: its application, and
+a **Recovery** of its own, which writes a new application. That is not the instrument's Recovery. Use the two files from
+the ZIP for your module's chip, and keep this order:
+
+1. Switch the instrument on and leave it on. Open the module's web page, then **ESP32-C3 Update** or **ESP32-S3 Update**.
+2. Beside **Update Recovery**, choose the file with `addon-recovery` in its name and press the button. Wait until the page
+   says **Recovery verified and installed.**
+3. Beside **Update module app**, choose the file with `addon-app` in its name and press the button. The module restarts.
+   Keep the browser tab open until the page comes back.
+4. Only now change the module's name, if you want to ({{ ref("settings/wireless-module", "Wireless Module") }}).
+
+Meanwhile the instrument can show {{ says("Companion link timed out") }}. Choose {{ says("Power") }} in
+{{ menu("Settings", "Wireless Module") }} once the page is back.
+
+The order matters because a Recovery from before the hostname setting answers at `openosc.local` only. If you
+changed the name while the old Recovery was still in the module, the page waits at the new name and then says **Recovery did not answer.** Open `http://openosc.local/`, or the
+module's IPv4 address, and send the application file there. If you do nothing, the module goes back to the application it
+has after two minutes. We have not done any of this.
 
 {{ ref("mods/wireless", "The Wireless Module: what it takes") }} says what the module is for and what it costs.
