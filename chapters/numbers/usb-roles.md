@@ -30,7 +30,7 @@ B2. Connect the instrument to the computer by its cable. The computer lists an i
 
 B3. To see its storage as a drive, start Recovery: hold {{ key("F2") }} while the instrument starts ({{ ref("install/recovery", "Start Recovery") }}). Only in Recovery is the storage listed as a drive.
 
-We have not seen what a computer lists for the instrument: computer/usb-modes does not say it, so the names in step B2 are the firmware's, not a listing we have read.
+We have not seen what a computer lists for the instrument: {{ ref("computer/usb-modes", "USB modes") }} does not say it, so the names in step B2 are the firmware's, not a listing we have read.
 
 **Check.** Part A: the reading should lie within the low-power port band, {{ u.vbus_low_power_port }}. We take this band rather than the high-power one, {{ u.vbus_high_power_port }}, because it is the wider of the two: a reading outside it is outside both, so it is a fault whichever the bank offers. Both bands are for the port of a host or a hub, and the bank is not described, so they are a yardstick for the bank, not its rule. The reading is taken at the board's 5V pin, not at the receptacle the table names, so this checks the rail and not the plug. Part B: with the instrument running normally, the computer lists the instrument-control device and the serial port and no drive. A drive after step B2 means Recovery is running; restart the instrument and do step B2 again.
 

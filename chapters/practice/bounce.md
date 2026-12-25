@@ -102,12 +102,12 @@ capacitor is added in the second part, after the first part is built and measure
 - **The rise is still sharp when you let go.** C1 is not across the button. Disconnect the battery first, and check with DC
   volts that C1 reads close to 0 V, as in {{ ref("bench/safe", "Stay safe while you build") }}. Then move it so that
   it joins the node to the ground row, and connect the battery last.
-- **The rise is faster or slower than {{ c.rise }} says.** C1 may not be the value in the parts list: check its mark. A
-  ceramic capacitor can be {{ t.tolerance }} away from its mark. A used battery peaks below its supply, so use the level in the
-  second part's measure step 2.
+- **The rise takes more or less time than {{ c.rise }}.** C1 may not be the value in the parts list: check its mark. A
+  ceramic capacitor can be {{ t.tolerance }} away from its mark. A used battery gives less than a new one, so set the
+  two levels from what the node read, as step 2 of "Measure it: the second part" says.
 - **The rise-time trigger never fires.** Check the levels and the limit: the low level is {{ c.low_level }} and the high
-  level {{ c.high_level }}, or a tenth and nine tenths of the upper level your battery gives (second part, measure
-  step 2), and the lower limit is {{ c.rise_limit }}.
+  level {{ c.high_level }}, or a tenth and nine tenths of the upper level your battery gives (step 2 of
+  "Measure it: the second part"), and the lower limit is {{ c.rise_limit }}.
 
 ::: {.callout .try}
 Press the button slowly, then quickly, with the same time per division. Compare the bounces of the two presses. Does a

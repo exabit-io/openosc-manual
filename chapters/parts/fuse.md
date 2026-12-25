@@ -33,7 +33,7 @@ A fuse has five ratings: current, voltage, speed, size and breaking capacity. Th
 - **Voltage.** The highest voltage at which the fuse can open the circuit without an arc carrying on across it. The replacement is the same or higher. The series is rated {{ ds.voltage }} ({{ ds.voltage_condition }}, page {{ ds.voltage_page }}).
 - **Speed.** A quick-acting fuse, marked F, opens soon after its current is passed. A time-delay fuse, marked T, tolerates a short surge. {% if board.inside is defined %}Our caps name their series, {{ board.inside.fuses.series }}, and the title of the maker's sheet calls that series {{ ds.speed }} (page {{ ds.speed_page }}). So choose quick acting, as {{ ref("opening/fuse-choice", "Choose a fuse") }} says.{% else %}Read the letter on your own fuse, and choose the same speed.{% endif +%}
 - **Size.** The same 5 × 20 mm, so that it fits its clips.
-- **Breaking capacity.** The largest fault current the fuse can switch off without failing. Catalogues mark a high one H and a low one L. A fault can draw far more than the rating, and a low-breaking fuse can burst. Choose H. The series' figure is {{ ds.breaking }} ({{ ds.breaking_condition }}, page {{ ds.breaking_page }}).{% if board.inside is defined and board.inside.fuses.breaking_capacity_printed is sameas false %} No letter for it is printed on our caps; the figure is the series', from its sheet, not a print on ours.{% endif +%}
+- **Breaking capacity.** The largest fault current the fuse can switch off without failing. Catalogues mark a high one H and a low one L. A fault can draw far more than the rating, and a fuse with a low breaking capacity can burst. Choose H. The series' figure is {{ ds.breaking }} ({{ ds.breaking_condition }}, page {{ ds.breaking_page }}).{% if board.inside is defined and board.inside.fuses.breaking_capacity_printed is sameas false %} No letter for it is printed on our caps; the figure is the series', from its sheet, not a print on ours.{% endif +%}
 
 How fast a fuse opens, at each multiple of its rating, is in {{ ref("parts/fuse-speed", "How fast a fuse opens") }}.
 
@@ -59,7 +59,7 @@ We do not know where the ZT-703S fuses are. Find them on your own instrument, as
 Test a fuse out of its circuit, with every supply off, as {{ ref("bench/safe", "Stay safe while you build") }} says. Use the continuity test of {{ ref("dmm-first/continuity-tests", "Testing a fuse") }}, and touch the tips together before the fuse and again after: the meter must beep both times. Test a known good fuse of the same kind first, so that you know the test works.
 
 {% if board.inside is defined %}
-We read the fuses of ours on ohms, {{ board.inside.fuses.resistance_read }}: {{ board.inside.fuses.a_jack.resistance_seen }} for the fuse of the 10A jack and {{ board.inside.fuses.ma_jack.resistance_seen }} for the fuse of the mA jack. These readings are not a specification.
+We read the fuses of ours once each, on ohms, with a second meter: {{ board.inside.fuses.a_jack.resistance_seen }} for the fuse of the 10A jack and {{ board.inside.fuses.ma_jack.resistance_seen }} for the fuse of the mA jack. Later the same day we noted a pair of leads at {{ board.inside.measured.leads_shorted_ohms }} touched together, and not whether it was the same meter and leads. These readings are not a specification.
 {% endif %}
 
 **Read more.** {{ book() }}.

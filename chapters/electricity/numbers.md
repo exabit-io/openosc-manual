@@ -2,7 +2,7 @@
 {% set k = ex("ohm-loop-10k") %}
 {% set t = ex("tol-10k") %}
 {% set u = ex("tol-104") %}
-Every number in electronics has a unit, and most have a prefix: a small letter in front of the unit that says how many times to multiply it. The instrument shows the prefix on its readings, so you can read a value without converting it.
+Every number in electronics has a unit, and most have a prefix: a letter in front of the unit that says how many times to multiply it. The instrument shows the prefix on its readings, so you can read a value without converting it.
 
 ### Units
 
@@ -31,7 +31,7 @@ The letter is only a convenience: a thousand nanofarads is one microfarad, which
 
 ### Tolerance
 
-A part is never made to exactly the value printed on it. Its **tolerance** is the allowed distance from that value, written as a percentage. A part may be a little above or a little below its marking by that percentage, and the pack states it: the kit's resistors carry a tolerance of {{ t.tolerance }}.
+A part is rarely exactly the value printed on it. Its **tolerance** is the allowed distance from that value, written as a percentage. A part may be a little above or a little below its marking by that percentage, and the pack states it: the kit's resistors carry a tolerance of {{ t.tolerance }}.
 
 {{ figure("tolerance-band", "A marked value, the band of its tolerance on either side, and one reading inside the band. Drawn, not measured.") }}
 
@@ -54,7 +54,7 @@ Keep the two apart. The tolerance is the part's: the resistor may not be exactly
 You need the instrument and one 10 kΩ resistor from the pack, out of any circuit.
 
 1. Lift both meter leads. Plug the black lead into COM and the red lead into VΩHz. Press {{ key("MODE") }} to get the multimeter if the screen shows the scope. Select resistance as in {{ ref("dmm-functions/resistance", "Resistance") }}, and check the three things: the resistor symbol at the top left, the unit beside the number, and the hint, which reads {{ says("COM+V") }}.
-2. Put the black lead on one end of the resistor and the red lead on the other. Read the number and its unit at the top right. The unit is the prefix you are checking: it should read {{ says("kΩ") }} for a value of {{ k.ohms }}.
+2. Put the black lead on one end of the resistor and the red lead on the other. Read the number and its unit at the top right. The prefix in the unit is what you are checking: the unit should read {{ says("kΩ") }} for a value of {{ k.ohms }}.
 3. Lift both leads. Check the reading against the band from the tolerance section. It should lie inside the band from {{ t.low }} to {{ t.high }}, widened by the meter's own figure for its range, as in {{ ref("reference/specifications", "Reading an accuracy figure") }}. That is the check: a part whose marked value lies within its tolerance, and a meter whose error you know.
 4. Now the time. Press {{ key("MODE") }} to get the oscilloscope, and show the 1 kHz square the instrument puts on the generator terminal while the scope is in use, as in {{ ref("scope-first/first-signal", "Put a signal on the screen") }}. Set the time per division so that a few waves cross the grid. Read the time per division on the F1 card, the Scale card, the number after the volts, with its unit, {{ says("us") }} or {{ says("ms") }}, as in {{ ref("scope-controls/horizontal", "Time per division") }}.
 5. Count the divisions across one whole wave, and multiply that count by the time per division. The check: a wave of 1 kHz lasts one millisecond, so the product should be close to 1000 µs or to 1 ms, depending on the unit you read.{% if board.observed is defined and board.observed.probe_reference is defined %} The reference is nominal. On one ZT-706S it read {{ board.observed.probe_reference.frequency }}, which gives a period a little longer than one millisecond.{% endif +%}

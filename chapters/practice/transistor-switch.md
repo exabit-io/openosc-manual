@@ -80,8 +80,8 @@ the left. Other transistors have a different order, so read the marking on yours
    - On this model, the level is the amplitude. Raise the Amplitude until channel 1's high level reads about {{ drive }}:
      {{ ref("generator/level-module", "Output level") }}.
 {% endif %}
-   - The figures below assume that level. Whether it turns your transistor fully on, the collector's low level in
-     step 5 shows.
+   - The figures below assume that level. The collector's low level in step 5 shows whether it
+     turns your transistor fully on.
 
 3. Set the wave to {{ c.blink }}, so the LED can be seen to blink. Watch it light while the wave is high and go out while the
    wave is low.
@@ -118,7 +118,7 @@ The sheet gives the transistor's own times: delay {{ q.td }}, rise {{ q.tr }}, s
 That is the sheet's circuit, not ours: our delay adds R1 charging the base, so expect a longer one.
 
 Channel 1 is on the generator's side of R1, so this is the delay from the drive to the collector. To time from the
-base itself, first take the battery off, unclip the generator's signal lead and check for 0 V, as in
+base itself, first unclip the generator's signal lead, then take the battery off and check for 0 V, as in
 {{ ref("bench/safe", "Stay safe while you build") }}: press {{ key("MODE") }} for the multimeter if the
 oscilloscope is showing. Lift the meter leads, move the channel 1 tip to the base row, check it against
 the drawing, connect the battery and, last, the generator's lead, and press {{ key("MODE") }} to go back to the scope.
@@ -140,8 +140,8 @@ signal lead. Each time you have used the meter, lift its leads and press {{ key(
 - **The LED stays dark, and channel 1 shows your square.** The high level is too low for the base to turn the
   transistor on. Check the high level on channel 1 again: it should be about {{ drive }}. Check that R1 is in the
   base row and that the LED's longer leg is towards R2.
-- **The transistor is warm, or at the slow rate the LED never goes out.** A transistor taking far more current than it should can get hot enough to burn. Take the
-  battery off and unclip the generator's signal lead at once, and touch the transistor only after it has cooled. Then
+- **The transistor is warm, or at the slow rate the LED never goes out.** A transistor taking far more current than it should can get hot enough to burn. Unclip
+  the generator's signal lead and take the battery off at once, and touch the transistor only after it has cooled. Then
   check its pins against its marking: with the base and the collector swapped, the supply reaches the generator's output
   through R1, at most {{ x.current }}.
 - **Channel 2 has the same shape as channel 1.** The probe is on the wrong row. It must be on the collector row, where
@@ -152,8 +152,8 @@ signal lead. Each time you have used the meter, lift its leads and press {{ key(
 
 ::: {.callout .try}
 Measure the delay with the cursors at {{ c.scope_rate }}, then at a faster rate, and say what changes. Work out the LED current or the
-base current before you change R2 or R1. To change one, take the battery off, unclip the
-generator's signal lead and check for 0 V on DC volts, as in {{ ref("bench/safe", "Stay safe while you build") }}:
+base current before you change R2 or R1. To change one, unclip the generator's
+signal lead, take the battery off and check for 0 V on DC volts, as in {{ ref("bench/safe", "Stay safe while you build") }}:
 press {{ key("MODE") }} for the multimeter if the oscilloscope is showing. Lift the meter leads, change the part, check the circuit, connect the battery and, last, the generator's lead, and press
 {{ key("MODE") }} to go back to the scope. Do the same to put the old one back.
 :::

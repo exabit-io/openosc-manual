@@ -14,7 +14,7 @@ Work these out first, then try the ones that need the instrument. The answers ar
    own current to ground, {{ m.iib }} ({{ m.iib_condition }})? ({{ ref("power/regulator", "The linear regulator") }})
 4. The kit's {{ k.coil_l }} coil, its {{ k.coil_ohms }} of wire and a {{ k.series_ohms }} resistor are switched on
    together. In what time does the current reach about two thirds of its end? ({{ ref("power/switching", "The switching converter") }})
-5. The 1N5817 passes at most {{ s.ir_25 }} backwards ({{ s.ir_25_condition }}). With the battery reversed, at most what
+5. The 1N5817 passes {{ s.ir_25 }} backwards ({{ s.ir_25_condition }}). With the battery reversed, at most what
    does the {{ q.ohms }} resistor in series with it read? ({{ ref("power/protection", "Protecting a circuit") }})
 
 ### Try it

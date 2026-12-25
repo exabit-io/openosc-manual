@@ -13,12 +13,12 @@ battery or the power bank is connected, and unclip it before either comes off. T
 With this order the output is never joined to the circuit while the battery or the power bank goes on or comes off.
 
 Follow these steps before you take out or put in a part, move a
-wire, or test a circuit that has been powered with continuity, resistance, diode or capacitance:
+wire, or use continuity, resistance, diode or capacitance on a circuit that has been powered:
 
 1. Disconnect every supply the drawing shows: first unclip the generator's signal lead from the circuit, then take the
    battery off and unplug the small computer board's USB cable from the power bank or the computer. Switching
-   the generator's output off is not enough. While the output is off, the instrument puts a 1 kHz square on the signal
-   terminal, unless {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }} is switched off.
+   the generator's output off is not enough. While the output is off, the signal terminal can still carry the
+   {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }}, a square wave.
 2. If the oscilloscope is showing, press {{ key("MODE") }} for the meter. With both meter leads in the air, select DC
    volts and check it as in {{ ref("dmm-first/battery#check", "Measure a battery") }}. Hold the meter leads across
    each capacitor in the circuit, the red one on the leg marked + if it has one, and then across the supply rails. Each

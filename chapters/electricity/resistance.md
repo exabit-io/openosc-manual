@@ -76,8 +76,8 @@ breadboard ({{ ref("bench/kit", "What to buy") }}).
    $I = \frac{V}{R}$. Then read across the jumper wire: close to 0 V. Lift both leads.
 4. Disconnect the battery and check as in {{ ref("bench/safe", "Stay safe while you build") }}, and take the jumper wire out.
    With both leads lifted, move the red lead to mA, select current as in {{ ref("dmm-functions/current", "Current") }}, and
-   check {{ says("DC") }}, {{ says("mA") }} and {{ says("COM+mA") }}. Touch the black lead to the resistor side of the gap
-   first, then the red lead to the battery side. Connect the battery, read, disconnect it, lift both leads, and put the red
+   check {{ says("DC") }}, {{ says("mA") }} and {{ says("COM+mA") }}. Touch the black lead to the battery side of the gap
+   first, then the red lead to the resistor side: the current then goes in at the red lead, and the reading has no minus sign. Connect the battery, read, disconnect it, lift both leads, and put the red
    lead back in VΩHz.
 5. Work out
 
@@ -96,7 +96,7 @@ Predict first: with the {{ ohm10.ohms }} resistor the current should be {{ ohm10
 ### In the instrument
 
 The leads add a resistance of their own, which matters for a small one: touch the tips together on resistance, press
-{{ key("REL") }}, and it is taken away ({{ ref("dmm-tools/relative", "Relative measurement") }}). {% if board.inside is defined %}{% set m = board.inside.measured %}The current jacks put a fuse into the loop. On the one instrument where we read them, {{ board.inside.fuses.resistance_read }}, the 10A fuse showed {{ board.inside.fuses.a_jack.resistance_seen }} and the mA jack's fuse {{ board.inside.fuses.ma_jack.resistance_seen }}. These were seen once, and they are not a specification.
+{{ key("REL") }}, and it is taken away ({{ ref("dmm-tools/relative", "Relative measurement") }}). {% if board.inside is defined %}{% set m = board.inside.measured %}The current jacks put a fuse into the loop. On the one instrument where we read them, with a second meter, the 10A fuse showed {{ board.inside.fuses.a_jack.resistance_seen }} and the mA jack's fuse {{ board.inside.fuses.ma_jack.resistance_seen }}. These were seen once, and they are not a specification.
 
 A small resistance is read beside the leads' own. With the cell out, a second meter read {{ m.ma_fuse_to_com_ohms }} between the upper clip of the fuse at the right edge and the COM jack's tab; its leads read {{ m.leads_shorted_ohms }} touched together. That is about an ohm more: something of about an ohm lies between those two points, and we have not found what. Between two other pairs of points it read {{ m.a_tab_to_fuse_clip_ohms }} and {{ m.wire_end_to_com_tab_ohms }}, within hundredths of an ohm of the leads, which a hand-held meter's tips can add on their own: those points are joined, and no more. Each was read once.{% endif +%}
 

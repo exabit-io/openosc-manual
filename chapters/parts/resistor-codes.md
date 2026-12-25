@@ -47,7 +47,7 @@ A chip resistor is too small for bands, so its value is printed as digits.
 
 {{ figure("chip-codes", "Chip resistors printed with a three-digit code, a code with R, and a zero-ohm link, each beside its value. Drawn, not measured.") }}
 
-The EIA-96 code is a different system: a three-character marking of two digits and a letter, used on some fine-tolerance chip resistors. Its table has 96 codes, one for each value of the E96 series. IEC 60062 tabulates it, and so do the makers' catalogues. The table is where it is read.
+The EIA-96 code is a different system: a three-character marking of two digits and a letter, used on some fine-tolerance chip resistors. Its table has 96 codes, one for each value of the E96 series. IEC 60062 tabulates it, and so do the makers' catalogues: look a code up in that table.
 
 ### The values themselves
 

@@ -11,8 +11,8 @@ The questions are in {{ ref("between/try", "Things to try and to work out") }}.
    period over the steps.{% endif +%}
 4. **{{ d.duty }},** {{ d.compare }} over {{ d.counts }}: that share of each cycle at one level and the rest at the
    other, whichever polarity the pin takes.
-5. **About {{ a.alias }},** the sine less {{ a.multiple }} times the rate, since the sine is above half the rate,
-   {{ a.half }}.
+5. **About {{ a.alias }},** the sine less {% if a.multiple | string != "1" %}{{ a.multiple }} times {% endif %}the rate: {{ a.signal }} less {{ a.rate }}. The sine is
+   above half the rate, {{ a.half }}, so it shows as this lower frequency.
 
 ### Try it
 

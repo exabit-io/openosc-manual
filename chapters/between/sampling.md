@@ -6,7 +6,7 @@ A converter does not follow a voltage. It takes the voltage at set moments, a fi
 
 ### What the instrument chooses
 
-You choose the time per division. The instrument chooses the sample rate. It spreads the points of the record across the screen's {{ s.columns }} divisions, so the rate is the record's points, less one, over {{ s.columns }} times the time per division, until that would be faster than the converters can go. Then their top rate rules. The record holds {{ s.points }} points for each channel at the least record memory, the setting the instrument starts with ({{ ref("scope-controls/horizontal", "How much the instrument keeps") }}); two channels on share it.
+You choose the time per division. The instrument chooses the sample rate. It spreads the points of the record across the screen's {{ s.columns }} divisions, so the rate is the record's points, less one, over {{ s.columns }} times the time per division, until that would be faster than the converters can go. Then their top rate rules. The record holds {{ s.points }} points in all at the least record memory, the setting the instrument starts with ({{ ref("scope-controls/horizontal", "How much the instrument keeps") }}); with both channels on, each gets half of them.
 
 The top rate follows the run mode, which sets the processor's clock and the divider between it and each converter ({{ ref("scope-controls/performance", "Performance profiles") }}). The first run mode, the default, has {{ s.clock_0 }} over {{ s.divider_0 }}, which is {{ s.rate_0 }}. The second has {{ s.clock_1 }} over {{ s.divider_1 }}, {{ s.rate_1 }}, and the third {{ s.clock_2 }} over {{ s.divider_2 }}, {{ s.rate_2 }}. What follows is worked for the default.
 
@@ -22,7 +22,7 @@ The two meet at about {{ s.crossover }} per division. Faster than that the top r
 You need the generator's signal terminal and ground terminal, and the oscilloscope's probe.
 
 1. Set the generator to a sine of {{ s.signal }}, as in {{ ref("generator/waveforms", "Waveform and frequency") }}, and switch its output on, as in {{ ref("generator/background", "Keeping the output on") }}.
-2. Put the probe on channel 1 and its tip on the signal terminal, as {{ ref("scope-first/first-signal", "Put a signal on the screen") }} does for the instrument's own square wave, and let {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }} find the picture.
+2. Put the probe on channel 1 and its tip on the signal terminal, as {{ ref("scope-first/first-signal", "Put a signal on the screen") }} does for the instrument's own square wave, and let Auto Setup find the picture, as in {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 3. Set the time per division to {{ s.fast }}, as in {{ ref("scope-controls/horizontal", "Change the time per division") }}. Press {{ key("F4") }} for the ANALYZE panel, choose {{ says("Acquisition") }} and press {{ key("MENU") }}. Write down {{ says("Captured") }} and {{ says("Sample rate") }}.
 4. Press {{ key("F4") }} until you are back on the picture, set the time per division to {{ s.slow }}, open the panel again and write down both rows again.
 

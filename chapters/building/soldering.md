@@ -22,7 +22,7 @@ limit for a joint on it.
 
 ### Hazards
 
-The tip is hotter than the solder melts ({{ tin.melting }} for Sn63Pb37), and it burns, so put the iron back in its stand after
+The tip is hotter than the solder's melting point ({{ tin.melting }} for Sn63Pb37), and it burns, so put the iron back in its stand after
 each joint. Sn63Pb37 has lead in it (the Pb of its name), so wash your hands after soldering, and do not eat while you work.
 Flux gives off fumes when it is heated, so keep the air moving.
 

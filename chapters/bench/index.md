@@ -9,7 +9,7 @@ Nothing is taken for granted except that you read English. If a section explains
 explanation is short and you lose little. Take the chapters in order: each one uses only what the chapters before it
 have explained, and says where an idea is explained in full when it is used early.
 
-Every chapter ends with things to try and to work out. The answers are in {{ ref("answers", "Answers") }}, at the end
+Every chapter from {{ ref("electricity", "Electricity") }} to {{ ref("building", "Building for real") }} ends with things to try and to work out. The answers are in {{ ref("answers", "Answers") }}, at the end
 of this part, so that you can check your own work without seeing an answer by accident.
 {% if board.inside is not defined %}
 

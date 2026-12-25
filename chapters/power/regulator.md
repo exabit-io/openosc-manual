@@ -33,7 +33,7 @@ The sheet's own circuit has two capacitors: {{ q.cin }} at the input ({{ q.cin_c
 
 ### How it fails, and how the instrument shows it
 
-Too much heat switches the part off, and past its current limit the output falls (page {{ q.protection_page }}). An input within the drop-out of the output leaves the output unheld. On DC volts, an output outside {{ q.vo_all }} with the input inside {{ q.vi_range }} is outside what the sheet states, so look at the legs, the capacitors and the load.
+Too much heat switches the part off, and past its current limit the output falls (page {{ q.protection_page }}). When the input is above the output by less than the drop-out, the part can no longer hold the output. On DC volts, an output outside {{ q.vo_all }} with the input inside {{ q.vi_range }} is outside what the sheet states, so look at the legs, the capacitors and the load.
 
 ### Where it sits in the instrument
 

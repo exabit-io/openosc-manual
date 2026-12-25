@@ -55,7 +55,7 @@ We have not tried these readings on a ZT-706S. The capacitance function, the che
 
 ### A charged capacitor and the meter
 
-With the power off, a capacitor can stay charged, and then it is a battery. On resistance the meter's own small current
+With the power off, a capacitor can stay charged, and then it acts like a battery. On resistance the meter's own small current
 charges it, so the reading climbs from low towards {{ says("OL") }} instead of settling. A voltage it already holds adds
 to what the meter reads, and the manufacturer forbids applying voltage in that function. So a board that has been on is
 checked with DC volts before ohms, and a large capacitor can take a long time to empty through the circuit.

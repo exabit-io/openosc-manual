@@ -5,13 +5,14 @@
 {% set glitch = circuits["glitch"].facts %}
 {% set onewire = circuits["onewire"].facts %}
 {% set d = sketch_test.library_details %}
-Some practice circuits use an Arduino Uno or Nano, a small computer board, to make signals. Its program is a **sketch**. Here are the sketches those circuits name, and how to load them.
+Some practice circuits use an Arduino Uno or Nano, a small computer board, to make signals. Its program is a **sketch**. Here are the five sketches those circuits use, and how to load one.
 The same files come with this manual as `{{ sketch_archive }}`{% if downloads %}, one of the files published with each
-edition at {{ downloads }}{% endif %}, one folder each, so you need not copy them from these pages.
+edition at {{ downloads }}{% endif %}, each in its own folder, so you need not copy them from these pages. The other sketches in that file belong to earlier chapters, and
+each says at its top whether it has been loaded onto a board.
 [The PDF of this manual carries the same files inside it. A PDF program lists them as attachments, often under a paper-clip symbol, and saves them from there: {{ attached_sketches | join(", ") }}.]{.print-only}
 
 {% set test = sketch_test %}
-On {{ test.date }} we compiled these sketches for the {{ test.compiled_for | join(" and the ") }} with
+On {{ test.date }} we compiled the five sketches of this section for the {{ test.compiled_for | join(" and the ") }} with
 {{ test.tool }}, {{ test.core }} and {{ test.library }}, and loaded each one onto an {{ test.run_on }} with nothing on
 its pins. All five sketches compiled and uploaded. We observed USB output from two:
 
@@ -20,7 +21,7 @@ its pins. All five sketches compiled and uploaded. We observed USB output from t
 
 Nobody probed the pins in that run, so it shows the sketches build and start, not what they send. The 1-Wire sketch was not tried with a sensor.
 
-Every build of this manual compiles the sketches on a computer, against stand-ins for the Arduino core and the three
+Every build of this manual compiles all the sketches, these five and the others, on a computer, against stand-ins for the Arduino core and the three
 libraries, warnings as errors. The 1-Wire sketch runs there against a simulated sensor: no sensor, a wire held low, a sensor that goes away, and {{ onewire.scratchpad }} zero bytes after it answered.
 
 ::: {.callout .jargon}
@@ -115,7 +116,7 @@ Monitor** shows the temperature while the board is on the computer, with the pro
 
 - **No port appears.** The cable may only charge, or the computer may need a driver for the board's USB chip; the seller can say which chip it has.
 - **The upload fails.** Check that the board under **Tools** is yours, and that the port is right.
-  With an older original Nano, or a Nano made by others than Arduino, also try **Tools**, then **Processor**, then **ATmega328P (Old Bootloader)**.
+  With an older original Nano, or a Nano from another maker, also try **Tools**, then **Processor**, then **ATmega328P (Old Bootloader)**.
 - **The program says it cannot find `OneWire.h`.** The OneWire library is not installed.
 - **The board does nothing on the power bank.** Some power banks switch themselves off at a small load. That is a general property of such banks, not a reading of ours.
   While the bank is connected, see whether the board's power light goes out. Then disconnect the bank before you handle the board.

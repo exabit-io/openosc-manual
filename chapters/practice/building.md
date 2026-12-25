@@ -12,7 +12,7 @@ order, and what to do when a circuit does not work.
 
 - A breadboard and jumper wires, as in {{ ref("bench/kit", "What to buy") }}.
 - A {{ bt.volts }} battery. Its two bare wire ends go into the breadboard.
-- The multimeter with its test leads, and the instrument with its two probes.
+- The instrument, with its test leads and its two probes.
 - For the circuits that use the generator: two hook-clip leads, one for the signal and one for the ground.
 
 ### Find which holes are joined
@@ -49,8 +49,8 @@ put channel 1's hook on the circuit's input instead: the point marked GEN, not t
 
 The ground lead goes on with the rest of the wiring. The signal lead goes on the point marked GEN last of all: after
 every part, wire, probe and clip, after the check against the drawing, and after the battery or the power bank. That
-holds while the generator's output reads {{ says("Off") }} too: while the output is off, the signal terminal carries a
-square wave, as step 1 of {{ ref("bench/safe", "Stay safe while you build") }} says.
+holds while the generator's output reads {{ says("Off") }} too: the signal terminal can still carry the 1 kHz
+reference then, a square wave, as step 1 of {{ ref("bench/safe", "Stay safe while you build") }} says.
 
 {% if board.observed is defined and board.observed.generator_sine is defined %}
 Look at channel 1 first. On this model the wave runs from {{ board.observed.generator_sine.lowest }} up to about the
@@ -68,12 +68,12 @@ Anything else connected to the generator's output may bring a voltage onto it, w
 breadboard, across the centre gap, with its pins in the rows. An Uno does not fit a breadboard, so it stands beside it,
 and you reach its pins with jumper wires from its sockets. Either way, run it from a USB power bank while you measure,
 not from a computer. Read {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }} before you connect a
-computer to anything here. The sketches in {{ ref("practice/sketches", "The sketches") }} were compiled for both boards
+computer to anything here. The five practice sketches in {{ ref("practice/sketches", "The sketches") }} were compiled for both boards
 and uploaded to an {{ sketch_test.run_on }}. That section says what was seen on the board, and what was not.
 
 ### Stay safe while you build
 
-Before you take out or put in a part, move a wire, or test a circuit that has been powered with continuity, resistance, diode or capacitance, follow the steps in {{ ref("bench/safe", "Stay safe while you build") }}. Every circuit of this chapter refers to them.
+Before you take out or put in a part, move a wire, or use continuity, resistance, diode or capacitance on a circuit that has been powered, follow the steps in {{ ref("bench/safe", "Stay safe while you build") }}. Every circuit of this chapter refers to them.
 
 ### Before each circuit
 
@@ -96,8 +96,8 @@ steps say otherwise:
 3. Put the wires in one at a time, and check each against the drawing.
 4. Join the ground row. Put the generator's ground lead and the probes' ground clips on it, and each probe's hook on
    the point the drawing marks for its channel. Leave the generator's signal lead off the circuit.
-5. Check every part, wire, probe and clip against the drawing once more. Nothing is wired after the next step: a
-   change after it starts again at "Stay safe while you build".
+5. Check every part, wire, probe and clip against the drawing once more. After the next step only
+   the generator's signal lead still goes on, in step 8. Any other change starts again at "Stay safe while you build".
 6. {{ place("supply") }}Now connect the supplies, and only the ones the drawing shows. A battery: its red wire to the rail for +{{ bt.volts }}, its
    black wire to the ground row. The small computer board: its USB cable to the power bank.
 7. With a battery, measure the +{{ bt.volts }} rail. If the oscilloscope is showing, press {{ key("MODE") }} for the meter. With
@@ -118,8 +118,8 @@ steps say otherwise:
 - **The trace jumps, or looks noisy.** A ground clip may not be on the ground row. Disconnect every supply as in step 1
   of "Stay safe while you build", move the clip to the ground row, and check it against the drawing. Then connect the
   supplies again as in steps 6 to 8 of "Build it", and look again.
-- **A part is warm, or smells.** At once, disconnect every supply the drawing shows: take the battery off,
-  unplug the small computer board's USB cable, and unclip the generator's signal lead. The warm part can burn you: leave it
+- **A part is warm, or smells.** At once, disconnect every supply the drawing shows: unclip the generator's signal lead,
+  then take the battery off and unplug the small computer board's USB cable. The warm part can burn you: leave it
   until it has cooled. Then check for 0 V as in {{ ref("bench/safe", "Stay safe while you build") }}, and check that the battery is the
   right way round and that every polarised part is turned as the drawing shows. Put right what you find with the
   supplies still off, then connect them again as in steps 5 to 8 of "Build it".
@@ -130,4 +130,4 @@ Draw the joined holes of your breadboard on paper, with the short runs, the cent
 {{ ref("practice/divider", "A voltage divider") }} from the drawing and check each joint against your drawing.
 :::
 
-This section has no circuit, so it has no book citation. The circuits that follow cite the book where it teaches each one.
+This section has no circuit, so it has no book citation. Most of the circuits that follow name the place where the book teaches them.

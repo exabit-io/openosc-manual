@@ -23,7 +23,7 @@ can be read and written on their own, and it has an endurance of {{ ds.eeprom_en
 
 ### Measure it
 
-The sketch `keeping` keeps a count of the board's starts in the EEPROM and shows the count as blinks of the board's own LED, after the loader's own flashes on a reset. It
+The sketch `keeping` counts the board's starts in the EEPROM and shows the count as blinks of the board's own LED, after the loader's own flashes on a reset. It
 prints nothing. We compiled it on a computer; we have not loaded it onto a board, so what follows is what the sheet leads us to
 expect, not what we saw.
 

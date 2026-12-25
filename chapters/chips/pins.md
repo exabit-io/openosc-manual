@@ -18,7 +18,7 @@ The data sheets of the two kit chips print their leads in this order. The NE555'
 ### Our board
 
 {% if board.inside is defined %}{% set p = onboard("processor") %}
-The processor is a square part with leads on all four sides: {{ p.leads }}. Its top is blank, so the mark of lead 1 is found on the corner, not on a printed number. The marks we could see at that corner are: {% for m in p.lead1_marks %}{{ m }}{% if not loop.last %}; {% endif %}{% endfor %}. Lead 1 is {{ p.lead1_where }}. The count runs {{ p.lead1_count }}. The mark at the opposite corner, {{ p.lead1_not }}, is not lead 1.
+The processor is a square part. Its leads are {{ p.leads }}. Its top is blank, so the mark of lead 1 is found on the corner, not on a printed number. The marks we could see at that corner are: {% for m in p.lead1_marks %}{{ m }}{% if not loop.last %}; {% endif %}{% endfor %}. Lead 1 is {{ p.lead1_where }}. The count runs {{ p.lead1_count }}. The mark at the opposite corner, {{ p.lead1_not }}, is not lead 1.
 
 One thing agrees with the count: {{ p.lead1_agrees }}. That is a place that fits it, not a lead we followed. {% if not p.lead1_measured %}No lead was tied to a pad or a hole with a meter, so we have not measured it.{% endif +%}
 

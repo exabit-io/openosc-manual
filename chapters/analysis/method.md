@@ -51,6 +51,6 @@ You need the test leads, the 9 V battery, four resistors, of {{ L.r1 }}, {{ L.r2
 
 ### In the instrument
 
-{% if board.inside is defined %}We have not worked a circuit of the board's own out: that needs the parts between the points and their values, and our readings so far are only along the current paths ({{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}).{% else %}We have not examined the board of a ZT-703S.{% endif +%}
+{% if board.inside is defined %}We have not worked out a circuit of the board itself: that needs the parts between the points and their values, and our readings so far are only along the current paths ({{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}).{% else %}We have not examined the board of a ZT-703S.{% endif +%}
 
 **Read more.** {{ book() }}.

@@ -22,7 +22,7 @@ A photodiode is drawn as a diode with arrows coming in towards it, to show that 
 
 For a photodiode, the light it responds to must fall within its range, and its reverse voltage must not be exceeded. The BPW34 responds from {{ p.spectral_range }} ({{ p.spectral_range_condition }}, page {{ p.spectral_range_page }}), and its reverse voltage is limited to {{ p.vr_max }} ({{ p.vr_max_condition }}, page {{ p.vr_max_page }}).
 
-For a phototransistor, the collector current it gives at a stated light is the figure that matters. The BPW77NA gives at least {{ q.ica_a }} ({{ q.ica_a_condition }}), and the BPW77NB at least {{ q.ica_b }} (page {{ q.ica_a_page }}). The sheet's collector to emitter limit is {{ q.vceo_max }} (page {{ q.vceo_max_page }}), and its angle of half sensitivity is {{ q.angle }} (page {{ q.angle_page }}).
+For a phototransistor, the collector current it gives at a stated light is the figure that matters. The BPW77NA gives {{ q.ica_a }} ({{ q.ica_a_condition }}), and the BPW77NB {{ q.ica_b }} (page {{ q.ica_a_page }}). The sheet's collector-to-emitter limit is {{ q.vceo_max }} (page {{ q.vceo_max_page }}), and its angle of half sensitivity is {{ q.angle }} (page {{ q.angle_page }}).
 
 For the infrared receiver, the carrier it listens for must match the remote control: the kit's receiver listens for a carrier of {{ c.carrier }}. The legs are, in order, {{ t.pins }} (page {{ t.pins_page }}). The sheet's supply range is {{ t.vs_rec }} (page {{ t.vs_rec_page }}).
 

@@ -9,7 +9,7 @@ A wave that goes through more than half a cycle between two samples is read as a
 
 {{ figure("alias-wave", "A fast sine, the moments at which it is taken marked, and the slower wave that passes through every mark. Drawn, not measured.") }}
 
-Take the sine of {{ a.signal }} that the measurement below uses. At {{ a.time }} per division the rate is {{ a.rate }}, and half of that is {{ a.half }}, so the sine is above it. The nearest multiple of the rate is {{ a.multiple }} times it, and the alias is {{ a.signal }} less {{ a.multiple }} times {{ a.rate }}: {{ a.alias }}. The samples fall {{ a.per_cycle }} to each cycle of that slower wave.
+Take the sine of {{ a.signal }} that the measurement below uses. At {{ a.time }} per division the rate is {{ a.rate }}, and half of that is {{ a.half }}, so the sine is above it. The nearest multiple of the rate is {% if a.multiple | string == "1" %}the rate itself{% else %}{{ a.multiple }} times it{% endif %}, and the alias is {{ a.signal }} less {% if a.multiple | string != "1" %}{{ a.multiple }} times {% endif %}{{ a.rate }}: {{ a.alias }}. The samples fall {{ a.per_cycle }} to each cycle of that slower wave.
 
 The firmware says where the frequency readout stops. It works the frequency from the record, not from the counter ({{ ref("time/counting", "Counting and dividing") }}). With {{ a.edge_points }} points to a cycle or more it takes the frequency of the edges, which at this rate is up to {{ a.edges_below }}. Between that and {{ a.shows_up_to }} it looks for a tone in the record. Above {{ a.shows_up_to }} it states nothing: an input above half the rate cannot be told from its alias, as on any sampling instrument.
 

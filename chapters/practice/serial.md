@@ -60,7 +60,9 @@ Check both against the drawing, then connect the USB power bank to the board wit
    {{ says("Wave + annotations") }}: {{ ref("scope-decode/uart", "See each byte on the wave") }}. The wave of one burst is
    in the figure below.
    Check: the decoded word is the word printed in this step.
-5. The board really sends at about {{ u.uart_real }} baud, and the decoder copes: its word still reads as in step 4. For nonsense rows, choose
+5. {{ u.uart_baud }} is the rate the sketch asks for. Worked from the board's clock, which it divides by a whole number, the board sends at about
+   {{ u.uart_real }} baud. We expect the word to read as in step 4 all the same: that is worked out, not seen, because nobody probed the pins when
+   the sketch was tried ({{ ref("practice/sketches", "The sketches") }}). If the rows are nonsense, choose
    {{ says("Detect baud") }} on the decoder's {{ says("Protocol settings") }} page, as in {{ ref("scope-decode/uart", "Let it find the speed") }}.
 
 {{ figure("serial-uart-wave", "Expected: the TX line on channel 1 for one burst of the sketch's word, each byte labelled; below it the first byte zoomed, its start bit, eight data bits and stop bit marked. Drawn from the sketch's message and the baud rate, not measured.") }}

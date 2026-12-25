@@ -15,7 +15,7 @@ You need the module, wired and set as that section says, the kit's 9 V battery, 
 
 **Check.** The chip's sheet gives its output as {{ d.output_range }} (page {{ d.output_range_page }}, {{ d.output_range_condition }}). That band is stated for {{ d.supply_adj }} (page {{ d.supply_adj_page }}), and the kit's two loads draw far less than its least, so it does not apply here: compare each loaded reading only with the unloaded reading from the section above. A reading far from it: check the wiring, the trimmer's setting and the battery's voltage before you blame the module's parts.
 
-The {{ lo.ohms }} load is the light one. On the minimum load, {{ d.least_load_condition }} (page {{ d.least_load_page }}). Note whether the reading at this load holds steady, and write that down: the sheet gives no figure for it.
+The {{ lo.ohms }} load is the light one. {{ d.least_load_condition | capitalize }} (page {{ d.least_load_page }}). Note whether the reading at this load holds steady, and write that down: the sheet gives no figure for it.
 
 What only the module's own parts decide, such as the ripple, the warmth and the trimmer's range, is listed in {{ ref("power/step-down", "What only the module decides") }}. This section adds nothing to that list.
 

@@ -38,13 +38,14 @@ use the timing parts of the one-shot, or its LED.
 3. The reset: a resistor from pin 4 to the supply row, and a push button from pin 4 to the ground row.
 4. The set: a resistor from pin 2 to the supply row, and a push button from pin 2 to the ground row.
 5. Pin 6 to the ground row. The capacitor from pin 5 to the ground row. Pin 7 is left open.
-6. The output, pin 3, to the meter's red lead and to channel 1's probe. The black lead and the probe's ground clip go to the
-   ground row.
+6. The output, pin 3, to channel 1's probe. The probe's ground clip goes to the ground row. The meter's leads stay off the
+   circuit until step 8.
 7. Check every wire against these steps. Then connect the battery, last: its plus to the supply row, and its minus to the
    ground row. Check its polarity against the chip's pins before its leads touch anything.
 
-8. Read the supply first: select DC volts, and check the three things in
-   {{ ref("dmm-first/battery", "Measure a battery") }} with the black lead on the ground row and the red on the supply row.
+8. Read the supply first: with both leads lifted, select DC volts, and check the three things in
+   {{ ref("dmm-first/battery", "Measure a battery") }}. Put the black lead on the ground row, then the red lead on the supply row.
+   Read it, lift the red lead, and put it on the output, pin 3. The black lead stays on the ground row.
 9. Set channel 1 to DC coupling, at a volts per division that holds the battery's voltage on the screen (the zero can move
    down, as {{ ref("scope-controls/vertical", "Vertical") }} explains), and the time per division to one second, as
    {{ ref("scope-controls/horizontal", "Horizontal") }} shows.

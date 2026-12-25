@@ -1,5 +1,5 @@
 {#! sources: .team/METHOD.md (M3) !#}
-This chapter takes the parts that do not amplify one kind at a time: wire, fuse, switch, relay, resistor, capacitor,
+This chapter takes the parts that do not amplify, one kind at a time: wire, fuse, switch, relay, resistor, capacitor,
 coil, transformer, crystal, cell, and the parts that make or hear sound. Every section answers the same six
 questions in the same order, so that you know where to look:
 

@@ -62,7 +62,7 @@ The generator's level depends on its setting, so look at it first.
    On this model the level is a range of DAC codes, and the volts the Params panel shows for it are an estimate. Choose a
    level as in {{ ref("generator/level-dac", "Output level") }}, and look at the wave on the screen.
 {% endif %}
-5. Count the divisions the square is tall on channel 1, as in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
+5. Count how many divisions tall the square is on channel 1, as in {{ ref("scope-first/what-it-shows", "What the grid means") }}.
    Multiply that count by the volts per division you set. The result is the level this circuit receives.{% if board.id == "zt706s" %} One ZT-706S set to a sine of {{ board.observed.generator_sine.setting }} read {{ board.observed.generator_sine.peak_to_peak }} peak to peak on another instrument; the amplitude on the screen is the module's nominal figure ({{ ref("generator/level-module", "Output level") }}), so use channel 1's own reading below.{% endif +%}
 
 ### Watch the capacitor charge
@@ -75,7 +75,7 @@ The generator's level depends on its setting, so look at it first.
 5. Put one cursor on the rising edge of channel 1, and the other on the point where channel 2 has climbed
    {{ c.one_tau_share }} of the way up, as in {{ ref("scope-measure/cursors", "Cursors") }}. The time between them is
    one time constant, which should be {{ c.tau }}.
-6. Move the cursors to the point where channel 2 has climbed a tenth of its height, and then to nine tenths. The time
+6. Move one cursor to the point where channel 2 has climbed a tenth of its height, and the other to nine tenths. The time
    between them is the rise time, which should be {{ c.rise }}.
 7. Five time constants after the edge, channel 2 looks level with the top of the square. By then it has reached
    {{ c.five_tau_share }} of its height, too close to the top to put a cursor on.
@@ -115,7 +115,8 @@ much.
 - **Channel 2 is flat.** R1 and C1 do not meet in one row, or a ground clip is not on row C. If the output is off,
   a flat channel 2 can be normal when the {{ says("1 kHz reference") }} setting is off, the oscilloscope is not in use, a zero
   calibration runs, or the multimeter's serial output is on. Switch the output on before you look for a fault.
-- **The curve slides across the screen.** The trigger is not on channel 1. Set the edge trigger as in step 3.
+- **The curve slides across the screen.** The trigger is not on channel 1. Set the edge trigger as in step 3 of
+  "Watch the capacitor charge".
 - **The picture is ten times too large or too small.** The probe switch does not match the setting on the instrument.
   See {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
 {% if board.id != "zt706s" %}

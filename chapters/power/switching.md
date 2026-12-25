@@ -38,7 +38,7 @@ A diode the wrong way round joins the 555's output to the common through itself,
 3. Put the coil from pin 3's row to a free row, and the resistor from that row to the ground row. Test the 1N5817 on the diode test, as {{ ref("dmm-functions/continuity-diode", "The diode test") }} says: with the red lead on the end without the band a number shows, reversed {{ says("OL") }}. Then put it from the ground row to pin 3's row, its band at pin 3's row.
 4. Clip the channel 1 probe to pin 3, and the channel 2 probe to the row between the coil and the resistor. Set channel 2's probe to X10 and its row to 10:1, as {{ ref("practice/rectifier", "A rectifier and its smoothing capacitor") }} does. Clip both ground clips to the ground row.
 5. Check the diode's band against the figure, then connect the battery last.
-6. Set both channels to DC coupling, trigger on channel 1's rising edge, and the time base so that one time constant, {{ x.tau }}, spans a division or two, as {{ ref("scope-controls/horizontal", "Time per division") }} says.
+6. Set both channels to DC coupling, trigger on channel 1's rising edge, and set the time base so that one time constant, {{ x.tau }}, spans a division or two, as {{ ref("scope-controls/horizontal", "Time per division") }} says.
 
 {{ figure("coil-step-trace", "The expected trace of channel 2: the rise after the output goes high, and the fall through the diode after it goes low, each over a few time constants, the lower end of the range dashed. Expected, drawn from the numbers, not measured.") }}
 

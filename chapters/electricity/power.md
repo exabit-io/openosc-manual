@@ -39,7 +39,7 @@ The check: the product should agree with {{ heat.power }}, within the accuracy o
 {% if board.inside is defined %}
 ### In the instrument
 
-The sleeve of the cell prints {{ board.inside.cell.marking }}. Watt-hours are power times time: the energy a cell stores is its nominal voltage times its capacity in ampere-hours, as the print gives it. We have not measured the capacity of this cell, so the watt-hours are the maker's print and not our reading. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }} says what a replacement must match.
+The sleeve of the cell is printed {{ board.inside.cell.marking }}. Watt-hours are power times time: the energy a cell stores is its nominal voltage times its capacity in ampere-hours, as the print gives it. We have not measured the capacity of this cell, so the watt-hours are the maker's print and not our reading. {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }} says what a replacement must match.
 {% endif +%}
 
 **Read more.** {{ book() }}.

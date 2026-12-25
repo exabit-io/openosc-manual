@@ -42,7 +42,7 @@ A short through the instrument and the computer can damage both. The instrument'
 
 1. Load `clock_toggle` as {{ ref("practice/sketches", "Load a sketch") }} says, with no probe on the board. Then unplug the board from the computer.
 2. With the board unplugged from the computer and from the power bank, plug the channel 1 probe tip onto pin {{ k.pin }}, and clip its ground clip to the GND pin. Check both. Then connect the USB power bank, last.
-3. Press {{ key("MODE") }} for the oscilloscope if the meter is showing, and let {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }} find the picture.
+3. Press {{ key("MODE") }} for the oscilloscope if the meter is showing, and let Auto Setup find the picture, as in {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 4. Show the counter on channel 1, as in {{ ref("scope-measure/counter", "Show the counter on the waveform") }}. Leave {{ says("Clock correction") }} at zero. Wait until no {{ says("?") }} follows the number.
 5. Read the counter, and write down every digit it shows with its unit. Read the {{ says("f") }} readout beside it, as in {{ ref("scope-measure/readouts", "Automatic measurements") }}, and write that down too.
 6. Read the counter again every minute, until the reading stops moving in one direction. Write down the lowest and the highest reading.

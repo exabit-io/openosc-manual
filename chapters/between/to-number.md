@@ -9,7 +9,7 @@ The oscilloscope's codes run from {{ c.low }} to {{ c.high }}. That is {{ c.code
 
 ### How big is one code
 
-One code is a voltage, and the voltage is each unit's own. It depends on the range, and the firmware keeps the value for each range in the unit's stored calibration. It gives no figure for it, so we give none: the measurement below reads yours.
+One code stands for a step of voltage, and the size of that step is each unit's own. It depends on the range, and the firmware keeps the value for each range in the unit's stored calibration. It gives no figure for it, so we give none: the measurement below reads yours.
 
 A code is a small part of a division, so the steps do not show on a live trace. They show when a small signal is drawn much larger than it was taken. A picture that has been stopped is redrawn at whatever volts per division you then choose, if the unit is calibrated. A signal taken at {{ c.capture }} per division and drawn at {{ c.view }} per division is drawn {{ c.zoom }} times larger, and so is each of its steps.
 

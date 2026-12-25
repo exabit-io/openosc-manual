@@ -57,7 +57,7 @@ The 1 kHz reference is on both instruments, and its frequency can be read with t
 
 1. With the generator output off, hook the channel 1 probe on the signal terminal. The square wave there is the {{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }}.{% if not board.generator_terminals_checked %} Nobody on this project has checked the terminals of the {{ board.label }}; compare the drawing with your instrument.{% endif +%}
 2. Set the probe and the channel as in {{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}.
-3. Press {{ key("MODE") }} for the oscilloscope if the meter is showing, and let {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }} find the picture.
+3. Press {{ key("MODE") }} for the oscilloscope if the meter is showing, and let Auto Setup find the picture, as in {{ ref("scope-first/auto-setup", "Let Auto Setup do the work") }}.
 4. Show the counter on channel 1, as in {{ ref("scope-measure/counter", "Show the counter on the waveform") }}.
 5. Read the counter beside the {{ says("f") }} readout, as in {{ ref("scope-measure/readouts", "Automatic measurements") }}.
 

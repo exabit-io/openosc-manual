@@ -28,7 +28,7 @@ In a circuit drawing the coil is a box, and the contacts are drawn as switch con
 The coil voltage must equal the voltage printed on the old relay. A coil given too little voltage does not pull the armature in; one given too much heats up. The contacts are rated separately, and the replacement must switch at least the load the old relay did.
 
 {% if board.inside is defined %}
-The catalogue's contact table, on page 3, is printed beside the coil table of the series, and it gives 1 A at 30 VDC and 0.3 A at 125 VAC for the rated load. It does not say that our part's contacts match it. The contact resistance is 100 mΩ at most when new (p3). No document we have read gives the coil rating of our part, so a replacement is chosen by the printed coil voltage and nothing else.
+The catalogue's contact table, on page 3, is printed beside the coil table of the series, and it gives 1 A at 30 VDC and 0.3 A at 125 VAC for the rated load. It does not say that our part's contacts match it. The contact resistance is 100 mΩ at most when new (p3). No document we have read gives the coil rating of our part, so the coil voltage of a replacement is taken from the print on the relay. The contacts, their rating and the latching kind must match as well, as below.
 {% endif %}
 
 The poles and throws are written 2c in the catalogue: two changeover contacts, so each pole connects to either of two outputs (p1).

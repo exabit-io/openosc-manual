@@ -50,12 +50,12 @@ If the meter is still on the screen, lift its leads and press {{ key("MODE") }} 
    that the {{ c.supply }} level is on the screen, because Auto Setup needs a moving picture to fit. The output stays high,
    near the supply.
 2. Set the time per division to {{ c.division }}, as in {{ ref("scope-controls/horizontal", "Time per division") }}, and the pretrigger
-   to {{ c.pretrigger }}, so that the leader is a quarter of the way across the screen and the repeats follow it on the right. A frame takes about {{ c.frame }}. A held key sends the next frame
+   to {{ c.pretrigger }}, as in {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}, so that the leader is a quarter of the way across the screen and the repeats follow it on the right. A frame takes about {{ c.frame }}. A held key sends the next frame
    {{ c.period_early }} to {{ c.period_late }} after the first one starts. A short repeat is over at {{ c.repeat_end_early }} to
    {{ c.repeat_end_late }} from the first leader; a remote that sends the whole code again is over by {{ c.two_frames }}. One record
    must hold both: {{ c.after_trigger }} lie after the leader. Set the mode to {{ says("Single") }}, as in
    {{ ref("scope-trigger/modes", "Auto, Normal and Single") }}. Set the trigger to channel 1 on the falling edge, at the
-   middle of the swing, halfway between the high and low levels. The pretrigger is set in step 2: {{ ref("scope-trigger/pretrigger", "Seeing what happened before") }}. To catch the leader alone, a pulse-width
+   middle of the swing, halfway between the high and low levels. To catch the leader alone, a pulse-width
    trigger does the job: polarity negative and, on the {{ says("Timing") }} page, time more than {{ c.leader_limit }}, as in
    {{ ref("scope-trigger/advanced", "Pulse width, runt, rise time and video") }}.
 3. Read the top line before you make the event. If it reads {{ says("SGL WAIT") }}, the scope is armed. If it reads {{ says("SINGLE") }}

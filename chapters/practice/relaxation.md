@@ -50,7 +50,7 @@ Count the chip's leads as {{ ref("chips/pins", "How the leads of a chip are coun
 3. Channel 2, the capacitor, ramps between about {{ c.lower }} and about {{ c.upper }}. Put two cursors on the peaks of
    that ramp, as in {{ ref("scope-measure/cursors", "Cursors") }}, and read the two levels.
 4. Read the frequency with the counter: {{ ref("scope-measure/counter", "The frequency counter") }}. The reading should be
-   close to {{ c.frequency }}. C1 can be {{ tc.tolerance }} away from its mark, which is {{ tc.low }} to {{ tc.high }}, so your reading can differ by about that much.
+   close to {{ c.frequency }}. C1 can be {{ tc.tolerance }} away from its mark, anywhere from {{ tc.low }} to {{ tc.high }}, so your reading can differ by about that much.
 5. Compare the two levels with the output's top. The output reaches about {{ c.top }}, which is below the supply, so the
    wave's rate is lower than the rate for a full swing. That rate, {{ c.ideal }}, is a calculation for an output that reaches
    the full supply. The capacitor's tolerance can hide the difference in a measured frequency, so judge it from the upper

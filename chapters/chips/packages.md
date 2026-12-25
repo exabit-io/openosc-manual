@@ -24,6 +24,7 @@ The kit's LM358 and NE555 are 8-pin DIPs, and its DS18B20 temperature sensor has
 
 {% if board.inside is defined %}
 The processor has leads on all four sides, and its count and lead 1 are in {{ ref("chips/pins", "How the leads of a chip are counted") }}. Counting the processor, the board has {{ board.inside.unmarked_chips }} chips with no print at all. Besides the processor, they are:
+
 {% for u in board.inside.unmarked %}
 - a part with {{ u.leads }} leads, {{ u.where }}.
 {% endfor +%}
@@ -32,7 +33,7 @@ The other parts with leads on this board, and their places, are:
 
 - {{ onboard("b628").marking }}, with {{ onboard("b628").leads }} leads: {{ onboard("b628").where }}.
 - {{ onboard("sl6tj").marking }}, with {{ onboard("sl6tj").leads }} leads, {{ onboard("sl6tj").count }} of them: {{ onboard("sl6tj").where }}.
-- {{ onboard("vpt").marking }}, with {{ onboard("vpt").leads }} leads: {{ onboard("vpt").where }}.
+- {{ onboard("vpt").marking }}: {{ onboard("vpt").where }}. Its leads are {{ onboard("vpt").leads }}.
 
 {{ photo("wireless-holes", "The two blank parts with their leads, beside the box of holes, on one ZT-706S, board " ~ board.inside.board.revision ~ ".") }}
 {% else %}

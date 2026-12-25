@@ -12,7 +12,7 @@ own board before you trust it.
 1. With nothing in the breadboard, turn the multimeter to the continuity function, as in
    {{ ref("dmm-first/continuity", "Find a broken wire") }}. It beeps when the resistance between the leads is below
    its threshold: here, that the two holes are joined.
-2. Touch the leads to two holes in the same short run, then to two holes on either side of the centre gap, and then
+2. Touch the leads to two holes in the same short run, then to one hole on each side of the centre gap, and then
    to two holes in the same long rail. Write down which pairs beep and which do not.
 3. Check each long rail along its length. Some boards split a rail in the middle. If yours does, a circuit that uses
    both halves needs a wire across the split.

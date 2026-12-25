@@ -31,7 +31,7 @@ board, so what follows is what the sheet leads us to expect, not what we saw.
 
 {{ sketch("logic_inputs") }}
 
-You need the board, a USB power bank, a 74HC00, a potentiometer, a breadboard, jumper wires, the probe, the meter, and a
+You need the board, a USB power bank, a 74HC00, a potentiometer, a breadboard, jumper wires, both oscilloscope probes, the meter, and a
 computer for loading ({{ ref("bench/breadboard", "The breadboard") }}).
 
 1. Load `logic_inputs` as {{ ref("practice/sketches", "Load a sketch") }} says, with every probe off the board. Unplug the
@@ -41,7 +41,7 @@ computer for loading ({{ ref("bench/breadboard", "The breadboard") }}).
 3. Join D6 to pin 1 and D7 to pin 2. Clip the channel 1 probe to pin 2, the channel 2 probe to pin 3, the output, and both
    ground clips to GND. Check every wire against these steps.
 4. Plug the board into the power bank ({{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}). Read the 5V pin
-   with the meter on DC volts, the black lead on GND, and write the reading down. Turn both channels on, on DC coupling, at
+   with the meter on DC volts, the black lead on GND, and write the reading down. Turn both channels on, and set both to DC coupling and
    2 V per division ({{ ref("scope-controls/vertical", "Vertical") }}). Set the time per division to {{ row.time }}
    ({{ ref("scope-controls/horizontal", "Horizontal") }}), so that one row fills one division.
 5. Read input A with the meter on DC volts, the black lead on GND and the red lead on pin 1: while it is low, in rows 1 and 2,
@@ -49,7 +49,7 @@ computer for loading ({{ ref("bench/breadboard", "The breadboard") }}).
 6. Row by row, read pins 2 and 3 on the scope with the cursors, one voltage cursor in the middle of each row
    ({{ ref("scope-measure/cursors", "Cursors") }}). Write each row as H or L for pins 1, 2 and 3: pin 1 from the meter, pins 2
    and 3 from the cursors.
-7. Lift the jumpers from D6 and D7, and unplug the power bank. Join pin 1 to the 5V pin, so that input A is held high. Join the
+7. Unplug the power bank, then lift the jumpers from D6 and D7. Join pin 1 to the 5V pin, so that input A is held high. Join the
    two ends of the potentiometer to the 5V pin and to GND, and its middle pin to pin 2. Plug the power bank in again.
 8. Turn the potentiometer slowly, and watch the output on channel 2. The sheet asks for an input that rises or falls in
    {{ h.tt_4v5 }} (page {{ h.tt_4v5_page }}), at 4.5 V. A hand turning a pot is far slower, so this step breaks that advice on

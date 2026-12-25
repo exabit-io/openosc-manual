@@ -12,7 +12,7 @@ Whatever reads the output is a load across the lower resistor, and it draws some
 
 ### The probe is a divider
 
-An X10 probe is a divider of ratio ten, built into the probe, so that the instrument's input sees a tenth of the voltage at the tip. The channel's Probe row must say 10:1 for an X10 probe, or the readings are a tenth too small ({{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}).
+An X10 probe is a divider of ratio ten, built into the probe, so that the instrument's input sees a tenth of the voltage at the tip. The channel's Probe row must say 10:1 for an X10 probe, or the readings are a tenth of the voltage at the tip ({{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}).
 
 {% if board.manual is defined and board.manual.scope_x1 is defined %}These figures are the makers', not ours. The manufacturer's manual gives the oscilloscope's input impedance as {{ board.manual.scope_impedance }} and its input limit as {{ board.manual.scope_x1 }} at X1 and {{ board.manual.scope_x10 }} at X10 ({{ ref("safety/limits", "What the inputs can take") }} says more). They are the oscilloscope's, not the meter's: the manuals give no input resistance for the meter's volts, so none may be carried over to it.{% endif +%}
 

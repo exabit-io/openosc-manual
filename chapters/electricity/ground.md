@@ -1,6 +1,6 @@
 {#! sources: physics: the reference point of a voltage (the common point), and the earth of a building as its protective connection; this manual: electricity/voltage ("The common point"), safety/mains (ground, earth and live), safety/usb-not-isolated (the rule for the USB port, its box and "What to do"), electricity/drawings (the ground symbol), dmm-functions/dc-voltage (the box on ground), scope-first/first-signal (the generator's ground terminal); practice/divider (the build, its ground row C and its middle point, read as data via circuits["divider"].facts); R12 of DECISIONS.md (one common point, every clip on it); board:inside.measured (our readings of one ZT-706S, 2026-12-09, with the continuity_how and the ground hole) and the photograph board-ground !#}
 {% set c = circuits["divider"].facts %}
-A circuit's common point is the point that its voltages are counted from. Every voltage reading starts there, so every ground clip and the generator's ground belongs on it. The word ground names this point in a drawing and on the instrument, and it is not the same as earth.
+A circuit's common point is the point that its voltages are counted from. Every voltage reading starts there, so every ground clip and the generator's ground belong on it. The word ground names this point in a drawing and on the instrument, and it is not the same as earth.
 
 ### The common point
 
@@ -8,9 +8,9 @@ A circuit's common point is the point that its voltages are counted from. Every 
 
 In a drawing, the common point is the ground symbol, the short horizontal lines stacked under one another. A ground symbol drawn in two places in the same circuit is one point, and the drawing joins the two places by a wire, as {{ ref("electricity/drawings", "How a circuit drawing is read") }} explains.
 
-### One point for every clip
+### One point for every ground clip
 
-Every ground clip of the instrument goes to that one point. Two clips on two different points of a circuit make a connection between them through the instrument. The clips are joined inside the instrument, so the two points then share a path, and a short between two points of a powered circuit can damage the circuit and the instrument. The rule for this is in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}, and the words "ground" and "earth" in {{ ref("safety/mains", "Mains electricity") }}.
+Every ground clip of the instrument goes to that one point. A probe's hook and the generator's signal lead do not: each has its own point in the drawing. Two ground clips on two different points of a circuit make a connection between them through the instrument. The clips are joined inside the instrument, so the two points then share a path, and a short between two points of a powered circuit can damage the circuit and the instrument. The rule for this is in {{ ref("safety/usb-not-isolated", "The USB port is not isolated") }}, and the words "ground" and "earth" in {{ ref("safety/mains", "Mains electricity") }}.
 
 ### Earth is not ground
 

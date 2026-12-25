@@ -56,7 +56,7 @@ The current is measured in series, so the circuit has to be opened where the met
 
 ### What the numbers mean
 
-The current is the battery's voltage, less the LED's forward drop, divided by the resistor. The parts give:
+The current is the battery's voltage, less the LED's forward drop, divided by the resistance of R1. The parts give:
 
 | What | Worked out from the parts |
 | --- | --- |
@@ -78,8 +78,8 @@ voltage added to the battery's, so take the battery off before you test anything
 ### When it goes wrong
 
 - **The LED stays dark.** Disconnect the battery first, as in {{ ref("bench/safe", "Stay safe while you build") }}. Check the LED's direction: the flat side goes to
-  row D, toward the battery's negative side. Then connect the battery last, and check the gap: the test leads must touch
-  rows B and C.
+  row D, toward the battery's negative side. Check the gap too: the test leads must touch rows B and C. Then connect the
+  battery last.
 - **The reading is zero, or the screen shows no current.** Disconnect the battery first, as in {{ ref("bench/safe", "Stay safe while you build") }}. Then check that
   the gap is closed and the red lead is in the right jack. The hint at the top of the screen names the jacks in use, as in {{ ref("dmm-first/which-jack", "Which jack, which function") }}.
 - **The current jack stops giving a reading.** Disconnect the battery first, as in {{ ref("bench/safe", "Stay safe while you build") }}. Its fuse may have blown: read
@@ -91,9 +91,10 @@ voltage added to the battery's, so take the battery off before you test anything
   put **R1** back, and connect the battery last. See {{ ref("bench/safe", "Stay safe while you build") }}.
 
 ::: {.callout .try}
-Disconnect the battery. With both leads lifted, select DC volts (the top left reads {{ says("DC") }}, the unit {{ says("V") }}, the hint {{ says("COM+V") }}) and check the points you will touch, as in {{ ref("bench/safe", "Stay safe while you build") }}. Then replace **R1** with a larger resistor from the resistor pack in the shopping list, and connect the battery last. A
+Disconnect the battery. With both leads lifted, select DC volts (the top left reads {{ says("DC") }}, the unit {{ says("V") }}, the hint {{ says("COM+V") }}) and check the points you will touch, as in {{ ref("bench/safe", "Stay safe while you build") }}. Then replace **R1** with a larger resistor from the resistor pack in the shopping list, and leave the battery off. A
 smaller one would let more current through the LED. Before you measure, work out the new current: the battery's voltage less the LED's forward
-drop, divided by the new resistance. Then measure the current as in steps 2 and 3.
+drop, divided by the new resistance. Then go through all six steps of "Measure the current" above: step 4 connects the battery, and step 6 takes it
+off again and puts the red lead back in the VΩHz jack.
 :::
 
 **Read more.** {{ book("led") }}.

@@ -10,7 +10,7 @@ Work these out first, then try the ones that need the instrument. The answers ar
    ({{ ref("time/rc-clock", "A resistor and a capacitor as a clock") }})
 2. Why does the RC clock's frequency spread more from its capacitor than from its resistors?
    ({{ ref("time/rc-clock", "A resistor and a capacitor as a clock") }})
-3. The 555 of {{ ref("practice/timer-astable", "A 555 timer that runs by itself") }} should run at {{ s.frequency }}. Between what limits do its parts' tolerances
+3. The 555 of {{ ref("practice/timer-astable", "A 555 timer that runs by itself") }} should run at {{ circuits["timer-astable"].facts.frequency }}. Between what limits do its parts' tolerances
    put it? ({{ ref("time/timer", "The 555 timer") }})
 4. A counter counts a {{ g.frequency }} signal for {{ g.gate }}. By how much does one edge change its reading?
    ({{ ref("time/counting", "Counting and dividing") }})

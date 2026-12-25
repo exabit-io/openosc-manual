@@ -11,7 +11,7 @@ Put a diode in series with the load, its anode toward the battery's plus. Forwar
 
 {{ figure("reverse-diode", "A battery, a 1N5817 and a resistor in series, the diode's anode toward the battery's plus, with the battery's voltage marked across the loop.") }}
 
-The cost is the diode's forward voltage. For the kit's 1N5817 that voltage is at most {{ s.vf_01 }}, {{ s.vf_01_condition }} ({{ s.document }}, p. {{ s.vf_01_page }}). A diode's voltage falls as its current falls, so at the current in this section the drop is no more than that figure.
+The cost is the diode's forward voltage. For the kit's 1N5817 that voltage is {{ s.vf_01 }}, {{ s.vf_01_condition }} ({{ s.document }}, p. {{ s.vf_01_page }}). A diode's voltage falls as its current falls, so at the current in this section the drop is no more than that figure.
 
 ### Current limit by a resistor
 
@@ -28,9 +28,9 @@ Reversing the battery in a circuit with no diode sends current the wrong way thr
 3. Disconnect the battery first, as {{ ref("bench/safe", "Stay safe while you build") }} says. Lift both leads, move the battery's red wire to row C and its black wire to row A, and connect the battery last.
 4. Read the three voltages again, with the battery turned round. Clip the black lead on row A and the red lead on row C, and read the battery. With the red lead still on row C, move the black lead to row B, and read the resistor. Then clip the black lead on row A and the red lead on row B, and read the diode. Write all three down.
 
-**Check.** In each direction the three readings add up round the loop: the battery's voltage is the diode's plus the resistor's ({{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}). Forward, the diode's voltage is at most {{ s.vf_01 }}, and the resistor takes the rest. Reversed, the diode takes close to the battery's voltage across it, and the resistor reads only the leakage, as bounded below.
+**Check.** In each direction the three readings add up round the loop: the battery's voltage is the diode's plus the resistor's ({{ ref("analysis/kirchhoff", "Kirchhoff's two laws") }}). Forward, the diode's voltage is {{ s.vf_01 }}, and the resistor takes the rest. Reversed, the diode takes close to the battery's voltage across it, and the resistor reads only the leakage, as bounded below.
 
-The reversed reading of the resistor is bounded by the diode's leakage: the reverse current is at most {{ s.ir_25 }}, {{ s.ir_25_condition }} ({{ s.document }}, p. {{ s.ir_25_page }}). That is the sheet's bound at the rated voltage, and it holds at the battery's lower voltage too. Across the resistor, the reading is at most that current times {{ oh.ohms }}. The battery's {{ oh.volts }} is well under the diode's repetitive reverse voltage of {{ s.vrrm }}, so the diode is not stressed beyond that.
+The reversed reading of the resistor is bounded by the diode's leakage: the reverse current is {{ s.ir_25 }}, {{ s.ir_25_condition }} ({{ s.document }}, p. {{ s.ir_25_page }}). That is the sheet's bound at the rated voltage, and it holds at the battery's lower voltage too. Across the resistor, the reading is at most that current times {{ oh.ohms }}. The battery's {{ oh.volts }} is well under the diode's repetitive reverse voltage of {{ s.vrrm }}, so the diode is not stressed beyond that.
 
 ### Why an LED is not the load
 

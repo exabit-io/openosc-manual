@@ -25,7 +25,7 @@ The voltages say which part is large: the one with more than its share. They can
 
 You need the divider of {{ ref("practice/divider", "A voltage divider") }}, built as it says, the meter, and a {{ top.top_ohms }} resistor from the pack. Take the battery off before anyone touches a part ({{ ref("bench/safe", "Stay safe while you build") }}).
 
-1. Have someone who tells you nothing swap R1 or R2 for the {{ top.top_ohms }} resistor, with the battery off. If you are alone, flip a coin for R1 or R2, swap that one, and look at the coin only at the end. Connect the battery last.
+1. Have someone who tells you nothing swap R1 or R2 for the {{ top.top_ohms }} resistor, with the battery off. If you are alone, choose R1 or R2 yourself, swap it, and before you measure write down what each of the two should read. Connect the battery last.
 2. Look at the board, as above, before the meter.
 3. Select DC volts ({{ ref("dmm-functions/dc-voltage", "DC voltage") }}). Read the supply on the circuit's own rows, and write it down.
 4. Read the voltage across R1, then across R2, each with the leads on its own two legs. Write both down.

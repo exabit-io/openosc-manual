@@ -9,7 +9,7 @@ A **joint** is a point where wires meet ({{ ref("electricity/drawings", "How a c
 
 {{ figure("kcl-joint", "A battery through a resistor into a joint, where the current splits between two resistors. The currents are marked.") }}
 
-In the circuit of the figure the battery of {{ j.volts }} drives {{ j.i_in }} through R1 into the joint. The two other resistors share the joint's voltage, {{ j.v_joint }}, so each carries {{ j.i_a }} and {{ j.i_b }}. Those two add up to the {{ j.i_in }} that came in.
+In the circuit of the figure the battery of {{ j.volts }} drives {{ j.i_in }} through R1 into the joint. The two other resistors share the joint's voltage, {{ j.v_joint }}, so each carries {{ j.i_a }}. Together that is the {{ j.i_in }} that came in.
 
 ### The second law: round a loop
 
@@ -23,9 +23,9 @@ Two resistors in series across {{ s.volts }}, {{ s.r1 }} and {{ s.r2 }}, total {
 
 You need the test leads, the 9 V battery, a resistor of {{ s.r1 }} and two of {{ s.r2 }}, and a breadboard. The meter's two leads go across one part at a time, with nothing taken out of the circuit: that is the technique of {{ ref("electricity/resistance", "The voltage across one part") }}.
 
-1. Build the series pair of the first figure, {{ s.r1 }} and one of the {{ s.r2 }}, and connect the battery last.
+1. Build the series circuit of "The second law: round a loop", {{ s.r1 }} and one of the {{ s.r2 }}, and connect the battery last.
 2. With both leads lifted, select DC volts, plug the black lead into COM and the red lead into VΩHz, and check {{ says("DC") }}, {{ says("V") }} and {{ says("COM+V") }}. Read across the battery, then across the first resistor, then across the second. Put the black lead on the minus side of each part first, and lift both leads after each reading. Write the three down. The two resistors should read close to {{ s.v1 }} and {{ s.v2 }}, worked out above; we have not measured them.
-3. Disconnect the battery and check the loop reads close to 0 V, as in {{ ref("bench/safe", "Stay safe while you build") }}. Push the second {{ s.r2 }} across the first one, so that the circuit is the second figure. Connect the battery last.
+3. Disconnect the battery and check the loop reads close to 0 V, as in {{ ref("bench/safe", "Stay safe while you build") }}. Push the second {{ s.r2 }} across the first one, so that the circuit is the one of "The first law: at a joint". Connect the battery last.
 4. Read the voltage across the {{ s.r1 }}, and across the joint's two resistors (one reading, the same for both). The current into the joint is the first voltage divided by the {{ s.r1 }}. The current in each of the other two is the second voltage divided by {{ s.r2 }}. Worked out, the readings should be close to {{ j.v_r1 }} and {{ j.v_joint }}; we have not measured them.
 
 **Check.** In step 2 the drops across the two resistors add up to the battery's reading. In step 4 the current into the joint equals the two currents out added together. Each holds to within the accuracy of the readings and the resistors' tolerance ({{ ref("reference/specifications", "Reading an accuracy figure") }}), and the currents were found with no wire opened.

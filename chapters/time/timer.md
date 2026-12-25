@@ -9,7 +9,7 @@ it. Two comparators inside it watch the capacitor's voltage, against two levels.
 
 ### What it does
 
-The timer times, from the outside. The capacitor charges or discharges through the resistors. When its voltage crosses
+The parts outside the chip set its times. The capacitor charges or discharges through the resistors. When its voltage crosses
 one of the two levels, the chip changes its output. The chip also has a transistor that can pull the capacitor's pin to
 ground, which empties the capacitor. Between those moments the output stays where it is.
 

@@ -37,7 +37,7 @@ How a breadboard joins its holes is in {{ ref("bench/breadboard", "The breadboar
 
 R1 is the only part between the generator and the rest of the circuit, and the generator is the circuit's only source,
 so R1 is enough: no capacitor is needed in series, because no other source can make a steady path to GEN. What flows
-is the generator's own load. The largest current is the high level you read in step 2 over R1: {{ g.current }} for each
+is the generator's own load. The largest current is the high level you read in step 2 of "Measure it" below, over R1: {{ g.current }} for each
 volt of it, when the output goes high into an empty C1. It falls as C1 charges, and it is the current the instrument supplies.
 
 ### Measure it
@@ -61,7 +61,7 @@ guide, and check them against your own parts.
    the low level, and the top is the high level. Do not assume the low level is zero volts. Read both with
    {{ ref("scope-measure/readouts", "Automatic measurements") }}.
    {% if board.id == "zt703s" %}Check: the high level is above the low one, and the same in every period.{% else %}Check: the gap between
-   the two levels is near the amplitude you set in step 1. That amplitude is nominal ({{ ref("generator/level-module", "Output level") }}): a measured unit read {{ board.observed.generator_sine.peak_to_peak }} peak to peak at a setting of a sine of {{ board.observed.generator_sine.setting }}. Use the levels you read.{% endif +%}
+   the two levels is near the amplitude the generator is set to. That amplitude is nominal ({{ ref("generator/level-module", "Output level") }}): one instrument, set to a sine of {{ board.observed.generator_sine.setting }}, read {{ board.observed.generator_sine.peak_to_peak }} peak to peak. Use the levels you read.{% endif +%}
 3. Check that the duty is still in the middle of its range, as step 1 set it.
 4. The capacitor settles quickly to its steady level, so there is no rise to see. The climb is in the first figure below. Set up the trigger first:
    channel 2, a rising edge at a level below the steady value, as in

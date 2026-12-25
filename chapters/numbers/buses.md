@@ -15,7 +15,7 @@ The other two serial buses in our kit send one bit at a time too, but with a sec
 
 ### Many wires at once
 
-A **parallel** bus sends a whole word at the same moment, one bit on each wire. The instrument's display has a parallel bus: its controller drives {{ f.display_leads }} leads, set in the firmware, one line for each. A pixel of colour is {{ f.display_bits_red }} bits of red, {{ f.display_bits_green }} of green and {{ f.display_bits_blue }} of blue, so {{ (f.display_bits_red|int) + (f.display_bits_green|int) + (f.display_bits_blue|int) }} bits a pixel. The leads are more than the bits of one pixel. Neither the firmware nor the board file says what the other leads carry, so we do not say.
+A **parallel** bus sends a whole word at the same moment, one bit on each wire. The instrument's display has a parallel bus: its controller drives {{ f.display_leads }} leads, set in the firmware, one line for each. A pixel of colour is {{ f.display_bits_red }} bits of red, {{ f.display_bits_green }} of green and {{ f.display_bits_blue }} of blue, so {{ (f.display_bits_red|int) + (f.display_bits_green|int) + (f.display_bits_blue|int) }} bits a pixel. There are more leads than bits in a pixel. Neither the firmware nor the board file says what the other leads carry, so we do not say.
 
 {{ figure("numbers-buses-lines", "The display's bus as the firmware sets it: one line for each of its leads, between the processor and the display, the count written above. Below it, the bits of a pixel from its three colour counts. A drawing from the firmware's numbers.") }}
 
