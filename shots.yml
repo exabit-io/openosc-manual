@@ -231,22 +231,38 @@ shots:
     screen: generator-browser
     boards: [zt703s]
     alt: 'The AWG FILES list on the ZT-703S, page 1 of 3, under the folder /openosc/AWG/Signals. Three files are listed with their sizes: a file whose name begins Sweep_8.192kSps at 5 KiB, Square.csv at 124 B and Bad.csv at 32 B. The first is highlighted, and a box to its right draws its curve, with 20 pts under it.'
+  themes-1:
+    tool: screens
+    screen: themes-1
+    alt: 'The list THEME, page 1 of 2. Built-in is framed, then come the themes Solarized dark, Nord, marked Active, Tokyo Night and Broken, marked Not a theme, with a line saying More below.'
+  themes-2:
+    tool: screens
+    screen: themes-2
+    alt: 'Page 2 of the list THEME. The theme My theme 1 is framed, and below a line stands the row Reload theme JSON.'
+  scope-colors-2:
+    tool: screens
+    screen: scope-colors-2
+    alt: 'Page 2 of the COLORS panel. Its one row reads Save colors as new theme.'
   recorder-ready:
     tool: screens
     screen: recorder-ready
-    alt: The Recorder screen before anything is recorded. The LIVE badge at the top left sits beside the title Recorder, and the graph shows the Vpp of CH1 with its highest and lowest labels. The word Ready is at the bottom right, and the keys read Source CH1, Field Vpp, Run HOLD and Back Scope.
+    alt: The Recorder screen before anything is recorded. The LIVE badge at the top left sits beside the title Recorder, and the graph shows the Vpp of CH1 with its highest and lowest labels. Under the graph the line reads MENU CSV at the left and Cursor HOLD at the right, and the keys read Source CH1, Field Vpp, Run F3 1 s and Back Scope. The battery in the top line reads a question mark and two dashes.
   recorder-source-held:
     tool: screens
     screen: recorder-source-held
-    alt: The Recorder with HOLD still held on the instrument. A notice in the middle of the screen reads F4, then release HOLD. The keys read Source CH1, Field Vpp, Run HOLD and Back Scope.
+    alt: The Recorder with HOLD still held on the instrument. A notice in the middle of the screen reads F4, then release HOLD. The keys read Source CH1, Field Vpp, Run F3 1 s and Back Scope; the first three are greyed.
   recorder-recording:
     tool: screens
     screen: recorder-recording
-    alt: The Recorder while it records. The REC badge is red at the top left, the file REC00001.CSV is named at the bottom left, and the key under F3 reads Stop HOLD.
+    alt: The Recorder while it records. The REC badge is red at the top left, the file REC00001.CSV is named at the bottom left, and the key under F3 reads Stop F3.
+  recorder-frozen-low-battery:
+    tool: screens
+    screen: recorder-frozen-low-battery
+    alt: The Recorder with its graph frozen while it records. The badges REC and HOLD stand at the top left, a red battery and 7% at the top right, and a dashed cursor near the right of the graph. The value at the cursor, -121.3V of the DMM, is large. The count and the time in the top line are test values.
   recorder-held:
     tool: screens
     screen: recorder-held
-    alt: The Recorder with HOLD on, looking back at a finished recording. A dashed cursor line stands in the middle of the graph at 0:30.0, and the value there, 3.141V, is large at the top right. The keys read Zoom -, Zoom +, Live HOLD and Back Scope.
+    alt: The Recorder with HOLD on, looking back at a finished recording. A dashed cursor line stands in the middle of the graph at 0:30.0, and the value there, 3.141V, is large at the top right. Under the graph are x1 and Cursor with two arrows. The keys read Zoom -, greyed, Zoom +, Live HOLD and Back Scope.
   recorder-files:
     tool: screens
     screen: recorder-files

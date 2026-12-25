@@ -1,4 +1,4 @@
-{#! sources: wiki:Controls; zoyi:Panel Function Keys (PDF p. 11); src:include/openosc/platform/input.hpp; src:include/openosc/input/gestures.hpp; src:src/application/settings_actions.cpp; src:src/application/instruments/meter_keys.cpp; src:src/ui/settings/key_guide.cpp; src:include/openosc/input/scope_scale_repeat.hpp; docs/RECORDER.md; release:v0.24.3 !#}
+{#! sources: wiki:Controls; zoyi:Panel Function Keys (PDF p. 11); src:include/openosc/platform/input.hpp; src:include/openosc/input/gestures.hpp; src:src/application/settings_actions.cpp; src:src/application/instruments/meter_keys.cpp; src:src/application/instruments/meter_qc.cpp; src:src/application/instruments/recorder.cpp; src:src/ui/settings/key_guide.cpp; src:include/openosc/input/scope_scale_repeat.hpp; docs/RECORDER.md; release:v0.24.4 !#}
 The {{ board.label }} has nine keys and four arrow keys. Both models have the same keys. Most keys do
 more than one thing, so this page lists them all. Other pages point back here.
 
@@ -19,7 +19,9 @@ The case prints two of the names in full: **HOLD / SAVE** and **AUTO / RANGE**. 
 | {{ key("←") }} {{ key("→") }} {{ key("↑") }} {{ key("↓") }} | Change the selected value. In menus, move between rows. | Repeat. See below. |
 
 **Two keys together.** On the oscilloscope or the multimeter, press {{ key("HOLD") }} and {{ key("MODE") }} together to open
-the {{ ref("recorder", "Recorder") }}. Either key may go down first.
+the {{ ref("recorder", "Recorder") }}. Either key may go down first. On the oscilloscope one key can open it too, if you set the hold
+of {{ key("F1") }} to {{ key("F4") }} to {{ says("Recorder") }}. Inside the Recorder, holding {{ key("F3") }} starts a
+recording, a tap on {{ key("F3") }} stops it, and a tap on {{ key("HOLD") }} freezes the graph.
 
 ### The red key: REL and power
 
@@ -45,7 +47,9 @@ tells you to press {{ key("F2") }}, look at the label above {{ key("F2") }} on y
 
 Holding a function key often does a second thing. On the oscilloscope, for example, holding
 {{ key("F2") }} resets the view. The oscilloscope chapter explains each one when you reach it:
-{{ ref("scope-first", "Your first waveform") }}. To see what each key does when it is tapped and held, on the screen
+{{ ref("scope-first", "Your first waveform") }}. On the multimeter, holding the key of the function in use for one second
+starts a {{ ref("dmm-tools/qc-check", "QC check") }}, in the functions that have one, and opens its settings. When you have
+closed those with {{ key("F4") }}, the same hold, or a tap on any of the four, ends the check. To see what each key does when it is tapped and held, on the screen
 Settings was opened from, open {{ menu("Settings", "Keys & tips", "Key guide") }}.
 
 While a menu is open, the same labels are the quickest way about. On the first page of each menu they are:

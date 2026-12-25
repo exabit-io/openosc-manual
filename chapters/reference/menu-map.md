@@ -58,6 +58,13 @@ The Trigger panel. What it offers depends on the trigger type in its first row. 
 
 {{ panel("scope/acquisition") }}
 
+{{ says("Waveform clone") }}, a row of {{ says("ANALYZE") }}, opens this panel. See
+{{ ref("scope-measure/waveform-clone", "Waveform clone: replay a captured signal") }}. Its first row says what waveform
+was made, or why none was. The build reads the panel without a signal, so the tree shows that row as
+{{ says("No record: capture a signal first") }}.
+
+{{ panel("scope/waveform-clone") }}
+
 {{ says("Colors") }} is the page of Display that sets the colours of the screen. It opens this panel:
 
 {{ panel("scope/colors") }}
@@ -90,6 +97,10 @@ Several of its rows open pages of their own: Logging, Statistics, Alerts, Temper
 {{ says("Appearance") }} opens this panel:
 
 {{ panel("meter/appearance") }}
+
+{{ says("QC check") }} opens this panel. See {{ ref("dmm-tools/qc-check", "Sort parts with a pass/fail check") }}.
+
+{{ panel("meter/qc") }}
 
 The 4-20 mA loop is a row of the root. It is not shown when its F4 switch is off:
 

@@ -1,4 +1,4 @@
-{#! sources: wiki:Controls (Status bar); wiki:Oscilloscope (memory label); wiki:Multimeter; zoyi:Oscilloscope Mode Main Interface (PDF pp. 8-10); src:src/ui/screens/scope_status.cpp; src:src/ui/application_view.cpp; src:include/openosc/companion/wireless_glyph.hpp; src:src/application/instruments/scope_adjustments.cpp; src:src/ui/components/battery_indicator.cpp; release:v0.23.11; release:v0.23.16; release:v0.23.20; release:v0.24.3; screenshot dmm-vdc; screenshot scope-first-look !#}
+{#! sources: wiki:Controls (Status bar); wiki:Oscilloscope (memory label); wiki:Multimeter; zoyi:Oscilloscope Mode Main Interface (PDF pp. 8-10); src:src/ui/screens/scope_status.cpp; src:src/ui/application_view.cpp; src:include/openosc/companion/wireless_glyph.hpp; src:src/application/instruments/scope_adjustments.cpp; src:src/ui/components/battery_indicator.cpp; src:src/application/instruments/meter_qc.cpp; src:src/ui/screens/screen_host.cpp; release:v0.23.11; release:v0.23.16; release:v0.23.20; release:v0.24.3; release:v0.24.4; screenshot dmm-vdc; screenshot scope-first-look !#}
 The top line of the screen is the **status bar**. It tells you what the instrument is doing right now:
 whether it is live or frozen, whether the oscilloscope is waiting for a trigger, and what the battery
 is doing. Read it before you read the numbers. This page covers the multimeter and oscilloscope screens.
@@ -13,6 +13,8 @@ Their items differ, so each has its own part below.
   to return to live readings.
 - **{{ says("REC") }}** appears while the multimeter is writing a log file to the storage. See
   {{ ref("dmm-tools/logging", "Logging to a file") }}.
+- A tag such as *QC ±5%* or *QC Min-Max* stands after the badge while a
+  {{ ref("dmm-tools/qc-check", "QC check") }} is running. Its colour follows the latest result.
 - On the second line, at the right, **{{ says("AUTO") }}** and the top of the range show the range. The
   unit follows the function you have chosen, such as V, A or Ω. The range is chosen for you.
   {{ ref("dmm-tools/ranges", "Auto and manual range") }} explains the choice.
