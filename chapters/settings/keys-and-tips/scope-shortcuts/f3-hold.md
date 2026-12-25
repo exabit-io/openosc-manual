@@ -2,7 +2,7 @@
 {#! sources: src:include/openosc/settings/scope_keys.hpp; src:src/application/instruments/scope_keys.cpp; src:src/ui/settings/key_guide.cpp; src:src/ui/settings/properties.cpp; wiki:Settings-Menu; wiki:Controls !#}
 F3 hold sets what holding the F3 key does on the oscilloscope's waveform screen.
 
-**The choices.** The same ten as for F1: {{ says("Probe / MATH") }}, {{ says("AC/DC / MATH") }}, {{ says("Home view") }}, {{ says("Reset zoom & pan") }}, {{ says("Pretrigger + Level 50%") }}, {{ says("Cursor settings") }}, {{ says("Measurements") }}, {{ says("Acquisition") }}, {{ says("Record memory") }} and {{ says("Interleave CH1") }}.
+**The choices.** The same eleven as for F1: {{ says("Probe / MATH") }}, {{ says("AC/DC / MATH") }}, {{ says("Home view") }}, {{ says("Reset zoom & pan") }}, {{ says("Pretrigger + Level 50%") }}, {{ says("Cursor settings") }}, {{ says("Measurements") }}, {{ says("Acquisition") }}, {{ says("Record memory") }}, {{ says("Recorder") }} and {{ says("Interleave CH1") }}.
 {{ ref("settings/keys-and-tips/scope-shortcuts/f1-hold", "F1 hold") }} says what each one does.
 
 The default is {{ says("Pretrigger + Level 50%") }}.

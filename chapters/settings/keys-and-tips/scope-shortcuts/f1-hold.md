@@ -1,8 +1,8 @@
 {#! fingerprint: 11070f442406109b !#}
-{#! sources: src:include/openosc/settings/scope_keys.hpp; src:src/application/instruments/scope_keys.cpp; src:src/ui/settings/key_guide.cpp; src:src/ui/settings/properties.cpp; wiki:Settings-Menu; wiki:Controls !#}
+{#! sources: src:include/openosc/settings/scope_keys.hpp; src:src/application/instruments/scope_keys.cpp; src:src/application/instruments/recorder.cpp; src:src/ui/settings/key_guide.cpp; src:src/ui/settings/properties.cpp; wiki:Settings-Menu; wiki:Controls !#}
 F1 hold sets what holding the F1 key does on the oscilloscope's waveform screen.
 
-**The choices.** The ten choices are the same for all four hold keys. Each one does this:
+**The choices.** The eleven choices are the same for all four hold keys. Each one does this:
 
 - {{ says("Probe / MATH") }}: opens the probe list of the selected channel, or the MATH panel when MATH is selected.
 - {{ says("AC/DC / MATH") }}: switches the selected channel between AC and DC coupling, or opens the MATH panel when MATH is selected.
@@ -13,6 +13,7 @@ F1 hold sets what holding the F1 key does on the oscilloscope's waveform screen.
 - {{ says("Measurements") }}: the Measurements panel.
 - {{ says("Acquisition") }}: the Acquisition panel, on its time per division row. The sample rate is shown there, but it cannot be set in that panel.
 - {{ says("Record memory") }}: the Acquisition panel, on its record memory row.
+- {{ says("Recorder") }}: opens the Recorder, as {{ key("HOLD") }} and {{ key("MODE") }} together do. {{ ref("recorder/record", "Make a recording") }} says how to use it.
 - {{ says("Interleave CH1") }}: Settings, Device, Performance, on its interleave row.
 
 The default is {{ says("Probe / MATH") }}.

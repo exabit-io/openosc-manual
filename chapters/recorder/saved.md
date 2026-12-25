@@ -11,9 +11,12 @@ microseconds since the recording began, the value, and a status. Lines that begi
 summary at the end. A reading with no usable value has an empty value column. A sustained error is written as a single
 status row, until the status changes.
 
-The file is written as it goes. The header is saved when the recording starts, and the data is saved once a minute. The
-instrument checks the file before it renames it from `.TMP` to `.CSV`. If the power fails in the middle, the `.TMP` file
-keeps the data that was already saved, and the file list can open its complete rows.
+The file is written as it goes. The header is saved when the recording starts. After that the data is saved once a minute,
+and also each time the file grows into a new block of the storage, usually every 4 or 8 KiB. The instrument checks the
+file before it renames it from `.TMP` to `.CSV`. If the power fails in the middle, the `.TMP` file keeps the data that was
+already saved, and the file list can open its complete rows. If the power fails while the data is being saved, the drive
+can start read-only, with the message {{ says("Disk read-only. Run Check FAT in Recovery") }}.
+{{ ref("troubleshooting/read-only", "The drive is read-only, or files are gone") }} says what to do.
 
 ### Open a recording
 

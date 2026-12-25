@@ -182,7 +182,7 @@ The largest voltage the inputs may take is in
 | CH1 interleave, CH1 alone | {{ board.scope.interleave }}; up to 200, 280 or 180 MS/s |
 | Record | Up to 512K points, shared by the channels that are on |
 
-As OpenOSC sets it. An instrument whose processor has been replaced by a GD32H737 ({{ ref("mods/gd32", "Another processor: the GD32H737") }}) holds up to 128K points, says the firmware's source.
+As OpenOSC sets it. An instrument whose processor has been replaced by a GD32H737 ({{ ref("mods/gd32", "Another processor: the GD32H737") }}) holds up to 256K points, says the firmware's source.
 
 The profiles are explained in {{ ref("scope-controls/performance", "Performance profiles") }}. The
 360/90 profile runs the processor beyond its rated clock: use it at your own risk.

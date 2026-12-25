@@ -10,8 +10,9 @@ The instrument also forgets which waveform file of yours to load at the start; t
 
 **What it does not change.** The scope calibration corrections are kept in their own files, so this
 does not remove them. Your own theme file is not deleted either, but the screen goes back to the
-built-in theme. To use your theme again, choose {{ menu("Display", "Appearance", "Theme", "Reload theme JSON") }}:
-{{ says("Theme") }} is a page of {{ says("Appearance") }}, which is on the {{ row_page("settings/display/appearance") }} page of the Display list.
+built-in theme. To use your theme file again, open {{ menu("Display", "Appearance", "Theme") }}, on the
+{{ row_page("settings/display/appearance") }} page of the Display list, and choose {{ says("Reload theme JSON") }}, the
+last row of the list, as {{ ref("settings/display/appearance/theme", "Theme") }} says.
 
 1. Hold {{ key("MENU") }} to open Settings.
 2. Choose {{ menu("Device", "Restore settings") }}, on the {{ row_page("settings/device/restore-settings") }} page of its list, and press {{ key("MENU") }}.
