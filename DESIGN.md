@@ -49,6 +49,7 @@ lists everything that lies between them:
 python3 tools/openosc.py --latest        # is there a newer release than the lock?
 python3 tools/openosc.py --pin v0.24.0   # move the lock (fix or drop any patch that no longer applies)
 python3 tools/build.py --all             # both boards build; the work list names new Settings rows
+python3 tools/cites.py v0.23.20 v0.24.0 boards/*.yml --apply   # the board files' source cites: new line numbers
 python3 tools/release.py --record        # build/release/delta.md, and an empty record line per item
 #   ... write, check, fill in the record ...
 python3 tools/release.py --accept        # nothing open: the pinned release becomes the accepted one

@@ -32,7 +32,7 @@ scope:
 generator:
   kind: dac                  # GeneratorDriver::Dac: built-in DAC output; square also by PWM
   summary: Built-in DAC output; square waves also by PWM
-  level: DAC level profiles (Dedicated, Low, High, Custom)   # include/openosc/generator/waveform.hpp:83, Names[]
+  level: DAC level profiles (Dedicated, Low, High, Custom)   # include/openosc/generator/waveform.hpp:99, Names[]
   awg: true
 features:
   dac_level_profiles: true
