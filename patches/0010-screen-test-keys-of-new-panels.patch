@@ -1,0 +1,126 @@
+Screen test: the keys of the panels that v0.24.4 added.
+
+As 0007: the screen test draws views without the controller, so F1 to F4 kept the Scope's or the meter's cards
+under the new panels. They are set as ApplicationController::refreshSoftKeys does: MATH's Display pages, Scope
+colours, Waveform clone, the QC check's menu and the gauge of the theme list are plain pages (Back on F4); the
+theme list has Delete on a theme's row, Cancel and Keep; the list of QC logs has Statistics, Delete All, Delete
+and Back; one QC log has the previous and next page, Jump and Back (qcFilesSoftKeys). The QC statistics already
+set theirs.
+Not yet proposed to OpenOSC.
+
+diff --git a/test/ui_screens/main.cpp b/test/ui_screens/main.cpp
+index cd04393..1db3005 100644
+--- a/test/ui_screens/main.cpp
++++ b/test/ui_screens/main.cpp
+@@ -1426,10 +1426,12 @@ int main(int argc, char **argv) {
+             mathControls.open(plot::Controls::MathTrace);
+             if (mathControls.count() != 4 || mathControls.row(1) != plot::Controls::MathInput ||
+                 mathControls.row(2) != plot::Controls::MathCutoff || mathControls.row(3) != plot::Controls::MathCoupling) return 1;
++            rowKeys();
+             panel("display-math-lowpass", ui::DisplayProperties(mathControls));
+             mathControls.options.math = plot::Math::Average;
+             if (mathControls.count() != 4 || mathControls.row(2) != plot::Controls::MathPoints) return 1;
+             panel("display-math-average", ui::DisplayProperties(mathControls));
++            screenKeys();
+             mathControls.options.math = plot::Math::Integral;
+             if (mathControls.count() != 3 || mathControls.row(1) != plot::Controls::MathInput) return 1;
+             mathControls.options.math = plot::Math::Multiply;
+@@ -1454,7 +1456,18 @@ int main(int argc, char **argv) {
+             if (themes.count() != 5 || std::strcmp(themes.entry(0).name, "07_Solarized_dark")) return 1;
+             const ui::ThemeList list(themes, ui::ThemeList::First + 1); // Nord in force.
+             if (list.count() != 7 || list.reloadRow() != 6 || !list.theme(5) || list.theme(6)) return 1;
+-            panel("themes", list);
++            for (unsigned row = 0; row < list.count(); row += 5) { // As panel(), with the keys of the row framed:
++                auto keys = ui::SoftKeys::list(false);           // F1 deletes a theme (empty on Built-in), F3
++                if (list.theme(row)) keys.keys[0] = {TextId::MsgDelete, "", true}; // puts back the one in force,
++                keys.keys[2] = {TextId::Cancel, "", true};        // F4 keeps the one shown.
++                keys.keys[3] = {TextId::ThemeKeep, "", true};
++                view.softKeys(&keys);
++                const auto label = "themes-" + std::to_string(row / 5 + 1);
++                begin(label.c_str());
++                view.properties(list, row);
++                shot(display);
++            }
++            rowKeys();
+             // Save colors as new theme under Reset all in Scope colors.
+             const ui::ScopeAppearanceProperties scopeColors(Theme::builtin());
+             if (scopeColors.at(scopeColors.count() - 1) != ui::ScopeAppearanceProperties::SaveTheme) return 1;
+@@ -1462,6 +1475,7 @@ int main(int argc, char **argv) {
+             begin("themes-loading"); // Opening: the themes read under a gauge.
+             view.themesLoading(tr(TextId::PageTheme), 12, 34);
+             shot(display);
++            screenKeys();
+         }
+         // Waveform clone: one period of the eye's UART record made a waveform (its preview, points and rate),
+         // and a part that is refused (no whole period at this span).
+@@ -1479,11 +1493,13 @@ int main(int argc, char **argv) {
+             clone.preview.arbitrarySamplesPerSecond = clone.result.rate;
+             ++clone.revision;
+             clone.cursors = true;
++            rowKeys();
+             panel("waveform-clone", ui::WaveformCloneProperties(&clone));
+             clone.request.last = 20;
+             clone.result = scope::WaveformClone::make(scope::FrameView(metadata, banks, Samples), clone.request, clone.codes);
+             ++clone.revision;
+             panel("waveform-clone-no-period", ui::WaveformCloneProperties(&clone));
++            screenKeys();
+         }
+         // The decoder over the record: its table and strip, then its panel.
+         fresh();
+@@ -1761,8 +1777,10 @@ int main(int argc, char **argv) {
+                 off.enabled = false; // Cpk on DMM is there with the check off too; Results and Statistics are not.
+                 const ui::MeterQcProperties offMenu(off);
+                 if (offMenu.count() != 8 || offMenu.row(5) != ui::MeterQcProperties::Row::CpkOnScreen || offMenu.row(6) != ui::MeterQcProperties::Row::Reset) return 1;
++                rowKeys();
+                 panel("qc-menu-statistics", menu);
+                 panel("qc-menu-off", offMenu);
++                screenKeys();
+                 fresh();
+                 view.measurement(state); // The menus closed: the band again.
+             }
+@@ -1833,6 +1851,7 @@ int main(int argc, char **argv) {
+             ui::MeterQcProperties editor(settings);
+             editor.counts(12, 3);
+             ui::PropertyNavigator navigator;
++            rowKeys();
+             begin("dmm-qc-menu");
+             view.properties(editor, navigator);
+             shot(display);
+@@ -1861,6 +1880,14 @@ int main(int argc, char **argv) {
+             begin("dmm-qc-menu-off");
+             view.properties(off, navigator);
+             shot(display);
++            {   // The list of logs: F1 its statistics, F2 and F3 delete all or one, F4 Back.
++                ui::SoftKeys keys;
++                keys.keys[0] = {TextId::QcStatistics, "", true};
++                keys.keys[1] = {TextId::MsgDelete, TextId::MsgAll, true};
++                keys.keys[2] = {TextId::MsgDelete, "", true};
++                keys.keys[3] = {TextId::Back, "", true};
++                view.softKeys(&keys);
++            }
+             begin("dmm-qc-files");
+             ui::ImageList list;
+             static const char *names[] = {"QC00007.CSV", "QC00006.CSV", "QC00004.CSV"};
+@@ -1869,6 +1896,14 @@ int main(int argc, char **argv) {
+             list.visible = 3; list.total = 3; list.location = "/openosc/LOGS";
+             view.sessions(list, tr(TextId::QcFilesTitle));
+             shot(display);
++            {   // One log, at its first page of several: F1 has no page to go back to, F3 jumps to the last check.
++                ui::SoftKeys keys;
++                keys.keys[0] = {TextId::KeyPreviousPage, "", false};
++                keys.keys[1] = {TextId::KeyNextPage, "", true};
++                keys.keys[2] = {TextId::MsgJump, ">|", true};
++                keys.keys[3] = {TextId::Back, "", true};
++                view.softKeys(&keys);
++            }
+             begin("dmm-qc-log");
+             static const char *checks[] = {"#0 \xC2\xB1" "5.0%", "#1 PASS", "#2 FAIL", "#3 PASS"}; // Line 0: the parameters.
+             static const char *values[] = {"950.0 \xCE\xA9..1.050 k\xCE\xA9", "1.003 k\xCE\xA9", "1.113 k\xCE\xA9", "998.0 \xCE\xA9"};
+@@ -1876,6 +1911,7 @@ int main(int argc, char **argv) {
+             list.visible = 4; list.total = 14; list.first = 0; list.selected = 1; list.location = "";
+             view.sessions(list, "QC00007.CSV");
+             shot(display);
++            screenKeys();
+             view.measurement(state); // The list leaves the screen: the meter is in front again for what follows.
+         }
+         begin("dmm-high-voltage-analog"); // The default: the sign only.
