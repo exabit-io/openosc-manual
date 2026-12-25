@@ -45,10 +45,10 @@ index b7385a4..5c2226e 100644
          objects = list(pool.map(lambda s: compile_one(build, cc, s), c_sources))
          objects += list(pool.map(lambda s: compile_one(build, cxx, s), cpp_sources))
 diff --git a/test/ui_screens/main.cpp b/test/ui_screens/main.cpp
-index fba9f01..f53b947 100644
+index 388d8c7..f1a0cc3 100644
 --- a/test/ui_screens/main.cpp
 +++ b/test/ui_screens/main.cpp
-@@ -1068,6 +1068,38 @@ int main(int argc, char **argv) {
+@@ -1076,6 +1076,38 @@ int main(int argc, char **argv) {
          findings.clear();
          clipped = 0;
          const auto fresh = [&] { view.build(theme); view.battery({4, true, false, false, false}); };
@@ -87,7 +87,7 @@ index fba9f01..f53b947 100644
          ApplicationState state;
          // The settings ask for the frame's own time base, so the time base card shows a settled value and
          // not the application default (1 ms) as a pending "Next 1ms".
-@@ -1083,6 +1115,8 @@ int main(int argc, char **argv) {
+@@ -1091,6 +1123,8 @@ int main(int argc, char **argv) {
          ui::TriggerEditor trigger;
          trigger.calibration(metadata);
          view.properties(trigger, 0);
@@ -96,7 +96,7 @@ index fba9f01..f53b947 100644
          shot(display);
          const auto panel = [&](const char *name, const ui::PropertyList &list) {
              for (unsigned row = 0; row < list.count(); row += 5) {
-@@ -1094,9 +1128,12 @@ int main(int argc, char **argv) {
+@@ -1102,9 +1136,12 @@ int main(int argc, char **argv) {
          };
          ui::ScopeActions actions;
          using AnalyzePage = ui::AnalyzeMenu::Page;
@@ -109,7 +109,7 @@ index fba9f01..f53b947 100644
          fresh();
          view.measurement(state);
          auto options = view.waveform().options();
-@@ -1152,6 +1189,7 @@ int main(int argc, char **argv) {
+@@ -1211,6 +1248,7 @@ int main(int argc, char **argv) {
          // Always on retains D 0 alongside GEN, even on the narrower split plot.
          begin("scope-ytfft-gen-decoder");
          view.decoder(true, decoding::View::Split);
@@ -117,7 +117,7 @@ index fba9f01..f53b947 100644
          options.delayLabel = plot::DelayLabel::Always;
          options.spectrum.window = scope::SpectrumWindow::Blackman;
          view.waveform().configure(options);
-@@ -1182,6 +1220,7 @@ int main(int argc, char **argv) {
+@@ -1241,6 +1279,7 @@ int main(int argc, char **argv) {
              return 1;
          }
          shot(display);
@@ -125,7 +125,7 @@ index fba9f01..f53b947 100644
          view.decoder(false, decoding::View::Split);
          // The FFT waterfall with a sweep of rows, its frequency strip and the Analyze card's view name.
          fresh();
-@@ -1237,7 +1276,9 @@ int main(int argc, char **argv) {
+@@ -1296,7 +1335,9 @@ int main(int argc, char **argv) {
              plot::Controls eyeControls;
              eyeControls.options = view.waveform().options();
              eyeControls.open(plot::Controls::EyeClockSource);
@@ -134,8 +134,8 @@ index fba9f01..f53b947 100644
 +            screenKeys();
          }
          state.scope.timebaseNs = metadata.timebaseNs; // Back to the common record.
-         // The decoder over the record: its table and strip, then its panel.
-@@ -1250,9 +1291,11 @@ int main(int argc, char **argv) {
+         // Advanced MATH (docs/SCOPE_MATH.md): a noisy 1 kHz sine on CH1 cleaned by the low-pass; CH1 x CH2;
+@@ -1417,9 +1458,11 @@ int main(int argc, char **argv) {
          ui::DecodeTable::Content table;
          table.set = sets->published(); table.sets = sets.get(); table.revision = sets->revision(); table.selected = 3;
          view.decoderResults(table, "DONE 8 ev", nullptr);
@@ -147,7 +147,7 @@ index fba9f01..f53b947 100644
          shot(display);
          decoding::Settings uartPanel;
          uartPanel.protocol = decoding::Protocol::Uart;
-@@ -1278,6 +1321,7 @@ int main(int argc, char **argv) {
+@@ -1445,6 +1488,7 @@ int main(int argc, char **argv) {
          panel("decoder-uart", ui::DecoderProperties(uartPanel));
          panel("decoder-uart-options", ui::DecoderProperties(uartPanel, DecoderPage::Protocol));
          panel("decoder-thresholds", ui::DecoderProperties(uartPanel, DecoderPage::Thresholds));
@@ -155,7 +155,7 @@ index fba9f01..f53b947 100644
          view.decoder(false, decoding::View::Split);
          // The live Table with a history whose newest burst was cut by its record (GitHub #477): its line fits.
          fresh();
-@@ -1291,7 +1335,9 @@ int main(int argc, char **argv) {
+@@ -1458,7 +1502,9 @@ int main(int argc, char **argv) {
          if (!history.cut()) { std::printf("%s %s FAILED: expected a cut burst\n", language.c_str(), screen.c_str()); return 1; }
          table.history = &history; table.historyVersion = history.version(); table.selected = 0;
          view.decoderResults(table, "DONE 8 ev", nullptr);
@@ -165,7 +165,7 @@ index fba9f01..f53b947 100644
          view.decoder(false, decoding::View::Table);
          // The DMM: digital, then the analog dial.
          fresh();
-@@ -1355,6 +1401,18 @@ int main(int argc, char **argv) {
+@@ -1799,6 +1845,18 @@ int main(int argc, char **argv) {
          warningContext.display = 3;
          view.multimeter(mains, false, DataStatus::Ok, warningContext);
          shot(display);
@@ -184,7 +184,7 @@ index fba9f01..f53b947 100644
          // 4-20 mA current-loop mode (GitHub #276): default 0-100%, custom span HIGH, and analog dial.
          dmm::Result loopReading;
          loopReading.kind = dmm::Kind::Dc; loopReading.range = dmm::RangeMode::Auto; loopReading.currentInput = true;
-@@ -1444,7 +1502,9 @@ int main(int argc, char **argv) {
+@@ -1888,7 +1946,9 @@ int main(int argc, char **argv) {
          meter.temperature(junction);
          ui::MeterMenu meterMenu(meter);
          using MeterPage = ui::MeterMenu::Page;
@@ -194,7 +194,7 @@ index fba9f01..f53b947 100644
          meterMenu.page(MeterPage::Logging);
          panel("dmm-logging", meterMenu);
          {
-@@ -1574,6 +1634,7 @@ int main(int argc, char **argv) {
+@@ -2050,6 +2110,7 @@ int main(int argc, char **argv) {
          view.notify(Tooltip::Usage, warning, lv_tick_get());
          shot(display);
          view.service(lv_tick_get() + 10000);
@@ -202,7 +202,7 @@ index fba9f01..f53b947 100644
          // The generator and its Wave panel.
          fresh();
          begin("generator");
-@@ -1609,21 +1670,26 @@ int main(int argc, char **argv) {
+@@ -2085,21 +2146,26 @@ int main(int argc, char **argv) {
              nav.keys(Keypad::Menu, picker);
              begin("generator-choice");
              view.properties(picker, nav);
@@ -229,7 +229,7 @@ index fba9f01..f53b947 100644
              ui::ImageList files; files.location = "/openosc/AWG/Signals";
              files.total = files.visible = 3;
              files.names[0] = "Sweep_8.192kSps.csv"; files.values[0] = "5 KiB";
-@@ -1680,10 +1746,12 @@ int main(int argc, char **argv) {
+@@ -2156,10 +2222,12 @@ int main(int argc, char **argv) {
          ui::GeneratorEditor wave;
          wave.begin(output.requested, ui::GeneratorEditor::Page::Wave);
          view.properties(wave, 0);
@@ -242,7 +242,7 @@ index fba9f01..f53b947 100644
          shot(display);
          const auto optionList = [&](ui::GeneratorEditor::Row row, const char *name) {
              ui::PropertyNavigator nav;
-@@ -1692,6 +1760,7 @@ int main(int argc, char **argv) {
+@@ -2168,6 +2236,7 @@ int main(int argc, char **argv) {
              assert(nav.mode() == ui::PropertyNavigator::Mode::Choice);
              begin(name);
              view.properties(wave, nav);
@@ -250,7 +250,7 @@ index fba9f01..f53b947 100644
              shot(display);
          };
          optionList(ui::GeneratorEditor::Row::Preset, "generator-choice-preset");
-@@ -1710,11 +1779,13 @@ int main(int argc, char **argv) {
+@@ -2186,11 +2255,13 @@ int main(int argc, char **argv) {
                  assert(row / 3 < sizeof pages / sizeof *pages);
                  begin(pages[row / 3]);
                  view.properties(wave, row);
@@ -264,7 +264,7 @@ index fba9f01..f53b947 100644
              shot(display);
              for (unsigned i = 0; i < generator::Program::Bounds; ++i)
                  wave.adjust(wave.index(ui::GeneratorEditor::Row::SweepStop), 1);
-@@ -1730,6 +1801,7 @@ int main(int argc, char **argv) {
+@@ -2206,6 +2277,7 @@ int main(int argc, char **argv) {
              wave.begin(settings, ui::GeneratorEditor::Page::Program);
              begin("generator-burst");
              view.properties(wave, 1);
@@ -272,7 +272,7 @@ index fba9f01..f53b947 100644
              shot(display);
          }
          // The Wave panel with the generator set to Arbitrary and no file loaded.
-@@ -1738,7 +1810,9 @@ int main(int argc, char **argv) {
+@@ -2214,7 +2286,9 @@ int main(int argc, char **argv) {
          view.generator(output);
          wave.begin(output.requested, ui::GeneratorEditor::Page::Wave);
          view.properties(wave, 0);
@@ -282,7 +282,7 @@ index fba9f01..f53b947 100644
          // Bode: the plot, its results, its table.
          fresh();
          state.mode = MeasurementMode::Oscilloscope;
-@@ -1749,14 +1823,50 @@ int main(int argc, char **argv) {
+@@ -2225,14 +2299,50 @@ int main(int argc, char **argv) {
          bode.status = "--"; bode.startHz = 10; bode.stopHz = 100000;
          begin("bode");
          view.bodePlot(bode);

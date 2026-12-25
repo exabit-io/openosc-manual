@@ -132,6 +132,7 @@ NOT_PANELS = {
     "GainMatchProgress": "the progress page of the channel match: nothing to set",
     "Confirmation": "the question an action asks before it runs",
     "ArrangementProperties": "Layout: one row per place on the screen, each a choice among the same blocks",
+    "ThemeList": "Theme (v0.24.4): Built-in, one row per theme file found in /openosc/UI, and Reload: a list of files, not fixed rows",
 }
 
 

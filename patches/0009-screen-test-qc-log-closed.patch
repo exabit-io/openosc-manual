@@ -1,0 +1,20 @@
+Screen test: close the QC log before the screens that follow it.
+
+At v0.24.4 the QC check's screens end with the list of a QC log (dmm-qc-log), and the list stays in front. Every
+meter screen drawn after it without a rebuilt view shows that list: the test's own dmm-high-voltage-analog, and
+our dmm-voltage-warning-reading and the eight 4-20 mA screens. The test checks that texts fit, not what is in
+front, so it passes. The meter's screen is shown again after the list, as the controller does when the list is left.
+Not yet proposed to OpenOSC.
+
+diff --git a/test/ui_screens/main.cpp b/test/ui_screens/main.cpp
+index 557b728..cd04393 100644
+--- a/test/ui_screens/main.cpp
++++ b/test/ui_screens/main.cpp
+@@ -1876,6 +1876,7 @@ int main(int argc, char **argv) {
+             list.visible = 4; list.total = 14; list.first = 0; list.selected = 1; list.location = "";
+             view.sessions(list, "QC00007.CSV");
+             shot(display);
++            view.measurement(state); // The list leaves the screen: the meter is in front again for what follows.
+         }
+         begin("dmm-high-voltage-analog"); // The default: the sign only.
+         warningContext.warningColor = MeterPreferences::DefaultWarningColor;

@@ -16,11 +16,13 @@
 #include "openosc/ui/editors/meter_log_properties.hpp"
 #include "openosc/ui/editors/meter_menu.hpp"
 #include "openosc/ui/editors/meter_properties.hpp"
+#include "openosc/ui/editors/meter_qc_properties.hpp"
 #include "openosc/ui/editors/meter_voltage_warning_properties.hpp"
 #include "openosc/ui/editors/scope_actions.hpp"
 #include "openosc/ui/editors/scope_appearance_properties.hpp"
 #include "openosc/ui/editors/scope_editor.hpp"
 #include "openosc/ui/editors/trigger_editor.hpp"
+#include "openosc/ui/editors/waveform_clone_properties.hpp"
 #include "openosc/ui/scope/display_properties.hpp"
 #include "openosc/ui/settings/menu.hpp"
 #include "openosc/ui/settings/properties.hpp"
@@ -288,6 +290,7 @@ static void meterPages(const dmm::Result &reading) {
         if (menu.opensGroup(row, opened)) return groups[unsigned(opened)];
         switch (menu.entry(row)) { // ApplicationController::meterPanelKeys.
         case MeterMenu::SavedSessions: case MeterMenu::CsvFiles: return "!a list of files";
+        case MeterMenu::QcCheck: return "meter/qc"; // Since v0.24.4: the QC check's own list.
         case Row::Layout: return "!the Layout page, one row for each place on the screen";
         case Row::SessionLog: return "meter/session-log";
         case Row::Hold: return "meter/hold";
@@ -343,6 +346,20 @@ static void meterPages(const dmm::Result &reading) {
     pages("meter/session-log", "", [](const Use &use) { MeterLogProperties list; use(list); },
           [](PropertyList &, unsigned row) -> std::string { return row == MeterLogProperties::Sessions ? "!a list of files" : ""; });
     pages("meter/current-loop", "", [](const Use &use) { MeterCurrentLoopProperties list; use(list); });
+    // QC check (v0.24.4), with the check on: Results and Statistics are rows only then. Statistics and Log files
+    // are actions that open a view and a list of files (ApplicationController::meterQcKeys).
+    pages("meter/qc", "", [](const Use &use) {
+        dmm::QcSettings on;
+        on.enabled = true;
+        MeterQcProperties list(on);
+        use(list);
+    }, [](PropertyList &list, unsigned row) -> std::string {
+        switch (static_cast<MeterQcProperties &>(list).row(row)) {
+        case MeterQcProperties::Row::Statistics: return "!the QC statistics";
+        case MeterQcProperties::Row::Files: return "!a list of files";
+        default: return "";
+        }
+    });
 }
 
 static std::string displayPage(plot::Controls::Group group) { // MATH has no text: its name is the same in every language.
@@ -367,6 +384,7 @@ static void scopePages(const ScopeRequest &request, const plot::Options &options
         case ScopeActions::Bode: return "!the setup page of the Bode analyzer";
         case ScopeActions::Spectrum: return displayPage(Group::Fft); // An action: it also changes the view.
         case ScopeActions::Eye: return displayPage(Group::Eye);
+        case ScopeActions::Clone: return "scope/waveform-clone"; // Since v0.24.4.
         default: return "";
         }
     };
@@ -384,6 +402,15 @@ static void scopePages(const ScopeRequest &request, const plot::Options &options
         const When when{tr(TextId::ControlsView), {"FFT"}};
         page("scope/analyze", "", when, menu, analyze);
     }
+    // Waveform clone (v0.24.4): its own list, over a draft as the controller keeps one while the panel is open.
+    // With the time cursors on, every Part can be chosen.
+    pages("scope/waveform-clone", "", [](const Use &use) {
+        static CloneDraft draft;
+        draft = CloneDraft();
+        draft.cursors = true;
+        WaveformCloneProperties list(&draft);
+        use(list);
+    });
     // Channel.
     const auto channelPage = [](ChannelMenu::Page page) {
         return page == ChannelMenu::Page::Root ? std::string("scope/channel")
@@ -572,6 +599,10 @@ int main() {
     panel("meter/session-log", "", log);
     MeterCurrentLoopProperties loop; // Measurement > 4-20 mA loop (v0.23.30): its constructor takes the defaults.
     panel("meter/current-loop", "", loop);
+    dmm::QcSettings checking; // Measurement > QC check (v0.24.4): with the check on, every row is there.
+    checking.enabled = true;
+    MeterQcProperties qc(checking);
+    variants("meter/qc", qc, qc.index(MeterQcProperties::Row::Method));
 
     // ---- The oscilloscope: F4 opens ANALYZE, whose pages are Display, Measurements, Layout, Colors,
     // Acquisition and Decoder; F1 opens Channel and F3 Trigger.
@@ -604,6 +635,10 @@ int main() {
     panel("scope/colors", "", colors);
     DecoderProperties decoder;
     variants("scope/decoder", decoder, unsigned(DecoderProperties::Row::Protocol));
+    static CloneDraft cloneDraft; // Analyze > Waveform clone (v0.24.4).
+    cloneDraft.cursors = true;
+    WaveformCloneProperties clone(&cloneDraft);
+    panel("scope/waveform-clone", "", clone);
 
     // ---- The generator: the Wave panel on the scope screen and the generator screen's own rows.
     generator::Settings signal;

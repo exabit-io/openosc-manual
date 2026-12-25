@@ -715,7 +715,7 @@ _FIRMWARE = None
 def _firmware_number(key):
     spec, groups = firmware_values()[key]
     value = groups[spec.get("group", 1) - 1]
-    if "divide" in spec:  # a whole-number share of what the firmware writes ("BankBytes / 2"): it stays a whole number
+    if "divide" in spec:  # a whole-number share of what the firmware writes ("AhbBytes / 2"): it stays a whole number
         value, rest = divmod(value, spec["divide"])
         if rest:
             raise SystemExit(f"course: firmware: {key}: the value does not divide by {spec['divide']}")
