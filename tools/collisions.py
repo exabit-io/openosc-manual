@@ -4,6 +4,8 @@
 Every drawing of the page is rendered three times with the page's own fonts: its lines alone (no fills), its lettering
 alone, and its lettering at half strength. Where the lines' picture and the lettering's picture are both inked, a text
 stands on a line; where the half-strength picture is darker than one text can make it, two texts stand on each other.
+A line that passes through a label between two of its letters or words touches almost no ink, so a point of a line
+with lettering close on both sides of it, in its own row, counts as on the label too.
 A drawing is reported when more than a few points collide. A label on a filled shape (a number on a part's body, a
 name in a box) is not a collision: fills are left out. A formula set inside a drawing is outlines, not text, and is
 not looked at.
@@ -16,6 +18,8 @@ is missing the build says that the drawings were not checked and goes on.
 
 Found in print by the owner in 0.23.20-7: a note under the potentiometer on top of its name, and an electrolytic
 capacitor's leg through its name. The check then found the same kinds in twenty drawings.
+Found by the lead on a rendered page of 0.24.3-1: the y axis through a label of the power curve, between a unit and
+a colon. The rule for a line between letters then found two more curves with the same fault.
 """
 import html
 import re
@@ -31,6 +35,7 @@ TEXTY = {f"{{{SVG}}}text", f"{{{SVG}}}tspan"}
 KEEP = {f"{{{SVG}}}title", f"{{{SVG}}}desc", f"{{{SVG}}}defs", f"{{{SVG}}}style"}
 DPI = 110
 TEXT_ON_TEXT, TEXT_ON_LINE = 3, 4  # points at 110 to the inch: fewer than these is two shapes that touch
+GAP, LINE_THROUGH = 8, 3            # a line with lettering within GAP points on both sides, on at least 3 points
 
 
 def figures(page):
@@ -129,7 +134,16 @@ def check(page_path, weasyprint=None, pictures=None):
             lines, text, half = (np.asarray(Image.open(sets[kind][index]).convert("L"), dtype=np.uint8)
                                  for kind in ("lines", "text", "half"))
             on_line, on_text = (lines < 150) & (text < 150), half < 95
-            if on_text.sum() >= TEXT_ON_TEXT or on_line.sum() >= TEXT_ON_LINE:
+            # A thin line can pass through a label between two letters or two words and touch almost no ink. A point
+            # of a line with lettering within GAP points on both sides of it, in its own row, is inside a label.
+            ink = text < 150
+            before, after = np.zeros_like(ink), np.zeros_like(ink)
+            for step in range(1, GAP + 1):
+                before[:, step:] |= ink[:, :-step]
+                after[:, :-step] |= ink[:, step:]
+            through = (lines < 150) & before & after & ~ink
+            if on_text.sum() >= TEXT_ON_TEXT or on_line.sum() >= TEXT_ON_LINE or through.sum() >= LINE_THROUGH:
+                on_line = on_line | through
                 found.append((index + 1, caption, int(on_text.sum()), int(on_line.sum())))
                 if pictures:
                     gray = np.asarray(Image.open(sets["whole"][index]).convert("L"), dtype=np.uint8)

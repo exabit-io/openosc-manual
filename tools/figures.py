@@ -78,10 +78,11 @@ def curve(ex, charging):
     body.append(line(left, y1, x1, y1, MUTED, 1, "4 3"))
     body.append(line(x1, y1, x1, top + ph, MUTED, 1, "4 3"))
     share = tau["share_one"] if charging else tau["left_one"]
-    # Left of the dashed line the label is longer than the room between it and the axis; when the capacitor empties
-    # the curve is below the line to its right, and the label stands there.
+    # Left of the dashed line the label is longer than the room between it and the axis, and ran through the axis.
+    # It stands right of the upright dashed line: under the level line when the capacitor charges (the curve is
+    # above it there), over it when the capacitor empties (the curve is below).
     if charging:
-        body.append(text(x1 - 8, y1 - 8, f"{share} after one time constant", size=10, anchor="end", fill=MUTED))
+        body.append(text(x1 + 8, y1 + 16, f"{share} after one time constant", size=10, anchor="start", fill=MUTED))
     else:
         body.append(text(x1 + 8, y1 - 8, f"{share} after one time constant", size=10, anchor="start", fill=MUTED))
     # The time constant is a formula, so it is set as mathematics (maths.placed), under the axis' name.
@@ -877,8 +878,9 @@ def power_curve(ex):
         body.append(text(left - 8, y + 4, eng(pmax * k / 3, "W"), size=10, anchor="end"))
     pts = [(left + pw * s, top + ph * (1 - s * s)) for s in [i / 100 for i in range(101)]]
     body.append(path(pts, RED, 2.2))
-    body.append(text(left + pw * 0.45, top + ph * 0.45, f"{a['ohms']}: twice the current, four times the heat", size=10,
-                     anchor="end", fill=MUTED))
+    # Inside the plot, clear of the y axis: the label is longer than the room an end anchor left it.
+    body.append(text(left + 12, top + ph * 0.45, f"{a['ohms']}: twice the current, four times the heat", size=10,
+                     anchor="start", fill=MUTED))
     body.append(text(left + pw / 2, h - 8, "current through the resistor", size=10.5))
     body.append(vertical(18, top + ph / 2, "heat in it"))
     return frame(w, h, body)
@@ -2188,9 +2190,12 @@ def rc_step_charge(ex):
     # one time constant: 63 %
     share63, x1 = 1 - math.exp(-1), X(tau)
     body += [line(left, Y(share63), x1, Y(share63), MUTED, 1, "4 3"), line(x1, pt, x1, pt + ph, MUTED, 1, "4 3"),
-             text(x1 + 10, Y(share63) + 16, "one time constant: " + _pct(share63), size=PS, anchor="start", fill=MUTED)]
+             ]
     # the rise: where the charge reaches a tenth and nine tenths, a mark from each down to the time axis
     xa, xb = X(-tau * math.log(0.9)), X(-tau * math.log(0.1))
+    # The 63 % label stands right of the nine-tenths mark, at the height of its own level: between the two upright
+    # lines it is longer than the room, and the mark ran through it.
+    body.append(text(xb + 8, Y(share63) + 4, "one time constant: " + _pct(share63), size=PS, anchor="start", fill=MUTED))
     for share, x_mark in ((0.1, xa), (0.9, xb)):
         body += [line(left, Y(share), x_mark, Y(share), MUTED, 1, "2 3"), line(x_mark, Y(share), x_mark, pt + ph, MUTED, 1, "2 3")]
     body += [text(xa + 8, pt + ph - 8, "a tenth", size=PS, anchor="start", fill=MUTED),
