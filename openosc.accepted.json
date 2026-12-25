@@ -1,15 +1,15 @@
 {
- "ref": "v0.24.3",
- "commit": "6a57ac81e9c6aefc5293bb7babe7dc4ef89605cd",
+ "ref": "v0.24.4",
+ "commit": "d5d24850c030c5ab1abba661a8ed7525541f0afa",
  "wiki": "9c2bdc5932ec4ce87caafa4b9cfcbc8cf262aab0",
  "files": [
-  "OpenOSC-ESP32-C3-v0.24.3.zip",
-  "OpenOSC-ESP32-S3-v0.24.3.zip",
-  "OpenOSC-Firmware-ZT703S-v0.24.3.OSC",
-  "OpenOSC-Firmware-ZT706S-v0.24.3.OSC",
-  "OpenOSC-Localized-Firmware-v0.24.3.zip",
-  "OpenOSC-Recovery-ZT703S-v0.24.3.ZTK",
-  "OpenOSC-Recovery-ZT706S-v0.24.3.ZTK"
+  "OpenOSC-ESP32-C3-v0.24.4.zip",
+  "OpenOSC-ESP32-S3-v0.24.4.zip",
+  "OpenOSC-Firmware-ZT703S-v0.24.4.OSC",
+  "OpenOSC-Firmware-ZT706S-v0.24.4.OSC",
+  "OpenOSC-Localized-Firmware-v0.24.4.zip",
+  "OpenOSC-Recovery-ZT703S-v0.24.4.ZTK",
+  "OpenOSC-Recovery-ZT706S-v0.24.4.ZTK"
  ],
  "pictures": {
   "zt703s": {
@@ -34,6 +34,7 @@
    "dmm-capacitance-pico": "5a8e80f22974a2d718f61ba11dda3657",
    "dmm-continuity": "cfa8acf3095f655265ee2e46e0c79abf",
    "dmm-continuity-open": "09d3298e68d69931e4181c5eb3a4425c",
+   "dmm-current-clamp": "09a86c912721aa9e6de3bfdadea57709",
    "dmm-current-loop": "6f8501e12fdc159a4c9925a06eee54a9",
    "dmm-current-loop-namur": "9feadc92f2dcbcea363015c366142308",
    "dmm-current-loop-panel": "58139eaa62fd2035066461cf0a5479e7",
@@ -43,12 +44,16 @@
    "dmm-hold": "413d00727a46a6ee3a152e09f2923dc9",
    "dmm-large": "d395a513cb7ad9c6638214f8aeb374ee",
    "dmm-logging-1": "7022c7f6e6c7a36724b83bb0d12c92e7",
-   "dmm-measurement-1": "121f1564e73ac612edf5104f2a9944ac",
+   "dmm-measurement-1": "0833f8f6bf57ff356f581d53f4e04eb4",
    "dmm-millivolts": "a691be91f34183e42fdca42c52269559",
    "dmm-negative": "47698387d071dccb201a032fc93ddc4c",
+   "dmm-nixie-plus": "6976a81df6a56a5fee67143fd414e178",
    "dmm-ohms": "b25324ead6a089125383ea542829a62a",
    "dmm-ohms-mega": "0864d2f06fa05fd55c287d828a78feb1",
    "dmm-overload": "a10cfc30cc03047e78161c2ded0a6725",
+   "dmm-qc-panel": "de5aac547232096a793114d5339b2b69",
+   "dmm-qc-pass": "31534802135b45c73ba7e2eaffd0d639",
+   "dmm-qc-statistics": "65b880697ebda25f9b9bf04ab4e63dba",
    "dmm-statistics": "94ab172c485d82789e8e48b3c8b212db",
    "dmm-statistics-menu-1": "a6a0c5ebfcca038757d8c6b3e8e9c411",
    "dmm-tc-manual": "26219e0b52c61eadf8edcde114ff03c4",
@@ -73,19 +78,27 @@
    "generator-sweep-703": "6c34f4b18b17ada44e7abff4d5ca02d3",
    "generator-wave-703": "ebd56fb8a06be33f188cd838136e4f48",
    "generator-wave-arbitrary-703": "6de6dc7074cc18a0d2681e7cfd36226d",
+   "meas-clone": "0d64eb5e20cdcbc537d11b0aa0972d7f",
+   "meas-clone-no-period": "ced9999ee2f427b1b4d12e3e0a113030",
    "meas-eye": "c90df9befb324273895e3eb59471e5ad",
    "meas-eye-clock": "40135ce021b993d8f395233931a190c7",
    "meas-eye-panel": "e50eab416ac368e70f74a099fd590aa5",
    "meas-eye-uart": "d255a3e4ca88c3309f03937c57b19866",
    "meas-fft": "21b8a6c67e81a7ac89cc15c108a05e5d",
+   "meas-fft-dbv": "52e1e0e7fea564125df61985e337517f",
+   "meas-fft-thdn": "edfa7d068d3b70e769fb43dd959bfe79",
+   "meas-math-lowpass": "bc815efdaa59d55aedcbf8ec8c525844",
+   "meas-math-panel": "b7c74508a56a1b2f95b675f1f55eb1d5",
    "meas-ytfft": "352d44dc5ce3ddfe0f0e01a8b65e12ad",
-   "recorder-delete-all": "b8f45344e9e116300d43cb0c37b1f560",
-   "recorder-files": "c5d5015131bbb1aaf828710f1c89d642",
-   "recorder-held": "22e0acc0dcf642958842148c3753e572",
-   "recorder-ready": "8631606f1cc77e1f956b4a0e8d5fe547",
-   "recorder-recording": "d7eaf6b30d90077bfa63daff32bb2d94",
-   "recorder-source-held": "56d9973accdceed51e42f0f61c536c79",
+   "recorder-delete-all": "66563f0539e8dd4e99f8d56344ffa784",
+   "recorder-files": "5db9d6dcc158dbb86f4e148bff44f903",
+   "recorder-frozen-low-battery": "702153df54a899a97055a982b6ac6150",
+   "recorder-held": "f78f2b6b7b82fa7ca39f9d06d669c438",
+   "recorder-ready": "19f94a675f193230a030e949a53bd049",
+   "recorder-recording": "7ebbdb54746e545cbab76c41f28f3eb3",
+   "recorder-source-held": "b1b048ff88944a5f5cff6f8abf72d01e",
    "safety-current-a": "faae9bbbd5deb88d1e45e2e408e98239",
+   "scope-colors-2": "6b92bff69f0d69133221db717f185cba",
    "scope-first-hold": "13c3e13f7d33c7e15b606f6ec6d1ee5d",
    "scope-first-look": "9ec336ec84517a705336d7d3c70bb7e8",
    "scope-noise": "680bf7b6bbdd13c0c7f811c5e30b9dcc",
@@ -94,7 +107,9 @@
    "scope-square": "cced15b57748f9bd351841ae189ad4d6",
    "scope-step": "1c3ece06b08056ae05f4f0b432be4c70",
    "scope-triangle": "4ac89b643918d944f0a88a8d276b3d8f",
-   "scope-waterfall": "b8597a2b5603d99ffae66d138f4ed23e",
+   "scope-waterfall": "7523ccc0916ce12ca7bf3df7c65f7d9e",
+   "themes-1": "d3b5f0c03997a77e9192334c81d7b530",
+   "themes-2": "2c00ad52a1e5d40be0bea5fe9334cdec",
    "trig-edge-just-right": "f46e00e4ad11c9ec3f838b676db8adf8",
    "trig-panel": "9b58fb6eadace6be40b4feca968755e4",
    "troubleshooting-notice": "fdbf06a1d13f4fe419eafa92c0cf7dd3"
@@ -121,6 +136,7 @@
    "dmm-capacitance-pico": "5a8e80f22974a2d718f61ba11dda3657",
    "dmm-continuity": "bf4ce04679814483257ce6d87807e266",
    "dmm-continuity-open": "e61169eae7514dba0f1a61121c7f4abc",
+   "dmm-current-clamp": "9129aeaa2bf7c7ceb700a26c64c1c37d",
    "dmm-current-loop": "b5a048094d13849e53166da420063945",
    "dmm-current-loop-namur": "f30895166f0c3b97a70da48c178d3733",
    "dmm-current-loop-panel": "58139eaa62fd2035066461cf0a5479e7",
@@ -130,12 +146,16 @@
    "dmm-hold": "3f28af909e18694f3ba085b27f307909",
    "dmm-large": "33d088451b1232ce0c607fe048715709",
    "dmm-logging-1": "ca57f8d11e9ca338c93f51882d7c1793",
-   "dmm-measurement-1": "121f1564e73ac612edf5104f2a9944ac",
+   "dmm-measurement-1": "0833f8f6bf57ff356f581d53f4e04eb4",
    "dmm-millivolts": "ae07acae55bd826337f90683d0f691ad",
    "dmm-negative": "fc27cd6b395d0c2158585ad2eadc6dee",
+   "dmm-nixie-plus": "e5619e57b8037cfba545fe35907f0110",
    "dmm-ohms": "b5047382f3d4d4569b0c09786f89ae9e",
    "dmm-ohms-mega": "0edf5ddadabb5fdbb453c559cca0b60e",
    "dmm-overload": "71058f10e3647fb1ee2553cc3395ffa5",
+   "dmm-qc-panel": "de5aac547232096a793114d5339b2b69",
+   "dmm-qc-pass": "31534802135b45c73ba7e2eaffd0d639",
+   "dmm-qc-statistics": "65b880697ebda25f9b9bf04ab4e63dba",
    "dmm-statistics": "fb6204fba41baf4ead0eaa10cc3639ad",
    "dmm-statistics-menu-1": "a6a0c5ebfcca038757d8c6b3e8e9c411",
    "dmm-tc-manual": "26219e0b52c61eadf8edcde114ff03c4",
@@ -153,19 +173,27 @@
    "generator-screen-706": "dd5654921fe3e45a40850465efd33e3a",
    "generator-wave-706": "1277e8d6088fe28cef06efee63e5cf95",
    "generator-wave-arbitrary-706": "411ac31164bf562c4f58496c76062e03",
+   "meas-clone": "77cfad145e45abccb0bc48541681cd69",
+   "meas-clone-no-period": "ced9999ee2f427b1b4d12e3e0a113030",
    "meas-eye": "c90df9befb324273895e3eb59471e5ad",
    "meas-eye-clock": "40135ce021b993d8f395233931a190c7",
    "meas-eye-panel": "e50eab416ac368e70f74a099fd590aa5",
    "meas-eye-uart": "d255a3e4ca88c3309f03937c57b19866",
    "meas-fft": "21b8a6c67e81a7ac89cc15c108a05e5d",
+   "meas-fft-dbv": "52e1e0e7fea564125df61985e337517f",
+   "meas-fft-thdn": "edfa7d068d3b70e769fb43dd959bfe79",
+   "meas-math-lowpass": "bc815efdaa59d55aedcbf8ec8c525844",
+   "meas-math-panel": "b7c74508a56a1b2f95b675f1f55eb1d5",
    "meas-ytfft": "352d44dc5ce3ddfe0f0e01a8b65e12ad",
-   "recorder-delete-all": "b8f45344e9e116300d43cb0c37b1f560",
-   "recorder-files": "c5d5015131bbb1aaf828710f1c89d642",
-   "recorder-held": "22e0acc0dcf642958842148c3753e572",
-   "recorder-ready": "8631606f1cc77e1f956b4a0e8d5fe547",
-   "recorder-recording": "d7eaf6b30d90077bfa63daff32bb2d94",
-   "recorder-source-held": "56d9973accdceed51e42f0f61c536c79",
+   "recorder-delete-all": "66563f0539e8dd4e99f8d56344ffa784",
+   "recorder-files": "5db9d6dcc158dbb86f4e148bff44f903",
+   "recorder-frozen-low-battery": "702153df54a899a97055a982b6ac6150",
+   "recorder-held": "f78f2b6b7b82fa7ca39f9d06d669c438",
+   "recorder-ready": "19f94a675f193230a030e949a53bd049",
+   "recorder-recording": "7ebbdb54746e545cbab76c41f28f3eb3",
+   "recorder-source-held": "b1b048ff88944a5f5cff6f8abf72d01e",
    "safety-current-a": "f0ca080bfa89ca6b0d217287132ea13f",
+   "scope-colors-2": "6b92bff69f0d69133221db717f185cba",
    "scope-first-hold": "13c3e13f7d33c7e15b606f6ec6d1ee5d",
    "scope-first-look": "9ec336ec84517a705336d7d3c70bb7e8",
    "scope-noise": "680bf7b6bbdd13c0c7f811c5e30b9dcc",
@@ -174,7 +202,9 @@
    "scope-square": "cced15b57748f9bd351841ae189ad4d6",
    "scope-step": "1c3ece06b08056ae05f4f0b432be4c70",
    "scope-triangle": "4ac89b643918d944f0a88a8d276b3d8f",
-   "scope-waterfall": "b8597a2b5603d99ffae66d138f4ed23e",
+   "scope-waterfall": "7523ccc0916ce12ca7bf3df7c65f7d9e",
+   "themes-1": "d3b5f0c03997a77e9192334c81d7b530",
+   "themes-2": "2c00ad52a1e5d40be0bea5fe9334cdec",
    "trig-edge-just-right": "f46e00e4ad11c9ec3f838b676db8adf8",
    "trig-panel": "9b58fb6eadace6be40b4feca968755e4",
    "troubleshooting-notice": "fdbf06a1d13f4fe419eafa92c0cf7dd3"
@@ -214,10 +244,16 @@
    "decoder-uart-options-2",
    "display-eye-1",
    "display-eye-2",
+   "display-math-average-1",
+   "display-math-lowpass-1",
    "dmm",
    "dmm-analog",
    "dmm-appearance-1",
    "dmm-appearance-2",
+   "dmm-current-clamp",
+   "dmm-current-clamp-ac",
+   "dmm-current-clamp-analog",
+   "dmm-current-clamp-row",
    "dmm-current-loop",
    "dmm-current-loop-analog",
    "dmm-current-loop-custom",
@@ -235,6 +271,41 @@
    "dmm-measurement-1",
    "dmm-measurement-2",
    "dmm-measurement-3",
+   "dmm-nixie-ac",
+   "dmm-nixie-ac-full",
+   "dmm-nixie-minus",
+   "dmm-nixie-minus-full",
+   "dmm-nixie-ohm",
+   "dmm-nixie-ohm-full",
+   "dmm-nixie-plus",
+   "dmm-nixie-plus-full",
+   "dmm-panaplex-ac",
+   "dmm-panaplex-ac-full",
+   "dmm-panaplex-minus",
+   "dmm-panaplex-minus-full",
+   "dmm-panaplex-ohm",
+   "dmm-panaplex-ohm-full",
+   "dmm-panaplex-plus",
+   "dmm-panaplex-plus-full",
+   "dmm-qc-analog-fail",
+   "dmm-qc-analog-hold",
+   "dmm-qc-analog-pass",
+   "dmm-qc-capture",
+   "dmm-qc-cpk",
+   "dmm-qc-direction",
+   "dmm-qc-fail",
+   "dmm-qc-files",
+   "dmm-qc-hint",
+   "dmm-qc-log",
+   "dmm-qc-menu",
+   "dmm-qc-menu-limits",
+   "dmm-qc-menu-off",
+   "dmm-qc-nobar",
+   "dmm-qc-nobar-nostats",
+   "dmm-qc-nolimits",
+   "dmm-qc-nostats",
+   "dmm-qc-pass",
+   "dmm-qc-trend",
    "dmm-statistics-menu-1",
    "dmm-thermocouple",
    "dmm-thermocouple-manual",
@@ -275,25 +346,49 @@
    "generator-wave",
    "generator-wave-arbitrary",
    "notice",
+   "qc-menu-off-1",
+   "qc-menu-off-2",
+   "qc-menu-statistics-1",
+   "qc-menu-statistics-2",
+   "qc-statistics",
+   "qc-statistics-few",
+   "qc-statistics-none",
+   "qc-statistics-readings",
    "recorder-clearing",
    "recorder-delete",
    "recorder-delete-all",
    "recorder-dmm-warning",
    "recorder-files",
+   "recorder-frozen-charging",
+   "recorder-frozen-low-battery",
+   "recorder-frozen-warning",
    "recorder-held",
    "recorder-left",
    "recorder-ready",
    "recorder-recording",
    "recorder-source-held",
    "scope",
+   "scope-colors-1",
+   "scope-colors-2",
    "scope-eye",
    "scope-eye-clock",
    "scope-eye-no-clock",
    "scope-eye-overlay",
    "scope-eye-uart",
    "scope-eye-uart-page2",
+   "scope-fft-dbu",
+   "scope-fft-dbv",
    "scope-fft-gen",
    "scope-fft-gen-long",
+   "scope-fft-sinad",
+   "scope-fft-thdn",
+   "scope-math-cutoff",
+   "scope-math-derivative",
+   "scope-math-integral",
+   "scope-math-lowpass",
+   "scope-math-multiply",
+   "scope-math-notch-gen",
+   "scope-math-notch-short",
    "scope-noise",
    "scope-pulses",
    "scope-sine",
@@ -305,7 +400,14 @@
    "scope-ytfft-gen",
    "scope-ytfft-gen-decoder",
    "scope-ytfft-gen-long",
-   "scope-ytfft-unavailable"
+   "scope-ytfft-unavailable",
+   "themes-1",
+   "themes-2",
+   "themes-loading",
+   "waveform-clone-1",
+   "waveform-clone-2",
+   "waveform-clone-no-period-1",
+   "waveform-clone-no-period-2"
   ],
   "zt706s": [
    "analyze-1",
@@ -340,10 +442,16 @@
    "decoder-uart-options-2",
    "display-eye-1",
    "display-eye-2",
+   "display-math-average-1",
+   "display-math-lowpass-1",
    "dmm",
    "dmm-analog",
    "dmm-appearance-1",
    "dmm-appearance-2",
+   "dmm-current-clamp",
+   "dmm-current-clamp-ac",
+   "dmm-current-clamp-analog",
+   "dmm-current-clamp-row",
    "dmm-current-loop",
    "dmm-current-loop-analog",
    "dmm-current-loop-custom",
@@ -361,6 +469,41 @@
    "dmm-measurement-1",
    "dmm-measurement-2",
    "dmm-measurement-3",
+   "dmm-nixie-ac",
+   "dmm-nixie-ac-full",
+   "dmm-nixie-minus",
+   "dmm-nixie-minus-full",
+   "dmm-nixie-ohm",
+   "dmm-nixie-ohm-full",
+   "dmm-nixie-plus",
+   "dmm-nixie-plus-full",
+   "dmm-panaplex-ac",
+   "dmm-panaplex-ac-full",
+   "dmm-panaplex-minus",
+   "dmm-panaplex-minus-full",
+   "dmm-panaplex-ohm",
+   "dmm-panaplex-ohm-full",
+   "dmm-panaplex-plus",
+   "dmm-panaplex-plus-full",
+   "dmm-qc-analog-fail",
+   "dmm-qc-analog-hold",
+   "dmm-qc-analog-pass",
+   "dmm-qc-capture",
+   "dmm-qc-cpk",
+   "dmm-qc-direction",
+   "dmm-qc-fail",
+   "dmm-qc-files",
+   "dmm-qc-hint",
+   "dmm-qc-log",
+   "dmm-qc-menu",
+   "dmm-qc-menu-limits",
+   "dmm-qc-menu-off",
+   "dmm-qc-nobar",
+   "dmm-qc-nobar-nostats",
+   "dmm-qc-nolimits",
+   "dmm-qc-nostats",
+   "dmm-qc-pass",
+   "dmm-qc-trend",
    "dmm-statistics-menu-1",
    "dmm-thermocouple",
    "dmm-thermocouple-manual",
@@ -384,25 +527,49 @@
    "generator-wave",
    "generator-wave-arbitrary",
    "notice",
+   "qc-menu-off-1",
+   "qc-menu-off-2",
+   "qc-menu-statistics-1",
+   "qc-menu-statistics-2",
+   "qc-statistics",
+   "qc-statistics-few",
+   "qc-statistics-none",
+   "qc-statistics-readings",
    "recorder-clearing",
    "recorder-delete",
    "recorder-delete-all",
    "recorder-dmm-warning",
    "recorder-files",
+   "recorder-frozen-charging",
+   "recorder-frozen-low-battery",
+   "recorder-frozen-warning",
    "recorder-held",
    "recorder-left",
    "recorder-ready",
    "recorder-recording",
    "recorder-source-held",
    "scope",
+   "scope-colors-1",
+   "scope-colors-2",
    "scope-eye",
    "scope-eye-clock",
    "scope-eye-no-clock",
    "scope-eye-overlay",
    "scope-eye-uart",
    "scope-eye-uart-page2",
+   "scope-fft-dbu",
+   "scope-fft-dbv",
    "scope-fft-gen",
    "scope-fft-gen-long",
+   "scope-fft-sinad",
+   "scope-fft-thdn",
+   "scope-math-cutoff",
+   "scope-math-derivative",
+   "scope-math-integral",
+   "scope-math-lowpass",
+   "scope-math-multiply",
+   "scope-math-notch-gen",
+   "scope-math-notch-short",
    "scope-noise",
    "scope-pulses",
    "scope-sine",
@@ -414,7 +581,14 @@
    "scope-ytfft-gen",
    "scope-ytfft-gen-decoder",
    "scope-ytfft-gen-long",
-   "scope-ytfft-unavailable"
+   "scope-ytfft-unavailable",
+   "themes-1",
+   "themes-2",
+   "themes-loading",
+   "waveform-clone-1",
+   "waveform-clone-2",
+   "waveform-clone-no-period-1",
+   "waveform-clone-no-period-2"
   ]
  },
  "rows": {
@@ -546,7 +720,7 @@
    "settings/display/appearance/theme": {
     "label": "Theme",
     "title": "APPEARANCE",
-    "kind": "page"
+    "kind": "action"
    },
    "settings/display/appearance/scope-layout": {
     "label": "Scope layout",
@@ -567,16 +741,6 @@
     "label": "Generator layout",
     "title": "APPEARANCE",
     "kind": "page"
-   },
-   "settings/display/appearance/theme/reload-theme-json": {
-    "label": "Reload theme JSON",
-    "title": "THEME",
-    "kind": "action"
-   },
-   "settings/display/appearance/theme/use-built-in-theme": {
-    "label": "Use built-in theme",
-    "title": "THEME",
-    "kind": "action"
    },
    "settings/files-and-usb/screenshots": {
     "label": "Screenshots",
@@ -1004,6 +1168,7 @@
      "Measurements",
      "Acquisition",
      "Record memory",
+     "Recorder",
      "Interleave CH1"
     ],
     "default": "Probe / MATH"
@@ -1022,6 +1187,7 @@
      "Measurements",
      "Acquisition",
      "Record memory",
+     "Recorder",
      "Interleave CH1"
     ],
     "default": "Home view"
@@ -1040,6 +1206,7 @@
      "Measurements",
      "Acquisition",
      "Record memory",
+     "Recorder",
      "Interleave CH1"
     ],
     "default": "Pretrigger + Level 50%"
@@ -1058,6 +1225,7 @@
      "Measurements",
      "Acquisition",
      "Record memory",
+     "Recorder",
      "Interleave CH1"
     ],
     "default": "Cursor settings"
@@ -1218,7 +1386,9 @@
     "options": [
      "IBM",
      "Mono",
-     "Segment"
+     "Segment",
+     "Panaplex",
+     "Nixie"
     ]
    },
    "panel/meter/measurement/appearance": {
@@ -1355,6 +1525,17 @@
     "label": "F4 4-20 mA",
     "title": "MEASUREMENT",
     "kind": "toggle"
+   },
+   "panel/meter/measurement/meter-current-clamp": {
+    "label": "Current clamp",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "100 mV/A",
+     "10 mV/A",
+     "1 mV/A"
+    ]
    },
    "panel/meter/measurement/meter-serial": {
     "label": "Serial 115200",
@@ -1541,7 +1722,9 @@
      "Custom RGB",
      "IBM",
      "Mono",
-     "Segment"
+     "Segment",
+     "Panaplex",
+     "Nixie"
     ]
    },
    "panel/meter/session-log/log-start": {
@@ -1717,6 +1900,129 @@
     "title": "4-20 mA LOOP",
     "kind": "action"
    },
+   "panel/meter/qc/qc-limits": {
+    "label": "Method",
+    "title": "QC check",
+    "kind": "choice",
+    "options": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ],
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-nominal": {
+    "label": "Nominal",
+    "title": "QC check",
+    "kind": "action",
+    "variants": [
+     "Nominal \u00b1 tolerance"
+    ]
+   },
+   "panel/meter/qc/qc-tolerance": {
+    "label": "Tolerance",
+    "title": "QC check",
+    "kind": "choice",
+    "options": [
+     "0.1 %",
+     "0.2 %",
+     "0.5 %",
+     "1.0 %",
+     "2.0 %",
+     "5.0 %",
+     "10.0 %",
+     "20.0 %",
+     "50.0 %"
+    ],
+    "variants": [
+     "Nominal \u00b1 tolerance"
+    ]
+   },
+   "panel/meter/qc/qc-beep": {
+    "label": "Beep",
+    "title": "QC check",
+    "kind": "toggle",
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/analyze-display": {
+    "label": "Display",
+    "title": "QC check",
+    "kind": "choice",
+    "options": [
+     "PASS / FAIL",
+     "Low / OK / High"
+    ],
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-cpk-on-screen": {
+    "label": "Cpk on DMM",
+    "title": "QC check",
+    "kind": "toggle",
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-results": {
+    "label": "Results",
+    "title": "QC check",
+    "kind": "information",
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-statistics": {
+    "label": "Statistics",
+    "title": "QC check",
+    "kind": "action",
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-reset": {
+    "label": "Reset settings",
+    "title": "QC check",
+    "kind": "action",
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-files": {
+    "label": "Log files",
+    "title": "QC check",
+    "kind": "action",
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-low": {
+    "label": "Min",
+    "title": "QC check",
+    "kind": "action",
+    "variants": [
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-high": {
+    "label": "Max",
+    "title": "QC check",
+    "kind": "action",
+    "variants": [
+     "Min and Max"
+    ]
+   },
    "panel/scope/analyze/analyze-display": {
     "label": "Display",
     "title": "ANALYZE",
@@ -1810,6 +2116,11 @@
    },
    "panel/scope/analyze/eye-settings": {
     "label": "Eye diagram",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/analyze-waveform-clone": {
+    "label": "Waveform clone",
     "title": "ANALYZE",
     "kind": "page"
    },
@@ -2246,6 +2557,15 @@
      "Off",
      "CH1+CH2",
      "CH1-CH2",
+     "CH1\u00d7CH2",
+     "CH1\u00f7CH2",
+     "Integral",
+     "Derivative",
+     "Low-pass",
+     "High-pass",
+     "Notch 50 Hz",
+     "Notch 60 Hz",
+     "Average",
      "Gate",
      "Timed edges"
     ],
@@ -2276,11 +2596,6 @@
    },
    "panel/scope/display/analyze-spectrum-settings": {
     "label": "FFT settings",
-    "title": "DISPLAY",
-    "kind": "page"
-   },
-   "panel/scope/display/eye-settings": {
-    "label": "Eye diagram",
     "title": "DISPLAY",
     "kind": "page"
    },
@@ -2532,7 +2847,9 @@
     "kind": "choice",
     "options": [
      "Linear",
-     "dBFS"
+     "dBFS",
+     "dBV",
+     "dBu"
     ],
     "variants": [
      "FFT settings"
@@ -2571,7 +2888,13 @@
    "panel/scope/display/controls-fft-thd": {
     "label": "THD",
     "title": "FFT settings",
-    "kind": "toggle",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "THD",
+     "THD+N",
+     "SINAD"
+    ],
     "variants": [
      "FFT settings"
     ]
@@ -3113,6 +3436,61 @@
      "I3C"
     ]
    },
+   "panel/scope/waveform-clone/count": {
+    "label": "No record: capture a signal first",
+    "title": "Waveform clone",
+    "kind": "information"
+   },
+   "panel/scope/waveform-clone/clone-source": {
+    "label": "Source",
+    "title": "Waveform clone",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2"
+    ]
+   },
+   "panel/scope/waveform-clone/clone-part": {
+    "label": "Part",
+    "title": "Waveform clone",
+    "kind": "choice",
+    "options": [
+     "One period",
+     "Whole screen",
+     "Between cursors"
+    ]
+   },
+   "panel/scope/waveform-clone/clone-level": {
+    "label": "Level",
+    "title": "Waveform clone",
+    "kind": "choice",
+    "options": [
+     "100 %",
+     "75 %",
+     "50 %",
+     "25 %"
+    ]
+   },
+   "panel/scope/waveform-clone/clone-invert": {
+    "label": "Invert",
+    "title": "Waveform clone",
+    "kind": "toggle"
+   },
+   "panel/scope/waveform-clone/clone-send": {
+    "label": "Send to generator",
+    "title": "Waveform clone",
+    "kind": "action"
+   },
+   "panel/scope/waveform-clone/clone-save": {
+    "label": "Save as AWG file",
+    "title": "Waveform clone",
+    "kind": "action"
+   },
+   "panel/scope/waveform-clone/clone-refresh": {
+    "label": "Take the newest record",
+    "title": "Waveform clone",
+    "kind": "action"
+   },
    "panel/generator/wave/wave": {
     "label": "Wave",
     "title": "WAVEFORM",
@@ -3357,6 +3735,11 @@
     "title": "MEASUREMENT",
     "kind": "page"
    },
+   "panel/meter/measurement/qc-title": {
+    "label": "QC check",
+    "title": "MEASUREMENT",
+    "kind": "page"
+   },
    "panel/meter/measurement/meter-function-keys": {
     "label": "Function keys",
     "title": "MEASUREMENT",
@@ -3462,7 +3845,9 @@
      "Default",
      "IBM",
      "Mono",
-     "Segment"
+     "Segment",
+     "Panaplex",
+     "Nixie"
     ]
    },
    "panel/meter/appearance/reset-element": {
@@ -3509,6 +3894,11 @@
     "label": "FFT settings",
     "title": "ANALYZE",
     "kind": "action"
+   },
+   "panel/scope/waveform-clone/no-record-capture-a-signal-first": {
+    "label": "No record: capture a signal first",
+    "title": "Waveform clone",
+    "kind": "information"
    },
    "panel/scope/channel/controls-trace": {
     "label": "Trace",
@@ -3791,7 +4181,65 @@
     "options": [
      "Off",
      "CH1+CH2",
-     "CH1-CH2"
+     "CH1-CH2",
+     "CH1\u00d7CH2",
+     "CH1\u00f7CH2",
+     "Integral",
+     "Derivative",
+     "Low-pass",
+     "High-pass",
+     "Notch 50 Hz",
+     "Notch 60 Hz",
+     "Average"
+    ]
+   },
+   "panel/scope/display/controls-math-input": {
+    "label": "Input",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2"
+    ]
+   },
+   "panel/scope/display/controls-math-cutoff": {
+    "label": "Cutoff",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "10 Hz",
+     "20 Hz",
+     "50 Hz",
+     "100 Hz",
+     "200 Hz",
+     "500 Hz",
+     "1 kHz",
+     "2 kHz",
+     "5 kHz",
+     "10 kHz",
+     "20 kHz",
+     "50 kHz",
+     "100 kHz",
+     "200 kHz",
+     "500 kHz",
+     "1 MHz"
+    ]
+   },
+   "panel/scope/display/controls-math-points": {
+    "label": "Points",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "2",
+     "4",
+     "8",
+     "16",
+     "32",
+     "64",
+     "128",
+     "256",
+     "512",
+     "1024"
     ]
    },
    "panel/scope/display/capture-ch1-reference": {
@@ -3872,6 +4320,11 @@
    },
    "panel/scope/colors/reset-all": {
     "label": "Reset all",
+    "title": "COLORS",
+    "kind": "action"
+   },
+   "panel/scope/colors/save-colors-as-new-theme": {
+    "label": "Save colors as new theme",
     "title": "COLORS",
     "kind": "action"
    },
@@ -3998,7 +4451,10 @@
     ],
     "variants": [
      "UART (TTL)",
-     "RS-232"
+     "RS-232",
+     "MAVLink",
+     "SBUS",
+     "CRSF"
     ]
    },
    "panel/scope/decoder/decoder-baud": {
@@ -4011,7 +4467,8 @@
      "RS-232",
      "RS-485",
      "Modbus RTU",
-     "MAVLink"
+     "MAVLink",
+     "CRSF"
     ]
    },
    "panel/scope/decoder/decoder-detect-baud": {
@@ -4021,7 +4478,8 @@
     "variants": [
      "UART (TTL)",
      "RS-232",
-     "RS-485"
+     "RS-485",
+     "CRSF"
     ]
    },
    "panel/scope/decoder/decoder-data-bits": {
@@ -4129,7 +4587,10 @@
     "kind": "number",
     "variants": [
      "UART (TTL)",
-     "RS-232"
+     "RS-232",
+     "MAVLink",
+     "SBUS",
+     "CRSF"
     ]
    },
    "panel/scope/decoder/decoder-sda-scl": {
@@ -4525,30 +4986,6 @@
      "MDIO"
     ]
    },
-   "panel/scope/decoder/line": {
-    "label": " line",
-    "title": "DECODER",
-    "kind": "choice",
-    "options": [
-     "CH1",
-     "CH2"
-    ],
-    "variants": [
-     "MAVLink",
-     "SBUS",
-     "CRSF"
-    ]
-   },
-   "panel/scope/decoder/thr-ch1": {
-    "label": " thr CH1",
-    "title": "DECODER",
-    "kind": "number",
-    "variants": [
-     "MAVLink",
-     "SBUS",
-     "CRSF"
-    ]
-   },
    "panel/scope/decoder/sig-line": {
     "label": "SIG line",
     "title": "DECODER",
@@ -4936,7 +5373,7 @@
    "settings/display/appearance/theme": {
     "label": "Theme",
     "title": "APPEARANCE",
-    "kind": "page"
+    "kind": "action"
    },
    "settings/display/appearance/scope-layout": {
     "label": "Scope layout",
@@ -4957,16 +5394,6 @@
     "label": "Generator layout",
     "title": "APPEARANCE",
     "kind": "page"
-   },
-   "settings/display/appearance/theme/reload-theme-json": {
-    "label": "Reload theme JSON",
-    "title": "THEME",
-    "kind": "action"
-   },
-   "settings/display/appearance/theme/use-built-in-theme": {
-    "label": "Use built-in theme",
-    "title": "THEME",
-    "kind": "action"
    },
    "settings/files-and-usb/screenshots": {
     "label": "Screenshots",
@@ -5426,6 +5853,7 @@
      "Measurements",
      "Acquisition",
      "Record memory",
+     "Recorder",
      "Interleave CH1"
     ],
     "default": "Probe / MATH"
@@ -5444,6 +5872,7 @@
      "Measurements",
      "Acquisition",
      "Record memory",
+     "Recorder",
      "Interleave CH1"
     ],
     "default": "Home view"
@@ -5462,6 +5891,7 @@
      "Measurements",
      "Acquisition",
      "Record memory",
+     "Recorder",
      "Interleave CH1"
     ],
     "default": "Pretrigger + Level 50%"
@@ -5480,6 +5910,7 @@
      "Measurements",
      "Acquisition",
      "Record memory",
+     "Recorder",
      "Interleave CH1"
     ],
     "default": "Cursor settings"
@@ -5640,7 +6071,9 @@
     "options": [
      "IBM",
      "Mono",
-     "Segment"
+     "Segment",
+     "Panaplex",
+     "Nixie"
     ]
    },
    "panel/meter/measurement/appearance": {
@@ -5777,6 +6210,17 @@
     "label": "F4 4-20 mA",
     "title": "MEASUREMENT",
     "kind": "toggle"
+   },
+   "panel/meter/measurement/meter-current-clamp": {
+    "label": "Current clamp",
+    "title": "MEASUREMENT",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "100 mV/A",
+     "10 mV/A",
+     "1 mV/A"
+    ]
    },
    "panel/meter/hold/mode": {
     "label": "Mode",
@@ -5953,7 +6397,9 @@
      "Custom RGB",
      "IBM",
      "Mono",
-     "Segment"
+     "Segment",
+     "Panaplex",
+     "Nixie"
     ]
    },
    "panel/meter/session-log/log-start": {
@@ -6129,6 +6575,129 @@
     "title": "4-20 mA LOOP",
     "kind": "action"
    },
+   "panel/meter/qc/qc-limits": {
+    "label": "Method",
+    "title": "QC check",
+    "kind": "choice",
+    "options": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ],
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-nominal": {
+    "label": "Nominal",
+    "title": "QC check",
+    "kind": "action",
+    "variants": [
+     "Nominal \u00b1 tolerance"
+    ]
+   },
+   "panel/meter/qc/qc-tolerance": {
+    "label": "Tolerance",
+    "title": "QC check",
+    "kind": "choice",
+    "options": [
+     "0.1 %",
+     "0.2 %",
+     "0.5 %",
+     "1.0 %",
+     "2.0 %",
+     "5.0 %",
+     "10.0 %",
+     "20.0 %",
+     "50.0 %"
+    ],
+    "variants": [
+     "Nominal \u00b1 tolerance"
+    ]
+   },
+   "panel/meter/qc/qc-beep": {
+    "label": "Beep",
+    "title": "QC check",
+    "kind": "toggle",
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/analyze-display": {
+    "label": "Display",
+    "title": "QC check",
+    "kind": "choice",
+    "options": [
+     "PASS / FAIL",
+     "Low / OK / High"
+    ],
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-cpk-on-screen": {
+    "label": "Cpk on DMM",
+    "title": "QC check",
+    "kind": "toggle",
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-results": {
+    "label": "Results",
+    "title": "QC check",
+    "kind": "information",
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-statistics": {
+    "label": "Statistics",
+    "title": "QC check",
+    "kind": "action",
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-reset": {
+    "label": "Reset settings",
+    "title": "QC check",
+    "kind": "action",
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-files": {
+    "label": "Log files",
+    "title": "QC check",
+    "kind": "action",
+    "variants": [
+     "Nominal \u00b1 tolerance",
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-low": {
+    "label": "Min",
+    "title": "QC check",
+    "kind": "action",
+    "variants": [
+     "Min and Max"
+    ]
+   },
+   "panel/meter/qc/qc-high": {
+    "label": "Max",
+    "title": "QC check",
+    "kind": "action",
+    "variants": [
+     "Min and Max"
+    ]
+   },
    "panel/scope/analyze/analyze-display": {
     "label": "Display",
     "title": "ANALYZE",
@@ -6222,6 +6791,11 @@
    },
    "panel/scope/analyze/eye-settings": {
     "label": "Eye diagram",
+    "title": "ANALYZE",
+    "kind": "page"
+   },
+   "panel/scope/analyze/analyze-waveform-clone": {
+    "label": "Waveform clone",
     "title": "ANALYZE",
     "kind": "page"
    },
@@ -6658,6 +7232,15 @@
      "Off",
      "CH1+CH2",
      "CH1-CH2",
+     "CH1\u00d7CH2",
+     "CH1\u00f7CH2",
+     "Integral",
+     "Derivative",
+     "Low-pass",
+     "High-pass",
+     "Notch 50 Hz",
+     "Notch 60 Hz",
+     "Average",
      "Gate",
      "Timed edges"
     ],
@@ -6688,11 +7271,6 @@
    },
    "panel/scope/display/analyze-spectrum-settings": {
     "label": "FFT settings",
-    "title": "DISPLAY",
-    "kind": "page"
-   },
-   "panel/scope/display/eye-settings": {
-    "label": "Eye diagram",
     "title": "DISPLAY",
     "kind": "page"
    },
@@ -6944,7 +7522,9 @@
     "kind": "choice",
     "options": [
      "Linear",
-     "dBFS"
+     "dBFS",
+     "dBV",
+     "dBu"
     ],
     "variants": [
      "FFT settings"
@@ -6983,7 +7563,13 @@
    "panel/scope/display/controls-fft-thd": {
     "label": "THD",
     "title": "FFT settings",
-    "kind": "toggle",
+    "kind": "choice",
+    "options": [
+     "Off",
+     "THD",
+     "THD+N",
+     "SINAD"
+    ],
     "variants": [
      "FFT settings"
     ]
@@ -7525,6 +8111,61 @@
      "I3C"
     ]
    },
+   "panel/scope/waveform-clone/count": {
+    "label": "No record: capture a signal first",
+    "title": "Waveform clone",
+    "kind": "information"
+   },
+   "panel/scope/waveform-clone/clone-source": {
+    "label": "Source",
+    "title": "Waveform clone",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2"
+    ]
+   },
+   "panel/scope/waveform-clone/clone-part": {
+    "label": "Part",
+    "title": "Waveform clone",
+    "kind": "choice",
+    "options": [
+     "One period",
+     "Whole screen",
+     "Between cursors"
+    ]
+   },
+   "panel/scope/waveform-clone/clone-level": {
+    "label": "Level",
+    "title": "Waveform clone",
+    "kind": "choice",
+    "options": [
+     "100 %",
+     "75 %",
+     "50 %",
+     "25 %"
+    ]
+   },
+   "panel/scope/waveform-clone/clone-invert": {
+    "label": "Invert",
+    "title": "Waveform clone",
+    "kind": "toggle"
+   },
+   "panel/scope/waveform-clone/clone-send": {
+    "label": "Send to generator",
+    "title": "Waveform clone",
+    "kind": "action"
+   },
+   "panel/scope/waveform-clone/clone-save": {
+    "label": "Save as AWG file",
+    "title": "Waveform clone",
+    "kind": "action"
+   },
+   "panel/scope/waveform-clone/clone-refresh": {
+    "label": "Take the newest record",
+    "title": "Waveform clone",
+    "kind": "action"
+   },
    "panel/generator/wave/wave": {
     "label": "Wave",
     "title": "WAVEFORM",
@@ -7661,6 +8302,11 @@
     "title": "MEASUREMENT",
     "kind": "page"
    },
+   "panel/meter/measurement/qc-title": {
+    "label": "QC check",
+    "title": "MEASUREMENT",
+    "kind": "page"
+   },
    "panel/meter/measurement/meter-function-keys": {
     "label": "Function keys",
     "title": "MEASUREMENT",
@@ -7766,7 +8412,9 @@
      "Default",
      "IBM",
      "Mono",
-     "Segment"
+     "Segment",
+     "Panaplex",
+     "Nixie"
     ]
    },
    "panel/meter/appearance/reset-element": {
@@ -7813,6 +8461,11 @@
     "label": "FFT settings",
     "title": "ANALYZE",
     "kind": "action"
+   },
+   "panel/scope/waveform-clone/no-record-capture-a-signal-first": {
+    "label": "No record: capture a signal first",
+    "title": "Waveform clone",
+    "kind": "information"
    },
    "panel/scope/channel/controls-trace": {
     "label": "Trace",
@@ -8095,7 +8748,65 @@
     "options": [
      "Off",
      "CH1+CH2",
-     "CH1-CH2"
+     "CH1-CH2",
+     "CH1\u00d7CH2",
+     "CH1\u00f7CH2",
+     "Integral",
+     "Derivative",
+     "Low-pass",
+     "High-pass",
+     "Notch 50 Hz",
+     "Notch 60 Hz",
+     "Average"
+    ]
+   },
+   "panel/scope/display/controls-math-input": {
+    "label": "Input",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "CH1",
+     "CH2"
+    ]
+   },
+   "panel/scope/display/controls-math-cutoff": {
+    "label": "Cutoff",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "10 Hz",
+     "20 Hz",
+     "50 Hz",
+     "100 Hz",
+     "200 Hz",
+     "500 Hz",
+     "1 kHz",
+     "2 kHz",
+     "5 kHz",
+     "10 kHz",
+     "20 kHz",
+     "50 kHz",
+     "100 kHz",
+     "200 kHz",
+     "500 kHz",
+     "1 MHz"
+    ]
+   },
+   "panel/scope/display/controls-math-points": {
+    "label": "Points",
+    "title": "DISPLAY",
+    "kind": "choice",
+    "options": [
+     "2",
+     "4",
+     "8",
+     "16",
+     "32",
+     "64",
+     "128",
+     "256",
+     "512",
+     "1024"
     ]
    },
    "panel/scope/display/capture-ch1-reference": {
@@ -8176,6 +8887,11 @@
    },
    "panel/scope/colors/reset-all": {
     "label": "Reset all",
+    "title": "COLORS",
+    "kind": "action"
+   },
+   "panel/scope/colors/save-colors-as-new-theme": {
+    "label": "Save colors as new theme",
     "title": "COLORS",
     "kind": "action"
    },
@@ -8302,7 +9018,10 @@
     ],
     "variants": [
      "UART (TTL)",
-     "RS-232"
+     "RS-232",
+     "MAVLink",
+     "SBUS",
+     "CRSF"
     ]
    },
    "panel/scope/decoder/decoder-baud": {
@@ -8315,7 +9034,8 @@
      "RS-232",
      "RS-485",
      "Modbus RTU",
-     "MAVLink"
+     "MAVLink",
+     "CRSF"
     ]
    },
    "panel/scope/decoder/decoder-detect-baud": {
@@ -8325,7 +9045,8 @@
     "variants": [
      "UART (TTL)",
      "RS-232",
-     "RS-485"
+     "RS-485",
+     "CRSF"
     ]
    },
    "panel/scope/decoder/decoder-data-bits": {
@@ -8433,7 +9154,10 @@
     "kind": "number",
     "variants": [
      "UART (TTL)",
-     "RS-232"
+     "RS-232",
+     "MAVLink",
+     "SBUS",
+     "CRSF"
     ]
    },
    "panel/scope/decoder/decoder-sda-scl": {
@@ -8827,30 +9551,6 @@
     "kind": "number",
     "variants": [
      "MDIO"
-    ]
-   },
-   "panel/scope/decoder/line": {
-    "label": " line",
-    "title": "DECODER",
-    "kind": "choice",
-    "options": [
-     "CH1",
-     "CH2"
-    ],
-    "variants": [
-     "MAVLink",
-     "SBUS",
-     "CRSF"
-    ]
-   },
-   "panel/scope/decoder/thr-ch1": {
-    "label": " thr CH1",
-    "title": "DECODER",
-    "kind": "number",
-    "variants": [
-     "MAVLink",
-     "SBUS",
-     "CRSF"
     ]
    },
    "panel/scope/decoder/sig-line": {
