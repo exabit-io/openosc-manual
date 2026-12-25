@@ -60,8 +60,8 @@ with the font pack that language needs, and Recovery installs the fonts with the
 To switch between the two, open Settings and press {{ key("F3") }} on its first page.
 {{ ref("settings/language", "Language") }} names the languages.
 
-- Install a Recovery of the **same release** first, if yours is older. Some older ones reject the file,
-  with {{ says("INVALID OPENOSC IMAGE HEADER") }} or {{ says("FONT PACK IS INVALID") }}, and leaves the
+- Install a Recovery of the **same release** first, if yours is older. An older one may reject the file,
+  with {{ says("INVALID OPENOSC IMAGE HEADER") }} or {{ says("FONT PACK IS INVALID") }}, and leave the
   installed firmware as it is.
 - The fonts need about 220 KiB of free space. If Recovery says
   {{ says("DISK TOO FRAGMENTED FOR FONTS") }}, copy files to your computer, delete them from the drive and try

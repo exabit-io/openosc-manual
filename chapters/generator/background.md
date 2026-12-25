@@ -5,7 +5,7 @@ whether it is running, and what the instrument does when it starts.
 
 **What it is for.** Keeping a test signal going while you measure with the other screens, and knowing when it is on.
 
-**When would I use it.** You are testing a circuit with the generator and you switch to the oscilloscope to watch
+**When would I use it?** You are testing a circuit with the generator and you switch to the oscilloscope to watch
 the result. Or you have finished and want to connect something else: unclip the generator's signal lead first.
 Switching the output off is not enough: the 1 kHz reference can still be on the terminal, as explained below. Before
 you clip the generator to a circuit that is not one of ours, put all the clips on one identified common point, and stop

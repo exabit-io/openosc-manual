@@ -7,7 +7,7 @@ are the module's nominal values.
 
 **What it is for.** Setting how tall the output wave is, so that a circuit gets the size of signal you want.
 
-**When would I use it.** You need a particular input level for a circuit or a probe check, rather than just any
+**When would I use it?** You need a particular input level for a circuit or a probe check, rather than just any
 signal.
 
 {{ shot("generator-params-706", "The PARAMETERS panel of the generator on the ZT-706S. Amplitude reads 3.0 V (max 5.0) nominal.") }}

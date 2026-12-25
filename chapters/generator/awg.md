@@ -8,7 +8,7 @@ the codes set the height of the wave at each point, from the lowest to the highe
 **What it is for.** Making any repeating shape that the six built-in shapes cannot give: a ramp with a bump, a burst,
 a copy of a signal you recorded.
 
-**When would I use it.** You have a shape in mind that is not sine, square, triangle, half sine, positive sine or
+**When would I use it?** You have a shape in mind that is not sine, square, triangle, half sine, positive sine or
 sawtooth, and you want the generator to repeat it.
 
 ::: {.callout .jargon}

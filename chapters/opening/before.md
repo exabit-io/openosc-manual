@@ -64,8 +64,8 @@ heat up.
 Nothing is connected to the meter jacks or the oscilloscope sockets while a cover is off. The case is what keeps your
 fingers away from whatever a jack is connected to.
 
-The jobs in this part are done with the power off. Finding a fault by measuring on a board that is running is a
-different job with rules of its own, and it is in work for a later edition.
+The jobs in this part are done with the power off, with one exception. Taking a reading on a board that is running is a
+different job with rules of its own: {{ ref("opening/live", "Measure on the open board while it runs") }}.
 
 **What this part rests on.** Everything in this part comes from {{ board.inside.seen }}. We photographed it as we
 went; its board is marked {{ board.inside.board.revision }}.{% if not board.inside.case.powered_while_open %} It stayed switched off the whole time it was open.{% endif %} Your

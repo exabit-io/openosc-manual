@@ -18,19 +18,20 @@ In this picture, mark 1 is the rubber cover, lying on its side. Mark 2 is the fl
 
 ### Put it back
 
-Our photographs show where each loose part sits, not the order in which they go back. The steps below put the keypad
+Our photographs show where each loose part sits, except the slotted insert of the opening for the USB socket and the
+generator terminals, which no picture of ours shows seated. They do not show the order in which the parts go back. The steps below put the keypad
 and the window in first, because both sit in the front half itself; for the other parts, see the list above.
 
 1. Put the rubber keypad in the front half, below the window opening, the same way round as it came out.
 2. Put the clear window into its frame, and the frame into the top opening of the front half. The orientation holes point towards {{ case.window_frame_holes_toward }}. The frame lies flat.
-3. Put the frame that holds the display, the frame around the two sockets and the rubber cover back where they came from. If the board will not sit flat in the next step, lift it out again and look at these parts before you go on.
-4. Lay the front half on the bench, face up. Lower the board into it with both hands, keeping the flat cable clear of the edge of the front half. Then look at the cable, without holding it, and check that it lies without a sharp fold and that nothing pulls on it.
+3. Put the frame that holds the display, the frame around the two sockets, the slotted insert and the rubber cover back where they came from. If the board will not sit flat in the next step, lift it out again and look at these parts before you go on.
+4. Leave the front half as it lies, with its face down on the cloth and its open side towards you. Lower the board into it with both hands, keeping the flat cable clear of the edge of the front half. Then look at the cable, without holding it, and check that it lies without a sharp fold and that nothing pulls on it.
 5. Put back the {{ case.terminal_screws }} terminal screws, each with its washer, one through the tab of each meter jack. That is {{ case.terminal_washers }} washers in all.
 6. Put back the {{ case.board_screws }} black screws, in their {{ case.board_screw_pairs | length }} pairs: {{ case.board_screw_pairs | join(", ") }}. Start each one by turning it backwards until you feel it drop into its thread, then tighten it until it is snug. If a screw does not turn easily, take it out and start it again, straight: a screw forced in at an angle cuts a new thread and no longer holds.
 7. Check before the back goes on:
    - every key moves;
    - the window and the display's frame lie flat;
-   - the rubber cover of the USB socket and the generator terminals is in place;
+   - the slotted insert and the rubber cover of the USB socket and the generator terminals are in place;
    - no screw is left over. All {{ case.board_screws }} black screws and all {{ case.terminal_screws }} terminal screws are back in place, and no washer is left over.
 8. Fit the cell last, just before the back goes on, as in {{ ref("opening/cell", "Replace the cell") }}.
 9. Close the back, as in {{ ref("opening/back", "Open the back, and close it again") }}.

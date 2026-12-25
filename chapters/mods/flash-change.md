@@ -47,18 +47,22 @@ project's page asks for a report: name the chip and its JEDEC ID (`wiki:Mod-Larg
 
 ### Before you change the chip
 
-{% if board.inside is defined %}The chip is soldered to the board, and a soldering iron needs the instrument open. So the
-cell comes out first, as {{ ref("opening/cell", "Take the cell out") }} says, and the USB cable is out and the instrument
-switched off.{% else %}The chip is soldered to the board, and a soldering iron needs the instrument open. So the cell
-comes out first, as {{ ref("safety/battery", "Replacing the battery") }} says, and the USB cable is out and the instrument
-switched off.{% endif %} With the cell in, a bridge of solder across two pads can short the cell's supply, and a
-shorted lithium cell can catch fire.
-
-Copy the whole `/openosc` folder off the chip, with everything in it: your settings, your calibration files, and whatever
+First, while the instrument still runs: copy the whole `/openosc` folder off the chip, with everything in it: your settings, your calibration files, and whatever
 else the instrument has written there (`wiki:Mod-Larger-NOR-Flash`, "Before you replace the chip"). Copy it the way
 {{ ref("files/screenshots", "Copying them to a computer") }} describes for the screenshots folder. Check the copy on the
 computer before you change anything. The files are lost because the chip is changed, not because of the format: they stay
 on the old chip, which goes out with them, and the new chip starts empty.
+
+{% if board.inside is defined %}Only then open it. The chip is soldered to the board, and a soldering iron needs the instrument open. So the
+cell comes out before the iron is on, as {{ ref("opening/cell", "Take the cell out") }} says, and the USB cable is out and the instrument
+switched off.{% else %}Only then open it. The chip is soldered to the board, and a soldering iron needs the instrument open. So the cell
+comes out before the iron is on, as {{ ref("safety/battery", "Replacing the battery") }} says, and the USB cable is out and the instrument
+switched off.{% endif %} With the cell in, a bridge of solder across two pads can short the cell's supply, and a
+shorted lithium cell can catch fire.
+
+The replacement itself is soldering on the open board, and this section gives no steps for it: we have not
+changed a storage chip. What follows starts with the new chip soldered in, the joints looked
+at under a magnifier, the cell back in and the instrument closed.
 
 ### After the replacement
 

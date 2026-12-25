@@ -8,7 +8,7 @@ kind this instrument uses.
 :::
 
 The cause lies in the way the factory bootloader formats the drive: the OpenOSC author reproduced it in a
-simulation of the factory bootloader, and an owner found it on new ZT706S units before OpenOSC was
+simulation of the factory bootloader, and an owner found it on new ZT-706S units before OpenOSC was
 ever installed. Your factory calibration is not at risk. It is stored inside the processor, not on
 this drive.
 
@@ -19,8 +19,8 @@ this drive.
 - The computer shows the drive as empty, or with a garbage name, or cannot create folders on it.
 - Making the folder by hand on the computer does not help.
 
-The repair and the format on this page are menu items of Recovery, so you need
-{{ ref("install/recovery", "Step 1: install Recovery") }} done first.
+The repair and the format on this page are menu items of Recovery, so Recovery has to be
+installed first: {{ ref("install/recovery", "Step 1: install Recovery") }}.
 
 ### Save your files first
 

@@ -30,14 +30,14 @@ use continuity instead: {{ ref("dmm-functions/continuity-diode", "Continuity and
 4. Connect the black probe to one end of the part first, then touch the red probe to the other end. The order does not matter.
 5. Read the number. Its unit is at the top right. Then lift both probes off the part.
 
-{{ shot("dmm-ohms", "Resistance in kilohms: 10.602 kΩ on this picture.") }}
+{{ shot("dmm-ohms", "Resistance in kilohms: 10.602 kΩ in this picture.") }}
 
 ### The units
 
 The meter puts the number in the unit that keeps it between one and a thousand. A reading in ohms changes to kΩ
 (thousands of ohms) and then to MΩ (millions of ohms) as it grows, so you read the value without converting it.
 
-{{ shot("dmm-ohms-mega", "Resistance in megohms: about 2.8 MΩ on this picture.") }}
+{{ shot("dmm-ohms-mega", "Resistance in megohms: about 2.8 MΩ in this picture.") }}
 
 The meter chooses the range for you. The label beside {{ says("AUTO") }} shows the largest value that range can show. On the
 {{ board.label }} the resistance ranges are:

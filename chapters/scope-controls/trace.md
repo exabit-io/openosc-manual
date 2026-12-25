@@ -5,7 +5,7 @@ range of values in each column. It can also be shaded to show how often the sign
 **What it is for.** Seeing a wave in the way that suits it: the separate samples of a fast signal, the full range of a noisy
 one, or the places where a signal spends most of its time.
 
-**When would I use it.** A line hides the samples, so you cannot count them: choose Points. A noisy signal looks like a solid
+**When would I use it?** A line hides the samples, so you cannot count them: choose Points. A noisy signal looks like a solid
 band: choose Envelope, or Density. Something that happens only in a few records, such as a glitch now and then, is a case for
 Colors, which counts over recent records. A signal you want to see inside one acquisition is a case for a Phosphor mode.
 

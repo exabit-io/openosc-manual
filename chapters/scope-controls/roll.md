@@ -7,7 +7,7 @@ arrive. You see each new reading appear at the right edge.
 **What it is for.** Watching a slow change as it happens, such as a voltage that rises or falls over several
 seconds.
 
-**When would I use it.** The time per division is so long that a normal picture would sit still for a long time
+**When would I use it?** The time per division is so long that a normal picture would sit still for a long time
 before it updated. You want to see the change as it happens.
 
 ::: {.callout .jargon}

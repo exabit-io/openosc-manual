@@ -7,7 +7,7 @@ it tells you whether an automatic reading makes sense.
 **What it is for.** Reading how big a wave is, from its lowest point to its highest, and how long one
 complete wave takes.
 
-**When would I use it.** You connect a circuit to the instrument and see a wave. You want to know
+**When would I use it?** You connect a circuit to the instrument and see a wave. You want to know
 roughly how big it is and how fast it repeats, without setting up any menus.
 
 {{ shot("scope-first-look", "The oscilloscope screen. The yellow trace is channel 1 and the blue trace is channel 2. The grid is behind them.") }}

@@ -7,7 +7,7 @@ probe.
 
 **What it is for.** Making the volts on the screen match the volts at the probe tip.
 
-**When would I use it.** Every time you change the switch on the probe, and once when you first connect a
+**When would I use it?** Every time you change the switch on the probe, and once when you first connect a
 probe. You also need it when a voltage reading looks ten times too big or too small.
 
 ::: {.callout .safety}

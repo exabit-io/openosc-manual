@@ -6,7 +6,7 @@ same keys you used in {{ ref("scope-first/what-it-shows", "What the grid means")
 **What it is for.** Making a wave fit the grid so you can read it, and moving a channel up or down so that
 two waves do not sit on top of each other.
 
-**When would I use it.** The wave runs off the top or bottom of the grid. Or the wave is so small that it is
+**When would I use it?** The wave runs off the top or bottom of the grid. Or the wave is so small that it is
 a thin line. Or you want to see channel 1 and channel 2 apart from each other.
 
 ::: {.callout .jargon}

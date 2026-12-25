@@ -2,7 +2,7 @@
 **What it is for.** Following one measurement over a long time: a battery voltage that falls over an hour, a temperature
 that drifts, a signal that comes and goes. The Recorder draws the whole recording on the screen, and keeps it in a file.
 
-**When would I use it.** You want to know what a value did while you were doing something else, and you want a picture of
+**When would I use it?** You want to know what a value did while you were doing something else, and you want a picture of
 it, not only a number. The instrument has other ways to keep an eye on a value, and they answer different questions:
 
 - The oscilloscope's {{ ref("scope-controls/roll", "Roll mode") }} shows a slow signal as it moves across the screen. It

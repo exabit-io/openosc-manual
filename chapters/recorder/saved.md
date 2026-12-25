@@ -1,7 +1,7 @@
 {#! sources: docs/RECORDER.md; src:src/application/instruments/recorder.cpp; screenshot recorder-files; screenshot recorder-delete-all !#}
 **What it is for.** Keeping recordings on the instrument, finding them again, and deleting the ones you no longer need.
 
-**When would I use it.** You want to open an earlier recording, copy it to a computer, or free the storage it takes.
+**When would I use it?** You want to open an earlier recording, copy it to a computer, or free the storage it takes.
 
 ### Where the files are
 

@@ -25,7 +25,7 @@ something you did not expect to be high.
 
 {{ shot("dmm-voltage-warning-row", "The Alerts page with Voltage warning selected and set to On.") }}
 
-{{ shot("dmm-voltage-warning", "The Voltage warning panel with its thresholds and the reading colour. The thresholds on this picture are the defaults.") }}
+{{ shot("dmm-voltage-warning", "The Voltage warning panel with its thresholds and the reading colour. The thresholds in this picture are the defaults.") }}
 
 By default the warning is {{ default("panel/meter/voltage-warning/enabled") }}, with a DC threshold of
 {{ default("panel/meter/voltage-warning/voltage-warning-dc") }} and an AC threshold of

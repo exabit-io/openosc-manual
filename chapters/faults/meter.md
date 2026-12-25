@@ -29,7 +29,7 @@ Each current jack has a fuse behind it. The fuse marked {{ board.inside.fuses.a_
 
 We read both fuses {{ board.inside.fuses.resistance_read }}. The first fuse read {{ board.inside.fuses.a_jack.resistance_seen }}, and the second {{ board.inside.fuses.ma_jack.resistance_seen }}. Those figures include the meter's own leads, so they are not the fuses' resistance alone.
 
-What matters is the difference between a low reading and no reading at all. A fuse that is whole reads a low resistance, close to the leads' own reading, or a little above it. A fuse that has blown gives no reading: the meter shows that the resistance is beyond its range, which this instrument's meter screen shows as OL, and another meter as OL or a lone 1. A fuse that reads no ohms is open, and it must be changed.
+What matters is the difference between a low reading and no reading at all. A fuse that is whole reads a low resistance, close to the leads' own reading, or a little above it. A fuse that has blown gives no reading: the meter shows that the resistance is beyond its range, which this instrument's meter screen shows as OL, and another meter as OL or a lone 1. A fuse that gives no reading is open, and it must be changed.
 
 We have not measured how far two good fuses differ from each other, so a reading a little above ours is not, on its own, a fault.
 
@@ -38,7 +38,7 @@ We have not measured how far two good fuses differ from each other, so a reading
 Connect both meters to the same source, and read each function on both.
 
 1. For DC volts, use a battery you have, such as a 1.5 V cell or a 9 V battery. Measure it with the good meter and with this meter, one after the other. Both should agree.
-2. For frequency, switch on the good instrument's 1 kHz reference ({{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }}): it is on that instrument's signal terminal while its oscilloscope is the instrument in use. Read it on this meter's frequency function. It should read close to 1 kHz, the firmware's figure.
+2. For frequency, switch on the good instrument's 1 kHz reference ({{ ref("settings/device/power/generator/generator-reference", "1 kHz reference") }}): it is on that instrument's signal terminal while its oscilloscope is the instrument in use. Read it on AC volts: OpenOSC shows the frequency beside the reading ({{ ref("dmm-functions/ac-voltage", "The frequency of the signal") }}). It should read close to 1 kHz, the firmware's figure.
 3. For ohms, use one resistor whose marked value you can read. Measure it with both meters. Both should read within its tolerance plus the meter's own allowance, about 1.2 % in all for a 1 % resistor ({{ ref("calibration/check", "Check the instrument against what you know") }}).
 
 The good meter's reading is the known-good value for each row. If this meter disagrees with it, and the good meter agrees with what you expect, this meter's function is the suspect. We have not measured how far two good meters differ, so we cannot say how large a difference is too large. Compare the two readings by eye, on the same range.

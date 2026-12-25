@@ -40,7 +40,7 @@ the ohm are prefixes:
 {{ shot("dmm-ohms-mega", "Resistance in megohms: about 2.8 MΩ.") }}
 
 ::: {.callout .jargon}
-**Ohm** is the unit of resistance, written Ω (the Greek letter omega). **Prefix** is the small letter
+**Ohm** is the unit of resistance, written Ω (the Greek letter omega). **Prefix** is the letter
 put in front of a unit to multiply it: k for a thousand, M for a million.
 :::
 

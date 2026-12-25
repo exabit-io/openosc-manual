@@ -94,7 +94,7 @@ Chip by chip:
   that it works.
 - **ESP32-S3:** the release note for v0.23.19 and the wiki page say that it works. Neither names a hardware test.
 
-The release note for v{{ version }} reports a test on a ZT703S with an ESP32-C3, and offline checks for both models.
+The release note for v{{ version }} reports a test on a ZT-703S with an ESP32-C3, and offline checks for both models.
 {% else %}
 - **ESP32-C3:** its list of supported devices says hardware tested, and the release note for v{{ version }} reports a
   test.

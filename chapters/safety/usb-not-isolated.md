@@ -73,9 +73,9 @@ different potentials.
 5. Never measure mains voltages with the USB cable connected. See
    {{ ref("safety/mains", "Mains electricity") }}.
 
-Turning off USB data does **not** help. Setting
-{{ menu("Settings", "Files & USB", "USB", "USB controller") }} to **Disabled** switches off the data side
-only. The cable still connects power and ground.
+Turning off USB data does **not** help. With
+{{ menu("Settings", "Files & USB", "USB", "USB controller") }} on **Disabled**, only the data side is switched
+off. The cable still connects power and ground.
 
 ::: {.callout .tip}
 If you only need to move files or screenshots, copy them with no probes connected, then unplug.

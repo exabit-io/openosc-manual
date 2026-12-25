@@ -7,7 +7,7 @@ You choose the profile in Settings, and the choice applies at once.
 **What it is for.** Trading sampling speed against the USB data connection: the profile with the fastest
 sampling does not allow USB data.
 
-**When would I use it.** A fast edge looks rounded or has too few points on it: a faster profile helps. You
+**When would I use it?** A fast edge looks rounded or has too few points on it: a faster profile helps. You
 want to control the instrument from a computer over USB: the default profile is the one that allows it.
 
 ::: {.callout .jargon}

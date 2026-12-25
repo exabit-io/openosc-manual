@@ -18,7 +18,7 @@ not a value to compare with it.
 
 ### Two readings to the same ground
 
-No lead goes on the diode. The black lead stays where {{ ref("opening/live-ground", "Where the black lead goes") }} puts it, on the board's
+Neither lead is clipped to the diode. The black lead stays where {{ ref("opening/live-ground", "Where the black lead goes") }} puts it, on the board's
 ground. The voltage across the diode comes from two readings, each taken from the sleeved tip to that same ground: first on the end nearer
 the oscilloscope sockets, then on the end with the printed lines across it. The voltage across the diode is the reading on the end nearer the
 oscilloscope sockets less the reading on the end with the printed lines, whichever you take first.
@@ -26,7 +26,7 @@ oscilloscope sockets less the reading on the end with the printed lines, whichev
 Why it is done this way: on a breadboard both leads go on the part ({{ ref("dmm-functions/across", "The voltage across one part") }}); on a
 crowded board, with one lead fixed and one hand free, two readings to the same ground give the same figure, as near as the meter's own load on the board allows.
 
-1. Switch off, take out the USB cable, take off the test leads, the probes and the generator's leads, take the cell out, and open the back as {{ ref("opening/back", "Open the back, and close it again") }} says.
+1. Switch off, take out the USB cable, take off the test leads, the probes and the generator's leads, open the back as {{ ref("opening/back", "Open the back, and close it again") }} says, and take the cell out.
 2. Clip the black lead on the ground point that {{ ref("opening/live-ground", "Where the black lead goes") }} gives, before the cell goes in,
    and leave it there. Its first choice, where its continuity check found it joined to the spring, is the generator's ground terminal, outside
    the case, away from the cell. Its second is the edge of
@@ -39,7 +39,7 @@ crowded board, with one lead fixed and one hand free, two readings to the same g
 4. Lift the tip, touch the end with the printed lines across it, and read again: that is the second reading. Keep the instrument in the same
    state for both readings: the same function and range, and the cell in throughout. The board must not change between them either: let
    each reading settle before you lift the tip. A reading that keeps moving means the board is changing, and the difference then means little.
-5. Then switch off, take the cell out, lift the tip and unclip the lead, as the method says.
+5. Then lift the tip, switch off and take the cell out. Only then unclip the lead, as the method says.
 
 :::: {.callout .safety}
 A metal bridge across the two ends of the cell shorts it, and a lithium cell that is shorted can heat and catch fire. The black lead's

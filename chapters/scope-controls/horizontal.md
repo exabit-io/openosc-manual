@@ -7,7 +7,7 @@ to them.
 **What it is for.** Choosing how much of a signal you see at once: a few microseconds of a fast edge, or a few
 seconds of a slow change.
 
-**When would I use it.** A wave is too fast to count, so you need fewer microseconds per division. Or a change
+**When would I use it?** A wave is too fast to count, so you need fewer microseconds per division. Or a change
 takes longer than the screen shows, so you need more time per division.
 
 ::: {.callout .jargon}

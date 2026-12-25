@@ -1,7 +1,7 @@
 {#! sources: docs/RECORDER.md; src:src/application/instruments/recorder.cpp; screenshot recorder-ready; screenshot recorder-recording; screenshot recorder-source-held !#}
 **What it is for.** Starting a recording of one measurement, and stopping it, so that the readings are kept in a file.
 
-**When would I use it.** You have set up a circuit or a battery, and you want to see what it does over the next minutes.
+**When would I use it?** You have set up a circuit or a battery, and you want to see what it does over the next minutes.
 Opening the Recorder does not start a recording: it starts a live preview only.
 
 ### Open the Recorder

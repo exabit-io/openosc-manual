@@ -91,7 +91,9 @@ same model of 18650 lithium battery (page 30) and names no model. On the {{ boar
 {{ ref("opening/cell", "Replace the cell") }} shows how the cell comes out and goes in, and
 {{ ref("opening/cell-choice", "Choose a cell, and check the charger") }} says what the new one has to match. Both say
 what to do with the old one. Do not use the instrument with the front or back cover open: the board and the cell are
-then open to a tool or a loose wire, which can short the cell.
+then open to a tool or a loose wire, which can short the cell. That is also the manufacturer's instruction. The one
+time this manual has the instrument run with its back off is a reading on the board to find a fault, and
+{{ ref("opening/live", "Measure on the open board while it runs") }} gives its rules.
 {% else %}
 A lithium battery wears out. If the time it lasts has dropped noticeably, the manufacturer says to
 replace it with the same model of 18650 lithium battery (page 30), and names no model. We have not opened a

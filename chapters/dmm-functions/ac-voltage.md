@@ -57,7 +57,7 @@ Whether the AC reading includes a steady DC part is not established yet.
    polarity, so either way round gives the same size of reading.
 5. Read the large number. Its unit is at the top right. Then lift both probes off the source.
 
-{{ shot("dmm-ac-volts", "AC volts: the top left reads AC, and the reading is about 20 V on this picture, with its level in dBm under the digits. Your reading is what your source gives.") }}
+{{ shot("dmm-ac-volts", "AC volts: the top left reads AC, and the reading is about 20 V in this picture, with its level in dBm under the digits. Your reading is what your source gives.") }}
 
 {% if board.id == "zt706s" %}
 {{ photo("instrument-ac-volts-leads-open", "AC volts on one ZT-706S running OpenOSC " ~ board.observed.on_firmware ~ ", a screenshot the instrument saved itself, with both leads in their jacks and their tips touching nothing: " ~ board.observed.ac_volts_leads_open.reading ~ ", " ~ board.observed.ac_volts_leads_open.frequency_line ~ " and " ~ board.observed.ac_volts_leads_open.dbm_line ~ ". The picture above was made on a computer and shows a reading of about 20 V.") }}

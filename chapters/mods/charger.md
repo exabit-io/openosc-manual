@@ -47,7 +47,7 @@ because we have not opened one.
   value (page 4){% if board.inside is defined %}, and we have not found ours{% endif %}.
 
 The page says of the rework: "Board-specific rework and validation steps are still pending." We have no steps for any board
-that the page would give us, so this chapter gives none. What is known is the part's package, and that its pinout has to be
+that the page would give us, so this chapter gives no steps made for one board. What is known is the part's package, and that its pinout has to be
 confirmed on the board before any part is changed.
 
-How the work is done, its hazards and the check afterwards are in {{ ref("mods/charger-work", "Change the charger part, and check it") }}.
+How such work is done on any board, its hazards and the check afterwards are in {{ ref("mods/charger-work", "Change the charger part, and check it") }}.

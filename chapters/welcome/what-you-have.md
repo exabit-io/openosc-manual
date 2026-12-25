@@ -11,7 +11,7 @@ second. Its everyday job is to show you what a signal looks like: whether it is 
 repeats, and whether it is clean or noisy. It can also decode serial signals, the digital messages that
 chips and boards send along a wire.
 
-**The signal generator** makes a known signal and sends it out of a jack. Its everyday job is to test
+**The signal generator** makes a known signal and puts it on its output terminals. Its everyday job is to test
 something. You feed it a signal you control, and you watch what comes out at the other end, usually on
 the oscilloscope. To connect it to the oscilloscope, see
 {{ ref("generator/what-for", "What a signal generator is for") }}.

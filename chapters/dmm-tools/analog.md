@@ -87,8 +87,8 @@ peak or a null is a common way of tuning a circuit, and the needle shows which w
 Use a 10 kΩ trimmer (a small adjustable resistor with three pins). A trimmer of a very low value across a battery gets
 hot, so use one of this value. Before you connect the battery, select DC volts and check the three things in {{ ref("dmm-first/battery#check", "Measure a battery") }}:
 the black lead in COM, the red lead in the V jack, the top left reads {{ says("DC") }}, the unit is {{ says("V") }}, and the hint reads
-{{ says("COM+V") }}. With the battery off, connect the trimmer's two outer pins to the battery's two ends, so the battery never
-touches the middle pin directly, and then connect the battery last. Connect the black probe to one outer pin first, then the red probe to the
+{{ says("COM+V") }}. With the battery not yet connected, join the trimmer's two outer pins to the two wires of the battery's clip or holder, so that the battery never
+touches the middle pin directly. Then connect the battery, last. Connect the black probe to one outer pin first, then the red probe to the
 middle pin, and watch the dial. Turn the trimmer slowly one way, then back, and find the point where the needle reaches its highest
 position. Write down the digits at that point, then lift both probes, and disconnect the battery when you are done.
 :::

@@ -5,7 +5,7 @@ change from one row to the next.
 **What it is for.** Following a frequency that moves, comes and goes, or changes pace: a drifting oscillator, a switching
 circuit, or a glitch that happens now and then.
 
-**When would I use it.** The spectrum shows one moment. Use the waterfall when you want to see how that moment changes from one
+**When would I use it?** The spectrum shows one moment. Use the waterfall when you want to see how that moment changes from one
 record to the next.
 
 ### Open the waterfall

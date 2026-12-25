@@ -6,7 +6,7 @@ the part you want. The picture is not taken again: the instrument already has al
 **What it is for.** Looking closely at one part of a picture, such as a single edge of a square wave, without
 changing the time per division for the whole capture.
 
-**When would I use it.** A picture is stopped, the wave looks right, but you want to see one corner or one
+**When would I use it?** A picture is stopped, the wave looks right, but you want to see one corner or one
 glitch at the middle of the wave, or one of the waves you can barely see across the grid.
 
 The record is the block of readings kept for one picture, explained in

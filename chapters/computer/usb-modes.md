@@ -3,8 +3,7 @@ The {{ board.label }} can be connected to a computer by its USB port. The USB po
 it can carry data, so that a computer program can control the instrument and read its measurements. The **USB
 controller** setting decides whether the data side is switched on, and when.
 
-**You need:** the {{ board.label }}, a USB data cable, and a computer. Read the warning below before you connect the cable
-to anything other than a computer.
+**You need:** the {{ board.label }}, a USB data cable, and a computer. Read the warning below before you connect the cable.
 
 ::: {.callout .safety}
 **The USB port is not isolated from the measurement inputs.** While the instrument is connected to a computer, the ground clips

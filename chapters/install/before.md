@@ -22,7 +22,7 @@ The project says it plainly: you install the firmware at your own risk.
 :::
 
 **Test status of the {{ board.label }}.** {{ board.status }}
-For this release, {{ version }}, the author writes that the firmware was tried on a ZT703S, and that the ZT706S firmware and
+For this release, {{ version }}, the author writes that the firmware was tried on a ZT-703S, and that the ZT-706S firmware and
 both Recovery files were checked without an instrument.
 
 ### Check which model you have

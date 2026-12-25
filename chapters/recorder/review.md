@@ -2,7 +2,7 @@
 **What it is for.** Reading a finished recording: where a value was, when it happened, and what it looked like around that
 moment.
 
-**When would I use it.** A recording is done, and you want the reading at a particular time, such as the moment a battery
+**When would I use it?** A recording is done, and you want the reading at a particular time, such as the moment a battery
 dropped, or the highest point of a rise.
 
 ### Look at a recording

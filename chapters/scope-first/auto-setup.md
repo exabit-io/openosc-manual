@@ -6,7 +6,7 @@ first. That makes it the quickest way to see something you have never looked at 
 **What it is for.** Getting a readable picture of an unknown signal in one step, instead of turning
 the scale and the trigger by hand until the wave appears.
 
-**When would I use it.** You have connected a probe to a circuit and the screen shows a jumble, a flat
+**When would I use it?** You have connected a probe to a circuit and the screen shows a jumble, a flat
 line or nothing you can count. Press {{ key("AUTO") }}, a tap or a hold as the AUTO key setting says, and let the instrument try.
 
 ### Check the {{ says("AUTO key") }} setting

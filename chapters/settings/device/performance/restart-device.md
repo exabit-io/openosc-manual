@@ -4,7 +4,7 @@ Restart device resets the instrument's processor from the menu, so that the firm
 beginning. It saves the settings first. The power is not switched off on the way. To cut the power, switch the
 instrument off with the power key.
 
-**When to use it.** Use it when a message tells you to restart. On the ZT703S, for example, a saved interleave gain
+**When to use it.** Use it when a message tells you to restart. On the ZT-703S, for example, a saved interleave gain
 and timing profile needs a restart before it is used. You do not need it for normal changes: most settings take effect
 at once.
 

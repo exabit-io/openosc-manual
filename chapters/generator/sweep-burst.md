@@ -7,7 +7,7 @@ ZT-706S has neither.
 frequency to look at: you watch the output on the oscilloscope while the frequency runs through the range. A burst gives
 a short group of cycles and then a rest, so that you can see how a circuit answers one event.
 
-**When would I use it.** You want to see roughly how a circuit responds across a range of frequencies. For exact
+**When would I use it?** You want to see roughly how a circuit responds across a range of frequencies. For exact
 numbers at each frequency, use the {{ ref("scope-bode", "Bode analyzer") }} instead.
 
 {{ shot("generator-program-703", "The PARAMETERS panel of the ZT-703S, page 3 of 4. The row Sweep / Burst reads Sweep Linear. That row opens the page for both programs.") }}

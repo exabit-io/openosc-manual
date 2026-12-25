@@ -67,7 +67,7 @@ lift both leads. Then press {{ key("MODE") }} to go back to the oscilloscope.
 
 1. Set the probe ratio on the channel first ({{ ref("scope-first/probe", "The probe and its x1 / x10 switch") }}).
 2. Open the {{ ref("settings/device/scope-calibration/gain", "Gain") }} page.
-3. Set {{ ref("settings/device/scope-calibration/gain/channel", "Channel") }} to the channel. The
+3. Set {{ ref("settings/device/scope-calibration/gain/channel", "Channel") }} to the channel you are correcting. The
    {{ ref("settings/device/scope-calibration/gain/probe", "Probe") }} row is read-only: check that it shows yours.
 4. Set {{ ref("settings/device/scope-calibration/gain/vdiv", "V/div") }} to the range to correct. This is the
    input range, before the probe ratio: with a 10:1 probe the screen shows ten times this value.

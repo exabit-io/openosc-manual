@@ -6,7 +6,7 @@ one, the probe, the channel and the screen are all working.
 **What it is for.** Checking that the whole chain works, from the probe tip to the picture, before you
 measure anything you care about.
 
-**When would I use it.** Right after you unpack the instrument, and again whenever a picture looks wrong
+**When would I use it?** Right after you unpack the instrument, and again whenever a picture looks wrong
 and you want to know whether the instrument or your circuit is at fault.
 
 {{ shot("scope-first-look", "The oscilloscope with a sine wave on channel 1 (yellow) and a square wave on channel 2 (blue). A square wave on your screen looks like the blue trace.") }}

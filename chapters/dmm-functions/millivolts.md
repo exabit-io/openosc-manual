@@ -5,7 +5,7 @@ millivolts or a few tens of millivolts. On a volt range the same signal shows wi
 range it shows more of them.
 
 **You need:** the {{ board.label }}, the red and the black test lead, and a small voltage source. A battery is the
-safest start, with a resistor added as described in the exercise at the end.
+place to start, with two resistors, 10 kΩ and 100 Ω, added as the exercise at the end describes.
 
 ### Why a separate function
 

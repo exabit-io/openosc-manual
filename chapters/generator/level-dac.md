@@ -6,7 +6,7 @@ screen are worked out from the codes and from one setting, {{ says("Full scale")
 
 **What it is for.** Choosing how strong the output is: the profile, the codes behind it, and the volts shown for them.
 
-**When would I use it.** You want the factory's standard level, or a level you set yourself, for a circuit or a probe
+**When would I use it?** You want the factory's standard level, or a level you set yourself, for a circuit or a probe
 check.
 
 {{ shot("generator-params-703", "The PARAMETERS panel of the generator on the ZT-703S. The Level row reads Dedicated, and Amplitude and Offset are in volts.") }}

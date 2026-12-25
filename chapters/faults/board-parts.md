@@ -18,7 +18,7 @@ recognized-component mark.
 
 What matters on ohms is whether a fuse reads a small figure or no reading at all. A small figure says that the fuse
 carries current. No reading, with the meter showing that it has no value, says that the fuse is open. Ours were read
-{{ board.inside.fuses.resistance_read }}; we did not note whether that was the same meter and leads. So our two figures
+{{ board.inside.fuses.resistance_read }}. So our two figures
 tell you little on their own: on the 10 A fuse {{ board.inside.fuses.a_jack.resistance_seen }}, and on
 the 600 mA fuse {{ board.inside.fuses.ma_jack.resistance_seen }}. Read your own two fuses against the good instrument's,
 and say which reading you made. Before you read the joints, read across each fuse's own two clips. An intact fuse reads a

@@ -6,7 +6,7 @@ tells you something about the thing in between, or about your oscilloscope and p
 **What it is for.** Giving you a signal of known shape and frequency, to test an instrument, a probe or a
 circuit.
 
-**When would I use it.** You want to check that the oscilloscope shows the right shape and frequency, before you
+**When would I use it?** You want to check that the oscilloscope shows the right shape and frequency, before you
 trust it on an unknown circuit. Or you want to see what a circuit does with a known input.
 
 {% if board.id == "zt703s" %}

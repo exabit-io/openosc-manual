@@ -5,7 +5,7 @@ that a square wave spends high, and it is set in the Params panel.
 
 **What it is for.** Choosing the shape and the speed of the signal you send out.
 
-**When would I use it.** You need a sine for a test, or a square wave to check a probe, or a particular frequency
+**When would I use it?** You need a sine for a test, or a square wave to check a probe, or a particular frequency
 to match a circuit you are checking.
 
 ::: {.callout .jargon}

@@ -2,7 +2,7 @@
 {#! open: A picture of the oscilloscope showing the 1 kHz reference at 500 µs per division with the two time cursors one repeat apart and dT near 1 ms: an emulator shot (shots.yml), for the project lead to decide. !#}
 An instrument is trusted when it has agreed with something you already know. This section gives five short checks. Each measures a source whose value you know, or measures one thing a second way, and says what agreement looks like. Make them when the instrument is new to you, after a fall or a repair, and before you calibrate.
 
-**When would I use it.** The first time you use it; after a repair; whenever a reading looks strange; and before a calibration ({{ ref("calibration/when", "When to calibrate") }}), because a calibration treats its source as the truth.
+**When would I use it?** The first time you use it; after a repair; whenever a reading looks strange; and before a calibration ({{ ref("calibration/when", "When to calibrate") }}), because a calibration treats its source as the truth.
 
 **You need:** the {{ board.label }}, two probes, the test leads, a fresh alkaline AA or AAA battery, and a 1 kΩ and a 10 kΩ resistor from {{ ref("bench/kit", "What to buy") }}.
 

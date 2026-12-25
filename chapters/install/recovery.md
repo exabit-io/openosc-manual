@@ -22,7 +22,7 @@ Recovery goes on through the factory update mode, the same way an official updat
 2. Hold {{ key("F1") }} and switch the instrument on.
 3. Let go of {{ key("F1") }} when the screen shows {{ says("USB: Disk Driver") }}.
 {% if board.id == "zt706s" %}
-   The OpenOSC wiki says these keys were checked on the ZT703S. An owner of a ZT706S reports in
+   The OpenOSC wiki says these keys were checked on the ZT-703S. An owner of a ZT-706S reports in
    issue 298 that holding {{ key("F1") }} opens the update mode there too.
 {% endif %}
 4. Connect the instrument to your computer. A USB drive appears.
@@ -42,7 +42,7 @@ The factory firmware is gone now, so Recovery opens by itself whenever there is 
 {% if board.id == "zt703s" %}
 ::: {.callout}
 **If Recovery does not install** (the file disappears, but the factory firmware still starts), rename
-the file to `ZOYI-703S-FW-V143.ZTK` and copy it again. Some ZT703S units, with boot version 1.0.15,
+the file to `ZOYI-703S-FW-V143.ZTK` and copy it again. Some ZT-703S units, with boot version 1.0.15,
 install only files with this kind of name. Newer boot versions accept it too.
 :::
 {% endif %}

@@ -6,7 +6,7 @@ pictures. The key that does both is {{ key("HOLD") }}.
 **What it is for.** Looking at one picture of a signal that is too fast to follow, or that changes too
 quickly to read.
 
-**When would I use it.** A wave is moving across the screen and you want to count its divisions. Or you
+**When would I use it?** A wave is moving across the screen and you want to count its divisions. Or you
 want to look at a glitch that is gone before you can read it.
 
 {{ shot("scope-first-hold", "The oscilloscope stopped. The red STOP at the top left says the picture is frozen. The traces stay still.") }}
