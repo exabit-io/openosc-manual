@@ -88,12 +88,13 @@ shows at a glance, even when each single reading looks normal.
 An intermittent fault is one that comes and goes: a loose connector, a cable that breaks when it moves, a switch that
 sometimes fails to make contact. A single reading may miss it. Statistics and the trend catch it:
 
-1. Reset the statistics, and set the trend window to a few minutes. For a cable, connector or switch, select resistance, as in
+1. Reset the statistics, and set the trend window to a few minutes. For a cable, connector or switch, disconnect every
+   source first, as in {{ ref("bench/safe", "Stay safe while you build") }}. Then select resistance, as in
    {{ ref("dmm-functions/resistance", "How to measure") }}, and check four things before the leads touch the part: the top left
    shows the resistor symbol, the unit beside the number is Ω, kΩ or MΩ, the black lead is in COM, and the hint at the top reads
    {{ says("COM+V") }}. For a fault that shows as a voltage, select DC volts and check the three things in
    {{ ref("dmm-first/battery#check", "Measure a battery") }}.
-2. Disconnect every source first, as in {{ ref("bench/safe", "Stay safe while you build") }}. Connect the black lead to one end of the cable, connector or switch first, then the red lead to the other end, clip them on rather than holding them, and move the part slowly while you watch the
+2. With every source still disconnected, connect the black lead to one end of the cable, connector or switch, then the red lead to the other end, clip them on rather than holding them, and move the part slowly while you watch the
    screen on resistance. Only a fault that shows as a voltage needs the circuit running. For that, lift both leads and select DC volts, as in
    {{ ref("dmm-functions/dc-voltage", "How to measure") }}, and do this only on a circuit that you know is separated from mains and
    that stays below the manufacturer's caution voltages, {{ board.manual.caution_dc }} DC and {{ board.manual.caution_ac }} AC.

@@ -78,7 +78,7 @@ in the unit of that range, while the reading itself may be in a smaller unit, as
 {{ shot("dmm-ohms", "Resistance in auto range: the label beside AUTO shows the top of the range in use, and the reading is 10.602 kΩ.") }}
 
 ::: {.callout .try}
-With the probes off the battery, press {{ key("AUTO") }} once and write down the range label. Lift the probes off again,
+With the probes off the battery, press {{ key("AUTO") }} once and write down the range label. With the probes still off,
 press {{ key("AUTO") }} once more and compare the label. Last, hold {{ key("AUTO") }} for about two seconds and check that
 the label returns to {{ says("AUTO") }}. Put the probes back only to read.
 :::

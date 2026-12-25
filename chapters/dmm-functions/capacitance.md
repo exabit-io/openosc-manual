@@ -8,10 +8,10 @@ microfarads (µF).
 film capacitor from a kit is the easiest first part.
 
 ::: {.callout .safety}
-Before you test a capacitor, do the steps in {{ ref("bench/safe", "Stay safe while you build") }}: disconnect the circuit's
-power, including the generator, and unclip its signal lead first, because switching the output off is not enough. Check with DC
-volts that the points you will touch read close to 0 V. The manufacturer's manual asks for the capacitor to be discharged. Do not
-touch the terminals of a capacitor that may still hold charge.
+Before you test a capacitor, do the steps in {{ ref("bench/safe", "Stay safe while you build") }}: unclip the generator's
+signal lead first, because switching its output off is not enough, and disconnect the circuit's power, the generator
+included. Then check with DC volts that the points you will touch read close to 0 V. The manufacturer's manual asks for the
+capacitor to be discharged. Do not touch the terminals of a capacitor that may still hold charge.
 :::
 
 ::: {.callout .jargon}
@@ -48,7 +48,7 @@ is the value the design needs, or to see whether an old electrolytic capacitor h
 
 The meter chooses the unit from the size of the value, as it does for resistance. Small values show in picofarads,
 and larger values in nanofarads, then microfarads. The top microfarad unit is the largest one the meter shows: above
-one millifarad, the reading switches to microfarads, while the range label beside {{ says("AUTO") }} keeps the millifarad range.
+one millifarad, the reading stays in microfarads, while the range label beside {{ says("AUTO") }} keeps the millifarad range.
 
 {{ shot("dmm-capacitance-pico", "A small capacitor: 38 pF, in picofarads, with the range label beside AUTO reading 9.999 nF.") }}
 

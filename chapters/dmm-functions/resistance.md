@@ -7,10 +7,10 @@ multimeter measures it with its own small signal, so the part must not be connec
 a kit.
 
 ::: {.callout .safety}
-Before you measure resistance, do the steps in {{ ref("bench/safe", "Stay safe while you build") }}: disconnect every power
-source from the part, including the generator, and unclip its signal lead first, because switching the output off is not enough.
-Check with DC volts that the points you will touch read close to 0 V, and discharge every capacitor first. It is strictly
-prohibited to apply voltage in this range.
+Before you measure resistance, do the steps in {{ ref("bench/safe", "Stay safe while you build") }}: unclip the generator's
+signal lead first, because switching its output off is not enough, and disconnect every power source from the part, the
+generator included. Then discharge every capacitor, and last check with DC volts that the points you will touch read close
+to 0 V. It is strictly prohibited to apply voltage in this range.
 :::
 
 ### When you would use it
@@ -27,7 +27,7 @@ use continuity instead: {{ ref("dmm-functions/continuity-diode", "Continuity and
 3. Press {{ key("F2") }} once, and check the three things before the probes touch the part: the top left shows the zigzag resistor
    symbol, the unit beside the number is Ω, kΩ or MΩ, and the hint at the top reads {{ says("COM+V") }}. The resistance group at the
    bottom is highlighted.
-4. Connect the black probe to one end of the part first, then touch the red probe to the other end. The order does not matter.
+4. Connect the black probe to one end of the part and touch the red probe to the other end. The order does not matter.
 5. Read the number. Its unit is at the top right. Then lift both probes off the part.
 
 {{ shot("dmm-ohms", "Resistance in kilohms: 10.602 kΩ in this picture.") }}

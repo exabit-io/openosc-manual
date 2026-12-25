@@ -25,7 +25,7 @@ overload, an invalid reading, or a gap of more than two seconds in the readings,
   connection, and reconnect the battery after the probes are in place. With the power off, also check the LED's orientation, the fuse and the contacts.
 - **{{ says("OL") }} on the screen.** The current is more than this meter can show in the jack and range it is on. Stop,
   disconnect the battery, and check the jack in {{ ref("safety/current-jacks", "The current jacks") }}.
-- **The reading is zero while current flows.** The probes are not in series with the loop: one of them is on one side of the
+- **The reading is zero while current flows.** The probes are not in series with the loop: both of them are on the same side of the
   break, or they are across a part, or across the battery. Across the battery they make a short circuit through the meter.
   Disconnect the battery at once, before you move either lead, and then check the fuse as in
   {{ ref("safety/current-jacks#fuse", "If a fuse has blown") }}. Otherwise put the meter in series, so that it is the only path across the

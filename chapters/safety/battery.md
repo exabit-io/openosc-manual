@@ -79,7 +79,7 @@ nothing is asking much of it.
    before you go. It never goes into household waste or a recycling bin.
 
 The manufacturer's manual says that such a battery should be removed at once and disposed of (page 30). If it is hot
-now, the steps above wait first. The tape, the bag, the sand and the place to take it follow the advice of the US
+now, do not take it out yet: step 2 comes first. The tape, the bag, the sand and the place to take it follow the advice of the US
 Environmental Protection Agency for damaged lithium batteries.
 :::
 

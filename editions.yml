@@ -9,6 +9,13 @@
 # `date` is empty until the edition is published: the tag v<version> publishes it (DESIGN.md, "Publishing an
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
+- version: 0.24.3-2
+  date:
+  changes:
+    - "Corrections to the multimeter chapters, found while two parts of the manual were translated. The most important is in Which jack, which function, under What can go wrong: when the hint names a jack the lead is not in, the lead is moved first, and the check with DC volts comes after it. The text had the check before the move, which a reader could take as a voltage measurement with the red lead still in a current jack."
+    - "The safety boxes of Resistance, Continuity and diode test, and Capacitance now give their steps in the order they are done: the generator's signal lead comes off first, the supplies are disconnected, a capacitor is discharged, and the check with DC volts comes last. Catching an intermittent fault disconnects every source before resistance is selected."
+    - "Corrected: Reading the current, and what can go wrong said that a reading of zero comes from one probe on one side of the break, which is the right connection; the fault is both probes on the same side. Capacitance said that above one millifarad the reading switches to microfarads; it stays in microfarads, as its picture shows."
+    - "Reworded, with no change of meaning: the first sentence of the safety box of Current; the sentence under the steps for a damaged battery that says which step waits; step 4 of How to measure in Resistance; the Try it box of Auto and manual range."
 - version: 0.24.3-1
   date: 2026-12-25
   changes:

@@ -8,8 +8,8 @@ pipe must go through a meter on the pipe.
 circuit is a loop: the battery, the resistor and the LED, joined in one line.
 
 ::: {.callout .safety}
-Measure current only with the circuit disconnected and the probes placed in series with it, and only then restore
-power. The manufacturer's manual says the measured current should not exceed the rated maximum test value of the
+To measure current, disconnect the circuit's power first, place the probes in series with the circuit, and only then
+restore power. The manufacturer's manual says the measured current should not exceed the rated maximum test value of the
 jack in use, and that it is strictly prohibited to apply voltage in this mode. The jacks and the fuse are covered
 in {{ ref("safety/current-jacks", "The current jacks") }}, and every input's limits are in
 {{ ref("safety/limits", "What the inputs can take") }}. Read both before you measure current.
