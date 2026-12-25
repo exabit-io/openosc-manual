@@ -25,9 +25,9 @@ The kit's LM358 and NE555 are 8-pin DIPs, and its DS18B20 temperature sensor has
 {% if board.inside is defined %}
 The processor has leads on all four sides, and its count and lead 1 are in {{ ref("chips/pins", "How the leads of a chip are counted") }}. Counting the processor, the board has {{ board.inside.unmarked_chips }} chips with no print at all. Besides the processor, they are:
 
-{% for u in board.inside.unmarked %}
+{% for u in board.inside.unmarked +%}
 - a part with {{ u.leads }} leads, {{ u.where }}.
-{% endfor +%}
+{% endfor %}
 
 The other parts with leads on this board, and their places, are:
 
