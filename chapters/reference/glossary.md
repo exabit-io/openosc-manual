@@ -259,6 +259,12 @@ Coulomb
 Counter
 :   A circuit, or a part of a chip, that counts edges. Counted over a known time, the edges give a frequency. {{ ref("time/counting", "Counting and dividing") }}
 
+Cp
+:   The room between two limits divided by six standard deviations. It says whether the spread of the parts is narrow enough, wherever its middle lies. {{ ref("dmm-tools/qc-statistics", "The statistics of a check, and its files") }}
+
+Cpk
+:   The distance from the mean to the nearer limit divided by three standard deviations: like Cp, but lower when the parts are off centre. {{ ref("dmm-tools/qc-statistics", "The statistics of a check, and its files") }}
+
 CRC32
 :   A checksum: a short number computed from a file, so that a copy which differs from the original shows up. Recovery uses it to see that the file is complete. {{ ref("install/firmware", "Step 2: install the firmware") }}
 
@@ -274,6 +280,9 @@ Crystal
 
 Current
 :   Charge that moves. The current through a point is the charge that passes that point each second, written I. {{ ref("electricity/current", "Charge and current") }}
+
+Current clamp
+:   A tool whose jaws close around one wire and sense the current in it without touching the metal. {{ ref("dmm-functions/clamp", "Current with a clamp") }}
 
 Current divider
 :   Two resistors in parallel share a current in inverse proportion to their resistances: the smaller resistor takes the larger share. {{ ref("analysis/dividers", "The divider for voltage and for current") }}
@@ -308,6 +317,12 @@ dBFS
 dBm
 :   A power level in decibels, compared with one milliwatt. The meter shows the level of an AC voltage across a 50 Ω reference. {{ ref("dmm-functions/ac-voltage#dbm", "The level in dBm") }}
 
+dBu
+:   A level in decibels measured against 0.775 V RMS. {{ ref("scope-measure/fft-levels", "Levels and distortion in a spectrum") }}
+
+dBV
+:   A level in decibels measured against 1 V RMS. {{ ref("scope-measure/fft-levels", "Levels and distortion in a spectrum") }}
+
 DC
 :   Short for direct current: a current that flows in one direction only. A DC voltage keeps the same polarity, like a battery's, and DC volts is the meter function that measures it. Batteries, USB power and most electronics give or use DC. {{ ref("dmm-first/battery", "Measure a battery") }}
 
@@ -337,6 +352,9 @@ Demodulator
 
 Density
 :   How often each place on the grid was reached in recent records, drawn as shading on the trace (off by default). {{ ref("scope-controls/trace", "How the trace is drawn") }}
+
+Derivative
+:   How fast a signal rises or falls: the slope of its trace, in volts per second. {{ ref("scope-measure/math-functions", "MATH: multiply, integrate and filter") }}
 
 Die
 :   The small square of silicon inside a chip's package, on which its parts are made. {{ ref("chips/inside", "What is inside a chip") }}
@@ -505,6 +523,9 @@ Full scale
 :   The voltage that the ZT-703S DAC gives at code 4095, set by you from a measurement; the volts on the screen follow from it and are estimates until then. {{ ref("generator/level-dac", "Output level") }}
 {% endif %}
 
+Fundamental
+:   The lowest frequency of a repeating signal; its harmonics are two, three and more times that frequency. {{ ref("scope-measure/fft-levels", "Levels and distortion in a spectrum") }}
+
 Fuse
 :   A part that melts and opens the path when too much current flows. {{ ref("safety/current-jacks", "The current jacks") }}
 
@@ -536,6 +557,9 @@ Ground
 Gzip
 :   The compression used for .GZ files. Most computers can unpack one with a standard tool. {{ ref("files/captures", "Saving waveforms") }}
 
+Harmonic
+:   A tone at two, three, four or more times the frequency of the fundamental. {{ ref("scope-measure/fft-levels", "Levels and distortion in a spectrum") }}
+
 Henry
 :   The unit of inductance, written H. A coil of one henry has one volt across it when the current through it changes at one ampere each second. {{ ref("parts/coil", "The coil") }}
 
@@ -545,11 +569,20 @@ HEX file
 Hexadecimal
 :   A way of writing a byte with two characters, from 00 to FF. 41 in hex stands for the letter A in the common ASCII code. {{ ref("scope-decode/what-decoding", "What a decoder does") }}
 
+High-pass filter
+:   A filter that lets fast changes through and weakens the steady level and slow drift. {{ ref("scope-measure/math-functions", "MATH: multiply, integrate and filter") }}
+
+Histogram
+:   A bar chart of how many values fall in each of a row of narrow intervals. {{ ref("dmm-tools/qc-statistics", "The statistics of a check, and its files") }}
+
 Hold time
 :   How long the data stays steady after the clock edge that reads it. {{ ref("scope-measure/eye-settings", "Eye diagram: the clock, the window and the masks") }}
 
 Hole
 :   A gap in silicon where an electron is missing. A neighbouring electron can step into it, so the hole moves the other way, as if it were a positive charge. {{ ref("semiconductors/what", "What a semiconductor is") }}
+
+Hostname
+:   The name a device goes by on a network. The Wireless Module's is `openosc` until you change it. {{ ref("settings/wireless-module", "Wireless Module") }}
 
 Hot-Join
 :   A device announcing that it has just joined the bus. {{ ref("scope-decode/i3c", "I3C") }}
@@ -588,6 +621,9 @@ Input
 
 Insulator
 :   A material that does not let current pass. It keeps the current on its way in a wire. {{ ref("parts/wire", "Wire, cable and connectors") }}
+
+Integral
+:   The running total of a signal over time: the area under its trace, in volt-seconds. MATH counts it from the left edge of the screen. {{ ref("scope-measure/math-functions", "MATH: multiply, integrate and filter") }}
 
 Interval mode (session log)
 :   A session mode in which each row covers a fixed period, such as one second, and holds the count, first, last, minimum, maximum and average of the readings in it. {{ ref("dmm-tools/logging", "Logging to a file") }}
@@ -658,6 +694,9 @@ Logarithmic sweep
 :   A sweep in which the frequency rises by the same ratio each moment, not by the same amount. {{ ref("generator/sweep-burst", "Sweeps and bursts") }}
 {% endif %}
 
+Low-pass filter
+:   A filter that lets slow changes through and weakens fast ones. {{ ref("scope-measure/math-functions", "MATH: multiply, integrate and filter") }}
+
 LQFP100
 :   A flat square chip package with 100 leads, 25 on each side. {{ ref("mods/gd32", "Another processor: the GD32H737") }}
 
@@ -673,6 +712,9 @@ MAC address
 
 mAh
 :   Milliamp-hour: the charge a current of one milliamp carries in one hour. The unit of a cell's capacity. {{ ref("parts/cell", "Cells and batteries") }}
+
+Mains hum
+:   Unwanted 50 Hz or 60 Hz from the mains, picked up by wires and probes. {{ ref("scope-measure/math-functions", "MATH: multiply, integrate and filter") }}
 
 {% if board.inside is defined %}
 Marking
@@ -705,11 +747,17 @@ Monostable
 MOSFET
 :   The common kind of field-effect transistor, with an insulating oxide layer under its gate. {{ ref("semiconductors/fet", "The field-effect transistor") }}
 
+Moving average
+:   Each point replaced by the mean of the samples around it, which smooths noise and flattens short pulses. {{ ref("scope-measure/math-functions", "MATH: multiply, integrate and filter") }}
+
 MS/s
 :   Millions of samples per second. {{ ref("scope-controls/performance", "Performance profiles") }}
 
 N-channel
 :   Said of a field-effect transistor whose channel carries current by electrons; it conducts when its gate is more positive than its source, above its threshold. {{ ref("semiconductors/fet", "The field-effect transistor") }}
+
+Notch filter
+:   A filter that takes out one narrow group of frequencies and leaves the rest. MATH has one for mains hum. {{ ref("scope-measure/math-functions", "MATH: multiply, integrate and filter") }}
 
 n-type
 :   Silicon doped to carry current by spare electrons. {{ ref("semiconductors/what", "What a semiconductor is") }}
@@ -958,6 +1006,9 @@ PWM
 Python
 :   A free programming language; the reader only runs a program already written in it. {{ ref("files/startup-picture", "A startup picture of your own") }}
 
+QC check
+:   The multimeter's pass or fail test of each part against limits you set. It counts the parts that settle and saves them in a file. {{ ref("dmm-tools/qc-check", "Sort parts with a pass/fail check") }}
+
 Quartz
 :   A mineral that is piezoelectric: it bends when a voltage is applied, and makes a voltage when it is bent. A slice of it rings at a frequency set by its size. {{ ref("parts/crystal", "The crystal") }}
 
@@ -1034,6 +1085,9 @@ Rise time
 
 RMS
 :   Root mean square. For a steady DC voltage it is the size of the voltage, without its sign. For an AC voltage it is the steady voltage that heats the same resistor just as much. {{ ref("dmm-functions/ac-voltage", "AC voltage") }}
+
+Roaming
+:   A Wi-Fi device moving by itself from one access point of a network to a stronger one. {{ ref("settings/wireless-module", "Wireless Module") }}
 
 Root directory
 :   The list at the top of the drive, from which every folder is found. {{ ref("troubleshooting/read-only", "The drive is read-only, or files are gone") }}
@@ -1115,6 +1169,9 @@ shift clock
 Short
 :   A path with almost no resistance, often one that should not be there. The continuity beep does not prove one: it means only that the resistance between the tips is below the meter's threshold. {{ ref("dmm-first/continuity", "Find a broken wire") }} {{ ref("electricity/short-open", "A short circuit and an open circuit") }}
 
+SINAD
+:   THD+N written in decibels; a larger number is a cleaner signal. {{ ref("scope-measure/fft-levels", "Levels and distortion in a spectrum") }}
+
 {% if board.inside is defined %}
 sleeved tip
 :   A probe tip with its insulating sleeve on, so that only the very end touches the point under test. {{ ref("opening/live", "Measure on the open board while it runs") }}
@@ -1171,6 +1228,9 @@ square wave
 :   A wave that stays at one level, then jumps to another, at a regular rate. {{ ref("faults/order", "Two instruments, and the order of work") }}
 {% endif %}
 
+Standard deviation
+:   A figure, written σ, for how far a set of values typically lie from their mean. The smaller it is, the closer together they are. {{ ref("dmm-tools/qc-statistics", "The statistics of a check, and its files") }}
+
 Step-down converter
 :   A switching converter whose output is lower than its input: the switch joins the supply to the coil, and a diode carries the coil's current on when the switch opens. {{ ref("power/switching", "The switching converter") }}
 
@@ -1210,6 +1270,15 @@ Symbol
 
 TCP
 :   Transmission Control Protocol: the network protocol that carries a connection between two computers, in order and without loss. The module's SCPI port is a TCP connection. {{ ref("mods/wireless", "What it costs") }}
+
+THD (total harmonic distortion)
+:   The size of a tone's harmonics, taken together, as a percentage of the tone. {{ ref("scope-measure/fft-levels", "Levels and distortion in a spectrum") }}
+
+THD+N
+:   Total harmonic distortion plus noise: everything in the band except the tone, as a percentage of the tone. {{ ref("scope-measure/fft-levels", "Levels and distortion in a spectrum") }}
+
+Theme
+:   A set of twelve colours for the instrument's screens. {{ ref("settings/display/appearance/theme", "Theme") }}
 
 Threshold voltage
 :   The gate voltage, measured from the source, at which a field-effect transistor starts to conduct. {{ ref("semiconductors/fet", "The field-effect transistor") }}
@@ -1340,6 +1409,9 @@ Waterfall
 
 Watt
 :   The unit of power, written W. One watt is one joule of energy each second. {{ ref("electricity/power", "Power in a resistor") }}
+
+Waveform clone
+:   Making a captured piece of a signal into a repeating wave for the generator. {{ ref("scope-measure/waveform-clone", "Waveform clone: replay a captured signal") }}
 
 Wi-Fi
 :   A radio standard for wireless computer networks. The module uses it to make a network of its own, or to join yours. {{ ref("mods/wireless", "What it is and what it gives") }}
