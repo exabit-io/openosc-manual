@@ -1,7 +1,10 @@
 {#! sources: src:src/application/instruments/meter_keys.cpp; src:include/openosc/settings/instrument_preferences.hpp; src:src/ui/editors/meter_properties.cpp; src:src/application/settings_actions.cpp; docs/DMM_CURRENT_LOOP.md; wiki:Settings-Menu; wiki:Multimeter; notes-0.23.27 (F2 priority) !#}
 The multimeter has four function keys under the screen, {{ key("F1") }} to {{ key("F4") }}. Each one opens a group of
 related functions, and pressing the same key again steps through that group. {{ key("F4") }} has two groups: milliamps
-while a current function shows, and millivolts otherwise. The Function keys page of the Measurement
+while a current function shows, and millivolts otherwise. Holding the key of the function on the screen for a second is something
+else: it starts or ends a {{ ref("dmm-tools/qc-check", "pass/fail check") }}. While a check runs, a first tap of any of
+the four only ends it.
+The Function keys page of the Measurement
 list changes how the keys choose a function. Its rows are below. The same page opens from
 {{ menu("Settings", "Keys & tips", "DMM function keys") }}.
 

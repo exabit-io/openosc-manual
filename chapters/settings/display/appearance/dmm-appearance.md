@@ -6,7 +6,8 @@ page you reach by pressing {{ key("MENU") }} on the meter.
 **The rows.**
 
 - {{ says("Base colors") }}: Dark (the default), Amber or Paper.
-- {{ says("Base digits") }}: IBM (the default), Mono or Segment, the shape of the digits.
+- {{ says("Base digits") }}: the shape of the digits, {{ choices("panel/meter/measurement/meter-base-digits") }}. IBM is the
+  default. Panaplex and Nixie are shown in {{ ref("dmm-tools/analog", "Analog dial") }}.
 - {{ says("Customize") }}: a page of its own. It holds the preset (Custom, the default, or Hybrid), each element of the
   screen with its colour, its font and its style, and the resets.
 - {{ says("Reading digits size") }}: Normal or Large (the default). Large uses the full width of the screen, with the unit
