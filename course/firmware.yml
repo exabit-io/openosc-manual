@@ -184,10 +184,10 @@ constants:
   # twice, the tool checks the two agree); Roll starts at roll_from_ns per division; the ZT-706S generator's least frequency.
   capture_lanes: {file: src/acquisition/capture_lanes.hpp, pattern: 'streams\[\]=\{([^}]*)\}', count: 'DMA\d_Stream\d'}
   capture_block_most: {file: include/openosc/acquisition/arena.hpp, name: MaximumSegment}
-  # Since v0.24 the ring is written as half a bank, and the bank's size differs for a board with a GD32H737. This
-  # reads the bank of the processor the instruments are sold with (after `#else`) and stops matching if the ring is
-  # no longer half of it.
-  roll_ring_points: {file: include/openosc/acquisition/arena.hpp, pattern: '#else\n    static constexpr uint32_t BankBytes = (\d+);\n#endif\n(?:.*\n){1,12}?    static constexpr uint32_t RollRingPoints = BankBytes / 2, RollWindow = BankBytes / 2;', group: 1, divide: 2}
+  # Since v0.24.4 the ring is written as half of AhbBytes. AhbBytes is the bank on the processor the instruments are
+  # sold with, and a smaller block on a board with a GD32H737. The pattern reads the stock processor's bank (after
+  # `#else`). It stops matching if AhbBytes is no longer the bank there, or if the ring is no longer half of AhbBytes.
+  roll_ring_points: {file: include/openosc/acquisition/arena.hpp, pattern: '#else\n    static constexpr uint32_t BankBytes = (\d+), AhbBytes = BankBytes, FirstAxiBank = \d+;\n#endif\n(?:.*\n){1,12}?    static constexpr uint32_t RollRingPoints = AhbBytes / 2, RollWindow = RollRingPoints;', group: 1, divide: 2}
   roll_publish_ms: {file: src/instrument/rolling.cpp, pattern: 'uint32_t\(now-rollingAt_\)<(\d+)', unit: ms}
   roll_from_ns: {file: include/openosc/acquisition/request.hpp, pattern: 'timebaseNs>=(\d+)'}
   meter_dma_block: {file: src/measurement/dmm/uart_dma.cpp, pattern: 'DMA1_Stream4->NDTR = (\d+);'}
