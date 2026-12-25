@@ -45,7 +45,7 @@ A diode that carries more current than its rating heats, and it can fail. Take t
 ### Where it sits in the instrument
 
 {% if board.inside is defined %}
-The instrument has one part printed {{ ss.marking }}, {{ ss.where }}. We read its diode test once, with the cell out and a second meter: {{ board.inside.measured.ss34_diode_test }}, with {{ board.inside.measured.ss34_diode_test_leads }}. With the leads the other way round the reading was {{ board.inside.measured.ss34_diode_test_reversed }}. In that reading it behaves as a diode. We do not know what the part is: its print is all we know.
+The instrument has one part printed {{ ss.marking }}, {{ ss.where }}. We read its diode test once, with the cell out and a second meter: {{ board.inside.measured.ss34_diode_test }}, with {{ board.inside.measured.ss34_diode_test_leads }}. With the leads the other way round the meter gave {{ board.inside.measured.ss34_diode_test_reversed }}. In that reading it behaves as a diode. We do not know what the part is: its print is all we know.
 {% else %}
 We have not examined the inside of the ZT-703S.
 {% endif +%}
