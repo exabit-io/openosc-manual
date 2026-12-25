@@ -38,12 +38,15 @@ def figures(page):
     out = []
     for match in re.finditer(r'<figure class="circuit"[^>]*>(.*?)</figure>', page, flags=re.S):
         body = match.group(1)
-        first, last = body.find("<svg"), body.rfind("</svg>")
+        # The drawing stands before the caption. A caption can hold a drawing of its own, a formula that
+        # tools/maths.py set, and that one is not part of the figure's drawing.
+        drawing = body.split("<figcaption", 1)[0]
+        first, last = drawing.find("<svg"), drawing.rfind("</svg>")
         if first < 0 or last < 0:
             continue
         caption = re.search(r"<figcaption>(.*?)</figcaption>", body, flags=re.S)
-        words = html.unescape(re.sub(r"<[^>]+>", "", caption.group(1))) if caption else ""
-        out.append((body[first:last + 6], " ".join(words.split())))
+        words = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<svg\b.*?</svg>", " ", caption.group(1), flags=re.S))) if caption else ""
+        out.append((drawing[first:last + 6], " ".join(words.split())))
     return out
 
 
