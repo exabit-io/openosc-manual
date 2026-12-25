@@ -46,8 +46,8 @@ use the timing parts of the one-shot, or its LED.
 8. Read the supply first: with both leads lifted, select DC volts, and check the three things in
    {{ ref("dmm-first/battery", "Measure a battery") }}. Put the black lead on the ground row, then the red lead on the supply row.
    Read it, lift the red lead, and put it on the output, pin 3. The black lead stays on the ground row.
-9. Set channel 1 to DC coupling, at a volts per division that holds the battery's voltage on the screen (the zero can move
-   down, as {{ ref("scope-controls/vertical", "Vertical") }} explains), and the time per division to one second, as
+9. Set channel 1 to DC coupling, and choose the volts per division so that the battery's voltage fits on the screen (the zero can move
+   down, as {{ ref("scope-controls/vertical", "Vertical") }} explains). Set the time per division to one second, as
    {{ ref("scope-controls/horizontal", "Horizontal") }} shows.
 10. Press the set button and hold it. The output goes high. Let it go: the output stays high. Read it on the meter, as
    {{ ref("dmm-functions/dc-voltage", "DC voltage") }} shows, and on channel 1, with

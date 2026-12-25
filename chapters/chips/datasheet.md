@@ -21,7 +21,7 @@ A **data sheet** is the maker's own statement of what a part is, what it will ta
 
 A row of the electrical table has up to three figures. The **typical** is what a part usually does in the sheet's test. The **minimum** and the **maximum** are the limits the maker states. The LM358's input bias current is {{ l.ib }} ({{ l.ib_condition }}). Design for the stated limit, not for the typical: a circuit that needs the typical fails on a part at the limit.
 
-Some rows have a typical only. The LM358's gain-bandwidth product is {{ l.gbw }} ({{ l.gbw_condition }}), with no limit given, so it is a guide. Both sheets' first pages say that, outside military-standard parts, the maker does not necessarily test every parameter.
+Some rows give only a typical value. The LM358's gain-bandwidth product is {{ l.gbw }} ({{ l.gbw_condition }}), with no limit given, so it is a guide. Both sheets' first pages say that, outside military-standard parts, the maker does not necessarily test every parameter.
 
 Every figure has its conditions, and a figure without them says nothing. The NE555's threshold level is {{ n.thres_5v }} for {{ n.thres_5v_condition }}, and {{ n.thres_15v }} for {{ n.thres_15v_condition }}: one pin, two supplies, two figures, each {{ n.thres_share }}, as the sheet's description says (page {{ n.thres_share_page }}).
 

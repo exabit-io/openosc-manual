@@ -6,7 +6,7 @@ Work these out first, then try the one that needs a circuit. The answers are in
 
 ### Work it out
 
-1. At what temperature does the tin-lead solder Sn63Pb37 melt, and the lead-free SAC305?
+1. At what temperature does the tin-lead solder Sn63Pb37 melt, and between what temperatures does the lead-free SAC305?
    ({{ ref("building/soldering", "Joining with solder") }})
 2. A divider of two {{ ok.top_ohms }} resistors hangs on {{ ok.volts }}. What should the voltage across each read?
    ({{ ref("building/faults", "When a circuit does not work") }})

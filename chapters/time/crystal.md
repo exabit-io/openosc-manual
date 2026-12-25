@@ -12,7 +12,7 @@ The rate of an RC clock follows its resistor and its capacitor, and each has a t
 
 A crystal holds its rate by the size of a slice of quartz, as {{ ref("parts/crystal", "The crystal") }} explains, and its sheet gives the tolerance in parts per million. One maker's sheet for a 16 MHz crystal gives {{ x.tolerance }} ({{ x.tolerance_condition }}, page {{ x.tolerance_page }}; {{ x.document }}). That is one part, not a rule for every crystal: every crystal has its own sheet.
 
-**Parts per million** is the share of a million that a frequency may be off: 1 ppm of 1 MHz is 1 Hz ({{ ref("scope-measure/counter", "The frequency counter") }} has the box). To find the difference of a measured frequency from a set one in parts per million, take the measured one less the set one, divide by the set one, and multiply by a million.
+**Parts per million** (ppm) says how far a frequency is off, as a share of the frequency itself: 1 ppm of 1 MHz is 1 Hz ({{ ref("scope-measure/counter", "The frequency counter") }} has the box). To find the difference of a measured frequency from a set one in parts per million, take the measured one less the set one, divide by the set one, and multiply by a million.
 
 {{ figure("crystal-pair", "A metal can with two leads, beside the symbol of a crystal.") }}
 

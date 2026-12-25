@@ -128,7 +128,8 @@ The wave at the base is much smaller.
 
 ### When it goes wrong
 
-Before you move a part or a wire for any of these, disconnect every source, and check for 0 V on DC volts as in
+Before you move a part or a wire for any of these, disconnect every source, the generator's
+signal lead first and then the battery, and check for 0 V on DC volts as in
 {{ ref("bench/safe", "Stay safe while you build") }}: if the oscilloscope is showing, press {{ key("MODE") }}
 for the multimeter. When you have made the change, check the circuit against the drawing, connect the battery and, last, the generator's
 signal lead. Each time you have used the meter, lift its leads and press {{ key("MODE") }} to go back to the scope.
