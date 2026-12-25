@@ -13,6 +13,8 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import time
+import urllib.error
 import urllib.request
 
 REPO = Path(__file__).resolve().parents[1]
@@ -40,6 +42,26 @@ def local_name(repository, path):
     return f"OFL-{repository.split('/')[1]}.txt" if name == "OFL.txt" else name
 
 
+def fetch(url, tries=6):
+    """One file's bytes. The host now and then answers 503 or drops the connection: wait and ask again.
+    What arrives is checked against fonts.lock.json by the caller, so a retry can bring nothing wrong in."""
+    for attempt in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if attempt == tries or (error.code < 500 and error.code != 429):
+                raise
+            why = f"HTTP {error.code}"
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            if attempt == tries:
+                raise
+            why = str(getattr(error, "reason", error))
+        wait = 5 * attempt
+        print(f"fonts: {url.rsplit('/', 1)[1]}: {why}; try {attempt + 1} of {tries} in {wait} s", file=sys.stderr)
+        time.sleep(wait)
+
+
 def ensure(update_lock=False):
     """Return the font directory with every pinned file present and verified."""
     lock = json.loads(LOCK.read_text()) if LOCK.exists() else {}
@@ -51,8 +73,7 @@ def ensure(update_lock=False):
             target = FONTS / name
             if not target.exists():
                 url = f"https://raw.githubusercontent.com/{repository}/{COMMITS[repository]}/{path}"
-                with urllib.request.urlopen(url, timeout=60) as response:
-                    data = response.read()
+                data = fetch(url)
                 partial = target.with_suffix(target.suffix + ".part")
                 partial.write_bytes(data)
                 partial.replace(target)
