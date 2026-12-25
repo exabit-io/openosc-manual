@@ -25,7 +25,9 @@
     - "Corrected: Reload settings JSON and Reload calibration JSON ask before they run. Corrected in Electronics from the beginning: Bits kept with the power off said the firmware does not give the erase block of the storage chip; it does, 4,096 bytes."
     - "Electronics from the beginning and the practice circuits: every step that names a key or a row of a menu follows the new firmware. On the ZT-703S, A transistor as a switch now asks the generator for 2.5 V, because the firmware's own full scale for it is 2.54 V."
     - "Not tried on an instrument: the five new decoders, the eye diagram, the 4-20 mA loop, the Recorder, sweeps and bursts, the startup picture, the steps for a read-only drive and the change of processor. They are written from the firmware's source, the project's documentation and the pictures the firmware's own screen test draws, and each section says so."
-    - "The glossary has 57 more terms."
+    - "The glossary has 57 more terms, and is in alphabetical order throughout."
+    - "Corrected after an outside review of this edition before it was published, each point checked first. Among them: a cell that is hot now is left alone first and not taken out at once, which Troubleshooting had said otherwise; the generator's signal lead comes off first in every practice circuit; the two current readings of one loop have their leads the same way round; the back is opened before the cell can come out; a resistor below its nominal value, not above it, gives more current; the copy of the drive is made before the instrument is opened for a new storage chip; the processor change gives its prerequisites before the step that needs them."
+    - "Also corrected: section names that were printed as internal names in four places of Electronics from the beginning; one formula in a caption that was printed as typed; a full stop printed after a screen message that ends in its own mark."
 - version: 0.23.20-8
   date: 2026-12-10
   changes:
