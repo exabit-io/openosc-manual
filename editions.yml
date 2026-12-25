@@ -10,7 +10,7 @@
 # edition"), and the entry is then never changed again. `changes` is written for a reader: what is new or
 # corrected since the edition before, most important first. It becomes the text of the release on GitHub.
 - version: 0.24.4-1
-  date:
+  date: 2026-12-25
   changes:
     - "This edition describes OpenOSC v0.24.4, which its author published on 25 December 2026, four days after v0.24.3."
     - "New in the multimeter: Sort parts with a pass/fail check, the firmware's QC check, with its limits taken from a reference part, when a part counts and what a check does not see; The statistics of a check, and its files, with what Cp and Cpk say; Current with a clamp, for a clamp with a voltage output. Nixie and Panaplex digits are described in The analog dial."
