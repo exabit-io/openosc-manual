@@ -756,9 +756,6 @@ MS/s
 N-channel
 :   Said of a field-effect transistor whose channel carries current by electrons; it conducts when its gate is more positive than its source, above its threshold. {{ ref("semiconductors/fet", "The field-effect transistor") }}
 
-Notch filter
-:   A filter that takes out one narrow group of frequencies and leaves the rest. MATH has one for mains hum. {{ ref("scope-measure/math-functions", "MATH: multiply, integrate and filter") }}
-
 n-type
 :   Silicon doped to carry current by spare electrons. {{ ref("semiconductors/what", "What a semiconductor is") }}
 
@@ -798,6 +795,9 @@ Normally open
 
 Notch
 :   A cut in one end of a chip's package, which marks the end where lead 1 is. {{ ref("chips/pins", "How the leads of a chip are counted") }}
+
+Notch filter
+:   A filter that takes out one narrow group of frequencies and leaves the rest. MATH has one for mains hum. {{ ref("scope-measure/math-functions", "MATH: multiply, integrate and filter") }}
 
 NPN
 :   A bipolar transistor that turns on when its base is more positive than its emitter. The mirror kind is PNP. {{ ref("semiconductors/bipolar", "The bipolar transistor") }}

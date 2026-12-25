@@ -5,69 +5,85 @@
 from: v0.24.3
 to: v0.24.4
 releases:
-  v0.24.4: ''
+  v0.24.4: dmm-tools/qc-check, dmm-tools/qc-statistics, dmm-functions/clamp, scope-measure/math-functions, scope-measure/fft-levels,
+    scope-measure/waveform-clone and settings/display/appearance/theme are new; the Recorder chapter follows the new keys
+    and the freeze; Nixie and Panaplex are in dmm-tools/analog; hostname and roaming are in settings/wireless-module, the
+    module's update in mods/wireless-load; the repair of a drive locked by a power loss is in troubleshooting/read-only;
+    of the fixes, the waiting trace is in scope-trigger/modes and edge, the pretrigger marker in scope-trigger/pretrigger,
+    CRSF in scope-decode/others, Auto Setup in scope-first/auto-setup; the two repairs of the meter's input and of its start
+    change nothing the manual says
 rows:
-  settings/display/appearance/theme: ''
-  settings/keys-and-tips/scope-shortcuts/f1-hold: ''
-  settings/keys-and-tips/scope-shortcuts/f2-hold: ''
-  settings/keys-and-tips/scope-shortcuts/f3-hold: ''
-  settings/keys-and-tips/scope-shortcuts/f4-hold: ''
-  panel/meter/measurement/meter-base-digits: ''
-  panel/meter/measurement/meter-current-clamp: ''
-  panel/meter/appearance/count: ''
+  settings/display/appearance/theme: 'Theme is an action now: settings/display/appearance/theme is new; restore-settings
+    no longer calls Theme a page'
+  settings/keys-and-tips/scope-shortcuts/f1-hold: 'f1-hold: eleven choices; it says what Recorder does'
+  settings/keys-and-tips/scope-shortcuts/f2-hold: 'f2-hold: Recorder in its list; zoom-pan speaks of the default, unchanged'
+  settings/keys-and-tips/scope-shortcuts/f3-hold: 'f3-hold: Recorder in its list'
+  settings/keys-and-tips/scope-shortcuts/f4-hold: 'f4-hold: Recorder in its list; cursors speaks of the default, unchanged'
+  panel/meter/measurement/meter-base-digits: dmm-appearance prints the choices from the helper; analog shows the two new
+    faces
+  panel/meter/measurement/meter-current-clamp: 'dmm-functions/clamp: the row, its choices from the helper'
+  panel/meter/appearance/count: Preset offers what it did (the faces are a Font and Base digits choice); analog prints the
+    preset list from the helper
   panel/meter/qc/qc-limits: ''
   panel/meter/qc/qc-nominal: ''
   panel/meter/qc/qc-tolerance: ''
   panel/meter/qc/qc-beep: ''
   panel/meter/qc/analyze-display: ''
   panel/meter/qc/qc-cpk-on-screen: ''
-  panel/meter/qc/qc-results: ''
+  panel/meter/qc/qc-results: the counts row; qc-check tells the counts, on the meter screen
   panel/meter/qc/qc-statistics: ''
   panel/meter/qc/qc-reset: ''
   panel/meter/qc/qc-files: ''
   panel/meter/qc/qc-low: ''
   panel/meter/qc/qc-high: ''
-  panel/scope/analyze/analyze-waveform-clone: ''
-  panel/scope/display/count: ''
-  panel/scope/display/controls-fft-scale: ''
-  panel/scope/display/controls-fft-thd: ''
-  panel/scope/waveform-clone/count: ''
-  panel/scope/waveform-clone/clone-source: ''
-  panel/scope/waveform-clone/clone-part: ''
-  panel/scope/waveform-clone/clone-level: ''
-  panel/scope/waveform-clone/clone-invert: ''
-  panel/scope/waveform-clone/clone-send: ''
-  panel/scope/waveform-clone/clone-save: ''
-  panel/scope/waveform-clone/clone-refresh: ''
+  panel/scope/analyze/analyze-waveform-clone: scope-measure/waveform-clone is new and opens at Analyze > Waveform clone
+  panel/scope/display/count: MATH's new choices are in scope-measure/math-functions; math-fft links to it
+  panel/scope/display/controls-fft-scale: dBV and dBu are in scope-measure/fft-levels; math-fft's table lists them
+  panel/scope/display/controls-fft-thd: THD's four choices are in scope-measure/fft-levels and math-fft's table; 'Read the
+    distortion' moved to fft-levels
+  panel/scope/waveform-clone/count: scope-measure/waveform-clone describes the panel and its rows
+  panel/scope/waveform-clone/clone-source: scope-measure/waveform-clone describes the panel and its rows
+  panel/scope/waveform-clone/clone-part: scope-measure/waveform-clone describes the panel and its rows
+  panel/scope/waveform-clone/clone-level: scope-measure/waveform-clone describes the panel and its rows
+  panel/scope/waveform-clone/clone-invert: scope-measure/waveform-clone describes the panel and its rows
+  panel/scope/waveform-clone/clone-send: scope-measure/waveform-clone describes the panel and its rows
+  panel/scope/waveform-clone/clone-save: scope-measure/waveform-clone describes the panel and its rows
+  panel/scope/waveform-clone/clone-refresh: scope-measure/waveform-clone describes the panel and its rows
   panel/meter/measurement/qc-title: ''
-  panel/meter/appearance/font: ''
-  panel/scope/waveform-clone/no-record-capture-a-signal-first: ''
-  panel/scope/display/math: ''
-  panel/scope/display/controls-math-input: ''
-  panel/scope/display/controls-math-cutoff: ''
-  panel/scope/colors/save-colors-as-new-theme: ''
-  panel/scope/decoder/rx-line: ''
-  panel/scope/decoder/decoder-baud: ''
-  panel/scope/decoder/decoder-detect-baud: ''
-  panel/scope/decoder/rx-thr-ch1: ''
-  settings/display/appearance/theme/reload-theme-json: ''
-  settings/display/appearance/theme/use-built-in-theme: ''
-  panel/scope/display/eye-settings: ''
-  panel/scope/decoder/line: ''
-  panel/scope/decoder/thr-ch1: ''
+  panel/meter/appearance/font: analog prints Font's choices from the helper and describes Panaplex and Nixie
+  panel/scope/waveform-clone/no-record-capture-a-signal-first: scope-measure/waveform-clone describes the panel and its
+    rows
+  panel/scope/display/math: MATH's new choices and rows are in scope-measure/math-functions
+  panel/scope/display/controls-math-input: scope-measure/math-functions, Choose an operation
+  panel/scope/display/controls-math-cutoff: scope-measure/math-functions, Choose an operation and The limits of each
+  panel/scope/colors/save-colors-as-new-theme: scope-colors names the row with its picture; settings/display/appearance/theme
+    gives the steps
+  panel/scope/decoder/rx-line: scope-decode/others names RX line for MAVLink, SBUS and CRSF
+  panel/scope/decoder/decoder-baud: scope-decode/others, CRSF has its own Baud row; what-decoding says usually 420 kBd
+  panel/scope/decoder/decoder-detect-baud: scope-decode/uart offers Detect baud for CRSF too; others says so
+  panel/scope/decoder/rx-thr-ch1: scope-decode/others names RX thr CH1 for MAVLink, SBUS and CRSF
+  settings/display/appearance/theme/reload-theme-json: 'now the last row of the theme list: told in settings/display/appearance/theme,
+    Reload theme JSON; the old section is deleted'
+  settings/display/appearance/theme/use-built-in-theme: 'now the first row of the theme list, Built-in: told in settings/display/appearance/theme;
+    the old section is deleted'
+  panel/scope/display/eye-settings: 'row removed: no section named the Display row; eye and eye-settings open it from Analyze;
+    nothing needed'
+  panel/scope/decoder/line: 'row removed: it is now RX line; the open note in scope-decode/others about the bare word is
+    deleted'
+  panel/scope/decoder/thr-ch1: 'row removed: it is now RX thr CH1; same note deleted'
 texts:
   recorder_hold_to_record: ''
-  face_panaplex: ''
-  face_nixie: ''
+  face_panaplex: 'analog: Panaplex'
+  face_nixie: 'analog: Nixie, with its plus and tilde'
   analyze_waveform_clone: ''
-  clone_source: ''
-  clone_part: ''
+  clone_source: quoted in scope-measure/waveform-clone (short word)
+  clone_part: quoted in scope-measure/waveform-clone (short word)
   clone_one_period: ''
   clone_screen: ''
   clone_cursors: ''
-  clone_level: ''
-  clone_invert: ''
-  clone_result: ''
+  clone_level: quoted in scope-measure/waveform-clone (short word)
+  clone_invert: quoted in scope-measure/waveform-clone (short word)
+  clone_result: scope-measure/waveform-clone tells the first row in words (points, how often it repeats, rate)
   clone_send: ''
   clone_save: ''
   clone_no_record: ''
@@ -75,7 +91,7 @@ texts:
   clone_flat: ''
   clone_too_fast: ''
   clone_too_slow: ''
-  clone_channel_off: ''
+  clone_channel_off: quoted in scope-measure/waveform-clone as CH1 is off / CH2 is off
   clone_time_view: ''
   clone_roll: ''
   clone_need_cursors: ''
@@ -85,275 +101,326 @@ texts:
   clone_save_failed: ''
   clone_refresh: ''
   qc_title: ''
-  qc_limits: ''
+  qc_limits: 'qc-check: Method, step 5'
   qc_mode_tolerance: ''
   qc_mode_limits: ''
-  qc_nominal: ''
-  qc_tolerance: ''
-  qc_low: ''
-  qc_high: ''
-  qc_beep: ''
-  qc_results: ''
-  qc_pass: ''
-  qc_fail: ''
-  qc_notice: ''
+  qc_nominal: 'qc-check: Nominal, steps 6 and 7'
+  qc_tolerance: 'qc-check: Tolerance, step 8 and its choices'
+  qc_low: 'qc-check: Min'
+  qc_high: 'qc-check: Max'
+  qc_beep: 'qc-check: the Beep row, for each model'
+  qc_results: the label of the counts row in the list; qc-check tells the counts themselves
+  qc_pass: 'qc-check: PASS'
+  qc_fail: 'qc-check: FAIL'
+  qc_notice: the hint on Nominal, Min and Max; qc-check steps 6 and 7 say the same, step by step
   qc_no_limits: ''
-  qc_other_function: ''
+  qc_other_function: 'qc-check, messages: quoted with Resistance as the function'
   qc_reset: ''
   qc_files: ''
-  qc_files_title: ''
+  qc_files_title: qc-statistics, The log files
   qc_notice_capture: ''
-  msg_qc_on: ''
+  msg_qc_on: qc-check step 4, quoted with Resistance as the function
   msg_qc_off: ''
-  msg_qc_off_saved: ''
+  msg_qc_off_saved: qc-check step 12, quoted without the file name
   msg_qc_not_here: ''
   msg_qc_other_key: ''
   msg_qc_reset: ''
-  msg_qc_value_saved: ''
+  msg_qc_value_saved: qc-check step 7, quoted without the value
   msg_no_qc_files: ''
   msg_qc_files_cleared: ''
   msg_qc_needs_reading: ''
-  msg_qc_saved: ''
+  msg_qc_saved: 'qc-statistics, The log files: Saved and the name'
   msg_qc_save_failed: ''
   meter_current_clamp: ''
-  controls_dbv: ''
-  controls_dbu: ''
-  controls_math_input: ''
-  controls_math_cutoff: ''
-  controls_math_points: ''
-  controls_math_integral: ''
+  controls_dbv: scope-measure/fft-levels and math-fft (short word)
+  controls_dbu: scope-measure/fft-levels and math-fft (short word)
+  controls_math_input: scope-measure/math-functions (short word)
+  controls_math_cutoff: scope-measure/math-functions (short word)
+  controls_math_points: scope-measure/math-functions (short word)
+  controls_math_integral: scope-measure/math-functions (short word)
   controls_math_derivative: ''
-  controls_math_low_pass: ''
-  controls_math_high_pass: ''
+  controls_math_low_pass: scope-measure/math-functions (short word)
+  controls_math_high_pass: scope-measure/math-functions (short word)
   controls_math_notch50: ''
   controls_math_notch60: ''
-  controls_math_average: ''
+  controls_math_average: scope-measure/math-functions (short word)
   plot_math_cutoff: ''
   plot_math_period: ''
-  qc_parts: ''
-  qc_mean: ''
+  qc_parts: 'qc-statistics: Parts'
+  qc_mean: 'qc-statistics: Mean'
   qc_no_parts: ''
-  qc_all_parts: ''
-  qc_last_parts: ''
-  qc_few_parts: ''
+  qc_all_parts: 'qc-statistics: All parts'
+  qc_last_parts: 'qc-statistics: the foot of the page says which parts; the picture shows Last 50 parts'
+  qc_few_parts: qc-statistics, quoted
   qc_cpk_on_screen: ''
-  qc_sigma: ''
+  qc_sigma: 'qc-statistics: σ'
   qc_verdict_good: ''
   qc_verdict_near_upper: ''
-  qc_verdict_near_lower: ''
+  qc_verdict_near_lower: 'qc-statistics, table of lines: the upper wording with "(or lower)"'
   qc_verdict_fail_upper: ''
-  qc_verdict_fail_lower: ''
+  qc_verdict_fail_lower: 'qc-statistics, table of lines: the upper wording with "(or lower)"'
   qc_verdict_tight: ''
   qc_verdict_tight_off: ''
   qc_verdict_wide: ''
   qc_verdict_none: ''
-  qc_readings: ''
+  qc_readings: 'qc-statistics: Readings'
   qc_no_readings: ''
-  qc_all_readings: ''
-  qc_last_readings: ''
-  qc_few_readings: ''
-  qc_verdict_fail_upper_readings: ''
-  qc_verdict_fail_lower_readings: ''
-  qc_verdict_tight_off_readings: ''
-  qc_verdict_wide_readings: ''
-  theme_built_in_row: ''
-  theme_active: ''
+  qc_all_readings: 'qc-statistics: the readings form of All parts; Readings for Parts is said once'
+  qc_last_readings: as qc_all_readings
+  qc_few_readings: as qc_all_readings
+  qc_verdict_fail_upper_readings: 'qc-statistics: "parts will fail" reads "readings out of limits", said above the table'
+  qc_verdict_fail_lower_readings: as qc_verdict_fail_upper_readings
+  qc_verdict_tight_off_readings: as qc_verdict_fail_upper_readings
+  qc_verdict_wide_readings: as qc_verdict_fail_upper_readings
+  theme_built_in_row: settings/display/appearance/theme quotes Built-in (too short for the tool to match)
+  theme_active: settings/display/appearance/theme quotes Active
   msg_not_a_theme: ''
   theme_save_colors: ''
-  msg_theme_saved_as: ''
+  msg_theme_saved_as: 'settings/display/appearance/theme gives it with an example number, Saved as My theme 1, in italics:
+    says() cannot hold the {name}'
   msg_cannot_save_theme: ''
-  theme_keep: ''
+  theme_keep: settings/display/appearance/theme quotes Keep
   msg_theme_applied: ''
   themes_loading: ''
   theme_delete_title: ''
   msg_theme_deleted: ''
   msg_cannot_delete_theme: ''
-  msg_themes_truncated: ''
+  msg_themes_truncated: 'settings/display/appearance/theme gives it with example numbers, Showing 100 of 120 themes, in
+    italics: says() cannot hold the numbers'
   'recovery: FILES CUT TO RECORDED SIZE:': ''
 pictures:
-  dmm-measurement-1: ''
-  recorder-delete-all: ''
-  recorder-files: ''
-  recorder-held: ''
-  recorder-ready: ''
-  recorder-recording: ''
-  recorder-source-held: ''
-  scope-waterfall: ''
+  dmm-measurement-1: 'now page 1 of 4: alt text in shots.yml corrected; the caption in function-keys holds'
+  recorder-delete-all: 'saved: looked at; caption and alt text still true'
+  recorder-files: 'saved: looked at; caption and alt text still true'
+  recorder-held: 'review: looked at; caption still true, alt text adds x1 and Cursor'
+  recorder-ready: 'record: alt text rewritten (Run F3 1 s, MENU CSV, Cursor HOLD, battery in the top line)'
+  recorder-recording: 'record: caption and alt text now say Stop F3'
+  recorder-source-held: 'record: alt text now says Run F3 1 s and the greyed keys'
+  scope-waterfall: the box above the grid now gives the peak level; shots.yml's alt and scope-measure/waterfall say so
 screens:
-  display-math-average-1: ''
-  display-math-lowpass-1: ''
+  display-math-average-1: shown in scope-measure/math-functions
+  display-math-lowpass-1: looked at for the MATH page's rows; the Average page is the one shown
   dmm-current-clamp: ''
-  dmm-current-clamp-ac: ''
-  dmm-current-clamp-analog: ''
-  dmm-current-clamp-row: ''
-  dmm-nixie-ac: ''
-  dmm-nixie-ac-full: ''
-  dmm-nixie-minus: ''
-  dmm-nixie-minus-full: ''
-  dmm-nixie-ohm: ''
-  dmm-nixie-ohm-full: ''
+  dmm-current-clamp-ac: 'not shown: dmm-functions/clamp shows the DC screen'
+  dmm-current-clamp-analog: 'not shown: clamp says in words that the dial is in amperes'
+  dmm-current-clamp-row: 'not shown: clamp gives the menu steps; its line under the title is a resistance reading'
+  dmm-nixie-ac: 'not shown: analog says the tilde in words'
+  dmm-nixie-ac-full: 'not shown: as dmm-nixie-ac'
+  dmm-nixie-minus: 'not shown: a minus sign as on the other faces'
+  dmm-nixie-minus-full: 'not shown: as dmm-nixie-minus'
+  dmm-nixie-ohm: 'not shown: no mark, as analog says by naming where the marks light'
+  dmm-nixie-ohm-full: 'not shown: as dmm-nixie-ohm'
   dmm-nixie-plus: ''
-  dmm-nixie-plus-full: ''
-  dmm-panaplex-ac: ''
-  dmm-panaplex-ac-full: ''
-  dmm-panaplex-minus: ''
-  dmm-panaplex-minus-full: ''
-  dmm-panaplex-ohm: ''
-  dmm-panaplex-ohm-full: ''
-  dmm-panaplex-plus: ''
-  dmm-panaplex-plus-full: ''
-  dmm-qc-analog-fail: ''
-  dmm-qc-analog-hold: ''
-  dmm-qc-analog-pass: ''
-  dmm-qc-capture: ''
-  dmm-qc-cpk: ''
-  dmm-qc-direction: ''
-  dmm-qc-fail: ''
-  dmm-qc-files: ''
-  dmm-qc-hint: ''
-  dmm-qc-log: ''
-  dmm-qc-menu: ''
-  dmm-qc-menu-limits: ''
-  dmm-qc-menu-off: ''
-  dmm-qc-nobar: ''
-  dmm-qc-nobar-nostats: ''
-  dmm-qc-nolimits: ''
-  dmm-qc-nostats: ''
+  dmm-nixie-plus-full: 'not shown: analog shows dmm-nixie-plus'
+  dmm-panaplex-ac: 'not shown: analog describes the face in words'
+  dmm-panaplex-ac-full: 'not shown: as dmm-panaplex-ac'
+  dmm-panaplex-minus: 'not shown: as dmm-panaplex-ac'
+  dmm-panaplex-minus-full: 'not shown: as dmm-panaplex-ac'
+  dmm-panaplex-ohm: 'not shown: as dmm-panaplex-ac'
+  dmm-panaplex-ohm-full: 'not shown: as dmm-panaplex-ac'
+  dmm-panaplex-plus: 'not shown: as dmm-panaplex-ac'
+  dmm-panaplex-plus-full: 'not shown: as dmm-panaplex-ac'
+  dmm-qc-analog-fail: 'not shown: qc-check says the dial and chart show the colour and a tag only'
+  dmm-qc-analog-hold: 'not shown: as dmm-qc-analog-fail'
+  dmm-qc-analog-pass: 'not shown: as dmm-qc-analog-fail'
+  dmm-qc-capture: 'not shown: carries test HOLD badge; qc-check steps 6 and 7 tell it'
+  dmm-qc-cpk: 'not shown: qc-check and qc-statistics say Cpk stands beside the counts'
+  dmm-qc-direction: 'not shown: qc-check names Low, OK and High'
+  dmm-qc-fail: 'not shown: qc-check shows the passing screen'
+  dmm-qc-files: 'not shown: carries test badges; qc-statistics tells the list'
+  dmm-qc-hint: 'not shown: the hint is told as steps in qc-check'
+  dmm-qc-log: 'not shown: carries test badges; qc-statistics tells the viewer'
+  dmm-qc-menu: 'not shown: qc-check shows qc-menu-statistics-1, the same list with a live badge'
+  dmm-qc-menu-limits: 'not shown: qc-check tells Min and Max in words'
+  dmm-qc-menu-off: 'not shown: as dmm-qc-menu'
+  dmm-qc-nobar: 'not shown: the band is the same without the bar graph'
+  dmm-qc-nobar-nostats: 'not shown: as dmm-qc-nobar'
+  dmm-qc-nolimits: 'not shown: qc-check quotes No limits set'
+  dmm-qc-nostats: 'not shown: as dmm-qc-nobar'
   dmm-qc-pass: ''
-  dmm-qc-trend: ''
-  qc-menu-off-1: ''
-  qc-menu-off-2: ''
+  dmm-qc-trend: 'not shown: as dmm-qc-analog-fail'
+  qc-menu-off-1: 'not shown: the list with the check off has the same rows without Results and Statistics'
+  qc-menu-off-2: 'not shown: as qc-menu-off-1'
   qc-menu-statistics-1: ''
-  qc-menu-statistics-2: ''
+  qc-menu-statistics-2: 'not shown: the rows below More, which qc-check and qc-statistics name'
   qc-statistics: ''
-  qc-statistics-few: ''
-  qc-statistics-none: ''
-  qc-statistics-readings: ''
-  recorder-frozen-charging: ''
-  recorder-frozen-low-battery: ''
-  recorder-frozen-warning: ''
-  scope-colors-1: ''
-  scope-colors-2: ''
-  scope-fft-dbu: ''
-  scope-fft-dbv: ''
-  scope-fft-sinad: ''
-  scope-fft-thdn: ''
-  scope-math-cutoff: ''
-  scope-math-derivative: ''
-  scope-math-integral: ''
-  scope-math-lowpass: ''
-  scope-math-multiply: ''
-  scope-math-notch-gen: ''
-  scope-math-notch-short: ''
-  themes-1: ''
-  themes-2: ''
-  themes-loading: ''
-  waveform-clone-1: ''
-  waveform-clone-2: ''
-  waveform-clone-no-period-1: ''
-  waveform-clone-no-period-2: ''
+  qc-statistics-few: 'not shown: qc-statistics quotes the under-30 sentence'
+  qc-statistics-none: 'not shown: qc-statistics quotes No parts checked yet'
+  qc-statistics-readings: 'not shown: qc-statistics says readings for parts in words'
+  recorder-frozen-charging: 'not shown: recorder/record says the plus and the second HOLD badge in words'
+  recorder-frozen-low-battery: shown in recorder/record, Freeze the graph to read it
+  recorder-frozen-warning: 'not shown: the warning triangle and 100 % change nothing the section says'
+  scope-colors-1: 'not shown: the rows scope-colors already names'
+  scope-colors-2: shown in settings/display/appearance/scope-colors
+  scope-fft-dbu: looked at; dBu is told in words in fft-levels
+  scope-fft-dbv: shown in scope-measure/fft-levels
+  scope-fft-sinad: looked at; fft-levels works the same reading out in words
+  scope-fft-thdn: shown in scope-measure/fft-levels
+  scope-math-cutoff: looked at; its message is quoted in scope-measure/math-functions
+  scope-math-derivative: looked at (the time/div moves to the F2 card, said in math-functions); not shown
+  scope-math-integral: looked at; told in words in scope-measure/math-functions
+  scope-math-lowpass: shown in scope-measure/math-functions
+  scope-math-multiply: looked at; told in words in scope-measure/math-functions
+  scope-math-notch-gen: looked at; its message is quoted in scope-measure/math-functions
+  scope-math-notch-short: looked at; its message is quoted in scope-measure/math-functions
+  themes-1: shown in settings/display/appearance/theme
+  themes-2: shown in settings/display/appearance/theme
+  themes-loading: 'not shown: settings/display/appearance/theme quotes Loading themes and its count'
+  waveform-clone-1: shown in scope-measure/waveform-clone
+  waveform-clone-2: looked at for the rows Level, Invert, Send; not shown
+  waveform-clone-no-period-1: shown in scope-measure/waveform-clone
+  waveform-clone-no-period-2: looked at; not shown
 sources:
-  README.md: ''
-  docs/AWG.md: ''
-  docs/DMM_SESSION_LOGGING.md: ''
-  docs/EYE_DIAGRAM.md: ''
-  docs/RECORDER.md: ''
-  docs/SCOPE_WATERFALL.md: ''
-  docs/SCPI_DESKTOP.md: ''
-  docs/TRANSLATING.md: ''
-  include/openosc/acquisition/arena.hpp: ''
-  include/openosc/acquisition/record_depths.hpp: ''
-  include/openosc/acquisition/spectrum_thd.hpp: ''
-  include/openosc/companion/uart.hpp: ''
-  include/openosc/decode/protocols/crsf.hpp: ''
-  include/openosc/decode/settings.hpp: ''
-  include/openosc/generator/module_output.hpp: ''
-  include/openosc/instrument/data_access.hpp: ''
-  include/openosc/measurement/dmm/function.hpp: ''
-  include/openosc/measurement/dmm/session.hpp: ''
-  include/openosc/power/battery.hpp: ''
-  include/openosc/scpi/backend.hpp: ''
-  include/openosc/settings/instrument_preferences.hpp: ''
-  include/openosc/settings/scope_keys.hpp: ''
-  include/openosc/storage/block_journal.hpp: ''
-  include/openosc/ui/editors/scope_actions.hpp: ''
-  include/openosc/ui/format/meter.hpp: ''
-  include/openosc/ui/scope/options.hpp: ''
-  locales/languages.json: ''
-  platformio.ini: ''
-  scripts/i18n.py: ''
-  src/acquisition/auto_setup.cpp: ''
-  src/acquisition/auto_setup_vertical.cpp: ''
-  src/acquisition/capture.cpp: ''
-  src/acquisition/rolling_capture.cpp: ''
-  src/acquisition/spectrum.cpp: ''
-  src/acquisition/spectrum_thd.cpp: ''
-  src/acquisition/trigger_gate.cpp: ''
-  src/application/bode.cpp: ''
-  src/application/companion/uart.cpp: ''
-  src/application/confirmation.cpp: ''
-  src/application/controller.cpp: ''
-  src/application/data_actions.cpp: ''
-  src/application/data_display.cpp: ''
-  src/application/images.cpp: ''
-  src/application/instruments/analyze_keys.cpp: ''
-  src/application/instruments/decoder_keys.cpp: ''
-  src/application/instruments/layout_keys.cpp: ''
-  src/application/instruments/meter_keys.cpp: ''
-  src/application/instruments/recorder.cpp: ''
-  src/application/instruments/scope_adjustments.cpp: ''
-  src/application/instruments/scope_keys.cpp: ''
-  src/application/instruments/service.cpp: ''
-  src/application/main.cpp: ''
-  src/application/memory_layout.cpp: ''
-  src/application/remote/menus.cpp: ''
-  src/application/screenshot.cpp: ''
-  src/application/settings/actions.cpp: ''
-  src/application/storage_check.cpp: ''
-  src/data/fat_file.cpp: ''
-  src/data/recorders.cpp: ''
-  src/decode/job.cpp: ''
-  src/decode/machine.cpp: ''
-  src/decode/table_text.cpp: ''
-  src/esp32/README.md: ''
-  src/esp32/main/main.cpp: ''
-  src/esp32/main/network.cpp: ''
-  src/esp32/main/network_identity.cpp: ''
-  src/esp32/main/portal_page.hpp: ''
-  src/i18n/catalog.cpp: ''
-  src/instrument/data_access.cpp: ''
-  src/instrument/poll.cpp: ''
-  src/instrument/scope_capture.cpp: ''
-  src/measurement/dmm/function.cpp: ''
-  src/measurement/dmm/ranges.cpp: ''
-  src/measurement/dmm/session.cpp: ''
-  src/recovery/fat_screens.cpp: ''
-  src/scpi/decode_settings.cpp: ''
-  src/scpi/meter.cpp: ''
-  src/scpi/waveform.cpp: ''
-  src/storage/block_journal.cpp: ''
-  src/storage/fat/repair.cpp: ''
-  src/storage/volume_guard.cpp: ''
-  src/ui/application_view.cpp: ''
-  src/ui/components/battery_indicator.cpp: ''
-  src/ui/components/meter_summary.cpp: ''
-  src/ui/components/scope_footer.cpp: ''
-  src/ui/editors/decoder_properties.cpp: ''
-  src/ui/editors/meter_properties.cpp: ''
-  src/ui/lvgl_display.cpp: ''
-  src/ui/property_panel.cpp: ''
-  src/ui/scope/control_groups.cpp: ''
-  src/ui/scope/control_properties.cpp: ''
-  src/ui/scope/controls.cpp: ''
-  src/ui/scope/markers.cpp: ''
-  src/ui/scope/spectrum_drawing.cpp: ''
-  src/ui/scope/traces.cpp: ''
-  src/ui/scope/viewport.cpp: ''
-  src/ui/screens/meter_screen.cpp: ''
-  src/ui/screens/scope_screen.cpp: ''
-  src/ui/screens/scope_status.cpp: ''
-  src/ui/settings/catalog.cpp: ''
-  src/ui/settings/key_guide.cpp: ''
+  README.md: 'read the diff: the GD32 line is gone and the new features are listed; nothing in my sections changes'
+  docs/AWG.md: 'cloning is a third way to load a table: generator/awg links waveform-clone and says what a restart keeps'
+  docs/DMM_SESSION_LOGGING.md: 'new: a clamp session records amperes (told in dmm-functions/clamp) and a .TMP is also synced
+    at the start and on each new cluster; logging and saved-logs print no sync interval, so their sentences hold'
+  docs/EYE_DIAGRAM.md: Display > Eye diagram is gone; eye and eye-settings already open it from Analyze; nothing needed
+  docs/RECORDER.md: recorder/record, review and saved rewritten to the new keys, freeze, battery, shortcut and sync; tour/keys
+    and reference/key-sheet follow
+  docs/SCOPE_WATERFALL.md: 'scope-measure/waterfall: peak level, dB scales keep the rows, a record-length change clears
+    them'
+  docs/SCPI_DESKTOP.md: computer/remote-scope tells MATH, FFT scale and THD over DISP:CONT and WAV:SPEC:DIST?; computer/remote-meter-generator
+    tells the current clamp; DEC:CRSF:BAUD and the new queries come into the tables from the source (openosc.scpi.json recorded
+    again at the pin); the other sections that cite it rest on lines that did not change
+  docs/TRANSLATING.md: a developer build is English only now; settings/language speaks of the release files, which are unchanged
+  include/openosc/acquisition/arena.hpp: memory banks of the GD32H737; no section of mine states them
+  include/openosc/acquisition/record_depths.hpp: 'reference/specifications: the GD32H737 record is up to 256K, not 128K'
+  include/openosc/acquisition/spectrum_thd.hpp: 'THD+N and SINAD: scope-measure/fft-levels'
+  include/openosc/companion/uart.hpp: 'mods/wireless-pins: new header comment only; two timers and a DMA unit still hold'
+  include/openosc/decode/protocols/crsf.hpp: 'scope-decode/others: CRSF rates and the handset link'
+  include/openosc/decode/settings.hpp: 'scope-decode/others: CRSF''s own baud rate'
+  include/openosc/generator/module_output.hpp: 'only lets the ZT706S mark a saved table: scope-measure/waveform-clone, Keep
+    it as a file'
+  include/openosc/instrument/data_access.hpp: 'generator-reference read: the four conditions for the square are unchanged'
+  include/openosc/measurement/dmm/function.hpp: 'reported() for a clamp and starting(): the clamp is in dmm-functions/clamp;
+    resistor and ac-voltage unchanged'
+  include/openosc/measurement/dmm/session.hpp: 'clamp conversion and what the logs record: told in dmm-functions/clamp;
+    hold, saved-logs and statistics rest on lines that did not change'
+  include/openosc/power/battery.hpp: an out-of-range correction is now refused instead of set to zero; the Settings rows
+    cannot set one, so nothing changes for a reader
+  include/openosc/scpi/backend.hpp: 'tools/scpi.py: comment lines moved, each comment the same; the new reading is WAV:SPEC:DIST?,
+    in computer/remote-scope'
+  include/openosc/settings/instrument_preferences.hpp: 'two faces and the saved clamp scale: told in analog, dmm-appearance
+    and clamp; function-keys and the other meter sections that cite it hold'
+  include/openosc/settings/scope_keys.hpp: 'new shortcut Recorder: the four hold sections, reference/key-sheet and tour/keys
+    say it'
+  include/openosc/storage/block_journal.hpp: an internal check for the folder-name repair; storage size and journal text
+    still hold; see troubleshooting/read-only
+  include/openosc/ui/editors/scope_actions.hpp: 'the Waveform clone action: scope-measure/waveform-clone'
+  include/openosc/ui/format/meter.hpp: 'only the unit kA added (a clamp): dmm-functions/clamp names it'
+  include/openosc/ui/scope/options.hpp: 'MATH operations, FFT scales and THD choices: math-functions, fft-levels'
+  locales/languages.json: 'Persian lost default_build: a developer build only; nothing changes for a reader'
+  platformio.ini: host tests and the screenshot writer only; HSE_VALUE and the GD32 targets are unchanged
+  scripts/i18n.py: a developer build is English only; settings/language speaks of the release files, which are unchanged
+  src/acquisition/auto_setup.cpp: 'scope-first/auto-setup: the input''s own hiss is not a signal'
+  src/acquisition/auto_setup_vertical.cpp: 'scope-first/auto-setup: the same sentence'
+  src/acquisition/capture.cpp: the new staging is GD32H737 only; the stock capture from GPIOD is unchanged; tools/blocks.py
+    cites moved
+  src/acquisition/rolling_capture.cpp: only where the code is placed; a reader sees nothing
+  src/acquisition/spectrum.cpp: 'the peak''s tone level: scope-measure/fft-levels, math-fft, waterfall'
+  src/acquisition/spectrum_thd.cpp: 'formulas and refusals: scope-measure/fft-levels'
+  src/acquisition/trigger_gate.cpp: order of steps at the trigger and GD32 placement; nothing a reader sees; tools/blocks.py
+    cites moved
+  src/application/bode.cpp: a program cannot open Bode over the new QC log list or theme list; no sentence changes
+  src/application/companion/uart.cpp: 'the link driver reworked: pins, rest levels, speeds and the refusals are as before;
+    tools/wireless.py cites moved and both drawings looked at; mods/wireless-holes line cite moved; inside/leads needs no
+    change'
+  src/application/confirmation.cpp: returns to the theme list and the QC file list; the Delete theme question is in settings/display/appearance/theme
+  src/application/controller.cpp: wires the theme list, QC check, its files and the clone; the meter's F-key hold is in
+    tour/keys and reference/key-sheet; the rest changes nothing my sections say
+  src/application/data_actions.cpp: 'the clamp applied at start and QC ended on leaving the meter: both told (clamp, qc-check);
+    a sent clone clears the saved CSV name: waveform-clone and generator/awg; the rest is QC and MATH following'
+  src/application/data_display.cpp: 'QC band and texts on the meter screen: qc-check; voltage-warning unchanged'
+  src/application/images.cpp: the preview uses another buffer; nothing a reader sees
+  src/application/instruments/analyze_keys.cpp: 'Analyze > Waveform clone: scope-measure/waveform-clone'
+  src/application/instruments/decoder_keys.cpp: 'Detect baud for CRSF: scope-decode/uart and others'
+  src/application/instruments/layout_keys.cpp: theme preview only, nothing of the analog dial; analog holds
+  src/application/instruments/meter_keys.cpp: first F1-F4 tap ends QC (qc-check, function-keys), the Current clamp row (clamp);
+    what battery, which-jack, current and millivolts say of the keys holds
+  src/application/instruments/recorder.cpp: recorder/record, review and saved walked against the keys; reference/key-sheet
+    and tour/keys updated
+  src/application/instruments/scope_adjustments.cpp: 'a moved level cursor names dBV or dBu: scope-measure/fft-levels'
+  src/application/instruments/scope_keys.cpp: 'waiting view and MATH selection: scope-trigger/modes, edge, pretrigger, math-functions;
+    the Recorder key is the Recorder writer''s'
+  src/application/instruments/service.cpp: one call for the QC check; nothing in the scope or generator sections
+  src/application/main.cpp: where the screenshot writer lies in memory; nothing a reader sees
+  src/application/memory_layout.cpp: a comment about the GD32H737
+  src/application/remote/menus.cpp: 'a CLAMP token and MATH tokens for SCPI menus: nothing in logging or saved-logs changes'
+  src/application/screenshot.cpp: takes its picture another way; nothing a reader sees
+  src/application/settings/actions.cpp: 'Reload theme JSON and Use built-in theme left the Settings actions: see the theme
+    rows; restore-settings corrected; nothing else changed'
+  src/application/storage_check.cpp: a comment only
+  src/data/fat_file.cpp: 'tells when a file has grown, for syncing: nothing a reader does differently'
+  src/data/recorders.cpp: logs are synced after the header and on each new cluster; "stays unfinished and is kept" holds
+  src/decode/job.cpp: 'CRSF baud: scope-decode/others'
+  src/decode/machine.cpp: 'CRSF baud: scope-decode/others'
+  src/decode/table_text.cpp: the CRSF details line shows the real rate; scope-decode/others still holds
+  src/esp32/README.md: settings/wireless-module tells hostname and roaming; mods/wireless-load tells updating a fitted module
+    (Recovery first); mods/wireless-first names the hostname; the other mods sections still hold
+  src/esp32/main/main.cpp: mods/wireless-first line cite moved (538 to 543); the start-up and the standalone start are as
+    before
+  src/esp32/main/network.cpp: hostname and roaming; Development Mode at another level is as before
+  src/esp32/main/network_identity.cpp: adds reading the hostname; the password rule is as before
+  src/esp32/main/portal_page.hpp: Hostname and Wi-Fi roaming forms, in settings/wireless-module; the Services page is as
+    before
+  src/i18n/catalog.cpp: generated from the locales; new and removed texts are answered one by one
+  src/instrument/data_access.cpp: 'leaving the meter from the ohm group keeps its supply until it shows volts (#691): no
+    section told the old behaviour; faults/meter, troubleshooting/symptoms and the interleave start still hold'
+  src/instrument/poll.cpp: 'no supply change while the meter chip starts (#737): the block diagram says so (tools/blocks.py);
+    no section told the old behaviour'
+  src/instrument/scope_capture.cpp: 'capture while Normal or Single waits: scope-trigger/modes and edge'
+  src/measurement/dmm/function.cpp: no dBm with a clamp (clamp), and no function keys sent while the meter controller starts
+    (a troubleshooting matter); the function sections hold
+  src/measurement/dmm/ranges.cpp: 'the full scale in clamp amperes: dmm-functions/clamp; the range sections hold'
+  src/measurement/dmm/session.cpp: 'the clamp conversion and restart of HOLD, REL, statistics and trend: dmm-functions/clamp'
+  src/recovery/fat_screens.cpp: 'FILES CUT TO RECORDED SIZE: in troubleshooting/read-only and recovery-screens; mods/flash-change
+    line cite moved'
+  src/scpi/decode_settings.cpp: DECode:CRSF:BAUD is for the computer's command tables (not this share)
+  src/scpi/meter.cpp: range list in clamp amperes; dmm-functions/clamp says SCPI readings are amperes and links the commands
+  src/scpi/waveform.cpp: WAV:SPEC:DIST? in computer/remote-scope; comment lines moved in tools/scpi.py
+  src/storage/block_journal.cpp: 'the history read for the folder-name repair: troubleshooting/read-only'
+  src/storage/fat/repair.cpp: 'a file longer than its recorded size is cut back by CHECK / REPAIR FAT: read-only and recovery-screens;
+    install/empty-drive (a drive never set up) still holds'
+  src/storage/volume_guard.cpp: the start-up repair takes more kinds of damaged root block (the one-block sentence still
+    holds) and calls the folder-name repair, told in troubleshooting/read-only; symptoms still holds
+  src/ui/application_view.cpp: 'the waiting view is redrawn: scope-trigger/modes'
+  src/ui/components/battery_indicator.cpp: shares its rules with the Recorder; the status bar shows what it did
+  src/ui/components/meter_summary.cpp: 'QC band over the bar and the bar scale in clamp amperes: qc-check, clamp; ac-voltage
+    holds'
+  src/ui/components/scope_footer.cpp: 'peak level in the Pk box: math-fft, fft-levels, waterfall'
+  src/ui/editors/decoder_properties.cpp: 'CRSF''s rows: scope-decode/others'
+  src/ui/editors/meter_properties.cpp: 'the Current clamp row: dmm-functions/clamp; the rows other sections name are unchanged'
+  src/ui/lvgl_display.cpp: lends its second buffer; nothing a reader sees
+  src/ui/property_panel.cpp: draws the QC statistics and the theme gauge; the gauge is in settings/display/appearance/theme
+  src/ui/scope/control_groups.cpp: 'MATH''s page rows by operation: scope-measure/math-functions'
+  src/ui/scope/control_properties.cpp: 'MATH, FFT scale and THD choices: math-functions, fft-levels, math-fft'
+  src/ui/scope/controls.cpp: 'stepping the new choices: math-functions, fft-levels'
+  src/ui/scope/markers.cpp: 'MATH''s zero tag: scope-measure/math-functions'
+  src/ui/scope/spectrum_drawing.cpp: 'level labels and distortion readouts: scope-measure/fft-levels'
+  src/ui/scope/traces.cpp: 'MATH''s messages and the moved old trace: math-functions, scope-trigger/modes'
+  src/ui/scope/viewport.cpp: 'the old capture follows time/div while waiting: scope-trigger/modes'
+  src/ui/screens/meter_screen.cpp: 'clamp scale beside the jacks, Nixie sign, QC colours and tag: clamp, analog, qc-check;
+    the other citing sections hold'
+  src/ui/screens/scope_screen.cpp: 'MATH''s two cards with a long unit: scope-measure/math-functions'
+  src/ui/screens/scope_status.cpp: 'no TRIG''D badge while Auto Setup tries, no false RAW: no sentence changes'
+  src/ui/settings/catalog.cpp: 'the Theme page became an action: see the theme rows; the trees and row places are printed
+    by the build'
+  src/ui/settings/key_guide.cpp: Recorder as a shortcut name; key-guide also says that the meter's F1-F4 holds read None
+  src/application/remote/backend.cpp: 'readings through a clamp reach the computer in amperes: computer/remote-meter-generator,
+    With a current clamp'
+  src/esp32/main/ota/recovery.cpp: 'the module''s Recovery answers at its hostname: mods/wireless-load gives the order,
+    and the way out with an old one'
+  src/settings/instrument_json.cpp: 'the clamp scale is saved: dmm-functions/clamp warns that it stays after switch-off,
+    computer/remote-meter-generator says it for programs; the MATH filter rows are saved too, which no section needs'
+  src/settings/theme_parser.cpp: 'colours an element follows are worked out from the twelve of the theme: settings/display/appearance/theme
+    is written from this file'
+  src/storage/fat/directories.cpp: 'a file longer than its recorded size can be cut and repaired: troubleshooting/read-only,
+    recovery-screens and install/empty-drive say what is lost and why Recovery is updated first'
+  src/storage/volume_checkpoint.cpp: 'the openosc folder''s name can be put right on a drive with copies: troubleshooting/read-only'
+  src/ui/components/recorder_view.cpp: 'the battery, the second badge and the new key cards: recorder/record and its pictures'
+  src/ui/scope/source.cpp: 'the MATH operations: scope-measure/math-functions is written from this file'
+  src/ui/screens/screen_host.cpp: 'the QC tag beside the state badge: tour/screen'
 wiki: {}
 languages: {}
 files: {}
