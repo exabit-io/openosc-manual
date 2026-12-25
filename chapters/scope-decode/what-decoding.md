@@ -22,7 +22,7 @@ characters, from 00 to FF; 41 in hex stands for the letter A in the common ASCII
 | Many sensors and small displays, marked SDA and SCL | {{ says("I2C") }} | Two |
 | Many displays, memory cards, marked SCLK and MOSI | {{ says("SPI") }} | Two |
 | A radio-control receiver's SBUS output to a flight controller (Futaba S.BUS: 100 kBd, 8E2, the line idles low) | {{ says("SBUS") }} | One |
-| The serial link from a Crossfire or ExpressLRS receiver to a flight controller (CRSF: 420 kBd, 8N1) | {{ says("CRSF") }} | One |
+| The serial link from a Crossfire or ExpressLRS receiver to a flight controller (CRSF: 8N1, usually 420 kBd) | {{ says("CRSF") }} | One |
 | The telemetry port of a drone's flight controller, or its telemetry radio (MAVLink v1 and v2, 8N1) | {{ says("MAVLink") }} | One |
 | The throttle signal from a flight controller to a motor controller (DShot; the decoder finds the bit rate) | {{ says("DShot") }} | One |
 | A battery pack, charger or power board that says SMBus | {{ ref("scope-decode/smbus", "SMBus") }} | Two |

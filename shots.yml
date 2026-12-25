@@ -41,6 +41,30 @@ shots:
     tool: screens
     screen: scope-fft-gen
     alt: The FFT view, stopped, on its readouts page. Thin spikes stand along the bottom, the tallest near the left edge. A line near the top reads FFT CH1 DC Hann N2048, with 0Hz at the left and 384kHz at the right, and a level scale from 0 to -80. The boxes above read f -- and Vpp --. Two dashed level lines are marked a and b, and the reading dL -40dB is at the bottom left.
+  meas-math-panel:
+    tool: screens
+    screen: display-math-average-1
+    alt: The MATH page. MATH is set to Average, Input to CH1, Points to 16 and MATH coupling to DC.
+  meas-math-lowpass:
+    tool: screens
+    screen: scope-math-lowpass
+    alt: A stopped Y-T view with a noisy yellow sine on CH1, a second blue sine on CH2, and a smooth green sine a little behind the yellow one. The card under F1 reads Scale MATH.
+  meas-fft-dbv:
+    tool: screens
+    screen: scope-fft-dbv
+    alt: A stopped spectrum on the dBV scale. A box above the grid reads Pk 8kHz -11.0dBV. The top line of the grid is labelled -0.9dBV and the bottom -80.9.
+  meas-fft-thdn:
+    tool: screens
+    screen: scope-fft-thdn
+    alt: A stopped spectrum with several spikes. A box above the grid reads Pk 1.6kHz -4.9dBV, and the foot of the plot reads THD+N 2.41% 25Hz-19.2kHz.
+  meas-clone:
+    tool: screens
+    screen: waveform-clone-1
+    alt: The Waveform clone panel. The first row gives the points, the repeat frequency and the sample rate. Source is CH1 and Part is One period. A preview of the wave is drawn at the foot.
+  meas-clone-no-period:
+    tool: screens
+    screen: waveform-clone-no-period-1
+    alt: The Waveform clone panel with the message No whole period, lengthen the time/div, in its first row, and No AWG waveform loaded where the preview belongs.
   meas-ytfft:
     tool: screens
     screen: scope-ytfft-gen
@@ -64,7 +88,7 @@ shots:
   scope-waterfall:
     tool: screens
     screen: scope-waterfall
-    alt: The Waterfall view with a steady test signal. Coloured marks stand in a band at the top of the grid, one short row for each record, with a white line under them where the next row goes. The strip under the grid reads 0Hz at the left and 384kHz at the right, with CH1 DC Hann N2048 between them. The badge at the top left reads TRIG'D.
+    alt: The Waterfall view with a steady test signal. Coloured marks stand in a band at the top of the grid, one short row for each record, with a white line under them where the next row goes. The strip under the grid reads 0Hz at the left and 384kHz at the right, with CH1 DC Hann N2048 between them. A box above the grid reads Pk 8kHz -10.1dBFS. The badge at the top left reads TRIG'D.
   scope-first-hold:
     keys: "m,h"
     alt: The oscilloscope screen stopped with HOLD. The status word at the top left reads STOP and the two traces stay still.

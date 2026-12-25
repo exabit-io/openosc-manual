@@ -1,5 +1,5 @@
 {#! sources: src:src/acquisition/spectrum.cpp; wiki:Oscilloscope; wiki:USB-and-Remote-Mode; zoyi:safety instructions (PDF p6); release:v0.23.11; src:include/openosc/acquisition/spectrum_thd.hpp; src:src/acquisition/spectrum_thd.cpp; src:src/ui/scope/control_properties.cpp; src:src/ui/scope/control_groups.cpp; src:src/application/instruments/analyze_keys.cpp; src:src/ui/components/scope_footer.cpp; src:src/ui/scope/spectrum_drawing.cpp; locales/en.json; screenshots meas-fft, meas-ytfft !#}
-**MATH** draws a third trace made from channel 1 and channel 2. **FFT** turns a waveform around: it
+**MATH** draws a third trace, made from one channel or from both. **FFT** turns a waveform around: it
 shows which frequencies are in it.
 
 ### Add or subtract two channels
@@ -17,6 +17,9 @@ two points: the two clips are joined inside the instrument, so that can short th
 2. Press {{ key("F4") }}, choose {{ says("Display") }}, then {{ says("MATH") }}.
 3. On that page, set {{ says("MATH") }} to {{ says("CH1+CH2") }} or {{ says("CH1-CH2") }}.
 4. Press {{ key("F4") }} until you are back on the waveform.
+
+The other choices on that row, which multiply, integrate, filter and more, are in
+{{ ref("scope-measure/math-functions", "MATH: multiply, integrate and filter") }}.
 
 A third trace appears, or {{ says("MATH N/A") }} if one channel is off. To change its size, press {{ key("F1") }} until the
 MATH trace is selected, then {{ key("↑") }} or {{ key("↓") }}. {{ says("MATH coupling") }} on the
@@ -51,7 +54,7 @@ Use the instrument's own test signal ({{ ref("scope-first/first-signal", "Put a 
 {{ shot("meas-fft", "A spectrum from the simulator, on the readouts page. The tallest spike is near the left edge; the dashed lines a and b are level cursors.") }}
 
 The top line names the channel, window and number of points. The first page of the boxes above shows {{ says("Pk") }}, the frequency of the tallest
-spike, and the frequency covered by one division. {{ key("REL") }} turns to the readouts page in the picture: frequency and peak to peak voltage. Count the spikes: on a good square wave they sit
+spike, on the dB scales with its level, and the frequency covered by one division. {{ key("REL") }} turns to the readouts page in the picture: frequency and peak to peak voltage. Count the spikes: on a good square wave they sit
 at odd multiples of the first one.
 
 The FFT settings are:
@@ -59,14 +62,17 @@ The FFT settings are:
 | Row | Choices, with the starting setting first |
 |---|---|
 | {{ says("FFT window") }} | {{ says("Hann") }}, {{ says("Rectangular") }}, {{ says("Hamming") }}, {{ says("Blackman") }} |
-| {{ says("FFT scale") }} | {{ says("dBFS") }} or {{ says("Linear") }} |
+| {{ says("FFT scale") }} | {{ says("dBFS") }}, {{ says("dBV") }}, {{ says("dBu") }} or {{ says("Linear") }} |
 | {{ says("FFT remove DC") }} | On or off. On takes out the steady part of the signal |
 | {{ says("FFT full rate") }} | Off covers the whole capture; on uses one short stretch of it, for a wider range of frequencies |
 | {{ says("FFT averages") }} | {{ says("Off") }}, 4, 16 or 64 pictures averaged |
-| {{ says("THD") }} | {{ says("Off") }} or on. On shows the total harmonic distortion of the peak; see below |
+| {{ says("THD") }} | {{ says("Off") }}, {{ says("THD") }}, {{ says("THD+N") }} or {{ says("SINAD") }}: how clean the tallest tone is |
 
 The spectrum uses N points of the capture. N is 2048 for a long record, and the top line shows it. A shorter record uses
 half as many, and so on, until N fits.
+
+What {{ says("dBV") }} and {{ says("dBu") }} measure, and how to read the distortion, is in
+{{ ref("scope-measure/fft-levels", "Levels and distortion in a spectrum") }}.
 
 To see waveform and spectrum at once, press {{ key("F4") }}, choose {{ says("Display") }}, then
 {{ says("View") }}, and set {{ says("View") }} to {{ says("Y-T+FFT") }}.
@@ -74,18 +80,6 @@ To see waveform and spectrum at once, press {{ key("F4") }}, choose {{ says("Dis
 {{ shot("meas-ytfft", "Waveforms and spectrum together: the spectrum is the green trace along the bottom.") }}
  To leave the FFT, set
 {{ says("FFT source") }} to {{ says("Off") }} or {{ says("View") }} to {{ says("Y-T") }}. {{ says("View") }} also offers {{ says("Waterfall") }}: {{ ref("scope-measure/waterfall", "The FFT waterfall") }}.
-
-### Read the distortion
-
-The THD readout gives the total harmonic distortion of the spectrum's peak: how much of its size is in its harmonics.
-
-1. Press {{ key("F4") }} and choose {{ says("FFT settings") }}. That row reads {{ says("FFT settings") }} only on a view that
-   already shows the spectrum: FFT, Y-T plus FFT or the waterfall. On Y-T or X-Y it reads {{ says("FFT spectrum") }}, and
-   choosing it switches the view to FFT first. Set {{ says("THD") }} to {{ says("On") }}.
-2. Read the readout. It gives the percentage and the harmonic range it covers, from H2 up to H5 at most. Only
-   the second harmonic may be measured, and then it reads H2 alone. Noise is not counted.
-3. A dash means there is no estimate. That happens for a weak or noisy tone, a peak at full scale, a peak too
-   close to 0 Hz, a second harmonic above the shown band, and, with the Rectangular window, a tone that is not on a bin.
 
 ### If the spectrum looks odd
 

@@ -1,4 +1,4 @@
-{#! sources: docs/AWG.md; docs/GENERATOR_SWEEP_BURST.md; wiki:Signal-Generator; wiki:Recovery; locales/en.json; src:include/openosc/generator/waveform.hpp; src:include/openosc/generator/module_wave.hpp; src:src/ui/editors/generator_editor.cpp; release:v0.24.3; screenshot generator-wave-arbitrary-706; screenshot generator-wave-arbitrary-703; screenshot generator-browser-703 !#}
+{#! sources: docs/AWG.md; docs/GENERATOR_SWEEP_BURST.md; wiki:Signal-Generator; wiki:Recovery; locales/en.json; src:include/openosc/generator/waveform.hpp; src:include/openosc/generator/module_wave.hpp; src:src/ui/editors/generator_editor.cpp; release:v0.24.3; docs/WAVEFORM_CLONE.md; src:src/application/data_actions.cpp; screenshot generator-wave-arbitrary-706; screenshot generator-wave-arbitrary-703; screenshot generator-browser-703 !#}
 An arbitrary waveform is a shape you draw yourself. You write down one number for each point of the shape, put the
 numbers in a text file, and the generator plays the shape over and over. Each number is a code from 0 to 4095, and
 the codes set the height of the wave at each point, from the lowest to the highest.
@@ -6,7 +6,8 @@ the codes set the height of the wave at each point, from the lowest to the highe
 {{ board.status }}
 
 **What it is for.** Making any repeating shape that the six built-in shapes cannot give: a ramp with a bump, a burst,
-a copy of a signal you recorded.
+a copy of a signal you recorded. For a copy, the oscilloscope can make the wave for you, with no file to write:
+{{ ref("scope-measure/waveform-clone", "Waveform clone") }}.
 
 **When would I use it?** You have a shape in mind that is not sine, square, triangle, half sine, positive sine or
 sawtooth, and you want the generator to repeat it.
@@ -125,6 +126,9 @@ scale and its maximum sample rate are not verified. The sources record no run on
 :::
 {% endif %}
 
+What the codes give in volts, as far as we know it, is in
+{{ ref("scope-measure/waveform-clone#how-high", "How high the output goes") }}. Measure the output before you connect it to a circuit.
+
 ### What happens at a restart
 
 - **The loaded CSV is read again.** After a successful load, OpenOSC saves the file's path, relative to `/openosc/AWG`, with
@@ -132,6 +136,9 @@ scale and its maximum sample rate are not verified. The sources record no run on
   CSV on the drive: if you replace it, the new file plays after the next start.
 - **An uploaded table is not kept.** A table sent over SCPI with `SOUR:ARB:DATA` lives in memory only. After a restart, upload
   it again. An upload clears the saved CSV name.
+- **A cloned wave** that you sent and did not save behaves like an upload: the {{ says("AWG file") }} row reads
+  {{ says("USB data, {points} pts") }}, with your number of points, and the saved CSV name is cleared. Saved as an AWG file
+  straight after sending, before you leave the panel, it is read again like any CSV.
 - **Restore last.** With {{ menu("Settings", "Device", "Power", "Generator", "Generator at startup") }} set to
   {{ says("Restore last") }}, an active Arbitrary output comes back only after its file passes the check. A missing or
   invalid file gives a warning that begins AWG file not loaded, and leaves Arbitrary unloaded and the output off.
