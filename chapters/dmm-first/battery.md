@@ -12,7 +12,7 @@ or a 9 V block).
 3. {{ place("check") }}Before you touch the battery, check three things: the top left reads {{ says("DC") }}, the unit beside the number is
    {{ says("V") }}, and the hint at the top reads {{ says("COM+V") }}. {{ says("DC") }} alone is not enough: the current
    functions show it too. If any of the three differs, check that the red lead is in the V jack, then press {{ key("F1") }}
-   until all three are right.
+   until all three are right. If the unit stays A, a {{ ref("dmm-functions/clamp", "current clamp scale") }} is set: turn it off first.
 4. Hold the red probe on the battery's **+** end and the black probe on its **−** end. The meter shows the voltage
    between the two tips. Neither tip has to touch earth: {{ ref("dmm-functions/dc-voltage", "DC voltage") }} explains the ground point.
 5. Read the large number.

@@ -164,7 +164,27 @@ shots:
   dmm-measurement-1:
     tool: screens
     screen: dmm-measurement-1
-    alt: "The MEASUREMENT list, page 1 of 3: Range Auto, Hold Manual, Relative off, Display Primary and More at the foot. The soft keys read Log, Digits, Settings and Back."
+    alt: "The MEASUREMENT list, page 1 of 4: Range Auto, Hold Manual, Relative off, Display Primary and More at the foot. The soft keys read Log, Digits, Settings and Back."
+  dmm-qc-panel:
+    tool: screens
+    screen: qc-menu-statistics-1
+    alt: "The list titled QC check: Resistance, page 1 of 2: Method Nominal ± tolerance, Nominal 1.000 kΩ, Tolerance 5.0 %, Beep on, Display PASS / FAIL and More at the foot."
+  dmm-qc-pass:
+    tool: screens
+    screen: dmm-qc-pass
+    alt: "A resistance check: the tag QC ±5% beside LIVE, the reading 1.012 with the unit Ω in green, and under it a green band that reads PASS, with the limits 950.0 Ω to 1.050 kΩ and the counts PASS 12, FAIL 3."
+  dmm-qc-statistics:
+    tool: screens
+    screen: qc-statistics
+    alt: "The Statistics page of a QC check: Parts 50, PASS 49 (98.0 %), FAIL 1; Mean 1.012 kΩ, σ 8.988 Ω; Min 999.0 Ω, Max 1.052 kΩ; the line Narrow and centred: very good; a histogram with one red bar beyond the upper limit; Last 50 parts. The cards read Parts 50, Cp 1.85, Cpk 1.39 and Back."
+  dmm-current-clamp:
+    tool: screens
+    screen: dmm-current-clamp
+    alt: "The multimeter with a current clamp scale: DC at the top left, then 100 mV/A COM+V, AUTO with a range in amperes, the unit A, the reading 12.345, MIN, MAX and AVG below it and a bar graph in amperes."
+  dmm-nixie-plus:
+    tool: screens
+    screen: dmm-nixie-plus
+    alt: "The multimeter with the Nixie digits: DC, COM+V and V above a reading of plus 12.345 in thin glowing amber numerals."
   dmm-function-keys-1:
     tool: screens
     screen: dmm-function-keys-1

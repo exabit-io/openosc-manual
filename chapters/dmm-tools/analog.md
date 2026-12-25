@@ -61,7 +61,16 @@ The **Customize** row opens its own list. Its **Preset** row offers {{ choices("
 Customize changes one part at a time: **Element** chooses the part, such as the reading, the needle or the dial's ticks,
 and **Color** chooses its colour from {{ choices("panel/meter/appearance/color") }}. **Font** chooses the
 typeface, from {{ choices("panel/meter/appearance/font") }}. **Reset element** and **Reset all** return the colours to the
-base look. 
+base look.
+
+Two of the faces copy the glowing number tubes of old instruments. {{ says("Panaplex") }} draws slanted seven-segment
+digits, with the unlit segments faintly visible. {{ says("Nixie") }} draws thin wire numerals. Where no minus sign is
+needed, it lights a small {{ says("+") }} before a DC voltage or current, a temperature or a relative reading. Before an
+AC reading it lights {{ says("~") }}. With the Dark base colors both glow amber. The same two are in the {{ says("Base digits") }} row of the Appearance
+page, for the digital views too.
+
+{{ shot("dmm-nixie-plus", "The Nixie face on DC volts, with its plus sign, over the Dark base colors.") }}
+
 {{ shot("dmm-appearance-2", "The APPEARANCE page, page 2 of 2: Layout with an arrow, Bar graph on and Bar scale unit on.") }}
 
 ### Reading digits size
@@ -77,7 +86,7 @@ The analog dial shows its number and unit centred either way.
 peak or a null is a common way of tuning a circuit, and the needle shows which way to turn.
 :::
 
-### What can go wrong
+### What can go wrong {.checks}
 
 - **The needle is at one end of the scale.** The value is beyond the range the scale shows. The scale follows the range, so
   check the range label, then the reading. An overload shows {{ says("OL") }}.
