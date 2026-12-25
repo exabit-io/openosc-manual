@@ -1,4 +1,4 @@
-{#! sources: wiki:Recovery; src:src/recovery/catalog.cpp; src:src/recovery/screens.cpp; src:src/recovery/controller.cpp; src:src/recovery/actions.cpp; src:src/recovery/volume.cpp; src:src/recovery/backup.cpp; src:src/recovery/fat_actions.cpp; src:src/recovery/fat_screens.cpp; src:src/recovery/format.cpp; src:src/recovery/disconnect.cpp; src:src/update/image.cpp; src:include/openosc/recovery/action.hpp; README.md (Storage journal); src:include/openosc/storage/block_journal.hpp; src:src/storage/block_journal.cpp; src:vendor/usb/Class/MSC/Src/usbd_msc_bot.c; release:v0.23.16; release:v0.23.20; release:v0.23.32; release:v0.24.0; src:src/usb/device.cpp; src:include/openosc/usb/host_probe.hpp !#}
+{#! sources: wiki:Recovery; src:src/recovery/catalog.cpp; src:src/recovery/screens.cpp; src:src/recovery/controller.cpp; src:src/recovery/actions.cpp; src:src/recovery/volume.cpp; src:src/recovery/backup.cpp; src:src/recovery/fat_actions.cpp; src:src/recovery/fat_screens.cpp; src:src/recovery/format.cpp; src:src/recovery/disconnect.cpp; src:src/update/image.cpp; src:include/openosc/recovery/action.hpp; README.md (Storage journal); src:include/openosc/storage/block_journal.hpp; src:src/storage/block_journal.cpp; src:vendor/usb/Class/MSC/Src/usbd_msc_bot.c; release:v0.23.16; release:v0.23.20; release:v0.23.32; release:v0.24.0; src:src/usb/device.cpp; src:include/openosc/usb/host_probe.hpp; release:v0.24.4; src:src/storage/fat/directories.cpp !#}
 Recovery installs firmware, shows you the drive and repairs the storage. It opens by itself when no firmware
 is installed, or when you hold {{ key("F2") }} while the instrument starts. For how to install with it, see
 {{ ref("install/recovery", "Step 1: install Recovery") }}.
@@ -69,14 +69,18 @@ file system: {{ says("CLEAN") }}, {{ says("REPAIR AVAILABLE") }}, {{ says("REPAI
 {{ says("FAT COPY RESTORE AVAILABLE") }}. Press {{ key("MENU") }} to see the repair options, when there are any,
 or to return.
 
-Confirming {{ says("REPAIR FAT?") }} changes the file system's records and frees unlinked data.
+Confirming {{ says("REPAIR FAT?") }} changes the file system's records and frees unlinked data. After a power cut during
+a write, the question can also show {{ says("FILES CUT TO RECORDED SIZE:") }}: those files are cut back to the size the drive
+recorded for them ({{ ref("troubleshooting/read-only", "The drive is read-only, or files are gone") }}).
 {{ says("RESTORE FAT COPY?") }} rewrites damaged sectors from the intact copy. **Both write to the drive.** Before
 you confirm either, your files must be on the computer: {{ ref("install/empty-drive#save", "Save your files first") }}. If they are not, leave the report
 with {{ key("F4") }}, copy them, eject the drive and run the check again. Both confirmations say
 {{ says("KEEP POWER ON UNTIL COMPLETE.") }}
 
-If the report says {{ says("REPAIR ON PC REQUIRED") }}, Recovery cannot repair the drive itself. Copy what you can
-still read to a computer, and format only as a last resort: see
+If the report says {{ says("REPAIR ON PC REQUIRED") }}, this Recovery cannot repair the drive. Copy what you can
+still read to a computer. A Recovery older than {{ version }} also says it of a drive cut off during a write, which the new
+one can repair: then update Recovery ({{ ref("install/updating", "When Recovery needs updating too") }}) and check
+again. Format only as a last resort: see
 {{ ref("troubleshooting/recovery-screens#format", "Formatting") }} and
 {{ ref("install/empty-drive", "If the drive looks empty") }}.
 

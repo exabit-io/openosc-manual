@@ -1,5 +1,5 @@
 {
- "commit": "6a57ac81e9c6aefc5293bb7babe7dc4ef89605cd",
+ "commit": "d5d24850c030c5ab1abba661a8ed7525541f0afa",
  "commands": [
   "arbitrary.cpp|arbitraryCommand|SOURce:ARBitrary:DATA|both",
   "arbitrary.cpp|arbitraryCommand|SOURce:ARBitrary:POINts|query",
@@ -62,6 +62,7 @@
   "decode_settings.cpp|decodeSettingsCommand|DECode:CAN:SAMPlepoint|both",
   "decode_settings.cpp|decodeSettingsCommand|DECode:CAN:SOURce|both",
   "decode_settings.cpp|decodeSettingsCommand|DECode:CAN:THReshold|both",
+  "decode_settings.cpp|decodeSettingsCommand|DECode:CRSF:BAUD|both",
   "decode_settings.cpp|decodeSettingsCommand|DECode:DCF77:MODE|both",
   "decode_settings.cpp|decodeSettingsCommand|DECode:DCF77:POLarity|both",
   "decode_settings.cpp|decodeSettingsCommand|DECode:DSHOT:MODE|both",
@@ -221,6 +222,7 @@
   "upload.cpp|uploadCommand|MMEMory:UPLoad:END|query",
   "waveform.cpp|analysisDataCommand|BODE:DATA|query",
   "waveform.cpp|analysisDataCommand|BODE:STATus|query",
+  "waveform.cpp|analysisDataCommand|WAVeform:SPECtrum:DISTortion|query",
   "waveform.cpp|analysisDataCommand|WAVeform:SPECtrum|query",
   "waveform.cpp|waveformCommand|WAVeform:DATA|query",
   "waveform.cpp|waveformCommand|WAVeform:ENVelope|query",
