@@ -33,7 +33,7 @@ The maker's figures for three colours are these, from {{ v.document }}:
 
 The sheet's limit on forward current is {{ v.if_max }} ({{ v.if_max_condition }}, page {{ v.if_max_page }}), and its limit on reverse voltage is {{ v.vr_max }} ({{ v.vr_max_condition }}, page {{ v.vr_max_page }}). Above either, the maker promises nothing, and the part may be damaged.
 
-The kit's LED is a generic red one, and its figures are typical ones from circuits/parts.yml: at a few milliamperes its forward voltage is {{ r.forward }}, and at a few microamperes {{ r.forward_low }}. In the loop of {{ ref("practice/led", "An LED and its resistor") }}, with the battery's {{ x.volts }} and the {{ x.ohms }} resistor, the current is {{ c.current }}. Another colour has its own forward voltage: the table above gives a range.
+The kit's LED is a generic red one, from the LED assortment in {{ ref("bench/kit", "What to buy") }}. That list gives no figures for it, so we work with typical ones: at a few milliamperes its forward voltage is {{ r.forward }}, and at a few microamperes {{ r.forward_low }}. In the loop of {{ ref("practice/led", "An LED and its resistor") }}, with the battery's {{ x.volts }} and the {{ x.ohms }} resistor, the current is {{ c.current }}. Another colour has its own forward voltage: the table above gives a range.
 
 ### How it fails, and how the instrument shows it
 
